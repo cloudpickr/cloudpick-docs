@@ -61,6 +61,8 @@ API Gateway自体は認証ロジックを処理せず、外部の認証サービ
 
 **Azure API Management** — 開発者ポータル、APIバージョン管理、ポリシーエンジンが内蔵されたフル機能プラットフォームです。単一サービスでREST、WebSocket、GraphQLすべてを処理します。オンプレミスAPIとクラウドAPIを1つのゲートウェイに統合できます。2026年6月にAI Gatewayティア（Public Preview）が追加され、AIモデルとMCPサーバーに特化した公開・セキュリティ・ガバナンス機能を提供します。v2ティア（Basic v2、Standard v2、Premium v2）がすべてGAとなり、柔軟な価格/性能選択が可能です。
 
+Microsoftは2026年10月14日からAI Gatewayをリソースタイプ `Microsoft.ApiManagement/aigateways` に移行しています。既存の `AIGateway` SKUリソースは2027年1月15日より前に移行してください。 [公式文書](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+
 **Google Cloud Apigee** — APIを製品として管理するエンタープライズプラットフォームです。単一サービスですべてのプロトコルを処理し、API利用状況分析、収益化(monetization)、パートナー管理機能が強みです。Gemini Code Assist統合による自然言語ベースのAPIスペック生成がGAとなり、API Hubを通じたエージェント登録・評価とGitベース同期をサポートします。
 
 **OCI API Gateway** — OCI Functionsとネイティブ連携し、単一サービスで認証(JWT検証)、レート制限、リクエスト変換をポリシーベースで設定できます。

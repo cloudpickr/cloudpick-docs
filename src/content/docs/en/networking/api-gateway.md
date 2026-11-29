@@ -61,6 +61,8 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 
 **Azure API Management** — A full-featured platform with a built-in developer portal, API versioning, and policy engine. A single service handles REST, WebSocket, and GraphQL. On-premises and cloud APIs can be unified under a single gateway. The AI Gateway tier (Public Preview, Jun 2026) provides purpose-built publishing, security, and governance for AI models and MCP servers. All v2 tiers (Basic v2, Standard v2, Premium v2) are now GA with flexible pricing and performance options.
 
+Microsoft began moving AI Gateway to the `Microsoft.ApiManagement/aigateways` resource type on October 14, 2026. Migrate existing `AIGateway` SKU resources before January 15, 2027. [Official reference](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+
 **Google Cloud Apigee** — An enterprise platform that manages APIs as a product. A single service handles all protocols, with strengths in API usage analytics, monetization, and partner management. Gemini Code Assist integration for natural-language API spec generation is now GA, and API Hub supports agent registration, assessment, and Git-based synchronization.
 
 **OCI API Gateway** — Natively integrates with OCI Functions, and a single service lets you configure authentication (JWT validation), rate limiting, and request transformation as policies.

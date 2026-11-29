@@ -42,6 +42,8 @@ description: "データウェアハウス、データレイクハウス、分析
 
 **BigQuery(Google Cloud)** — 完全サーバーレスでクラスタ管理が不要です。クエリスキャンデータ量に基づく課金であり、BigQuery MLによりSQLベースのML学習をサポートします。Geminiモデルを生成AI関数で直接利用でき（対応モデルは[公式文書](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview)で確認）、Conversational Analytics（GA）で自然言語データ分析が可能です。MCP（Model Context Protocol）統合でエージェントベースの分析ワークフローを構築できます。 クロスクラウド接続(GA)により、すべてのBigQueryリージョンからAWS、Azure、Salesforce Data 360のデータをクエリできます。[リリースノート](https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026)
 
+BigQuery Storage API `v1beta1` は2027年8月31日に終了します。利用中のクライアントは `v1` に移行してください。 [公式文書](https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026)
+
 **Redshift(AWS)** — クラスタベースとServerlessオプションの両方を提供します。S3のデータをRedshift Spectrumで直接クエリでき、データレイクとの統合が容易です。ServerlessではAI駆動の自動スケーリングが新規ワークグループのデフォルトとなりました（2026.04）。3年予約（Serverless Reservations）でコスト削減が可能です。スナップショット復元時にzero-ETL/S3イベント統合が自動保持されます（2026.07）。
 
 **Synapse(Azure)** — SQL分析、Apache Spark、Data Explorerを1つのプラットフォームで提供します。サーバーレスSQLプールでデータレイクを直接クエリでき、Power BIとネイティブ統合されます。Microsoft Fabricへの統合が進行中で、VS Code統合の強化、ノートブックの復元力向上、ML・ガバナンス機能拡張、リアルタイムデータ処理など継続的に機能追加されています。

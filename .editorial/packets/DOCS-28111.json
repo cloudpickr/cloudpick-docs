@@ -27,7 +27,10 @@
     "src/content/docs/ja/storage/backup.md",
     "src/content/docs/ko/database/analytics.md",
     "src/content/docs/en/database/analytics.md",
-    "src/content/docs/ja/database/analytics.md"
+    "src/content/docs/ja/database/analytics.md",
+    "src/content/docs/ko/networking/api-gateway.md",
+    "src/content/docs/en/networking/api-gateway.md",
+    "src/content/docs/ja/networking/api-gateway.md"
   ],
   "generated_by_llm": true,
   "writer": {
@@ -96,6 +99,22 @@
       "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
       "quote": "cross-cloud connections",
       "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다.",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "Complete the migration before January 15, 2027.",
+      "checked_at": "2026-11-29T23:56:20Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "BigQuery Storage API `v1beta1`은 2027년 8월 31일 종료됩니다. 사용 중인 클라이언트는 `v1`으로 전환하세요.",
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+      "quote": "will be shut down on August 31, 2027",
+      "checked_at": "2026-11-29T23:56:20Z",
       "volatile": true,
       "status": "verified"
     }

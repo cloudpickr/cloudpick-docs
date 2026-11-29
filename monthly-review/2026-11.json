@@ -25969,6 +25969,138 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-11"
+    },
+    {
+      "id": "dfdb69fa9c26d8f6e87a4009",
+      "path": "src/content/docs/ko/storage/object-storage.md",
+      "axis": 2,
+      "reason": "You can now copy data server-side between Amazon S3 buckets and Amazon FSx file systems with S3 Access Points (https://aws.amazon.com/about-aws/whats-new/2026/11/s3-access-points-server-side-copy-fsx/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-access-points-server-side-copy-fsx/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b15a1a93e27d23265938e5e9",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "25d5bcf6392fa30655f8b1d2",
+      "path": "src/content/docs/ko/storage/block-and-file.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d81725eb2be0e0f1717f13f4",
+      "path": "src/content/docs/ko/storage/migration.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0f7cc2d90be1ec7c50f9a1ee",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "78bcbc3558bea083de179c09",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a5b9529aa1573d71b69c86bb",
+      "path": "src/content/docs/ko/devops/devsecops.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1a1c333f447508c271f0a443",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Azure Firewall for Containers (https://azure.microsoft.com/updates?id=581963)",
+      "source_url": "https://azure.microsoft.com/updates?id=581963",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9b3bdb2d01c2ce9b46bbf156",
+      "path": null,
+      "axis": 3,
+      "reason": "Cloud Asset Inventory (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "60bed7b2365237cd7a0de120",
+      "path": null,
+      "axis": 3,
+      "reason": "Dataflow (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ec74a9137f023d5e6bfddcda",
+      "path": null,
+      "axis": 3,
+      "reason": "Gemini Enterprise (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2c7bf774ba918062d22eacb3",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#November_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -26306,9 +26438,9 @@
       },
       "2026-11-19": {
         "aws": "failed",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-03": {
         "aws": "complete",
@@ -26319,7 +26451,7 @@
       "2026-11-20": {
         "aws": "failed",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-04": {
@@ -26341,7 +26473,7 @@
         "oci": "complete"
       },
       "2026-11-22": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -26413,6 +26545,18 @@
         "oci": "complete"
       },
       "2026-11-28": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-12": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-11-29": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -26740,9 +26884,9 @@
       },
       "2026-11-19": {
         "aws": "2026-11-20T07:24:19.896Z",
-        "gcp": "2026-11-20T07:24:19.896Z",
+        "gcp": "2026-11-29T07:35:16.677Z",
         "azure": "2026-11-28T07:56:00.417Z",
-        "oci": "2026-11-20T07:24:19.896Z"
+        "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-10-03": {
         "aws": "2026-11-20T07:24:19.896Z",
@@ -26753,7 +26897,7 @@
       "2026-11-20": {
         "aws": "2026-11-21T07:16:15.800Z",
         "gcp": "2026-11-21T07:16:15.800Z",
-        "azure": "2026-11-21T07:16:15.800Z",
+        "azure": "2026-11-29T07:35:16.677Z",
         "oci": "2026-11-21T07:16:15.800Z"
       },
       "2026-10-04": {
@@ -26775,7 +26919,7 @@
         "oci": "2026-11-22T06:56:58.485Z"
       },
       "2026-11-22": {
-        "aws": "2026-11-23T07:46:39.940Z",
+        "aws": "2026-11-29T07:35:16.677Z",
         "gcp": "2026-11-23T07:46:39.940Z",
         "azure": "2026-11-23T07:46:39.940Z",
         "oci": "2026-11-23T07:46:39.940Z"
@@ -26847,10 +26991,22 @@
         "oci": "2026-11-28T07:56:00.417Z"
       },
       "2026-11-28": {
-        "aws": "2026-11-28T07:56:00.417Z",
-        "gcp": "2026-11-28T07:56:00.417Z",
-        "azure": "2026-11-28T07:56:00.417Z",
-        "oci": "2026-11-28T07:56:00.417Z"
+        "aws": "2026-11-29T07:35:16.677Z",
+        "gcp": "2026-11-29T07:35:16.677Z",
+        "azure": "2026-11-29T07:35:16.677Z",
+        "oci": "2026-11-29T07:35:16.677Z"
+      },
+      "2026-10-12": {
+        "aws": "2026-11-29T07:35:16.677Z",
+        "gcp": "2026-11-29T07:35:16.677Z",
+        "azure": "2026-11-29T07:35:16.677Z",
+        "oci": "2026-11-29T07:35:16.677Z"
+      },
+      "2026-11-29": {
+        "aws": "2026-11-29T07:35:16.677Z",
+        "gcp": "2026-11-29T07:35:16.677Z",
+        "azure": "2026-11-29T07:35:16.677Z",
+        "oci": "2026-11-29T07:35:16.677Z"
       }
     }
   },

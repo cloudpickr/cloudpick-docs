@@ -50,7 +50,7 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Lambda와 네이티브 통합. 서버리스 API 구성에 최적 |
 | AWS | AppSync | GraphQL 전용. 실시간 구독 지원 |
-| Azure | API Management (APIM) | 개발자 포털 내장. 멀티 클라우드/하이브리드 API 통합. AI Gateway 티어(Public Preview, 2026.06)로 AI 모델 및 MCP 서버 전용 게이트웨이 제공 |
+| Azure | API Management (APIM) | 개발자 포털 내장. 멀티 클라우드/하이브리드 API 통합. |
 | Google Cloud | Apigee | 엔터프라이즈 API 관리 플랫폼. 분석/수익화 기능 |
 | Google Cloud | API Gateway | 경량. Cloud Functions/Cloud Run 연동에 적합 |
 | OCI | OCI API Gateway | OCI Functions 연동. 인증, 속도 제한, 요청 변환 지원 |
@@ -59,7 +59,7 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 
 **AWS API Gateway** — Lambda와의 통합이 가장 깊어, 서버리스 백엔드를 API로 노출하는 데 최적화되어 있습니다. 용도별로 3가지 타입(REST API / HTTP API / WebSocket API)이 분리되어 있으며, HTTP API는 REST API 대비 비용이 약 1/3 수준입니다. 대부분의 새 프로젝트는 HTTP API로 시작하고, 캐싱·WAF·Usage Plan이 필요한 경우에만 REST API를 선택합니다.
 
-**Azure API Management** — 개발자 포털, API 버전 관리, 정책 엔진이 내장된 풀 기능 플랫폼입니다. 단일 서비스에서 REST, WebSocket, GraphQL을 모두 처리합니다. 온프레미스 API와 클라우드 API를 하나의 게이트웨이로 통합할 수 있습니다. 2026년 6월 AI Gateway 티어(Public Preview)가 추가되어 AI 모델과 MCP 서버에 특화된 게시·보안·거버넌스 기능을 제공합니다. v2 티어(Basic v2, Standard v2, Premium v2)가 모두 GA되어 유연한 가격/성능 선택이 가능합니다.
+**Azure API Management** — 개발자 포털, API 버전 관리, 정책 엔진이 내장된 풀 기능 플랫폼입니다. 단일 서비스에서 REST, WebSocket, GraphQL을 모두 처리합니다. 온프레미스 API와 클라우드 API를 하나의 게이트웨이로 통합할 수 있습니다. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 위한 게시·보안·거버넌스 기능을 제공합니다. v2 티어(Basic v2, Standard v2, Premium v2)가 모두 GA되어 유연한 가격/성능 선택이 가능합니다.
 
 Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다. [공식 문서](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 

@@ -5,7 +5,8 @@
   "tier_hint": "B",
   "tier_reasons": [
     "11월 공식 발표를 반영하고 공식 문서와 상충하는 OCI 및 Azure 표현을 교정한다. Refs #281.",
-    "기존 IAM 문서의 404 참고 링크를 동일 SEC03-BP04 주제의 공식 Security Pillar 문서로 교체한다. Refs #300."
+    "기존 IAM 문서의 404 참고 링크를 동일 SEC03-BP04 주제의 공식 Security Pillar 문서로 교체한다. Refs #300.",
+    "11월 월간 원장의 AWS Lambda GPU, Azure 구독 간 백업, BigQuery 교차 클라우드 GA 후보를 공식 발표와 대조해 기존 문서에 반영한다."
   ],
   "target_path": "src/content/docs/ko/ai/rag-patterns.md",
   "changed_paths": [
@@ -17,7 +18,16 @@
     "src/content/docs/ja/storage/block-and-file.md",
     "src/content/docs/ko/security/iam.md",
     "src/content/docs/en/security/iam.md",
-    "src/content/docs/ja/security/iam.md"
+    "src/content/docs/ja/security/iam.md",
+    "src/content/docs/ko/compute/serverless.md",
+    "src/content/docs/en/compute/serverless.md",
+    "src/content/docs/ja/compute/serverless.md",
+    "src/content/docs/ko/storage/backup.md",
+    "src/content/docs/en/storage/backup.md",
+    "src/content/docs/ja/storage/backup.md",
+    "src/content/docs/ko/database/analytics.md",
+    "src/content/docs/en/database/analytics.md",
+    "src/content/docs/ja/database/analytics.md"
   ],
   "generated_by_llm": true,
   "writer": {
@@ -63,6 +73,30 @@
       "quote": "Continually monitor and remove unused identities and permissions",
       "checked_at": "2026-11-29T23:47:15Z",
       "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Lambda Managed Instances의 GPU 가속 Event Functions는 EC2 G 시리즈를 사용한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/",
+      "quote": "GPU-accelerated",
+      "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure VM은 동일 테넌트와 리전 내 다른 구독의 자격 증명 모음에 백업할 수 있으나 Confidential VM은 지원되지 않는다.",
+      "source_url": "https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas",
+      "quote": "Supported when the VM and Recovery Services vault are in the same tenant and same region",
+      "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "BigQuery 교차 클라우드 연결은 모든 BigQuery 리전에서 AWS, Azure, Salesforce Data 360 데이터 쿼리를 지원하며 GA다.",
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+      "quote": "cross-cloud connections",
+      "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
       "status": "verified"
     }
   ]

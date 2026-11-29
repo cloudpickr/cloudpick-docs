@@ -35,7 +35,7 @@ Beyond integrated services, each storage/DB service also has built-in backup cap
 
 **AWS Backup** — Supports the widest range of AWS services and allows cross-account backup to isolate backups in a dedicated security account. Backup Vault Lock also provides WORM (Write Once Read Many) functionality to prevent backup deletion.
 
-**Azure Backup** — A single Recovery Services Vault manages VMs, disks, files, and SQL in an integrated way. Combined with Azure Site Recovery, you can operate backup and DR under one system.
+**Azure Backup** — A single Recovery Services Vault manages VMs, disks, files, and SQL in an integrated way. Combined with Azure Site Recovery, you can operate backup and DR under one system. Azure VMs can also be backed up to a Recovery Services vault in another subscription within the same tenant and region (GA). Confidential VMs are excluded from cross-subscription backup. [Support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas)
 
 **Google Cloud Backup and DR** — Define backup plans in the management console and restore to the original or a different location during recovery.
 

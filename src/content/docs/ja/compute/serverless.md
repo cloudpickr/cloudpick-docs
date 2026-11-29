@@ -69,7 +69,7 @@ VMとコンテナはサーバーの生成とデプロイを自動化しました
 
 ## 主な違い
 
-- **AWS Lambda** — AWSサービスとのイベントソース連携が豊富です。API Gateway、S3、DynamoDB Streamsなど多様なトリガーをネイティブにサポートします。
+- **AWS Lambda** — AWSサービスとのイベントソース連携が豊富です。API Gateway、S3、DynamoDB Streamsなど多様なトリガーをネイティブにサポートします。 Lambda Managed InstancesではEC2 GシリーズによるGPUアクセラレーション対応Event Functionsも利用でき、両方が提供される商用リージョンで利用可能です。[AWS発表](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/)
 - **Google Cloud Cloud Run** — 既存のコンテナイメージを修正なしにそのままデプロイできるため、移行経路がシンプルです。
 - **Azure Functions** — Durable Functionsにより長時間の状態保持ワークフローまでサーバーレスで処理できます。
 - **OCI Functions** — Fn Project(オープンソース)ベースでDockerコンテナをそのまま関数として実行できるため、ベンダーロックインが低いです。

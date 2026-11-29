@@ -68,7 +68,7 @@ A block storage volume is bound to the availability zone (AZ) where it was creat
 | AWS | EBS is bound to a single AZ | Restore to a different AZ from a snapshot |
 | Azure | Managed Disk is bound to a single zone | ZRS (Zone-Redundant Storage) synchronously replicates across 3 AZs |
 | Google Cloud | Persistent Disk is bound to a single zone | Regional Persistent Disk synchronously replicates across 2 zones |
-| OCI | Block Volume is bound to a single AD | Block Volume replication (cross-AD) synchronously replicates to another AD |
+| OCI | Block Volume is bound to a single AD | Block Volume replication (cross-AD) asynchronously replicates to another AD in a multi-AD region |
 
 If multi-AZ high availability is required, use snapshot-based recovery or the vendor's replication options.
 
@@ -178,4 +178,5 @@ For details on backup frequency design, the 3-2-1 rule, ransomware preparedness,
 ### OCI
 
 - [OCI Block Volumes documentation](https://docs.oracle.com/en-us/iaas/Content/Block/home.htm)
+- [OCI Block Volume Replication](https://docs.oracle.com/iaas/Content/Block/Concepts/volumereplication.htm)
 - [OCI File Storage documentation](https://docs.oracle.com/en-us/iaas/Content/File/home.htm)

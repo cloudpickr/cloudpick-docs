@@ -99,7 +99,7 @@ graph LR
 
 | ベンダー | ハイブリッド対応方式 | 参考 |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25(RRFアルゴリズム) | [Hybrid Search](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) |
+| AWS | OpenSearch Vector + BM25またはS3 Vectorsハイブリッド検索(RRF) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/) |
 | Azure | Azure AI Searchハイブリッドクエリ | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
 | Google Cloud | Vertex AI Search(自動ハイブリッド) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
 | OCI | OCI AI Vector SearchでSQLにより組み合わせ | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |
@@ -117,7 +117,7 @@ graph LR
 | ベンダー | 文書レベルのアクセス制御 | 参考 |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval(事前フィルタ + リアルタイム検証)、メタデータフィルタリング | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — Entra ベースのACL/RBACインデックス(プレビュー)と文字列ベースの security trimming フィルタ(GA) | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Azure | Azure AI Search — ADLS Gen2 ACL・コンテナーRBACとBlobコンテナーRBACのインデックスおよびクエリ権限フィルター(GA)。文字列ベースのsecurity trimmingにも対応。Purviewの機密ラベル適用はプレビュー | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
 | Google Cloud | Gemini Enterprise — データソースの `acl_info` を認証プリンシパルと照合しクエリ時にアクセス検査 | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
 | OCI | Generative AI Agents RAG — DB層でアクセスを強制(mTLS・DB認証がデフォルト)、検索した根拠がモデルに届く前にポリシーを適用 | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 

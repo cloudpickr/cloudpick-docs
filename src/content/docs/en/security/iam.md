@@ -160,7 +160,7 @@ If you don't unify the IdP in a multi-cloud environment, problems arise: fragmen
 - [IAM Identity Center Documentation](https://docs.aws.amazon.com/ko_kr/singlesignon/)
 - [IAM Access Analyzer](https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/what-is-access-analyzer.html)
 - [IAM Best Practices](https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/best-practices.html)
-- [Well-Architected — Continuous Reduction of Permissions](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_permissions_continuous_reduction.html)
+- [Well-Architected — Continuous Reduction of Permissions](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_continuous_reduction.html)
 
 ### Azure
 

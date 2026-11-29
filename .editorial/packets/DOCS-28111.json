@@ -4,7 +4,8 @@
   "policy_action": "update",
   "tier_hint": "B",
   "tier_reasons": [
-    "11월 공식 발표를 반영하고 공식 문서와 상충하는 OCI 및 Azure 표현을 교정한다. Refs #281."
+    "11월 공식 발표를 반영하고 공식 문서와 상충하는 OCI 및 Azure 표현을 교정한다. Refs #281.",
+    "기존 IAM 문서의 404 참고 링크를 동일 SEC03-BP04 주제의 공식 Security Pillar 문서로 교체한다. Refs #300."
   ],
   "target_path": "src/content/docs/ko/ai/rag-patterns.md",
   "changed_paths": [
@@ -13,7 +14,10 @@
     "src/content/docs/ja/ai/rag-patterns.md",
     "src/content/docs/ko/storage/block-and-file.md",
     "src/content/docs/en/storage/block-and-file.md",
-    "src/content/docs/ja/storage/block-and-file.md"
+    "src/content/docs/ja/storage/block-and-file.md",
+    "src/content/docs/ko/security/iam.md",
+    "src/content/docs/en/security/iam.md",
+    "src/content/docs/ja/security/iam.md"
   ],
   "generated_by_llm": true,
   "writer": {
@@ -51,6 +55,14 @@
       "quote": "fuses the two with Reciprocal Rank Fusion (RRF)",
       "checked_at": "2026-11-29T23:41:22Z",
       "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Security Pillar의 SEC03-BP04는 사용하지 않는 권한을 지속적으로 줄이도록 권고한다.",
+      "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_continuous_reduction.html",
+      "quote": "Continually monitor and remove unused identities and permissions",
+      "checked_at": "2026-11-29T23:47:15Z",
+      "volatile": false,
       "status": "verified"
     }
   ]

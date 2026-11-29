@@ -160,7 +160,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 - [IAM Identity Center ドキュメント](https://docs.aws.amazon.com/ko_kr/singlesignon/)
 - [IAM Access Analyzer](https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/what-is-access-analyzer.html)
 - [IAM ベストプラクティス](https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/best-practices.html)
-- [Well-Architected — 権限の継続的縮小](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_permissions_continuous_reduction.html)
+- [Well-Architected — 権限の継続的縮小](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_continuous_reduction.html)
 
 ### Azure
 

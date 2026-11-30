@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-30601",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "Grok 독립 리뷰 후 공식 출처로 확인한 Azure 인증과 OCI 리전 조건을 보완한다. Refs #306."
+  ],
+  "target_path": "src/content/docs/ko/networking/api-gateway.md",
+  "changed_paths": [
+    "src/content/docs/ko/networking/api-gateway.md",
+    "src/content/docs/ko/storage/block-and-file.md",
+    "src/content/docs/en/networking/api-gateway.md",
+    "src/content/docs/en/storage/block-and-file.md",
+    "src/content/docs/ja/networking/api-gateway.md",
+    "src/content/docs/ja/storage/block-and-file.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Azure AI Gatewayの新リソースでキー認証を使う場合はAuthorization Bearerヘッダーを使用する。",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "Clients connecting to the runtime URL and authenticating by using keys",
+      "checked_at": "2026-11-30T16:35:42Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure AI Gatewayの移行先では新しいランタイムアクセスキーまたはEntra identityを使用する。",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "a new runtime access key or Entra identity",
+      "checked_at": "2026-11-30T16:35:42Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCIのCross-AD複製は複数ADを持つ商用リージョンで利用できる。",
+      "source_url": "https://docs.oracle.com/iaas/Content/Block/Concepts/volumereplication.htm",
+      "quote": "only supported in commercial regions with multiple availability domains",
+      "checked_at": "2026-11-30T16:35:42Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

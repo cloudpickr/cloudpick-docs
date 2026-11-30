@@ -1066,9 +1066,11 @@
       "axis": 1,
       "reason": "status-word: | Azure | Azure AI Search — Entra 기반 ACL/RBAC 인덱싱(프리뷰)과 문자열 기반 security trimming 필터(GA) | [Document-level access control](https://learn.mic…",
       "line": 120,
-      "status": "open",
-      "evidence": [],
-      "pr": null,
+      "status": "done",
+      "evidence": [
+        "https://learn.microsoft.com/azure/search/search-document-level-access-overview"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/302",
       "origin": "stale",
       "last_seen": "2026-11",
       "carried_from": "2026-10"
@@ -11128,9 +11130,11 @@
       "reason": "Amazon S3 Vectors now supports hybrid search combining vector and full text for more relevant search results (https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/",
       "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "status": "done",
+      "evidence": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/302"
     },
     {
       "id": "e3d8eb2af03d33a638314556",
@@ -16046,9 +16050,11 @@
       "reason": "AWS Lambda adds support for GPU instances on Lambda Managed Instances (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/",
       "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/302"
     },
     {
       "id": "b384c82a09a3ef416e00ba9e",
@@ -16541,9 +16547,11 @@
       "reason": "[Launched] Generally Available: Cross-subscription backup for Azure Virtual Machines in Azure Backup (https://azure.microsoft.com/updates?id=581048)",
       "source_url": "https://azure.microsoft.com/updates?id=581048",
       "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "status": "done",
+      "evidence": [
+        "https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/302"
     },
     {
       "id": "4c280dec35f47508f7d95047",

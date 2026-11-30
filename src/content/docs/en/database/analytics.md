@@ -73,7 +73,7 @@ Turning analysis results into something people can see requires a BI (Business I
 
 | Vendor | BI tool | Characteristics |
 | --- | --- | --- |
-| AWS | [Amazon Quick Sight](https://aws.amazon.com/quick/) | BI functionality under Amazon Quick (formerly QuickSight). AI-agent-based natural language querying, dashboards, analytics. Also accessible via the Quick Desktop app |
+| AWS | [AWS Quick Sight](https://aws.amazon.com/quick/) | BI functionality under AWS Quick (formerly QuickSight). AI-agent-based natural language querying, dashboards, analytics. Also accessible via the Quick Desktop app |
 | Azure | [Power BI](https://powerbi.microsoft.com/) | Widest user base, Excel-friendly, Copilot integration |
 | Google Cloud | [Looker / Looker Studio](https://cloud.google.com/looker) | LookML-based semantic layer; Looker Studio is free |
 | OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) | Oracle-native, self-service visualization |
@@ -112,8 +112,8 @@ Why BI tools matter:
 ### AWS
 
 - [Amazon Redshift documentation](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html)
-- [Amazon Quick documentation](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
-- [Amazon Quick Desktop download](https://aws.amazon.com/quick/download/)
+- [AWS Quick documentation](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
+- [AWS Quick Desktop download](https://aws.amazon.com/quick/download/)
 
 ### Azure
 

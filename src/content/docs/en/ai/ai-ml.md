@@ -153,7 +153,7 @@ The 7-stage end-to-end AI System Life Cycle, 4-Tier adoption matrix with control
 | --- | --- | --- |
 | Contact center | Amazon Connect, Azure Contact Center, Google CCAI | Copilot → autonomous agent transition |
 | Document processing | Textract, Document Intelligence, Document AI | Combined with LLM/multimodal reasoning |
-| BI | Amazon Quick, Copilot in Power BI, Gemini in Looker | Agentic analytics, dashboard agents |
+| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | Agentic analytics, dashboard agents |
 | Healthcare | Amazon Connect Health, Azure Health Bot | HIPAA-compliant agents |
 
 ### Physical AI (Connecting to the Physical World)

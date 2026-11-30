@@ -27,7 +27,7 @@ AI가 처음이라면 [AI 시작하기](../../ai/getting-started/)와 [프롬프
 
 | 유형 | 대상 | 예시 | 특징 |
 | --- | --- | --- | --- |
-| **Desktop Agent** (업무) | 전 직원 | Claude Cowork, Amazon Quick, ChatGPT Work, M365 Copilot, Gemini | 로컬 파일·앱 접근, Computer Use, MCP 커넥터 |
+| **Desktop Agent** (업무) | 전 직원 | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | 로컬 파일·앱 접근, Computer Use, MCP 커넥터 |
 | **Coding Agent** (개발) | 엔지니어링 | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | 터미널/IDE/Git, 코드 생성·수정·테스트·PR |
 | **자율 운영 에이전트** | DevOps/보안/FinOps | AWS DevOps/Security/FinOps Agent, Security Copilot, Google SecOps Agents | 수 시간–수 일 자율 실행, 사람 상시 감독 없음 |
 
@@ -248,4 +248,4 @@ Claude Code는 100만(1M) 토큰 컨텍스트를 지원합니다(2026년 3월 GA
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
 - [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://github.com/google-a2a/A2A)
 - [Kiro](https://kiro.dev/) · [Claude Code](https://github.com/anthropics/claude-code) · [Codex](https://openai.com/codex/)
-- 프로액티브 에이전트: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home·Code·Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [Amazon Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)
+- 프로액티브 에이전트: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home·Code·Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)

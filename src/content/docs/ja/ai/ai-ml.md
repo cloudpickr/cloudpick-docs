@@ -159,7 +159,7 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 | --- | --- | --- |
 | コンタクトセンター | Amazon Connect, Azure Contact Center, Google CCAI | コパイロット → 自律エージェントへの転換 |
 | 文書処理 | Textract, Document Intelligence, Document AI | LLM/マルチモーダル推論の結合 |
-| BI | Amazon Quick, Copilot in Power BI, Gemini in Looker | エージェンティック分析、ダッシュボードエージェント |
+| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | エージェンティック分析、ダッシュボードエージェント |
 | ヘルスケア | Amazon Connect Health, Azure Health Bot | HIPAAエージェント |
 
 ### Physical AI (物理世界との接続)

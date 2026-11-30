@@ -31,6 +31,7 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | ALB (Application Load Balancer) | 경로/호스트 기반 라우팅, WebSocket, gRPC |
+| AWS | ELB for Envoy | 관리형 Envoy 프록시. 사용자 구성·제어 플레인 지원, 고객 VPC에서 실행 |
 | Azure | Application Gateway | WAF 통합 가능 |
 | Google Cloud | External HTTP(S) Load Balancer | 글로벌 (단일 IP로 전 세계 서빙) |
 | OCI | OCI Load Balancer | L7. 경로/호스트 기반 라우팅, SSL 종료 |
@@ -176,6 +177,7 @@ flowchart TD
 
 ### AWS
 
+- [ELB for Envoy 문서](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/what-is.html)
 - [Elastic Load Balancing 문서](https://docs.aws.amazon.com/ko_kr/elasticloadbalancing/)
 - [AWS Global Accelerator 문서](https://docs.aws.amazon.com/ko_kr/global-accelerator/)
 

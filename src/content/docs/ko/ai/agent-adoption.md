@@ -52,7 +52,7 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 | 기존 생태계 | Desktop Agent | Coding Agent | 자율 운영 에이전트 |
 | --- | --- | --- | --- |
 | **Microsoft 365 중심** | Microsoft 365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS 중심** | Amazon Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
+| **AWS 중심** | AWS Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
 | **멀티클라우드/중립** | Claude Desktop 또는 ChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | 벤더 조합 |
 | **Google Workspace 중심** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 

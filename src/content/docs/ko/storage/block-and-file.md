@@ -68,7 +68,7 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 | AWS | EBS는 단일 AZ에 종속 | 스냅샷으로 다른 AZ에 복원 |
 | Azure | Managed Disk는 단일 Zone에 종속 | ZRS(Zone-Redundant Storage) 옵션으로 3개 AZ에 동기 복제 |
 | Google Cloud | Persistent Disk는 단일 Zone에 종속 | Regional Persistent Disk로 2개 Zone에 동기 복제 |
-| OCI | Block Volume은 단일 AD에 종속 | Block Volume 복제(Cross-AD)로 다른 AD에 비동기 복제(다중 AD 리전) |
+| OCI | Block Volume은 단일 AD에 종속 | Block Volume 복제(Cross-AD)로 다른 AD에 비동기 복제(다중 AD 상용 리전) |
 
 멀티 AZ 고가용성이 필요한 경우, 스냅샷 기반 복구 또는 벤더별 복제 옵션을 활용해야 합니다.
 

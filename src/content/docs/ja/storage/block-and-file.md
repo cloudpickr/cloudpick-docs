@@ -68,7 +68,7 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 | AWS | EBSは単一AZに依存 | スナップショットで別のAZに復元 |
 | Azure | Managed Diskは単一Zoneに依存 | ZRS(Zone-Redundant Storage)オプションで3つのAZに同期複製 |
 | Google Cloud | Persistent Diskは単一Zoneに依存 | Regional Persistent Diskで2つのZoneに同期複製 |
-| OCI | Block Volumeは単一ADに依存 | Block Volume複製(Cross-AD)で別のADに非同期複製(複数ADのリージョン) |
+| OCI | Block Volumeは単一ADに依存 | Block Volume複製(Cross-AD)で別のADに非同期複製(複数ADの商用リージョン) |
 
 マルチAZの高可用性が必要な場合は、スナップショットベースの復旧またはベンダー別の複製オプションを活用する必要があります。
 

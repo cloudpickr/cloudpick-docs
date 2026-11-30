@@ -66,6 +66,8 @@ Purpose-built for vector search. Use for large-scale/high-performance needs.
 | Google Cloud | [Vertex AI Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview) | Google ScaNN algorithm, high performance |
 | OCI | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) | Built into Autonomous Database, SQL-based |
 
+S3 Vectors hybrid search requires an `ENHANCED` index. [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
+
 ### 2. Vector Extensions for Existing DBs
 
 Add vector capability to your current database. Start without extra infrastructure.

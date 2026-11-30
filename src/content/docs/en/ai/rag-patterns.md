@@ -99,7 +99,7 @@ Vector search is weak at exact string matching (product codes like `SKU-12345`, 
 
 | Vendor | Hybrid Approach | Reference |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25 or S3 Vectors hybrid search (RRF) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/) |
+| AWS | OpenSearch Vector + BM25 or S3 Vectors hybrid search (RRF, `ENHANCED` index) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Search hybrid query | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
 | Google Cloud | Vertex AI Search (auto hybrid) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
 | OCI | OCI AI Vector Search with SQL combination | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |

@@ -99,7 +99,7 @@ graph LR
 
 | 벤더 | 하이브리드 지원 방식 | 참고 |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25 (RRF 알고리즘) | [Hybrid Search](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) |
+| AWS | OpenSearch Vector + BM25 또는 S3 Vectors 하이브리드 검색(RRF) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/) |
 | Azure | Azure AI Search 하이브리드 쿼리 | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
 | Google Cloud | Vertex AI Search (자동 하이브리드) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
 | OCI | OCI AI Vector Search에서 SQL로 조합 | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |
@@ -117,7 +117,7 @@ graph LR
 | 벤더 | 문서 수준 접근 제어 방식 | 참고 |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval(사전 필터 + 실시간 검증), 메타데이터 필터링 | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — Entra 기반 ACL/RBAC 인덱싱(프리뷰)과 문자열 기반 security trimming 필터(GA) | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Azure | Azure AI Search — ADLS Gen2 ACL·컨테이너 RBAC 및 Blob 컨테이너 RBAC 인덱싱과 쿼리 권한 필터(GA, 데이터 평면 REST API `2026-10-01`); 문자열 기반 security trimming도 지원; Purview 민감도 레이블 적용은 프리뷰 | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
 | Google Cloud | Gemini Enterprise — 데이터 소스 `acl_info`를 인증 주체와 매칭하여 쿼리 시 접근 검사 | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
 | OCI | Generative AI Agents RAG — DB 계층에서 접근을 강제(mTLS·DB 인증 기본), 검색 근거가 모델에 닿기 전 정책 적용 | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 

@@ -58,7 +58,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 ### 통합 운영 루프
 
-발굴(제보) → 트래킹 이슈 기록 → 결정론적 공식 출처 대조 → 사람/에이전트의 근거 패킷 PR(ko 먼저) → `editorial-review` 게이트의 출처 독립 재검증 → ko/en/ja 대칭 린트 → (필요 시) 문서 기준 마커 승격. 모든 발굴은 월간 트래킹 이슈(`monthly-review.yml`)로 모읍니다.
+발굴(제보) → 트래킹 이슈 기록 → 결정론적 공식 출처 대조 → 사람/에이전트의 근거 패킷 PR(ko 먼저) → `editorial-review` 게이트의 출처 독립 재검증 → ko/en/ja 대칭 린트 → (필요 시) 문서 기준 마커 승격. 모든 발굴은 월간 트래킹 이슈(`monthly-review.yml`)로 모읍니다. 미매핑 후보 분류·독립 검토·완료 및 이월 절차는 [CONTRIBUTING.md의 월간 검토 안내](CONTRIBUTING.md#월간-새-소식과-미매핑-후보-검토)를 따릅니다.
 
 #### 자동화 현황 (어디까지 자동이고 어디부터 사람인가)
 

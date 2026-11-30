@@ -61,7 +61,7 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 
 **Azure API Management** — 개발자 포털, API 버전 관리, 정책 엔진이 내장된 풀 기능 플랫폼입니다. 단일 서비스에서 REST, WebSocket, GraphQL을 모두 처리합니다. 온프레미스 API와 클라우드 API를 하나의 게이트웨이로 통합할 수 있습니다. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 위한 게시·보안·거버넌스 기능을 제공합니다. v2 티어(Basic v2, Standard v2, Premium v2)가 모두 GA되어 유연한 가격/성능 선택이 가능합니다.
 
-Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다. 기존 리소스는 리소스 유형을 제자리에서 바꿀 수 없으므로 새 리소스를 만들고 애플리케이션의 런타임 URL과 액세스 키를 갱신해야 합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [공식 문서](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다. 기존 리소스는 리소스 유형을 제자리에서 바꿀 수 없으므로 새 리소스를 만들고 애플리케이션의 런타임 URL과 액세스 키를 갱신해야 합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
 **Google Cloud Apigee** — API를 제품으로 관리하는 엔터프라이즈 플랫폼입니다. 단일 서비스에서 모든 프로토콜을 처리하며, API 사용량 분석, 수익화(monetization), 파트너 관리 기능이 강점입니다. Gemini Code Assist 통합으로 자연어 기반 API 스펙 생성이 GA되었으며, API Hub를 통한 에이전트 등록·평가와 Git 기반 동기화를 지원합니다.
 

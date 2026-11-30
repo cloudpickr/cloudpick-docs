@@ -159,7 +159,7 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 | --- | --- | --- |
 | 컨택센터 | Amazon Connect, Azure Contact Center, Google CCAI | 코파일럿 → 자율 에이전트 전환 |
 | 문서 처리 | Textract, Document Intelligence, Document AI | LLM/멀티모달 추론 결합 |
-| BI | Amazon Quick, Copilot in Power BI, Gemini in Looker | 에이전틱 분석, 대시보드 에이전트 |
+| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | 에이전틱 분석, 대시보드 에이전트 |
 | 헬스케어 | Amazon Connect Health, Azure Health Bot | HIPAA 에이전트 |
 
 ### Physical AI (물리 세계 연결)

@@ -73,7 +73,7 @@ BigQuery Storage API `v1beta1`은 2027년 8월 31일 종료됩니다. 사용 중
 
 | 벤더 | BI 도구 | 특징 |
 | --- | --- | --- |
-| AWS | [Amazon Quick Sight](https://aws.amazon.com/quick/) | Amazon Quick 산하 BI 기능 (구 QuickSight). AI 에이전트 기반 자연어 질의, 대시보드, 분석. Quick Desktop 앱에서도 접근 가능 |
+| AWS | [AWS Quick Sight](https://aws.amazon.com/quick/) | AWS Quick 산하 BI 기능 (구 QuickSight). AI 에이전트 기반 자연어 질의, 대시보드, 분석. Quick Desktop 앱에서도 접근 가능 |
 | Azure | [Power BI](https://powerbi.microsoft.com/) | 가장 넓은 사용자 기반, Excel 친화적, Copilot 통합 |
 | Google Cloud | [Looker / Looker Studio](https://cloud.google.com/looker) | LookML 기반 시맨틱 레이어, Looker Studio는 무료 |
 | OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) | Oracle 네이티브, 셀프서비스 시각화 |
@@ -112,8 +112,8 @@ BI 도구가 중요한 이유:
 ### AWS
 
 - [Amazon Redshift 문서](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html)
-- [Amazon Quick 문서](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
-- [Amazon Quick Desktop 다운로드](https://aws.amazon.com/quick/download/)
+- [AWS Quick 문서](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
+- [AWS Quick Desktop 다운로드](https://aws.amazon.com/quick/download/)
 
 ### Azure
 

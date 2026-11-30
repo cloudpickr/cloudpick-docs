@@ -52,7 +52,7 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | 既存エコシステム | Desktop Agent | Coding Agent | 自律運用エージェント |
 | --- | --- | --- | --- |
 | **Microsoft 365中心** | Microsoft 365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS中心** | Amazon Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
+| **AWS中心** | AWS Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
 | **マルチクラウド/中立** | Claude DesktopまたはChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | ベンダー組み合わせ |
 | **Google Workspace中心** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 

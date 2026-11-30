@@ -82,7 +82,7 @@ Synchronizing data across regions is constrained by physics (the speed of light)
 
 | Trade-off | Description |
 | --- | --- |
-| **Strong consistency + multi-region writes** | Only Spanner supports this. Very high cost. Based on TrueTime (atomic clocks) |
+| **Strong consistency + multi-region writes** | Supported by Spanner and Aurora DSQL. Consider cross-region write latency and cost |
 | **Eventual consistency + multi-region writes** | DynamoDB Global Tables, Cosmos DB. Requires a conflict-resolution strategy |
 | **Strong consistency + single-region writes** | Aurora Global DB. Only reads are distributed. Simplest but has write latency |
 

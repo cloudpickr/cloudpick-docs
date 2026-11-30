@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-28112",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "PR #302 독립 리뷰 후속. Refs #281."
+  ],
+  "target_path": "src/content/docs/ko/ai/vector-store.md",
+  "changed_paths": [
+    "src/content/docs/ko/ai/vector-store.md",
+    "src/content/docs/ko/ai/rag-patterns.md",
+    "src/content/docs/ko/networking/api-gateway.md",
+    "src/content/docs/en/ai/vector-store.md",
+    "src/content/docs/en/ai/rag-patterns.md",
+    "src/content/docs/en/networking/api-gateway.md",
+    "src/content/docs/ja/ai/vector-store.md",
+    "src/content/docs/ja/ai/rag-patterns.md",
+    "src/content/docs/ja/networking/api-gateway.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "codex",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "S3 Vectors 하이브리드 검색은 ENHANCED 인덱스에서만 지원된다.",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html",
+      "quote": "Full-text and hybrid search are supported on",
+      "checked_at": "2026-11-30T00:15:34Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure AI Gateway 리소스 유형은 제자리에서 변경할 수 없다.",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "The resource type is part of the immutable Azure resource ID",
+      "checked_at": "2026-11-30T00:15:34Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "앱은 새 런타임 URL과 액세스 키를 사용해야 한다.",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "Applications need the new runtime URL and access key",
+      "checked_at": "2026-11-30T00:15:34Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "APIM의 다른 SKU는 영향을 받지 않는다.",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "there are no changes in other SKUs",
+      "checked_at": "2026-11-30T00:15:34Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

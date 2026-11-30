@@ -99,7 +99,7 @@ graph LR
 
 | 벤더 | 하이브리드 지원 방식 | 참고 |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25 또는 S3 Vectors 하이브리드 검색(RRF) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/) |
+| AWS | OpenSearch Vector + BM25 또는 S3 Vectors 하이브리드 검색(RRF, `ENHANCED` 인덱스) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Search 하이브리드 쿼리 | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
 | Google Cloud | Vertex AI Search (자동 하이브리드) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
 | OCI | OCI AI Vector Search에서 SQL로 조합 | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |

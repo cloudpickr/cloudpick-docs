@@ -99,7 +99,7 @@ graph LR
 
 | ベンダー | ハイブリッド対応方式 | 参考 |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25またはS3 Vectorsハイブリッド検索(RRF) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/) |
+| AWS | OpenSearch Vector + BM25またはS3 Vectorsハイブリッド検索(RRF、`ENHANCED` インデックス) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Searchハイブリッドクエリ | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
 | Google Cloud | Vertex AI Search(自動ハイブリッド) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
 | OCI | OCI AI Vector SearchでSQLにより組み合わせ | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |

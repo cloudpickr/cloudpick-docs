@@ -69,6 +69,8 @@ graph LR
 | Google Cloud | [Vertex AI Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview) | Google ScaNNアルゴリズムによる高性能 |
 | OCI | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) | Autonomous Database内蔵、SQLベース |
 
+S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必要です。 [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
+
 ### 2. 既存DBのベクトル拡張
 
 既に使用しているDBにベクトル機能を追加する方式です。別途インフラなしで始められます。

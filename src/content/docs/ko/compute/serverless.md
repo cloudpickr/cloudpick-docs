@@ -69,7 +69,7 @@ VM과 컨테이너는 서버 생성과 배포를 자동화했지만, 여전히 "
 
 ## 핵심 차이점
 
-- **AWS Lambda** — AWS 서비스와의 이벤트 소스 연동이 풍부합니다. API Gateway, S3, DynamoDB Streams 등 다양한 트리거를 네이티브로 지원합니다.
+- **AWS Lambda** — AWS 서비스와의 이벤트 소스 연동이 풍부합니다. API Gateway, S3, DynamoDB Streams 등 다양한 트리거를 네이티브로 지원합니다. Lambda Managed Instances에서는 EC2 G 시리즈 기반 GPU 가속 Event Functions도 지원하며, 해당 인스턴스와 서비스가 모두 제공되는 상용 리전에서 이용할 수 있습니다. [AWS 발표](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) 유휴 버전의 실행 환경을 0개까지 줄이려면 `MinExecutionEnvironments`를 0으로 설정합니다. [공식 문서](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — 기존 컨테이너 이미지를 수정 없이 그대로 배포할 수 있어 마이그레이션 경로가 단순합니다.
 - **Azure Functions** — Durable Functions로 장시간 상태 유지 워크플로우까지 서버리스로 처리할 수 있습니다.
 - **OCI Functions** — Fn Project(오픈소스) 기반으로 Docker 컨테이너를 그대로 함수로 실행할 수 있어, 벤더 종속이 낮습니다.

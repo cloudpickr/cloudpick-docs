@@ -99,7 +99,7 @@ Vector search is weak at exact string matching (product codes like `SKU-12345`, 
 
 | Vendor | Hybrid Approach | Reference |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25 (RRF algorithm) | [Hybrid Search](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) |
+| AWS | OpenSearch Vector + BM25 or S3 Vectors hybrid search (RRF, `ENHANCED` index) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Search hybrid query | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
 | Google Cloud | Vertex AI Search (auto hybrid) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
 | OCI | OCI AI Vector Search with SQL combination | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |
@@ -117,7 +117,7 @@ The pattern that vendor official guides commonly present has three steps.
 | Vendor | Document-level access control | Reference |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval (pre-retrieval filter + real-time verification), metadata filtering | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — Entra-based ACL/RBAC indexing (preview) and a string-based security-trimming filter (GA) | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Azure | Azure AI Search — ADLS Gen2 ACL and container RBAC and Blob container RBAC indexing with query permission filtering (GA with data plane REST API `2026-10-01`); string-based security trimming is also supported; Purview sensitivity label enforcement is preview | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
 | Google Cloud | Gemini Enterprise — matches data-source `acl_info` against the authenticated principal for query-time access checks | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
 | OCI | Generative AI Agents RAG — access enforced at the database layer (mTLS and DB authentication by default), policy applied before retrieved evidence reaches the model | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 

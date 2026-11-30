@@ -35,7 +35,7 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 **AWS Backup** — 가장 많은 AWS 서비스를 지원하며, 크로스 계정 백업으로 보안 계정에 백업을 격리할 수 있습니다. Backup Vault Lock으로 백업 삭제를 방지하는 WORM(Write Once Read Many) 기능도 제공합니다.
 
-**Azure Backup** — Recovery Services Vault 하나로 VM, 디스크, 파일, SQL을 통합 관리합니다. Azure Site Recovery와 연동하면 백업과 DR을 하나의 체계로 운영할 수 있습니다.
+**Azure Backup** — Recovery Services Vault 하나로 VM, 디스크, 파일, SQL을 통합 관리합니다. Azure Site Recovery와 연동하면 백업과 DR을 하나의 체계로 운영할 수 있습니다. Azure VM은 같은 테넌트와 리전의 다른 구독에 있는 Recovery Services Vault에도 백업할 수 있습니다(GA). Confidential VM은 이 구독 간 백업에서 제외됩니다. [지원 범위](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 기존 백업 데이터는 자격 증명 모음 간에 이동할 수 없습니다. [공식 문서](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 
 **Google Cloud Backup and DR** — 관리 콘솔에서 백업 계획을 정의하고, 복구 시 원본 또는 다른 위치로 복원할 수 있습니다.
 

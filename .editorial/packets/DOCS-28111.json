@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-28111",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "11월 공식 발표를 반영하고 공식 문서와 상충하는 OCI 및 Azure 표현을 교정한다. Refs #281.",
+    "기존 IAM 문서의 404 참고 링크를 동일 SEC03-BP04 주제의 공식 Security Pillar 문서로 교체한다. Refs #300.",
+    "11월 월간 원장의 AWS Lambda GPU, Azure 구독 간 백업, BigQuery 교차 클라우드 GA 후보를 공식 발표와 대조해 기존 문서에 반영한다."
+  ],
+  "target_path": "src/content/docs/ko/ai/rag-patterns.md",
+  "changed_paths": [
+    "src/content/docs/ko/ai/rag-patterns.md",
+    "src/content/docs/en/ai/rag-patterns.md",
+    "src/content/docs/ja/ai/rag-patterns.md",
+    "src/content/docs/ko/storage/block-and-file.md",
+    "src/content/docs/en/storage/block-and-file.md",
+    "src/content/docs/ja/storage/block-and-file.md",
+    "src/content/docs/ko/security/iam.md",
+    "src/content/docs/en/security/iam.md",
+    "src/content/docs/ja/security/iam.md",
+    "src/content/docs/ko/compute/serverless.md",
+    "src/content/docs/en/compute/serverless.md",
+    "src/content/docs/ja/compute/serverless.md",
+    "src/content/docs/ko/storage/backup.md",
+    "src/content/docs/en/storage/backup.md",
+    "src/content/docs/ja/storage/backup.md",
+    "src/content/docs/ko/database/analytics.md",
+    "src/content/docs/en/database/analytics.md",
+    "src/content/docs/ja/database/analytics.md",
+    "src/content/docs/ko/networking/api-gateway.md",
+    "src/content/docs/en/networking/api-gateway.md",
+    "src/content/docs/ja/networking/api-gateway.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "codex",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "OCI Block Volume의 Cross-AD 복제는 비동기다.",
+      "source_url": "https://docs.oracle.com/iaas/Content/Block/Concepts/volumereplication.htm",
+      "quote": "automatic asynchronous replication of block volumes",
+      "checked_at": "2026-11-29T23:41:22Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Cross-AD 복제는 다중 AD 상용 리전에서 지원된다.",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/changes/8be8a64b-6ee7-4bff-8495-ce740b39c995/index.htm",
+      "quote": "only supported for commercial regions containing multiple availability domains",
+      "checked_at": "2026-11-29T23:41:22Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure AI Search의 ADLS Gen2 ACL 및 컨테이너 RBAC와 Blob 컨테이너 RBAC 인덱싱 및 쿼리 권한 필터는 GA이며 Purview 민감도 레이블 적용은 프리뷰다.",
+      "source_url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+      "quote": "ADLS Gen2 ACL/RBAC, and standard Blob container RBAC are generally available",
+      "checked_at": "2026-11-29T23:41:22Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "S3 Vectors 하이브리드 검색은 벡터 검색과 BM25 전체 텍스트 검색을 RRF로 결합한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/",
+      "quote": "fuses the two with Reciprocal Rank Fusion (RRF)",
+      "checked_at": "2026-11-29T23:41:22Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Security Pillar의 SEC03-BP04는 사용하지 않는 권한을 지속적으로 줄이도록 권고한다.",
+      "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_continuous_reduction.html",
+      "quote": "Continually monitor and remove unused identities and permissions",
+      "checked_at": "2026-11-29T23:47:15Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Lambda Managed Instances의 GPU 가속 Event Functions는 EC2 G 시리즈를 사용한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/",
+      "quote": "GPU-accelerated",
+      "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure VM은 동일 테넌트와 리전 내 다른 구독의 자격 증명 모음에 백업할 수 있으나 Confidential VM은 지원되지 않는다.",
+      "source_url": "https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas",
+      "quote": "Supported when the VM and Recovery Services vault are in the same tenant and same region",
+      "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "BigQuery 교차 클라우드 연결은 모든 BigQuery 리전에서 AWS, Azure, Salesforce Data 360 데이터 쿼리를 지원하며 GA다.",
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+      "quote": "cross-cloud connections",
+      "checked_at": "2026-11-29T23:53:05Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "기존 Azure AI Gateway SKU 리소스는 2027년 1월 15일 전에 이전해야 한다.",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "Complete the migration before January 15, 2027.",
+      "checked_at": "2026-11-29T23:56:20Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "BigQuery Storage API v1beta1은 2027년 8월 31일에 종료된다.",
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+      "quote": "will be shut down on August 31, 2027",
+      "checked_at": "2026-11-29T23:56:20Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure AI Gateway는 별도 관리형 서비스로 GA다.",
+      "source_url": "https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-ai-gateway",
+      "quote": "AI Gateway is generally available.",
+      "checked_at": "2026-11-30T00:27:30Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure AI Gateway는 2026년 10월 14일부터 Microsoft.ApiManagement/aigateways로 전환한다.",
+      "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
+      "quote": "Starting October 14, 2026",
+      "checked_at": "2026-11-29T23:59:52Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google은 BigQuery Storage API v1beta1 클라이언트에 v1 이전을 권고한다.",
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+      "quote": "migrate your workloads from",
+      "checked_at": "2026-11-29T23:59:52Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "2026년 11월 20일부터는 2026년 3월 1일에서 8월 31일 사이에 사용 기록이 있는 프로젝트만 이 버전에 접근할 수 있습니다.",
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+      "quote": "restricted to projects that recorded active usage",
+      "checked_at": "2026-11-30T00:00:50Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure AI Search의 ADLS Gen2 ACL/RBAC와 표준 Blob 컨테이너 RBAC는 데이터 평면 REST API 2026-10-01에서 GA다.",
+      "source_url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+      "quote": "2026-10-01 data plane REST API",
+      "checked_at": "2026-11-30T00:05:58Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

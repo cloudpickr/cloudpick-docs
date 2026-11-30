@@ -69,7 +69,7 @@ These constraints are gradually easing (Provisioned Concurrency, extended execut
 
 ## Key differences
 
-- **AWS Lambda** — Rich event-source integration with AWS services. Natively supports diverse triggers such as API Gateway, S3, and DynamoDB Streams.
+- **AWS Lambda** — Rich event-source integration with AWS services. Natively supports diverse triggers such as API Gateway, S3, and DynamoDB Streams. Lambda Managed Instances also supports GPU-accelerated Event Functions on EC2 G-series instances in commercial regions where both are available. [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) Set `MinExecutionEnvironments` to 0 to let an idle version scale to zero. [Official documentation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — Existing container images can be deployed as-is without modification, simplifying the migration path.
 - **Azure Functions** — Durable Functions can handle even long-running, stateful workflows in a serverless manner.
 - **OCI Functions** — Based on Fn Project (open source), it can run Docker containers directly as functions, resulting in lower vendor lock-in.

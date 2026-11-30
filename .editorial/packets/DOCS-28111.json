@@ -120,9 +120,9 @@
     },
     {
       "claim": "Azure AI Gateway는 별도 관리형 서비스로 GA다.",
-      "source_url": "https://azure.microsoft.com/updates?id=580080",
-      "quote": "is now generally available",
-      "checked_at": "2026-11-29T23:59:52Z",
+      "source_url": "https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-ai-gateway",
+      "quote": "AI Gateway is generally available.",
+      "checked_at": "2026-11-30T00:27:30Z",
       "volatile": true,
       "status": "verified"
     },

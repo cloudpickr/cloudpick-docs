@@ -117,7 +117,7 @@ graph LR
 | ベンダー | 文書レベルのアクセス制御 | 参考 |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval(事前フィルタ + リアルタイム検証)、メタデータフィルタリング | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — ADLS Gen2 ACL・コンテナーRBACとBlobコンテナーRBACのインデックスおよびクエリ権限フィルター(GA)。文字列ベースのsecurity trimmingにも対応。Purviewの機密ラベル適用はプレビュー | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Azure | Azure AI Search — ADLS Gen2 ACL・コンテナーRBACとBlobコンテナーRBACのインデックスおよびクエリ権限フィルター(GA、データプレーン REST API `2026-10-01`)。文字列ベースのsecurity trimmingにも対応。Purviewの機密ラベル適用はプレビュー | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
 | Google Cloud | Gemini Enterprise — データソースの `acl_info` を認証プリンシパルと照合しクエリ時にアクセス検査 | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
 | OCI | Generative AI Agents RAG — DB層でアクセスを強制(mTLS・DB認証がデフォルト)、検索した根拠がモデルに届く前にポリシーを適用 | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 

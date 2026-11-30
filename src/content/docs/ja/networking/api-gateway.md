@@ -50,7 +50,7 @@ API Gateway自体は認証ロジックを処理せず、外部の認証サービ
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Lambdaとネイティブ統合。サーバーレスAPI構成に最適 |
 | AWS | AppSync | GraphQL専用。リアルタイムサブスクリプション対応 |
-| Azure | API Management (APIM) | 開発者ポータル内蔵。マルチクラウド/ハイブリッドAPI統合。 |
+| Azure | API Management (APIM) | 開発者ポータル内蔵。マルチクラウド/ハイブリッドAPI統合。 別サービスの Azure AI Gateway（GA）はAIモデルとMCPツールを管理します。 |
 | Google Cloud | Apigee | エンタープライズAPI管理プラットフォーム。分析/収益化機能 |
 | Google Cloud | API Gateway | 軽量。Cloud Functions/Cloud Run連携に適合 |
 | OCI | OCI API Gateway | OCI Functions連携。認証、レート制限、リクエスト変換に対応 |

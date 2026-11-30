@@ -50,7 +50,7 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Native integration with Lambda. Ideal for serverless API composition |
 | AWS | AppSync | GraphQL-only. Supports real-time subscriptions |
-| Azure | API Management (APIM) | Built-in developer portal. Unifies multicloud/hybrid APIs. |
+| Azure | API Management (APIM) | Built-in developer portal. Unifies multicloud/hybrid APIs. The separate Azure AI Gateway service (GA) governs AI models and MCP tools. |
 | Google Cloud | Apigee | Enterprise API management platform. Analytics/monetization features |
 | Google Cloud | API Gateway | Lightweight. Good fit for Cloud Functions/Cloud Run integration |
 | OCI | OCI API Gateway | OCI Functions integration. Supports authentication, rate limiting, request transformation |

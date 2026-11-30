@@ -117,7 +117,7 @@ The pattern that vendor official guides commonly present has three steps.
 | Vendor | Document-level access control | Reference |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval (pre-retrieval filter + real-time verification), metadata filtering | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — ADLS Gen2 ACL and container RBAC and Blob container RBAC indexing with query permission filtering (GA); string-based security trimming is also supported; Purview sensitivity label enforcement is preview | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Azure | Azure AI Search — ADLS Gen2 ACL and container RBAC and Blob container RBAC indexing with query permission filtering (GA with data plane REST API `2026-10-01`); string-based security trimming is also supported; Purview sensitivity label enforcement is preview | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
 | Google Cloud | Gemini Enterprise — matches data-source `acl_info` against the authenticated principal for query-time access checks | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
 | OCI | Generative AI Agents RAG — access enforced at the database layer (mTLS and DB authentication by default), policy applied before retrieved evidence reaches the model | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 

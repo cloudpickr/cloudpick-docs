@@ -35,7 +35,7 @@ description: "統合バックアップサービス、RPO/RTOのトレードオ�
 
 **AWS Backup** — 最も多くのAWSサービスをサポートしており、クロスアカウントバックアップによってセキュリティアカウントにバックアップを隔離できます。Backup Vault Lockでバックアップの削除を防ぐWORM(Write Once Read Many)機能も提供します。
 
-**Azure Backup** — 1つのRecovery Services VaultでVM、ディスク、ファイル、SQLを統合管理します。Azure Site Recoveryと連携すれば、バックアップとDRを1つの体系で運用できます。 Azure VMは同じテナントとリージョン内の別サブスクリプションにあるRecovery Services Vaultにもバックアップできます(GA)。Confidential VMはこのサブスクリプション間バックアップの対象外です。[サポート範囲](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas)
+**Azure Backup** — 1つのRecovery Services VaultでVM、ディスク、ファイル、SQLを統合管理します。Azure Site Recoveryと連携すれば、バックアップとDRを1つの体系で運用できます。 Azure VMは同じテナントとリージョン内の別サブスクリプションにあるRecovery Services Vaultにもバックアップできます(GA)。Confidential VMはこのサブスクリプション間バックアップの対象外です。[サポート範囲](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 既存のバックアップデータはコンテナー間で移動できません。 [公式文書](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 
 **Google Cloud Backup and DR** — 管理コンソールでバックアップ計画を定義し、復旧時に元の場所または別の場所へ復元できます。
 

@@ -16,7 +16,13 @@
     "src/content/docs/en/networking/api-gateway.md",
     "src/content/docs/ja/ai/vector-store.md",
     "src/content/docs/ja/ai/rag-patterns.md",
-    "src/content/docs/ja/networking/api-gateway.md"
+    "src/content/docs/ja/networking/api-gateway.md",
+    "src/content/docs/ko/compute/serverless.md",
+    "src/content/docs/ko/storage/backup.md",
+    "src/content/docs/en/compute/serverless.md",
+    "src/content/docs/en/storage/backup.md",
+    "src/content/docs/ja/compute/serverless.md",
+    "src/content/docs/ja/storage/backup.md"
   ],
   "generated_by_llm": true,
   "writer": {
@@ -53,6 +59,22 @@
       "source_url": "https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource",
       "quote": "there are no changes in other SKUs",
       "checked_at": "2026-11-30T00:15:34Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "GPU Lambda Managed Instances의 유휴 버전은 MinExecutionEnvironments를 0으로 설정하면 스케일 투 제로가 가능하다.",
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html",
+      "quote": "to let an idle version scale to zero",
+      "checked_at": "2026-11-30T00:26:19Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "기존 Azure Backup 데이터는 자격 증명 모음 간 이동할 수 없다.",
+      "source_url": "https://learn.microsoft.com/azure/backup/backup-support-matrix",
+      "quote": "Moving backed-up data between vaults",
+      "checked_at": "2026-11-30T00:26:19Z",
       "volatile": true,
       "status": "verified"
     }

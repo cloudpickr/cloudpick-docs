@@ -30432,6 +30432,457 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "d6c0390b4a5e47cef2d5afe5",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "AWS Interconnect - last mile is now generally available with AT&T (https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bd671bb63f1afc5e83aaedd7",
+      "path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+      "axis": 2,
+      "reason": "AWS Interconnect - last mile is now generally available with AT&T (https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c39d4718a184968602ca5597",
+      "path": "src/content/docs/ko/networking/multicloud-networking.md",
+      "axis": 2,
+      "reason": "AWS Interconnect - last mile is now generally available with AT&T (https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7800c740512d3b87df315e3f",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Amazon EBS now supports multi-Availability Zone volumes (https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2de8f8a472a0d49fcde8dfdd",
+      "path": "src/content/docs/ko/ai/prompt-engineering.md",
+      "axis": 2,
+      "reason": "AWS Elastic Disaster Recovery now supports Amazon EBS multi-AZ volumes (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d27a9443dd58369399a4a1e1",
+      "path": "src/content/docs/ko/about-cloud/pricing-model.md",
+      "axis": 2,
+      "reason": "Reintroducing AWS Amplify for web apps that go live in under a minute (https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0bc47bfc4e6e86aec8513cdf",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Cloud Run (https://docs.cloud.google.com/release-notes#November_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7be39588208202cd6b243c8b",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Cloud Run functions (https://docs.cloud.google.com/release-notes#November_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f5681c3b583eba0c8e4e5b6c",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "83384f189d5779acf4e68604",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "fe7643c2b6e506244176d8cf",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8192664f7f75595686cc4924",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a6558a870ddf48af3212c511",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a86a4d610fa16b93556ab983",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e9e4fe95d2d105f1406134fd",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "87e3dbfd9478d06f60f445ca",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e5075eaa012e739fc13786ae",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5a370cf63fd3b8bf3d185da9",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d98e7b84d28c005f3b5df010",
+      "path": "src/content/docs/ko/database/analytics.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (https://azure.microsoft.com/updates?id=582067)",
+      "source_url": "https://azure.microsoft.com/updates?id=582067",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "befb7a7b453d4d12ea28018f",
+      "path": "src/content/docs/ko/database/cache.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (https://azure.microsoft.com/updates?id=582067)",
+      "source_url": "https://azure.microsoft.com/updates?id=582067",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "806e6e0a3d6e156b6f22d092",
+      "path": "src/content/docs/ko/database/data-pipeline.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (https://azure.microsoft.com/updates?id=582067)",
+      "source_url": "https://azure.microsoft.com/updates?id=582067",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "833e74509656fe0398800ee2",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: IPv6 support for Azure Storage (https://azure.microsoft.com/updates?id=582247)",
+      "source_url": "https://azure.microsoft.com/updates?id=582247",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1bfbb46a85dc9ebb9a953638",
+      "path": "src/content/docs/ko/storage/block-and-file.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: IPv6 support for Azure Storage (https://azure.microsoft.com/updates?id=582247)",
+      "source_url": "https://azure.microsoft.com/updates?id=582247",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8207b62d02edc416ad58d7ba",
+      "path": "src/content/docs/ko/storage/migration.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: IPv6 support for Azure Storage (https://azure.microsoft.com/updates?id=582247)",
+      "source_url": "https://azure.microsoft.com/updates?id=582247",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cbf5d16b9bf2371c75f75073",
+      "path": "src/content/docs/ko/storage/block-and-file.md",
+      "axis": 2,
+      "reason": "Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central (https://azure.microsoft.com/updates?id=582307)",
+      "source_url": "https://azure.microsoft.com/updates?id=582307",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "dd6ff75181c41b59a172ced0",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon OpenSearch Service optimized engine supports high-cardinality query and DSL (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-distributed-joins)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-distributed-joins",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7defacd86d747970b429a2a7",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon OpenSearch Service new engine now joins logs, traces, and metadata (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-distributed-joins)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-distributed-joins",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9463e4ea2028bddf86fa0c1d",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EBS announces Adaptive Volumes that charge for the storage you use, not the volume size you provision (https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1b12bd27cc080bfbfac0933c",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EBS adds TRIM support for all volume types to reduce snapshot storage costs (https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d45ed36a32642d19ee7b8104",
+      "path": null,
+      "axis": 3,
+      "reason": "AWS Transform now supports EBS Adaptive Volumes (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "352407412bc1265bd05adf5c",
+      "path": null,
+      "axis": 3,
+      "reason": "App Engine flexible environment PHP (https://docs.cloud.google.com/release-notes#November_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2c6aeee4ea1890a80e2107c9",
+      "path": null,
+      "axis": 3,
+      "reason": "App Engine standard environment PHP (https://docs.cloud.google.com/release-notes#November_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "47ab8c34b9bab834bc716070",
+      "path": null,
+      "axis": 3,
+      "reason": "Buildpacks (https://docs.cloud.google.com/release-notes#November_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c3f9ebbcfd73e2a5aecff20d",
+      "path": null,
+      "axis": 3,
+      "reason": "Filestore (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5132a5d2ca218d5cff16177f",
+      "path": null,
+      "axis": 3,
+      "reason": "AlloyDB for PostgreSQL (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b89dded8decf04eb0ece52b3",
+      "path": null,
+      "axis": 3,
+      "reason": "Cortex Framework (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f9b2539e9367daad1d839bdf",
+      "path": null,
+      "axis": 3,
+      "reason": "Document AI (https://docs.cloud.google.com/release-notes#November_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1b979a74158b97c919a41a7f",
+      "path": null,
+      "axis": 3,
+      "reason": "[In preview] Public Preview: PITR Immutability (https://azure.microsoft.com/updates?id=582185)",
+      "source_url": "https://azure.microsoft.com/updates?id=582185",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5115e9932248ca8adf15c2b1",
+      "path": null,
+      "axis": 3,
+      "reason": "[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale (https://azure.microsoft.com/updates?id=582195)",
+      "source_url": "https://azure.microsoft.com/updates?id=582195",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "55e4cfcd88ae08d0fab6274a",
+      "path": null,
+      "axis": 3,
+      "reason": "IPv6 Support in OC1 for Generative AI (https://docs.oracle.com/iaas/releasenotes/generative-ai/ipv6-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/ipv6-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "05f2d3661b0ff2d448225dd9",
+      "path": null,
+      "axis": 3,
+      "reason": "IPv6 Support (https://docs.oracle.com/iaas/releasenotes/oci/ipv6.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/oci/ipv6.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -30793,9 +31244,9 @@
       },
       "2026-11-21": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-05": {
         "aws": "complete",
@@ -30806,7 +31257,7 @@
       "2026-11-22": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-06": {
@@ -30828,7 +31279,7 @@
         "oci": "complete"
       },
       "2026-11-24": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -30900,6 +31351,18 @@
         "oci": "complete"
       },
       "2026-11-30": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-14": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-01": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -31251,9 +31714,9 @@
       },
       "2026-11-21": {
         "aws": "2026-11-28T07:56:00.417Z",
-        "gcp": "2026-11-22T06:56:58.485Z",
+        "gcp": "2026-12-01T16:11:28.735Z",
         "azure": "2026-11-30T08:32:48.870Z",
-        "oci": "2026-11-22T06:56:58.485Z"
+        "oci": "2026-12-01T16:11:28.735Z"
       },
       "2026-10-05": {
         "aws": "2026-11-22T06:56:58.485Z",
@@ -31264,7 +31727,7 @@
       "2026-11-22": {
         "aws": "2026-11-29T07:35:16.677Z",
         "gcp": "2026-11-23T07:46:39.940Z",
-        "azure": "2026-11-23T07:46:39.940Z",
+        "azure": "2026-12-01T16:11:28.735Z",
         "oci": "2026-11-23T07:46:39.940Z"
       },
       "2026-10-06": {
@@ -31286,7 +31749,7 @@
         "oci": "2026-11-24T09:59:24.931Z"
       },
       "2026-11-24": {
-        "aws": "2026-11-25T08:43:19.465Z",
+        "aws": "2026-12-01T16:11:28.735Z",
         "gcp": "2026-11-25T08:43:19.465Z",
         "azure": "2026-11-25T08:43:19.465Z",
         "oci": "2026-11-25T08:43:19.465Z"
@@ -31358,10 +31821,22 @@
         "oci": "2026-11-30T08:32:48.870Z"
       },
       "2026-11-30": {
-        "aws": "2026-11-30T08:32:48.870Z",
-        "gcp": "2026-11-30T08:32:48.870Z",
-        "azure": "2026-11-30T08:32:48.870Z",
-        "oci": "2026-11-30T08:32:48.870Z"
+        "aws": "2026-12-01T16:11:28.735Z",
+        "gcp": "2026-12-01T16:11:28.735Z",
+        "azure": "2026-12-01T16:11:28.735Z",
+        "oci": "2026-12-01T16:11:28.735Z"
+      },
+      "2026-10-14": {
+        "aws": "2026-12-01T16:11:28.735Z",
+        "gcp": "2026-12-01T16:11:28.735Z",
+        "azure": "2026-12-01T16:11:28.735Z",
+        "oci": "2026-12-01T16:11:28.735Z"
+      },
+      "2026-12-01": {
+        "aws": "2026-12-01T16:11:28.735Z",
+        "gcp": "2026-12-01T16:11:28.735Z",
+        "azure": "2026-12-01T16:11:28.735Z",
+        "oci": "2026-12-01T16:11:28.735Z"
       }
     }
   },

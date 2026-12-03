@@ -73,7 +73,7 @@ BigQuery Storage API `v1beta1` は2027年8月31日に終了します。利用中
 
 | ベンダー | BIツール | 特徴 |
 | --- | --- | --- |
-| AWS | [Amazon Quick Sight](https://aws.amazon.com/quick/) | Amazon Quick傘下のBI機能(旧QuickSight)。AIエージェントベースの自然言語クエリ、ダッシュボード、分析。Quick Desktopアプリからもアクセス可能 |
+| AWS | [AWS Quick Sight](https://aws.amazon.com/quick/) | AWS Quick傘下のBI機能(旧QuickSight)。AIエージェントベースの自然言語クエリ、ダッシュボード、分析。Quick Desktopアプリからもアクセス可能 |
 | Azure | [Power BI](https://powerbi.microsoft.com/) | 最も広いユーザー基盤、Excelフレンドリー、Copilot統合 |
 | Google Cloud | [Looker / Looker Studio](https://cloud.google.com/looker) | LookMLベースのセマンティックレイヤー、Looker Studioは無料 |
 | OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) | Oracleネイティブ、セルフサービス可視化 |
@@ -112,8 +112,8 @@ BIツールが重要な理由:
 ### AWS
 
 - [Amazon Redshift ドキュメント](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html)
-- [Amazon Quick ドキュメント](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
-- [Amazon Quick Desktop ダウンロード](https://aws.amazon.com/quick/download/)
+- [AWS Quick ドキュメント](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
+- [AWS Quick Desktop ダウンロード](https://aws.amazon.com/quick/download/)
 
 ### Azure
 

@@ -52,7 +52,7 @@ If internal teams cannot resolve complex legacy integrations on their own during
 | Existing Ecosystem | Desktop Agent | Coding Agent | Autonomous Ops Agent |
 | --- | --- | --- | --- |
 | **Microsoft 365** | M365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS-centric** | Amazon Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
+| **AWS-centric** | AWS Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
 | **Multi-cloud / Neutral** | Claude Desktop or ChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | Vendor combination |
 | **Google Workspace** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 

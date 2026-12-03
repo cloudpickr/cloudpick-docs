@@ -31,6 +31,7 @@ DSR (Direct Server Return), which was used on-premises to avoid LB bandwidth bot
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | ALB (Application Load Balancer) | Path/host-based routing, WebSocket, gRPC |
+| AWS | ELB for Envoy | Managed Envoy proxies with customer configuration and control plane support, running in the customer VPC |
 | Azure | Application Gateway | WAF integration available |
 | Google Cloud | External HTTP(S) Load Balancer | Global (serves the whole world from a single IP) |
 | OCI | OCI Load Balancer | L7. Path/host-based routing, SSL termination |
@@ -176,6 +177,7 @@ Global traffic distribution can be implemented not only through an LB but also v
 
 ### AWS
 
+- [ELB for Envoy documentation](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/what-is.html)
 - [Elastic Load Balancing Documentation](https://docs.aws.amazon.com/ko_kr/elasticloadbalancing/)
 - [AWS Global Accelerator Documentation](https://docs.aws.amazon.com/ko_kr/global-accelerator/)
 

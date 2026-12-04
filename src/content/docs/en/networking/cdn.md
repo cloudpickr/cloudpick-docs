@@ -134,6 +134,10 @@ For cases where content protection is critical, such as paid video streaming, co
 As of the Azure update on October 29, 2026 (id 578681), rules 500100 (anomalously high client request rates) and 500110 (addresses that Microsoft Threat Intelligence classifies as bots) in the HTTP DDoS ruleset (`Microsoft_HTTPDDoSRuleSet_1.0`) for Azure Front Door Premium WAF are generally available. Country and region rules 500310 and 500320 are in preview. The ruleset applies to Front Door Premium, and the default action is Log. This item was reviewed on November 1, 2026.
 :::
 
+:::note
+Azure Front Door supports hybrid post-quantum TLS key exchange (GA, November 2026). It applies to the TLS 1.3 client-to-edge path and does not apply to Front Door-to-origin connections.
+:::
+
 ## Global Network Accelerator
 
 A CDN **caches** content to deliver it quickly, but workloads that can't be cached (game servers, IoT, real-time APIs) need a **network accelerator**. An accelerator terminates the TCP/TLS connection at the edge without caching and forwards it to the origin over the vendor backbone network to reduce latency.
@@ -206,6 +210,7 @@ You can run code at the CDN edge to transform requests/responses, or handle simp
 - [Azure CDN Documentation](https://learn.microsoft.com/ko-kr/azure/cdn/)
 - [HTTP DDoS ruleset for Front Door WAF](https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset)
 - [Azure update 578681: HTTP DDoS ruleset for Front Door Premium WAF](https://azure.microsoft.com/updates?id=578681)
+- [Azure Front Door TLS key exchange policy](https://learn.microsoft.com/azure/frontdoor/tls-key-exchange-policy)
 
 ### Google Cloud
 

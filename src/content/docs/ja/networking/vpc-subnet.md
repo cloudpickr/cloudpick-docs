@@ -86,7 +86,7 @@ CIDR設計は、後から変更するのが最も難しいアーキテクチャ�
 | **インスタンス** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | インバウンド/アウトバウンドルール |
 | **サブネット** | Network ACL | NSG（サブネット接続） | — | Security Lists | サブネット境界のフィルタリング |
 | **VPC（L7）** | Network Firewall | Azure Firewall | Cloud Firewall | OCI Network Firewall | IDS/IPS、ドメインフィルタリング |
-| **DDoS** | Shield | DDoS Protection | Cloud Armor | OCI WAF | L3/L4自動緩和 |
+| **DDoS** | Shield | DDoS Protection（Custom Policy: 対応するパブリックエンドポイントでプロトコル別の固定閾値、GA） | Cloud Armor | OCI WAF | L3/L4自動緩和 |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | L7攻撃のブロック |
 
 ### リモートアクセス

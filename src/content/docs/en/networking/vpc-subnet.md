@@ -86,7 +86,7 @@ For multicloud CIDR splitting principles, see [Multicloud Network Design Foundat
 | **Instance** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | Inbound/outbound rules |
 | **Subnet** | Network ACL | NSG (subnet association) | — | Security Lists | Subnet-boundary filtering |
 | **VPC (L7)** | Network Firewall | Azure Firewall | Cloud Firewall | OCI Network Firewall | IDS/IPS, domain filtering |
-| **DDoS** | Shield | DDoS Protection | Cloud Armor | OCI WAF | Automatic L3/L4 mitigation |
+| **DDoS** | Shield | DDoS Protection (Custom Policy: fixed per-protocol thresholds on supported public endpoints, GA) | Cloud Armor | OCI WAF | Automatic L3/L4 mitigation |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | Blocks L7 attacks |
 
 ### Remote Access

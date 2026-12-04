@@ -50,6 +50,7 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Lambda와 네이티브 통합. 서버리스 API 구성에 최적 |
 | AWS | AppSync | GraphQL 전용. 실시간 구독 지원 |
+| AWS | Bedrock Gateway | AI 모델 추론의 접근·달러 한도·감사(gated preview, 선택 고객). Smart routing으로 요청별 모델 선택(섀도 모드 사전 확인). 외부 모델 제공자 지원 |
 | Azure | API Management (APIM) | 개발자 포털 내장. 멀티 클라우드/하이브리드 API 통합. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 관리합니다. |
 | Google Cloud | Apigee | 엔터프라이즈 API 관리 플랫폼. 분석/수익화 기능 |
 | Google Cloud | API Gateway | 경량. Cloud Functions/Cloud Run 연동에 적합 |
@@ -57,11 +58,11 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 
 ## 핵심 차이점
 
-**AWS API Gateway** — Lambda와의 통합이 가장 깊어, 서버리스 백엔드를 API로 노출하는 데 최적화되어 있습니다. 용도별로 3가지 타입(REST API / HTTP API / WebSocket API)이 분리되어 있으며, HTTP API는 REST API 대비 비용이 약 1/3 수준입니다. 대부분의 새 프로젝트는 HTTP API로 시작하고, 캐싱·WAF·Usage Plan이 필요한 경우에만 REST API를 선택합니다.
+**AWS API Gateway** — Lambda와의 통합이 가장 깊어, 서버리스 백엔드를 API로 노출하는 데 최적화되어 있습니다. 용도별로 3가지 타입(REST API / HTTP API / WebSocket API)이 분리되어 있으며, HTTP API는 REST API 대비 비용이 약 1/3 수준입니다. 대부분의 새 프로젝트는 HTTP API로 시작하고, 캐싱·WAF·Usage Plan이 필요한 경우에만 REST API를 선택합니다. Amazon Bedrock Gateway(gated preview, 선택 고객)는 IdP(Okta·Entra ID) 또는 IAM으로 인증하고, 사용자·그룹·역할별 모델 접근과 일·주·월 달러 한도를 강제하며, 폴백 모델을 정의하고 S3·CloudWatch·OpenTelemetry·CloudTrail로 기록합니다. Smart routing은 요청마다 적합한 모델을 선택하며 섀도 모드로 사전 확인할 수 있습니다. Bedrock Gateway는 모델 추론 요청의 접근·한도·감사를 다루고, AgentCore Gateway는 에이전트의 도구·MCP·에이전트 호출 진입점을 다룹니다.
 
 **Azure API Management** — 개발자 포털, API 버전 관리, 정책 엔진이 내장된 풀 기능 플랫폼입니다. 단일 서비스에서 REST, WebSocket, GraphQL을 모두 처리합니다. 온프레미스 API와 클라우드 API를 하나의 게이트웨이로 통합할 수 있습니다. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 위한 게시·보안·거버넌스 기능을 제공합니다. v2 티어(Basic v2, Standard v2, Premium v2)가 모두 GA되어 유연한 가격/성능 선택이 가능합니다.
 
-Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다. 기존 리소스는 리소스 유형을 제자리에서 바꿀 수 없으므로 새 리소스를 만들고 애플리케이션의 런타임 URL을 갱신하고 새 런타임 액세스 키 또는 Entra ID를 사용해야 합니다. 키 인증 클라이언트는 `api-key` 대신 `Authorization: Bearer` 헤더를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다. 기존 리소스는 리소스 유형을 제자리에서 바꿀 수 없으므로 새 리소스를 만들고 애플리케이션의 런타임 URL을 갱신하고 새 런타임 액세스 키 또는 Entra ID를 사용해야 합니다. 새 게이트웨이 런타임 URL에 키로 연결할 때는 `Authorization: Bearer` 헤더를 쓰고, 이전(구) 리소스는 `api-key`를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
 **Google Cloud Apigee** — API를 제품으로 관리하는 엔터프라이즈 플랫폼입니다. 단일 서비스에서 모든 프로토콜을 처리하며, API 사용량 분석, 수익화(monetization), 파트너 관리 기능이 강점입니다. Gemini Code Assist 통합으로 자연어 기반 API 스펙 생성이 GA되었으며, API Hub를 통한 에이전트 등록·평가와 Git 기반 동기화를 지원합니다.
 

@@ -50,6 +50,7 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Native integration with Lambda. Ideal for serverless API composition |
 | AWS | AppSync | GraphQL-only. Supports real-time subscriptions |
+| AWS | Bedrock Gateway | Access control, dollar spend limits, and audit for AI model inference (gated preview, select customers). Smart routing chooses a model per request (validate first in shadow mode). Supports external model providers |
 | Azure | API Management (APIM) | Built-in developer portal. Unifies multicloud/hybrid APIs. The separate Azure AI Gateway service (GA) governs AI models and MCP tools. |
 | Google Cloud | Apigee | Enterprise API management platform. Analytics/monetization features |
 | Google Cloud | API Gateway | Lightweight. Good fit for Cloud Functions/Cloud Run integration |
@@ -57,11 +58,11 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 
 ## Key Differences
 
-**AWS API Gateway** — Has the deepest integration with Lambda, optimized for exposing serverless backends as APIs. It's split into 3 types for different purposes (REST API / HTTP API / WebSocket API), and HTTP API costs about 1/3 of REST API. Most new projects start with HTTP API, choosing REST API only when caching, WAF, or Usage Plans are needed.
+**AWS API Gateway** — Has the deepest integration with Lambda, optimized for exposing serverless backends as APIs. It's split into 3 types for different purposes (REST API / HTTP API / WebSocket API), and HTTP API costs about 1/3 of REST API. Most new projects start with HTTP API, choosing REST API only when caching, WAF, or Usage Plans are needed. Amazon Bedrock Gateway (gated preview, select customers) authenticates with an IdP (Okta or Entra ID) or IAM, enforces model access by user, group, and role plus daily, weekly, or monthly dollar limits, defines fallback models, and records requests to S3, CloudWatch, OpenTelemetry, and CloudTrail. Smart routing chooses a suitable model for each request and can be validated first in shadow mode. Bedrock Gateway governs access, spend limits, and audit for model inference requests, while AgentCore Gateway is the entry point for an agent's tool, MCP, and agent invocations.
 
 **Azure API Management** — A full-featured platform with a built-in developer portal, API versioning, and policy engine. A single service handles REST, WebSocket, and GraphQL. On-premises and cloud APIs can be unified under a single gateway. The standalone Azure AI Gateway service (GA) provides publishing, security, and governance for AI models and MCP tools. All v2 tiers (Basic v2, Standard v2, Premium v2) are now GA with flexible pricing and performance options.
 
-Microsoft began moving AI Gateway to the `Microsoft.ApiManagement/aigateways` resource type on October 14, 2026. Migrate existing `AIGateway` SKU resources before January 15, 2027. The resource type cannot be changed in place. Create a new resource and update the application runtime URL and use a new runtime access key or Entra identity. Key-authenticated clients use the `Authorization: Bearer` header instead of `api-key`. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+Microsoft began moving AI Gateway to the `Microsoft.ApiManagement/aigateways` resource type on October 14, 2026. Migrate existing `AIGateway` SKU resources before January 15, 2027. The resource type cannot be changed in place. Create a new resource and update the application runtime URL and use a new runtime access key or Entra identity. When connecting to a new gateway runtime URL with a key, use the `Authorization: Bearer` header; earlier resources use `api-key`. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
 **Google Cloud Apigee** — An enterprise platform that manages APIs as a product. A single service handles all protocols, with strengths in API usage analytics, monetization, and partner management. Gemini Code Assist integration for natural-language API spec generation is now GA, and API Hub supports agent registration, assessment, and Git-based synchronization.
 

@@ -40,12 +40,12 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 
 | 種類 | 入力 → 出力 | 代表的サービス | ユースケース |
 | --- | --- | --- | --- |
-| **テキスト (LLM)** | テキスト → テキスト | GPT-6系, Claude Opus 5.5, Gemini 3.x系 | チャットボット、要約、コード生成 |
-| **画像生成** | テキスト → 画像 | DALL-E, MAI-Image, Imagen, Titan Image | マーケティング、デザイン |
+| **テキスト (LLM)** | テキスト → テキスト | GPT-6系, Claude Opus 5.5, Gemini 4系 | チャットボット、要約、コード生成 |
+| **画像生成** | テキスト → 画像 | GPT Image系, MAI-Image, Gemini画像モデル(Nano Banana系) | マーケティング、デザイン |
 | **音声 (TTS/STT)** | テキスト ↔ 音声 | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | 議事録、ARS、アクセシビリティ、音声エージェント |
-| **動画生成** | テキスト → 動画 | Nova Reel, Veo 3.1, Gemini Omni | 広告、ショート動画 |
+| **動画生成** | テキスト → 動画 | Nova Reel, Veo 3.1, Gemini Omni 1.2 Flash | 広告、ショート動画 |
 | **動画理解** | 動画 → テキスト | Bedrock（TwelveLabs Pegasus）、Vertex AI（Gemini）、Azure AI Content Understanding、OCI Generative AI（Video Understanding） | 動画検索、シーン分析、字幕・要約 |
-| **マルチモーダル** | テキスト+画像+音声 → テキスト | GPT-6系, Gemini 3.x系, Claude Opus 5.5 | 文書理解、画像分析 |
+| **マルチモーダル** | テキスト+画像(+音声等はモデルごと) → テキスト | GPT-6系, Gemini 4系, Claude Opus 5.5 | 文書理解、画像分析 |
 | **エンベディング** | テキスト/画像 → ベクトル | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG、類似度検索 |
 
 :::note
@@ -76,16 +76,16 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 
 | モデル提供社 | 主要モデル | 1P (直接) | 3P (クラウド提供) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6系(Astraフラッグシップ / Sol中級 / Luna低コスト)、GPT-5.6、oシリーズ | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
-| **Anthropic** | Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 3.x世代 (Pro/Flash — 世代・バリアント・Preview/GAは[公式文書](https://ai.google.dev/)で確認)、Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (ネイティブ) |
+| **OpenAI** | GPT-6系(Astraフラッグシップ / Sol中級 / Luna低コスト)、GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
+| **Google** | Gemini 4世代(Carbon/Neon/Hydrogen)とGemini 3.x Flash系 (世代・バリアント・Preview/GAは[公式文書](https://ai.google.dev/)で確認)、Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (ネイティブ) |
 | **SpaceXAI (旧xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3 (オープンウェイト、マルチモーダル) | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(インポート), セルフホスティング |
-| **Meta** | Llama 4 (オープンウェイト) | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (ホスティング) |
-| **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic等) + **Nova 2**(Lite GA、Pro Preview、Nova 2.5 Sonicは音声GA) | — (Bedrock専用) | Bedrock |
+| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(オープンウェイト)、マルチモーダル | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(インポート), セルフホスティング |
+| **Meta** | Llama 4 (オープンウェイト)、Muse系 | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (ホスティング) |
+| **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic等) + **Nova 2**(Lite GA、Pro Preview、Nova 2.5 Sonicは音声GA)、**Amazon Ergo-1.0**(オープンウェイトMoE、2026年12月GA) | — (Bedrock専用) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry専用) | Azure Foundry |
-| **Mistral** | Large, Small, Codestral | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
-| **Upstage** | Solar Pro 4/3, Solar Mini 4, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
+| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | 直接契約 | Marketplace、セルフホスティング |
 
 :::note
@@ -93,7 +93,7 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 :::
 
 :::note
-**Anthropicのティアとバージョン番号** — Claude Fable 5.1はOpus 5.5より上位(高難度)のティアです。ティアごとに改訂周期が異なるため、上位ティアのマイナーバージョンが下位ティアを上回ることがあります(例: Fable 5.1 > Opus 5.5)。数字だけで世代の新旧を判断しないでください。
+**Anthropicのティアとバージョン番号** — Claude Fable 5.2はOpus 5.5より上位(高難度)のティアです。ティアごとに改訂周期が異なるため、上位ティアのマイナーバージョンが下位ティアを上回ることがあります(例: Fable 5.2 > Opus 5.5)。数字だけで世代の新旧を判断しないでください。Claude Mythos 5.2は検証プログラムに参加した組織にのみ提供されるため、この表から除外しています。
 :::
 
 ### クラウドプラットフォーム別の特徴

@@ -45,8 +45,8 @@ graph TB
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | 서비스명 | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Foundation Toolkit](https://cloud.google.com/foundation-toolkit) | [OCI Landing Zone](https://docs.oracle.com/en/solutions/cis-oci-benchmark/) |
-| 계정 구조 | AWS Organizations + OU | Management Group + Subscription | Organization + Folder + Project | Tenancy + Compartment |
-| 가드레일 | Controls (예방적/탐지적/사전 예방적) | Azure Policy + Deployment Stacks | Organization Policy | CIS Benchmark 기반 정책 |
+| 계정 구조 | AWS Organizations + OU | Management Group + Subscription. [Azure Service Groups](https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751)는 기존 계층을 유지하면서 리소스를 논리적으로 그룹화하며, 그룹 생성과 계층·멤버십 관리는 GA입니다. | Organization + Folder + Project | Tenancy + Compartment |
+| 가드레일 | Controls (예방적/탐지적/사전 예방적) | Azure Policy + Deployment Stacks. 공개 프리뷰에는 Azure Baseline Security Mode(초기 대상은 Azure Storage와 Key Vault), Azure Policy Enrollments(Enroll 모드의 정책 할당에 적용), IP 필터링(요청의 IP 주소 또는 CIDR 범위 기준), Custom Policy Versioning(사용자 지정 정책 정의 및 이니셔티브 대상)이 포함됩니다. Azure Resource Manager MCP 서버도 공개 프리뷰이며, 서버를 통한 요청에도 Azure Policy가 적용됩니다. | Organization Policy | CIS Benchmark 기반 정책 |
 | 네트워크 기본 구조 | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
 | IaC 제공 | AWS CloudFormation (기본 내장) | Bicep / Terraform 모듈 | Terraform 모듈 | Terraform 모듈 |
 | 로깅 | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |

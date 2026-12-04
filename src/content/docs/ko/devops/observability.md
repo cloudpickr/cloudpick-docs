@@ -143,6 +143,7 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 | --- | --- | --- |
 | **OpenTelemetry 표준화** | 벤더 중립 계측 → 단일 백엔드로 수집 | OTel Collector + Grafana/Datadog |
 | **서드파티 통합 플랫폼** | 모든 벤더의 메트릭/로그를 하나의 SaaS로 | Datadog, New Relic, Dynatrace, Splunk |
+| 벤더 네이티브 통합 | AWS와 Azure의 관측성 데이터 통합 | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
 | **오픈소스 스택** | 자체 운영, 벤더 종속 없음 | Prometheus + Grafana + Loki + Tempo |
 
 **통합 모니터링 구성 시 고려사항:**

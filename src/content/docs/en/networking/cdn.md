@@ -126,16 +126,12 @@ For cases where content protection is critical, such as paid video streaming, co
 ### Key Differences
 
 - **AWS CloudFront** — Has a high number of edge locations, and Lambda@Edge/CloudFront Functions let you run code at the edge. Origin Shield can further reduce origin load.
-- **Azure Front Door** — Unifies CDN, a global load balancer, and WAF into a single service. You can manage all traffic with Front Door alone, without separate CDN configuration.
+- **Azure Front Door** — Unifies CDN, a global load balancer, and WAF into a single service. You can manage all traffic with Front Door alone, without separate CDN configuration. Hybrid post-quantum key exchange reached GA in November 2026 for TLS 1.3 connections from the client to the Front Door edge. It does not apply to the separate connection from the edge to the origin.
 - **Google Cloud Cloud CDN** — Configuration is simple, enabled with a single checkbox on Cloud Load Balancing. Cache invalidation propagates within seconds.
 - **OCI** — Instead of its own CDN service, it supports global distribution through partnerships with specialized CDNs like Akamai and Fastly. Edge Services provides WAF and DDoS protection.
 
 :::note
 As of the Azure update on October 29, 2026 (id 578681), rules 500100 (anomalously high client request rates) and 500110 (addresses that Microsoft Threat Intelligence classifies as bots) in the HTTP DDoS ruleset (`Microsoft_HTTPDDoSRuleSet_1.0`) for Azure Front Door Premium WAF are generally available. Country and region rules 500310 and 500320 are in preview. The ruleset applies to Front Door Premium, and the default action is Log. This item was reviewed on November 1, 2026.
-:::
-
-:::note
-Azure Front Door supports hybrid post-quantum TLS key exchange (GA, November 2026). It applies to the TLS 1.3 client-to-edge path and does not apply to Front Door-to-origin connections.
 :::
 
 ## Global Network Accelerator
@@ -210,7 +206,6 @@ You can run code at the CDN edge to transform requests/responses, or handle simp
 - [Azure CDN Documentation](https://learn.microsoft.com/ko-kr/azure/cdn/)
 - [HTTP DDoS ruleset for Front Door WAF](https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset)
 - [Azure update 578681: HTTP DDoS ruleset for Front Door Premium WAF](https://azure.microsoft.com/updates?id=578681)
-- [Azure Front Door TLS key exchange policy](https://learn.microsoft.com/azure/frontdoor/tls-key-exchange-policy)
 
 ### Google Cloud
 

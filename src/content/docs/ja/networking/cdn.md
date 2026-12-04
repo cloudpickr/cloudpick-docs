@@ -126,16 +126,12 @@ CDNを通じて配信しながらもアクセスを制限する必要がある�
 ### 主要な違い
 
 - **AWS CloudFront** — エッジロケーション数が多く、Lambda@Edge/CloudFront Functionsでエッジ上でコードを実行できます。Origin Shieldでオリジンの負荷をさらに軽減できます。
-- **Azure Front Door** — CDN、グローバルロードバランサー、WAFを1つのサービスに統合します。別途CDN設定なしでFront Door単体で全トラフィックを管理できます。
+- **Azure Front Door** — CDN、グローバルロードバランサー、WAFを1つのサービスに統合します。別途CDN設定なしでFront Door単体で全トラフィックを管理できます。 2026年11月に GA となったハイブリッド耐量子鍵交換は、クライアントから Front Door のエッジまでの TLS 1.3 接続に適用できます。エッジからオリジンへの別の接続には適用されません。
 - **Google Cloud Cloud CDN** — Cloud Load Balancingでチェックボックス1つで有効化でき、設定が簡単です。キャッシュ無効化が数秒以内に伝播します。
 - **OCI** — 自社CDNサービスの代わりに、Akamai、Fastlyなど専門CDNとのパートナーシップを通じてグローバル配信をサポートします。Edge ServicesでWAFとDDoS保護を提供します。
 
 :::note
 2026年10月29日の Azure アップデート（id 578681）時点で、Azure Front Door Premium WAF の HTTP DDoS ルールセット（`Microsoft_HTTPDDoSRuleSet_1.0`）では、ルール 500100（異常に高いクライアント要求率）とルール 500110（Microsoft Threat Intelligence がボットと分類したアドレス）が一般提供（GA）です。国・地域ルール 500310 と 500320 はプレビューです。このルールセットは Front Door Premium に適用され、既定のアクションは Log です。この項目の確認日は 2026年11月1日です。
-:::
-
-:::note
-Azure Front Door はハイブリッドポスト量子 TLS 鍵交換をサポートします（GA、2026年11月）。TLS 1.3 のクライアント→エッジ区間に適用され、Front Door→オリジン接続には適用されません。
 :::
 
 ## グローバルネットワークアクセラレーター
@@ -210,7 +206,6 @@ CDNエッジでコードを実行してリクエスト/レスポンスを変換�
 - [Azure CDNドキュメント](https://learn.microsoft.com/ko-kr/azure/cdn/)
 - [Front Door WAF の HTTP DDoS ルールセット](https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset)
 - [Azure アップデート 578681: Front Door Premium WAF の HTTP DDoS ルールセット](https://azure.microsoft.com/updates?id=578681)
-- [Azure Front Door TLS 鍵交換ポリシー](https://learn.microsoft.com/azure/frontdoor/tls-key-exchange-policy)
 
 ### Google Cloud
 

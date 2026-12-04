@@ -126,16 +126,12 @@ CDN을 통해 배포하면서도 접근을 제한해야 하는 경우 (유료 �
 ### 핵심 차이점
 
 - **AWS CloudFront** — 엣지 로케이션 수가 많고, Lambda@Edge/CloudFront Functions로 엣지에서 코드를 실행할 수 있습니다. Origin Shield로 오리진 부하를 추가로 줄일 수 있습니다.
-- **Azure Front Door** — CDN, 글로벌 로드밸런서, WAF를 하나의 서비스로 통합합니다. 별도 CDN 설정 없이 Front Door 하나로 전체 트래픽을 관리할 수 있습니다.
+- **Azure Front Door** — CDN, 글로벌 로드밸런서, WAF를 하나의 서비스로 통합합니다. 별도 CDN 설정 없이 Front Door 하나로 전체 트래픽을 관리할 수 있습니다. 2026년 11월 GA된 하이브리드 포스트퀀텀 키 교환은 클라이언트에서 Front Door 엣지까지의 TLS 1.3 연결에 적용할 수 있습니다. 엣지에서 오리진으로 연결하는 별도 구간에는 적용되지 않습니다.
 - **Google Cloud Cloud CDN** — Cloud Load Balancing에 체크박스 하나로 활성화할 수 있어 설정이 간단합니다. 캐시 무효화가 수 초 내에 전파됩니다.
 - **OCI** — 자체 CDN 서비스 대신 Akamai, Fastly 등 전문 CDN과의 파트너십을 통해 글로벌 배포를 지원합니다. Edge Services에서 WAF와 DDoS 보호를 제공합니다.
 
 :::note
 2026년 10월 29일 Azure 업데이트(id 578681) 기준, Azure Front Door Premium WAF의 HTTP DDoS 규칙 집합(`Microsoft_HTTPDDoSRuleSet_1.0`)에서 규칙 500100(비정상적으로 높은 클라이언트 요청률)과 규칙 500110(Microsoft Threat Intelligence가 봇으로 분류한 주소)은 GA입니다. 국가·지역 규칙 500310과 500320은 Preview입니다. 이 규칙 집합은 Front Door Premium에 적용되며, 기본 동작은 Log입니다. 이 항목의 검토 시점은 2026년 11월 1일입니다.
-:::
-
-:::note
-Azure Front Door는 하이브리드 포스트퀀텀 TLS 키 교환을 지원합니다(GA, 2026년 11월). TLS 1.3 클라이언트→엣지 구간에 적용되며, Front Door→오리진 연결에는 적용되지 않습니다.
 :::
 
 ## 글로벌 네트워크 가속기
@@ -210,7 +206,6 @@ CDN 엣지에서 코드를 실행하여 요청/응답을 변환하거나, 간단
 - [Azure CDN 문서](https://learn.microsoft.com/ko-kr/azure/cdn/)
 - [Front Door WAF의 HTTP DDoS 규칙 집합](https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset)
 - [Azure 업데이트 578681: Front Door Premium WAF의 HTTP DDoS 규칙 집합](https://azure.microsoft.com/updates?id=578681)
-- [Azure Front Door TLS 키 교환 정책](https://learn.microsoft.com/azure/frontdoor/tls-key-exchange-policy)
 
 ### Google Cloud
 

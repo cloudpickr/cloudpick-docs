@@ -110,7 +110,8 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 | [Braintrust](https://www.braintrust.dev/) | トレース→評価データセット→CIゲート自動化、Topicsクラスタリング |
 | [Arize AX](https://arize.com/) | 継続的評価、トラジェクトリ精度、ドリフト検出 |
 | [Galileo](https://www.galileo.ai/) | Luna評価器(低コスト/低レイテンシ)、ツール選択品質、失敗クラスタリング |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)(AWS) | CloudWatch + OTEL自動計装、セッション/ツール/メモリメトリクス |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)(AWS) | CloudWatch + OTEL自動計装、セッション/ツール/メモリメトリクス、エージェント・フリート費用可視化(Preview) |
+| [CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)(AWS) | エージェント実験・SLO(GA)、Observations(Preview)、エージェントコスト(Preview) |
 | [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability)(Azure) | OTELベースのマルチエージェントトレーシング、継続的評価、Azure Monitor連携 |
 | [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview)(Google) | Cloud Trace連携、ADKトレーシング、モデル+ツールタイムライン |
 | [Langfuse](https://langfuse.com/)(オープンソース) | セルフホスティング、フレームワーク非依存トレーシング、コスト追跡、プロンプト管理 |
@@ -126,7 +127,7 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 | --- | --- |
 | **モデルFallback** | 主モデルの障害/遅延時に代替モデルへ自動切り替え(例: メインのClaude系 → GPT系 → Gemini系) |
 | **Rate Limit対応** | ベンダーのRate Limitに達した際にキューイングまたは代替プロバイダへルーティング |
-| **Budget Guardrail** | 日次/月次コスト上限を設定。超過時にリクエストを拒否するか、より安価なモデルへ切り替え |
+| **Budget Guardrail** | 日次/月次コスト上限を設定。超過時にリクエストを拒否するか、より安価なモデルへ切り替え。AgentCore費用可視化(Preview)でエージェント・フリート別の見積もりが可能で、Bedrock Gateway(gated preview)はIdP・IAMベースのドル上限を強制 |
 | **PIIマスキング** | プロンプト/応答ログの個人情報を自動マスキングしてから保存 |
 
 ## よくある間違い

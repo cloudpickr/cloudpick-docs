@@ -29,7 +29,7 @@ Traditional LLMs follow a **single prompt → single response** pattern. AI agen
 | --- | --- | --- | --- |
 | **Desktop Agent** (work) | All employees | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | Local file/app access, Computer Use, MCP connectors |
 | **Coding Agent** (dev) | Engineering | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | Terminal/IDE/Git, code gen/edit/test/PR |
-| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS DevOps/Security/FinOps Agent, Security Copilot, Google SecOps Agents | Hours-to-days autonomous execution, no constant human supervision |
+| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS Ops Agent, Security Agent, Security Copilot, Google SecOps Agents | Hours-to-days autonomous execution, no constant human supervision |
 
 ### Desktop Agents — Why They Emerged
 
@@ -53,8 +53,9 @@ Enterprise Desktop Agent satisfaction depends more on **IT's data source connect
 | Domain | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
 | Security | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (some GA, newer ones in Preview) |
-| DevOps/SRE | DevOps Agent (GA) | Azure Copilot | — |
-| FinOps | FinOps Agent (Preview) | Azure Copilot Cost Optimization | — |
+| DevOps/SRE | Ops Agent (GA; cross-team incident coordination supported, code change risk analysis GA; code change risk analysis at no additional cost through 2027-02-02) | Azure Copilot | — |
+| FinOps | Ops Agent for FinOps (Preview) | Azure Copilot Cost Optimization | — |
+| Networking | Ops Agent networking (Preview) | — | — |
 | Coding | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
 ### The shift to always-on proactive agents
@@ -128,10 +129,10 @@ Already supported by AgentCore Gateway and Claude products.
 
 | Vendor | Platform | Strengths |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, Agent 365 governance |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP, Payments (GA; agentic commerce expansion), Connections (Preview), agent/fleet cost visibility (Preview), Claude Managed Agents (Preview, no additional service charge) |
+| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, Agent 365 (baseline insights and Copilot/Cowork plugin/skill controls GA; AI Gateway/LiteLLM MCP and local/shadow agent controls Preview; Action Center planned as Preview in December) |
+| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime, Agent Identity (GA), GKE Agent Sandbox and Substrate (GA), Agent Gateway (Preview) |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails, Autonomous AI Database built-in MCP and A2A tools |
 
 ### Agent registry and gateway
 
@@ -189,7 +190,7 @@ The harness runs locally or on any cloud.
 | [Codex](https://openai.com/codex/) | OpenAI | Parallel agents, Computer Use |
 | [Grok Build](https://x.ai/news/grok-build-cli) | xAI | 8 parallel sub-agents, Git worktree isolation |
 | [GitHub Copilot](https://github.com/features/copilot) | Microsoft | Agent Mode, Agent Merge, Cloud Sessions |
-| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents |
+| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents, `/swarm` (Preview, all plans) |
 | [OpenCode](https://opencode.ai/) | Anomaly | Open-source, model-agnostic |
 
 :::note

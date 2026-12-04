@@ -29,7 +29,7 @@ AIが初めての場合は、[AIを始める](../../ai/getting-started/)と[プ�
 | --- | --- | --- | --- |
 | **Desktop Agent** (業務) | 全社員 | Claude Cowork、AWS Quick、ChatGPT Work、M365 Copilot、Gemini | ローカルファイル・アプリへのアクセス、Computer Use、MCPコネクタ |
 | **Coding Agent** (開発) | エンジニアリング | Kiro、Claude Code、Codex、Grok Build、Copilot、Antigravity、OpenCode | ターミナル/IDE/Git、コード生成・修正・テスト・PR |
-| **自律運用エージェント** | DevOps/セキュリティ/FinOps | AWS DevOps/Security/FinOps Agent、Security Copilot、Google SecOps Agents | 数時間～数日の自律実行、常時の人的監督なし |
+| **自律運用エージェント** | DevOps/セキュリティ/FinOps | AWS Ops Agent、Security Agent、Security Copilot、Google SecOps Agents | 数時間～数日の自律実行、常時の人的監督なし |
 
 ### Desktop Agent — なぜ登場したのか
 
@@ -55,8 +55,9 @@ LLMチャットはブラウザの中に閉じ込められていました。Deskt
 | ドメイン | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
 | セキュリティ | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (一部GA・新規は一部プレビュー) |
-| DevOps/SRE | DevOps Agent (GA) | Azure Copilot | — |
-| FinOps | FinOps Agent (プレビュー) | Azure Copilot コスト最適化 | — |
+| DevOps/SRE | Ops Agent (GA; チーム間インシデント調整に対応、コード変更リスク分析はGA、コード変更リスク分析は2027-02-02まで追加料金なし) | Azure Copilot | — |
+| FinOps | Ops Agent for FinOps (Preview) | Azure Copilot コスト最適化 | — |
+| ネットワーキング | Ops Agent ネットワーキング (Preview) | — | — |
 | コーディング | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
 ### 常時稼働プロアクティブエージェントへの移行
@@ -130,10 +131,10 @@ AgentCore GatewayおよびClaude製品群ですでにサポート中。
 
 | ベンダー | プラットフォーム | 特徴 |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | フレームワーク非依存、Harness(マネージド、オープンソースのStrands harnessとは別)、Memory、Gateway(ツール接続・呼び出し)、MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API、MCP、Agent 365ガバナンス |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(オープンソース)、A2Aネイティブ、Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAGエージェント、Oracle DB連携、AI Guardrails |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | フレームワーク非依存、Harness(マネージド、オープンソースのStrands harnessとは別)、Memory、Gateway(ツール接続・呼び出し)、MCP、Payments(GA; コマース決済拡張)、Connections(Preview)、エージェント・フリート費用可視化(Preview)、Claude Managed Agents(Preview、サービス追加料金なし) |
+| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API、MCP、Agent 365(基本インサイトおよびCopilot/Coworkプラグイン・スキル制御はGA; AI Gateway/LiteLLM MCP・ローカル・シャドウエージェント制御はPreview; Action Centerは12月Preview予定) |
+| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(オープンソース)、A2Aネイティブ、Agent Runtime、Agent Identity(GA)、GKE Agent Sandbox・Substrate(GA)、Agent Gateway(Preview) |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAGエージェント、Oracle DB連携、AI Guardrails、Autonomous AI DatabaseのMCP・A2A組み込みツール |
 
 ### エージェントレジストリとゲートウェイ
 
@@ -191,7 +192,7 @@ harnessはローカルでも任意のクラウドでも実行できます。
 | [Codex](https://openai.com/codex/) | OpenAI | 並列エージェント、Computer Use |
 | [Grok Build](https://x.ai/news/grok-build-cli) | xAI | 8並列サブエージェント、Git worktree分離 |
 | [GitHub Copilot](https://github.com/features/copilot) | Microsoft | Agent Mode、Agent Merge、Cloud Sessions |
-| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE、Managed Agents |
+| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE、Managed Agents、`/swarm`(Preview、全プラン) |
 | [OpenCode](https://opencode.ai/) | Anomaly | オープンソース、モデル非依存 |
 
 :::note

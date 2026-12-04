@@ -52,7 +52,7 @@ If internal teams cannot resolve complex legacy integrations on their own during
 | Existing Ecosystem | Desktop Agent | Coding Agent | Autonomous Ops Agent |
 | --- | --- | --- | --- |
 | **Microsoft 365** | M365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS-centric** | AWS Quick | Kiro, Claude Code, Codex | DevOps Agent, Security Agent, FinOps Agent |
+| **AWS-centric** | AWS Quick | Kiro, Claude Code, Codex | Ops Agent (DevOps/FinOps and related domains), Security Agent |
 | **Multi-cloud / Neutral** | Claude Desktop or ChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | Vendor combination |
 | **Google Workspace** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 
@@ -77,7 +77,7 @@ Don't try to cover all roles with one tool. Work agents and coding agents differ
 | Vendor | Agent Governance Tools |
 | --- | --- |
 | **AWS** | Bedrock AgentCore (policy/observability), IAM, CloudTrail, Quick Admin |
-| **Azure** | Agent 365 (central agent management), Copilot Studio, Entra + Purview |
+| **Azure** | Agent 365 (baseline insights and Copilot/Cowork plugin/skill controls GA; AI Gateway/LiteLLM MCP and local/shadow agent controls Preview; Action Center planned as Preview in December), Copilot Studio, Entra + Purview |
 | **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
 | **OCI** | — (addressed via a combination of IAM, Logging, Cloud Guard. Check official docs for dedicated agent governance products) |
 

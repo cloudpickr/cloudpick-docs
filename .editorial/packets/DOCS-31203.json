@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31203",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1·2: 2026-11~12 AWS Ops Agent·AgentCore·CloudWatch Omni, Microsoft Agent 365·Foundry 비용 제어, Google Agent Identity·GKE Agent Sandbox/Substrate/Gateway·Antigravity /swarm, OCI Autonomous AI Database MCP/A2A를 ai/agents.md·ai/agent-adoption.md·ai/llmops.md·governance/finops.md(ko/en/ja)에서 현행화했다. 새 문서·제목 신설·분할·사이드바는 없다.",
+    "문서 기준 마커는 기존 월(agents/finops 2026년 10월, agent-adoption/llmops 2026년 9월)을 유지한다.",
+    "보류: #9 Microsoft IQ는 agents.md에 엔터프라이즈 컨텍스트 계층을 둘 자연스러운 위치가 없어 반영하지 않았다. Action Center는 사실표의 Private Preview와 달리 공식 블로그가 preview만 명시해 Preview로 서술했다. Billing Data Hub What's New는 아직 AWS FinOps Agent 명칭을 쓰나 Ops Agent for FinOps 개명을 공식 What's New에서 확인했다. azure.microsoft.com/updates?id=581323는 JS 렌더로 본문이 비어 Learn 문서와 Message Center 아카이브로 교차확인했다."
+  ],
+  "target_path": "src/content/docs/ko/ai/agents.md",
+  "changed_paths": [
+    "src/content/docs/ko/ai/agents.md",
+    "src/content/docs/en/ai/agents.md",
+    "src/content/docs/ja/ai/agents.md",
+    "src/content/docs/ko/ai/agent-adoption.md",
+    "src/content/docs/en/ai/agent-adoption.md",
+    "src/content/docs/ja/ai/agent-adoption.md",
+    "src/content/docs/ko/ai/llmops.md",
+    "src/content/docs/en/ai/llmops.md",
+    "src/content/docs/ja/ai/llmops.md",
+    "src/content/docs/ko/governance/finops.md",
+    "src/content/docs/en/governance/finops.md",
+    "src/content/docs/ja/governance/finops.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "composer",
+    "provider": "cursor"
+  },
+  "claim_ledger": [
+    {
+      "claim": "AWS DevOps Agent는 AWS Ops Agent로 개명되었고, 네트워킹·FinOps 등 도메인 전문이 추가되었다.",
+      "source_url": "https://aws.amazon.com/jp/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/",
+      "quote": "AWS Ops Agent (formerly AWS DevOps Agent) now goes deeper into networking, AI workload operations, FinOps, and Well-Architected optimization.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Ops Agent for FinOps는 Preview이며 Organization 단위로 설정할 수 있다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/",
+      "quote": "AWS Ops Agent for FinOps (preview) investigates cost anomalies, answers cost questions and runs recurring cost reports for FinOps and finance teams.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Ops Agent 네트워킹 전문은 Preview이다.",
+      "source_url": "https://aws.amazon.com/jp/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/",
+      "quote": "For networking (preview), AWS Ops Agent uses automated reasoning to troubleshoot connectivity issues across your accounts and Regions",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Ops Agent constellations는 팀 간 사고 조사를 조율한다(프리뷰 표기 없음).",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/",
+      "quote": "AWS Ops Agent (formerly known as AWS DevOps Agent) now supports constellations for cross-team incident management.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Ops Agent 코드 변경 위험 분석은 GA이며 2027-02-02까지 추가 요금이 없다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/",
+      "quote": "AWS Ops Agent (formerly DevOps Agent) code change risk analysis is now generally available.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Billing and Cost Management Data Hub는 Preview이며 FinOps 에이전트가 SQL로 비용·사용량 데이터를 조회하게 한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/",
+      "quote": "a managed data layer that enables AWS FinOps Agent to query cost and usage data with SQL",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Bedrock AgentCore 에이전트·플릿 비용 가시성은 Preview이다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "quote": "AgentCore Observability cost visibility (also in preview) shows estimated costs by session, trace, and span",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AgentCore payments는 2026-08-18에 정식 제공되었다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/",
+      "quote": "Today, AWS announces the general availability of AgentCore payments, a capability within Amazon Bedrock AgentCore",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AgentCore payments는 2026-11-29에 Stripe·PayPal·Amazon Pay 상거래 결제를 확장했다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/",
+      "quote": "Today, AWS introduces AgentCore payments for agentic e-commerce purchases as part of Amazon Bedrock AgentCore.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AgentCore Connections(외부 도구 연동 간소화)는 public preview이다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/",
+      "quote": "Amazon Bedrock AgentCore now provides a simplified console experience for connecting AgentCore harness agents to external tools in preview.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Claude Managed Agents for Amazon Bedrock는 Preview이며 서비스 추가 요금이 없다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
+      "quote": "There's no additional charge for Claude Managed Agents: you pay only for the Claude models and AWS resources your agents use.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "CloudWatch Omni에 에이전트 실험과 SLO가 포함되며 에이전트 비용은 Preview이다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/",
+      "quote": "Amazon CloudWatch Omni now includes agent experiments, agent cost visibility (in preview), Service Level Objectives (SLOs).",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon CloudWatch Observations는 Preview이다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/",
+      "quote": "Amazon CloudWatch observations is available in preview at no additional cost.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Bedrock Gateway(gated preview)는 IdP 또는 IAM으로 연결하고 일·주·월 달러 한도를 강제한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
+      "quote": "It ties each request to the person or application that sent it, controls which models each user and group can access, and enforces daily, weekly, or monthly dollar limits.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Agent 365에서 Copilot·Cowork 플러그인·스킬 거버넌스는 GA이고 Azure AI Gateway·LiteLLM MCP 지원은 Preview이다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753",
+      "quote": "Plugins and skills governance is generally available, and Azure AI Gateway and LiteLLM gateway support is in preview.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Agent 365에서 Microsoft 에이전트 기본 사용·활동 인사이트 확장은 GA이다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753",
+      "quote": "This licensing change is now GA.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Agent 365 로컬·섀도 에이전트 거버넌스는 Preview이다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753",
+      "quote": "Local and shadow agent governance is now in preview.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Agent 365 Action Center는 12월 preview 계획이다(공식 블로그는 Private를 명시하지 않음).",
+      "source_url": "https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753",
+      "quote": "Action center will be available in preview in December.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Microsoft Foundry 비용 제어는 Public Preview이며 Azure OpenAI GPT·o-series 모델 토큰 중심으로 동작한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls",
+      "quote": "Foundry cost controls are in public preview and are subject to the Supplemental Terms of Use for Microsoft Azure Previews.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google IAM Agent Identity로 외부 서비스·Cloud Run·GKE에 에이전트 자체 신원 인증이 GA이다(2026-11-23).",
+      "source_url": "https://docs.cloud.google.com/iam/docs/release-notes",
+      "quote": "Authenticating agents on Google Cloud to external services and workloads hosted on Cloud Run or Google Kubernetes Engine (GKE) by using an agent's own identity is generally available.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "GKE Agent Sandbox는 2026-11-12에 GA이다.",
+      "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
+      "quote": "Agent Sandbox on GKE is generally available and runs on any supported GKE version.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "GKE Agent Substrate는 2026-11-09에 GA이다.",
+      "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
+      "quote": "Agent Substrate on GKE is now Generally Available (GA) for GKE Standard clusters running version 1.37 or later.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "GKE Agent Gateway는 2026-11-12에 Preview이다.",
+      "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
+      "quote": "Agent Gateway for GKE is now available in Preview in the Rapid channel on clusters running GKE version 1.37.2-gke.1042000 or later.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Antigravity /swarm는 Preview이며 전 플랜에서 사용할 수 있다.",
+      "source_url": "https://antigravity.google/docs/swarm/",
+      "quote": "Swarm is in preview. Every worker is its own agent, so a swarm uses quota much faster than a single conversation.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Compute Engine 온디맨드 예약 생성 시 하드웨어 리소스 기반 CUD를 결합 구매할 수 있다(GA, 2026-11-25).",
+      "source_url": "https://docs.cloud.google.com/compute/docs/release-notes",
+      "quote": "When you create an on-demand reservation by using the Google Cloud console, you can purchase and attach a hardware resource-based commitment that matches the numbers and types of the reserved resources.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Autonomous AI Database에 A2A Server와 MCP Server 내장 도구가 2026-11-10에 출시되었다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm",
+      "quote": "You can now enable and disable Agent-to-Agent (A2A) Server and Model Context Protocol (MCP) Server from the Tool configuration page in Autonomous AI Database.",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Billing and Cost Management Data Hub는 13개월 시간별·리소스 수준 비용·사용량 데이터를 CUR 2.0 스키마로 제공한다(Preview).",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/",
+      "quote": "Data Hub provides 13 months of hourly, resource-level cost and usage data in the published CUR 2.0 schema",
+      "checked_at": "2026-12-04T20:34:43Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

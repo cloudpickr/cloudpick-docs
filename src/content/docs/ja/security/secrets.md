@@ -35,7 +35,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | KMS (Key Management Service) | ベンダー管理鍵 / 顧客管理鍵(CMK) / BYOK |
-| Azure | Key Vault (Keys) | HSM対応。Managed HSMで専用HSM。Premiumで**oct-HSM**（AES対称鍵）が**GA**（2026年11月） |
+| Azure | Key Vault (Keys) | HSM対応。Managed HSMで専用HSM |
 | Google Cloud | Cloud KMS | HSM、外部鍵管理(EKM)対応 |
 | OCI | OCI Vault (Keys) | ソフトウェア鍵 / HSM鍵。BYOK対応 |
 

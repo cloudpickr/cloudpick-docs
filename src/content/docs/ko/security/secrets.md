@@ -35,7 +35,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | KMS (Key Management Service) | 벤더 관리 키 / 고객 관리 키(CMK) / BYOK |
-| Azure | Key Vault (Keys) | HSM 지원. Managed HSM으로 전용 HSM. Premium에서 **oct-HSM**(AES 대칭 키) **GA**(2026.11) |
+| Azure | Key Vault (Keys) | HSM 지원. Managed HSM으로 전용 HSM |
 | Google Cloud | Cloud KMS | HSM, 외부 키 관리(EKM) 지원 |
 | OCI | OCI Vault (Keys) | 소프트웨어 키 / HSM 키. BYOK 지원 |
 

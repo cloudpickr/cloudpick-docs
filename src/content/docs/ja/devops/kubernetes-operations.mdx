@@ -50,7 +50,7 @@ graph LR
 | **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/)、[Kyverno](https://kyverno.io/) | Pod作成時にポリシーを強制（イメージソース制限、リソース制限など） |
 | **Network Policy** | Calico、Cilium、ベンダーネイティブ | Pod間通信の制御（デフォルト: 全許可 → 明示的許可のみ） |
 | **Image Policy** | 署名検証（Cosign、Notation） | 承認済みレジストリ／署名済みイメージのみデプロイを許可 |
-| **Workload Identity** | IRSA / EKS Pod Identity（AWS）、Workload Identity（Google Cloud/Azure） | PodにクラウドIAMロールをマッピング（Service Account Key不要）。EKSではIAM for agentsのエージェント・ワークロードID（SPIFFE、Preview 2026年12月）もPod Identityと併用可能 |
+| **Workload Identity** | IRSA（AWS）、Workload Identity（Google Cloud/Azure） | PodにクラウドIAMロールをマッピング（Service Account Key不要） |
 
 ## プラットフォーム運用
 
@@ -127,7 +127,7 @@ VPC/サブネット設計の基礎（CIDR計画、パブリック/プライベ�
 <Tabs>
 <TabItem label="AWS EKS">
 - コントロールプレーンは管理型、ノードはユーザー管理（Managed Node GroupまたはFargate）
-- IRSA・EKS Pod IdentityでPodごとにIAM Roleをマッピング。IAM for agentsのエージェント・ワークロードIDはPreview（2026年12月）
+- IRSAでPodごとにIAM Roleをマッピング
 - VPC CNI（PodにVPC IPを直接割り当て）
 - ALB Ingress ControllerでAWS ALBを自動作成
 </TabItem>

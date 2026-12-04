@@ -145,8 +145,8 @@ Microsoftは、AIエージェントをディレクトリ内で独立管理され
 | ベンダー | 変化 |
 | --- | --- |
 | **Microsoft** | Entra Workload IDにConditional Access＋継続的アクセス評価(CAE)を適用 |
-| **AWS** | メンバーアカウントのルートユーザーMFA必須化、IAMロール/OIDCプロバイダーのクォータ増加。**IAM for agents**（エージェント・ワークロードID、SPIFFEベース、Preview 2026年12月）でエージェントごとの検証可能なIDを付与 |
-| **Google Cloud** | Workforce Identity Federationの拡張 — 同期不要の属性ベースSSO、コンテキスト認識IAM。**Agent Identity**（GA 2026年11月）で外部サービス・Cloud Run・GKEにエージェント自身のIDで認証 |
+| **AWS** | メンバーアカウントのルートユーザーMFA必須化、IAMロール/OIDCプロバイダーのクォータ増加 |
+| **Google Cloud** | Workforce Identity Federationの拡張 — 同期不要の属性ベースSSO、コンテキスト認識IAM |
 
 マルチクラウド/ハイブリッド環境では、**SPIFFE/SPIRE** (CNCF Graduated)によりワークロード間の相互認証を標準化できます。短期認証情報(X.509 SVID、JWT)を自動発行/ローテーションすることで、長期シークレットを排除します。
 

@@ -1,195 +1,33 @@
 {
-  "schema_version": 1,
-  "jira_key": "DOCS-31206",
-  "policy_action": "update",
-  "tier_hint": "B",
-  "tier_reasons": [
-    "축1·2 범위는 database/analytics.md와 database/data-pipeline.md의 ko/en/ja 기존 문단 및 표 셀이다.",
-    "문서 기준 마커와 기준 마커의 부가 문구를 유지했다.",
-    "보류: 신뢰 자격 증명 전파는 보안 검토 범위, Microsoft Purview Data Governance는 대상 문서에 명시적 언급 없음, BigQuery 교차 클라우드 연결은 이미 반영됨. Microsoft는 Rayfin과 Fabric apps를 함께 발표했으며 명칭 변경은 공식 자료에서 확인되지 않음."
-  ],
-  "target_path": "src/content/docs/ko/database/analytics.md",
-  "changed_paths": [
-    "src/content/docs/ko/database/analytics.md",
-    "src/content/docs/ko/database/data-pipeline.md",
-    "src/content/docs/en/database/analytics.md",
-    "src/content/docs/en/database/data-pipeline.md",
-    "src/content/docs/ja/database/analytics.md",
-    "src/content/docs/ja/database/data-pipeline.md"
-  ],
-  "generated_by_llm": true,
-  "writer": {
-    "model": "codex",
-    "provider": "openai"
-  },
-  "claim_ledger": [
-    {
-      "claim": "Athena의 DuckDB 엔진은 워크그룹에서 선택할 수 있는 Preview다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/",
-      "quote": "create a workgroup or switch an existing one to DuckDB",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS는 2026년 12월 Athena의 DuckDB 엔진을 Preview로 발표했다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/",
-      "quote": "Amazon Athena powered by DuckDB, now available in preview",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Amazon EMR과 Amazon Redshift의 DuckDB 도입은 계획 단계다.",
-      "source_url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
-      "quote": "DuckDB is also coming to Amazon EMR and will be built directly into Amazon Redshift",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Amazon Redshift Serverless express configuration이 출시됐다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
-      "quote": "now offers a new Amazon Redshift Serverless express configuration experience",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Redshift Serverless express configuration은 유휴 상태의 엔드포인트에 과금하지 않는다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
-      "quote": "You pay only while your queries run and nothing while the endpoint is idle.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Redshift Serverless express configuration은 Redshift Serverless 지원 상용 리전에 제공된다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
-      "quote": "This feature is available in all AWS commercial Regions where Amazon Redshift Serverless is available.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Redshift는 Apache Iceberg 테이블의 다중 문장 트랜잭션, 자동 쓰기 충돌 해결, 타임 트래블을 정식 제공한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/",
-      "quote": "Amazon Redshift now supports multi-statement transactions, automatic write-conflict resolution, and time travel for Apache Iceberg tables.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Redshift의 Apache Iceberg 트랜잭션·충돌 해결·타임 트래블 기능은 2026년 11월에 출시됐다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/",
-      "quote": "Posted on: Nov 16, 2026",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Context는 2026년 12월 정식 출시됐다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
-      "quote": "AWS Context is now generally available",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Context는 데이터 관계와 비즈니스 용어 및 정책을 그래프로 매핑한다.",
-      "source_url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
-      "quote": "maps the business terms, rules, and policies agents need to work effectively.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "적격 AWS 자체 데이터·분석 서비스의 AWS Context 그래프 생성과 저장에는 추가 요금이 없다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
-      "quote": "There is no additional charge to create and store context graphs for eligible first-party AWS data and analytics services.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Context의 온톨로지와 일부 커넥터는 Preview다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
-      "quote": "Ontologies, learning from agent feedback, and connections to Amazon SageMaker AI, AWS Streaming services, Databricks, Snowflake and more are available in preview.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Glue 6.1은 2026년 11월 정식 출시됐다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/",
-      "quote": "AWS Glue 6.1 is now generally available.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Glue 6.1은 내장 데이터 계보, 사용량 추적용 시스템 테이블, Apache Iceberg 구체화 뷰의 증분 갱신 개선을 제공한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/",
-      "quote": "adds built-in data lineage, usage tracking with system tables, and improves coverage of incremental refresh for Apache Iceberg materialized views.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog의 데이터셋 탐색을 2026년 11월부터 정식 지원한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/",
-      "quote": "AWS Glue Data Catalog (GDC) now integrates with Snowflake Horizon Catalog and Databricks Unity Catalog",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Fabric HorizonDB는 Microsoft Fabric 내부의 서버리스 PostgreSQL이다.",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Fabric HorizonDB is serverless PostgreSQL built for these patterns.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Fabric HorizonDB는 2026년 11월 공개 프리뷰에 들어갔다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498",
-      "quote": "Microsoft Fabric HorizonDB is available in public preview across Fabric regions worldwide.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Fabric apps는 거버넌스가 적용된 데이터로 앱을 구성하는 기능을 2026년 11월 정식 출시했다.",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Rayfin and Fabric apps are now generally available, giving developers and AI agents a governed path to complete business applications",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Fabric apps의 Microsoft Copilot 앱 제작 통합은 Frontier 공개 프리뷰다.",
-      "source_url": "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/",
-      "quote": "With the new Microsoft Copilot integration, now in Frontier public preview, anyone can describe the app they need and bring it to life",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "2026년 11월 Fabric Dataflow Gen2의 Mapping Data Flow 변환은 Spark 기반 변환 및 적격 Azure Data Factory·Synapse 파이프라인 마이그레이션 대상으로 정식 제공됐다.",
-      "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new#generally-available-features",
-      "quote": "Author, execute, and monitor Spark-based transformations in Fabric, or upgrade eligible Azure Data Factory and Azure Synapse Analytics pipelines containing Mapping Data Flows.",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Oracle은 2026년 10월 Snowflake AI Data Cloud를 OCI 퍼스트파티 서비스로 제공할 계획을 발표했다.",
-      "source_url": "https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/",
-      "quote": "Snowflake AI Data Cloud will be available as a native, first-party service on Oracle Cloud Infrastructure (OCI)",
-      "checked_at": "2026-12-04T20:37:26Z",
-      "volatile": true,
-      "status": "verified"
-    }
-  ]
-}
+"schema_version":1,
+"jira_key":"DOCS-31206",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["축1·2 범위는 database/analytics.md와 database/data-pipeline.md의 ko/en/ja 기존 문단 및 표 셀이다.","문서 기준 마커와 기준 마커의 부가 문구를 유지했다.","보류: 신뢰 자격 증명 전파는 보안 검토 범위, Microsoft Purview Data Governance는 대상 문서에 명시적 언급 없음, BigQuery 교차 클라우드 연결은 이미 반영됨. Microsoft는 Rayfin과 Fabric apps를 함께 발표했으며 명칭 변경은 공식 자료에서 확인되지 않음."],
+"target_path":"src/content/docs/ko/database/analytics.md",
+"changed_paths":["src/content/docs/ko/database/analytics.md","src/content/docs/ko/database/data-pipeline.md","src/content/docs/en/database/analytics.md","src/content/docs/en/database/data-pipeline.md","src/content/docs/ja/database/analytics.md","src/content/docs/ja/database/data-pipeline.md"],
+"generated_by_llm":true,
+"writer":{"model":"codex","provider":"openai"},
+"claim_ledger":[
+{"claim":"Athena의 DuckDB 엔진은 워크그룹에서 선택할 수 있는 Preview다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/","quote":"create a workgroup or switch an existing one to DuckDB","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"AWS는 2026년 12월 Athena의 DuckDB 엔진을 Preview로 발표했다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/","quote":"Amazon Athena powered by DuckDB, now available in preview","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Amazon EMR과 Amazon Redshift의 DuckDB 도입은 계획 단계다.","source_url":"https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/","quote":"DuckDB is also coming to Amazon EMR and will be built directly into","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Amazon Redshift Serverless express configuration이 출시됐다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/","quote":"now offers a new Amazon Redshift Serverless express configuration","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Redshift Serverless express configuration은 유휴 상태의 엔드포인트에 과금하지 않는다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/","quote":"You pay only while your queries run and nothing while the endpoint is","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Redshift Serverless express configuration은 Redshift Serverless 지원 상용 리전에 제공된다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/","quote":"This feature is available in all AWS commercial Regions where Amazon","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Redshift는 Apache Iceberg 테이블의 다중 문장 트랜잭션, 자동 쓰기 충돌 해결, 타임 트래블을 정식 제공한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/","quote":"Amazon Redshift now supports multi-statement transactions, automatic","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Redshift의 Apache Iceberg 트랜잭션·충돌 해결·타임 트래블 기능은 2026년 11월에 출시됐다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/","quote":"Posted on: Nov 16, 2026","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"AWS Context는 2026년 12월 정식 출시됐다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/","quote":"AWS Context is now generally available","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"AWS Context는 데이터 관계와 비즈니스 용어 및 정책을 그래프로 매핑한다.","source_url":"https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/","quote":"maps the business terms, rules, and policies agents need to work","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"적격 AWS 자체 데이터·분석 서비스의 AWS Context 그래프 생성과 저장에는 추가 요금이 없다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/","quote":"There is no additional charge to create and store context graphs for","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"AWS Context의 온톨로지와 일부 커넥터는 Preview다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/","quote":"Ontologies, learning from agent feedback, and connections to Amazon SageMaker AI, AWS Streaming services, Databricks, Snowflake and more are available in preview","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"AWS Glue 6.1은 2026년 11월 정식 출시됐다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/","quote":"AWS Glue 6.1 is now generally available.","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Glue 6.1은 내장 데이터 계보, 사용량 추적용 시스템 테이블, Apache Iceberg 구체화 뷰의 증분 갱신 개선을 제공한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/","quote":"adds built-in data lineage, usage tracking with system tables, and","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog의 데이터셋 탐색을 2026년 11월부터 정식 지원한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/","quote":"AWS Glue Data Catalog (GDC) now integrates with Snowflake Horizon","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Fabric HorizonDB는 Microsoft Fabric 내부의 서버리스 PostgreSQL이다.","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Fabric HorizonDB is serverless PostgreSQL built for these patterns.","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Fabric HorizonDB는 2026년 11월 공개 프리뷰에 들어갔다.","source_url":"https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498","quote":"Microsoft Fabric HorizonDB is available in public preview across","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Fabric apps는 거버넌스가 적용된 데이터로 앱을 구성하는 기능을 2026년 11월 정식 출시했다.","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Rayfin and Fabric apps are now generally available, giving developers","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Fabric apps의 Microsoft Copilot 앱 제작 통합은 Frontier 공개 프리뷰다.","source_url":"https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/","quote":"With the new Microsoft Copilot integration, now in Frontier public preview","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"2026년 11월 Fabric Dataflow Gen2의 Mapping Data Flow 변환은 Spark 기반 변환 및 적격 Azure Data Factory·Synapse 파이프라인 마이그레이션 대상으로 정식 제공됐다.","source_url":"https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new#generally-available-features","quote":"Author, execute, and monitor Spark-based transformations in Fabric, or","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"},
+{"claim":"Oracle은 2026년 10월 Snowflake AI Data Cloud를 OCI 퍼스트파티 서비스로 제공할 계획을 발표했다.","source_url":"https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/","quote":"Snowflake AI Data Cloud will be available as a native, first-party","checked_at":"2026-12-04T20:37:26Z","volatile":true,"status":"verified"}
+]}

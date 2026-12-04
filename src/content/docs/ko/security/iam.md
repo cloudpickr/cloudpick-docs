@@ -59,9 +59,9 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 
 | 벤더 | 권장 방식 | 설명 |
 | --- | --- | --- |
-| AWS | **IAM Role** (Instance Profile, Task Role, Execution Role). AI 에이전트는 **IAM for agents**(에이전트·워크로드 ID, SPIFFE 기반, Preview 2026.12) | EC2/ECS/Lambda에 역할을 연결하면 임시 자격 증명이 자동 주입됨 |
+| AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | EC2/ECS/Lambda에 역할을 연결하면 임시 자격 증명이 자동 주입됨. AI 에이전트·워크로드용으로 기존 IAM 역할 위에 SPIFFE 호환 검증 가능 ID를 부여하는 IAM for agents(Preview, 2026-12-01; Amazon EKS·Bedrock AgentCore Runtime/Gateway 지원)도 제공 |
 | Azure | **Managed Identity** (System-assigned / User-assigned) | VM/App Service/Function에 연결. 토큰 자동 발급/갱신 |
-| Google Cloud | **Attached Service Account** + Workload Identity. AI 에이전트는 **Agent Identity**(GA 2026.11)로 외부 서비스·Cloud Run·GKE 인증 | GKE Pod에 Service Account 연결. 키 파일 불필요 |
+| Google Cloud | **Attached Service Account** + Workload Identity | GKE Pod에 Service Account 연결. 키 파일 불필요. AI 에이전트가 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드에 인증하는 Agent Identity(GA, 2026-11-23) 지원 |
 | OCI | **Instance Principal / Resource Principal** | Compute/Function에 동적 그룹 매칭으로 권한 부여 |
 
 **절대 하지 말 것:**
@@ -91,7 +91,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 
 | 벤더 | 크로스 계정/테넌트 | 외부 IdP 연동 |
 | --- | --- | --- |
-| AWS | Cross-account IAM Role (신뢰 정책에 외부 계정 ID 지정) | OIDC/SAML Federation, IAM Identity Center. **IAM Credential Broker**(Public Preview, 2026.11)로 앱·에이전트가 Snowflake·Databricks·Salesforce·Azure/GCP 서비스에 접근할 때 OAuth·자격 증명 처리를 앱마다 다시 구현하지 않아도 됨 |
+| AWS | Cross-account IAM Role (신뢰 정책에 외부 계정 ID 지정) | OIDC/SAML Federation, IAM Identity Center, IAM Credential Broker (Public Preview, 2026-11-29; 외부 SaaS·타 클라우드 접근용) |
 | Azure | B2B Collaboration (Entra ID 게스트), Lighthouse (MSP용) | Entra External ID, Workload Identity Federation |
 | Google Cloud | Cross-project IAM binding, Workload Identity Pool | Workforce Identity Federation, Workload Identity Federation |
 | OCI | Cross-tenancy Policy (`define tenancy`), Identity Domain Federation | SAML/OIDC Federation |
@@ -126,7 +126,8 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 | --- | --- | --- |
 | **중앙 IdP + Federation** | 하나의 IdP에서 인증 후 각 클라우드에 SAML/OIDC로 연동 | Microsoft Entra ID, Okta, Google Workspace |
 | **AWS Identity Center** | AWS 전용 SSO. 외부 IdP 연동 가능 | AWS IAM Identity Center |
-| **크로스 클라우드 워크로드 ID** | 서비스 간 인증을 장기 키 없이 처리 | OIDC Federation, Workload Identity. AWS IAM for agents(Preview)·Google Agent Identity(GA)처럼 에이전트별 검증 가능 ID도 이 축에 해당 |
+| **크로스 클라우드 워크로드 ID** | 서비스 간 인증을 장기 키 없이 처리 | OIDC Federation, Workload Identity |
+| **외부 SaaS·타 클라우드 자격 증명 중개** | 앱·에이전트가 Snowflake·Databricks·Salesforce 및 Azure·GCP 서비스에 접근할 때 앱마다 OAuth·자격 증명 처리를 다시 만들지 않도록 중개 (Public Preview, 2026-11-29) | AWS IAM Credential Broker (Public Preview) |
 
 :::note
 멀티클라우드 환경에서 IdP를 통합하지 않으면: 계정 관리 파편화, 퇴사자 처리 누락, 권한 감사 불가능 등의 문제가 발생합니다. 가장 먼저 해야 할 일은 **하나의 IdP를 정하고 모든 클라우드를 연동**하는 것입니다.

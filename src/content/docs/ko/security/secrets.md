@@ -35,7 +35,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | KMS (Key Management Service) | 벤더 관리 키 / 고객 관리 키(CMK) / BYOK |
-| Azure | Key Vault (Keys) | HSM 지원. Managed HSM으로 전용 HSM. Premium에서 **oct-HSM**(AES 대칭 키) **GA**(2026.11) |
+| Azure | Key Vault (Keys) | HSM 지원 (Premium에서 HSM 기반 AES 대칭 키 `oct-HSM` 지원). Managed HSM으로 전용 HSM |
 | Google Cloud | Cloud KMS | HSM, 외부 키 관리(EKM) 지원 |
 | OCI | OCI Vault (Keys) | 소프트웨어 키 / HSM 키. BYOK 지원 |
 
@@ -52,7 +52,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 
 **AWS** — Secrets Manager와 Parameter Store 두 가지 선택지가 있습니다. 자동 교체가 필요하면 Secrets Manager, 단순 설정값 저장이면 Parameter Store(무료)가 적합합니다. 2025–2026년에 Managed External Secrets 기능이 추가되어 Salesforce, MongoDB Atlas, Confluent Cloud, Jenkins 등 서드파티 자격 증명의 표준화된 관리와 자동 교체도 지원합니다.
 
-**Azure** — Key Vault 하나로 시크릿, 암호화 키, 인증서를 모두 관리합니다. 서비스가 분리되지 않아 관리가 단순합니다.
+**Azure** — Key Vault 하나로 시크릿, 암호화 키, 인증서를 모두 관리합니다. 서비스가 분리되지 않아 관리가 단순합니다. Key Vault Premium에서는 HSM으로 보호되는 AES 대칭 키(`oct-HSM`, 128·192·256비트)를 지원하며, 볼트 내 대칭 키는 Premium 볼트의 HSM 기반 키로만 제공됩니다.
 
 **Google Cloud** — Secret Manager가 버전 관리를 기본 제공하여, 시크릿 변경 이력을 추적하고 이전 버전으로 롤백할 수 있습니다. 교체 스케줄(Rotation Schedule)을 네이티브로 설정할 수 있어, 지정 주기마다 Pub/Sub로 알림을 보내 Cloud Function에서 교체를 실행하는 패턴을 쉽게 구현할 수 있습니다.
 

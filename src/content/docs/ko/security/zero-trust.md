@@ -47,7 +47,7 @@ graph LR
 | **ID 기반 접근** | IAM + Identity Center | Entra ID + Conditional Access | IAM + Workload Identity Federation | Identity Domains + 동적 그룹 |
 | **마이크로세그멘테이션** | Security Groups + PrivateLink | NSG + Private Endpoints | VPC Service Controls + Firewall Rules | NSG + Network Path Analyzer |
 | **디바이스 신뢰** | Verified Access 디바이스 정책 | Intune + Conditional Access | BeyondCorp 디바이스 인증서 | — (서드파티 연동) |
-| **워크로드 간 인증** | IAM Role + STS | Managed Identity | Workload Identity Federation | Instance Principal |
+| **워크로드 간 인증** | IAM Role + STS, IAM for agents (Preview, SPIFFE 호환) | Managed Identity | Workload Identity Federation, Agent Identity (GA) | Instance Principal |
 
 ## 기존 VPC 모델과의 관계
 
@@ -145,8 +145,8 @@ Microsoft는 AI 에이전트를 디렉터리에서 독립 관리되는 1급 ID(f
 | 벤더 | 변화 |
 | --- | --- |
 | **Microsoft** | Entra Workload ID에 Conditional Access + 지속적 접근 평가(CAE) 적용 |
-| **AWS** | 멤버 계정 루트 사용자 MFA 필수화, IAM 역할/OIDC 공급자 쿼터 증가. **IAM for agents**(에이전트·워크로드 ID, SPIFFE 기반, Preview 2026.12)로 에이전트별 검증 가능 ID 부여 |
-| **Google Cloud** | Workforce Identity Federation 확장 — 동기화 없는 속성 기반 SSO, 컨텍스트 인식 IAM. **Agent Identity**(GA 2026.11)로 외부 서비스·Cloud Run·GKE에 에이전트 자체 ID 인증 |
+| **AWS** | 멤버 계정 루트 사용자 MFA 필수화, IAM 역할/OIDC 공급자 쿼터 증가. 기존 IAM 역할 위에 SPIFFE 호환 검증 가능 에이전트·워크로드 ID를 부여하는 IAM for agents(Preview, 2026-12-01; Amazon EKS·Bedrock AgentCore Runtime/Gateway 지원) 추가 |
+| **Google Cloud** | Workforce Identity Federation 확장 — 동기화 없는 속성 기반 SSO, 컨텍스트 인식 IAM. AI 에이전트가 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드에 인증하는 Agent Identity 정식 제공(GA, 2026-11-23) |
 
 멀티클라우드/하이브리드 환경에서는 **SPIFFE/SPIRE** (CNCF Graduated)로 워크로드 간 상호 인증을 표준화할 수 있습니다. 단기 자격 증명(X.509 SVID, JWT)을 자동 발급/회전하여 장기 시크릿을 제거합니다.
 

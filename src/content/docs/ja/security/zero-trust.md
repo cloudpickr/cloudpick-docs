@@ -47,7 +47,7 @@ graph LR
 | **IDベースのアクセス** | IAM + Identity Center | Entra ID + Conditional Access | IAM + Workload Identity Federation | Identity Domains + 動的グループ |
 | **マイクロセグメンテーション** | Security Groups + PrivateLink | NSG + Private Endpoints | VPC Service Controls + Firewall Rules | NSG + Network Path Analyzer |
 | **デバイス信頼** | Verified Accessデバイスポリシー | Intune + Conditional Access | BeyondCorpデバイス証明書 | — (サードパーティ連携) |
-| **ワークロード間認証** | IAM Role + STS | Managed Identity | Workload Identity Federation | Instance Principal |
+| **ワークロード間認証** | IAM Role + STS、IAM for agents（Preview、SPIFFE準拠） | Managed Identity | Workload Identity Federation、Agent Identity（GA） | Instance Principal |
 
 ## 既存のVPCモデルとの関係
 
@@ -145,8 +145,8 @@ Microsoftは、AIエージェントをディレクトリ内で独立管理され
 | ベンダー | 変化 |
 | --- | --- |
 | **Microsoft** | Entra Workload IDにConditional Access＋継続的アクセス評価(CAE)を適用 |
-| **AWS** | メンバーアカウントのルートユーザーMFA必須化、IAMロール/OIDCプロバイダーのクォータ増加。**IAM for agents**（エージェント・ワークロードID、SPIFFEベース、Preview 2026年12月）でエージェントごとの検証可能なIDを付与 |
-| **Google Cloud** | Workforce Identity Federationの拡張 — 同期不要の属性ベースSSO、コンテキスト認識IAM。**Agent Identity**（GA 2026年11月）で外部サービス・Cloud Run・GKEにエージェント自身のIDで認証 |
+| **AWS** | メンバーアカウントのルートユーザーMFA必須化、IAMロール/OIDCプロバイダーのクォータ増加。既存IAMロールの上でSPIFFE準拠の検証可能なエージェント・ワークロードIDを付与するIAM for agents（Preview、2026年12月1日。Amazon EKS・Bedrock AgentCore Runtime/Gateway対応）を追加 |
+| **Google Cloud** | Workforce Identity Federationの拡張 — 同期不要の属性ベースSSO、コンテキスト認識IAM。AIエージェントが独自のIDで外部サービスおよびCloud Run・GKEワークロードに認証するAgent Identityが正式提供（GA、2026年11月23日） |
 
 マルチクラウド/ハイブリッド環境では、**SPIFFE/SPIRE** (CNCF Graduated)によりワークロード間の相互認証を標準化できます。短期認証情報(X.509 SVID、JWT)を自動発行/ローテーションすることで、長期シークレットを排除します。
 

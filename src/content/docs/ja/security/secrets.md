@@ -35,7 +35,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | KMS (Key Management Service) | ベンダー管理鍵 / 顧客管理鍵(CMK) / BYOK |
-| Azure | Key Vault (Keys) | HSM対応。Managed HSMで専用HSM。Premiumで**oct-HSM**（AES対称鍵）が**GA**（2026年11月） |
+| Azure | Key Vault (Keys) | HSM対応（PremiumでHSM保護のAES対称鍵 `oct-HSM` に対応）。Managed HSMで専用HSM |
 | Google Cloud | Cloud KMS | HSM、外部鍵管理(EKM)対応 |
 | OCI | OCI Vault (Keys) | ソフトウェア鍵 / HSM鍵。BYOK対応 |
 
@@ -52,7 +52,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 
 **AWS** — Secrets ManagerとParameter Storeの2つの選択肢があります。自動ローテーションが必要ならSecrets Manager、単純な設定値の保存であればParameter Store(無料)が適しています。2025〜2026年にManaged External Secrets機能が追加され、Salesforce、MongoDB Atlas、Confluent Cloud、Jenkinsなどサードパーティの認証情報も標準化された管理と自動ローテーションに対応しています。
 
-**Azure** — Key Vault一つでシークレット、暗号化鍵、証明書をすべて管理します。サービスが分かれていないため、管理がシンプルです。
+**Azure** — Key Vault一つでシークレット、暗号化鍵、証明書をすべて管理します。サービスが分かれていないため、管理がシンプルです。Key Vault PremiumではHSMで保護されるAES対称鍵（`oct-HSM`、128・192・256ビット）に対応しており、ボールト内の対称鍵はPremiumボールトのHSM保護鍵としてのみ提供されます。
 
 **Google Cloud** — Secret Managerがバージョン管理を標準で提供しており、シークレットの変更履歴を追跡し、以前のバージョンへロールバックできます。ローテーションスケジュールもネイティブで設定可能で、指定周期ごとにPub/Sub通知を送信し、Cloud Functionでローテーションを実行するパターンを容易に実装できます。
 

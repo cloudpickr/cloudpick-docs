@@ -50,7 +50,7 @@ graph LR
 | **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/), [Kyverno](https://kyverno.io/) | Pod 생성 시 정책 강제 (이미지 소스 제한, 리소스 제한 등) |
 | **Network Policy** | Calico, Cilium, 벤더 네이티브 | Pod 간 통신 제어 (기본: 모두 허용 → 명시적 허용만) |
 | **Image Policy** | 서명 검증 (Cosign, Notation) | 승인된 레지스트리/서명된 이미지만 배포 허용 |
-| **Workload Identity** | IRSA / EKS Pod Identity (AWS), Workload Identity (Google Cloud/Azure) | Pod에 클라우드 IAM 역할 매핑 (Service Account Key 불필요). EKS는 IAM for agents의 에이전트·워크로드 ID(SPIFFE, Preview 2026.12)도 Pod Identity와 함께 사용 가능 |
+| **Workload Identity** | IRSA / EKS Pod Identity (AWS; IAM for agents Preview 포함), Workload Identity (Google Cloud/Azure) | Pod에 클라우드 IAM 역할 매핑 (Service Account Key 불필요). EKS는 Pod Identity를 통해 에이전트·워크로드별 SPIFFE 호환 검증 가능 ID 부여도 지원 (Preview) |
 
 ## 플랫폼 운영
 
@@ -127,7 +127,7 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 <Tabs>
 <TabItem label="AWS EKS">
 - 컨트롤 플레인 관리형, 노드는 사용자 관리 (Managed Node Group 또는 Fargate)
-- IRSA·EKS Pod Identity로 Pod별 IAM Role 매핑. IAM for agents의 에이전트·워크로드 ID는 Preview(2026.12)
+- IRSA 및 EKS Pod Identity로 Pod별 IAM Role 매핑 (IAM for agents Preview 지원 — EKS Pod Identity를 통해 에이전트·워크로드에 SPIFFE 호환 검증 가능 ID와 자동 갱신 단기 자격 증명 발급)
 - VPC CNI (Pod에 VPC IP 직접 할당)
 - ALB Ingress Controller로 AWS ALB 자동 생성
 </TabItem>

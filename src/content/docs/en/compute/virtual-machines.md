@@ -28,8 +28,8 @@ However, with VMs users must still manage OS patching, security configuration, a
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | EC2 Graviton (latest m9g/c9g/r9g, m8g, t4g, etc.) | In-house designed Arm processors (latest Graviton5; earlier Graviton4/3/2 still offered). Better price-performance than x86 |
-| Azure | Cobalt 100 (Dpsv6, etc.) / Dpsv5 series | Based on in-house Cobalt 100 and Ampere Altra |
+| AWS | EC2 Graviton (latest m9g/c9g/r9g, m8g, t9g (burstable, GA), t4g, etc.) | In-house designed Arm processors (latest Graviton5; earlier Graviton4/3/2 still offered). Better price-performance than x86. Graviton5 I9g/I9ge/X9g/X9gd are GA. C9gn (based on Nitro v7) and X9gdz are in preview. |
+| Azure | Cobalt 200 VMs (GA) / Cobalt 100 (Dpsv6, etc.) / Dpsv5 series | Based on in-house Cobalt 200/100 and Ampere Altra. Cobalt 200 is available in select regions, with expansion planned by the end of 2026. |
 | Google Cloud | Axion (C4A) / Tau T2A | In-house designed Axion and Arm-based general purpose |
 | OCI | Ampere A1 Compute | Based on Ampere Altra. Free tier available |
 
@@ -37,9 +37,9 @@ However, with VMs users must still manage OS patching, security configuration, a
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | P5, **G7**, G5, Inf2, Trn1/Trn2 | NVIDIA (H100, **RTX PRO 4500 Blackwell**) + in-house chips (Inferentia, Trainium). G7 is the first major cloud offering of RTX PRO Blackwell |
+| AWS | P7 (GA, through EC2 Capacity Blocks for ML), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + in-house chips (Inferentia, Trainium). G7 is the first major cloud offering of RTX PRO Blackwell |
 | Azure | NC, ND, NV series | NVIDIA A100, H100 |
-| Google Cloud | A3, A2, G2 series + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + in-house TPU (latest 7th-gen Ironwood/TPU7x) |
+| Google Cloud | A3, A2, G2 series + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + in-house TPU (7th-generation Ironwood/TPU7x is GA, with 8th-generation TPU 8t/8i families coming soon) |
 | OCI | GPU Instances (A10, A100, H100) | NVIDIA GPU. Bare Metal option available |
 
 :::note
@@ -75,8 +75,8 @@ VMs are the **compute service with the greatest management burden**. You have to
 | You want to freely combine CPU/memory in 1-vCPU increments | Google Cloud Compute Engine (Custom Machine Type) or OCI (Flexible Shape) |
 | Your goal is Arm-based cost savings | AWS EC2 Graviton |
 | You want to use an Arm VM on the free tier | OCI Ampere A1 |
-| You need GPU/AI accelerators + in-house chips (Inferentia, Trainium) | AWS EC2 (P5, Inf2, Trn1) |
-| You need a bare metal server | OCI Bare Metal or AWS Bare Metal |
+| You need GPU/AI accelerators + in-house chips (Inferentia, Trainium) | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
+| You need a bare metal server | OCI Bare Metal, AWS Bare Metal, or Google Cloud C4D bare metal (GA). Local SSD `*-lssd-metal` machine types and support for up to 10 NICs per instance are in preview. |
 
 ## Purchasing options (pricing models)
 
@@ -96,7 +96,7 @@ For the same VM, price can vary greatly depending on the commitment model.
 | --- | --- | --- | --- |
 | AWS | On-Demand | Reserved Instance + Savings Plans | Spot Instance |
 | Azure | Pay-As-You-Go | Reserved VM Instance + Savings Plan | Spot VM |
-| Google Cloud | On-Demand | Committed Use Discount (CUD) | Preemptible / Spot VM |
+| Google Cloud | On-Demand | Committed Use Discount (CUD). When creating an on-demand reservation in the Google Cloud console, you can purchase and attach a hardware resource-based commitment matching the reserved resources (GA). | Preemptible / Spot VM |
 | OCI | Pay-As-You-Go | Monthly Flex / Annual Flex / Universal Credits | Preemptible Instance |
 
 > The figures above are as of the time this document was written and are subject to change. Check each vendor's official pricing page for the latest prices.

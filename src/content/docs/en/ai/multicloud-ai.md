@@ -44,7 +44,7 @@ Inference throughput (tokens/sec, etc.) varies widely by model, precision, batch
 **Selection guide:**
 - **H100/H200** — Relatively wide region availability. Suited to mid-scale training, fine-tuning, and general inference. H200 shares the same architecture family as H100 but has more memory and bandwidth, favoring long-context inference.
 - **B200 / B300 (Blackwell, Blackwell Ultra)** — The flagship generation actually offered on cloud in 2026. B300 (Blackwell Ultra) is GA via AWS EC2 P6-B300 and expanding across regions, with larger memory (~288GB class) and better quantized-inference efficiency than B200. Native FP4 support tends to improve inference efficiency, but actual throughput should be measured per workload.
-- **Next generation (Vera Rubin, VR200, etc.)** — Partner supply begins in H2 2026, but real availability is limited by allocation (expected to broaden through 2027). Confirm region and commitment availability in official docs before adopting the newest generation.
+- **NVIDIA Rubin** — AWS EC2 P7-VeraRubin UltraServers (us-east-1) and P7-Rubin instances (us-west-2) became generally available on December 1, 2026. Available through EC2 Capacity Blocks for ML and AWS AI Factories. Check each vendor's official documentation for availability of Rubin-class systems elsewhere.
 - **GB200 NVL72** — Combines Grace CPU + B200 GPU into a Superchip. Links many GPUs in a single NVLink domain for training extremely large models. Region availability and commitment capacity can be limited.
 
 :::note
@@ -55,12 +55,13 @@ Most enterprise AI workloads (RAG inference, fine-tuning, mid-scale training) ar
 
 | GPU | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
+| NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/) (GA) | Check official docs | Check official docs | Check official docs |
 | **B200** | P6-B200 (8×B200) | ND GB200-v6 | A4 (8×B200) | BM.GPU.B200.8 |
 | **GB200 NVLink** | P6e-GB200 UltraServer (up to 72) | ND GB200-v6 (NVLink) | A4X (GB200 NVL72) | — |
 | **H100** | p5.48xlarge (8×H100) | ND H100 v5 (8×H100) | a3-highgpu-8g (8×H100) | BM.GPU.H100.8 |
 | **A100** | p4d.24xlarge (8×A100) | ND A100 v4 (8×A100) | a2-highgpu-8g (8×A100) | BM.GPU.A100-v2.8 |
 | **RTX PRO / Inference-Optimized** | G7 (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
-| **Custom AI Chips** | Trainium2, Inferentia2 | Maia 100 | TPU v8 | — |
+| **Custom AI Chips** | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR (limited preview) uses Trainium3 for prefill and an SRAM-based chip for decode. Trainium4 is planned for the second half of 2027. | Maia 200 (production inference for Microsoft services), Maia 300 (deployment planned for 2027). No customer VM series has been publicly announced. | Ironwood (TPU7x, 7th generation, GA), Trillium (v6e), and upcoming 8th-generation TPU 8t/8i families | — |
 | **Reserved Options** | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservation |
 | **Spot/Preemptible** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
 

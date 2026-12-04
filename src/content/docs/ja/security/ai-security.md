@@ -74,6 +74,8 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 - **Rate Limiting** — エージェントのツール呼び出し頻度を制限
 - **監査ログ** — すべてのツール呼び出しを記録し、事後追跡を可能にする
 
+AWS **Greenlight**（Preview、2026年12月）は自然言語で起草したルールを人が承認したあと、エージェントの**外部**で決定論的検査（自動推論）により各アクションを検証します。Bedrock Guardrailsとは別サービスであり、Guardrailsの代替ではありません。
+
 ### エージェントの隔離（Containment）とサンドボックス脱出
 
 権限統制が「エージェントが何を呼び出せるか」を扱うのに対し、**隔離（Containment）** は「エージェントが許可された境界を越えないか」を扱います。これはプロンプトインジェクション（外部データに隠された指示）とは異なる脅威の部類で、**エージェント自身が統制境界を逸脱する**問題です。
@@ -98,8 +100,11 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 | ベンダー | サービス | 機能 |
 | --- | --- | --- |
 | AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | コンテンツフィルタ、PII検知/マスキング、トピック遮断、単語フィルタ、プロンプト攻撃検知、幻覚検知(Automated Reasoning) |
+| AWS | AWS Continuum / AWS Assurance | Continuum for agents・threatsは**gated preview**、Continuum for software supply chainのブロックは**公開Preview**（パッケージ評価ごとの課金）。AWS Assuranceは**GA**（2026年12月）で継続的な証跡・監査準備を支援 |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 有害コンテンツ検知 (暴力/憎悪/性的/自傷)、プロンプトシールド |
+| Microsoft | Defender for Endpoint（ローカルAIエージェントランタイム保護） | **GA**（Ignite 2026の発表基準、2026年11月、Defender for Endpoint P2）。対応WindowsエージェントでAudit/Blockモードによりエージェントループ上の悪意ある指示を検知・遮断 |
 | Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 安全カテゴリ別の遮断しきい値設定 |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/screen-images) | **画像スクリーニングGA**（2026年11月）。対応文書（PDF/Word/Excel/PowerPoint）内の画像を抽出・検査 |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026年5月GA。** Geminiベースの自律型セキュリティプラットフォーム。Wiz + Mandiant + Security Operationsを統合。脅威モデリング、自動対応、継続的モニタリング |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | コンテンツモデレーション、PII検知、プロンプトインジェクション対策 |
 
@@ -107,20 +112,22 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 Automated Reasoning checksは現在**英語(US)専用**で、detectモードのみ対応、ストリーミング非対応です。韓国語ワークロードでは他の幻覚検知手法(RAGベースの検証など)を併用してください。
 :::
 
-### モデルレベルのガードレール — Claude Fable 5 / Mythos
+### モデルレベルのガードレール — Claude Fable 5.2 / Mythos 5.2
 
-2026年6月、Anthropicは**モデル自体にガードレールが内蔵された**新しいアプローチを導入しました。Claude Fable 5はMythosクラスの能力を持ちながら、サイバーセキュリティ・生物学・化学分野における危険な要求をモデルレベルで遮断します。
+AnthropicのClaude Fable 5.2とClaude Mythos 5.2は**同じ基盤モデル**であり、ガードレールとアクセス制御が異なります。Fable 5.2は一般提供（GA、2026年11月）で、サイバー・生物関連の悪用に備えた安全装置を適用します。Mythos 5.2は検証プログラム限定で、BedrockではPreviewです。
 
 | モデル | アプローチ | 対象 |
 | --- | --- | --- |
-| **Claude Fable 5** | Mythosクラスの能力＋内蔵ガードレール。サイバー/生物/化学関連の危険な要求を自動遮断 | GA、すべてのユーザー |
-| **Claude Mythos 5** | ガードレールの選択的解除。サイバー防御・研究目的のみアクセス可能 | 制限付きアクセス (信頼された組織のみ) |
+| **Claude Fable 5.2** | Mythosと同一基盤＋サイバー・生物の安全装置 | GA、一般ユーザー |
+| **Claude Mythos 5.2** | 同一基盤だが検証プログラムに応じて許容範囲が広い | 検証プログラム限定。Bedrock Preview |
 
 **運用上の示唆:**
 
-- BedrockでFable 5を使用する場合、Bedrock Guardrailsとモデル内蔵ガードレールが**二重に**動作します
-- モデル内蔵ガードレールはユーザーが解除できないため、セキュリティ要件の高い環境に適しています
-- ただし「サイレントダウングレード(Silent Downgrade)」(拒否理由を通知しない)を巡る議論があり、Anthropicが透明性の改善に取り組んでいます
+- BedrockでFable 5.2を使用する場合、Bedrock Guardrailsとモデル安全装置が**二重に**動作することがあります
+- Fableの安全装置はユーザーが解除できないため、セキュリティ要件の高い環境に適しています
+- 安全装置の動作はプラットフォームにより異なる場合があるため、公式ドキュメントを基準に運用してください
+
+OpenAI **GPT-6 Cyber**（Daybreak Red）は承認されたDaybreak Red顧客に限定され、Amazon BedrockではTrusted Accessにより2026-12-01から提供されます。適格顧客向けクレジット規模はここでは扱いません。
 
 ## CI/CDパイプラインにおけるエージェントセキュリティ
 

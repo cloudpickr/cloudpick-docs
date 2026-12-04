@@ -145,8 +145,8 @@ Microsoft는 AI 에이전트를 디렉터리에서 독립 관리되는 1급 ID(f
 | 벤더 | 변화 |
 | --- | --- |
 | **Microsoft** | Entra Workload ID에 Conditional Access + 지속적 접근 평가(CAE) 적용 |
-| **AWS** | 멤버 계정 루트 사용자 MFA 필수화, IAM 역할/OIDC 공급자 쿼터 증가 |
-| **Google Cloud** | Workforce Identity Federation 확장 — 동기화 없는 속성 기반 SSO, 컨텍스트 인식 IAM |
+| **AWS** | 멤버 계정 루트 사용자 MFA 필수화, IAM 역할/OIDC 공급자 쿼터 증가. **IAM for agents**(에이전트·워크로드 ID, SPIFFE 기반, Preview 2026.12)로 에이전트별 검증 가능 ID 부여 |
+| **Google Cloud** | Workforce Identity Federation 확장 — 동기화 없는 속성 기반 SSO, 컨텍스트 인식 IAM. **Agent Identity**(GA 2026.11)로 외부 서비스·Cloud Run·GKE에 에이전트 자체 ID 인증 |
 
 멀티클라우드/하이브리드 환경에서는 **SPIFFE/SPIRE** (CNCF Graduated)로 워크로드 간 상호 인증을 표준화할 수 있습니다. 단기 자격 증명(X.509 SVID, JWT)을 자동 발급/회전하여 장기 시크릿을 제거합니다.
 

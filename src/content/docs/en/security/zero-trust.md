@@ -144,9 +144,9 @@ Microsoft introduced [Entra Agent ID](https://learn.microsoft.com/entra/workload
 
 | Vendor | Change |
 | --- | --- |
-| **Microsoft** | Applied Conditional Access + Continuous Access Evaluation (CAE) to Entra Workload ID |
-| **AWS** | Made MFA mandatory for member account root users, increased IAM role/OIDC provider quotas |
-| **Google Cloud** | Expanded Workforce Identity Federation — attribute-based SSO without synchronization, context-aware IAM |
+| **Microsoft** | Applied Conditional Access + Continuous Access Evaluation (CAE) to Entra Workload ID. |
+| **AWS** | Made MFA mandatory for member account root users, increased IAM role/OIDC provider quotas. **IAM for agents** (agent and workload identity, SPIFFE-based, Preview Dec 2026) issues a verifiable identity per agent |
+| **Google Cloud** | Expanded Workforce Identity Federation — attribute-based SSO without synchronization, context-aware IAM. **Agent Identity** (GA Nov 2026) authenticates agents to external services, Cloud Run, and GKE with the agent's own identity |
 
 In multicloud/hybrid environments, **SPIFFE/SPIRE** (a CNCF Graduated project) can standardize mutual authentication between workloads. It automatically issues and rotates short-lived credentials (X.509 SVID, JWT), eliminating long-lived secrets.
 

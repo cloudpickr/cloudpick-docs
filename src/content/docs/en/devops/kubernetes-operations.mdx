@@ -50,7 +50,7 @@ graph LR
 | **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/), [Kyverno](https://kyverno.io/) | Enforces policy on pod creation (image source restrictions, resource limits, etc.) |
 | **Network Policy** | Calico, Cilium, vendor-native | Controls pod-to-pod communication (default: allow all → allow explicitly only) |
 | **Image Policy** | Signature verification (Cosign, Notation) | Allows deployment only from approved registries/signed images |
-| **Workload Identity** | IRSA (AWS), Workload Identity (Google Cloud/Azure) | Maps a cloud IAM role to a pod (no Service Account Key needed) |
+| **Workload Identity** | IRSA / EKS Pod Identity (AWS), Workload Identity (Google Cloud/Azure) | Maps a cloud IAM role to a pod (no Service Account Key needed). On EKS, IAM for agents agent and workload identity (SPIFFE, Preview Dec 2026) can also be used with Pod Identity |
 
 ## Platform Operations
 
@@ -127,7 +127,7 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 <Tabs>
 <TabItem label="AWS EKS">
 - Control plane is managed; nodes are user-managed (Managed Node Group or Fargate)
-- IRSA maps IAM Roles per pod
+- IRSA and EKS Pod Identity map IAM Roles per pod. IAM for agents agent and workload identity is Preview (Dec 2026)
 - VPC CNI (assigns VPC IPs directly to pods)
 - ALB Ingress Controller automatically creates an AWS ALB
 </TabItem>

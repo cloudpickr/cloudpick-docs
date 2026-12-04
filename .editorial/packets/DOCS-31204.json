@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31204",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1·2: 2026-11~12 AI·ID·워크로드 보안 발표(Greenlight, Continuum/Assurance, IAM for agents, Agent Identity, Model Armor 이미지 스크리닝, Defender 로컬 에이전트 런타임, Key Vault oct-HSM, Fable/Mythos 5.2, GPT-6 Cyber)를 security/ai-security·iam·zero-trust·secrets 및 devops/kubernetes-operations(ko/en/ja)에 반영했다. 새 문서·제목·분할·사이드바는 없다.",
+    "문서 기준 마커는 기존 월(ai-security 2026년 10월, iam 2026년 9월 등)을 유지한다. 이 PR은 확인된 상태·제품 서술만 바꾼다.",
+    "보류: (5) Trusted identity propagation은 iam.md에 적합한 기존 위치가 없어 생략. (12) MadPot 12개월 AI 노출 시스템 분석은 AWS Security Blog 1차 출처를 찾지 못해 생략(aboutamazon CISO 글은 확인했으나 지시서의 보안 블로그 요건 미충족). Defender 로컬 에이전트 런타임은 Book of News·Ignite 블로그는 GA이나 Learn 문서는 여전히 Preview 표기 — 발표 기준으로 GA를 반영하고 Learn 표기 지연을 보고에 기록."
+  ],
+  "target_path": "src/content/docs/ko/security/ai-security.md",
+  "changed_paths": [
+    "src/content/docs/ko/security/ai-security.md",
+    "src/content/docs/en/security/ai-security.md",
+    "src/content/docs/ja/security/ai-security.md",
+    "src/content/docs/ko/security/iam.md",
+    "src/content/docs/en/security/iam.md",
+    "src/content/docs/ja/security/iam.md",
+    "src/content/docs/ko/security/zero-trust.md",
+    "src/content/docs/en/security/zero-trust.md",
+    "src/content/docs/ja/security/zero-trust.md",
+    "src/content/docs/ko/security/secrets.md",
+    "src/content/docs/en/security/secrets.md",
+    "src/content/docs/ja/security/secrets.md",
+    "src/content/docs/ko/devops/kubernetes-operations.mdx",
+    "src/content/docs/en/devops/kubernetes-operations.mdx",
+    "src/content/docs/ja/devops/kubernetes-operations.mdx"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "composer",
+    "provider": "cursor"
+  },
+  "claim_ledger": [
+    {
+      "claim": "AWS Greenlight는 Preview이며, 승인된 규칙을 에이전트 외부에서 결정론적으로 검사하는 자동화된 추론 서비스로 Bedrock Guardrails와 별개다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+      "quote": "Today, AWS announced the preview of AWS Greenlight, a new automated reasoning service that keeps your agent within bounds and on task, so you can trust it with complex work. Approved rules are enforced outside the agent, with deterministic checks on every action before it runs.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Continuum for agents는 gated preview다.",
+      "source_url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+      "quote": "AWS Continuum for agents, now in gated preview, discovers agents running across AWS, Microsoft Azure, and Google Cloud",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Continuum for threats는 gated preview다.",
+      "source_url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+      "quote": "Once those applications are running in production, AWS Continuum for threats, now in gated preview, correlates security findings, investigates Amazon GuardDuty alerts with additional context, and can perform containment actions that customers have authorized in advance",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Continuum for software supply chain 차단은 공개 Preview이며 패키지 평가별 과금이다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+      "quote": "Its blocking capability is now available in public preview and checks open-source packages and MCP servers before they are installed, blocking those identified as malicious. Blocking is available in public preview in the US East (N. Virginia), US West (Oregon), and Europe (Frankfurt) AWS Regions and is priced per package evaluation.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Assurance는 2026-12-01 GA다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+      "quote": "Today, AWS announces the general availability of AWS Assurance, an AI-powered compliance service that removes the manual toil of evidence collection and helps governance, risk, and compliance (GRC) teams stay audit-ready.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS IAM for agents의 에이전트·워크로드 ID는 SPIFFE 기반이며 Preview(2026-12-01)다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/",
+      "quote": "Today, AWS Identity and Access Management (IAM) announces support for verifiable AI agent and workload identities, now in preview. Identities are Secure Production Identity Framework for Everyone (SPIFFE) compliant.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon EKS는 IAM for agents의 에이전트·워크로드 ID를 Pod Identity와 함께 Preview로 지원한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/",
+      "quote": "Today, Amazon Elastic Kubernetes Service (Amazon EKS) announces support for agent and workload identity from AWS Identity and Access Management (IAM), in preview. Now Amazon EKS Pod Identity also gives each agent or workload its own verifiable identity.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS IAM Credential Broker는 Public Preview(2026-11-29)다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/",
+      "quote": "Today, AWS announces the public preview of AWS IAM Credential Broker. Your applications and agents can now reach systems such as Snowflake, Databricks, Salesforce, and services in Azure and GCP without your teams rebuilding OAuth and credential handling in every app.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud Agent Identity로 외부 서비스·Cloud Run·GKE에 에이전트 자체 ID 인증이 2026-11-23 GA다.",
+      "source_url": "https://docs.cloud.google.com/iam/docs/release-notes",
+      "quote": "Feature Authenticating agents on Google Cloud to external services and workloads hosted on Cloud Run or Google Kubernetes Engine (GKE) by using an agent's own identity is generally available.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Model Armor 이미지 스크리닝은 2026-11-10 GA다.",
+      "source_url": "https://docs.cloud.google.com/model-armor/release-notes",
+      "quote": "Feature Model Armor image screening is generally available (GA). You can extract and screen images embedded within supported rich text documents (PDF, Word, Excel, and PowerPoint).",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Microsoft Defender 로컬 AI 에이전트 런타임 보호는 Windows에서 GA로 발표되었으며 Defender for Endpoint P2에서 Audit/Block 모드를 지원한다.",
+      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news/",
+      "quote": "Agent-native runtime protection on Windows is generally available for Claude Code, GitHub Copilot CLI, GitHub Copilot app, Claude Desktop (Code), VS Code GitHub Copilot extension and VS Code Claude Code extension. Runtime protection can be configured in the Defender or Microsoft Intune portal with either Audit or Block mode selected. Runtime protection for local AI agents will be available to Defender for Endpoint P2 customers.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Key Vault Premium은 oct-HSM(AES 대칭 키)를 지원한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys",
+      "quote": "Azure Key Vault Premium supports HSM-protected symmetric keys through the oct-HSM key type. Symmetric keys in vaults are HSM-backed only and require a Premium vault.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Claude Fable 5.2와 Claude Mythos 5.2는 같은 기반 모델이며 가드레일·접근 제어가 다르다.",
+      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "quote": "Claude Fable and Claude Mythos are the same underlying model. Fable has strong cybersecurity and biology safeguards to guard against misuse, which allows us to make it available to all users. Organizations pursuing beneficial applications in cybersecurity or biomedical research can apply for access to Mythos through our recently expanded Life Sciences and Cyber Verification Programs.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Claude Mythos 5.2는 Bedrock에서 Preview이며 검증 프로그램 한정이다.",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html",
+      "quote": "Claude Mythos 5.2 is Anthropic's frontier model for cybersecurity and life sciences research, available through Anthropic's verification programs. It is the same underlying model as Claude Fable 5.2; the two differ in safeguards and access. This model is a Preview and is made available to you as a \"Beta Service\" as defined in the AWS Service Terms.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OpenAI GPT-6 Cyber(Daybreak Red)는 적격·승인 고객 한정이며 Bedrock Trusted Access로 2026-12-01부터 제공된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/",
+      "quote": "Starting today, eligible customers can access Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol and Daybreak Blue: GPT-6 Luna from OpenAI on Amazon Bedrock. Access to the models requires enrollment in Daybreak access from OpenAI.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "GPT-6 Cyber Bedrock 접근은 Trusted Access for Cyber 등록이 필요하다.",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html",
+      "quote": "Access to this model is limited to eligible customers. For more information, see Trusted Access programs. Access to this model requires enrollment in Trusted Access for Cyber from OpenAI.",
+      "checked_at": "2026-12-04T20:34:12Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

@@ -35,7 +35,7 @@ Services that manage the keys used to encrypt secrets.
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | KMS (Key Management Service) | Vendor-managed keys / customer-managed keys (CMK) / BYOK |
-| Azure | Key Vault (Keys) | HSM support. Dedicated HSM via Managed HSM |
+| Azure | Key Vault (Keys) | HSM support. Dedicated HSM via Managed HSM. Premium supports **oct-HSM** (AES symmetric keys), **GA** (Nov 2026) |
 | Google Cloud | Cloud KMS | Supports HSM and external key management (EKM) |
 | OCI | OCI Vault (Keys) | Software keys / HSM keys. BYOK support |
 

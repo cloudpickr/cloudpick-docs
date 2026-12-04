@@ -74,6 +74,8 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 - **Rate Limiting** — 에이전트의 도구 호출 빈도 제한
 - **감사 로그** — 모든 도구 호출을 기록하여 사후 추적 가능
 
+AWS **Greenlight**(Preview, 2026.12)는 자연어로 초안한 규칙을 사람이 승인한 뒤, 에이전트 **외부**에서 결정론적 검사(자동화된 추론)로 매 행동을 검증합니다. Bedrock Guardrails와는 별개 서비스이며 Guardrails 대체로 쓰지 않습니다.
+
 ### 에이전트 격리(Containment)와 샌드박스 탈출
 
 권한 통제가 "에이전트가 무엇을 호출할 수 있는가"를 다룬다면, **격리(Containment)** 는 "에이전트가 허용된 경계를 벗어나지 못하게 하는가"를 다룹니다. 이는 프롬프트 인젝션(외부 데이터에 숨은 지시)과는 다른 위협 부류로, **에이전트가 스스로 통제 경계를 이탈**하는 문제입니다.
@@ -98,8 +100,11 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | 벤더 | 서비스 | 기능 |
 | --- | --- | --- |
 | AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | 콘텐츠 필터, PII 탐지/마스킹, 주제 차단, 단어 필터, 프롬프트 공격 탐지, 환각 탐지(Automated Reasoning) |
+| AWS | AWS Continuum / AWS Assurance | Continuum for agents·threats는 **gated preview**, Continuum for software supply chain 차단은 **공개 Preview**(패키지 평가별 과금). AWS Assurance는 **GA**(2026.12)로 지속 증적·감사 준비 |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 유해 콘텐츠 탐지 (폭력/혐오/성적/자해), 프롬프트 실드 |
+| Microsoft | Defender for Endpoint (로컬 AI 에이전트 런타임 보호) | **GA**(Ignite 2026 발표 기준, 2026.11, Defender for Endpoint P2). 지원되는 Windows 에이전트에서 Audit/Block 모드로 에이전트 루프의 악성 지시를 탐지·차단 |
 | Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 안전 카테고리별 차단 임계값 설정 |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/screen-images) | **이미지 스크리닝 GA**(2026.11). 지원 문서(PDF/Word/Excel/PowerPoint)에 포함된 이미지 추출·검사 |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026.05 GA.** Gemini 기반 자율 보안 플랫폼. Wiz + Mandiant + Security Operations 통합. 위협 모델링, 자동 대응, 지속적 모니터링 |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | 콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어 |
 
@@ -107,20 +112,22 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 Automated Reasoning checks는 현재 **영어(US) 전용**이며, detect 모드만 지원하고 스트리밍은 미지원입니다. 한국어 워크로드에서는 다른 환각 탐지 방법(RAG 기반 검증 등)을 병행하세요.
 :::
 
-### 모델 수준 가드레일 — Claude Fable 5 / Mythos
+### 모델 수준 가드레일 — Claude Fable 5.2 / Mythos 5.2
 
-2026년 6월, Anthropic은 **모델 자체에 가드레일이 내장된** 새로운 접근 방식을 도입했습니다. Claude Fable 5는 Mythos급 능력을 가지면서도, 사이버보안·생물학·화학 분야에서 위험한 요청을 모델 레벨에서 차단합니다.
+Anthropic의 Claude Fable 5.2와 Claude Mythos 5.2는 **같은 기반 모델**이며, 가드레일·접근 제어가 다릅니다. Fable 5.2는 일반 제공(GA, 2026.11)이며 사이버·생물 관련 오남용에 대비한 안전장치를 적용합니다. Mythos 5.2는 검증 프로그램 한정이며 Bedrock에서는 Preview입니다.
 
 | 모델 | 접근 방식 | 대상 |
 | --- | --- | --- |
-| **Claude Fable 5** | Mythos급 능력 + 내장 가드레일. 사이버/생물/화학 관련 위험 요청 자동 차단 | GA, 모든 사용자 |
-| **Claude Mythos 5** | 가드레일 선택적 해제. 사이버 방어·연구 목적으로만 접근 가능 | 제한적 접근 (신뢰된 조직만) |
+| **Claude Fable 5.2** | Mythos와 동일 기반 + 사이버·생물 안전장치 | GA, 일반 사용자 |
+| **Claude Mythos 5.2** | 동일 기반이나 검증 프로그램에 따라 허용 범위가 넓음 | 검증 프로그램 한정. Bedrock Preview |
 
 **운영 시사점:**
 
-- Bedrock에서 Fable 5 사용 시, Bedrock Guardrails와 모델 내장 가드레일이 **이중으로** 동작합니다
-- 모델 내장 가드레일은 사용자가 해제할 수 없으므로, 보안 요건이 높은 환경에 적합합니다
-- 다만 "알림 없는 기능 저하(Silent Downgrade)"(거부 사유를 알려주지 않음) 논란이 있었으며, Anthropic이 투명성을 개선 중입니다
+- Bedrock에서 Fable 5.2 사용 시, Bedrock Guardrails와 모델 안전장치가 **이중으로** 동작할 수 있습니다
+- Fable의 안전장치는 사용자가 해제할 수 없으므로, 보안 요건이 높은 환경에 적합합니다
+- 안전장치 동작은 플랫폼에 따라 다를 수 있으므로 공식 문서를 기준으로 운영하세요
+
+OpenAI **GPT-6 Cyber**(Daybreak Red)는 승인된 Daybreak Red 고객 한정이며, Amazon Bedrock에서는 Trusted Access로 2026.12.01부터 제공됩니다. 적격 고객 크레딧 규모는 다루지 않습니다.
 
 ## CI/CD 파이프라인에서의 에이전트 보안
 

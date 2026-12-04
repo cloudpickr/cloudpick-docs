@@ -59,9 +59,9 @@ How to grant permissions to **non-human workloads** such as EC2, Lambda, contain
 
 | Vendor | Recommended method | Description |
 | --- | --- | --- |
-| AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | Attaching a role to EC2/ECS/Lambda automatically injects temporary credentials |
+| AWS | **IAM Role** (Instance Profile, Task Role, Execution Role). For AI agents, **IAM for agents** (agent and workload identity, SPIFFE-based, Preview Dec 2026) | Attaching a role to EC2/ECS/Lambda automatically injects temporary credentials. Agent and workload identity records which agent made each request separately from the role |
 | Azure | **Managed Identity** (System-assigned / User-assigned) | Attached to VM/App Service/Function. Tokens are automatically issued/renewed |
-| Google Cloud | **Attached Service Account** + Workload Identity | Attach a Service Account to a GKE Pod. No key file needed |
+| Google Cloud | **Attached Service Account** + Workload Identity. For AI agents, **Agent Identity** (GA Nov 2026) authenticates to external services, Cloud Run, and GKE | Attach a Service Account to a GKE Pod. No key file needed. |
 | OCI | **Instance Principal / Resource Principal** | Grant permissions to Compute/Function via dynamic group matching |
 
 **Never do this:**
@@ -91,9 +91,9 @@ For when an external organization or SaaS service needs access to your cloud res
 
 | Vendor | Cross-account/tenant | External IdP integration |
 | --- | --- | --- |
-| AWS | Cross-account IAM Role (external account ID specified in trust policy) | OIDC/SAML Federation, IAM Identity Center |
+| AWS | Cross-account IAM Role (external account ID specified in trust policy) | OIDC/SAML Federation, IAM Identity Center. **IAM Credential Broker** (Public Preview, Nov 2026) lets applications and agents reach Snowflake, Databricks, Salesforce, and Azure/GCP services without rebuilding OAuth and credential handling in each app |
 | Azure | B2B Collaboration (Entra ID guests), Lighthouse (for MSPs) | Entra External ID, Workload Identity Federation |
-| Google Cloud | Cross-project IAM binding, Workload Identity Pool | Workforce Identity Federation, Workload Identity Federation |
+| Google Cloud | Cross-project IAM binding, Workload Identity Pool | Workforce Identity Federation, Workload Identity Federation. |
 | OCI | Cross-tenancy Policy (`define tenancy`), Identity Domain Federation | SAML/OIDC Federation |
 
 :::caution
@@ -126,7 +126,7 @@ Creating separate accounts with each vendor when using multiple clouds leads to 
 | --- | --- | --- |
 | **Central IdP + federation** | Authenticate once with a single IdP, then federate to each cloud via SAML/OIDC | Microsoft Entra ID, Okta, Google Workspace |
 | **AWS Identity Center** | AWS-native SSO. Can integrate with an external IdP | AWS IAM Identity Center |
-| **Cross-cloud workload identity** | Handles service-to-service authentication without long-term keys | OIDC Federation, Workload Identity |
+| **Cross-cloud workload identity** | Handles service-to-service authentication without long-term keys | OIDC Federation, Workload Identity. Per-agent verifiable identities such as AWS IAM for agents (Preview) and Google Agent Identity (GA) also fall on this axis |
 
 :::note
 If you don't unify the IdP in a multi-cloud environment, problems arise: fragmented account management, missed offboarding, and impossible permission audits. The first thing to do is **choose a single IdP and federate all clouds to it**.

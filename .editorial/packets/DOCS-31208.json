@@ -1,102 +1,21 @@
 {
-  "schema_version": 1,
-  "jira_key": "DOCS-31208",
-  "policy_action": "update",
-  "tier_hint": "B",
-  "tier_reasons": [
-    "축1·2: 2026-11~12 네트워킹·AI 게이트웨이 발표를 api-gateway.md / vpc-subnet.md / cdn.md (ko/en/ja)에 반영했다. 대상 문서는 networking/api-gateway·load-balancer·vpc-subnet·cdn이며, load-balancer는 자연스러운 삽입 위치가 없어 본문 미변경. 새 문서·제목·분할·사이드바는 없다.",
-    "문서 기준 마커는 기존 월(api-gateway·load-balancer·vpc-subnet: 2026년 9월, cdn: 2026년 10월)을 유지한다. 이 PR은 확인된 제품·상태 서술만 바꾼다.",
-    "보류: (4) GCP DENY_BY_DEFAULT는 글로벌 Anycast 셀에 넣기 어색해 생략. (5) GCP 다수 LB IPv6 프런트엔드 GA는 문서에 IPv6 섹션이 없어 생략. (8) Cloud WAN Policy Dry Run/Flow Logs/BGP communities는 vpc-subnet의 Cloud WAN 포인터 문장에 심화 서술을 넣으면 새 주제에 가까워 보고만. (3) Azure AI Gateway GA·마이그레이션 일정은 기존 서술과 일치해 미수정. Azure AI Gateway 요금·무료 한도는 출처 충돌로 미기재."
-  ],
-  "target_path": "src/content/docs/ko/networking/api-gateway.md",
-  "changed_paths": [
-    "src/content/docs/ko/networking/api-gateway.md",
-    "src/content/docs/en/networking/api-gateway.md",
-    "src/content/docs/ja/networking/api-gateway.md",
-    "src/content/docs/ko/networking/vpc-subnet.md",
-    "src/content/docs/en/networking/vpc-subnet.md",
-    "src/content/docs/ja/networking/vpc-subnet.md",
-    "src/content/docs/ko/networking/cdn.md",
-    "src/content/docs/en/networking/cdn.md",
-    "src/content/docs/ja/networking/cdn.md"
-  ],
-  "generated_by_llm": true,
-  "writer": {
-    "model": "composer",
-    "provider": "cursor"
-  },
-  "claim_ledger": [
-    {
-      "claim": "Amazon Bedrock Gateway와 smart routing은 선택된 고객 대상 gated preview이며, 2026-12-01에 발표되었다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
-      "quote": "Amazon Bedrock Gateway and smart routing are available in preview for select customers.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Bedrock Gateway는 Okta·Entra ID 또는 IAM으로 인증하고, 사용자·그룹별 모델 접근과 일·주·월 달러 한도를 강제하며, 폴백 모델을 정의하고 S3·CloudWatch·OpenTelemetry·CloudTrail로 기록하며 외부 모델 제공자를 지원한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
-      "quote": "With Amazon Bedrock Gateway, you connect your identity provider, such as Okta or Microsoft Entra ID, or use AWS Identity and Access Management (IAM), and point your applications and coding tools at a gateway. The gateway routes each request to Amazon Bedrock models or to supported external providers using your own credentials. It ties each request to the person or application that sent it, controls which models each user and group can access, and enforces daily, weekly, or monthly dollar limits. Administrators can also define fallback models for when a model is unavailable. Each request is recorded in your Amazon S3 bucket with the caller, model, and cost. You can also use Amazon CloudWatch, OpenTelemetry, and AWS CloudTrail for observability.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Bedrock Gateway Smart routing은 요청마다 적합한 모델을 선택하며 섀도 모드로 사전 확인할 수 있다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
-      "quote": "Create a router with the models you choose, then run it in shadow mode on live traffic to see its choices and projected savings before you switch.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Bedrock Gateway는 조직 내 AI 추론(모델 요청) 거버넌스용이며, 역할·그룹 달러 예산을 요청이 모델에 도달하기 전에 강제한다.",
-      "source_url": "https://aws.amazon.com/bedrock/gateway/",
-      "quote": "Amazon Bedrock Gateway gives you one place to govern AI inference across your organization, for models in Amazon Bedrock and supported external providers. Set dollar spend limits per user, group, or IAM role. Requests stop when a limit is reached, before they reach a model, and retries always stay within budget.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure AI Gateway 새 리소스 유형의 런타임 URL에 키로 연결할 때는 Authorization: Bearer를 쓰고, 이전(구) 리소스는 api-key를 쓴다. 이 서술은 게이트웨이 런타임 키 인증 범위에 한정된다.",
-      "source_url": "https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource",
-      "quote": "Clients connecting to the runtime URL and authenticating by using keys should use the Authorization header with a Bearer scheme.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure DDoS Protection Custom Policy는 GA이며, 지원 공용 엔드포인트에서 TCP·UDP·TCP SYN 등 프로토콜별 고정 임계값을 Network Protection·IP Protection SKU에서 설정할 수 있다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/azure-ddos-custom-policy-ga/4573866",
-      "quote": "Azure DDoS Protection custom policy is now generally available, letting customers replace machine-learning auto-tuning with fixed protocol-specific detection thresholds per protected resource across Azure resource types with public IPs. Available on Network Protection and IP Protection SKUs",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Updates id 580852는 Custom Policy를 generally available로 설명하지만 status 필드는 In preview로 남아 있다(문서에는 GA 블로그·업데이트 본문 근거로 기술).",
-      "source_url": "https://azure.microsoft.com/en-us/updates?id=580852",
-      "quote": "Azure DDoS Protection custom policy is now generally available, and it’s one of our most requested features.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Front Door 하이브리드 포스트퀀텀 TLS 키 교환은 GA(2026-11)이며 TLS 1.3 클라이언트→엣지 구간에 적용되고 Front Door→오리진에는 적용되지 않는다.",
-      "source_url": "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy",
-      "quote": "Client to Front Door Uses the domain's key exchange policy. Hybrid post-quantum methods require TLS 1.3 and a compatible client. Front Door to origin Uses a separate TLS connection. The domain's key exchange policy doesn't configure this connection.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Front Door TLS key exchange policy with post-quantum support는 2026-11-05 발표 기준으로 General Availability다.",
-      "source_url": "https://azure.microsoft.com/en-us/updates?id=577668",
-      "quote": "Azure Front Door now supports configurable TLS key exchange policies, including hybrid post-quantum key exchange. Hybrid post-quantum key exchange requires TLS 1.3 and protects client-to-edge connections; it does not apply to connections from Azure Front Door to your origin.",
-      "checked_at": "2026-12-04T20:41:05Z",
-      "volatile": true,
-      "status": "verified"
-    }
-  ]
-}
+"schema_version":1,
+"jira_key":"DOCS-31208",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["축1·2: 2026-11~12 네트워킹·AI 게이트웨이 발표를 api-gateway.md / vpc-subnet.md / cdn.md (ko/en/ja)에 반영했다. 대상 문서는 networking/api-gateway·load-balancer·vpc-subnet·cdn이며, load-balancer는 자연스러운 삽입 위치가 없어 본문 미변경. 새","문서 기준 마커는 기존 월(api-gateway·load-balancer·vpc-subnet: 2026년 9월, cdn: 2026년 10월)을 유지한다. 이 PR은 확인된 제품·상태 서술만 바꾼다.","보류: (4) GCP DENY_BY_DEFAULT는 글로벌 Anycast 셀에 넣기 어색해 생략. (5) GCP 다수 LB IPv6 프런트엔드 GA는 문서에 IPv6 섹션이 없어 생략. (8) Cloud WAN Policy Dry Run/Flow Logs/BGP communities는 vpc-subnet의 Cloud WAN 포인터 문장에 심화 서술을"],
+"target_path":"src/content/docs/ko/networking/api-gateway.md",
+"changed_paths":["src/content/docs/ko/networking/api-gateway.md","src/content/docs/en/networking/api-gateway.md","src/content/docs/ja/networking/api-gateway.md","src/content/docs/ko/networking/vpc-subnet.md","src/content/docs/en/networking/vpc-subnet.md","src/content/docs/ja/networking/vpc-subnet.md","src/content/docs/ko/networking/cdn.md","src/content/docs/en/networking/cdn.md","src/content/docs/ja/networking/cdn.md"],
+"generated_by_llm":true,
+"writer":{"model":"composer","provider":"cursor"},
+"claim_ledger":[
+{"claim":"Amazon Bedrock Gateway와 smart routing은 선택된 고객 대상 gated preview이며, 2026-12-01에 발표되었다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/","quote":"Amazon Bedrock Gateway and smart routing are available in preview for select customers.","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Bedrock Gateway는 Okta·Entra ID 또는 IAM으로 인증하고, 사용자·그룹별 모델 접근과 일·주·월 달러 한도를 강제하며, 폴백 모델을 정의하고 S3·CloudWatch·OpenTelemetry·CloudTrail로 기록하며 외부 모델 제공자를 지원한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/","quote":"With Amazon Bedrock Gateway, you connect your identity provider, such as Okta or Microsoft Entra ID, or use","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Bedrock Gateway Smart routing은 요청마다 적합한 모델을 선택하며 섀도 모드로 사전 확인할 수 있다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/","quote":"Create a router with the models you choose, then run it in shadow mode on live traffic to see its choices and","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Bedrock Gateway는 조직 내 AI 추론(모델 요청) 거버넌스용이며, 역할·그룹 달러 예산을 요청이 모델에 도달하기 전에 강제한다.","source_url":"https://aws.amazon.com/bedrock/gateway/","quote":"Amazon Bedrock Gateway gives you one place to govern AI inference across your organization, for models in","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Azure AI Gateway 새 리소스 유형의 런타임 URL에 키로 연결할 때는 Authorization: Bearer를 쓰고, 이전(구) 리소스는 api-key를 쓴다. 이 서술은 게이트웨이 런타임 키 인증 범위에 한정된다.","source_url":"https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource","quote":"Clients connecting to the runtime URL and authenticating by using keys should use the Authorization header","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Azure DDoS Protection Custom Policy는 GA이며, 지원 공용 엔드포인트에서 TCP·UDP·TCP SYN 등 프로토콜별 고정 임계값을 Network Protection·IP Protection SKU에서 설정할 수 있다.","source_url":"https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/azure-ddos-custom-policy-ga/4573866","quote":"Azure DDoS Protection custom policy is now generally available, letting customers replace machine-learning","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Azure Updates id 580852는 Custom Policy를 generally available로 설명하지만 status 필드는 In preview로 남아 있다(문서에는 GA 블로그·업데이트 본문 근거로 기술).","source_url":"https://azure.microsoft.com/en-us/updates?id=580852","quote":"Azure DDoS Protection custom policy is now generally available, and it’s one of our most requested features.","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Azure Front Door 하이브리드 포스트퀀텀 TLS 키 교환은 GA(2026-11)이며 TLS 1.3 클라이언트→엣지 구간에 적용되고 Front Door→오리진에는 적용되지 않는다.","source_url":"https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy","quote":"Client to Front Door Uses the domain's key exchange policy. Hybrid post-quantum methods require TLS 1.3 and a","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"},
+{"claim":"Azure Front Door TLS key exchange policy with post-quantum support는 2026-11-05 발표 기준으로 General Availability다.","source_url":"https://azure.microsoft.com/en-us/updates?id=577668","quote":"Azure Front Door now supports configurable TLS key exchange policies, including hybrid post-quantum key","checked_at":"2026-12-04T20:41:05Z","volatile":true,"status":"verified"}
+]}

@@ -52,7 +52,7 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 | 기존 생태계 | Desktop Agent | Coding Agent | 자율 운영 에이전트 |
 | --- | --- | --- | --- |
 | **Microsoft 365 중심** | Microsoft 365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS 중심** | AWS Quick | Kiro, Claude Code, Codex | Ops Agent (DevOps/FinOps 등), Security Agent |
+| **AWS 중심** | AWS Quick | Kiro, Claude Code, Codex | AWS Ops Agent, AWS Security Agent, AWS Ops Agent for FinOps |
 | **멀티클라우드/중립** | Claude Desktop 또는 ChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | 벤더 조합 |
 | **Google Workspace 중심** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 
@@ -77,7 +77,7 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 | 벤더 | 에이전트 거버넌스 도구 |
 | --- | --- |
 | **AWS** | Bedrock AgentCore (정책/관측), IAM, CloudTrail, Quick 어드민 |
-| **Azure** | Agent 365 (기본 인사이트·Copilot/Cowork 플러그인·스킬 제어 GA; AI Gateway/LiteLLM MCP·로컬·섀도 에이전트 제어 Preview; Action Center는 12월 Preview 계획), Copilot Studio, Entra + Purview |
+| **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (중앙 에이전트 관리), Copilot Studio, Entra + Purview. Microsoft 에이전트의 기본 사용·활동 인사이트와 Microsoft 365 Copilot·Copilot Cowork의 플러그인·스킬 거버넌스는 GA입니다. Azure AI Gateway·LiteLLM을 통한 MCP 서버 거버넌스와 로컬·섀도 에이전트 거버넌스는 Preview입니다. Action Center는 2026년 12월 Preview 예정입니다. |
 | **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
 | **OCI** | — (IAM, Logging, Cloud Guard 조합으로 대응. 전용 에이전트 거버넌스 제품은 공식 문서 확인) |
 

@@ -29,7 +29,7 @@ AI가 처음이라면 [AI 시작하기](../../ai/getting-started/)와 [프롬프
 | --- | --- | --- | --- |
 | **Desktop Agent** (업무) | 전 직원 | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | 로컬 파일·앱 접근, Computer Use, MCP 커넥터 |
 | **Coding Agent** (개발) | 엔지니어링 | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | 터미널/IDE/Git, 코드 생성·수정·테스트·PR |
-| **자율 운영 에이전트** | DevOps/보안/FinOps | AWS Ops Agent, Security Agent, Security Copilot, Google SecOps Agents | 수 시간–수 일 자율 실행, 사람 상시 감독 없음 |
+| **자율 운영 에이전트** | DevOps/보안/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | 수 시간–수 일 자율 실행, 사람 상시 감독 없음 |
 
 ### Desktop Agent — 왜 등장했는가
 
@@ -55,9 +55,8 @@ LLM 채팅은 브라우저 안에 갇혀 있었습니다. Desktop Agent는 로�
 | 도메인 | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
 | 보안 | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (일부 GA·신규 일부 프리뷰) |
-| DevOps/SRE | Ops Agent (GA; 팀 간 사고 조정 지원, 코드 변경 위험 분석 GA, 코드 변경 위험 분석은 2027-02-02까지 추가 요금 없음) | Azure Copilot | — |
-| FinOps | Ops Agent for FinOps (Preview) | Azure Copilot 비용 최적화 | — |
-| 네트워킹 | Ops Agent 네트워킹 (Preview) | — | — |
+| DevOps/SRE | AWS Ops Agent (GA, 이전 명칭 AWS DevOps Agent), [네트워크 연결 문제 분석](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (Preview), [코드 변경 위험 분석 GA (2027-02-02까지 추가 요금 없음)](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/), [constellations](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) (팀 간 사고 조사 조율) | Azure Copilot | — |
+| FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot 비용 최적화 | — |
 | 코딩 | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
 ### 상시 가동 프로액티브 에이전트로의 전환
@@ -131,10 +130,10 @@ AgentCore Gateway, Claude 제품군에서 이미 지원 중입니다.
 
 | 벤더 | 플랫폼 | 특징 |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | 프레임워크 비종속, Harness(관리형, 오픈소스 Strands harness와 별개), Memory, Gateway(도구 연결·호출), MCP, Payments(GA; 상거래 결제 확장), Connections(Preview), 에이전트·플릿 비용 가시성(Preview), Claude Managed Agents(Preview, 서비스 추가 요금 없음) |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, Agent 365(기본 인사이트·Copilot/Cowork 플러그인·스킬 제어 GA; AI Gateway/LiteLLM MCP·로컬·섀도 에이전트 제어 Preview; Action Center는 12월 Preview 계획) |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(오픈소스), A2A 네이티브, Agent Runtime, Agent Identity(GA), GKE Agent Sandbox·Substrate(GA), Agent Gateway(Preview) |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG 에이전트, Oracle DB 연동, AI Guardrails, Autonomous AI Database MCP·A2A 내장 도구 |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | 프레임워크 비종속, Harness(관리형, 오픈소스 Strands harness와 별개), Memory, Gateway(도구 연결·호출), MCP. [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (2026-08-18 GA), [2026-11-29 전자상거래 결제 추가](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/). [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview, Harness 외부 도구 연동), [에이전트·플릿 비용 가시성](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview). [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, 사용한 모델과 AWS 리소스에만 과금). |
+| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) 거버넌스 |
+| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(오픈소스), A2A 네이티브, Agent Runtime. [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, 에이전트 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드 인증). [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Gateway (Preview, Rapid 채널). |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG 에이전트, Oracle DB 연동, AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — A2A 서버와 MCP 서버를 내장 도구로 지원 (2026-11-10 출시). |
 
 ### 에이전트 레지스트리와 게이트웨이
 
@@ -192,7 +191,7 @@ harness는 로컬이나 어느 클라우드에서나 실행할 수 있습니다.
 | [Codex](https://openai.com/codex/) | OpenAI | 병렬 에이전트, Computer Use |
 | [Grok Build](https://x.ai/news/grok-build-cli) | xAI | 8 병렬 서브에이전트, Git worktree 격리 |
 | [GitHub Copilot](https://github.com/features/copilot) | Microsoft | Agent Mode, Agent Merge, Cloud Sessions |
-| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents, `/swarm`(Preview, 전 플랜) |
+| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents, [`/swarm`](https://antigravity.google/docs/swarm/) (Preview, 여러 에이전트가 프롬프트 하나의 작업을 나눠 수행) |
 | [OpenCode](https://opencode.ai/) | Anomaly | 오픈소스, 모델 비종속 |
 
 :::note

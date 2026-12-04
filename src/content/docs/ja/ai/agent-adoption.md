@@ -52,7 +52,7 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | 既存エコシステム | Desktop Agent | Coding Agent | 自律運用エージェント |
 | --- | --- | --- | --- |
 | **Microsoft 365中心** | Microsoft 365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS中心** | AWS Quick | Kiro, Claude Code, Codex | Ops Agent (DevOps/FinOpsなど)、Security Agent |
+| **AWS中心** | AWS Quick | Kiro, Claude Code, Codex | AWS Ops Agent, AWS Security Agent, AWS Ops Agent for FinOps |
 | **マルチクラウド/中立** | Claude DesktopまたはChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | ベンダー組み合わせ |
 | **Google Workspace中心** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 
@@ -77,7 +77,7 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | ベンダー | エージェントガバナンスツール |
 | --- | --- |
 | **AWS** | Bedrock AgentCore (ポリシー/可観測性), IAM, CloudTrail, Quickアドミン |
-| **Azure** | Agent 365 (基本インサイトおよびCopilot/Coworkプラグイン・スキル制御はGA; AI Gateway/LiteLLM MCP・ローカル・シャドウエージェント制御はPreview; Action Centerは12月Preview予定)、Copilot Studio、Entra + Purview |
+| **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (中央エージェント管理), Copilot Studio, Entra + Purview. Microsoftエージェントの基本的な利用・アクティビティのインサイトと、Microsoft 365 Copilot・Copilot Coworkのプラグイン・スキルのガバナンスはGAです。Azure AI Gateway・LiteLLM経由のMCPサーバーのガバナンスと、ローカル・シャドーエージェントのガバナンスはPreviewです。Action Centerは2026年12月にPreview予定です。 |
 | **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
 | **OCI** | — (IAM, Logging, Cloud Guardの組み合わせで対応。専用のエージェントガバナンス製品は公式文書を確認) |
 

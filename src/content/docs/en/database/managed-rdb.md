@@ -96,15 +96,13 @@ Global DBs are expensive and complex to design. For most workloads, review in th
 
 ## Key differences
 
-**AWS Aurora** — MySQL/PostgreSQL compatible. Storage is automatically replicated as 6 copies across 3 AZs. Aurora Serverless can bring cost to zero while idle. Aurora PostgreSQL offers database branching (Preview, Dec 2026; PostgreSQL 17 and higher, billed for branch serverless compute and changed data), continuous replication integration with Amazon S3 Tables (Preview, Dec 2026; PostgreSQL 16.4, 17.4, and 18.3 and higher), and data groups for multi-tenant isolation in a shared cluster (Preview, Dec 2026; limited to PostgreSQL 19 beta 4 in the Amazon RDS Database Preview environment). Aurora MySQL offers database cluster groups for managing and routing across multiple clusters (Preview, Dec 2026; limited to Aurora MySQL 8.4 in select regions).
+**AWS Aurora** — MySQL/PostgreSQL compatible. Storage is automatically replicated as 6 copies across 3 AZs. Aurora Serverless can bring cost to zero while idle.
 
-**Azure SQL Database** — Based on SQL Server. Provides the smoothest migration path for existing SQL Server workloads. Scales up to 100TB in the Hyperscale tier and supports up to four active geo-replicas (GA, Nov 2026). The Azure SQL Managed Instance Next-gen General Purpose tier supports zone redundancy (GA, Nov 2026), subject to regional support for Azure Elastic SAN ZRS.
+**Azure SQL Database** — Based on SQL Server. Provides the smoothest migration path for existing SQL Server workloads. Scales up to 100TB in the Hyperscale tier.
 
-**Azure HorizonDB** — PostgreSQL-compatible cloud-native DB (GA, Nov 2026). Provides a disaggregated compute-and-storage architecture with zone-resilient storage by default, along with pgvector and DiskANN vector indexing and Microsoft Foundry integration. AI-assisted SQL and PostgreSQL Database Agents are in Preview (Nov 2026; available in Database Hub in Fabric and the PostgreSQL extension for VS Code).
+**Google Cloud AlloyDB** — PostgreSQL compatible. Built-in vector search is a strength for AI workload integration. AlloyDB Omni enables on-premises and multicloud (including GDC) deployments, with PostgreSQL 18 compatibility and Transparent Data Encryption (TDE) support.
 
-**Google Cloud AlloyDB** — PostgreSQL compatible. Built-in vector search is a strength for AI workload integration, and PostgreSQL 17 and later support built-in SQL AI functions such as `ai.analyze_sentiment` with smart batching acceleration (GA, Nov 2026). AlloyDB Omni enables on-premises and multicloud (including GDC) deployments, with PostgreSQL 18 compatibility and Transparent Data Encryption (TDE) support. AlloyDB Express, aimed at rapid prototyping and agentic workflows, provides scale-to-zero compute when idle and a monthly free tier for the first 12 months (Preview, Nov 2026; PostgreSQL 18 only).
-
-**OCI Autonomous Database** — Based on Oracle DB. Automatic tuning, automatic patching, automatic scaling. Autonomous Database Serverless also offers Autonomous AI Vector Database for RAG, vector similarity search, and embedding model management (released Nov 2026). MySQL HeatWave also supports unified OLTP+OLAP processing.
+**OCI Autonomous Database** — Based on Oracle DB. Automatic tuning, automatic patching, automatic scaling. MySQL HeatWave also supports unified OLTP+OLAP processing.
 
 ## Database@Cloud
 
@@ -112,7 +110,7 @@ Oracle is pursuing a strategy of placing its own database directly inside compet
 
 | Service | Location | Characteristics |
 | --- | --- | --- |
-| [Oracle Database@Azure](https://www.oracle.com/cloud/azure/) | Azure DC | Native provisioning from the Azure Portal. Offered as Oracle AI Database@Azure and supports linking multiple private offers and Azure subscriptions from the same Azure tenant to one OCI tenancy (GA, Oct 2026; one private offer per subscription) |
+| [Oracle Database@Azure](https://www.oracle.com/cloud/azure/) | Azure DC | Native provisioning from the Azure Portal |
 | [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | Direct provisioning from the AWS console. Rebranded as Oracle AI Database@AWS. Expanded to 22 regions (Aug 2026). Singapore and Milan added |
 | [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Used directly from the Google Cloud console |
 
@@ -124,7 +122,7 @@ With the app and DB in the same data center, this minimizes latency, eliminates 
 | --- | --- |
 | MySQL/PostgreSQL + high availability + automatic storage expansion | AWS Aurora |
 | Migrating an existing SQL Server workload | Azure SQL Database |
-| PostgreSQL + integrated AI/vector search | Google Cloud AlloyDB, Azure HorizonDB |
+| PostgreSQL + integrated AI/vector search | Google Cloud AlloyDB |
 | Oracle DB + automatic tuning/patching | OCI Autonomous Database |
 | Zero cost while idle (dev/test) | Aurora Serverless, Azure SQL Serverless |
 | Unified OLTP + OLAP MySQL | OCI MySQL HeatWave |
@@ -153,7 +151,6 @@ With the app and DB in the same data center, this minimizes latency, eliminates 
 
 - [Azure SQL Database documentation](https://learn.microsoft.com/ko-kr/azure/azure-sql/)
 - [Azure Database for PostgreSQL documentation](https://learn.microsoft.com/ko-kr/azure/postgresql/)
-- [Azure HorizonDB documentation](https://learn.microsoft.com/azure/horizondb/overview/overview)
 
 ### Google Cloud
 

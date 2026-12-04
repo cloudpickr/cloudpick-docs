@@ -111,7 +111,7 @@ AI 에이전트는 단일 LLM 호출과 달리 **멀티스텝 트라젝토리**(
 | [Arize AX](https://arize.com/) | 지속적 평가, 트라젝토리 정확도, 드리프트 탐지 |
 | [Galileo](https://www.galileo.ai/) | Luna 평가기(저비용/저지연), 도구 선택 품질, 실패 클러스터링 |
 | [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL 자동 계측, 세션/도구/메모리 메트릭; [세션·트레이스·스팬별 추정 비용 가시성 및 AWS Agent Registry 기반 플릿 비용 조회](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)(Preview, 플릿 뷰는 AgentCore Runtime 대상) |
-| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | 에이전트 실험(CI 회귀 게이트)·SLO(GA), 에이전트 비용 가시성(Preview, Bedrock 모델 호출·평가 추정), [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) 선제적 이상 탐지(Preview, 임계값 규칙 없이 텔레메트리 분석) |
+| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | 에이전트 실험(CI 회귀 게이트)·SLO, 에이전트 비용 가시성(Preview, Bedrock 모델 호출·평가 추정), [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) 선제적 이상 탐지(Preview, 임계값 규칙 없이 텔레메트리 분석) |
 | [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability) (Azure) | OTEL 기반 멀티에이전트 트레이싱, 지속적 평가, Azure Monitor 연동 |
 | [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview) (Google) | Cloud Trace 연동, ADK 트레이싱, 모델+도구 타임라인 |
 | [Langfuse](https://langfuse.com/) (오픈소스) | 셀프호스팅, 프레임워크 비종속 트레이싱, 비용 추적, 프롬프트 관리 |

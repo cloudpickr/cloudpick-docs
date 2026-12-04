@@ -32683,6 +32683,358 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "f11649af60cd0afa9735ab64",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "010e9c9e5018ef77149597e1",
+      "path": "src/content/docs/ko/compute/hybrid-and-edge.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e8411164ec2cd531dc4ed8f5",
+      "path": "src/content/docs/ko/networking/dns.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "98bb35b5eeef7d16f5ff4d3e",
+      "path": "src/content/docs/ko/networking/load-balancer.md",
+      "axis": 2,
+      "reason": "Cloud Load Balancing (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2f52fcf311a942f1d4391853",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1ccb2e4618f520388886975d",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4dfb4144cdc5120838155085",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d18db864e22f93cd3ae7695b",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Spark (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "916e08aa667e620e86fdc8bf",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "571ed508347dbd78d1039041",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9ab7f9386fb82456239838a8",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e0a9b4d3ffc19179b2ffef23",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "52ed133cdcd1e0182e37832d",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ff2fe3d5a6760e1b4d70668f",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "eae5f11b77b70724af8f2a4b",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "741d0c988383087d1e4e4939",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ (https://azure.microsoft.com/updates?id=581303)",
+      "source_url": "https://azure.microsoft.com/updates?id=581303",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "216cbc4ca3ace4ab719fe099",
+      "path": "src/content/docs/ko/storage/block-and-file.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ (https://azure.microsoft.com/updates?id=581303)",
+      "source_url": "https://azure.microsoft.com/updates?id=581303",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4187627f8f73f1f10bc24185",
+      "path": "src/content/docs/ko/storage/migration.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ (https://azure.microsoft.com/updates?id=581303)",
+      "source_url": "https://azure.microsoft.com/updates?id=581303",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5f0cd5907e3341ede1b657f4",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Azure Developer CLI extension for Azure Document Intelligence and Content Understanding in Foundry Tools (https://azure.microsoft.com/updates?id=581318)",
+      "source_url": "https://azure.microsoft.com/updates?id=581318",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "36073709df5aa40030bb6305",
+      "path": "src/content/docs/ko/devops/devsecops.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Configure server information exposure in Azure Application Gateway (https://azure.microsoft.com/updates?id=582734)",
+      "source_url": "https://azure.microsoft.com/updates?id=582734",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e5072f6037f8f7fb8da6b06c",
+      "path": "src/content/docs/ko/devops/monitoring.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Configure server information exposure in Azure Application Gateway (https://azure.microsoft.com/updates?id=582734)",
+      "source_url": "https://azure.microsoft.com/updates?id=582734",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0175b2bfb181e35b2e36ad18",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Configure server information exposure in Azure Application Gateway (https://azure.microsoft.com/updates?id=582734)",
+      "source_url": "https://azure.microsoft.com/updates?id=582734",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4e972e17e29a507bbc07f9df",
+      "path": "src/content/docs/ko/database/data-pipeline.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline (https://azure.microsoft.com/updates?id=582683)",
+      "source_url": "https://azure.microsoft.com/updates?id=582683",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bce5e4ed181a96fe0204075b",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline (https://azure.microsoft.com/updates?id=582683)",
+      "source_url": "https://azure.microsoft.com/updates?id=582683",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ff07da5a410cef5364c38301",
+      "path": "src/content/docs/ko/database/managed-rdb.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline (https://azure.microsoft.com/updates?id=582683)",
+      "source_url": "https://azure.microsoft.com/updates?id=582683",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e7fa0b5efc12a058fe8e4b48",
+      "path": null,
+      "axis": 3,
+      "reason": "Identity and Access Management (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "84b06f873ef60d2d3b8f5017",
+      "path": null,
+      "axis": 3,
+      "reason": "Data Studio (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f9b17a2613fa0ef46527ed33",
+      "path": null,
+      "axis": 3,
+      "reason": "Buildpacks (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e33fe7de38051c369abede9c",
+      "path": null,
+      "axis": 3,
+      "reason": "Spanner (https://docs.cloud.google.com/release-notes#November_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "144fa7ecc2a8def48290d48f",
+      "path": null,
+      "axis": 3,
+      "reason": "BigQuery (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5704ccee6351984bb19ad35b",
+      "path": null,
+      "axis": 3,
+      "reason": "Dialogflow (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "05fbe8394f0b12a3a26ca53c",
+      "path": null,
+      "axis": 3,
+      "reason": "NetApp Volumes (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -33068,9 +33420,9 @@
       },
       "2026-11-23": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-07": {
         "aws": "complete",
@@ -33081,7 +33433,7 @@
       "2026-11-24": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-08": {
@@ -33103,7 +33455,7 @@
         "oci": "complete"
       },
       "2026-11-26": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -33175,6 +33527,24 @@
         "oci": "complete"
       },
       "2026-12-02": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-16": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-03": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-04": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -33550,9 +33920,9 @@
       },
       "2026-11-23": {
         "aws": "2026-11-30T08:32:48.870Z",
-        "gcp": "2026-11-24T09:59:24.931Z",
+        "gcp": "2026-12-04T01:10:12.021Z",
         "azure": "2026-12-02T21:39:35.030Z",
-        "oci": "2026-11-24T09:59:24.931Z"
+        "oci": "2026-12-04T01:10:12.021Z"
       },
       "2026-10-07": {
         "aws": "2026-11-24T09:59:24.931Z",
@@ -33563,7 +33933,7 @@
       "2026-11-24": {
         "aws": "2026-12-01T16:11:28.735Z",
         "gcp": "2026-11-25T08:43:19.465Z",
-        "azure": "2026-11-25T08:43:19.465Z",
+        "azure": "2026-12-04T01:10:12.021Z",
         "oci": "2026-11-25T08:43:19.465Z"
       },
       "2026-10-08": {
@@ -33585,7 +33955,7 @@
         "oci": "2026-11-26T08:27:28.953Z"
       },
       "2026-11-26": {
-        "aws": "2026-11-27T08:42:27.515Z",
+        "aws": "2026-12-04T01:10:12.021Z",
         "gcp": "2026-11-27T08:42:27.515Z",
         "azure": "2026-11-27T08:42:27.515Z",
         "oci": "2026-11-27T08:42:27.515Z"
@@ -33661,6 +34031,24 @@
         "gcp": "2026-12-02T21:39:35.030Z",
         "azure": "2026-12-02T21:39:35.030Z",
         "oci": "2026-12-02T21:39:35.030Z"
+      },
+      "2026-10-16": {
+        "aws": "2026-12-04T01:10:12.021Z",
+        "gcp": "2026-12-04T01:10:12.021Z",
+        "azure": "2026-12-04T01:10:12.021Z",
+        "oci": "2026-12-04T01:10:12.021Z"
+      },
+      "2026-12-03": {
+        "aws": "2026-12-04T01:10:12.021Z",
+        "gcp": "2026-12-04T01:10:12.021Z",
+        "azure": "2026-12-04T01:10:12.021Z",
+        "oci": "2026-12-04T01:10:12.021Z"
+      },
+      "2026-12-04": {
+        "aws": "2026-12-04T01:10:12.021Z",
+        "gcp": "2026-12-04T01:10:12.021Z",
+        "azure": "2026-12-04T01:10:12.021Z",
+        "oci": "2026-12-04T01:10:12.021Z"
       }
     }
   },

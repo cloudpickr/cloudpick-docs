@@ -38,12 +38,12 @@ On-premises AI/ML requires purchasing GPU servers, installing frameworks, and bu
 
 | Type | Input → Output | Representative Services | Use Cases |
 | --- | --- | --- | --- |
-| **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.5, Gemini 3.x class | Chatbots, summarization, code generation |
-| **Image Generation** | Text → Image | DALL-E, MAI-Image, Imagen, Titan Image | Marketing, design |
+| **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.5, Gemini 4 class | Chatbots, summarization, code generation |
+| **Image Generation** | Text → Image | GPT Image family, MAI-Image, Gemini image models (Nano Banana family) | Marketing, design |
 | **Speech (TTS/STT)** | Text ↔ Speech | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | Transcription, IVR, accessibility, voice agents |
-| **Video Generation** | Text → Video | Nova Reel, Veo 3.1, Gemini Omni | Ads, short-form content |
+| **Video Generation** | Text → Video | Nova Reel, Veo 3.1, Gemini Omni 1.2 Flash | Ads, short-form content |
 | **Video Understanding** | Video → Text | Bedrock (TwelveLabs Pegasus), Vertex AI (Gemini), Azure AI Content Understanding, OCI Generative AI (Video Understanding) | Video search, scene analysis, captioning/summarization |
-| **Multimodal** | Text+Image+Speech → Text | GPT-6 class, Gemini 3.x class, Claude Opus 5.5 | Document understanding, image analysis |
+| **Multimodal** | Text+Image (+speech etc. varies by model) → Text | GPT-6 class, Gemini 4 class, Claude Opus 5.5 | Document understanding, image analysis |
 | **Embeddings** | Text/Image → Vector | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG, similarity search |
 
 :::note
@@ -72,16 +72,16 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 | Provider | Key Models | 1P (Direct) | 3P (Cloud-hosted) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6 family (Astra flagship / Sol mid / Luna low-cost), GPT-5.6, o-series | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
-| **Anthropic** | Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 3.x generation (Pro/Flash — check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
+| **OpenAI** | GPT-6 family (Astra flagship / Sol mid / Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
+| **Google** | Gemini 4 generation (Carbon/Neon/Hydrogen) and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
 | **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3 (open-weight, multimodal) | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI (import), self-host |
-| **Meta** | Llama 4 (open-weight) | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI |
-| **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite GA, Pro Preview, Nova 2.5 Sonic speech GA) | — (Bedrock only) | Bedrock |
+| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI (import), self-host |
+| **Meta** | Llama 4 (open-weight), Muse family | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI |
+| **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite GA, Pro Preview, Nova 2.5 Sonic speech GA), **Amazon Ergo-1.0** (open-weight MoE, GA December 2026) | — (Bedrock only) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry only) | Azure Foundry |
-| **Mistral** | Large, Small, Codestral | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
-| **Upstage** | Solar Pro 4/3, Solar Mini 4, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
+| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | Direct contract | Marketplace, self-host |
 
 :::note
@@ -89,7 +89,7 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 :::
 
 :::note
-**Anthropic tiers and version numbers** — Claude Fable 5.1 is a higher (harder) tier than Opus 5.5. Tiers revise on different cadences, so a higher tier's minor version can lead a lower one (e.g., Fable 5.1 > Opus 5.5). Don't infer recency from the number alone.
+**Anthropic tiers and version numbers** — Claude Fable 5.2 is a higher (harder) tier than Opus 5.5. Tiers revise on different cadences, so a higher tier's minor version can lead a lower one (e.g., Fable 5.2 > Opus 5.5). Don't infer recency from the number alone. Claude Mythos 5.2 is excluded from this table because it is offered only to organizations in a verification program.
 :::
 
 ### Cloud Platform Strengths

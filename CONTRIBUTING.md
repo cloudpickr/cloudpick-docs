@@ -21,7 +21,7 @@ CloudPick에 기여해 주셔서 감사합니다. 이 문서는 문서 작성 �
 
 ```
 1. frontmatter (title, description)
-2. 문서 기준 마커 (ko `> 문서 기준: 2026년 9월` / en `> Last reviewed: September 2026` / ja `> 文書基準: 2026年9月`)
+2. 문서 기준 마커 (ko `> 문서 기준: 2026년 12월` / en `> Last reviewed: December 2026` / ja `> 文書基準: 2026年12月`)
 3. ## 개요 (또는 'X란 무엇인가')
 4. 본문 (벤더 비교, 핵심 개념 등)
 5. ## 자주 하는 실수 — 해당되는 경우
@@ -32,7 +32,7 @@ CloudPick에 기여해 주셔서 감사합니다. 이 문서는 문서 작성 �
 
 **필수 항목:**
 - frontmatter `title`과 `description`
-- 문서 기준 마커 — ko: `> 문서 기준: 2026년 9월`, en: `> Last reviewed: September 2026`, ja: `> 文書基準: 2026年9月` (랜딩·웰컴 페이지 `index.mdx`·`introduction.mdx`는 예외)
+- 문서 기준 마커 — ko: `> 문서 기준: 2026년 12월`, en: `> Last reviewed: December 2026`, ja: `> 文書基準: 2026年12月` (랜딩·웰컴 페이지 `index.mdx`·`introduction.mdx`는 예외)
 - `## 참고하기`
 
 ## 개요 섹션 작성 가이드

@@ -1,0 +1,17 @@
+{
+"schema_version":1,
+"jira_key":"DOCS-31214",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["DOCS-31204에서 리뷰 예산(파일당 8,000자·전체 48,000자)에 맞추기 위해 분리한 PR이다. 범위: security/iam.md, security/zero-trust.md, security/secrets.md, devops/kubernetes-operations.mdx. 문서 기준 마커는 유지한다.","문서 기준 마커는 기존 월(ai-security 2026년 10월, iam 2026년 9월 등)을 유지한다. 이 PR은 확인된 상태·제품 서술만 바꾼다.","보류: (5) Trusted identity propagation은 iam.md에 적합한 기존 위치가 없어 생략. (12) MadPot 12개월 AI 노출 시스템 분석은 AWS Security Blog 1차 출처를 찾지 못해 생략(aboutamazon CISO 글은 확인했으나 지시서의 보안 블로그 요건 미충족). Defender 로컬 에이전트 런타임은"],
+"target_path":"src/content/docs/ko/security/iam.md",
+"changed_paths":["src/content/docs/ko/security/iam.md","src/content/docs/en/security/iam.md","src/content/docs/ja/security/iam.md","src/content/docs/ko/security/zero-trust.md","src/content/docs/en/security/zero-trust.md","src/content/docs/ja/security/zero-trust.md","src/content/docs/ko/security/secrets.md","src/content/docs/en/security/secrets.md","src/content/docs/ja/security/secrets.md","src/content/docs/ko/devops/kubernetes-operations.mdx","src/content/docs/en/devops/kubernetes-operations.mdx","src/content/docs/ja/devops/kubernetes-operations.mdx"],
+"generated_by_llm":true,
+"writer":{"model":"composer","provider":"cursor"},
+"claim_ledger":[
+{"claim":"AWS IAM for agents의 에이전트·워크로드 ID는 SPIFFE 기반이며 Preview(2026-12-01)다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/","quote":"Today, AWS Identity and Access Management (IAM) announces support for verifiable AI agent and workload identities, now in preview","checked_at":"2026-12-04T20:34:12Z","volatile":true,"status":"verified"},
+{"claim":"Amazon EKS는 IAM for agents의 에이전트·워크로드 ID를 Pod Identity와 함께 Preview로 지원한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/","quote":"Today, Amazon Elastic Kubernetes Service (Amazon EKS) announces support for agent and workload identity from AWS Identity and Access Management (IAM), in preview","checked_at":"2026-12-04T20:34:12Z","volatile":true,"status":"verified"},
+{"claim":"AWS IAM Credential Broker는 Public Preview(2026-11-29)다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/","quote":"Today, AWS announces the public preview of AWS IAM Credential Broker. Your applications and agents can now","checked_at":"2026-12-04T20:34:12Z","volatile":true,"status":"verified"},
+{"claim":"Google Cloud Agent Identity로 외부 서비스·Cloud Run·GKE에 에이전트 자체 ID 인증이 2026-11-23 GA다.","source_url":"https://docs.cloud.google.com/iam/docs/release-notes","quote":"Feature Authenticating agents on Google Cloud to external services and workloads hosted on Cloud Run or Google Kubernetes Engine (GKE) by using an agent's own identity is generally available","checked_at":"2026-12-04T20:34:12Z","volatile":true,"status":"verified"},
+{"claim":"Azure Key Vault Premium은 oct-HSM(AES 대칭 키)를 지원한다.","source_url":"https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys","quote":"Azure Key Vault Premium supports HSM-protected symmetric keys through the oct-HSM key type. Symmetric keys in","checked_at":"2026-12-04T20:34:12Z","volatile":true,"status":"verified"}
+]}

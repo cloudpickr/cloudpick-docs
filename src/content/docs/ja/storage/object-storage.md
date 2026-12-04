@@ -28,7 +28,7 @@ AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud S
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | S3(Simple Storage Service) | 事実上の業界標準。多様なストレージクラス(Standard、IA、Glacierなど) |
-| Azure | Blob Storage | Hot/Cool/Cold/Archiveティア。Data Lake Storage Gen2統合 |
+| Azure | Blob Storage | Hot/Cool/Cold/Archiveティア。Turboティア(Public Preview、SSDベースのブロックBlob、適格アカウントの申請が必要)。Data Lake Storage Gen2統合 |
 | Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive。Multi-region/Dual-region自動複製 |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archiveティア。S3互換APIに対応 |
 
@@ -44,7 +44,7 @@ AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud S
 | アーカイブ | S3 Glacier Deep Archive | Archive | Archive(365日) | Archive |
 | **自動切り替え** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、アクセスパターンを自動的に分析し、最適なクラスへ移動させます。手動でライフサイクルポリシーを設定する必要がなく、運用負担が軽減されます。
+AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、アクセスパターンを自動的に分析し、最適なクラスへ移動させます。手動でライフサイクルポリシーを設定する必要がなく、運用負担が軽減されます。S3では汎用バケットごとにIntelligent-Tieringをデフォルトのストレージクラスとして**オプトイン**指定できます(設定しない場合のデフォルトはS3 Standardで、リクエストでクラスを明示した場合はそちらが優先されます)。このバケット既定クラス設定自体に追加料金はありません。
 
 :::note
 確信が持てない場合は標準クラスから始め、アクセスパターンを分析した後にライフサイクルポリシー(Lifecycle Policy)で自動切り替えしてください。自動切り替えサービスを使用すれば、手動でのポリシー設定は不要です。
@@ -56,7 +56,7 @@ AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、ア�
 
 ## 主な違い
 
-**AWS S3** — 2006年にリリースされたパブリッククラウド初期のオブジェクトストレージサービスで、S3 APIが業界互換の標準として広く採用されました。ほとんどのサードパーティツール、他のクラウドベンダー、オンプレミスストレージがS3互換APIをサポートしています。S3 Tables、S3 Metadata、S3 Vectors、**S3 Annotations**など、ストレージ自体に分析・AI機能を内蔵する方向へ進化しています。S3 Annotationsはオブジェクトに最大1GBのクエリ可能なコンテキスト(メタデータ)を直接付与でき、AIエージェントが別途のメタデータシステムなしにデータを発見・理解・処理できます。
+**AWS S3** — 2006年にリリースされたパブリッククラウド初期のオブジェクトストレージサービスで、S3 APIが業界互換の標準として広く採用されました。ほとんどのサードパーティツール、他のクラウドベンダー、オンプレミスストレージがS3互換APIをサポートしています。S3 Tables、S3 Metadata、S3 Vectors、**S3 Annotations**など、ストレージ自体に分析・AI機能を内蔵する方向へ進化しています。S3 TablesはPutRows APIでIcebergテーブルへ行を直接ストリーミング取り込みでき、汎用バケットではGetPartでマルチパートアップロードの個々のパートをアップロード完了前にも読み取れます。S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブジェクト超過分の月次維持料金が撤廃されました。S3 Annotationsはオブジェクトに最大1GBのクエリ可能なコンテキスト(メタデータ)を直接付与でき、AIエージェントが別途のメタデータシステムなしにデータを発見・理解・処理できます。
 
 **Azure Blob Storage** — Blob StorageとData Lake Storage Gen2が同一のストレージアカウントで統合されます。階層的な名前空間(フォルダ構造)をサポートし、ビッグデータワークロードでのファイル管理が容易です。Microsoft Fabricとの統合により、分析パイプラインの構成が簡単になります。
 
@@ -71,7 +71,7 @@ AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、ア�
 | S3互換APIのエコシステムを最大限活用したいとき | AWS S3 |
 | ビッグデータ + 階層的な名前空間(フォルダ構造)が必要なとき | Azure Data Lake Storage Gen2 |
 | 別途の設定なしにマルチリージョン自動複製を望むとき | Google Cloud Cloud Storage(Multi-region) |
-| ストレージクラスの自動切り替えを望むとき | AWS S3 Intelligent-Tiering、Google Cloud Autoclass、OCI Auto-Tiering |
+| ストレージクラスの自動切り替えを望むとき | AWS S3 Intelligent-Tiering(バケット既定クラスとしてオプトイン指定可能)、Google Cloud Autoclass、OCI Auto-Tiering |
 | 大量のイグレスコストを削減したいとき | OCI Object Storage(10TB/月無料) |
 | オブジェクトストレージから直接SQL分析をしたいとき | AWS Athena + S3またはGoogle Cloud BigQuery External Tables |
 
@@ -128,8 +128,8 @@ AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、ア�
 | 機能 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **データレイク** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **テーブル保存(Iceberg)** | S3 Tables | Data Lake Storage + Synapse | BigLake(Icebergネイティブ) | — |
-| **メタデータ自動管理** | S3 Metadata | Blob Index Tags | — | — |
+| **テーブル保存(Iceberg)** | S3 Tables (PutRowsによる直接ストリーミング取り込み) | Data Lake Storage + Synapse | BigLake(Icebergネイティブ) | — |
+| **メタデータ自動管理** | S3 Metadata (live inventoryの10億超過月次維持料金撤廃、2026-12-01から) | Blob Index Tags | — | — |
 | **ベクトル保存/検索** | S3 Vectors(GA) | AI Search + Blob連携 | BigQuery Vector Index | AI Vector Search(Autonomous DB) |
 | **SQL直接クエリ** | S3 Select、Athena | Query Acceleration、Synapse | BigQuery External Tables | OCI Data Flow(Spark) |
 

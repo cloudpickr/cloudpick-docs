@@ -63,19 +63,16 @@ AI workloads (LLM API calls, GPU training/inference) have a **fundamentally diff
 Cost optimization specific to GPU training/inference infrastructure (capacity reservations, spot, right-sizing, idle reclamation, GPU-hour allocation) is covered in [GPU Infrastructure — Inference Serving, Reliability, and Cost](../../ai/gpu-infra/serving-reliability-cost/#cost-optimization).
 :::
 
-### AWS Ops Agent for FinOps [Preview]
+### AWS FinOps Agent [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent, Preview) investigates cost anomalies, answers natural-language cost questions, and runs recurring reports. You can set it up once for your AWS Organization from a management or delegated administrator account. [Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/) (Preview) is a managed data layer that lets Ops Agent for FinOps query cost and usage data with SQL.
+The [AWS FinOps Agent](https://aws.amazon.com/blogs/aws-cloud-financial-management/aws-finops-agent-is-now-public-preview/), announced in June 2026 and in Public Preview as of October 2026 according to the [official documentation](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html), investigates cost anomalies in response to AWS Cost Anomaly Detection events and can deliver investigation reports to Slack or Jira when configured.
 
 | Feature | Description |
 | --- | --- |
 | Anomaly investigation | Investigates cost anomalies from AWS Cost Anomaly Detection events |
 | Root cause analysis | Provides a report analyzing the cause of the cost anomaly |
 | Report delivery | Optionally delivers investigation reports to Slack or Jira |
-| Data Hub | Hourly, resource-level cost data in the CUR 2.0 schema (Preview) |
-| Status | Public Preview (Organization-wide scope expansion 2026-12) |
-
-Microsoft Foundry [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls) (Public Preview) set dollar or token budgets on a resource, project, model deployment, agent, or hosted agent session, then alert or block requests at thresholds. During preview, coverage is limited to Azure OpenAI model-deployment tokens.
+| Status | Public Preview (2026-06) |
 
 ## Practical Rollout Order
 
@@ -249,7 +246,6 @@ Each vendor offers discounts of up to 70–72% for 1-year or 3-year commitments.
 
 - **70/30 principle** — commit 70% of stable baseline workload while keeping 30% on-demand for flexibility
 - **Staged commitment** — start with a 1-year term instead of 3 years to validate usage patterns first
-- **Combine reservations and commitments (Google Cloud)** — when creating an on-demand reservation, you can purchase and attach a matching hardware resource-based CUD (GA)
 - **Use Spot** — move interruption-tolerant workloads (batch, CI, dev environments) to Spot
 - **Periodic reevaluation** — check commitment utilization every quarter
 

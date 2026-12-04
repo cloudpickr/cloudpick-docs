@@ -63,19 +63,16 @@ AI 워크로드(LLM API 호출, GPU 학습/추론)는 전통적 클라우드 비
 GPU 학습/추론 인프라에 특화된 비용 최적화(용량 예약·스팟·right-sizing·유휴 회수·GPU-시간 배분)는 [GPU 인프라 — 추론 서빙·안정성·비용 최적화](../../ai/gpu-infra/serving-reliability-cost/#비용-최적화)를 참고하세요.
 :::
 
-### AWS Ops Agent for FinOps [Preview]
+### AWS FinOps Agent [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)(구 AWS FinOps Agent, Preview)는 비용 이상을 조사하고, 자연어 비용 질의와 반복 보고서를 지원하며, 관리 계정 또는 위임 관리자에서 Organization 단위로 설정할 수 있습니다. [Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)(Preview)는 FinOps용 관리형 데이터 계층으로, 에이전트가 SQL로 비용·사용량 데이터를 조회할 수 있게 합니다.
+2026년 6월 공개된 [AWS FinOps Agent](https://aws.amazon.com/blogs/aws-cloud-financial-management/aws-finops-agent-is-now-public-preview/)([공식 문서](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html) 기준 2026년 10월 현재 Public Preview)는 AWS Cost Anomaly Detection의 이벤트를 받아 비용 이상을 조사하고, 설정에 따라 조사 보고서를 Slack 또는 Jira로 전달할 수 있습니다.
 
 | 기능 | 설명 |
 | --- | --- |
 | 이상 조사 | AWS Cost Anomaly Detection 이벤트를 받아 비용 이상 조사 |
 | 근본 원인 분석 | 비용 이상의 원인을 분석한 조사 보고서 제공 |
 | 결과 전달 | 선택적으로 조사 보고서를 Slack 또는 Jira로 전달 |
-| Data Hub | CUR 2.0 스키마의 시간별·리소스 수준 비용 데이터(Preview) |
-| 상태 | Public Preview (Organization 범위 확장 2026.12) |
-
-Microsoft Foundry [비용 제어](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)(Public Preview)는 리소스·프로젝트·모델 배포·에이전트·호스티드 세션에 달러 또는 토큰 예산을 두고 임계치에서 알림하거나 요청을 차단합니다. Preview 범위는 Azure OpenAI 배포의 모델 토큰에 한정됩니다.
+| 상태 | Public Preview (2026.06) |
 
 ## 실무 적용 순서
 
@@ -248,7 +245,6 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 
 - **70/30 원칙** — 안정적 베이스라인 워크로드의 70%는 약정, 30%는 온디맨드로 유연성 확보
 - **단계적 약정** — 처음부터 3년 약정 대신 1년부터 시작하여 사용 패턴 검증
-- **예약과 약정 결합(Google Cloud)** — 온디맨드 예약 생성 시 하드웨어 리소스 기반 CUD를 함께 구매할 수 있습니다(GA)
 - **Spot 활용** — 중단에 강한 워크로드(배치, CI, 개발 환경)는 Spot으로 이동
 - **주기적 재평가** — 분기마다 약정 활용률 확인
 

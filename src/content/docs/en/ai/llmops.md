@@ -110,8 +110,7 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 | [Braintrust](https://www.braintrust.dev/) | Trace → eval dataset → CI gate automation, Topics clustering |
 | [Arize AX](https://arize.com/) | Continuous evaluation, trajectory accuracy, drift detection |
 | [Galileo](https://www.galileo.ai/) | Luna evaluators (low cost/latency), tool selection quality, failure clustering |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL auto-instrumentation, session/tool/memory metrics, agent/fleet cost visibility (Preview) |
-| [CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | Agent experiments and SLOs (GA), Observations (Preview), agent cost (Preview) |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL auto-instrumentation, session/tool/memory metrics |
 | [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability) (Azure) | OTEL-based multi-agent tracing, continuous evaluation, Azure Monitor integration |
 | [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview) (Google) | Cloud Trace integration, ADK tracing, model + tool timeline |
 | [Langfuse](https://langfuse.com/) (Open-source) | Self-hosted, framework-agnostic tracing, cost tracking, prompt management |
@@ -127,7 +126,7 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 | --- | --- |
 | **Model Fallback** | Auto-switch to backup model on primary failure/latency (e.g., primary Claude family → GPT family → Gemini family) |
 | **Rate Limit Handling** | Queue or route to alternate provider when vendor rate limit reached |
-| **Budget Guardrail** | Daily/monthly cost cap. Reject requests or switch to cheaper model on exceed. AgentCore cost visibility (Preview) estimates spend by agent and fleet; Bedrock Gateway (gated preview) enforces IdP/IAM-based dollar limits |
+| **Budget Guardrail** | Daily/monthly cost cap. Reject requests or switch to cheaper model on exceed |
 | **PII Masking** | Auto-mask PII in prompt/response logs before storage |
 
 ## Common Mistakes

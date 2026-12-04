@@ -119,7 +119,11 @@ Automated Reasoning checks는 현재 **영어(US) 전용**이며, detect 모드�
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Fable과 다른 안전장치 적용 | Anthropic 검증 프로그램 승인 조직에 한정. Amazon Bedrock에서는 Preview |
 | [OpenAI GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) | OpenAI Daybreak Red의 승인 고객에 한정 | Amazon Bedrock에서 2026년 12월 1일부터 Trusted Access로 제한 제공 |
 
-[Claude API 문서](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2)에 따르면 Fable 5.2가 요청을 거부하면 응답의 `stop_details`에 거부를 유발한 정책 범주가 표시됩니다.
+**운영 시사점:**
+
+- Bedrock에서 Fable 5.2 사용 시, Bedrock Guardrails와 모델 내장 가드레일이 **이중으로** 동작합니다
+- 모델 내장 가드레일은 사용자가 해제할 수 없으므로, 보안 요건이 높은 환경에 적합합니다
+- [Claude API 문서](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2)에 따르면 Fable 5.2가 요청을 거부하면 응답의 `stop_details`에 거부를 유발한 정책 범주가 표시됩니다
 
 ## CI/CD 파이프라인에서의 에이전트 보안
 

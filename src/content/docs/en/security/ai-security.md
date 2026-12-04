@@ -119,7 +119,11 @@ Automated Reasoning checks currently support **English (US) only**, detect mode 
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Uses different safeguards from Fable | Limited to organizations approved through Anthropic verification programs. Preview on Amazon Bedrock |
 | [OpenAI GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) | Limited to approved OpenAI Daybreak Red customers | Restricted availability through Trusted Access on Amazon Bedrock since December 1, 2026 |
 
-The [Claude API documentation](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) specifies that when Fable 5.2 declines a request, the response identifies the policy category in `stop_details`.
+**Operational implications:**
+
+- When using Fable 5.2 on Bedrock, Bedrock Guardrails and the model's built-in guardrails operate **in tandem**
+- The model's built-in guardrails cannot be disabled by users, making them suitable for environments with high security requirements
+- The [Claude API documentation](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) specifies that when Fable 5.2 declines a request, the response identifies the policy category in `stop_details`
 
 ## Agent Security in CI/CD Pipelines
 

@@ -63,16 +63,19 @@ AIワークロード（LLM API呼び出し、GPU学習/推論）は、従来の�
 GPU学習/推論インフラに特化したコスト最適化（容量予約・スポット・right-sizing・アイドル回収・GPU時間の配分）は[GPUインフラ — 推論サービング・信頼性・コスト最適化](../../ai/gpu-infra/serving-reliability-cost/#コスト最適化)を参照してください。
 :::
 
-### AWS FinOps Agent [Preview]
+### AWS Ops Agent for FinOps [Preview]
 
-2026年6月に発表された[AWS FinOps Agent](https://aws.amazon.com/blogs/aws-cloud-financial-management/aws-finops-agent-is-now-public-preview/)（[公式ドキュメント](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)に基づき2026年10月現在パブリックプレビュー）は、AWS Cost Anomaly Detectionのイベントを受けてコスト異常を調査し、設定に応じて調査レポートをSlackまたはJiraに送付できます。
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)（旧AWS FinOps Agent、Preview）はコスト異常を調査し、自然言語のコスト質問と定期レポートに対応します。管理アカウントまたは委任管理者からOrganization単位で一度設定できます。[Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)（Preview）はFinOps向けのマネージドデータ層で、エージェントがSQLでコスト・使用量データを照会できます。
 
 | 機能 | 説明 |
 | --- | --- |
 | 異常調査 | AWS Cost Anomaly Detectionのイベントを受けてコスト異常を調査 |
 | 根本原因分析 | コスト異常の原因を分析した調査レポートを提供 |
 | 結果の送付 | 調査レポートを必要に応じてSlackまたはJiraに送付 |
-| ステータス | Public Preview（2026年6月） |
+| Data Hub | CUR 2.0スキーマの時間別・リソースレベルのコストデータ（Preview） |
+| ステータス | Public Preview（Organization範囲の拡張 2026.12） |
+
+Microsoft Foundryの[コスト制御](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)（Public Preview）は、リソース・プロジェクト・モデルデプロイ・エージェント・ホスト型セッションにドルまたはトークン予算を設定し、しきい値でアラートするかリクエストをブロックします。Previewの対象はAzure OpenAIデプロイのモデルトークンに限定されます。
 
 ## 実務適用の手順
 
@@ -245,6 +248,7 @@ VPC関連のコストは見えにくいため、予期しない請求が発生�
 
 - **70/30原則** — 安定したベースラインワークロードの70%はコミット、30%はオンデマンドで柔軟性を確保
 - **段階的コミット** — 最初から3年コミットではなく1年から始めて使用パターンを検証
+- **予約とコミットの併用（Google Cloud）** — オンデマンド予約の作成時に、一致するハードウェアリソースベースCUDを合わせて購入できる（GA）
 - **スポットの活用** — 中断に強いワークロード（バッチ、CI、開発環境）はスポットへ移行
 - **定期的な再評価** — 四半期ごとにコミット活用率を確認
 

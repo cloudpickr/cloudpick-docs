@@ -104,7 +104,7 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 | --- | --- |
 | [Amazon Bedrock](https://aws.amazon.com/bedrock/) | マルチモデル単一API、AgentCore、AWS IAM/VPC統合、EDP消化 |
 | [Microsoft Foundry](https://azure.microsoft.com/products/ai-services/openai-service) | OpenAI主力チャネル、M365/GitHub統合、Foundry Local(閉域網)、PTU |
-| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Geminiネイティブ、1Mトークンのコンテキスト(Gemini 4)、Model Garden 200+モデル、ADK |
+| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Geminiネイティブ、2Mトークン、Model Garden 200+モデル、ADK |
 | [OCI Enterprise AI](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Oracle DB統合、専用GPUクラスター(RDMA)、イグレス10TB無料 |
 
 ### AIエージェント / RAG
@@ -139,11 +139,11 @@ GPUインスタンスを選んだら、それらをどうクラスターにま�
 
 ## 主な違い
 
-**Amazon Bedrock** — 自社開発の**Amazon Nova**モデル(第1世代Premier/Pro/Lite/Micro/Sonic等と**Nova 2** Lite/Pro等 — [公式モデル一覧](https://aws.amazon.com/nova/models/)で世代・提供状況を確認)、オープンウェイトモデル**Amazon Ergo-1.0**(2026年12月GA)と、Anthropic Claude、OpenAI GPTシリーズなど多様な提供社のモデルに単一APIでアクセスできます。モデル選択の幅が広く、AIエージェント構築のためのAgentCoreなどの運用体系が強みです。
+**Amazon Bedrock** — 自社開発の**Amazon Nova**モデル(第1世代Premier/Pro/Lite/Micro/Sonic等と**Nova 2** Lite/Pro等 — [公式モデル一覧](https://aws.amazon.com/nova/models/)で世代・提供状況を確認)と、Anthropic Claude、OpenAI GPTシリーズなど多様な提供社のモデルに単一APIでアクセスできます。モデル選択の幅が広く、AIエージェント構築のためのAgentCoreなどの運用体系が強みです。
 
-**Microsoft Foundry** — 旧Azure AI Foundryがブランドを統合した上位プラットフォームです。OpenAIモデル(GPT-6系、GPT-5.6系列)をエンタープライズ環境で利用できる主要な経路であり、Anthropic、Metaなど他社モデルも幅広く提供します。自社の**MAIモデル群**(MAI-Image-2.6 GA・2.7 Preview、Voice、Transcribe — 状態は[Foundryモデル文書](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image)で確認)と**Foundry Local**(ローカル/閉域網実行)が追加されました。Microsoft 365、GitHub、Power Platformなど既存のMicrosoftエコシステムとの深い統合が最大の強みです。
+**Microsoft Foundry** — 旧Azure AI Foundryがブランドを統合した上位プラットフォームです。OpenAIモデル(GPT-6系、GPT-5.6系列)をエンタープライズ環境で利用できる主要な経路であり、Anthropic、Metaなど他社モデルも幅広く提供します。自社の**MAIモデル群**(Image-2.5, Voice-1, Transcribe-1)と**Foundry Local**(ローカル/閉域網実行)が追加されました。Microsoft 365、GitHub、Power Platformなど既存のMicrosoftエコシステムとの深い統合が最大の強みです。
 
-**Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 4世代**(Carbon/Neon/Hydrogen)とGemini 3.x Flash系(各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。Gemini 4 Neonは検証済みのエンタープライズ顧客と一部のリージョンに限定して提供されます。
+**Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 3.x世代**シリーズ(Pro/Flash — 各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。
 
 **OCI Enterprise AI** — 旧OCI Generative AIが拡張されたプラットフォームです。Cohere、Meta Llama、SpaceXAI Grok、Google GeminiなどのモデルをOCIインフラでホスティングし、専用AIクラスター(Dedicated AI Cluster)とRDMAベースのBare Metal GPUで高性能ワークロードを支援します。**AI Guardrails**(コンテンツモデレーション、PII検出、プロンプトインジェクション防御)と**Enterprise AI Agents**(GA)が追加されました。OpenAIとのパートナーシップにより、OpenAIモデル(API)およびCodexをOCI MarketplaceでOracle Universal Creditsとして利用でき、Oracle Database/アプリケーションとのネイティブ統合が強みです。
 
@@ -177,8 +177,6 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 | 2025-2026 | **SpaceXAI(旧xAI) Grokのマルチクラウド展開** | Azure AI Foundry(2025.09), Vertex AI, OCI, Bedrock(Grok 4.7、GovCloud 2026.10含む) |
 | 2025-2026 | **Anthropic Claudeのチャネル強化** | Bedrock/Vertexに加え、Microsoft Foundryでも提供 |
 | 2026.09 | **フラッグシップ世代刷新の波** | OpenAI GPT-6系(Astra/Sol/Luna)、Anthropic Opus 5.5がAPI・Bedrock・Vertex・Foundryへ展開 |
-| 2026.11 | **Gemini 4・Claude Fable 5.2の提供開始** | Gemini 4(Hydrogen・Carbon・Neon)がGemini Enterprise Agent PlatformでGA、Fable 5.2がAPI・Bedrock・Vertex・Foundryで提供 |
-| 2026.12 | **Amazon Ergo-1.0 Bedrock GA** | AWS自社開発のオープンウェイトモデルをBedrockで提供し、重みはHugging Faceからも入手可能 |
 
 **運用上の示唆:**
 
@@ -193,9 +191,9 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 | 戦略 | 説明 | ベンダー対応 |
 | --- | --- | --- |
 | **Flex/バッチ推論** | レイテンシに敏感でないワークロードを低優先度で処理してコスト削減 | Bedrock Flex Inference, Azure Batch API, Vertex Batch Predictions |
-| **モデルルーティング** | 単純なクエリは軽量モデル(Flash/Haiku/mini)、複雑なクエリのみ高性能モデルに分岐 | Bedrock IntelligentPromptRouter, Bedrock smart routing(gated Preview), 自社構築 |
+| **モデルルーティング** | 単純なクエリは軽量モデル(Flash/Haiku/mini)、複雑なクエリのみ高性能モデルに分岐 | Bedrock IntelligentPromptRouter, 自社構築 |
 | **プロンプトキャッシング** | 同一のシステムプロンプト/コンテキストをキャッシュして繰り返しトークンのコストを削減 | Anthropic Prompt Caching, OpenAI Cached Tokens, Gemini Context Caching |
-| **長期コンテキスト vs RAG** | モデルのコンテキストウィンドウ拡張(1M+トークン)によりRAGなしでも十分な場合が発生 | Gemini 4系, Claude Opus系 |
+| **長期コンテキスト vs RAG** | モデルのコンテキストウィンドウ拡張(1～2M+トークン)によりRAGなしでも十分な場合が発生 | Gemini 3 Pro系, Claude Opus系 |
 | **GPU価格競争** | ハイパースケーラー間でのGPUインスタンス価格引き下げ傾向 | AWS, Azure, GCP競争的値下げ |
 
 :::note

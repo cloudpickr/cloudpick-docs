@@ -115,7 +115,7 @@ DR 리전에 핵심 인프라를 최소/축소 규모로 상시 가동하고, �
 
 | 역할 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| DR 오케스트레이션 | Elastic Disaster Recovery (DRS, EBS Multi-AZ 볼륨 지원) | Azure Site Recovery (Resiliency 통합 관리). Infrastructure Resiliency Manager(GA, Service Groups·복원력 목표 기반 평가) | — (아키텍처 패턴으로 구성) | Full Stack DR |
+| DR 오케스트레이션 | Elastic Disaster Recovery (DRS) | Azure Site Recovery (Resiliency 통합 관리) | — (아키텍처 패턴으로 구성) | Full Stack DR |
 | DB 실시간 복제 | RDS Cross-Region Read Replica, Aurora Global DB | Azure SQL Geo-Replication | Cloud SQL Cross-Region Replica | Data Guard (Active) |
 | 트래픽 전환 | Route 53 Failover | Traffic Manager / Front Door | Cloud DNS + Global LB | DNS Traffic Management |
 
@@ -161,7 +161,7 @@ DR 테스트를 넘어, 일상적으로 장애를 주입하여 시스템의 복�
 | 벤더 | 네이티브 도구 |
 | --- | --- |
 | AWS | [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/) |
-| Azure | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces(GA, 클래식 Experiments 대체). AKS 확장(Public Preview) |
+| Azure | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) |
 
 Google Cloud와 OCI는 네이티브 카오스 엔지니어링 서비스를 제공하지 않습니다. Gremlin, LitmusChaos 같은 벤더 중립 서드파티 도구를 사용하며, 이 도구들은 AWS·Azure를 포함한 모든 클라우드에서도 동작합니다.
 
@@ -202,15 +202,14 @@ Google Cloud와 OCI는 네이티브 카오스 엔지니어링 서비스를 제�
 ### AWS
 
 - [AWS Disaster Recovery 백서](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html)
-- [AWS Elastic Disaster Recovery](https://docs.aws.amazon.com/drs/) — 2026년 신규: Fast Recovery 모드(변환 과정을 건너뛰어 복구 시간 단축), IPv6 지원, European Sovereign Cloud 가용, EBS Multi-AZ 볼륨 지원
+- [AWS Elastic Disaster Recovery](https://docs.aws.amazon.com/drs/) — 2026년 신규: Fast Recovery 모드(변환 과정을 건너뛰어 복구 시간 단축), IPv6 지원, European Sovereign Cloud 가용
 - [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/)
 
 ### Azure
 
 - [Azure Site Recovery 문서](https://learn.microsoft.com/en-us/azure/site-recovery/)
 - [Azure Resiliency (구 Business Continuity Center)](https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview) — Zone Resiliency, HA, Backup & DR, 랜섬웨어 보호를 통합하는 단일 관리 플랫폼으로 리브랜딩
-- [Azure Infrastructure Resiliency Manager](https://azure.microsoft.com/en-us/products/infrastructure-resiliency-manager) — GA. Service Groups와 복원력 목표 기반 평가
-- [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces GA(클래식 Experiments 대체). AKS 확장은 Public Preview
+- [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/)
 
 ### Google Cloud
 

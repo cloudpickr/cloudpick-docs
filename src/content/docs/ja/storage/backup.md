@@ -15,7 +15,7 @@ description: "統合バックアップサービス、RPO/RTOのトレードオ�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | AWS Backup | EBS、EFS、RDS、DynamoDB、S3などを統合。クロスリージョン/クロスアカウントバックアップに対応。オンプレミス・自己管理ワークロード(Cohesityベース、使用量ベース課金) |
+| AWS | AWS Backup | EBS、EFS、RDS、DynamoDB、S3などを統合。クロスリージョン/クロスアカウントバックアップに対応 |
 | Azure | Azure Backup | VM、Disks、Files、SQL、Blobなどを統合。Recovery Services Vaultで管理 |
 | Google Cloud | Backup and DR Service | Compute Engine、GKE、Cloud SQLなどを統合 |
 | OCI | OCI Backup | Block Volume、Boot Volume、DBシステムのバックアップ。ポリシーベースの自動バックアップ |
@@ -33,7 +33,7 @@ description: "統合バックアップサービス、RPO/RTOのトレードオ�
 
 ## 主な違い
 
-**AWS Backup** — 最も多くのAWSサービスをサポートしており、クロスアカウントバックアップによってセキュリティアカウントにバックアップを隔離できます。Backup Vault Lockでバックアップの削除を防ぐWORM(Write Once Read Many)機能も提供します。Cohesityのデータ保護技術により、オンプレミスのリソースと自己管理ワークロードも一元的に保護でき、課金は使用量ベースです。
+**AWS Backup** — 最も多くのAWSサービスをサポートしており、クロスアカウントバックアップによってセキュリティアカウントにバックアップを隔離できます。Backup Vault Lockでバックアップの削除を防ぐWORM(Write Once Read Many)機能も提供します。
 
 **Azure Backup** — 1つのRecovery Services VaultでVM、ディスク、ファイル、SQLを統合管理します。Azure Site Recoveryと連携すれば、バックアップとDRを1つの体系で運用できます。 Azure VMは同じテナントとリージョン内の別サブスクリプションにあるRecovery Services Vaultにもバックアップできます(GA)。Confidential VMはこのサブスクリプション間バックアップの対象外です。[サポート範囲](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 既存のバックアップデータはコンテナー間で移動できません。 [Azure Backup サポートマトリックス](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 

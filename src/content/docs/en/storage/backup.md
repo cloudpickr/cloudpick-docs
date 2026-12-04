@@ -15,7 +15,7 @@ In the cloud, an **integrated backup service** lets you manage backups for multi
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | AWS Backup | Integrates EBS, EFS, RDS, DynamoDB, S3, and more. Supports cross-region/cross-account backup. On-premises and self-managed workloads (Cohesity-based, usage-based pricing) |
+| AWS | AWS Backup | Integrates EBS, EFS, RDS, DynamoDB, S3, and more. Supports cross-region/cross-account backup |
 | Azure | Azure Backup | Integrates VMs, Disks, Files, SQL, Blob, and more. Managed via Recovery Services Vault |
 | Google Cloud | Backup and DR Service | Integrates Compute Engine, GKE, Cloud SQL, and more |
 | OCI | OCI Backup | Backs up Block Volume, Boot Volume, and DB systems. Policy-based automatic backup |
@@ -33,7 +33,7 @@ Beyond integrated services, each storage/DB service also has built-in backup cap
 
 ## Key Differences
 
-**AWS Backup** — Supports the widest range of AWS services and allows cross-account backup to isolate backups in a dedicated security account. Backup Vault Lock also provides WORM (Write Once Read Many) functionality to prevent backup deletion. Using Cohesity data protection technology, it can also centrally protect on-premises resources and self-managed workloads, with usage-based pricing.
+**AWS Backup** — Supports the widest range of AWS services and allows cross-account backup to isolate backups in a dedicated security account. Backup Vault Lock also provides WORM (Write Once Read Many) functionality to prevent backup deletion.
 
 **Azure Backup** — A single Recovery Services Vault manages VMs, disks, files, and SQL in an integrated way. Combined with Azure Site Recovery, you can operate backup and DR under one system. Azure VMs can also be backed up to a Recovery Services vault in another subscription within the same tenant and region (GA). Confidential VMs are excluded from cross-subscription backup. [Support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) Existing backup data cannot be moved between vaults. [Azure Backup support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 

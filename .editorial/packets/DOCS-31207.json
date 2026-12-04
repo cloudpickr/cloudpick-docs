@@ -1,145 +1,21 @@
 {
-  "schema_version": 1,
-  "jira_key": "DOCS-31207",
-  "policy_action": "update",
-  "tier_hint": "B",
-  "tier_reasons": [
-    "축1·2: 2026-11~12 스토리지·백업·DR 발표를 object-storage.md, backup.md, block-and-file.md, governance/dr.md(ko/en/ja)에 반영했다. 새 문서·제목·분할·사이드바는 없다.",
-    "문서 기준 마커는 2026년 9월(Last reviewed: September 2026 / 文書基準: 2026年9月)을 유지한다. 이 PR은 확인된 사실만 보강한다.",
-    "보류: (2) S3 Files VPC 밖 마운트—문서에 S3 Files 서술 위치 없음; (5) Azure Storage Actions 자동 전파—Storage Actions 서술 없음; (7) Azure Storage IPv6—낮은 우선순위·자연 위치 없음; (9) Azure VM 교차 구독 백업—기존 GA·동일 테넌트·리전 서술이 이미 일치; (13) Azure Boost NVMe 관측성—낮은 우선순위·선택 생략. 사실표 15의 AKS 확장은 Learn 기준으로 Public Preview로 정정(Workspaces만 GA)."
-  ],
-  "target_path": "src/content/docs/ko/storage/object-storage.md",
-  "changed_paths": [
-    "src/content/docs/ko/storage/object-storage.md",
-    "src/content/docs/en/storage/object-storage.md",
-    "src/content/docs/ja/storage/object-storage.md",
-    "src/content/docs/ko/storage/backup.md",
-    "src/content/docs/en/storage/backup.md",
-    "src/content/docs/ja/storage/backup.md",
-    "src/content/docs/ko/storage/block-and-file.md",
-    "src/content/docs/en/storage/block-and-file.md",
-    "src/content/docs/ja/storage/block-and-file.md",
-    "src/content/docs/ko/governance/dr.md",
-    "src/content/docs/en/governance/dr.md",
-    "src/content/docs/ja/governance/dr.md"
-  ],
-  "generated_by_llm": true,
-  "writer": {
-    "model": "grok",
-    "provider": "xai"
-  },
-  "claim_ledger": [
-    {
-      "claim": "Amazon S3 일반 목적 버킷은 Intelligent-Tiering을 버킷 기본 스토리지 클래스로 옵트인 설정할 수 있으며, 설정하지 않으면 기본은 S3 Standard이고 요청 헤더로 지정한 클래스가 우선한다. 이 설정 자체에 추가 요금은 없다.",
-      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html",
-      "quote": "By default, a general purpose bucket uses S3 Standard (STANDARD) as its default storage class. You can change the bucket default to S3 Intelligent-Tiering (INTELLIGENT_TIERING) or S3 Standard at any time.",
-      "checked_at": "2026-12-04T20:37:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "S3 Tables PutRows API로 Apache Iceberg 테이블에 행을 직접 스트리밍 적재할 수 있다(정식 제공 2026-11-29).",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/",
-      "quote": "Amazon S3 Tables now support direct streaming ingestion, so you can write rows directly to Apache Iceberg tables with a single API call. With the new PutRows API, your applications, devices, and services can stream rows directly into Iceberg tables without running ingestion infrastructure.",
-      "checked_at": "2026-12-04T20:37:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "S3 GetPart API로 일반 목적 버킷의 멀티파트 업로드 개별 파트를 업로드 완료 전에도 읽을 수 있다(정식 제공 2026-11-29).",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
-      "quote": "Amazon S3 now makes each part of a multipart upload readable as soon as it arrives, before the object upload completes. With the new GetPart API, you can read a full part or a byte range within a part, both during the object upload and after it completes.",
-      "checked_at": "2026-12-04T20:37:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "S3 Metadata live inventory 테이블의 10억 객체 초과분 월 유지 요금은 2026-12-01부터 제거된다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/",
-      "quote": "Before this launch, buckets with more than 1 billion objects paid a monthly fee to keep their live inventory tables up to date, and that fee is now removed. The new pricing takes effect on December 1, 2026, in all AWS Regions where S3 Metadata is available, and applies automatically to existing live inventory tables.",
-      "checked_at": "2026-12-04T20:37:30Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Blob Storage Turbo 티어는 Public Preview이며 SSD 기반 성능 티어로, 적격 계정 신청이 필요하다.",
-      "source_url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
-      "quote": "Turbo tier (Preview) adds SSD-backed performance for workloads that need low latency and high throughput, including AI, machine learning, and interactive analytics. Eligible Preview customers can access additional documentation and onboarding guidance.",
-      "checked_at": "2026-12-04T20:37:30Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Backup은 Cohesity 기반 어플라이언스로 온프레미스·자체 관리 워크로드를 사용량 기반 과금으로 보호한다(정식 제공 2026-11-29).",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/",
-      "quote": "AWS Backup now extends centralized data protection to on-premises resources and self-managed workloads on AWS, using Cohesity data protection technology. Protection for these workloads is pay-as-you-go and supported by AWS, with cold storage lowering the cost of long-term retention.",
-      "checked_at": "2026-12-04T20:37:45Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Amazon EBS Multi-AZ Volumes는 gp3/io2에서 2개 AZ에 동기 복제한다(정식 제공 2026-11-30).",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes/",
-      "quote": "Amazon EBS now supports multi-Availability Zone volumes for increased resilience within a Region. For gp3 and io2, your data stays available through planned application downtime and unexpected events without you having to build and manage your own cross-AZ replication.",
-      "checked_at": "2026-12-04T20:38:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Amazon EBS Adaptive Volumes(gp3a/io2a)는 프로비저닝 크기가 아니라 실제 사용 저장량으로 과금한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/",
-      "quote": "Amazon EBS announces Adaptive Volumes, the only cloud block storage that charges for the data stored on each volume, not the size you provision. Adaptive Volumes are available for both the General Purpose and Provisioned IOPS volume types.",
-      "checked_at": "2026-12-04T20:38:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Amazon EBS TRIM은 모든 볼륨 유형에서 지원되며 Adaptive는 기본 활성, 그 외는 옵트인이다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/",
-      "quote": "Amazon EBS adds TRIM support for all volume types, so deleted data on your volume is no longer included in your new snapshots, which lowers your snapshot storage costs. TRIM is enabled by default for Adaptive Volumes and disabled by default on all other volume types.",
-      "checked_at": "2026-12-04T20:38:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Managed Disk 스냅샷 불변 정책은 Public Preview이며 삭제 방지는 최대 90일이다.",
-      "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/snapshot-configure-immutability",
-      "quote": "An immutability policy prevents deletion of the snapshot for a specified retention period. The maximum retention period is 90 days.",
-      "checked_at": "2026-12-04T20:38:30Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Elastic Disaster Recovery는 EBS Multi-AZ 볼륨을 지원한다(정식 제공 2026-11-30).",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/",
-      "quote": "AWS Elastic Disaster Recovery (AWS DRS) now supports Amazon EBS multi-AZ volumes, which synchronously replicate every write across two Availability Zones in the same Region.",
-      "checked_at": "2026-12-04T20:38:00Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Infrastructure Resiliency Manager는 GA이며 Service Groups와 복원력 목표 기반 평가를 제공한다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/reliability-and-resiliency-in-azure/azure-infrastructure-resiliency-manager-is-now-generally-available-with-ai-power/4573791",
-      "quote": "Azure Infrastructure Resiliency Manager is now generally available, and its zonal resiliency experience has grown from 20 to 41 Azure services.",
-      "checked_at": "2026-12-04T20:38:40Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Chaos Studio Workspaces는 GA이며 클래식 Experiments 모델을 대체한다.",
-      "source_url": "https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview",
-      "quote": "Use Chaos Studio Workspaces, the current resource model, to discover resources, run Scenarios that simulate outages, and review Scenario reports. Workspaces is replacing Experiments (classic), the legacy resource model.",
-      "checked_at": "2026-12-04T20:38:20Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Chaos Studio AKS 확장은 Public Preview이다(사실표의 GA와 다름).",
-      "source_url": "https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-aks-extension-overview",
-      "quote": "The Chaos Studio extension for AKS is in public preview. Chaos Studio Workspaces is generally available.",
-      "checked_at": "2026-12-04T20:38:50Z",
-      "volatile": true,
-      "status": "verified"
-    }
-  ]
-}
+"schema_version":1,
+"jira_key":"DOCS-31207",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["축1·2: 2026-11~12 스토리지·백업·DR 발표를 object-storage.md, backup.md, block-and-file.md, governance/dr.md(ko/en/ja)에 반영했다. 새 문서·제목·분할·사이드바는 없다.","문서 기준 마커는 2026년 9월(Last reviewed: September 2026 / 文書基準: 2026年9月)을 유지한다. 이 PR은 확인된 사실만 보강한다.","보류: (2) S3 Files VPC 밖 마운트—문서에 S3 Files 서술 위치 없음; (5) Azure Storage Actions 자동 전파—Storage Actions 서술 없음; (7) Azure Storage IPv6—낮은 우선순위·자연 위치 없음; (9) Azure VM 교차 구독 백업—기존 GA·동일 테넌트·리전 서술이 이미 일치; (13)","리뷰 예산에 맞추기 위해 storage/backup.md, governance/dr.md 변경은 DOCS-31213로 분리했다."],
+"target_path":"src/content/docs/ko/storage/object-storage.md",
+"changed_paths":["src/content/docs/ko/storage/object-storage.md","src/content/docs/en/storage/object-storage.md","src/content/docs/ja/storage/object-storage.md","src/content/docs/ko/storage/block-and-file.md","src/content/docs/en/storage/block-and-file.md","src/content/docs/ja/storage/block-and-file.md"],
+"generated_by_llm":true,
+"writer":{"model":"grok","provider":"xai"},
+"claim_ledger":[
+{"claim":"Amazon S3 일반 목적 버킷은 Intelligent-Tiering을 버킷 기본 스토리지 클래스로 옵트인 설정할 수 있으며, 설정하지 않으면 기본은 S3 Standard이고 요청 헤더로 지정한 클래스가 우선한다. 이 설정 자체에 추가 요금은 없다.","source_url":"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html","quote":"By default, a general purpose bucket uses S3 Standard (STANDARD) as its default storage class. You can change","checked_at":"2026-12-04T20:37:00Z","volatile":true,"status":"verified"},
+{"claim":"S3 Tables PutRows API로 Apache Iceberg 테이블에 행을 직접 스트리밍 적재할 수 있다(정식 제공 2026-11-29).","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/","quote":"Amazon S3 Tables now support direct streaming ingestion, so you can write rows directly to Apache Iceberg","checked_at":"2026-12-04T20:37:00Z","volatile":true,"status":"verified"},
+{"claim":"S3 GetPart API로 일반 목적 버킷의 멀티파트 업로드 개별 파트를 업로드 완료 전에도 읽을 수 있다(정식 제공 2026-11-29).","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/","quote":"Amazon S3 now makes each part of a multipart upload readable as soon as it arrives, before the object upload","checked_at":"2026-12-04T20:37:00Z","volatile":true,"status":"verified"},
+{"claim":"S3 Metadata live inventory 테이블의 10억 객체 초과분 월 유지 요금은 2026-12-01부터 제거된다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/","quote":"Before this launch, buckets with more than 1 billion objects paid a monthly fee to keep their live inventory","checked_at":"2026-12-04T20:37:30Z","volatile":true,"status":"verified"},
+{"claim":"Azure Blob Storage Turbo 티어는 Public Preview이며 SSD 기반 성능 티어로, 적격 계정 신청이 필요하다.","source_url":"https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview","quote":"Turbo tier (Preview) adds SSD-backed performance for workloads that need low latency and high throughput,","checked_at":"2026-12-04T20:37:30Z","volatile":true,"status":"verified"},
+{"claim":"Amazon EBS Multi-AZ Volumes는 gp3/io2에서 2개 AZ에 동기 복제한다(정식 제공 2026-11-30).","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes/","quote":"Amazon EBS now supports multi-Availability Zone volumes for increased resilience within a Region. For gp3 and","checked_at":"2026-12-04T20:38:00Z","volatile":true,"status":"verified"},
+{"claim":"Amazon EBS Adaptive Volumes(gp3a/io2a)는 프로비저닝 크기가 아니라 실제 사용 저장량으로 과금한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/","quote":"Amazon EBS announces Adaptive Volumes, the only cloud block storage that charges for the data stored on each","checked_at":"2026-12-04T20:38:00Z","volatile":true,"status":"verified"},
+{"claim":"Amazon EBS TRIM은 모든 볼륨 유형에서 지원되며 Adaptive는 기본 활성, 그 외는 옵트인이다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/","quote":"Amazon EBS adds TRIM support for all volume types, so deleted data on your volume is no longer included in","checked_at":"2026-12-04T20:38:00Z","volatile":true,"status":"verified"},
+{"claim":"Azure Managed Disk 스냅샷 불변 정책은 Public Preview이며 삭제 방지는 최대 90일이다.","source_url":"https://learn.microsoft.com/en-us/azure/virtual-machines/snapshot-configure-immutability","quote":"An immutability policy prevents deletion of the snapshot for a specified retention period. The maximum","checked_at":"2026-12-04T20:38:30Z","volatile":true,"status":"verified"}
+]}

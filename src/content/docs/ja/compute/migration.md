@@ -117,7 +117,7 @@ Gartnerが提示しAWSが拡張した**7Rフレームワーク**は、ワーク�
 ## マイグレーションツール
 
 :::note
-**AI支援マイグレーション:** 各CSPはAIを活用してマイグレーション評価・コード変換・テストを自動化するサービスを提供しています。[AWS Transform](https://aws.amazon.com/transform/)(AIベースのコード変換)、[Azure Catalyst](https://azure.microsoft.com/products/catalyst/)(Azure MigrateとGitHub Copilotモダナイゼーションを統合したエージェント主導のソリューション — 従来のmigration agentとGitHub Copilot rulebooks・BYOMはGA、統合アプリ・DBモダナイゼーションやBizTalk → Logic Apps移行などはPublic Preview)、[Google Cloud Dual Run](https://cloud.google.com/blog/products/databases/dual-run-for-mainframe-modernization)(メインフレーム並行検証)などが代表的です。大規模レガシー転換時に手作業での分析時間を大幅に短縮できますが、AI成果物に対する検証は依然として必要です。
+**AI支援マイグレーション:** 各CSPはAIを活用してマイグレーション評価・コード変換・テストを自動化するサービスを提供しています。[AWS Transform](https://aws.amazon.com/transform/)(AIベースのコード変換)、[Azure Migrate with Copilot](https://learn.microsoft.com/azure/migrate/)(評価自動化)、[Google Cloud Dual Run](https://cloud.google.com/blog/products/databases/dual-run-for-mainframe-modernization)(メインフレーム並行検証)などが代表的です。大規模レガシー転換時に手作業での分析時間を大幅に短縮できますが、AI成果物に対する検証は依然として必要です。
 :::
 
 ### 評価および発見
@@ -126,7 +126,7 @@ Gartnerが提示しAWSが拡張した**7Rフレームワーク**は、ワーク�
 | --- | --- | --- |
 | AWS | [Application Discovery Service](https://aws.amazon.com/application-discovery/) | エージェント/エージェントレス方式でオンプレミスインベントリを収集 |
 | AWS | [Migration Hub](https://aws.amazon.com/migration-hub/) | マイグレーション中央ダッシュボード |
-| Azure | [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/) | 評価、サーバー/DBマイグレーション統合 (Azure Catalystの統合エクスペリエンスに包含) |
+| Azure | [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/) | 評価、サーバー/DBマイグレーション統合 |
 | Google Cloud | [Migration Center](https://cloud.google.com/migration-center/docs) | ポートフォリオ評価、依存関係マッピング |
 | OCI | [Cloud Migrations](https://docs.oracle.com/en-us/iaas/Content/cloud-migration/home.htm) | 評価および実行統合 |
 

@@ -165,11 +165,10 @@ graph LR
 
 | 제품 | 목적 |
 | --- | --- |
-| [Azure App Service](https://azure.microsoft.com/products/app-service/) | 웹앱 관리형 호스팅 (Replatform). Linux에서 .NET 11·Python 3.15(GA) 및 Node.js 26 LTS 지원, 관리형 지리 중복(활성-활성/활성-대기, Public Preview) 제공 |
+| [Azure App Service](https://azure.microsoft.com/products/app-service/) | 웹앱 관리형 호스팅 (Replatform) |
 | [Azure Container Apps](https://azure.microsoft.com/products/container-apps/) | 서버리스 컨테이너 |
 | [Azure Migrate: Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Java 앱 컨테이너화 |
 | [Azure Service Fabric](https://azure.microsoft.com/products/service-fabric/) | 마이크로서비스 플랫폼 |
-| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Azure Migrate와 GitHub Copilot 현대화를 통합한 에이전트 기반 현대화 솔루션. Catalyst 에이전트(구 migration agent)와 GitHub Copilot 거버넌스 rulebooks·BYOM은 GA, 통합 앱·DB 현대화 및 BizTalk → Logic Apps 전환 등은 Public Preview |
 
 ### Google Cloud
 

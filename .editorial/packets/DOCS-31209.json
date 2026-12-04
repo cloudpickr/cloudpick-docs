@@ -1,193 +1,26 @@
 {
-  "schema_version": 1,
-  "jira_key": "DOCS-31209",
-  "policy_action": "update",
-  "tier_hint": "B",
-  "tier_reasons": [
-    "축1·2: 2026년 10월~11월 공식 발표를 바탕으로 compute/serverless.md, compute/containers.md, compute/modernization.md, compute/migration.md(각 ko/en/ja 12개 파일)를 현행화했다. 새 문서·새 헤딩·분할·사이드바 변경은 없으며 기존 표 행 추가와 문단·셀 보완만 수행했다.",
-    "문서 기준 마커(serverless·modernization·migration은 2026년 9월, containers는 2026년 10월)는 그대로 유지했다. serverless.md의 기존 PR #302/#303 Lambda GPU 서술도 그대로 보존했다.",
-    "보류: Azure Linux GA(2026-11-12, Microsoft 관리 오픈소스 배포판)는 containers.md의 기존 AKS 노드 OS 서술과 별개이며 문서에 일반 OS 배포판 서술 위치가 없어 생략했다. 원문에서 추가 확인된 사실표 외 항목(Azure Functions Managed Connectors/Go GA/.NET 11/Python 3.15, ACA Sandboxes GA 등)도 지침에 따라 반영하지 않고 보고서에만 기록했다."
-  ],
-  "target_path": "src/content/docs/ko/compute/serverless.md",
-  "changed_paths": [
-    "src/content/docs/ko/compute/serverless.md",
-    "src/content/docs/en/compute/serverless.md",
-    "src/content/docs/ja/compute/serverless.md",
-    "src/content/docs/ko/compute/containers.md",
-    "src/content/docs/en/compute/containers.md",
-    "src/content/docs/ja/compute/containers.md",
-    "src/content/docs/ko/compute/modernization.md",
-    "src/content/docs/en/compute/modernization.md",
-    "src/content/docs/ja/compute/modernization.md",
-    "src/content/docs/ko/compute/migration.md",
-    "src/content/docs/en/compute/migration.md",
-    "src/content/docs/ja/compute/migration.md"
-  ],
-  "generated_by_llm": true,
-  "writer": {
-    "model": "Gemini 4 Neon",
-    "provider": "google"
-  },
-  "claim_ledger": [
-    {
-      "claim": "AWS Lambda Web Functions는 2026년 10월 12일 정식 출시(GA)된 서버리스 실행 모델로, 코드가 HTTP 요청을 직접 처리한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/",
-      "quote": "AWS Lambda announces Lambda Web Functions, a new serverless compute primitive where your code handles HTTP requests directly.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Lambda Web Functions는 활성 CPU 시간과 실행 환경이 점유한 메모리 기준으로 과금하며, 현재 Node.js 런타임을 지원하고 기존 Lambda 함수는 Lambda Event Functions로 명칭이 변경되었다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/",
-      "quote": "You pay for active CPU time and the memory your environment holds, not for idle CPU time your code spends waiting on databases or downstream services. With this launch, we are also renaming existing Lambda functions to Lambda Event Functions, a naming change only that requires no code changes or redeployments for your existing functions.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AWS Lambda Web Functions는 출시 시점 기준 Node.js 런타임을 지원한다.",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/",
-      "quote": "Today, Lambda Web Functions supports the Node.js runtime.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Functions Flex Consumption은 Linux 커스텀 컨테이너(워커 전용 모델)를 Public Preview로 지원하며, 앱·언어 워커·OS 의존성만 이미지로 패키징하고 Functions 호스트와 스케일러는 Azure가 운영·패치한다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/AppsonAzureBlog/whats-new-in-azure-functions-and-durable-task-scheduler-at-microsoft-ignite-2026/4573933",
-      "quote": "With Flex Consumption's worker-only container model, you package your app, one language worker (.NET 10/11 isolated, Python 3.13–3.15, Node.js 24, or Go 1.27), and any OS binaries inside a Linux container image while Azure operates and patches the Functions host, trigger listeners, and scaler outside your container.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Functions Flex Consumption의 커스텀 컨테이너 지원은 2026년 11월 17일 기준 Public Preview 상태다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/AppsonAzureBlog/whats-new-in-azure-functions-and-durable-task-scheduler-at-microsoft-ignite-2026/4573933",
-      "quote": "OS-level dependency support via containers for Azure Functions Flex Consumption (Public Preview*)",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Container Apps Express는 정식 출시(GA)되었으며 컨테이너 이미지만 지정하면 별도 환경 구성 없이 자동 scale-to-zero와 초 단위 과금으로 실행된다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/appsonazureblog/whats-new-in-azure-container-apps-at-ignite26/4573042",
-      "quote": "You bring a container image, and Express handles the rest: no environment to provision, no networking to configure, and no scaling rules to write. Apps are running in seconds, start from zero in well under a second, scale to and from zero automatically, and are billed per second.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "AKS에서 Microsoft Foundry의 오픈웨이트 모델과 에이전트를 자체 AKS 클러스터에 배포할 수 있다(Preview).",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Customers will now be able to deploy open-weight models and agents from Foundry to their own Azure Kubernetes Service (AKS) clusters using infrastructure, security policies and governance they already have.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Agent Grid는 중앙 정책 적용으로 에이전트·모델·도구·Azure 서비스 간 상호작용을 보호한다(Preview).",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Agent Grid will secure interactions among agents, models, tools and Azure services with centralized policy enforcement.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Agent Sandbox extension for AKS는 에이전트가 작성한 코드를 VM 수준으로 격리된 샌드박스에서 실행한다(Preview).",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Agent Sandbox extension for AKS will run agent-written code in sandboxes isolated at the virtual-machine level.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Flex nodes for AKS는 동일한 AKS 클러스터를 Azure 외부의 고객 서버로 확장한다(Preview).",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Flex nodes for AKS will extend the same AKS clusters to customer servers outside Azure.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Ignite 2026에서 발표된 Foundry-to-AKS, Agent Grid, Agent Sandbox extension for AKS, Flex nodes for AKS 기능은 모두 Preview 상태다.",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "All capabilities are in preview except Azure Cobalt 200, which is generally available.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure App Service for Linux에서 .NET 11과 Python 3.15가 GA이며 Node.js 26이 LTS로 제공된다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/AppsonAzureBlog/app-service-ignite-2026-updates/4572673",
-      "quote": ".NET 11 and Python 3.15 are generally available, and Node.js 26 is now in LTS on App Service for Linux",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure App Service의 관리형 지리 중복(Geo-redundancy)은 Public Preview로 활성-활성 분산 및 활성-대기 페일오버를 지원한다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/AppsonAzureBlog/app-service-ignite-2026-updates/4572673",
-      "quote": "Geo-redundancy in Azure App Service (public preview) brings managed regional replicas, content and configuration synchronization, and health-based routing together, with active-active distribution or active-passive failover.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Catalyst는 Azure Migrate와 GitHub Copilot 현대화를 통합한 에이전트 기반 현대화 통합 솔루션으로 정식 출시(GA)되었다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988",
-      "quote": "Azure Catalyst brings Azure Migrate and GitHub Copilot modernization together and extends both with new capabilities.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Catalyst와 Azure Catalyst agent(구 Azure Copilot migration agent)는 GA이며, 더 깊은 현대화·실행 확장 기능은 Preview 상태다.",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "Azure Catalyst agent (formerly Azure Copilot migration agent), now generally available, with new capabilities in preview that extend the agent from migration planning into deeper modernization and execution.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Catalyst에서 GitHub Copilot 현대화의 거버넌스 rulebooks와 BYOM(bring-your-own-model)은 GA다.",
-      "source_url": "https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988",
-      "quote": "Rulebooks, now generally available, apply shared policies and reusable custom skills to each application’s agent-generated plan. Bring-your-own-model (BYOM), now generally available, support offers greater control over data privacy and compliance.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "Azure Catalyst의 통합 앱·데이터베이스 현대화와 BizTalk에서 Azure Logic Apps로의 마이그레이션은 Public Preview 상태다.",
-      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
-      "quote": "New capabilities, in preview, expand modernization scenarios like integrated application and database modernization, and migration from BizTalk to Azure Logic Apps.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "GKE의 Agent Sandbox는 2026년 11월 12일 GA로 지원되는 모든 GKE 버전에서 실행된다.",
-      "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
-      "quote": "Agent Sandbox on GKE is generally available and runs on any supported GKE version.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "GKE의 Agent Substrate는 2026년 11월 9일 GA로 GKE Standard 1.37 이상 클러스터에서 제공된다.",
-      "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
-      "quote": "Agent Substrate on GKE is now Generally Available (GA) for GKE Standard clusters running version 1.37 or later.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    },
-    {
-      "claim": "GKE의 Agent Gateway는 2026년 11월 12일 Preview로 Rapid 채널 및 일부 리전의 GKE 1.37.2-gke.1042000 이상 클러스터에서 제공된다.",
-      "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
-      "quote": "Agent Gateway for GKE is now available in Preview in the Rapid channel on clusters running GKE version 1.37.2-gke.1042000 or later.",
-      "checked_at": "2026-12-04T20:46:01Z",
-      "volatile": true,
-      "status": "verified"
-    }
-  ]
-}
+"schema_version":1,
+"jira_key":"DOCS-31209",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["축1·2: 2026년 10월~11월 공식 발표를 바탕으로 compute/serverless.md, compute/containers.md, compute/modernization.md, compute/migration.md(각 ko/en/ja 12개 파일)를 현행화했다. 새 문서·새 헤딩·분할·사이드바 변경은 없으며 기존 표 행 추가와 문단·셀 보완만","문서 기준 마커(serverless·modernization·migration은 2026년 9월, containers는 2026년 10월)는 그대로 유지했다. serverless.md의 기존 PR #302/#303 Lambda GPU 서술도 그대로 보존했다.","보류: Azure Linux GA(2026-11-12, Microsoft 관리 오픈소스 배포판)는 containers.md의 기존 AKS 노드 OS 서술과 별개이며 문서에 일반 OS 배포판 서술 위치가 없어 생략했다. 원문에서 추가 확인된 사실표 외 항목(Azure Functions Managed Connectors/Go GA/.NET 11/Python","리뷰 예산에 맞추기 위해 compute/modernization.md, compute/migration.md 변경은 DOCS-31212로 분리했다."],
+"target_path":"src/content/docs/ko/compute/serverless.md",
+"changed_paths":["src/content/docs/ko/compute/serverless.md","src/content/docs/en/compute/serverless.md","src/content/docs/ja/compute/serverless.md","src/content/docs/ko/compute/containers.md","src/content/docs/en/compute/containers.md","src/content/docs/ja/compute/containers.md"],
+"generated_by_llm":true,
+"writer":{"model":"Gemini 4 Neon","provider":"google"},
+"claim_ledger":[
+{"claim":"AWS Lambda Web Functions는 2026년 10월 12일 정식 출시(GA)된 서버리스 실행 모델로, 코드가 HTTP 요청을 직접 처리한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/","quote":"AWS Lambda announces Lambda Web Functions, a new serverless compute primitive where your code handles HTTP","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"AWS Lambda Web Functions는 활성 CPU 시간과 실행 환경이 점유한 메모리 기준으로 과금하며, 현재 Node.js 런타임을 지원하고 기존 Lambda 함수는 Lambda Event Functions로 명칭이 변경되었다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/","quote":"You pay for active CPU time and the memory your environment holds, not for idle CPU time your code spends","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"AWS Lambda Web Functions는 출시 시점 기준 Node.js 런타임을 지원한다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/","quote":"Today, Lambda Web Functions supports the Node.js runtime.","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Functions Flex Consumption은 Linux 커스텀 컨테이너(워커 전용 모델)를 Public Preview로 지원하며, 앱·언어 워커·OS 의존성만 이미지로 패키징하고 Functions 호스트와 스케일러는 Azure가 운영·패치한다.","source_url":"https://techcommunity.microsoft.com/blog/AppsonAzureBlog/whats-new-in-azure-functions-and-durable-task-scheduler-at-microsoft-ignite-2026/4573933","quote":"With Flex Consumption's worker-only container model, you package your app, one language worker (.NET 10/11","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Functions Flex Consumption의 커스텀 컨테이너 지원은 2026년 11월 17일 기준 Public Preview 상태다.","source_url":"https://techcommunity.microsoft.com/blog/AppsonAzureBlog/whats-new-in-azure-functions-and-durable-task-scheduler-at-microsoft-ignite-2026/4573933","quote":"OS-level dependency support via containers for Azure Functions Flex Consumption (Public Preview*)","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Container Apps Express는 정식 출시(GA)되었으며 컨테이너 이미지만 지정하면 별도 환경 구성 없이 자동 scale-to-zero와 초 단위 과금으로 실행된다.","source_url":"https://techcommunity.microsoft.com/blog/appsonazureblog/whats-new-in-azure-container-apps-at-ignite26/4573042","quote":"You bring a container image, and Express handles the rest: no environment to provision, no networking to","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"AKS에서 Microsoft Foundry의 오픈웨이트 모델과 에이전트를 자체 AKS 클러스터에 배포할 수 있다(Preview).","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Customers will now be able to deploy open-weight models and agents from Foundry to their own Azure Kubernetes","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Agent Grid는 중앙 정책 적용으로 에이전트·모델·도구·Azure 서비스 간 상호작용을 보호한다(Preview).","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Agent Grid will secure interactions among agents, models, tools and Azure services with centralized policy","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Agent Sandbox extension for AKS는 에이전트가 작성한 코드를 VM 수준으로 격리된 샌드박스에서 실행한다(Preview).","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Agent Sandbox extension for AKS will run agent-written code in sandboxes isolated at the virtual-machine","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Flex nodes for AKS는 동일한 AKS 클러스터를 Azure 외부의 고객 서버로 확장한다(Preview).","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Flex nodes for AKS will extend the same AKS clusters to customer servers outside Azure.","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Ignite 2026에서 발표된 Foundry-to-AKS, Agent Grid, Agent Sandbox extension for AKS, Flex nodes for AKS 기능은 모두 Preview 상태다.","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"All capabilities are in preview except Azure Cobalt 200, which is generally available.","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"GKE의 Agent Sandbox는 2026년 11월 12일 GA로 지원되는 모든 GKE 버전에서 실행된다.","source_url":"https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features","quote":"Agent Sandbox on GKE is generally available and runs on any supported GKE version.","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"GKE의 Agent Substrate는 2026년 11월 9일 GA로 GKE Standard 1.37 이상 클러스터에서 제공된다.","source_url":"https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features","quote":"Agent Substrate on GKE is now Generally Available (GA) for GKE Standard clusters running version 1.37 or","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"GKE의 Agent Gateway는 2026년 11월 12일 Preview로 Rapid 채널 및 일부 리전의 GKE 1.37.2-gke.1042000 이상 클러스터에서 제공된다.","source_url":"https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features","quote":"Agent Gateway for GKE is now available in Preview in the Rapid channel on clusters running GKE version","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"}
+]}

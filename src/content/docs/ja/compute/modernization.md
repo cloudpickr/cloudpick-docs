@@ -165,11 +165,10 @@ graph LR
 
 | 製品 | 目的 |
 | --- | --- |
-| [Azure App Service](https://azure.microsoft.com/products/app-service/) | Webアプリのマネージドホスティング(Replatform)。Linuxで.NET 11・Python 3.15(GA)およびNode.js 26 LTSをサポートし、マネージド地理冗長(アクティブ-アクティブ/アクティブ-パッシブ、Public Preview)を提供 |
+| [Azure App Service](https://azure.microsoft.com/products/app-service/) | Webアプリのマネージドホスティング(Replatform) |
 | [Azure Container Apps](https://azure.microsoft.com/products/container-apps/) | サーバーレスコンテナ |
 | [Azure Migrate: Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Javaアプリのコンテナ化 |
 | [Azure Service Fabric](https://azure.microsoft.com/products/service-fabric/) | マイクロサービスプラットフォーム |
-| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Azure MigrateとGitHub Copilotモダナイゼーションを統合したエージェント主導のモダナイゼーションソリューション。Catalystエージェント(旧migration agent)とGitHub Copilotガバナンスrulebooks・BYOMはGA、統合アプリ・DBモダナイゼーションおよびBizTalk → Logic Apps移行などはPublic Preview |
 
 ### Google Cloud
 

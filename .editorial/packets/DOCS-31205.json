@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31205",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1·2: 2026-10~12-02 관리형 DB·메시징 공식 발표(Aurora PostgreSQL 브랜칭/S3 Tables/data groups, Aurora MySQL database cluster groups, Aurora DSQL 감사 로깅, Azure HorizonDB, Azure SQL Hyperscale 지리 복제본 4개, SQL MI Next-gen GP 영역 중복, Cloud SQL for MySQL 블루-그린, AlloyDB Express/AI 함수, Oracle AI Database@Azure 복수 프라이빗 오퍼, Autonomous AI Vector Database, Azure Service Bus Premium 분할 네임스페이스 Geo-Replication)를 database/managed-rdb.md 및 database/messaging.md(ko/en/ja)에 반영했다. 새 문서·새 헤딩·분할·사이드바 변경은 없다.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 유지한다. 문서 전체 검토가 아닌 11~12월 발표 항목 현행화 범위이며 PR #309의 Aurora DSQL 멀티리전 정정 서술과 database/operations.md는 건드리지 않았다.",
+    "보류: (1) Spanner parameterized views(GA 2026-11-10)는 managed-rdb.md 글로벌 분산 DB 표(멀티 리전 쓰기·일관성 열)에 맞는 위치가 없어 생략, (2) Exadata Database Service on Exascale Infrastructure 신규 리전(NRQ·ORF·RUH, GA 2026-11-17)은 managed-rdb.md에 Exadata/Exascale 서술 자체가 없어 생략, (3) Fabric HorizonDB는 analytics PR 범위이므로 제외."
+  ],
+  "target_path": "src/content/docs/ko/database/managed-rdb.md",
+  "changed_paths": [
+    "src/content/docs/ko/database/managed-rdb.md",
+    "src/content/docs/en/database/managed-rdb.md",
+    "src/content/docs/ja/database/managed-rdb.md",
+    "src/content/docs/ko/database/messaging.md",
+    "src/content/docs/en/database/messaging.md",
+    "src/content/docs/ja/database/messaging.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini",
+    "provider": "google"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Amazon Aurora PostgreSQL 데이터베이스 브랜칭은 Preview(2026-12-02) 상태이며 PostgreSQL 17 이상에서 제공되고, 브랜치의 서버리스 컴퓨트와 변경 데이터에 대해 과금된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+      "quote": "There is no additional charge for branching, and you pay only for the serverless compute your branches consume and the data changed within the branch, billed at existing Aurora serverless rates.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora PostgreSQL 데이터베이스 브랜칭 프리뷰는 Aurora PostgreSQL 17 이상 버전에서 지원된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+      "quote": "Database branching is available in preview for Aurora PostgreSQL versions 17 and higher",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora PostgreSQL과 Amazon S3 Tables 통합은 Preview(2026-12-02) 상태이며 운영 데이터를 Apache Iceberg 테이블로 수 분 내 연속 복제한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/",
+      "quote": "Amazon Aurora PostgreSQL integration with Amazon S3 Tables is now available in preview. The integration is fully managed and continuously replicates operational data from Aurora PostgreSQL into S3 Tables as Apache Iceberg tables within minutes.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora PostgreSQL과 Amazon S3 Tables 통합 프리뷰는 Aurora PostgreSQL 16.4 이상, 17.4 이상, 18.3 이상에서 제공된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/",
+      "quote": "This integration is available in preview for Aurora PostgreSQL versions 16.4 and higher, 17.4 and higher, and 18.3 and higher, in all AWS commercial Regions where both services are available.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora PostgreSQL data groups는 Preview(2026-12-02)로 공유 클러스터 내 멀티테넌트 격리·제어를 제공하며, Amazon RDS Database Preview 환경의 PostgreSQL 19 beta 4에서 사용할 수 있다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/",
+      "quote": "You can use data groups with Amazon Aurora PostgreSQL version 19 beta 4 in the Amazon RDS Database Preview environment in the US East (Ohio) Region",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora MySQL database cluster groups는 Preview(2026-12-02)로 복수 클러스터를 통합 관리·라우팅하며, Aurora MySQL 8.4와 일부 리전에서 제공된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/",
+      "quote": "Today, AWS announces the preview of database cluster groups for Amazon Aurora MySQL, a new capability to manage multiple database clusters as a group, simplifying operations and scaling while preserving the flexibility and control of independent database clusters.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora MySQL database cluster groups 프리뷰는 Aurora MySQL 8.4와 지정된 일부 리전에 한정된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/",
+      "quote": "Database cluster groups are available in preview for Aurora MySQL 8.4 in these AWS Regions:",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora DSQL은 클러스터 내부 SQL 문을 기록하는 감사 로깅을 정식 지원한다(GA, 2026-11-18).",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-aurora-dsql-audit-logging/",
+      "quote": "Amazon Aurora DSQL now supports database-internal audit logging, a fully managed capability that captures SQL statements executed on your cluster.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure HorizonDB는 PostgreSQL 기반의 클라우드 네이티브 완전관리형 DB로 컴퓨팅·스토리지 분리 아키텍처, 영역 복원력 스토리지, 벡터 임베딩 네이티브 지원 및 Microsoft Foundry 연동을 제공한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/horizondb/overview/overview",
+      "quote": "Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL. It combines a disaggregated compute and storage architecture with a database-as-a-log design to deliver predictable performance, enterprise-grade security, high availability, and seamless scalability for mission-critical workloads.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure HorizonDB는 2026년 11월 17일 정식 출시(GA)되었으며 pgvector 및 DiskANN 벡터 인덱싱을 지원한다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498",
+      "quote": "Today at Microsoft Ignite, we’re thrilled to announce the general availability of Azure HorizonDB and the public preview of Microsoft Fabric HorizonDB, expanding what’s possible with PostgreSQL on Azure.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure HorizonDB는 pgvector와 DiskANN 벡터 인덱싱을 지원한다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498",
+      "quote": "DiskANN indexing: Embedding search scales with up to 1.5x higher throughput than HNSW at comparable recall and up to 5x smaller indexes, reducing storage and memory requirements.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "SQL 및 PostgreSQL Database Agent는 Preview(2026-11) 상태이며 Fabric의 Database Hub와 VS Code PostgreSQL 확장에서 제공된다.",
+      "source_url": "https://news.microsoft.com/events/ignite/2026/book-of-news",
+      "quote": "Within Database Hub in Fabric, database agents, in preview, will bring AI-assisted SQL and PostgreSQL operations to familiar tools.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL Database Hyperscale은 활성 지리 복제본(geo-replica)을 최대 4개까지 정식 지원한다(GA, 2026-11).",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/doc-changes-updates-release-notes-whats-new?view=azuresql",
+      "quote": "You can create up to four geo-replicas for Azure SQL Hyperscale.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL Database Hyperscale의 활성 지리 복제에서는 동일 또는 타 Azure 리전에 읽기 가능한 보조 복제본을 최대 4개까지 생성할 수 있다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql",
+      "quote": "With active geo-replication, you can create up to four readable secondary replicas of the primary Hyperscale database in the same or in a different Azure region.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL Managed Instance의 Next-gen General Purpose 서비스 티어는 영역 중복을 정식 지원하며(GA, 2026-11), 리전별 제공 여부는 Azure Elastic SAN ZRS 지원에 의존한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/doc-changes-updates-release-notes-whats-new?view=azuresql",
+      "quote": "Zone redundancy for the Next-gen General Purpose service tier is now generally available (GA). Improve resilience to availability zone outages by distributing service components across availability zones. Regional availability depends on Azure Elastic SAN zone-redundant storage (ZRS).",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Cloud SQL for MySQL의 블루-그린 배포가 정식 출시되었다(GA, 2026-11-17).",
+      "source_url": "https://docs.cloud.google.com/sql/docs/release-notes",
+      "quote": "Blue-green deployments for Cloud SQL for MySQL are generally available.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AlloyDB Express는 PostgreSQL 18 대상 Preview(2026-11-04)로 출시되었으며 유휴 시 scale-to-zero 컴퓨트와 첫 12개월 월 무료 티어를 제공한다.",
+      "source_url": "https://docs.cloud.google.com/alloydb/docs/release-notes",
+      "quote": "AlloyDB Express is available in Preview for PostgreSQL 18. Optimized for rapid prototyping and for workflows that use AI coding agents, this configuration provides the following features:",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AlloyDB AI 함수의 스마트 배칭 가속과 ai.analyze_sentiment 함수는 PostgreSQL 17 이상에서 정식 출시되었다(GA, 2026-11-09).",
+      "source_url": "https://docs.cloud.google.com/alloydb/docs/release-notes",
+      "quote": "Sentiment analysis: the ai.analyze_sentiment function is generally available on AlloyDB clusters running PostgreSQL 17 and later.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AlloyDB AI 함수 스마트 배칭은 PostgreSQL 17 이상에서 정식 지원된다(GA, 2026-11-09).",
+      "source_url": "https://docs.cloud.google.com/alloydb/docs/release-notes",
+      "quote": "Smart batching automatically batches and offloads eligible AI operations for asynchronous evaluation.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Oracle AI Database@Azure는 단일 OCI 테넌시에 동일 Azure 테넌트의 복수 프라이빗 오퍼와 Azure 구독 연결을 정식 지원하며, 각 Azure 구독은 하나의 프라이빗 오퍼에만 연결할 수 있다(GA, 2026-10-02).",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure/whats-new.htm",
+      "quote": "Oracle AI Database@Azure now supports linking multiple private offers and Azure subscriptions from the same Azure tenant to one OCI tenancy. Each Azure subscription can be associated with only one private offer.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Autonomous Database Serverless는 RAG, 벡터 유사도 검색, 임베딩 모델 관리를 지원하는 Autonomous AI Vector Database를 제공한다(2026-11-17 출시).",
+      "source_url": "https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-vec-db.htm",
+      "quote": "The Autonomous AI Vector Database, built for vector workloads, makes it easier to develop Retrieval-Augmented Generation (RAG) applications and use vector similarity search, while supporting embedding model management.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Service Bus Premium 티어의 Geo-Replication은 분할(partitioned) 네임스페이스를 지원하며 현재 보조 리전 1곳만 지원한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-replication",
+      "quote": "This feature is available for the Premium tier of Azure Service Bus, including partitioned namespaces.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Service Bus Geo-Replication은 현재 단일 보조 리전만 지원한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-replication",
+      "quote": "Currently only a single secondary region is supported.",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Service Bus Premium 분할 네임스페이스 Geo-Replication은 2026년 11월 2일 정식 출시(GA)되었다.",
+      "source_url": "https://www.microsoft.com/releasecommunications/api/v2/azure/579021",
+      "quote": "Generally Available: Geo-Replication on partitioned namespaces for Azure Service Bus Premium",
+      "checked_at": "2026-12-04T20:36:38Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

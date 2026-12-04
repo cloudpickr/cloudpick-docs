@@ -42,6 +42,10 @@ A higher tier, **AI Gigafactories**, refers to ultra-large-scale frontier-model 
 AI Factories (numerous, mid-scale, already 19 operating) and AI Gigafactories (few, ultra-large-scale, not yet under construction) are **separate tiers of initiative**. The two terms should not be confused.
 :::
 
+:::note
+The AI Factories in this section are public supercomputing hubs operated by the EU's EuroHPC Joint Undertaking. They share a name only with AWS AI Factories, which since December 2, 2026 offer Anthropic and OpenAI models through Amazon Bedrock for on-premises inference in customers' data centers. Model availability varies by geography.
+:::
+
 ## European Foundation Model Providers
 
 ### Mistral AI — Europe's Largest Commercial FM Provider
@@ -77,6 +81,7 @@ The sovereign cloud options covered in [GDPR and Data Sovereignty](../gdpr-sover
 
 - **AWS European Sovereign Cloud**: at its GA announcement in January 2026, AWS stated that more than 90 service categories, including AI, would be available, but the announcement materials did not specify the exact availability of individual AI/ML services such as Bedrock and SageMaker.
 - **Microsoft EU Data Boundary / Bleu, Delos**: the EU Data Boundary guarantees EU-region processing of customer data for Microsoft 365, Dynamics 365, Power Platform, and most Azure services, but whether generative AI services such as Azure OpenAI are covered to the same extent needs to be checked on a per-service basis.
+- **Microsoft Foundry Local on Azure Local**: GA as of November 17, 2026. Supports local model inference in connected and disconnected environments. Foundry Agent Service is in Preview.
 - **S3NS (Google Cloud × Thales)**: PREMI3NS, which obtained SecNumCloud qualification in December 2025, launched with more than 20 IaaS, CaaS, and PaaS services, and the second-phase expansion review in the first half of 2026 included services such as Cloud Run, Dataproc, and Confidential VM. Whether generative AI services such as Vertex AI and Gemini will be brought within SecNumCloud certification requires official confirmation.
 
 :::caution
@@ -105,5 +110,8 @@ Approaches to fostering sovereign foundation models (FMs) diverge significantly 
 - [OpenEuroLLM Official Site](https://openeurollm.eu/)
 - [OpenEuroLLM — Year One Progress Report](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
 - [AWS — European Sovereign Cloud Launch Announcement (January 2026)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS — AI Factories bring Anthropic and OpenAI models on-premises (December 2026)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+- [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
+- [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)
 - [Thales — S3NS Announces SecNumCloud Qualification (December 2025)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
 - [Cohere — Official Announcement of the Aleph Alpha Deal (April 2026)](https://cohere.com/blog/cohere-alephalpha-join-forces)

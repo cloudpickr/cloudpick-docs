@@ -38,7 +38,7 @@ FedRAMP는 기존 Low/Moderate/High 3단계 체계를 자동화 기반의 **FedR
 - **Certification Class 체계**: Class A/B/C/D 4단계의 Certification Class 체계가 2026년 2월 25일 공개된 NTC-0004(정책 문서)에 근거해 도입되었습니다. 주의할 점은 Class가 보안 등급의 대체가 아니라 **평가·인증의 범위(제출 자료·증거 공유·검토 방식)를 정의하는 분류**라는 것입니다 — FedRAMP 공식 문서는 "베이스라인은 평가·인증의 범위를 정의하며, 클라우드 서비스의 전체 품질이나 보안 수준을 나타내는 것이 아니다"라고 명시합니다. 기존 Rev5 Moderate 수준 시스템(CUI 등 비공개 연방 데이터)은 실무상 Class C 경로로 이행하는 대응 관계가 안내되고 있습니다.
 - **2026 Consolidated Rules (CR26)**: 2026년 6월 하순 확정·발효된 통합 규칙으로, 인가 패키지를 기계 판독 가능한(machine-readable) 형식 중심으로 제출하도록 요구하며, 기존 Word/Excel 템플릿 기반 패키지는 단계적으로 퇴출됩니다. CSP는 변경 사항 발생 시 자동화를 통해 인가 패키지를 지속적으로 최신 상태로 유지해야 합니다.
 - **현재 운영 상태(2026년 9월 기준)**: Class A 파이프라인이 8월 초 열렸고 Class B/C도 8월 말(8월 31일) 오픈되어 신규 20x 인증 접수가 시작된 과도기가 이어지고 있으며, fedramp.gov 공식 통계 기준 전체 약 529개 인가 서비스 중 약 28개가 신규 FedRAMP 20x 기준으로 인가를 받았고(수치는 공식 포털 집계 시점에 따라 변동), 나머지 대다수는 여전히 기존 Rev5(Low/Moderate/High) 체계로 운영되고 있습니다.
-- **Class D(High급) 개발 중**: 고위험 등급에 해당하는 Class D는 아직 개발 중이며, 2027년 1–2분기 파일럿이 예정되어 있습니다.
+- **Class D(High급) 개발 중**: 고위험 등급에 해당하는 Class D는 아직 개발 중이며, 2027년 1–2분기 파일럿이 예정되어 있습니다. Class D 경로를 겨냥한 벤더 계획의 예로, Oracle은 Oracle AI Database@AWS, Oracle AI Database@Azure, Oracle AI Database@Google Cloud에 대해 FedRAMP Class D(구 FedRAMP High) 인증 취득을 추진(계획) 중이며, 인증은 아직 취득되지 않았고 일정도 확정되지 않았습니다(2026년 10월 27일 발표 기준).
 - **Rev5 종료 일정**: 기존 Rev5 체계는 2027년 6월 11일까지 신규 인가 접수를 유지하며, 이후 기존 Rev5 인가 보유 서비스를 위한 전환 경로가 2027년 하반기에 마련될 예정입니다.
 
 :::note
@@ -54,7 +54,7 @@ FedRAMP High 및 DoD 요건까지 충족하려는 워크로드는 상용 리전�
 | **AWS GovCloud (US)** | FedRAMP High, DoD SRG IL2/4/5, ITAR/EAR, CJIS 지원. 미국 내 물리적 위치, 미국 시민권자만 운영 접근. 계정 소유자는 US Person이어야 함 |
 | **Azure Government** | 상용 Azure와 물리적·논리적으로 격리, 심사받은 미국인 인력 운영. FedRAMP High, DoD IL4/5, CJIS, ITAR 지원 |
 | **Google Assured Workloads** | 별도 물리 인프라 대신 표준 GCP 리전 위에 소프트웨어 정의 통제(데이터 상주, 암호화 키 관리 등)를 적용하는 방식. IL5 이상은 전용 환경 제공 |
-| **OCI Government Cloud** | Oracle 데이터베이스·엔터프라이즈 애플리케이션 의존 워크로드를 겨냥한 정부 전용 리전 |
+| **OCI Government Cloud** | Oracle 데이터베이스·엔터프라이즈 애플리케이션 의존 워크로드를 겨냥한 정부 전용 리전. 이와 별도로 Oracle은 Oracle AI Database@AWS/@Azure/@Google Cloud의 FedRAMP Class D(구 High) 인증 취득을 추진(계획) 중이며, 인증은 미취득·일정 미확정입니다 |
 
 ## CMMC 2.0 및 DoD SRG Impact Level
 
@@ -95,3 +95,4 @@ IL1과 IL3은 별도로 존재하지 않으며(IL1은 불필요, IL3은 IL4로 �
 - [Google Cloud Assured Workloads 개요](https://cloud.google.com/assured-workloads/docs/overview)
 - [DoD Cloud Computing SRG (public.cyber.mil)](https://public.cyber.mil/dccs/)
 - [CMMC 공식 정보 (DoD CIO)](https://dodcio.defense.gov/cmmc/)
+- [Oracle — Multicloud AI Database 서비스의 FedRAMP Class D 인증 추진 발표 (2026.10)](https://www.oracle.com/news/announcement/ai-world-oracle-plans-to-expand-multicloud-ai-database-services-to-us-government-and-public-sector-workloads-2026-10-27/)

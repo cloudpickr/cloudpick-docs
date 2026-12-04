@@ -43,8 +43,8 @@ VM과 컨테이너는 서버 생성과 배포를 자동화했지만, 여전히 "
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | Lambda | 최대 15분. 200+ AWS 서비스 이벤트 연동. **Lambda durable functions**(GA): 체크포인트, 자동 복구, 대기 중 비용 없음 |
-| Azure | Azure Functions | Premium: 무제한 실행. Durable Functions/Durable Tasks(상태 유지 워크플로우). **서버리스 에이전트**, MCP 커넥터, Go 언어 지원 추가 (Build 2026) |
+| AWS | Lambda | 최대 15분. 200+ AWS 서비스 이벤트 연동. **Lambda durable functions**(GA): 체크포인트, 자동 복구, 대기 중 비용 없음. **Lambda Web Functions**(GA, 2026년 10월): HTTP 요청 직접 처리, 활성 CPU·점유 메모리 기준 과금(Node.js 런타임 지원; 기존 함수는 Event Functions로 명칭 변경) |
+| Azure | Azure Functions | Premium: 무제한 실행. Durable Functions/Durable Tasks(상태 유지 워크플로우). **서버리스 에이전트**, MCP 커넥터, Go 언어 지원 추가 (Build 2026). Flex Consumption은 워커 전용 Linux 커스텀 컨테이너 지원(Public Preview, Functions 호스트는 Azure 관리) |
 | Google Cloud | Cloud Functions | 2세대: 최대 60분. Eventarc 연동 |
 | OCI | OCI Functions | Fn Project 기반. Docker 컨테이너로 실행. 동기 5분, **비동기(Detached) 최대 60분** |
 
@@ -54,7 +54,7 @@ VM과 컨테이너는 서버 생성과 배포를 자동화했지만, 여전히 "
 | --- | --- | --- |
 | AWS | Fargate | ECS/EKS에서 서버 없이 컨테이너 실행 |
 | AWS | App Runner | 소스/이미지에서 바로 배포 |
-| Azure | Container Apps | 이벤트 기반 스케일링 내장 |
+| Azure | Container Apps | 이벤트 기반 스케일링 내장. **Container Apps Express**(GA): 컨테이너 이미지만으로 별도 환경 구성 없이 자동 scale-to-zero·초 단위 과금 실행 |
 | Google Cloud | Cloud Run | HTTP 기반. 기존 컨테이너 앱을 수정 없이 서버리스 전환 |
 | OCI | OCI Container Instances | 서버 관리 없이 컨테이너 실행 |
 
@@ -69,7 +69,7 @@ VM과 컨테이너는 서버 생성과 배포를 자동화했지만, 여전히 "
 
 ## 핵심 차이점
 
-- **AWS Lambda** — AWS 서비스와의 이벤트 소스 연동이 풍부합니다. API Gateway, S3, DynamoDB Streams 등 다양한 트리거를 네이티브로 지원합니다. Lambda Managed Instances에서는 EC2 G 시리즈 기반 GPU 가속 Event Functions도 지원하며, 해당 인스턴스와 서비스가 모두 제공되는 상용 리전에서 이용할 수 있습니다. [AWS 발표](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) 유휴 버전의 실행 환경을 0개까지 줄이려면 `MinExecutionEnvironments`를 0으로 설정합니다. [GPU 가속 Lambda 함수 모범 사례](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
+- **AWS Lambda** — AWS 서비스와의 이벤트 소스 연동이 풍부합니다. API Gateway, S3, DynamoDB Streams 등 다양한 트리거를 네이티브로 지원합니다. 또한 2026년 10월 출시된 **Lambda Web Functions**(GA)를 통해 코드가 HTTP 요청을 직접 처리하고 활성 CPU 시간과 점유 메모리 기준으로 과금하는 실행 모델도 제공합니다(현재 Node.js 런타임 지원; 기존 이벤트 기반 함수는 Lambda Event Functions로 명칭이 변경되었습니다). Lambda Managed Instances에서는 EC2 G 시리즈 기반 GPU 가속 Event Functions도 지원하며, 해당 인스턴스와 서비스가 모두 제공되는 상용 리전에서 이용할 수 있습니다. [AWS 발표](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) 유휴 버전의 실행 환경을 0개까지 줄이려면 `MinExecutionEnvironments`를 0으로 설정합니다. [GPU 가속 Lambda 함수 모범 사례](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — 기존 컨테이너 이미지를 수정 없이 그대로 배포할 수 있어 마이그레이션 경로가 단순합니다.
 - **Azure Functions** — Durable Functions로 장시간 상태 유지 워크플로우까지 서버리스로 처리할 수 있습니다.
 - **OCI Functions** — Fn Project(오픈소스) 기반으로 Docker 컨테이너를 그대로 함수로 실행할 수 있어, 벤더 종속이 낮습니다.
@@ -141,7 +141,7 @@ Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방�
 | 벤더 | 최대 이미지 크기 | 비고 |
 | --- | --- | --- |
 | AWS Lambda | 10GB | ECR에서 가져옴 |
-| Azure Functions | — (Custom Container) | 모든 이미지 |
+| Azure Functions | — (Custom Container) | 일반 커스텀 컨테이너 플랜은 전체 이미지 지원(Functions 호스트 패치 사용자 관리). Flex Consumption은 Linux 언어 워커 이미지(Public Preview, Functions 호스트·스케일러는 Azure 관리) 지원 |
 | Google Cloud Cloud Run | — | Artifact Registry에서 가져옴 |
 | OCI Functions | — | OCI Registry 또는 외부 |
 

@@ -43,8 +43,8 @@ VMとコンテナはサーバーの生成とデプロイを自動化しました
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | Lambda | 最大15分。200以上のAWSサービスイベント連携。**Lambda durable functions**(GA): チェックポイント、自動復旧、待機中のコストなし |
-| Azure | Azure Functions | Premium: 無制限実行。Durable Functions/Durable Tasks(状態保持ワークフロー)。**サーバーレスエージェント**、MCPコネクタ、Go言語サポート追加(Build 2026) |
+| AWS | Lambda | 最大15分。200以上のAWSサービスイベント連携。**Lambda durable functions**(GA): チェックポイント、自動復旧、待機中のコストなし。**Lambda Web Functions**(GA、2026年10月): HTTPリクエストを直接処理、アクティブCPU・保持メモリ単位で課金(Node.jsランタイム対応。既存の関数はEvent Functionsへ名称変更) |
+| Azure | Azure Functions | Premium: 無制限実行。Durable Functions/Durable Tasks(状態保持ワークフロー)。**サーバーレスエージェント**、MCPコネクタ、Go言語サポート追加(Build 2026)。Flex Consumptionはワーカー専用Linuxカスタムコンテナをサポート(Public Preview、FunctionsホストはAzureが管理) |
 | Google Cloud | Cloud Functions | 第2世代: 最大60分。Eventarc連携 |
 | OCI | OCI Functions | Fn Projectベース。Dockerコンテナで実行。同期5分、**非同期(Detached)最大60分** |
 
@@ -54,7 +54,7 @@ VMとコンテナはサーバーの生成とデプロイを自動化しました
 | --- | --- | --- |
 | AWS | Fargate | ECS/EKSでサーバーなしにコンテナを実行 |
 | AWS | App Runner | ソース/イメージから直接デプロイ |
-| Azure | Container Apps | イベントベースのスケーリングを内蔵 |
+| Azure | Container Apps | イベントベースのスケーリングを内蔵。**Container Apps Express**(GA): コンテナイメージのみで環境のプロビジョニング不要、自動scale-to-zero・秒単位課金で実行 |
 | Google Cloud | Cloud Run | HTTPベース。既存のコンテナアプリを修正なしにサーバーレスへ転換 |
 | OCI | OCI Container Instances | サーバー管理なしにコンテナを実行 |
 
@@ -69,7 +69,7 @@ VMとコンテナはサーバーの生成とデプロイを自動化しました
 
 ## 主な違い
 
-- **AWS Lambda** — AWSサービスとのイベントソース連携が豊富です。API Gateway、S3、DynamoDB Streamsなど多様なトリガーをネイティブにサポートします。 Lambda Managed InstancesではEC2 GシリーズによるGPUアクセラレーション対応Event Functionsも利用でき、両方が提供される商用リージョンで利用可能です。[AWS発表](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) アイドル状態のバージョンをゼロまでスケールするには、`MinExecutionEnvironments` を0に設定します。 [GPUアクセラレーション対応 Lambda 関数のベストプラクティス](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
+- **AWS Lambda** — AWSサービスとのイベントソース連携が豊富です。API Gateway、S3、DynamoDB Streamsなど多様なトリガーをネイティブにサポートします。また、2026年10月に提供開始された**Lambda Web Functions**(GA)により、コードがHTTPリクエストを直接処理し、アクティブCPU時間と保持メモリ基準で課金される実行モデルも提供します(現在Node.jsランタイム対応。既存のイベント駆動関数はLambda Event Functionsに名称変更されました)。 Lambda Managed InstancesではEC2 GシリーズによるGPUアクセラレーション対応Event Functionsも利用でき、両方が提供される商用リージョンで利用可能です。[AWS発表](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) アイドル状態のバージョンをゼロまでスケールするには、`MinExecutionEnvironments` を0に設定します。 [GPUアクセラレーション対応 Lambda 関数のベストプラクティス](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — 既存のコンテナイメージを修正なしにそのままデプロイできるため、移行経路がシンプルです。
 - **Azure Functions** — Durable Functionsにより長時間の状態保持ワークフローまでサーバーレスで処理できます。
 - **OCI Functions** — Fn Project(オープンソース)ベースでDockerコンテナをそのまま関数として実行できるため、ベンダーロックインが低いです。
@@ -141,7 +141,7 @@ Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩�
 | ベンダー | 最大イメージサイズ | 備考 |
 | --- | --- | --- |
 | AWS Lambda | 10GB | ECRから取得 |
-| Azure Functions | — (Custom Container) | すべてのイメージ |
+| Azure Functions | — (Custom Container) | 通常のカスタムコンテナプランは任意のイメージに対応(Functionsホストのパッチはユーザー管理)。Flex ConsumptionはLinux言語ワーカーイメージをサポート(Public Preview、Functionsホスト・スケーラーはAzureが管理) |
 | Google Cloud Cloud Run | — | Artifact Registryから取得 |
 | OCI Functions | — | OCI Registryまたは外部 |
 

@@ -1,0 +1,18 @@
+{
+"schema_version":1,
+"jira_key":"DOCS-31212",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["DOCS-31209에서 리뷰 예산(파일당 8,000자·전체 48,000자)에 맞추기 위해 분리한 PR이다. 범위: compute/modernization.md, compute/migration.md. 문서 기준 마커는 유지한다.","문서 기준 마커(serverless·modernization·migration은 2026년 9월, containers는 2026년 10월)는 그대로 유지했다. serverless.md의 기존 PR #302/#303 Lambda GPU 서술도 그대로 보존했다.","보류: Azure Linux GA(2026-11-12, Microsoft 관리 오픈소스 배포판)는 containers.md의 기존 AKS 노드 OS 서술과 별개이며 문서에 일반 OS 배포판 서술 위치가 없어 생략했다. 원문에서 추가 확인된 사실표 외 항목(Azure Functions Managed Connectors/Go GA/.NET 11/Python"],
+"target_path":"src/content/docs/ko/compute/modernization.md",
+"changed_paths":["src/content/docs/ko/compute/modernization.md","src/content/docs/en/compute/modernization.md","src/content/docs/ja/compute/modernization.md","src/content/docs/ko/compute/migration.md","src/content/docs/en/compute/migration.md","src/content/docs/ja/compute/migration.md"],
+"generated_by_llm":true,
+"writer":{"model":"Gemini 4 Neon","provider":"google"},
+"claim_ledger":[
+{"claim":"Azure App Service for Linux에서 .NET 11과 Python 3.15가 GA이며 Node.js 26이 LTS로 제공된다.","source_url":"https://techcommunity.microsoft.com/blog/AppsonAzureBlog/app-service-ignite-2026-updates/4572673","quote":".NET 11 and Python 3.15 are generally available, and Node.js 26 is now in LTS on App Service for Linux","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure App Service의 관리형 지리 중복(Geo-redundancy)은 Public Preview로 활성-활성 분산 및 활성-대기 페일오버를 지원한다.","source_url":"https://techcommunity.microsoft.com/blog/AppsonAzureBlog/app-service-ignite-2026-updates/4572673","quote":"Geo-redundancy in Azure App Service (public preview) brings managed regional replicas, content and","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Catalyst는 Azure Migrate와 GitHub Copilot 현대화를 통합한 에이전트 기반 현대화 통합 솔루션으로 정식 출시(GA)되었다.","source_url":"https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988","quote":"Azure Catalyst brings Azure Migrate and GitHub Copilot modernization together and extends both with new","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Catalyst와 Azure Catalyst agent(구 Azure Copilot migration agent)는 GA이며, 더 깊은 현대화·실행 확장 기능은 Preview 상태다.","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"Azure Catalyst agent (formerly Azure Copilot migration agent), now generally available, with new capabilities in preview","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Catalyst에서 GitHub Copilot 현대화의 거버넌스 rulebooks와 BYOM(bring-your-own-model)은 GA다.","source_url":"https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988","quote":"Rulebooks, now generally available, apply shared policies and reusable custom skills to each application’s","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"},
+{"claim":"Azure Catalyst의 통합 앱·데이터베이스 현대화와 BizTalk에서 Azure Logic Apps로의 마이그레이션은 Public Preview 상태다.","source_url":"https://news.microsoft.com/events/ignite/2026/book-of-news","quote":"New capabilities, in preview, expand modernization scenarios like integrated application and database","checked_at":"2026-12-04T20:46:01Z","volatile":true,"status":"verified"}
+]}

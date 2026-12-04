@@ -58,6 +58,7 @@ AIワークロード（LLM API呼び出し、GPU学習/推論）は、従来の�
 - **モデル階層化** — 単純な分類は軽量モデル（GPT-5.6 Luna、Haiku）、複雑な推論は高性能モデル
 - **プロンプトキャッシング** — 繰り返されるシステムプロンプトをキャッシュして入力トークンを削減
 - **コストタグ** — AIワークロードを別タグ（`ai:true`、`model:claude-fable-5`）で分離追跡
+- **プラットフォーム組み込みコスト制御** — [Microsoft Foundryコスト制御](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)（Public Preview）のようにプロジェクト・モデルデプロイ・エージェント・ホスト型エージェントセッション単位で支出・トークン予算を設定し、閾値到達時にアラートまたはリクエスト遮断を適用（Preview範囲はGPT・OpenAI oシリーズモデルのモデルトークンに限定され、他社モデル・PTU・ツール/コンピュート費用は対象外）
 
 :::note
 GPU学習/推論インフラに特化したコスト最適化（容量予約・スポット・right-sizing・アイドル回収・GPU時間の配分）は[GPUインフラ — 推論サービング・信頼性・コスト最適化](../../ai/gpu-infra/serving-reliability-cost/#コスト最適化)を参照してください。
@@ -65,17 +66,17 @@ GPU学習/推論インフラに特化したコスト最適化（容量予約・�
 
 ### AWS Ops Agent for FinOps [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)（旧AWS FinOps Agent、Preview）はコスト異常を調査し、自然言語のコスト質問と定期レポートに対応します。管理アカウントまたは委任管理者からOrganization単位で一度設定できます。[Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)（Preview）はFinOps向けのマネージドデータ層で、エージェントがSQLでコスト・使用量データを照会できます。
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)（旧AWS FinOps Agent、[公式ドキュメント](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)基準でPreview）は、[AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)（旧AWS DevOps Agent）のFinOps専門領域です。管理アカウントまたは委任管理者アカウントからAWS Organization単位で一度設定することで、組織全体のコスト異常調査、自然言語でのコスト照会、定期コストレポート生成を実行でき、調査レポートをSlackまたはJiraに送付できます。
+
+あわせて提供される[AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)（Preview）は、別途コストデータパイプラインを構築せずに13か月分の時間単位・リソースレベルのコストおよび使用量データをCUR 2.0スキーマで提供するマネージドデータ層であり、FinOpsエージェントがSQLで直接クエリしてリソース・タグ別のコスト変動を分析できます（PreviewではFinOpsエージェント連携向けに提供）。
 
 | 機能 | 説明 |
 | --- | --- |
-| 異常調査 | AWS Cost Anomaly Detectionのイベントを受けてコスト異常を調査 |
-| 根本原因分析 | コスト異常の原因を分析した調査レポートを提供 |
-| 結果の送付 | 調査レポートを必要に応じてSlackまたはJiraに送付 |
-| Data Hub | CUR 2.0スキーマの時間別・リソースレベルのコストデータ（Preview） |
-| ステータス | Public Preview（Organization範囲の拡張 2026.12） |
-
-Microsoft Foundryの[コスト制御](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)（Public Preview）は、リソース・プロジェクト・モデルデプロイ・エージェント・ホスト型セッションにドルまたはトークン予算を設定し、しきい値でアラートするかリクエストをブロックします。Previewの対象はAzure OpenAIデプロイのモデルトークンに限定されます。
+| 異常調査と照会 | AWS Cost Anomaly Detectionのイベントに基づくコスト異常調査、根本原因分析、自然言語でのコスト照会 |
+| 組織単位の設定 | 管理アカウントまたは委任管理者アカウントからAWS Organization全体のアカウント範囲を一括設定 |
+| Data Hub連携（Preview） | 13か月分の時間単位・リソースレベルCUR 2.0データをSQLで照会し、リソース・タグ別の原因を分析 |
+| 結果の送付と連携 | 定期レポート生成、Slack・Jiraへの送付、AWS Ops Agentチャット連携 |
+| ステータス | Preview（2026年12月にAWS Ops Agent for FinOpsへ再編） |
 
 ## 実務適用の手順
 
@@ -239,16 +240,17 @@ VPC関連のコストは見えにくいため、予期しない請求が発生�
 
 | タイプ | 特徴 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **インスタンスリザーブド** | 特定のインスタンスタイプを固定 | Reserved Instances | Reserved VM Instances | — | — |
+| **インスタンスリザーブド** | 特定のインスタンスタイプを固定 | Reserved Instances | Reserved VM Instances | ハードウェアリソースベースCUD + オンデマンド予約 | — |
 | **使用金額コミット（柔軟）** | 時間当たりの支出金額をコミット、インスタンスタイプの変更可能 | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
 | **自動割引** | コミットなしで使用量に応じて自動割引 | — | — | SUD (Sustained Use Discount) | — |
 | **スポット/Preemptible** | 中断される可能性がある代わりに60〜90%割引 | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+
+Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマンド予約を作成する際に、予約リソースの数量・種類に合致する[ハードウェアリソースベースCUDを同時に購入・関連付け](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)できます（GA、2026-11-25、[リリースノート](https://docs.cloud.google.com/compute/docs/release-notes)）。
 
 ### 適用戦略
 
 - **70/30原則** — 安定したベースラインワークロードの70%はコミット、30%はオンデマンドで柔軟性を確保
 - **段階的コミット** — 最初から3年コミットではなく1年から始めて使用パターンを検証
-- **予約とコミットの併用（Google Cloud）** — オンデマンド予約の作成時に、一致するハードウェアリソースベースCUDを合わせて購入できる（GA）
 - **スポットの活用** — 中断に強いワークロード（バッチ、CI、開発環境）はスポットへ移行
 - **定期的な再評価** — 四半期ごとにコミット活用率を確認
 
@@ -299,14 +301,18 @@ VPC関連のコストは見えにくいため、予期しない請求が発生�
 ### AWS
 
 - [AWS Cost Management ドキュメント](https://docs.aws.amazon.com/cost-management/)
+- [AWS Ops Agent for FinOps ドキュメント（Preview）](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
+- [AWS Billing and Cost Management Data Hub 発表（Preview）](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)
 
 ### Azure
 
 - [Microsoft Cost Management ドキュメント](https://learn.microsoft.com/en-us/azure/cost-management-billing/)
+- [Microsoft Foundry コスト制御の概要（Public Preview）](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)
 
 ### Google Cloud
 
 - [Cloud Billing ドキュメント](https://cloud.google.com/billing/docs)
+- [Compute Engine 予約作成時のコミット同時購入](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)
 
 ### OCI
 

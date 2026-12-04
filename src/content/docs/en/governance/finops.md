@@ -58,6 +58,7 @@ AI workloads (LLM API calls, GPU training/inference) have a **fundamentally diff
 - **Model tiering** — use lightweight models (GPT-5.6 Luna, Haiku) for simple classification, high-performance models for complex reasoning
 - **Prompt caching** — cache recurring system prompts to reduce input token cost
 - **Cost tags** — track AI workloads separately with dedicated tags (`ai:true`, `model:claude-fable-5`)
+- **Platform-native cost controls** — set spending or token budgets per project, model deployment, agent, or hosted agent session and alert or block requests at thresholds, such as [Microsoft Foundry cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls) (Public Preview; preview scope is limited to model tokens for GPT and OpenAI o-series models, excluding third-party models, PTU deployments, and tool/compute charges)
 
 :::note
 Cost optimization specific to GPU training/inference infrastructure (capacity reservations, spot, right-sizing, idle reclamation, GPU-hour allocation) is covered in [GPU Infrastructure — Inference Serving, Reliability, and Cost](../../ai/gpu-infra/serving-reliability-cost/#cost-optimization).
@@ -65,17 +66,17 @@ Cost optimization specific to GPU training/inference infrastructure (capacity re
 
 ### AWS Ops Agent for FinOps [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent, Preview) investigates cost anomalies, answers natural-language cost questions, and runs recurring reports. You can set it up once for your AWS Organization from a management or delegated administrator account. [Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/) (Preview) is a managed data layer that lets Ops Agent for FinOps query cost and usage data with SQL.
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent; in Preview per the [official documentation](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)) is the FinOps specialty of [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (formerly AWS DevOps Agent). Configured once at the AWS Organization level from the management account or a delegated administrator account, it investigates cost anomalies across member accounts, answers natural-language cost questions, runs recurring cost reports, and can deliver investigation reports to Slack or Jira.
+
+Alongside it, [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/) (Preview) provides a managed data layer with 13 months of hourly, resource-level cost and usage data in the CUR 2.0 schema without requiring a separate cost data pipeline, enabling the FinOps agent to query cost and usage changes by resource or tag directly with SQL (available to the FinOps agent in preview).
 
 | Feature | Description |
 | --- | --- |
-| Anomaly investigation | Investigates cost anomalies from AWS Cost Anomaly Detection events |
-| Root cause analysis | Provides a report analyzing the cause of the cost anomaly |
-| Report delivery | Optionally delivers investigation reports to Slack or Jira |
-| Data Hub | Hourly, resource-level cost data in the CUR 2.0 schema (Preview) |
-| Status | Public Preview (Organization-wide scope expansion 2026-12) |
-
-Microsoft Foundry [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls) (Public Preview) set dollar or token budgets on a resource, project, model deployment, agent, or hosted agent session, then alert or block requests at thresholds. During preview, coverage is limited to Azure OpenAI model-deployment tokens.
+| Anomaly investigation & Q&A | Investigates cost anomalies from AWS Cost Anomaly Detection events, analyzes root causes, and answers natural-language cost questions |
+| Organization-wide setup | Configured once across an entire AWS Organization from the management account or a delegated administrator account |
+| Data Hub integration (Preview) | Queries 13 months of hourly, resource-level CUR 2.0 data via SQL to analyze cost changes by resource or tag |
+| Delivery & integration | Runs recurring reports, delivers investigation reports to Slack or Jira, and integrates with AWS Ops Agent chat |
+| Status | Preview (reorganized as AWS Ops Agent for FinOps in 2026-12) |
 
 ## Practical Rollout Order
 
@@ -240,16 +241,17 @@ Each vendor offers discounts of up to 70–72% for 1-year or 3-year commitments.
 
 | Type | Characteristics | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **Instance reservation** | Fixed to a specific instance type | Reserved Instances | Reserved VM Instances | — | — |
+| **Instance reservation** | Fixed to a specific instance type | Reserved Instances | Reserved VM Instances | Hardware resource-based CUD + on-demand reservation | — |
 | **Spend commitment (flexible)** | Commit to hourly spend, instance type can change | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
 | **Automatic discount** | Automatic discount based on usage, no commitment | — | — | SUD (Sustained Use Discount) | — |
 | **Spot/Preemptible** | 60–90% discount in exchange for interruptibility | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+
+In Google Cloud, when creating a Compute Engine on-demand reservation in the Google Cloud console, you can [purchase and attach a matching hardware resource-based CUD](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations) sized to the reserved resource counts and types (GA, 2026-11-25, [release notes](https://docs.cloud.google.com/compute/docs/release-notes)).
 
 ### Application Strategy
 
 - **70/30 principle** — commit 70% of stable baseline workload while keeping 30% on-demand for flexibility
 - **Staged commitment** — start with a 1-year term instead of 3 years to validate usage patterns first
-- **Combine reservations and commitments (Google Cloud)** — when creating an on-demand reservation, you can purchase and attach a matching hardware resource-based CUD (GA)
 - **Use Spot** — move interruption-tolerant workloads (batch, CI, dev environments) to Spot
 - **Periodic reevaluation** — check commitment utilization every quarter
 
@@ -300,14 +302,18 @@ A capability that uses machine learning to automatically detect abnormal cost in
 ### AWS
 
 - [AWS Cost Management documentation](https://docs.aws.amazon.com/cost-management/)
+- [AWS Ops Agent for FinOps documentation (Preview)](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
+- [AWS Billing and Cost Management Data Hub announcement (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)
 
 ### Azure
 
 - [Microsoft Cost Management documentation](https://learn.microsoft.com/en-us/azure/cost-management-billing/)
+- [Microsoft Foundry cost controls overview (Public Preview)](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)
 
 ### Google Cloud
 
 - [Cloud Billing documentation](https://cloud.google.com/billing/docs)
+- [Compute Engine: purchase a commitment while creating a reservation](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)
 
 ### OCI
 

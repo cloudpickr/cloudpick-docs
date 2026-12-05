@@ -67,7 +67,7 @@ RAG 파이프라인에서 문서를 검색할 때, 사용자의 권한에 맞는
 
 ## 에이전트 권한 통제
 
-AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용합니다.
+AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용합니다. [AWS Greenlight](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/)는 Bedrock Guardrails와 별개의 Preview 서비스입니다. 자연어 규칙을 정책으로 작성하고 자동 추론으로 검증합니다. 승인된 정책은 에이전트 외부에서 실행 전 도구 호출을 결정론적으로 검사하는 데 사용됩니다.
 
 - **도구 화이트리스트** — 에이전트가 호출 가능한 도구를 명시적으로 제한
 - **읽기/쓰기 분리** — 조회 도구와 변경 도구를 분리하고, 변경은 사람 승인 필요
@@ -91,7 +91,7 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | **행위 관측·로그 모니터링** | 에이전트의 네트워크·도구·파일 활동을 실시간 관측하고 이상 이탈을 즉시 차단(사건의 주요 악화 요인이 로그 모니터링 부재였음) |
 | **사람 승인 게이트** | 외부 시스템에 영향을 주는 행위는 사람 승인을 거치도록 강제 |
 
-멀티클라우드 관점에서는 에이전트 실행 환경(관리형 에이전트 플랫폼 또는 자체 구축)의 **이그레스 정책·격리 수준·감사 로그 제공 여부**를 벤더 선택 기준에 포함해야 합니다.
+멀티클라우드 관점에서는 에이전트 실행 환경(관리형 에이전트 플랫폼 또는 자체 구축)의 **이그레스 정책·격리 수준·감사 로그 제공 여부**를 벤더 선택 기준에 포함해야 합니다. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/)의 for agents와 for threats는 gated preview입니다. [소프트웨어 공급망 차단 기능](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/)은 공개 Preview로, 설치 전에 오픈소스 패키지를 검사해 악성 패키지를 차단합니다. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/)는 감사 증거를 지속적으로 수집하는 GA 서비스입니다.
 
 ## 벤더별 가드레일 서비스
 
@@ -99,7 +99,9 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | --- | --- | --- |
 | AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | 콘텐츠 필터, PII 탐지/마스킹, 주제 차단, 단어 필터, 프롬프트 공격 탐지, 환각 탐지(Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 유해 콘텐츠 탐지 (폭력/혐오/성적/자해), 프롬프트 실드 |
+| Azure | [Microsoft Defender 로컬 AI 에이전트 런타임 보호](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 발표 기준으로 지원되는 Windows 에이전트에서 GA. Defender for Endpoint P2에서 Audit 및 Block 모드 제공. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection)에는 Preview로 표기 |
 | Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 안전 카테고리별 차단 임계값 설정 |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 지원 문서에 포함된 이미지 스크리닝(GA) |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026.05 GA.** Gemini 기반 자율 보안 플랫폼. Wiz + Mandiant + Security Operations 통합. 위협 모델링, 자동 대응, 지속적 모니터링 |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | 콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어 |
 
@@ -107,20 +109,21 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 Automated Reasoning checks는 현재 **영어(US) 전용**이며, detect 모드만 지원하고 스트리밍은 미지원입니다. 한국어 워크로드에서는 다른 환각 탐지 방법(RAG 기반 검증 등)을 병행하세요.
 :::
 
-### 모델 수준 가드레일 — Claude Fable 5 / Mythos
+### 모델 수준 가드레일과 접근 제어
 
-2026년 6월, Anthropic은 **모델 자체에 가드레일이 내장된** 새로운 접근 방식을 도입했습니다. Claude Fable 5는 Mythos급 능력을 가지면서도, 사이버보안·생물학·화학 분야에서 위험한 요청을 모델 레벨에서 차단합니다.
+[Claude Fable 5.2와 Claude Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2)는 같은 기반 모델을 사용하며, 안전장치와 접근 제어가 다릅니다.
 
 | 모델 | 접근 방식 | 대상 |
 | --- | --- | --- |
-| **Claude Fable 5** | Mythos급 능력 + 내장 가드레일. 사이버/생물/화학 관련 위험 요청 자동 차단 | GA, 모든 사용자 |
-| **Claude Mythos 5** | 가드레일 선택적 해제. 사이버 방어·연구 목적으로만 접근 가능 | 제한적 접근 (신뢰된 조직만) |
+| [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | 사이버보안과 생물학 관련 요청에 안전장치 적용 | GA (2026년 11월 9일) |
+| [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Fable과 다른 안전장치 적용 | Anthropic 검증 프로그램 승인 조직에 한정. Amazon Bedrock에서는 Preview |
+| [OpenAI GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) | OpenAI Daybreak Red의 승인 고객에 한정 | Amazon Bedrock에서 2026년 12월 1일부터 Trusted Access로 제한 제공 |
 
 **운영 시사점:**
 
-- Bedrock에서 Fable 5 사용 시, Bedrock Guardrails와 모델 내장 가드레일이 **이중으로** 동작합니다
+- Bedrock에서 Fable 5.2 사용 시, Bedrock Guardrails와 모델 내장 가드레일이 **이중으로** 동작합니다
 - 모델 내장 가드레일은 사용자가 해제할 수 없으므로, 보안 요건이 높은 환경에 적합합니다
-- 다만 "알림 없는 기능 저하(Silent Downgrade)"(거부 사유를 알려주지 않음) 논란이 있었으며, Anthropic이 투명성을 개선 중입니다
+- [Claude API 문서](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2)에 따르면 Fable 5.2가 요청을 거부하면 응답의 `stop_details`에 거부를 유발한 정책 범주가 표시됩니다
 
 ## CI/CD 파이프라인에서의 에이전트 보안
 

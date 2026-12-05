@@ -1,0 +1,22 @@
+{
+"schema_version":1,
+"jira_key":"DOCS-31216",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["DOCS-31201에서 리뷰 예산(파일당 8,000자)에 맞추기 위해 분리했다. 범위: ai/ai-ml.md의 플랫폼 표, 핵심 차이점, 타임라인, 추론 비용 표(ko/en/ja). 문서 기준 마커는 유지한다.","보류: Gemini 4 Argon(Gemini API 12/15 폐기 보고 미확인이라 목록에서 제외), Gemini 4 Live(Agent Platform GA 아님), Grok Imagine의 3P 채널, Mythos 5.2의 일반 표 편입, 링크 라벨·제품명 정비 등 문서 전체 검토에서 나온 항목은 후속 PR로 분리."],
+"target_path":"src/content/docs/ko/ai/ai-ml.md",
+"changed_paths":["src/content/docs/ko/ai/ai-ml.md","src/content/docs/en/ai/ai-ml.md","src/content/docs/ja/ai/ai-ml.md"],
+"generated_by_llm":true,
+"writer":{"model":"kiro","provider":"aws"},
+"claim_ledger":[
+{"claim":"Anthropic의 현행 Claude 모델 목록은 Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5이며 Fable 5.1은 더 이전 세대로 분류된다.","source_url":"https://platform.claude.com/docs/en/about-claude/models/overview","quote":"Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Gemini 4 Hydrogen은 Gemini Enterprise Agent Platform의 정식 제공(Generally available) 목록에 있다.","source_url":"https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models","quote":"Built for speed and efficiency across everyday coding and agentic workflows, multimodal analysis, and tool","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Gemini 4 Carbon은 Gemini Enterprise Agent Platform의 정식 제공 모델로, 코딩·금융·법률·보안·과학 등 복잡한 작업을 겨냥한다.","source_url":"https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models","quote":"Google's frontier model that excels at deep work in complex, real-world tasks across domains including coding,","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Gemini 4 Neon은 검증된 엔터프라이즈 고객과 일부 리전에 한정해 제공된다.","source_url":"https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon.md.txt","quote":"Gemini 4 Neon is available to verified enterprise customers in select regions.","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Gemini 4 Neon의 컨텍스트 윈도우는 입력·출력 합산 1,048,576토큰(약 1M)이다.","source_url":"https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon.md.txt","quote":"unified 1,048,576-token limit","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Gemini 3.8 Flash는 정식 제공 목록에 남아 있는 Gemini 3.x Flash 계열 모델이다.","source_url":"https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models","quote":"Our most intelligent workhorse model yet, built for long-horizon coding and autonomous agents.","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Amazon Ergo-1.0은 에이전트형 코딩을 겨냥한 오픈웨이트 모델이다.","source_url":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html","quote":"Amazon Ergo-1.0 is an open-weight model built for agentic coding and professional work.","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Amazon Ergo-1.0의 출시일은 2026-12-01이며 Bedrock 수명주기 상태는 Active다.","source_url":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html","quote":"Model launch date: December 1, 2026","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"MAI-Image-2.7은 Preview, MAI-Image-2.6은 Preview 표기 없이 Foundry 모델로 제공된다.","source_url":"https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image","quote":"MAI-Image-2.7","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"},
+{"claim":"Amazon Bedrock Gateway와 smart routing은 선택된 고객 대상 프리뷰(gated preview)다.","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/","quote":"Amazon Bedrock Gateway and smart routing are available in preview for select customers.","checked_at":"2026-12-04T20:23:50Z","volatile":true,"status":"verified"}
+]}

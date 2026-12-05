@@ -47,7 +47,7 @@ graph LR
 | **Identity-based access** | IAM + Identity Center | Entra ID + Conditional Access | IAM + Workload Identity Federation | Identity Domains + dynamic groups |
 | **Microsegmentation** | Security Groups + PrivateLink | NSG + Private Endpoints | VPC Service Controls + Firewall Rules | NSG + Network Path Analyzer |
 | **Device trust** | Verified Access device policies | Intune + Conditional Access | BeyondCorp device certificates | — (third-party integration) |
-| **Workload-to-workload authentication** | IAM Role + STS | Managed Identity | Workload Identity Federation | Instance Principal |
+| **Workload-to-workload authentication** | IAM Role + STS, IAM for agents (Preview, SPIFFE-compliant) | Managed Identity | Workload Identity Federation, Agent Identity (GA) | Instance Principal |
 
 ## Relationship to the Existing VPC Model
 
@@ -145,8 +145,8 @@ Microsoft introduced [Entra Agent ID](https://learn.microsoft.com/entra/workload
 | Vendor | Change |
 | --- | --- |
 | **Microsoft** | Applied Conditional Access + Continuous Access Evaluation (CAE) to Entra Workload ID |
-| **AWS** | Made MFA mandatory for member account root users, increased IAM role/OIDC provider quotas |
-| **Google Cloud** | Expanded Workforce Identity Federation — attribute-based SSO without synchronization, context-aware IAM |
+| **AWS** | Made MFA mandatory for member account root users, increased IAM role/OIDC provider quotas. Added IAM for agents (Preview, December 1, 2026; supports Amazon EKS and Bedrock AgentCore Runtime/Gateway) providing SPIFFE-compliant verifiable agent and workload identities on top of existing IAM roles |
+| **Google Cloud** | Expanded Workforce Identity Federation — attribute-based SSO without synchronization, context-aware IAM. Agent Identity is generally available (GA, November 23, 2026) for authenticating AI agents using their own identity to external services and workloads on Cloud Run or GKE |
 
 In multicloud/hybrid environments, **SPIFFE/SPIRE** (a CNCF Graduated project) can standardize mutual authentication between workloads. It automatically issues and rotates short-lived credentials (X.509 SVID, JWT), eliminating long-lived secrets.
 

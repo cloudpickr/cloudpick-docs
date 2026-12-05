@@ -47,7 +47,7 @@ AI 학습 및 추론에 필수적인 GPU 인스턴스를 주요 CSP별로 비교
 
 - **H100/H200** — 리전 가용성이 상대적으로 넓음. 중규모 학습, Fine-tuning, 일반 추론에 적합. H200은 H100과 동일 아키텍처 계열이며 메모리·대역폭이 커 긴 컨텍스트 추론에 유리
 - **B200 / B300 (Blackwell·Blackwell Ultra)** — 2026년 클라우드에서 실제 제공되는 주력 세대. B300(Blackwell Ultra)은 AWS EC2 P6-B300 등으로 GA되어 리전이 확대되는 중이며, B200 대비 메모리(288GB급)·양자화 추론 효율이 더 높음. 네이티브 FP4 등으로 추론 효율이 높은 편이나 실제 처리량은 워크로드별로 측정
-- **차세대(Vera Rubin, VR200 등)** — 2026년 하반기 파트너 공급이 시작되나 물량 배정으로 실제 가용은 제한적(2027년까지 확대 전망). 최신 세대 도입 시 리전·약정 가용성을 공식 문서로 확인
+- **NVIDIA Rubin** — AWS EC2 P7-VeraRubin UltraServers(us-east-1)와 P7-Rubin(us-west-2)은 2026년 12월 1일 GA. EC2 Capacity Blocks for ML과 AWS AI Factories 경유로 제공. 다른 벤더의 Rubin 계열 제공 여부는 각 공식 문서에서 확인
 - **GB200 NVL72** — Grace CPU + B200 GPU를 Superchip으로 결합. 다수 GPU를 단일 NVLink 도메인으로 묶어 초대형 모델 학습에 사용. 가용 리전·약정 확보가 제한적일 수 있음
 
 :::note
@@ -58,12 +58,13 @@ AI 학습 및 추론에 필수적인 GPU 인스턴스를 주요 CSP별로 비교
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
+| NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/) (GA) | 공식 문서 확인 | 공식 문서 확인 | 공식 문서 확인 |
 | **B200 (Blackwell)** | [P6-B200](https://aws.amazon.com/ec2/instance-types/p6/) (8×B200 180GB) | [ND GB200-v6](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series) | [A4](https://cloud.google.com/blog/products/compute/introducing-a4-vms-powered-by-nvidia-b200-gpu-aka-blackwell/) (8×B200) | BM.GPU.B200.8 (8×B200) |
 | **GB200 (NVLink)** | [P6e-GB200 UltraServer](https://aws.amazon.com/ec2/instance-types/p6/) (최대 72 GPU) | ND GB200-v6 (NVLink 도메인) | [A4X](https://cloud.google.com/blog/products/compute/new-a4x-vms-powered-by-nvidia-gb200-gpus) (GB200 NVL72) | — |
 | H100 인스턴스 | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
 | A100 인스턴스 | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40/80GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 80GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 80GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100 80GB) |
 | RTX PRO / 추론 특화 | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
-| 자체 AI 칩 | Trainium2 (Trn2), Inferentia2 (Inf2) | Maia 100 | **TPU v8** (8세대) | — |
+| 자체 AI 칩 | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR(제한 프리뷰)은 Trainium3로 프리필, SRAM 기반 칩으로 디코드 처리. Trainium4는 2027년 하반기 출시 계획 | Maia 200(Microsoft 서비스의 프로덕션 추론), Maia 300(2027년 배치 계획). 고객용 VM 시리즈 공개 발표 없음 | Ironwood(TPU7x, 7세대 GA), Trillium(v6e), 8세대(TPU 8t/8i 계열) 출시 예정 | — |
 | 예약 옵션 | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservation |
 | 스팟/선점형 | Spot Instances | Spot VMs | Spot VMs (Preemptible) | Preemptible Instances |
 

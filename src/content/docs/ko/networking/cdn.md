@@ -126,7 +126,7 @@ CDN을 통해 배포하면서도 접근을 제한해야 하는 경우 (유료 �
 ### 핵심 차이점
 
 - **AWS CloudFront** — 엣지 로케이션 수가 많고, Lambda@Edge/CloudFront Functions로 엣지에서 코드를 실행할 수 있습니다. Origin Shield로 오리진 부하를 추가로 줄일 수 있습니다.
-- **Azure Front Door** — CDN, 글로벌 로드밸런서, WAF를 하나의 서비스로 통합합니다. 별도 CDN 설정 없이 Front Door 하나로 전체 트래픽을 관리할 수 있습니다.
+- **Azure Front Door** — CDN, 글로벌 로드밸런서, WAF를 하나의 서비스로 통합합니다. 별도 CDN 설정 없이 Front Door 하나로 전체 트래픽을 관리할 수 있습니다. 2026년 11월 GA된 하이브리드 포스트퀀텀 키 교환은 클라이언트에서 Front Door 엣지까지의 TLS 1.3 연결에 적용할 수 있습니다. 엣지에서 오리진으로 연결하는 별도 구간에는 적용되지 않습니다.
 - **Google Cloud Cloud CDN** — Cloud Load Balancing에 체크박스 하나로 활성화할 수 있어 설정이 간단합니다. 캐시 무효화가 수 초 내에 전파됩니다.
 - **OCI** — 자체 CDN 서비스 대신 Akamai, Fastly 등 전문 CDN과의 파트너십을 통해 글로벌 배포를 지원합니다. Edge Services에서 WAF와 DDoS 보호를 제공합니다.
 

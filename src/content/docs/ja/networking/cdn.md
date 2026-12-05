@@ -126,7 +126,7 @@ CDNを通じて配信しながらもアクセスを制限する必要がある�
 ### 主要な違い
 
 - **AWS CloudFront** — エッジロケーション数が多く、Lambda@Edge/CloudFront Functionsでエッジ上でコードを実行できます。Origin Shieldでオリジンの負荷をさらに軽減できます。
-- **Azure Front Door** — CDN、グローバルロードバランサー、WAFを1つのサービスに統合します。別途CDN設定なしでFront Door単体で全トラフィックを管理できます。
+- **Azure Front Door** — CDN、グローバルロードバランサー、WAFを1つのサービスに統合します。別途CDN設定なしでFront Door単体で全トラフィックを管理できます。 2026年11月に GA となったハイブリッド耐量子鍵交換は、クライアントから Front Door のエッジまでの TLS 1.3 接続に適用できます。エッジからオリジンへの別の接続には適用されません。
 - **Google Cloud Cloud CDN** — Cloud Load Balancingでチェックボックス1つで有効化でき、設定が簡単です。キャッシュ無効化が数秒以内に伝播します。
 - **OCI** — 自社CDNサービスの代わりに、Akamai、Fastlyなど専門CDNとのパートナーシップを通じてグローバル配信をサポートします。Edge ServicesでWAFとDDoS保護を提供します。
 

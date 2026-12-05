@@ -23,8 +23,8 @@ To use raw data in an [analytics platform](../../database/analytics/) or an ML p
 
 | Vendor | Batch ETL/ELT | Streaming | Orchestration |
 | --- | --- | --- | --- |
-| AWS | [Glue](https://docs.aws.amazon.com/glue/) (serverless Spark) | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/), [MWAA](https://docs.aws.amazon.com/mwaa/) (Airflow) |
-| Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/) | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factory pipelines, [Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
+| AWS | [Glue](https://docs.aws.amazon.com/glue/) (serverless Spark). [Glue 6.1](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/) is generally available with built-in data lineage, system tables for usage tracking, and improved incremental refresh for Apache Iceberg materialized views (Nov 2026). [Glue Data Catalog](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/) discovery of datasets in Snowflake Horizon Catalog and Databricks Unity Catalog is generally available (Nov 2026). [AWS Context](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/) is generally available and maps data relationships, business terms, and policies into a graph, with no additional charge to create or store graphs for eligible AWS data and analytics services. Ontologies and some connectors are in preview (Dec 2026). | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/), [MWAA](https://docs.aws.amazon.com/mwaa/) (Airflow) |
+| Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/). [Mapping Data Flow transforms in Fabric Dataflow Gen2](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new#generally-available-features) are generally available for Spark-based transformations and migration of eligible Data Factory and Synapse pipelines (Nov 2026). | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factory pipelines, [Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
 | Google Cloud | [Dataflow](https://cloud.google.com/dataflow/docs) (Apache Beam) | Dataflow (unified) | [Cloud Composer](https://cloud.google.com/composer/docs) (Airflow), [Workflows](https://cloud.google.com/workflows/docs) |
 | OCI | [OCI Data Integration](https://docs.oracle.com/en-us/iaas/data-integration/home.htm) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) + [Data Flow](https://docs.oracle.com/en-us/iaas/data-flow/using/home.htm) (Spark) | OCI Data Integration pipelines |
 
@@ -77,7 +77,7 @@ Zero-ETL is suitable for **simple replication**, and complex transformation, mul
 | Requirement | Recommendation |
 | --- | --- |
 | Simple replication (same vendor, no transformation needed) | Zero-ETL |
-| Serverless batch ETL (Spark) | Glue, Dataflow, Data Flow |
+| Serverless batch ETL (Spark) | Glue 6.1 (generally available), Dataflow, Data Flow |
 | Code-free ETL (GUI-based) | Data Factory, OCI Data Integration |
 | Unified batch+streaming (Apache Beam) | Google Cloud Dataflow |
 | Workflow orchestration (DAG) | Airflow (MWAA, Cloud Composer), Step Functions |

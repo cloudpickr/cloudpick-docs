@@ -165,10 +165,11 @@ Principle **6 (stateless)** in particular is key to cloud scaling. Sessions, cac
 
 | Product | Purpose |
 | --- | --- |
-| [Azure App Service](https://azure.microsoft.com/products/app-service/) | Managed web app hosting (Replatform) |
+| [Azure App Service](https://azure.microsoft.com/products/app-service/) | Managed web app hosting (Replatform). Supports .NET 11 and Python 3.15 (GA) plus Node.js 26 LTS on Linux, and managed geo-redundancy (active-active/active-passive, Public Preview) |
 | [Azure Container Apps](https://azure.microsoft.com/products/container-apps/) | Serverless containers |
 | [Azure Migrate: Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | Containerize ASP.NET/Java apps |
 | [Azure Service Fabric](https://azure.microsoft.com/products/service-fabric/) | Microservices platform |
+| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Agent-led modernization solution unifying Azure Migrate and GitHub Copilot modernization. Catalyst agent (formerly migration agent) and GitHub Copilot governance rulebooks/BYOM are GA; integrated app/database modernization and BizTalk → Logic Apps migration are in Public Preview |
 
 ### Google Cloud
 

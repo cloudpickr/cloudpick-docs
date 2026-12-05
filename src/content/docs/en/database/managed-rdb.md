@@ -39,11 +39,12 @@ For operations after choosing a DB — scaling patterns, query performance, cach
 | --- | --- | --- | --- |
 | AWS | RDS | Managed | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
 | AWS | Aurora | **Native** | MySQL/PostgreSQL compatible. In-house designed distributed storage |
-| AWS | Aurora DSQL | **Native** | PostgreSQL-compatible distributed SQL. Serverless. Designed for 99.99% single-Region / 99.999% multi-Region availability. GA (May 2025). CDC support GA (Jul 2026) |
+| AWS | Aurora DSQL | **Native** | PostgreSQL-compatible distributed SQL. Serverless. Designed for 99.99% single-Region / 99.999% multi-Region availability. GA (May 2025). CDC support GA (Jul 2026). Audit logging GA (Nov 2026) |
 | Azure | Azure SQL Database | Managed | Based on SQL Server |
 | Azure | Azure Database for MySQL/PostgreSQL | Managed | Managed open-source engines |
-| Google Cloud | Cloud SQL | Managed | MySQL, PostgreSQL, SQL Server |
-| Google Cloud | AlloyDB | **Native** | PostgreSQL compatible. In-house design. Built-in vector search. AlloyDB Omni (K8s Operator 1.7.0 GA) for on-premises/multicloud. PostgreSQL 18 compatible |
+| Azure | Azure HorizonDB | **Native** | PostgreSQL compatible. Disaggregated compute and distributed storage. Built-in vector indexing (pgvector, DiskANN). GA (Nov 2026). SQL and PostgreSQL Database Agents in Preview |
+| Google Cloud | Cloud SQL | Managed | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL blue-green deployments GA (Nov 2026) |
+| Google Cloud | AlloyDB | **Native** | PostgreSQL compatible. In-house design. Built-in vector search. AlloyDB Omni (K8s Operator 1.7.0 GA) for on-premises/multicloud. PostgreSQL 18 compatible. AlloyDB Express (PostgreSQL 18, scale-to-zero and monthly free tier for the first 12 months) Preview (Nov 2026) |
 | OCI | Autonomous Database | **Native** | Based on Oracle DB. Automatic tuning/patching/scaling |
 | OCI | MySQL HeatWave | Managed | MySQL compatible. Unified OLTP + OLAP processing |
 

@@ -39,11 +39,12 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | --- | --- | --- | --- |
 | AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server |
 | AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ |
-| AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07） |
+| AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07）。監査ロギングGA（2026.11） |
 | Azure | Azure SQL Database | 管理型 | SQL Serverベース |
 | Azure | Azure Database for MySQL/PostgreSQL | 管理型 | オープンソースエンジン管理型 |
-| Google Cloud | Cloud SQL | 管理型 | MySQL、PostgreSQL、SQL Server |
-| Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.7.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換 |
+| Azure | Azure HorizonDB | **ネイティブ** | PostgreSQL互換。コンピューティング・ストレージ分離の分散ストレージ。ベクトルインデックス（pgvector・DiskANN）内蔵。GA（2026.11）。SQL・PostgreSQL Database AgentはPreview |
+| Google Cloud | Cloud SQL | 管理型 | MySQL、PostgreSQL、SQL Server。Cloud SQL for MySQLブルーグリーンデプロイGA（2026.11） |
+| Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.7.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換。AlloyDB Express（PostgreSQL 18、scale-to-zero・最初の12か月間の月次無料枠）Preview（2026.11） |
 | OCI | Autonomous Database | **ネイティブ** | Oracle DBベース。自動チューニング/パッチ/スケーリング |
 | OCI | MySQL HeatWave | 管理型 | MySQL互換。OLTP + OLAP統合処理 |
 

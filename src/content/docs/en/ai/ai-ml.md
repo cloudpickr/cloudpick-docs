@@ -38,12 +38,12 @@ On-premises AI/ML requires purchasing GPU servers, installing frameworks, and bu
 
 | Type | Input → Output | Representative Services | Use Cases |
 | --- | --- | --- | --- |
-| **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.5, Gemini 3.x class | Chatbots, summarization, code generation |
-| **Image Generation** | Text → Image | DALL-E, MAI-Image, Imagen, Titan Image | Marketing, design |
+| **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.5, Gemini 4 class | Chatbots, summarization, code generation |
+| **Image Generation** | Text → Image | GPT Image family, MAI-Image, Gemini image models (Nano Banana family) | Marketing, design |
 | **Speech (TTS/STT)** | Text ↔ Speech | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | Transcription, IVR, accessibility, voice agents |
-| **Video Generation** | Text → Video | Nova Reel, Veo 3.1, Gemini Omni | Ads, short-form content |
+| **Video Generation** | Text → Video | Nova Reel, Veo 3.1, Gemini Omni 1.2 Flash | Ads, short-form content |
 | **Video Understanding** | Video → Text | Bedrock (TwelveLabs Pegasus), Vertex AI (Gemini), Azure AI Content Understanding, OCI Generative AI (Video Understanding) | Video search, scene analysis, captioning/summarization |
-| **Multimodal** | Text+Image+Speech → Text | GPT-6 class, Gemini 3.x class, Claude Opus 5.5 | Document understanding, image analysis |
+| **Multimodal** | Text+Image (+speech etc. varies by model) → Text | GPT-6 class, Gemini 4 class, Claude Opus 5.5 | Document understanding, image analysis |
 | **Embeddings** | Text/Image → Vector | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG, similarity search |
 
 :::note
@@ -72,16 +72,16 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 | Provider | Key Models | 1P (Direct) | 3P (Cloud-hosted) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6 family (Astra flagship / Sol mid / Luna low-cost), GPT-5.6, o-series | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
-| **Anthropic** | Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 3.x generation (Pro/Flash — check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
+| **OpenAI** | GPT-6 family (Astra flagship / Sol mid / Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
+| **Google** | Gemini 4 generation (Carbon/Neon/Hydrogen) and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
 | **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3 (open-weight, multimodal) | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI (import), self-host |
-| **Meta** | Llama 4 (open-weight) | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI |
-| **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite GA, Pro Preview, Nova 2.5 Sonic speech GA) | — (Bedrock only) | Bedrock |
+| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI (import), self-host |
+| **Meta** | Llama 4 (open-weight), Muse family | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI |
+| **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite GA, Pro Preview, Nova 2.5 Sonic speech GA), **Amazon Ergo-1.0** (open-weight MoE, GA December 2026) | — (Bedrock only) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry only) | Azure Foundry |
-| **Mistral** | Large, Small, Codestral | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
-| **Upstage** | Solar Pro 4/3, Solar Mini 4, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
+| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | Direct contract | Marketplace, self-host |
 
 :::note
@@ -89,7 +89,7 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 :::
 
 :::note
-**Anthropic tiers and version numbers** — Claude Fable 5.1 is a higher (harder) tier than Opus 5.5. Tiers revise on different cadences, so a higher tier's minor version can lead a lower one (e.g., Fable 5.1 > Opus 5.5). Don't infer recency from the number alone.
+**Anthropic tiers and version numbers** — Claude Fable 5.2 is a higher (harder) tier than Opus 5.5. Tiers revise on different cadences, so a higher tier's minor version can lead a lower one (e.g., Fable 5.2 > Opus 5.5). Don't infer recency from the number alone. Claude Mythos 5.2 is excluded from this table because it is offered only to organizations in a verification program.
 :::
 
 ### Cloud Platform Strengths
@@ -98,7 +98,7 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 | --- | --- |
 | [Amazon Bedrock](https://aws.amazon.com/bedrock/) | Multi-model single API, AgentCore, AWS IAM/VPC integration, EDP consumption |
 | [Microsoft Foundry](https://azure.microsoft.com/products/ai-services/openai-service) | Primary OpenAI channel, M365/GitHub integration, Foundry Local (air-gapped), PTU |
-| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Native Gemini, 2M token context, Model Garden 200+ models, ADK |
+| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Native Gemini, 1M-token context (Gemini 4), Model Garden 200+ models, ADK |
 | [OCI Enterprise AI](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Oracle DB integration, dedicated GPU clusters (RDMA), 10TB egress free |
 
 ### AI Agents / RAG
@@ -133,11 +133,11 @@ Once you have chosen GPU instances, how to combine them into a cluster for train
 
 ## Key Differences
 
-**Amazon Bedrock** — Provides access to a wide range of provider models — including its own **Amazon Nova** models (1st-generation Premier/Pro/Lite/Micro/Sonic, etc., and **Nova 2** Lite/Pro, etc. — check the [official model list](https://aws.amazon.com/nova/models/) for generation and availability status) as well as Anthropic Claude, the OpenAI GPT series, and more — through a single API. It offers a broad model selection, and its strength lies in operational capabilities such as AgentCore for building AI agents.
+**Amazon Bedrock** — Provides access to a wide range of provider models — including its own **Amazon Nova** models (1st-generation Premier/Pro/Lite/Micro/Sonic, etc., and **Nova 2** Lite/Pro, etc. — check the [official model list](https://aws.amazon.com/nova/models/) for generation and availability status), the open-weight model **Amazon Ergo-1.0** (GA December 2026), as well as Anthropic Claude, the OpenAI GPT series, and more — through a single API. It offers a broad model selection, and its strength lies in operational capabilities such as AgentCore for building AI agents.
 
-**Microsoft Foundry** — Formerly Azure AI Foundry, now the unified upper-level platform that consolidated the brand. It is the primary channel for using OpenAI models (the GPT-6 family and the GPT-5.6 family) in enterprise environments, and it also offers a wide range of third-party models such as Anthropic and Meta. It has added its own **MAI model family** (Image-2.5, Voice-1, Transcribe-1) and **Foundry Local** (for local/air-gapped execution). Its greatest strength is deep integration with the existing Microsoft ecosystem, including Microsoft 365, GitHub, and Power Platform.
+**Microsoft Foundry** — Formerly Azure AI Foundry, now the unified upper-level platform that consolidated the brand. It is the primary channel for using OpenAI models (the GPT-6 family and the GPT-5.6 family) in enterprise environments, and it also offers a wide range of third-party models such as Anthropic and Meta. It has added its own **MAI model family** (MAI-Image-2.6 GA and 2.7 Preview, Voice, Transcribe — check the [Foundry model documentation](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) for status) and **Foundry Local** (for local/air-gapped execution). Its greatest strength is deep integration with the existing Microsoft ecosystem, including Microsoft 365, GitHub, and Power Platform.
 
-**Gemini Enterprise Agent Platform** — A full agent-centric overhaul of the former Vertex AI. Its strengths are the native multimodal capabilities of Google's own **Gemini 3.x generation** series (Pro/Flash — check the [official documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) for each variant's generation and Preview/GA status and limits) and its TPU infrastructure. Its differentiators are long context, reasoning mode, **Gemini Omni** (multimodal), low-code agent development through Agent Studio, and integration with Google Search/BigQuery.
+**Gemini Enterprise Agent Platform** — A full agent-centric overhaul of the former Vertex AI. Its strengths are the native multimodal capabilities of Google's own **Gemini 4 generation** (Carbon/Neon/Hydrogen) and Gemini 3.x Flash class (check the [official documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) for each variant's generation and Preview/GA status and limits) and its TPU infrastructure. Its differentiators are long context, reasoning mode, **Gemini Omni** (multimodal), low-code agent development through Agent Studio, and integration with Google Search/BigQuery. Gemini 4 Neon is limited to verified enterprise customers in select regions.
 
 **OCI Enterprise AI** — An expanded platform that evolved from the former OCI Generative AI. It hosts models such as Cohere, Meta Llama, SpaceXAI Grok, and Google Gemini on OCI infrastructure, and supports high-performance workloads with Dedicated AI Clusters and RDMA-based Bare Metal GPUs. It has added **AI Guardrails** (content moderation, PII detection, prompt injection defense) and **Enterprise AI Agents** (GA). Through its partnership with OpenAI, OpenAI models (API) and Codex are available on the OCI Marketplace via Oracle Universal Credits, and its strength is native integration with Oracle Database and applications.
 
@@ -169,15 +169,17 @@ Physical AI — connecting AI to the physical world of sensors, robots, and equi
 | **SpaceXAI (formerly xAI) Grok multicloud expansion** | Available on Azure, Vertex AI, OCI, Bedrock (Grok 4.7, including GovCloud in 2026.10) |
 | **Anthropic Claude channel expansion** | Available on Microsoft Foundry in addition to Bedrock/Vertex |
 | **Flagship generation refresh (2026.09)** | OpenAI GPT-6 family (Astra/Sol/Luna) and Anthropic Opus 5.5 rolling out across API, Bedrock, Vertex, and Foundry |
+| **Gemini 4 and Claude Fable 5.2 release (2026.11)** | Gemini 4 (Hydrogen, Carbon, Neon) GA on the Gemini Enterprise Agent Platform; Fable 5.2 available through the API, Bedrock, Vertex, and Foundry |
+| **Amazon Ergo-1.0 GA on Bedrock (2026.12)** | AWS's own open-weight model is served on Bedrock, and the weights can also be downloaded from Hugging Face |
 
 ## Inference Cost Optimization
 
 | Strategy | Description | Vendor Support |
 | --- | --- | --- |
 | **Flex/Batch Inference** | Process latency-tolerant workloads at lower priority | Bedrock Flex, Azure Batch API, Vertex Batch Predictions |
-| **Model Routing** | Route simple queries to lightweight models, complex ones to frontier models | Bedrock IntelligentPromptRouter, custom |
+| **Model Routing** | Route simple queries to lightweight models, complex ones to frontier models | Bedrock IntelligentPromptRouter, Bedrock smart routing (gated Preview), custom |
 | **Prompt Caching** | Cache repeated system prompts/context to reduce token costs | Anthropic Prompt Caching, OpenAI Cached Tokens, Gemini Context Caching |
-| **Long Context vs RAG** | Extended context windows (1–2M+ tokens) may eliminate RAG need | Gemini 3 Pro class, Claude Opus |
+| **Long Context vs RAG** | Extended context windows (1M+ tokens) may eliminate RAG need | Gemini 4 class, Claude Opus |
 | **GPU Price Competition** | Hyperscaler GPU instance pricing trending downward | AWS, Azure, GCP competitive pricing |
 
 :::note

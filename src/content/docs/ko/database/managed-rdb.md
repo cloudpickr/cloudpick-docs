@@ -39,11 +39,12 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | --- | --- | --- | --- |
 | AWS | RDS | 관리형 | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
 | AWS | Aurora | **네이티브** | MySQL/PostgreSQL 호환. 자체 설계 분산 스토리지 |
-| AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07) |
+| AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07). 감사 로깅 GA (2026.11) |
 | Azure | Azure SQL Database | 관리형 | SQL Server 기반 |
 | Azure | Azure Database for MySQL/PostgreSQL | 관리형 | 오픈소스 엔진 관리형 |
-| Google Cloud | Cloud SQL | 관리형 | MySQL, PostgreSQL, SQL Server |
-| Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.7.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환 |
+| Azure | Azure HorizonDB | **네이티브** | PostgreSQL 호환. 컴퓨팅·스토리지 분리 분산 스토리지. 벡터 인덱싱(pgvector·DiskANN) 내장. GA (2026.11). SQL·PostgreSQL Database Agent는 Preview |
+| Google Cloud | Cloud SQL | 관리형 | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL 블루-그린 배포 GA (2026.11) |
+| Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.7.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환. AlloyDB Express(PostgreSQL 18, scale-to-zero·첫 12개월 월 무료 티어) Preview (2026.11) |
 | OCI | Autonomous Database | **네이티브** | Oracle DB 기반. 자동 튜닝/패치/스케일링 |
 | OCI | MySQL HeatWave | 관리형 | MySQL 호환. OLTP + OLAP 통합 처리 |
 

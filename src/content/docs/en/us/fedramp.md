@@ -38,7 +38,7 @@ FedRAMP is transitioning from its traditional three-tier Low/Moderate/High frame
 - **Certification Class framework**: A four-tier Class A/B/C/D Certification Class framework was introduced based on NTC-0004 (a policy document) published on February 25, 2026. Importantly, a Class is not a substitute for a security level — it is **a classification that defines the scope of assessment and authorization** (the materials to be submitted, how evidence is shared, and how the review is conducted). FedRAMP's official documentation states that "the baseline defines the scope of assessment and authorization, not the overall quality or security level of the cloud service." Existing Rev5 Moderate-level systems (handling non-public federal data such as CUI) are, in practice, guided to transition to the Class C path.
 - **2026 Consolidated Rules (CR26)**: A consolidated rule finalized and effective in late June 2026 that requires authorization packages to be submitted primarily in machine-readable format, phasing out the legacy Word/Excel template-based packages. CSPs must use automation to keep their authorization packages continuously up to date whenever changes occur.
 - **Current operational status (as of September 2026)**: This transitional period continues: the Class A pipeline opened in early August, and Classes B/C opened at the end of August (August 31), beginning to accept new 20x authorizations. Per official fedramp.gov statistics, of roughly 529 total authorized services, approximately 28 have been authorized under the new FedRAMP 20x framework (figures vary with the official portal's tally date), while the large majority still operate under the existing Rev5 (Low/Moderate/High) framework.
-- **Class D (High-equivalent) under development**: Class D, corresponding to the high-risk tier, is still under development, with a pilot planned for Q1–Q2 2027.
+- **Class D (High-equivalent) under development**: Class D, corresponding to the high-risk tier, is still under development, with a pilot planned for Q1–Q2 2027. As an example of a vendor plan targeting the Class D path, Oracle has announced plans to obtain FedRAMP Class D (formerly FedRAMP High) certification for Oracle AI Database@AWS, Oracle AI Database@Azure, and Oracle AI Database@Google Cloud; as of the October 27, 2026 announcement, certification has not been obtained and no timeline is confirmed.
 - **Rev5 sunset timeline**: The existing Rev5 framework will continue accepting new authorizations through June 11, 2027, after which a transition path for services holding existing Rev5 authorizations is expected to be established in the second half of 2027.
 
 :::note
@@ -54,7 +54,7 @@ Workloads that need to meet FedRAMP High and DoD requirements often use governme
 | **AWS GovCloud (US)** | Supports FedRAMP High, DoD SRG IL2/4/5, ITAR/EAR, and CJIS. Physically located within the United States; operational access limited to US citizens. Account owners must be a US Person |
 | **Azure Government** | Physically and logically isolated from commercial Azure, operated by vetted US personnel. Supports FedRAMP High, DoD IL4/5, CJIS, and ITAR |
 | **Google Assured Workloads** | Applies software-defined controls (data residency, encryption key management, etc.) on top of standard GCP regions rather than separate physical infrastructure. IL5 and above are provided a dedicated environment |
-| **OCI Government Cloud** | A government-only region targeted at workloads dependent on Oracle databases and enterprise applications |
+| **OCI Government Cloud** | A government-only region targeted at workloads dependent on Oracle databases and enterprise applications. Separately, Oracle plans to obtain FedRAMP Class D (formerly High) certification for Oracle AI Database@AWS/@Azure/@Google Cloud; certification has not been obtained and no timeline is confirmed |
 
 ## CMMC 2.0 and DoD SRG Impact Levels
 
@@ -95,3 +95,4 @@ IL1 and IL3 do not exist as separate levels (IL1 is unnecessary; IL3 has been me
 - [Google Cloud Assured Workloads overview](https://cloud.google.com/assured-workloads/docs/overview)
 - [DoD Cloud Computing SRG (public.cyber.mil)](https://public.cyber.mil/dccs/)
 - [CMMC official information (DoD CIO)](https://dodcio.defense.gov/cmmc/)
+- [Oracle — Plans to expand Multicloud AI Database services with FedRAMP Class D certification (October 2026)](https://www.oracle.com/news/announcement/ai-world-oracle-plans-to-expand-multicloud-ai-database-services-to-us-government-and-public-sector-workloads-2026-10-27/)

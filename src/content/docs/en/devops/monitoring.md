@@ -117,7 +117,7 @@ For SLI/SLO/SLA concepts, error budget operations, and a comparison of vendor SL
 
 ## Key Differences
 
-**AWS CloudWatch** — AWS service metrics are collected automatically, and alert → SNS → Lambda integration lets you build an auto-remediation pipeline. However, log query capability (Logs Insights) is more limited than competitors.
+**AWS CloudWatch** — AWS service metrics are collected automatically, and alert → SNS → Lambda integration lets you build an auto-remediation pipeline. However, log query capability (Logs Insights) is more limited than competitors. Amazon CloudWatch Omni became generally available on September 23, 2026, and added support for collecting Azure resource logs, Azure Monitor platform metrics, and Application Insights traces on November 21. CloudWatch Observations entered preview on November 29 and requires CloudWatch Omni to be enabled.
 
 **Azure Monitor** — Application Insights provides application performance monitoring (APM) out of the box. KQL enables powerful log analysis, and Workbooks let you build interactive reports.
 

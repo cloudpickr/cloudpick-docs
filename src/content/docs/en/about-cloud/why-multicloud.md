@@ -86,7 +86,7 @@ Using dedicated connections (Direct Connect, ExpressRoute, etc.) lowers the egre
 ### Fragmented observability
 
 - Each vendor's monitoring tools (CloudWatch, Azure Monitor, Cloud Monitoring) are separate
-- Adopting a third-party tool such as Datadog or Grafana Cloud becomes essentially required for unified observability
+- Unified observability options include third-party tools such as Datadog and Grafana Cloud and vendor-native options such as Amazon CloudWatch Omni for AWS and Azure telemetry
 - Distributed tracing becomes more complex when it crosses cloud boundaries
 
 ### Expanded security perimeter

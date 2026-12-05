@@ -86,7 +86,7 @@ ISO/IEC 22123-1은 멀티클라우드를 *"둘 이상의 클라우드 서비스 
 ### 관찰가능성(Observability) 분산
 
 - 각 벤더의 모니터링 도구(CloudWatch, Azure Monitor, Cloud Monitoring)가 분리됨
-- 통합 관찰을 위해 Datadog, Grafana Cloud 등 3rd party 도구 도입이 사실상 필수
+- 통합 관측에는 Datadog, Grafana Cloud 같은 서드파티 도구와 AWS·Azure 관측성 데이터를 통합하는 Amazon CloudWatch Omni 같은 벤더 네이티브 옵션을 검토할 수 있음
 - 분산 추적(Distributed Tracing)이 클라우드 경계를 넘을 때 복잡해짐
 
 ### 보안 경계 확장

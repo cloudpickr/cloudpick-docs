@@ -44,11 +44,11 @@ Running large aggregation queries against an operational DB causes:
 
 BigQuery Storage API `v1beta1` shuts down on August 31, 2027. Migrate clients using it to `v1`. Since November 20, 2026, access has been limited to projects with recorded usage from March 1 through August 31, 2026. [Official reference](https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026)
 
-**Redshift (AWS)** — Offers both cluster-based and Serverless options. Data in S3 can be queried directly via Redshift Spectrum, making integration with a data lake straightforward. AI-driven scaling is now the default for new Serverless workgroups (Apr 2026). Three-year Serverless Reservations are available for cost savings. Snapshot restores now automatically preserve zero-ETL and S3 event integrations (Jul 2026).
+**Redshift (AWS)** — Offers both cluster-based and Serverless options. Data in S3 can be queried directly via Redshift Spectrum, making integration with a data lake straightforward. AI-driven scaling is now the default for new Serverless workgroups (Apr 2026). Three-year Serverless Reservations are available for cost savings. Snapshot restores now automatically preserve zero-ETL and S3 event integrations (Jul 2026). [Serverless express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/) is generally available in commercial Regions that support Redshift Serverless, with no charges while the endpoint is idle (Dec 2026). Redshift now supports [multi-statement transactions, automatic write-conflict resolution, and time travel](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/) for Apache Iceberg tables (Nov 2026).
 
-**Synapse (Azure)** — Provides SQL analytics, Apache Spark, and Data Explorer on a single platform. The serverless SQL pool can query a data lake directly, and it integrates natively with Power BI. Integration into Microsoft Fabric is ongoing; Fabric continues to add features including enhanced VS Code integration, improved notebook resiliency, expanded ML and governance capabilities, and new real-time data processing features.
+**Synapse (Azure)** — Provides SQL analytics, Apache Spark, and Data Explorer on a single platform. The serverless SQL pool can query a data lake directly, and it integrates natively with Power BI. Integration into Microsoft Fabric is ongoing; Fabric continues to add features including enhanced VS Code integration, improved notebook resiliency, expanded ML and governance capabilities, and new real-time data processing features. [Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498), serverless PostgreSQL in Microsoft Fabric, is in public preview. [Fabric apps](https://news.microsoft.com/events/ignite/2026/book-of-news) is generally available for building apps with governed data, and its [Microsoft Copilot app creation integration](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/) is in Frontier public preview (Nov 2026).
 
-**Autonomous DW (OCI)** — Based on Oracle Database, it offers auto-tuning and auto-scaling. Highly compatible with existing Oracle workloads.
+**Autonomous DW (OCI)** — Based on Oracle Database, it offers auto-tuning and auto-scaling. Highly compatible with existing Oracle workloads. Oracle announced plans to offer [Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/) as a first-party service on OCI (Oct 2026).
 
 ## Data lake vs. data warehouse vs. lakehouse
 
@@ -62,7 +62,7 @@ Lakehouse approach by vendor:
 
 | Vendor | Lakehouse approach |
 | --- | --- |
-| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg support) |
+| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg support). Redshift Iceberg transactions and time travel are generally available. [Athena powered by DuckDB](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/) is in preview as a workgroup option (Dec 2026). DuckDB support for EMR and Redshift is [planned](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/). Glue Data Catalog discovery of datasets in Snowflake Horizon Catalog and Databricks Unity Catalog is generally available. |
 | Azure | ADLS Gen2 + Synapse + Delta Lake (unified via Microsoft Fabric) |
 | Google Cloud | GCS + BigQuery (external table integration via BigLake) |
 | OCI | Object Storage + Autonomous DW + OCI Data Flow (Spark) |

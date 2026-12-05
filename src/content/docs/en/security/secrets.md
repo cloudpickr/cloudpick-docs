@@ -35,7 +35,7 @@ Services that manage the keys used to encrypt secrets.
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | KMS (Key Management Service) | Vendor-managed keys / customer-managed keys (CMK) / BYOK |
-| Azure | Key Vault (Keys) | HSM support. Dedicated HSM via Managed HSM |
+| Azure | Key Vault (Keys) | HSM support (supports HSM-backed AES symmetric keys `oct-HSM` in Premium). Dedicated HSM via Managed HSM |
 | Google Cloud | Cloud KMS | Supports HSM and external key management (EKM) |
 | OCI | OCI Vault (Keys) | Software keys / HSM keys. BYOK support |
 
@@ -52,7 +52,7 @@ Services that manage the keys used to encrypt secrets.
 
 **AWS** — offers two options: Secrets Manager and Parameter Store. Use Secrets Manager when automatic rotation is needed, and Parameter Store (free) for simple configuration value storage. Since 2025–2026, the Managed External Secrets feature provides standardized management and automated rotation for third-party credentials (Salesforce, MongoDB Atlas, Confluent Cloud, Jenkins, etc.).
 
-**Azure** — manages secrets, encryption keys, and certificates all through a single Key Vault. Management is simpler since the services aren't split apart.
+**Azure** — manages secrets, encryption keys, and certificates all through a single Key Vault. Management is simpler since the services aren't split apart. Key Vault Premium supports HSM-protected AES symmetric keys (`oct-HSM`, 128-, 192-, and 256-bit), and symmetric keys in vaults are HSM-backed only and require a Premium vault.
 
 **Google Cloud** — Secret Manager provides version management by default, letting you track secret change history and roll back to a previous version. It also natively supports rotation schedules — set the rotation frequency, and Secret Manager sends Pub/Sub notifications that trigger Cloud Functions to perform the actual rotation.
 

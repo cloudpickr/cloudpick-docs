@@ -44,11 +44,11 @@ description: "데이터 웨어하우스, 데이터 레이크하우스, 분석 �
 
 BigQuery Storage API `v1beta1`은 2027년 8월 31일 종료됩니다. 사용 중인 클라이언트는 `v1`으로 전환하세요. 2026년 11월 20일부터는 2026년 3월 1일에서 8월 31일 사이에 사용 기록이 있는 프로젝트만 이 버전에 접근할 수 있습니다. [공식 문서](https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026)
 
-**Redshift (AWS)** — 클러스터 기반과 Serverless 옵션을 모두 제공합니다. S3의 데이터를 Redshift Spectrum으로 직접 쿼리할 수 있어 데이터 레이크와 통합이 용이합니다. Serverless에서 AI 기반 자동 스케일링이 신규 워크그룹의 기본값으로 적용됩니다(2026.04). 3년 예약(Serverless Reservations)으로 비용을 추가 절감할 수 있습니다. 스냅샷 복원 시 zero-ETL/S3 이벤트 통합이 자동 보존됩니다(2026.07).
+**Redshift (AWS)** — 클러스터 기반과 Serverless 옵션을 모두 제공합니다. S3의 데이터를 Redshift Spectrum으로 직접 쿼리할 수 있어 데이터 레이크와 통합이 용이합니다. Serverless에서 AI 기반 자동 스케일링이 신규 워크그룹의 기본값으로 적용됩니다(2026.04). 3년 예약(Serverless Reservations)으로 비용을 추가 절감할 수 있습니다. 스냅샷 복원 시 zero-ETL/S3 이벤트 통합이 자동 보존됩니다(2026.07). [Serverless express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/)은 Redshift Serverless를 지원하는 상용 리전에서 정식 제공되며, 엔드포인트 유휴 시간에는 요금이 부과되지 않습니다(2026.12). Redshift는 Apache Iceberg 테이블의 [다중 문장 트랜잭션, 자동 쓰기 충돌 해결, 타임 트래블](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/)을 정식 지원합니다(2026.11).
 
-**Synapse (Azure)** — SQL 분석, Apache Spark, Data Explorer를 하나의 플랫폼에서 제공합니다. 서버리스 SQL 풀로 데이터 레이크를 직접 쿼리할 수 있으며, Power BI와 네이티브 통합됩니다. Microsoft Fabric으로의 통합이 진행 중이며, Fabric은 VS Code 통합 강화, 노트북 복원력 개선, ML·거버넌스 기능 확장, 실시간 데이터 처리 등 지속적으로 기능을 추가하고 있습니다(Fabric April 2026 Feature Summary 등).
+**Synapse (Azure)** — SQL 분석, Apache Spark, Data Explorer를 하나의 플랫폼에서 제공합니다. 서버리스 SQL 풀로 데이터 레이크를 직접 쿼리할 수 있으며, Power BI와 네이티브 통합됩니다. Microsoft Fabric으로의 통합이 진행 중이며, Fabric은 VS Code 통합 강화, 노트북 복원력 개선, ML·거버넌스 기능 확장, 실시간 데이터 처리 등 지속적으로 기능을 추가하고 있습니다(Fabric April 2026 Feature Summary 등). Microsoft Fabric의 서버리스 PostgreSQL인 [Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498)는 공개 프리뷰입니다. [Fabric apps](https://news.microsoft.com/events/ignite/2026/book-of-news)는 거버넌스가 적용된 데이터로 앱을 구성하는 기능을 정식 제공하며, [Microsoft Copilot을 통한 앱 제작 통합](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/)은 Frontier 공개 프리뷰입니다(2026.11).
 
-**Autonomous DW (OCI)** — Oracle Database 기반으로 자동 튜닝, 자동 스케일링을 제공합니다. 기존 Oracle 워크로드와 호환성이 높습니다.
+**Autonomous DW (OCI)** — Oracle Database 기반으로 자동 튜닝, 자동 스케일링을 제공합니다. 기존 Oracle 워크로드와 호환성이 높습니다. Oracle은 [Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/)를 OCI의 퍼스트파티 서비스로 제공할 예정이라고 발표했습니다(2026.10).
 
 ## 데이터 레이크 vs 데이터 웨어하우스 vs 레이크하우스
 
@@ -62,7 +62,7 @@ BigQuery Storage API `v1beta1`은 2027년 8월 31일 종료됩니다. 사용 중
 
 | 벤더 | 레이크하우스 접근 |
 | --- | --- |
-| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg 지원) |
+| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg 지원). Redshift의 Iceberg 트랜잭션과 타임 트래블은 정식 제공됩니다. [DuckDB 기반 Athena](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)는 워크그룹에서 선택할 수 있는 프리뷰입니다(2026.12). EMR·Redshift에 DuckDB를 도입하는 것은 [계획 단계](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)입니다. Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog의 데이터셋 탐색을 정식 지원합니다. |
 | Azure | ADLS Gen2 + Synapse + Delta Lake (Microsoft Fabric으로 통합) |
 | Google Cloud | GCS + BigQuery (BigLake로 외부 테이블 통합) |
 | OCI | Object Storage + Autonomous DW + OCI Data Flow (Spark) |

@@ -29,7 +29,7 @@ Traditional LLMs follow a **single prompt → single response** pattern. AI agen
 | --- | --- | --- | --- |
 | **Desktop Agent** (work) | All employees | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | Local file/app access, Computer Use, MCP connectors |
 | **Coding Agent** (dev) | Engineering | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | Terminal/IDE/Git, code gen/edit/test/PR |
-| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS DevOps/Security/FinOps Agent, Security Copilot, Google SecOps Agents | Hours-to-days autonomous execution, no constant human supervision |
+| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | Hours-to-days autonomous execution, no constant human supervision |
 
 ### Desktop Agents — Why They Emerged
 
@@ -53,8 +53,8 @@ Enterprise Desktop Agent satisfaction depends more on **IT's data source connect
 | Domain | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
 | Security | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (some GA, newer ones in Preview) |
-| DevOps/SRE | DevOps Agent (GA) | Azure Copilot | — |
-| FinOps | FinOps Agent (Preview) | Azure Copilot Cost Optimization | — |
+| DevOps/SRE | AWS Ops Agent (GA, formerly AWS DevOps Agent), [network connectivity troubleshooting](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (Preview), [code change risk analysis GA (no additional cost through 2027-02-02)](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/), [constellations](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) (cross-team incident investigation coordination) | Azure Copilot | — |
+| FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot Cost Optimization | — |
 | Coding | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
 ### The shift to always-on proactive agents
@@ -128,10 +128,10 @@ Already supported by AgentCore Gateway and Claude products.
 
 | Vendor | Platform | Strengths |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, Agent 365 governance |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP. [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (GA on 2026-08-18), [e-commerce checkout added on 2026-11-29](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/). [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview, external tool integration for Harness), [agent and fleet cost visibility](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview). [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, charges apply only to model and AWS resource usage). |
+| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
+| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime. [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Gateway (Preview, Rapid channel). |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). |
 
 ### Agent registry and gateway
 
@@ -189,7 +189,7 @@ The harness runs locally or on any cloud.
 | [Codex](https://openai.com/codex/) | OpenAI | Parallel agents, Computer Use |
 | [Grok Build](https://x.ai/news/grok-build-cli) | xAI | 8 parallel sub-agents, Git worktree isolation |
 | [GitHub Copilot](https://github.com/features/copilot) | Microsoft | Agent Mode, Agent Merge, Cloud Sessions |
-| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents |
+| [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents, [`/swarm`](https://antigravity.google/docs/swarm/) (Preview, multiple agents divide the work from a single prompt) |
 | [OpenCode](https://opencode.ai/) | Anomaly | Open-source, model-agnostic |
 
 :::note

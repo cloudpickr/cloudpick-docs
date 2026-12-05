@@ -44,11 +44,11 @@ description: "データウェアハウス、データレイクハウス、分析
 
 BigQuery Storage API `v1beta1` は2027年8月31日に終了します。利用中のクライアントは `v1` に移行してください。 2026年11月20日以降、このバージョンにアクセスできるのは、2026年3月1日から8月31日までに利用実績のあるプロジェクトに限られます。 [公式文書](https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026)
 
-**Redshift(AWS)** — クラスタベースとServerlessオプションの両方を提供します。S3のデータをRedshift Spectrumで直接クエリでき、データレイクとの統合が容易です。ServerlessではAI駆動の自動スケーリングが新規ワークグループのデフォルトとなりました（2026.04）。3年予約（Serverless Reservations）でコスト削減が可能です。スナップショット復元時にzero-ETL/S3イベント統合が自動保持されます（2026.07）。
+**Redshift(AWS)** — クラスタベースとServerlessオプションの両方を提供します。S3のデータをRedshift Spectrumで直接クエリでき、データレイクとの統合が容易です。ServerlessではAI駆動の自動スケーリングが新規ワークグループのデフォルトとなりました（2026.04）。3年予約（Serverless Reservations）でコスト削減が可能です。スナップショット復元時にzero-ETL/S3イベント統合が自動保持されます（2026.07）。 [Serverless express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/)はRedshift Serverlessに対応する商用リージョンで一般提供され、エンドポイントのアイドル時は課金されません（2026年12月）。RedshiftはApache Icebergテーブルの[複数ステートメントトランザクション、書き込み競合の自動解決、タイムトラベル](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/)を一般提供しています（2026年11月）。
 
-**Synapse(Azure)** — SQL分析、Apache Spark、Data Explorerを1つのプラットフォームで提供します。サーバーレスSQLプールでデータレイクを直接クエリでき、Power BIとネイティブ統合されます。Microsoft Fabricへの統合が進行中で、VS Code統合の強化、ノートブックの復元力向上、ML・ガバナンス機能拡張、リアルタイムデータ処理など継続的に機能追加されています。
+**Synapse(Azure)** — SQL分析、Apache Spark、Data Explorerを1つのプラットフォームで提供します。サーバーレスSQLプールでデータレイクを直接クエリでき、Power BIとネイティブ統合されます。Microsoft Fabricへの統合が進行中で、VS Code統合の強化、ノートブックの復元力向上、ML・ガバナンス機能拡張、リアルタイムデータ処理など継続的に機能追加されています。 Microsoft Fabric内のサーバーレスPostgreSQLである[Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498)はパブリックプレビューです。[Fabric apps](https://news.microsoft.com/events/ignite/2026/book-of-news)はガバナンスが適用されたデータによるアプリ構築機能を一般提供しています。[Microsoft Copilotによるアプリ作成の統合](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/)はFrontierパブリックプレビューです（2026年11月）。
 
-**Autonomous DW(OCI)** — Oracle Databaseベースで自動チューニング、自動スケーリングを提供します。既存のOracleワークロードとの互換性が高いです。
+**Autonomous DW(OCI)** — Oracle Databaseベースで自動チューニング、自動スケーリングを提供します。既存のOracleワークロードとの互換性が高いです。 Oracleは[Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/)をOCIのファーストパーティサービスとして提供する予定であると発表しました（2026年10月）。
 
 ## データレイク vs データウェアハウス vs レイクハウス
 
@@ -62,7 +62,7 @@ BigQuery Storage API `v1beta1` は2027年8月31日に終了します。利用中
 
 | ベンダー | レイクハウスアプローチ |
 | --- | --- |
-| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena(Apache Icebergサポート) |
+| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena(Apache Icebergサポート)。RedshiftのIcebergトランザクションとタイムトラベルは一般提供されています。[DuckDBを利用するAthena](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)はワークグループで選べるプレビューです（2026年12月）。EMRとRedshiftへのDuckDB導入は[計画段階](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)です。Glue Data CatalogはSnowflake Horizon CatalogとDatabricks Unity Catalogのデータセットの検出を一般提供しています。 |
 | Azure | ADLS Gen2 + Synapse + Delta Lake(Microsoft Fabricに統合) |
 | Google Cloud | GCS + BigQuery(BigLakeで外部テーブル統合) |
 | OCI | Object Storage + Autonomous DW + OCI Data Flow(Spark) |

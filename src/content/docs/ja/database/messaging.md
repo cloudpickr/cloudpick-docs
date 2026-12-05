@@ -55,6 +55,10 @@ description: "メッセージキューとイベントストリーミングの概
 | **イベントルーティング** | [EventBridge](https://docs.aws.amazon.com/eventbridge/) | [Event Grid](https://learn.microsoft.com/azure/event-grid/) | [Eventarc](https://cloud.google.com/eventarc/docs) | [OCI Events](https://docs.oracle.com/en-us/iaas/Content/Events/home.htm) |
 | **ストリーミング(Kafka互換)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/)(Kafkaプロトコル互換) | [Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm)(Kafka互換) |
 
+:::note
+Azure Service Bus Premiumティアは、パーティション分割（partitioned）名前空間でもメタデータとメッセージを複製する[Geo-Replication](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication)を正式サポートしています（GA、2026.11；現時点ではセカンダリリージョン1か所に対応）。
+:::
+
 ## いつ何を選ぶか
 
 | 要件 | 推奨 |

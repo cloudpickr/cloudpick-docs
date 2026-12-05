@@ -86,7 +86,7 @@ M&A時に被買収企業が異なるベンダーを使用している場合、�
 ### 可観測性(Observability)の分散
 
 - 各ベンダーのモニタリングツール(CloudWatch、Azure Monitor、Cloud Monitoring)が分離される
-- 統合観測のためにDatadog、Grafana Cloudなどのサードパーティツールの導入が事実上必須
+- 統合可観測性には、DatadogやGrafana Cloudなどのサードパーティツールに加え、AWSとAzureのテレメトリを統合するAmazon CloudWatch Omniなどのベンダーネイティブの選択肢もある
 - 分散トレーシング(Distributed Tracing)がクラウド境界をまたぐ際に複雑化する
 
 ### セキュリティ境界の拡張

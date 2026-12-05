@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31210",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1·2: devops/monitoring.md, devops/observability.md, about-cloud/why-multicloud.md, about-cloud/decision-framework.md, governance/landing-zone.md의 ko/en/ja 문서에서 AWS 관측성·워크로드 배치와 Azure 거버넌스 일부를 현행화했다.",
+    "검토 범위는 해당 기능과 상태로 한정했으며 기존 문서 기준 마커를 유지했다.",
+    "Azure 수집은 11월 21일 발표의 지원 범위로 기재했다. 12월 1일 Omni 에이전트 업데이트는 별도 발표이므로 반영을 보류했다. Azure Service Groups 전체의 GA 표기는 보류하고 최신 발표의 그룹 생성·계층·멤버십 관리에 한정했다. Azure 거버넌스 기능을 공통 11월 17일 출시로 묶지 않았다."
+  ],
+  "target_path": "src/content/docs/ko/devops/monitoring.md",
+  "changed_paths": [
+    "src/content/docs/ko/devops/monitoring.md",
+    "src/content/docs/ko/devops/observability.md",
+    "src/content/docs/ko/about-cloud/why-multicloud.md",
+    "src/content/docs/ko/about-cloud/decision-framework.md",
+    "src/content/docs/ko/governance/landing-zone.md",
+    "src/content/docs/en/devops/monitoring.md",
+    "src/content/docs/en/devops/observability.md",
+    "src/content/docs/en/about-cloud/why-multicloud.md",
+    "src/content/docs/en/about-cloud/decision-framework.md",
+    "src/content/docs/en/governance/landing-zone.md",
+    "src/content/docs/ja/devops/monitoring.md",
+    "src/content/docs/ja/devops/observability.md",
+    "src/content/docs/ja/about-cloud/why-multicloud.md",
+    "src/content/docs/ja/about-cloud/decision-framework.md",
+    "src/content/docs/ja/governance/landing-zone.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "codex",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Amazon CloudWatch Omni는 2026년 9월 23일 정식 출시됐다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-cloudwatch-omni-ai/",
+      "quote": "AWS announces the general availability of Amazon CloudWatch Omni",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "2026년 11월 21일 발표된 CloudWatch Omni의 Azure 수집은 Azure 리소스 로그, Azure Monitor 플랫폼 메트릭, Application Insights 트레이스를 지원하며 AWS 관측성 데이터와 함께 볼 수 있다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/",
+      "quote": "Azure resource logs, Azure Monitor platform metrics, virtual network (VNet) flow logs, and traces from Application Insights",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "CloudWatch Observations는 2026년 11월 29일 발표된 프리뷰 기능으로, CloudWatch Omni 활성화가 필요하다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/",
+      "quote": "Observations in Amazon CloudWatch for proactive incident detection (Preview)",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Observations를 사용하려면 CloudWatch Omni를 활성화한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/",
+      "quote": "To get started, enable CloudWatch Omni.",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS는 2026년 11월 29일 클라우드 벤더별 워크로드 배치 후보를 평가하는 오픈소스 도구 Multicloud Placement Advisor를 공개했다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/",
+      "quote": "deciding where each workload belongs across their cloud service providers",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Multicloud Placement Advisor는 Apache 2.0 라이선스로 제공된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/",
+      "quote": "under an Apache 2.0 license.",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Service Groups는 기존 계층을 유지하면서 리소스를 논리적으로 그룹화하며, 그룹 생성과 계층·멤버십 관리는 GA다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751",
+      "quote": "The ability to create and manage your Service Groups, its hierarchy and memberships are now generally available (GA)!",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Baseline Security Mode는 공개 프리뷰이며 초기 대상은 Azure Storage와 Azure Key Vault다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/AzureGovernanceandManagementBlog/introducing-azure-baseline-security-mode-a-simpler-path-to-secure-by-default-azu/4573056",
+      "quote": "your organization begins with Microsoft-curated controls for Azure Storage and Azure Key Vault resources",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Policy Enrollments는 공개 프리뷰이며 Enroll 모드로 구성된 정책 할당에 적용된다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/enrollment-structure",
+      "quote": "for a policy assignment that's configured with Enroll enforcement mode",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Policy IP 필터링은 공개 프리뷰이며 요청의 IP 주소 또는 CIDR 범위를 기준으로 동작한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule",
+      "quote": "IP filtering policy rule examples (preview)",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Policy Custom Policy Versioning은 공개 프리뷰이며 사용자 지정 정책 정의와 이니셔티브에 적용된다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/public-preview-annoucement-azure-policy-custom-policy-versioning/4556461",
+      "quote": "Custom policy versioning is now in public preview. Custom definitions and custom initiatives can store and reference multiple versions under a single definition ID",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Resource Manager MCP 서버를 통한 요청에도 Azure Policy가 적용된다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-resource-manager-mcp-overview",
+      "quote": "policy evaluation on those ARM calls enforce the effective security boundary.",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Resource Manager MCP 서버는 공개 프리뷰다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751",
+      "quote": "Expanding the public preview!",
+      "checked_at": "2026-12-04T20:45:25Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

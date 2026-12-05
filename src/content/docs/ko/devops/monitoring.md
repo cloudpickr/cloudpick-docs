@@ -117,7 +117,7 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 
 ## 핵심 차이점
 
-**AWS CloudWatch** — AWS 서비스 메트릭이 자동으로 수집되며, 알림 → SNS → Lambda 연동으로 자동 복구 파이프라인을 구성할 수 있습니다. 다만 로그 쿼리(Logs Insights)는 타사 대비 기능이 제한적입니다.
+**AWS CloudWatch** — AWS 서비스 메트릭이 자동으로 수집되며, 알림 → SNS → Lambda 연동으로 자동 복구 파이프라인을 구성할 수 있습니다. 다만 로그 쿼리(Logs Insights)는 타사 대비 기능이 제한적입니다. 2026년 9월 23일 정식 출시된 Amazon CloudWatch Omni는 11월 21일부터 Azure 리소스 로그, Azure Monitor 플랫폼 메트릭, Application Insights 트레이스 수집을 지원합니다. CloudWatch Observations는 11월 29일 공개된 프리뷰 기능으로, 사용하려면 CloudWatch Omni를 활성화해야 합니다.
 
 **Azure Monitor** — Application Insights가 애플리케이션 성능 모니터링(APM)을 기본 제공합니다. KQL로 강력한 로그 분석이 가능하며, Workbooks로 인터랙티브 리포트를 만들 수 있습니다.
 

@@ -86,7 +86,7 @@ CIDR 설계는 나중에 바꾸기 가장 어려운 아키텍처 결정입니다
 | **인스턴스** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | 인바운드/아웃바운드 규칙 |
 | **서브넷** | Network ACL | NSG (서브넷 연결) | — | Security Lists | 서브넷 경계 필터링 |
 | **VPC (L7)** | Network Firewall | Azure Firewall | Cloud Firewall | OCI Network Firewall | IDS/IPS, 도메인 필터링 |
-| **DDoS** | Shield | DDoS Protection | Cloud Armor | OCI WAF | L3/L4 자동 완화 |
+| **DDoS** | Shield | DDoS Protection. Custom Policy(GA)로 지원되는 공용 IP 엔드포인트의 프로토콜별 탐지 임계값을 고정할 수 있습니다. | Cloud Armor | OCI WAF | L3/L4 자동 완화 |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | L7 공격 차단 |
 
 ### 원격 접근

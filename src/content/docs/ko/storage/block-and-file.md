@@ -65,8 +65,8 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 | 벤더 | 기본 동작 | AZ 장애 대응 옵션 |
 | --- | --- | --- |
-| AWS | EBS는 단일 AZ에 종속 | 스냅샷으로 다른 AZ에 복원 |
-| Azure | Managed Disk는 단일 Zone에 종속 | ZRS(Zone-Redundant Storage) 옵션으로 3개 AZ에 동기 복제 |
+| AWS | EBS는 기본적으로 단일 AZ에 종속 | 스냅샷으로 다른 AZ에 복원. Multi-AZ Volumes(gp3/io2, 2개 AZ 동기 복제)로 AZ 장애에도 볼륨 유지 가능 |
+| Azure | Managed Disk는 단일 Zone에 종속 | ZRS(Zone-Redundant Storage) 옵션으로 3개 AZ에 동기 복제. 디스크 스냅샷 불변 정책(Public Preview, 삭제 방지 최대 90일) |
 | Google Cloud | Persistent Disk는 단일 Zone에 종속 | Regional Persistent Disk로 2개 Zone에 동기 복제 |
 | OCI | Block Volume은 단일 AD에 종속 | Block Volume 복제(Cross-AD)로 다른 AD에 비동기 복제(다중 AD 상용 리전) |
 
@@ -78,6 +78,7 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 - **스냅샷 = 백업 + 복제** — 스냅샷을 다른 AZ나 리전에 복사하여 DR용으로 활용할 수 있습니다.
 - **머신 이미지** — OS + 디스크 전체를 이미지로 저장하여 동일한 서버를 빠르게 복제할 수 있습니다 (AWS AMI, Azure VM Image, Google Cloud Machine Image).
 - **성능 변경** — AWS gp3와 Google Cloud Hyperdisk는 볼륨을 분리하지 않고도 IOPS/처리량을 동적으로 변경할 수 있습니다.
+- **EBS Adaptive Volumes·TRIM** — Adaptive Volumes(gp3a/io2a)는 프로비저닝 크기가 아니라 실제 사용 저장량으로 과금하며, TRIM은 모든 EBS 볼륨 유형에서 지원합니다(Adaptive는 기본 활성, 그 외는 옵트인).
 
 ## 파일 스토리지
 
@@ -101,9 +102,9 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ## 핵심 차이점
 
-**AWS** — EBS 볼륨 타입이 가장 세분화되어 있고, FSx로 Windows/Lustre/NetApp/OpenZFS 4종의 파일 시스템을 관리형으로 제공합니다. EFS는 서버리스로 용량 관리가 불필요합니다.
+**AWS** — EBS 볼륨 타입이 가장 세분화되어 있고, Multi-AZ Volumes와 Adaptive Volumes(사용량 기반 과금)를 제공합니다. FSx로 Windows/Lustre/NetApp/OpenZFS 4종의 파일 시스템을 관리형으로 제공합니다. EFS는 서버리스로 용량 관리가 불필요합니다.
 
-**Azure** — Azure Files가 SMB와 NFS를 모두 지원하여 Windows/Linux 혼합 환경에 유리합니다. File Sync로 온프레미스 파일 서버를 클라우드와 동기화할 수 있습니다.
+**Azure** — Azure Files가 SMB와 NFS를 모두 지원하여 Windows/Linux 혼합 환경에 유리합니다. File Sync로 온프레미스 파일 서버를 클라우드와 동기화할 수 있습니다. Managed Disk 스냅샷에는 삭제 방지를 위한 불변 정책(Public Preview, 최대 90일)을 적용할 수 있습니다.
 
 **Google Cloud** — Hyperdisk로 블록 스토리지 성능을 프로비저닝 후에도 동적으로 조절할 수 있습니다. Filestore는 Enterprise 티어에서 리전 간 복제를 지원합니다.
 
@@ -115,7 +116,7 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 | --- | --- |
 | 고성능 DB용 저지연 블록 스토리지가 필요할 때 | AWS EBS io2 Block Express 또는 Azure Ultra Disk |
 | 블록 스토리지 IOPS를 운영 중 동적으로 변경하고 싶을 때 | AWS EBS gp3 또는 Google Cloud Hyperdisk |
-| AZ 장애에도 블록 디스크가 유지되어야 할 때 | Azure ZRS Disk 또는 Google Cloud Regional Persistent Disk |
+| AZ 장애에도 블록 디스크가 유지되어야 할 때 | AWS EBS Multi-AZ Volumes(gp3/io2), Azure ZRS Disk 또는 Google Cloud Regional Persistent Disk |
 | 여러 서버가 동시에 파일을 공유해야 할 때 (NFS) | AWS EFS 또는 Google Cloud Filestore |
 | Windows SMB + Linux NFS 혼합 환경일 때 | Azure Files |
 | 온프레미스 파일 서버를 클라우드와 동기화할 때 | Azure File Sync |

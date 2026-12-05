@@ -143,6 +143,7 @@ AWS CloudWatch、Azure Monitor、Google Cloud Monitoringを個別に確認する
 | --- | --- | --- |
 | **OpenTelemetry標準化** | ベンダー中立の計測 → 単一バックエンドで収集 | OTel Collector + Grafana/Datadog |
 | **サードパーティ統合プラットフォーム** | すべてのベンダーのメトリクス/ログを1つのSaaSに統合 | Datadog, New Relic, Dynatrace, Splunk |
+| ベンダーネイティブ統合 | AWSとAzureのテレメトリを統合 | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
 | **オープンソーススタック** | 自前運用、ベンダーロックインなし | Prometheus + Grafana + Loki + Tempo |
 
 **統合モニタリング構成時の考慮事項:**

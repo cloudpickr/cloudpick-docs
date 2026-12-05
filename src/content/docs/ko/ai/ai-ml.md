@@ -40,12 +40,12 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 
 | 유형 | 입력 → 출력 | 대표 서비스 | 사용 사례 |
 | --- | --- | --- | --- |
-| **텍스트 (LLM)** | 텍스트 → 텍스트 | GPT-6 계열, Claude Opus 5.5, Gemini 3.x 계열 | 챗봇, 요약, 코드 생성 |
-| **이미지 생성** | 텍스트 → 이미지 | DALL-E, MAI-Image, Imagen, Titan Image | 마케팅, 디자인 |
+| **텍스트 (LLM)** | 텍스트 → 텍스트 | GPT-6 계열, Claude Opus 5.5, Gemini 4 계열 | 챗봇, 요약, 코드 생성 |
+| **이미지 생성** | 텍스트 → 이미지 | GPT Image 계열, MAI-Image, Gemini 이미지 모델(Nano Banana 계열) | 마케팅, 디자인 |
 | **음성 (TTS/STT)** | 텍스트 ↔ 음성 | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | 회의록, ARS, 접근성, 음성 에이전트 |
-| **비디오 생성** | 텍스트 → 비디오 | Nova Reel, Veo 3.1, Gemini Omni | 광고, 숏폼 |
+| **비디오 생성** | 텍스트 → 비디오 | Nova Reel, Veo 3.1, Gemini Omni 1.2 Flash | 광고, 숏폼 |
 | **비디오 이해** | 비디오 → 텍스트 | Bedrock(TwelveLabs Pegasus), Vertex AI(Gemini), Azure AI Content Understanding, OCI Generative AI(Video Understanding) | 영상 검색, 장면 분석, 자막·요약 |
-| **멀티모달** | 텍스트+이미지+음성 → 텍스트 | GPT-6 계열, Gemini 3.x 계열, Claude Opus 5.5 | 문서 이해, 이미지 분석 |
+| **멀티모달** | 텍스트+이미지(+음성 등은 모델별) → 텍스트 | GPT-6 계열, Gemini 4 계열, Claude Opus 5.5 | 문서 이해, 이미지 분석 |
 | **임베딩** | 텍스트/이미지 → 벡터 | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG, 유사도 검색 |
 
 :::note
@@ -76,16 +76,16 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 
 | 모델 제공사 | 주요 모델 | 1P (직접) | 3P (클라우드 제공) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6 계열(Astra 플래그십 / Sol 중급 / Luna 저비용), GPT-5.6, o-시리즈 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
-| **Anthropic** | Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 3.x 세대 (Pro/Flash — 세대·변형·Preview/GA는 [공식 문서](https://ai.google.dev/) 확인), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (네이티브) |
+| **OpenAI** | GPT-6 계열(Astra 플래그십 / Sol 중급 / Luna 저비용), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
+| **Google** | Gemini 4 세대(Carbon/Neon/Hydrogen)와 Gemini 3.x Flash 계열 (세대·변형·Preview/GA는 [공식 문서](https://ai.google.dev/) 확인), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (네이티브) |
 | **SpaceXAI (구 xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3 (오픈웨이트, 멀티모달) | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(임포트), 셀프호스팅 |
-| **Meta** | Llama 4 (오픈웨이트) | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (호스팅) |
-| **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic 등) + **Nova 2**(Lite는 GA, Pro는 Preview, Nova 2.5 Sonic은 음성 GA) | — (Bedrock 전용) | Bedrock |
+| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(오픈웨이트), 멀티모달 | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(임포트), 셀프호스팅 |
+| **Meta** | Llama 4 (오픈웨이트), Muse 계열 | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (호스팅) |
+| **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic 등) + **Nova 2**(Lite는 GA, Pro는 Preview, Nova 2.5 Sonic은 음성 GA), **Amazon Ergo-1.0**(오픈웨이트 MoE, 2026년 12월 GA) | — (Bedrock 전용) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry 전용) | Azure Foundry |
-| **Mistral** | Large, Small, Codestral | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
-| **Upstage** | Solar Pro 4/3, Solar Mini 4, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
+| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | 직접 계약 | Marketplace, 셀프호스팅 |
 
 :::note
@@ -93,7 +93,7 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 :::
 
 :::note
-**Anthropic 티어와 버전 번호** — Claude Fable 5.1은 Opus 5.5보다 상위(고난도) 티어입니다. 티어마다 개정 주기가 달라 상위 티어의 마이너 버전이 하위 티어보다 앞설 수 있으므로(예: Fable 5.1 > Opus 5.5), 숫자만으로 세대 신구를 판단하지 마세요.
+**Anthropic 티어와 버전 번호** — Claude Fable 5.2는 Opus 5.5보다 상위(고난도) 티어입니다. 티어마다 개정 주기가 달라 상위 티어의 마이너 버전이 하위 티어보다 앞설 수 있으므로(예: Fable 5.2 > Opus 5.5), 숫자만으로 세대 신구를 판단하지 마세요. Claude Mythos 5.2는 검증 프로그램에 참여한 조직에만 제공되므로 이 표에서 제외했습니다.
 :::
 
 ### 클라우드 플랫폼별 특징
@@ -104,7 +104,7 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 | --- | --- |
 | [Amazon Bedrock](https://aws.amazon.com/bedrock/) | 멀티모델 단일 API, AgentCore, AWS IAM/VPC 통합, EDP 소진 |
 | [Microsoft Foundry](https://azure.microsoft.com/products/ai-services/openai-service) | OpenAI 주력 채널, M365/GitHub 통합, Foundry Local(단절망), PTU |
-| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Gemini 네이티브, 2M 토큰, Model Garden 200+ 모델, ADK |
+| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Gemini 네이티브, 1M 토큰 컨텍스트(Gemini 4), Model Garden 200+ 모델, ADK |
 | [OCI Enterprise AI](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Oracle DB 통합, 전용 GPU 클러스터(RDMA), 이그레스 10TB 무료 |
 
 ### AI 에이전트 / RAG
@@ -139,11 +139,11 @@ GPU 인스턴스를 골랐다면, 이를 어떻게 클러스터로 묶어 학습
 
 ## 핵심 차이점
 
-**Amazon Bedrock** — 자체 개발 **Amazon Nova** 모델(1세대 Premier/Pro/Lite/Micro/Sonic 등과 **Nova 2** Lite/Pro 등 — [공식 모델 목록](https://aws.amazon.com/nova/models/)에서 세대·가용 상태 확인)과 Anthropic Claude, OpenAI GPT 시리즈 등 다양한 제공사 모델을 하나의 API로 접근할 수 있습니다. 모델 선택 폭이 넓으며, AI 에이전트 구축을 위한 AgentCore 등 운영 체계가 강점입니다.
+**Amazon Bedrock** — 자체 개발 **Amazon Nova** 모델(1세대 Premier/Pro/Lite/Micro/Sonic 등과 **Nova 2** Lite/Pro 등 — [공식 모델 목록](https://aws.amazon.com/nova/models/)에서 세대·가용 상태 확인), 오픈웨이트 모델 **Amazon Ergo-1.0**(2026년 12월 GA)과 Anthropic Claude, OpenAI GPT 시리즈 등 다양한 제공사 모델을 하나의 API로 접근할 수 있습니다. 모델 선택 폭이 넓으며, AI 에이전트 구축을 위한 AgentCore 등 운영 체계가 강점입니다.
 
-**Microsoft Foundry** — 구 Azure AI Foundry가 브랜드를 통합한 상위 플랫폼입니다. OpenAI 모델(GPT-6 계열, GPT-5.6 계열)을 엔터프라이즈 환경에서 쓸 수 있는 주요 경로이며, Anthropic, Meta 등 타사 모델도 폭넓게 제공합니다. 자체 **MAI 모델군**(Image-2.5, Voice-1, Transcribe-1)과 **Foundry Local**(로컬/단절망 실행)이 추가되었습니다. Microsoft 365, GitHub, Power Platform 등 기존 Microsoft 생태계와의 깊은 통합이 최대 강점입니다.
+**Microsoft Foundry** — 구 Azure AI Foundry가 브랜드를 통합한 상위 플랫폼입니다. OpenAI 모델(GPT-6 계열, GPT-5.6 계열)을 엔터프라이즈 환경에서 쓸 수 있는 주요 경로이며, Anthropic, Meta 등 타사 모델도 폭넓게 제공합니다. 자체 **MAI 모델군**(MAI-Image-2.6 GA·2.7 Preview, Voice, Transcribe — 상태는 [Foundry 모델 문서](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) 확인)과 **Foundry Local**(로컬/단절망 실행)이 추가되었습니다. Microsoft 365, GitHub, Power Platform 등 기존 Microsoft 생태계와의 깊은 통합이 최대 강점입니다.
 
-**Gemini Enterprise Agent Platform** — 구 Vertex AI가 에이전트 중심으로 전면 개편된 플랫폼입니다. Google 자체 **Gemini 3.x 세대** 시리즈(Pro/Flash — 각 변형의 세대·Preview/GA·한도는 [공식 문서](https://cloud.google.com/vertex-ai/generative-ai/docs) 확인)의 네이티브 멀티모달 능력과 TPU 인프라가 강점입니다. 장문 컨텍스트·추론 모드·**Gemini Omni**(멀티모달)와 Agent Studio를 통한 로우코드 에이전트 개발, Google Search/BigQuery와의 결합이 차별점입니다.
+**Gemini Enterprise Agent Platform** — 구 Vertex AI가 에이전트 중심으로 전면 개편된 플랫폼입니다. Google 자체 **Gemini 4 세대**(Carbon/Neon/Hydrogen)와 Gemini 3.x Flash 계열(각 변형의 세대·Preview/GA·한도는 [공식 문서](https://cloud.google.com/vertex-ai/generative-ai/docs) 확인)의 네이티브 멀티모달 능력과 TPU 인프라가 강점입니다. 장문 컨텍스트·추론 모드·**Gemini Omni**(멀티모달)와 Agent Studio를 통한 로우코드 에이전트 개발, Google Search/BigQuery와의 결합이 차별점입니다. Gemini 4 Neon은 검증된 엔터프라이즈 고객과 일부 리전에 한정해 제공됩니다.
 
 **OCI Enterprise AI** — 구 OCI Generative AI가 확장된 플랫폼입니다. Cohere, Meta Llama, SpaceXAI Grok, Google Gemini 등의 모델을 OCI 인프라에서 호스팅하며, 전용 AI 클러스터(Dedicated AI Cluster)와 RDMA 기반 Bare Metal GPU로 고성능 워크로드를 지원합니다. **AI Guardrails**(콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어)와 **Enterprise AI Agents**(GA)가 추가되었습니다. OpenAI와의 파트너십으로 OpenAI 모델(API)과 Codex를 OCI Marketplace에서 Oracle Universal Credits로 이용할 수 있으며, Oracle Database/애플리케이션과의 네이티브 통합이 강점입니다.
 
@@ -177,6 +177,8 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 | 2025-2026 | **SpaceXAI(구 xAI) Grok 멀티클라우드 확산** | Azure AI Foundry(2025.09), Vertex AI, OCI, Bedrock(Grok 4.7, GovCloud 2026.10 포함) |
 | 2025-2026 | **Anthropic Claude 채널 강화** | Bedrock/Vertex에 더해 Microsoft Foundry에서도 제공 |
 | 2026.09 | **플래그십 세대 교체 물결** | OpenAI GPT-6 계열(Astra/Sol/Luna), Anthropic Opus 5.5가 API·Bedrock·Vertex·Foundry로 확산 |
+| 2026.11 | **Gemini 4·Claude Fable 5.2 출시** | Gemini 4(Hydrogen·Carbon·Neon)가 Gemini Enterprise Agent Platform에서 GA, Fable 5.2가 API·Bedrock·Vertex·Foundry에서 제공 |
+| 2026.12 | **Amazon Ergo-1.0 Bedrock GA** | AWS 자체 오픈웨이트 모델을 Bedrock에서 제공하며 가중치는 Hugging Face에서도 받을 수 있음 |
 
 **운영 시사점:**
 
@@ -191,9 +193,9 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 | 전략 | 설명 | 벤더 지원 |
 | --- | --- | --- |
 | **Flex/배치 추론** | 지연 시간에 민감하지 않은 워크로드를 저우선순위로 처리하여 비용 절감 | Bedrock Flex Inference, Azure Batch API, Vertex Batch Predictions |
-| **모델 라우팅** | 간단한 질의는 경량 모델(Flash/Haiku/mini), 복잡한 질의만 고성능 모델로 분기 | Bedrock IntelligentPromptRouter, 자체 구축 |
+| **모델 라우팅** | 간단한 질의는 경량 모델(Flash/Haiku/mini), 복잡한 질의만 고성능 모델로 분기 | Bedrock IntelligentPromptRouter, Bedrock smart routing(gated Preview), 자체 구축 |
 | **프롬프트 캐싱** | 동일한 시스템 프롬프트/컨텍스트를 캐싱하여 반복 토큰 비용 절감 | Anthropic Prompt Caching, OpenAI Cached Tokens, Gemini Context Caching |
-| **장기 컨텍스트 vs RAG** | 모델 컨텍스트 윈도우 확장(1–2M+ 토큰)으로 RAG 없이도 충분한 경우 발생 | Gemini 3 Pro 계열, Claude Opus 계열 |
+| **장기 컨텍스트 vs RAG** | 모델 컨텍스트 윈도우 확장(1M+ 토큰)으로 RAG 없이도 충분한 경우 발생 | Gemini 4 계열, Claude Opus 계열 |
 | **GPU 가격 경쟁** | 하이퍼스케일러 간 GPU 인스턴스 가격 인하 추세 | AWS, Azure, GCP 경쟁적 인하 |
 
 :::note

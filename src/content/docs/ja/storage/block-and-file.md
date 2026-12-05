@@ -65,8 +65,8 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 | ベンダー | デフォルトの動作 | AZ障害への対応オプション |
 | --- | --- | --- |
-| AWS | EBSは単一AZに依存 | スナップショットで別のAZに復元 |
-| Azure | Managed Diskは単一Zoneに依存 | ZRS(Zone-Redundant Storage)オプションで3つのAZに同期複製 |
+| AWS | EBSはデフォルトで単一AZに依存 | スナップショットで別のAZに復元。Multi-AZ Volumes(gp3/io2、2つのAZへ同期複製)でAZ障害時もボリュームを維持可能 |
+| Azure | Managed Diskは単一Zoneに依存 | ZRS(Zone-Redundant Storage)オプションで3つのAZに同期複製。ディスクスナップショットの不変ポリシー(Public Preview、削除防止最大90日) |
 | Google Cloud | Persistent Diskは単一Zoneに依存 | Regional Persistent Diskで2つのZoneに同期複製 |
 | OCI | Block Volumeは単一ADに依存 | Block Volume複製(Cross-AD)で別のADに非同期複製(複数ADの商用リージョン) |
 
@@ -78,6 +78,7 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 - **スナップショット = バックアップ + 複製** — スナップショットを別のAZやリージョンにコピーして、DR用途に活用できます。
 - **マシンイメージ** — OS + ディスク全体をイメージとして保存し、同一のサーバーを素早く複製できます(AWS AMI、Azure VM Image、Google Cloud Machine Image)。
 - **性能変更** — AWS gp3とGoogle Cloud Hyperdiskは、ボリュームを切り離すことなくIOPS/スループットを動的に変更できます。
+- **EBS Adaptive Volumes・TRIM** — Adaptive Volumes(gp3a/io2a)はプロビジョニングサイズではなく実際の使用量で課金され、TRIMはすべてのEBSボリュームタイプでサポートされます(Adaptiveはデフォルト有効、それ以外はオプトイン)。
 
 ## ファイルストレージ
 
@@ -101,9 +102,9 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 ## 主な違い
 
-**AWS** — EBSのボリュームタイプが最も細分化されており、FSxでWindows/Lustre/NetApp/OpenZFSの4種類のファイルシステムをマネージドで提供します。EFSはサーバーレスで容量管理が不要です。
+**AWS** — EBSのボリュームタイプが最も細分化されており、Multi-AZ VolumesとAdaptive Volumes(使用量ベース課金)を提供します。FSxでWindows/Lustre/NetApp/OpenZFSの4種類のファイルシステムをマネージドで提供します。EFSはサーバーレスで容量管理が不要です。
 
-**Azure** — Azure FilesがSMBとNFSの両方をサポートし、Windows/Linux混在環境に有利です。File Syncでオンプレミスのファイルサーバーをクラウドと同期できます。
+**Azure** — Azure FilesがSMBとNFSの両方をサポートし、Windows/Linux混在環境に有利です。File Syncでオンプレミスのファイルサーバーをクラウドと同期できます。Managed Diskスナップショットには削除防止のための不変ポリシー(Public Preview、最大90日)を適用できます。
 
 **Google Cloud** — Hyperdiskによりブロックストレージの性能をプロビジョニング後も動的に調整できます。FilestoreはEnterpriseティアでリージョン間複製をサポートします。
 
@@ -115,7 +116,7 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 | --- | --- |
 | 高性能DB用の低遅延ブロックストレージが必要なとき | AWS EBS io2 Block ExpressまたはAzure Ultra Disk |
 | ブロックストレージのIOPSを運用中に動的に変更したいとき | AWS EBS gp3またはGoogle Cloud Hyperdisk |
-| AZ障害時でもブロックディスクが維持される必要があるとき | Azure ZRS DiskまたはGoogle Cloud Regional Persistent Disk |
+| AZ障害時でもブロックディスクが維持される必要があるとき | AWS EBS Multi-AZ Volumes(gp3/io2)、Azure ZRS DiskまたはGoogle Cloud Regional Persistent Disk |
 | 複数サーバーが同時にファイルを共有する必要があるとき(NFS) | AWS EFSまたはGoogle Cloud Filestore |
 | Windows SMB + Linux NFS混在環境のとき | Azure Files |
 | オンプレミスのファイルサーバーをクラウドと同期するとき | Azure File Sync |

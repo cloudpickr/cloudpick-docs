@@ -55,6 +55,10 @@ description: "메시지 큐와 이벤트 스트리밍의 개념, 벤더별 서�
 | **이벤트 라우팅** | [EventBridge](https://docs.aws.amazon.com/eventbridge/) | [Event Grid](https://learn.microsoft.com/azure/event-grid/) | [Eventarc](https://cloud.google.com/eventarc/docs) | [OCI Events](https://docs.oracle.com/en-us/iaas/Content/Events/home.htm) |
 | **스트리밍 (Kafka 호환)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/) (Kafka 프로토콜 호환) | [Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) (Kafka 호환) |
 
+:::note
+Azure Service Bus Premium 티어는 분할(partitioned) 네임스페이스에서도 메타데이터와 메시지를 복제하는 [Geo-Replication](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication)을 정식 지원합니다(GA, 2026.11; 현재 보조 리전 1곳 지원).
+:::
+
 ## 언제 무엇을 선택할 것인가
 
 | 요구사항 | 권장 |

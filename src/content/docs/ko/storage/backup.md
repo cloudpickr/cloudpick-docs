@@ -15,7 +15,7 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3 등 통합. 크로스 리전/크로스 계정 백업 지원 |
+| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3 등 통합. 크로스 리전/크로스 계정 백업 지원. 온프레미스·자체 관리 워크로드(Cohesity 기반, 사용량 기반 과금) |
 | Azure | Azure Backup | VM, Disks, Files, SQL, Blob 등 통합. Recovery Services Vault로 관리 |
 | Google Cloud | Backup and DR Service | Compute Engine, GKE, Cloud SQL 등 통합 |
 | OCI | OCI Backup | Block Volume, Boot Volume, DB 시스템 백업. 정책 기반 자동 백업 |
@@ -33,7 +33,7 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ## 핵심 차이점
 
-**AWS Backup** — 가장 많은 AWS 서비스를 지원하며, 크로스 계정 백업으로 보안 계정에 백업을 격리할 수 있습니다. Backup Vault Lock으로 백업 삭제를 방지하는 WORM(Write Once Read Many) 기능도 제공합니다.
+**AWS Backup** — 가장 많은 AWS 서비스를 지원하며, 크로스 계정 백업으로 보안 계정에 백업을 격리할 수 있습니다. Backup Vault Lock으로 백업 삭제를 방지하는 WORM(Write Once Read Many) 기능도 제공합니다. Cohesity 데이터 보호 기술을 사용해 온프레미스 리소스와 자체 관리 워크로드도 중앙에서 보호할 수 있으며, 과금은 사용량 기반입니다.
 
 **Azure Backup** — Recovery Services Vault 하나로 VM, 디스크, 파일, SQL을 통합 관리합니다. Azure Site Recovery와 연동하면 백업과 DR을 하나의 체계로 운영할 수 있습니다. Azure VM은 같은 테넌트와 리전의 다른 구독에 있는 Recovery Services Vault에도 백업할 수 있습니다(GA). Confidential VM은 이 구독 간 백업에서 제외됩니다. [지원 범위](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 기존 백업 데이터는 자격 증명 모음 간에 이동할 수 없습니다. [Azure Backup 지원 매트릭스](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 

@@ -111,6 +111,7 @@ description: "클라우드 문서에서 자주 등장하는 용어를 벤더 중
 | --- | --- |
 | LLM | Large Language Model. 대량의 텍스트로 학습된 대형 언어 모델입니다. GPT, Claude, Gemini 등이 있습니다. |
 | Foundation Model | 파운데이션 모델. 대규모 데이터로 사전 학습되어 다양한 작업에 범용적으로 쓰이는 AI 모델입니다. |
+| AI Factories | 동명이의 별개 개념입니다. (1) EU EuroHPC 공동사업의 공공 슈퍼컴퓨팅 거점. (2) AWS AI Factories — Amazon Bedrock을 통해 Anthropic·OpenAI 모델을 고객 데이터센터에서 온프레미스 추론으로 제공하는 AWS 제품(2026년 12월 2일 제공, 지역·모델에 따라 차이). |
 | RAG | Retrieval-Augmented Generation. 외부 지식 검색 결과를 LLM 답변 생성에 함께 사용하는 AI 아키텍처입니다. |
 | Vector Store | 텍스트나 이미지의 의미를 벡터로 저장하고 유사도 검색을 제공하는 저장소입니다. |
 | Embedding | 텍스트나 이미지를 의미 기반의 숫자 배열(벡터)로 변환한 것입니다. 유사도 검색에 사용됩니다. |

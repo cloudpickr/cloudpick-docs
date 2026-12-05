@@ -24,8 +24,8 @@ As containers scale into the tens or hundreds, you need orchestration to manage 
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | EKS (Elastic Kubernetes Service) | Control plane is paid. See the [EKS version docs](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) for supported Kubernetes versions |
-| Azure | AKS (Azure Kubernetes Service) | Control plane is free |
-| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot mode: no node management, billed per pod. Supported versions differ by release channel (Rapid/Regular/Stable); see the [GKE version docs](https://cloud.google.com/kubernetes-engine/versioning) |
+| Azure | AKS (Azure Kubernetes Service) | Control plane is free. For AI and agent workloads, adds Foundry open-weight model/agent deployment on customer AKS clusters, Agent Grid (policy-enforced agent networking), Agent Sandbox extension (VM-level isolation), and Flex nodes (extending AKS to servers outside Azure) — all in Preview |
+| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot mode: no node management, billed per pod. Supported versions differ by release channel (Rapid/Regular/Stable); see the [GKE version docs](https://cloud.google.com/kubernetes-engine/versioning). For AI agents, offers Agent Sandbox (GA), Agent Substrate (GA, Standard 1.37+), and Agent Gateway (Preview, Rapid channel and select regions) |
 | OCI | OKE (Oracle Kubernetes Engine) | Control plane is free. Serverless operation possible via Virtual Nodes |
 
 ### Serverless / simplified container execution
@@ -51,7 +51,7 @@ Services that run containers without you managing the server (node) directly. Ex
 ## Key differences
 
 - **AWS** — Offers two choices: ECS (its own orchestrator) and EKS (Kubernetes). ECS service auto scaling supports high-resolution (20-second) metrics, making the scale-out trigger roughly 4x faster than before (363s → 86s).
-- **Azure** — Container Apps lets you operate containers without knowing K8s.
+- **Azure** — Container Apps lets you operate containers without knowing K8s, and **Container Apps Express** (GA) deploys directly from a container image with automatic scale-to-zero and no environment provisioning.
 - **Google Cloud** — Cloud Run offers the simplest way to run containers in a serverless environment.
 - **OCI** — The OKE control plane is free, and serverless Kubernetes operation is possible via Virtual Nodes.
 

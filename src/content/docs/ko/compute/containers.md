@@ -24,8 +24,8 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | EKS (Elastic Kubernetes Service) | 컨트롤 플레인 유료. 지원 쿠버네티스 버전은 [EKS 버전 문서](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)에서 확인 |
-| Azure | AKS (Azure Kubernetes Service) | 컨트롤 플레인 무료 |
-| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot 모드: 노드 관리 불필요, Pod 단위 과금. 지원 버전은 릴리스 채널(Rapid/Regular/Stable)별로 다르므로 [GKE 버전 문서](https://cloud.google.com/kubernetes-engine/versioning) 확인 |
+| Azure | AKS (Azure Kubernetes Service) | 컨트롤 플레인 무료. AI·에이전트 워크로드용으로 Foundry 오픈웨이트 모델·에이전트의 자체 AKS 배포, Agent Grid(정책 기반 에이전트 통신 보안), Agent Sandbox extension(VM 수준 격리), Flex nodes(Azure 외부 서버 확장) 제공(모두 Preview) |
+| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot 모드: 노드 관리 불필요, Pod 단위 과금. 지원 버전은 릴리스 채널(Rapid/Regular/Stable)별로 다르므로 [GKE 버전 문서](https://cloud.google.com/kubernetes-engine/versioning) 확인. AI 에이전트용으로 Agent Sandbox(GA), Agent Substrate(GA, Standard 1.37+), Agent Gateway(Preview, Rapid 채널·일부 리전) 제공 |
 | OCI | OKE (Oracle Kubernetes Engine) | 컨트롤 플레인 무료. Virtual Nodes로 서버리스 운영 가능 |
 
 ### 서버리스 / 간편 컨테이너 실행
@@ -51,7 +51,7 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 ## 핵심 차이점
 
 - **AWS** — ECS(자체 오케스트레이터)와 EKS(Kubernetes) 두 가지 선택지를 제공합니다. ECS service auto scaling은 고해상도(20초) 메트릭을 지원하여 기존 대비 스케일아웃 트리거가 약 4배 빨라졌습니다(363초→86초).
-- **Azure** — Container Apps로 K8s를 몰라도 컨테이너를 운영할 수 있습니다.
+- **Azure** — Container Apps로 K8s를 몰라도 컨테이너를 운영할 수 있으며, **Container Apps Express**(GA)를 통해 컨테이너 이미지만 지정해 별도 환경 구성 없이 자동 scale-to-zero로 실행할 수 있습니다.
 - **Google Cloud** — Cloud Run으로 가장 간단하게 컨테이너를 서버리스 환경에서 실행할 수 있습니다.
 - **OCI** — OKE 컨트롤 플레인이 무료이며, Virtual Nodes로 서버리스 Kubernetes 운영이 가능합니다.
 

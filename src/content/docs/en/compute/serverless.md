@@ -43,8 +43,8 @@ These constraints are gradually easing (Provisioned Concurrency, extended execut
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | Lambda | Up to 15 minutes. Integrates with 200+ AWS service events. **Lambda durable functions** (GA): checkpointing, automatic recovery, no cost while waiting |
-| Azure | Azure Functions | Premium: unlimited execution. Durable Functions/Durable Tasks (stateful workflows). Added **serverless agents**, MCP connector, Go language support (Build 2026) |
+| AWS | Lambda | Up to 15 minutes. Integrates with 200+ AWS service events. **Lambda durable functions** (GA): checkpointing, automatic recovery, no cost while waiting. **Lambda Web Functions** (GA, October 2026): handles HTTP requests directly, billed on active CPU time and held memory (supports Node.js runtime; existing functions renamed to Event Functions) |
+| Azure | Azure Functions | Premium: unlimited execution. Durable Functions/Durable Tasks (stateful workflows). Added **serverless agents**, MCP connector, Go language support (Build 2026). Flex Consumption supports worker-only Linux custom containers (Public Preview; Azure manages the Functions host) |
 | Google Cloud | Cloud Functions | 2nd gen: up to 60 minutes. Eventarc integration |
 | OCI | OCI Functions | Based on Fn Project. Runs as Docker containers. 5 minutes synchronous, **up to 60 minutes asynchronous (Detached)** |
 
@@ -54,7 +54,7 @@ These constraints are gradually easing (Provisioned Concurrency, extended execut
 | --- | --- | --- |
 | AWS | Fargate | Run containers on ECS/EKS without managing servers |
 | AWS | App Runner | Deploy directly from source/image |
-| Azure | Container Apps | Built-in event-based scaling |
+| Azure | Container Apps | Built-in event-based scaling. **Container Apps Express** (GA): deploy from a container image without provisioning an environment, with automatic scale-to-zero and per-second billing |
 | Google Cloud | Cloud Run | HTTP-based. Move existing container apps to serverless without modification |
 | OCI | OCI Container Instances | Run containers without server management |
 
@@ -69,7 +69,7 @@ These constraints are gradually easing (Provisioned Concurrency, extended execut
 
 ## Key differences
 
-- **AWS Lambda** — Rich event-source integration with AWS services. Natively supports diverse triggers such as API Gateway, S3, and DynamoDB Streams. Lambda Managed Instances also supports GPU-accelerated Event Functions on EC2 G-series instances in commercial regions where both are available. [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) Set `MinExecutionEnvironments` to 0 to let an idle version scale to zero. [Best practices for GPU-accelerated Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
+- **AWS Lambda** — Rich event-source integration with AWS services. Natively supports diverse triggers such as API Gateway, S3, and DynamoDB Streams. With **Lambda Web Functions** (GA, October 2026), it also offers an execution model where code handles HTTP requests directly and is billed on active CPU time and held memory (currently supports the Node.js runtime; existing event-driven functions were renamed to Lambda Event Functions). Lambda Managed Instances also supports GPU-accelerated Event Functions on EC2 G-series instances in commercial regions where both are available. [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) Set `MinExecutionEnvironments` to 0 to let an idle version scale to zero. [Best practices for GPU-accelerated Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — Existing container images can be deployed as-is without modification, simplifying the migration path.
 - **Azure Functions** — Durable Functions can handle even long-running, stateful workflows in a serverless manner.
 - **OCI Functions** — Based on Fn Project (open source), it can run Docker containers directly as functions, resulting in lower vendor lock-in.
@@ -141,7 +141,7 @@ All vendors support container-image-based serverless functions. This makes it ea
 | Vendor | Max image size | Notes |
 | --- | --- | --- |
 | AWS Lambda | 10GB | Pulled from ECR |
-| Azure Functions | — (Custom Container) | Any image |
+| Azure Functions | — (Custom Container) | Full custom-container plans support arbitrary images (user patches the Functions host). Flex Consumption supports Linux language-worker images (Public Preview; Azure operates and patches the Functions host and scaler) |
 | Google Cloud Cloud Run | — | Pulled from Artifact Registry |
 | OCI Functions | — | OCI Registry or external |
 

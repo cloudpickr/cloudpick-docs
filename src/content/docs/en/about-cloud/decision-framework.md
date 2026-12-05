@@ -165,7 +165,7 @@ Steps you can actually verify before making a decision:
 
 - **"Just pick the cheapest vendor"** — Catalog prices are on-demand rates; comparisons should be based on TCO, including egress, support plans, and operations staffing costs.
 - **"Once decided, there's no need to change"** — Cloud services and pricing change every year. Workload placement appropriateness should be reviewed at least once a year.
-- **"Every workload must use the same vendor"** — The optimal vendor can differ by workload characteristics. That said, also weigh the complexity cost of distribution.
+- **"Every workload must use the same vendor"** — The optimal vendor can differ by workload characteristics. That said, also weigh the complexity cost of distribution. AWS released [Multicloud Placement Advisor](https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/) on November 29, 2026, as an open-source tool (Apache 2.0) for assessing workload placement options across cloud providers.
 
 ## Checklist
 

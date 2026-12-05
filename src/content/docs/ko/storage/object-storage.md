@@ -28,7 +28,7 @@ AWS S3에 상응하는 서비스: Azure는 Blob Storage, Google Cloud는 Cloud S
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | S3 (Simple Storage Service) | 사실상 업계 표준. 스토리지 클래스 다양 (Standard, IA, Glacier 등) |
-| Azure | Blob Storage | Hot/Cool/Cold/Archive 티어. Data Lake Storage Gen2 통합 |
+| Azure | Blob Storage | Hot/Cool/Cold/Archive 티어. Turbo 티어(Public Preview, SSD 기반 블록 Blob, 적격 계정 신청 필요). Data Lake Storage Gen2 통합 |
 | Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive. Multi-region/Dual-region 자동 복제 |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archive 티어. S3 호환 API 지원 |
 
@@ -44,7 +44,7 @@ AWS S3에 상응하는 서비스: Azure는 Blob Storage, Google Cloud는 Cloud S
 | 아카이브 | S3 Glacier Deep Archive | Archive | Archive (365일) | Archive |
 | **자동 전환** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근 패턴을 자동으로 분석하여 최적의 클래스로 이동시켜 줍니다. 수동으로 수명 주기 정책을 설정할 필요가 없어 운영 부담이 줄어듭니다.
+AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근 패턴을 자동으로 분석하여 최적의 클래스로 이동시켜 줍니다. 수동으로 수명 주기 정책을 설정할 필요가 없어 운영 부담이 줄어듭니다. S3는 일반 목적 버킷별로 Intelligent-Tiering을 기본 스토리지 클래스로 **옵트인** 지정할 수 있습니다(설정하지 않으면 기본은 S3 Standard이며, 요청에서 클래스를 명시하면 그것이 우선). 이 버킷 기본 클래스 설정 자체에는 추가 요금이 없습니다.
 
 :::note
 확실하지 않으면 표준 클래스로 시작하고, 접근 패턴 분석 후 수명 주기 정책(Lifecycle Policy)으로 자동 전환하세요. 자동 전환 서비스를 사용하면 수동 정책 설정이 불필요합니다.
@@ -56,7 +56,7 @@ AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근
 
 ## 핵심 차이점
 
-**AWS S3** — 2006년 출시된 퍼블릭 클라우드 초기 객체 스토리지 서비스로, S3 API가 업계 호환 표준으로 널리 채택되었습니다. 대부분의 3rd party 도구, 다른 클라우드 벤더, 온프레미스 스토리지가 S3 호환 API를 지원합니다. S3 Tables, S3 Metadata, S3 Vectors, **S3 Annotations** 등 스토리지 자체에 분석·AI 기능을 내장하는 방향으로 진화하고 있습니다. S3 Annotations는 객체에 최대 1GB의 쿼리 가능 컨텍스트(메타데이터)를 직접 부착할 수 있어, AI 에이전트가 별도 메타데이터 시스템 없이 데이터를 발견·이해·처리할 수 있습니다.
+**AWS S3** — 2006년 출시된 퍼블릭 클라우드 초기 객체 스토리지 서비스로, S3 API가 업계 호환 표준으로 널리 채택되었습니다. 대부분의 3rd party 도구, 다른 클라우드 벤더, 온프레미스 스토리지가 S3 호환 API를 지원합니다. S3 Tables, S3 Metadata, S3 Vectors, **S3 Annotations** 등 스토리지 자체에 분석·AI 기능을 내장하는 방향으로 진화하고 있습니다. S3 Tables는 PutRows API로 Iceberg 테이블에 행을 직접 스트리밍 적재할 수 있고, 일반 목적 버킷에서는 GetPart로 멀티파트 업로드의 개별 파트를 업로드 완료 전에도 읽을 수 있습니다. S3 Metadata의 live inventory 테이블은 2026년 12월 1일부터 10억 객체 초과분에 대한 월 유지 요금이 제거되었습니다. S3 Annotations는 객체에 최대 1GB의 쿼리 가능 컨텍스트(메타데이터)를 직접 부착할 수 있어, AI 에이전트가 별도 메타데이터 시스템 없이 데이터를 발견·이해·처리할 수 있습니다.
 
 **Azure Blob Storage** — Blob Storage와 Data Lake Storage Gen2가 동일한 스토리지 계정에서 통합됩니다. 계층적 네임스페이스(폴더 구조)를 지원하여 빅데이터 워크로드에서 파일 관리가 편리합니다. Microsoft Fabric과의 통합으로 분석 파이프라인 구성이 간편합니다.
 
@@ -71,7 +71,7 @@ AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근
 | S3 호환 API 생태계를 최대한 활용하고 싶을 때 | AWS S3 |
 | 빅데이터 + 계층적 네임스페이스(폴더 구조)가 필요할 때 | Azure Data Lake Storage Gen2 |
 | 별도 설정 없이 멀티 리전 자동 복제를 원할 때 | Google Cloud Cloud Storage (Multi-region) |
-| 스토리지 클래스 자동 전환을 원할 때 | AWS S3 Intelligent-Tiering, Google Cloud Autoclass, OCI Auto-Tiering |
+| 스토리지 클래스 자동 전환을 원할 때 | AWS S3 Intelligent-Tiering(버킷 기본 클래스로 옵트인 지정 가능), Google Cloud Autoclass, OCI Auto-Tiering |
 | 대량 이그레스 비용을 절감하고 싶을 때 | OCI Object Storage (10TB/월 무료) |
 | 객체 스토리지에서 직접 SQL 분석을 하고 싶을 때 | AWS Athena + S3 또는 Google Cloud BigQuery External Tables |
 
@@ -128,8 +128,8 @@ AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근
 | 기능 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **데이터 레이크** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **테이블 저장 (Iceberg)** | S3 Tables | Data Lake Storage + Synapse | BigLake (Iceberg 네이티브) | — |
-| **메타데이터 자동 관리** | S3 Metadata | Blob Index Tags | — | — |
+| **테이블 저장 (Iceberg)** | S3 Tables (PutRows 직접 스트리밍 적재) | Data Lake Storage + Synapse | BigLake (Iceberg 네이티브) | — |
+| **메타데이터 자동 관리** | S3 Metadata (live inventory 10억 초과 월 유지 요금 제거, 2026-12-01부터) | Blob Index Tags | — | — |
 | **벡터 저장/검색** | S3 Vectors (GA) | AI Search + Blob 연동 | BigQuery Vector Index | AI Vector Search (Autonomous DB) |
 | **SQL 직접 쿼리** | S3 Select, Athena | Query Acceleration, Synapse | BigQuery External Tables | OCI Data Flow (Spark) |
 

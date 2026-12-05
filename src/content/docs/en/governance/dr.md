@@ -115,7 +115,7 @@ Core infrastructure runs at minimal/reduced scale in the DR region at all times,
 
 | Role | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| DR orchestration | Elastic Disaster Recovery (DRS) | Azure Site Recovery (managed via Resiliency) | — (configured as an architecture pattern) | Full Stack DR |
+| DR orchestration | Elastic Disaster Recovery (DRS; supports EBS Multi-AZ volumes) | Azure Site Recovery (managed via Resiliency). Infrastructure Resiliency Manager (GA; Service Groups and resiliency-goal assessments) | — (configured as an architecture pattern) | Full Stack DR |
 | DB real-time replication | RDS Cross-Region Read Replica, Aurora Global DB | Azure SQL Geo-Replication | Cloud SQL Cross-Region Replica | Data Guard (Active) |
 | Traffic switching | Route 53 Failover | Traffic Manager / Front Door | Cloud DNS + Global LB | DNS Traffic Management |
 
@@ -161,7 +161,7 @@ Beyond DR testing, Chaos Engineering is the practice of routinely injecting fail
 | Vendor | Native tool |
 | --- | --- |
 | AWS | [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/) |
-| Azure | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) |
+| Azure | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces (GA; replaces Experiments classic). AKS extension (Public Preview) |
 
 Google Cloud and OCI do not offer a native chaos engineering service. They rely on vendor-neutral third-party tools such as Gremlin and LitmusChaos, which also work across all clouds including AWS and Azure.
 
@@ -202,14 +202,15 @@ When using a region outside the jurisdiction for DR, you must meet that country'
 ### AWS
 
 - [AWS Disaster Recovery whitepaper](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html)
-- [AWS Elastic Disaster Recovery](https://docs.aws.amazon.com/drs/) — 2026 updates: Fast Recovery mode (skips conversion for reduced recovery time), IPv6 support, European Sovereign Cloud availability
+- [AWS Elastic Disaster Recovery](https://docs.aws.amazon.com/drs/) — 2026 updates: Fast Recovery mode (skips conversion for reduced recovery time), IPv6 support, European Sovereign Cloud availability, EBS Multi-AZ volume support
 - [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/)
 
 ### Azure
 
 - [Azure Site Recovery documentation](https://learn.microsoft.com/en-us/azure/site-recovery/)
 - [Azure Resiliency (formerly Business Continuity Center)](https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview) — rebranded as a unified management platform integrating Zone Resiliency, HA, Backup & DR, and Ransomware Protection
-- [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/)
+- [Azure Infrastructure Resiliency Manager](https://azure.microsoft.com/en-us/products/infrastructure-resiliency-manager) — GA. Assessments based on Service Groups and resiliency goals
+- [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces GA (replaces Experiments classic). AKS extension is Public Preview
 
 ### Google Cloud
 

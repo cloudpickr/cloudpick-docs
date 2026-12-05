@@ -126,7 +126,7 @@ For cases where content protection is critical, such as paid video streaming, co
 ### Key Differences
 
 - **AWS CloudFront** — Has a high number of edge locations, and Lambda@Edge/CloudFront Functions let you run code at the edge. Origin Shield can further reduce origin load.
-- **Azure Front Door** — Unifies CDN, a global load balancer, and WAF into a single service. You can manage all traffic with Front Door alone, without separate CDN configuration.
+- **Azure Front Door** — Unifies CDN, a global load balancer, and WAF into a single service. You can manage all traffic with Front Door alone, without separate CDN configuration. Hybrid post-quantum key exchange reached GA in November 2026 for TLS 1.3 connections from the client to the Front Door edge. It does not apply to the separate connection from the edge to the origin.
 - **Google Cloud Cloud CDN** — Configuration is simple, enabled with a single checkbox on Cloud Load Balancing. Cache invalidation propagates within seconds.
 - **OCI** — Instead of its own CDN service, it supports global distribution through partnerships with specialized CDNs like Akamai and Fastly. Edge Services provides WAF and DDoS protection.
 

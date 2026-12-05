@@ -59,9 +59,9 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 
 | ベンダー | 推奨方式 | 説明 |
 | --- | --- | --- |
-| AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | EC2/ECS/Lambdaにロールを関連付けると、一時認証情報が自動的に注入される |
+| AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | EC2/ECS/Lambdaにロールを関連付けると、一時認証情報が自動的に注入される。AIエージェント・ワークロード向けに既存IAMロールの上でSPIFFE準拠の検証可能なIDを付与するIAM for agents（Preview、2026年12月1日。Amazon EKS・Bedrock AgentCore Runtime/Gateway対応）も提供 |
 | Azure | **Managed Identity** (System-assigned / User-assigned) | VM/App Service/Functionに関連付け。トークンの自動発行/更新 |
-| Google Cloud | **Attached Service Account** + Workload Identity | GKE PodにService Accountを関連付け。キーファイル不要 |
+| Google Cloud | **Attached Service Account** + Workload Identity | GKE PodにService Accountを関連付け。キーファイル不要。AIエージェントが独自のIDで外部サービスおよびCloud Run・GKEワークロードに認証するAgent Identity（GA、2026年11月23日）に対応 |
 | OCI | **Instance Principal / Resource Principal** | Compute/Functionに動的グループマッチングで権限を付与 |
 
 **絶対にしてはいけないこと:**
@@ -91,7 +91,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 
 | ベンダー | クロスアカウント/テナント | 外部IdP連携 |
 | --- | --- | --- |
-| AWS | Cross-account IAM Role (信頼ポリシーに外部アカウントIDを指定) | OIDC/SAML Federation、IAM Identity Center |
+| AWS | Cross-account IAM Role (信頼ポリシーに外部アカウントIDを指定) | OIDC/SAML Federation、IAM Identity Center、IAM Credential Broker（Public Preview、2026年11月29日。外部SaaS・他クラウドアクセス用） |
 | Azure | B2B Collaboration (Entra IDゲスト)、Lighthouse (MSP用) | Entra External ID、Workload Identity Federation |
 | Google Cloud | Cross-project IAM binding、Workload Identity Pool | Workforce Identity Federation、Workload Identity Federation |
 | OCI | Cross-tenancy Policy (`define tenancy`)、Identity Domain Federation | SAML/OIDC Federation |
@@ -127,6 +127,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 | **中央IdP + Federation** | 1つのIdPで認証後、各クラウドにSAML/OIDCで連携 | Microsoft Entra ID、Okta、Google Workspace |
 | **AWS Identity Center** | AWS専用SSO。外部IdP連携も可能 | AWS IAM Identity Center |
 | **クロスクラウドワークロードID** | サービス間の認証を長期キーなしで処理 | OIDC Federation、Workload Identity |
+| **外部SaaS・他クラウド認証情報の仲介** | アプリ・エージェントがSnowflake・Databricks・SalesforceおよびAzure・GCPサービスへアクセスする際、アプリごとにOAuth・認証情報処理を再実装せずに済むよう仲介（Public Preview、2026年11月29日） | AWS IAM Credential Broker（Public Preview） |
 
 :::note
 マルチクラウド環境でIdPを統合しないと、アカウント管理の分断、退職者処理の漏れ、権限監査の不可能化などの問題が発生します。最初にすべきことは、**1つのIdPを定め、すべてのクラウドを連携させる**ことです。

@@ -65,8 +65,8 @@ A block storage volume is bound to the availability zone (AZ) where it was creat
 
 | Vendor | Default behavior | AZ failure mitigation option |
 | --- | --- | --- |
-| AWS | EBS is bound to a single AZ | Restore to a different AZ from a snapshot |
-| Azure | Managed Disk is bound to a single zone | ZRS (Zone-Redundant Storage) synchronously replicates across 3 AZs |
+| AWS | EBS is bound to a single AZ by default | Restore to a different AZ from a snapshot. Multi-AZ Volumes (gp3/io2, synchronous replication across 2 AZs) keep the volume available through AZ failure |
+| Azure | Managed Disk is bound to a single zone | ZRS (Zone-Redundant Storage) synchronously replicates across 3 AZs. Disk snapshot immutability policies (Public Preview; deletion protection up to 90 days) |
 | Google Cloud | Persistent Disk is bound to a single zone | Regional Persistent Disk synchronously replicates across 2 zones |
 | OCI | Block Volume is bound to a single AD | Block Volume replication (cross-AD) asynchronously replicates to another AD in a commercial multi-AD region |
 
@@ -78,6 +78,7 @@ If multi-AZ high availability is required, use snapshot-based recovery or the ve
 - **Snapshot = backup + replication** — Snapshots can be copied to a different AZ or region and used for DR.
 - **Machine images** — The entire OS + disk can be saved as an image to quickly clone identical servers (AWS AMI, Azure VM Image, Google Cloud Machine Image).
 - **Performance changes** — AWS gp3 and Google Cloud Hyperdisk allow dynamic changes to IOPS/throughput without detaching the volume.
+- **EBS Adaptive Volumes and TRIM** — Adaptive Volumes (gp3a/io2a) bill for consumed storage rather than provisioned size, and TRIM is supported on all EBS volume types (enabled by default on Adaptive; opt-in on others).
 
 ## File Storage
 
@@ -101,9 +102,9 @@ Carrying over the on-premises pattern of using NAS as a web server's deployment 
 
 ## Key Differences
 
-**AWS** — EBS has the most granular set of volume types, and FSx provides four managed file systems: Windows, Lustre, NetApp, and OpenZFS. EFS is serverless, so no capacity management is required.
+**AWS** — EBS has the most granular set of volume types and offers Multi-AZ Volumes and Adaptive Volumes (usage-based billing). FSx provides four managed file systems: Windows, Lustre, NetApp, and OpenZFS. EFS is serverless, so no capacity management is required.
 
-**Azure** — Azure Files supports both SMB and NFS, making it advantageous for mixed Windows/Linux environments. File Sync lets you synchronize an on-premises file server with the cloud.
+**Azure** — Azure Files supports both SMB and NFS, making it advantageous for mixed Windows/Linux environments. File Sync lets you synchronize an on-premises file server with the cloud. Managed Disk snapshots can use an immutability policy (Public Preview; up to 90 days) to prevent deletion.
 
 **Google Cloud** — Hyperdisk allows block storage performance to be adjusted dynamically even after provisioning. Filestore supports cross-region replication on the Enterprise tier.
 
@@ -115,7 +116,7 @@ Carrying over the on-premises pattern of using NAS as a web server's deployment 
 | --- | --- |
 | You need low-latency block storage for a high-performance DB | AWS EBS io2 Block Express or Azure Ultra Disk |
 | You want to change block storage IOPS dynamically during operation | AWS EBS gp3 or Google Cloud Hyperdisk |
-| Block disks must survive an AZ failure | Azure ZRS Disk or Google Cloud Regional Persistent Disk |
+| Block disks must survive an AZ failure | AWS EBS Multi-AZ Volumes (gp3/io2), Azure ZRS Disk, or Google Cloud Regional Persistent Disk |
 | Multiple servers need to share files concurrently (NFS) | AWS EFS or Google Cloud Filestore |
 | Mixed Windows SMB + Linux NFS environment | Azure Files |
 | Synchronizing an on-premises file server with the cloud | Azure File Sync |

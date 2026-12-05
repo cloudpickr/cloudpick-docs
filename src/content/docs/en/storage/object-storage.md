@@ -28,7 +28,7 @@ Services equivalent to AWS S3: Azure's Blob Storage, Google Cloud's Cloud Storag
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | S3 (Simple Storage Service) | The de facto industry standard. A wide range of storage classes (Standard, IA, Glacier, etc.) |
-| Azure | Blob Storage | Hot/Cool/Cold/Archive tiers. Integrated with Data Lake Storage Gen2 |
+| Azure | Blob Storage | Hot/Cool/Cold/Archive tiers. Turbo tier (Public Preview; SSD-backed block blobs; eligible accounts must apply). Integrated with Data Lake Storage Gen2 |
 | Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive. Automatic replication with Multi-region/Dual-region |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archive tiers. Supports an S3-compatible API |
 
@@ -44,7 +44,7 @@ Access frequency for data tends to decrease over time. Every vendor offers stora
 | Archive | S3 Glacier Deep Archive | Archive | Archive (365 days) | Archive |
 | **Automatic tiering** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-Tiering, Google Cloud Autoclass, and OCI Auto-Tiering automatically analyze access patterns and move data to the optimal class, reducing operational burden since manual lifecycle policies aren't required.
+AWS S3 Intelligent-Tiering, Google Cloud Autoclass, and OCI Auto-Tiering automatically analyze access patterns and move data to the optimal class, reducing operational burden since manual lifecycle policies aren't required. For S3, you can **opt in** per general purpose bucket to set Intelligent-Tiering as the default storage class (without that setting the default remains S3 Standard, and an explicitly requested class in the upload takes precedence). There is no additional charge for the bucket default-class setting itself.
 
 :::note
 If you're unsure, start with the standard class, then set up automatic transitions via a lifecycle policy after analyzing access patterns. Using an automatic tiering service removes the need for manual policy configuration.
@@ -56,7 +56,7 @@ If you're unsure, start with the standard class, then set up automatic transitio
 
 ## Key Differences
 
-**AWS S3** — Launched in 2006 as one of the first object storage services in the public cloud, the S3 API has been widely adopted as an industry-compatible standard. Most third-party tools, other cloud vendors, and on-premises storage support an S3-compatible API. AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Annotations lets you attach up to 1GB of queryable context (metadata) directly to an object, allowing AI agents to discover, understand, and process data without a separate metadata system.
+**AWS S3** — Launched in 2006 as one of the first object storage services in the public cloud, the S3 API has been widely adopted as an industry-compatible standard. Most third-party tools, other cloud vendors, and on-premises storage support an S3-compatible API. AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Tables support direct streaming ingestion via the PutRows API into Iceberg tables, and general purpose buckets can use GetPart to read individual parts of a multipart upload even before the upload completes. As of December 1, 2026, S3 Metadata live inventory tables no longer charge a monthly maintenance fee for buckets with more than 1 billion objects. S3 Annotations lets you attach up to 1GB of queryable context (metadata) directly to an object, allowing AI agents to discover, understand, and process data without a separate metadata system.
 
 **Azure Blob Storage** — Blob Storage and Data Lake Storage Gen2 are unified within the same storage account. Hierarchical namespace (folder structure) support makes file management convenient for big data workloads. Integration with Microsoft Fabric simplifies building analytics pipelines.
 
@@ -71,7 +71,7 @@ If you're unsure, start with the standard class, then set up automatic transitio
 | You want to make full use of the S3-compatible API ecosystem | AWS S3 |
 | You need big data + hierarchical namespace (folder structure) | Azure Data Lake Storage Gen2 |
 | You want automatic multi-region replication with no extra setup | Google Cloud Cloud Storage (Multi-region) |
-| You want automatic storage class transitions | AWS S3 Intelligent-Tiering, Google Cloud Autoclass, OCI Auto-Tiering |
+| You want automatic storage class transitions | AWS S3 Intelligent-Tiering (can be set as the bucket default class via opt-in), Google Cloud Autoclass, OCI Auto-Tiering |
 | You want to reduce large-scale egress costs | OCI Object Storage (10TB/month free) |
 | You want to run SQL analytics directly on object storage | AWS Athena + S3, or Google Cloud BigQuery External Tables |
 
@@ -128,8 +128,8 @@ Object uploads trigger events that automatically run transformation/analysis.
 | Feature | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Data lake** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **Table storage (Iceberg)** | S3 Tables | Data Lake Storage + Synapse | BigLake (native Iceberg) | — |
-| **Automatic metadata management** | S3 Metadata | Blob Index Tags | — | — |
+| **Table storage (Iceberg)** | S3 Tables (PutRows direct streaming ingestion) | Data Lake Storage + Synapse | BigLake (native Iceberg) | — |
+| **Automatic metadata management** | S3 Metadata (monthly fee for live inventory above 1B objects removed from 2026-12-01) | Blob Index Tags | — | — |
 | **Vector storage/search** | S3 Vectors (GA) | AI Search + Blob integration | BigQuery Vector Index | AI Vector Search (Autonomous DB) |
 | **Direct SQL query** | S3 Select, Athena | Query Acceleration, Synapse | BigQuery External Tables | OCI Data Flow (Spark) |
 

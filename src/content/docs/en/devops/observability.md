@@ -143,6 +143,7 @@ Looking at AWS CloudWatch, Azure Monitor, and Google Cloud Cloud Monitoring sepa
 | --- | --- | --- |
 | **OpenTelemetry standardization** | Vendor-neutral instrumentation → collected into a single backend | OTel Collector + Grafana/Datadog |
 | **3rd-party unified platform** | Metrics/logs from every vendor into a single SaaS | Datadog, New Relic, Dynatrace, Splunk |
+| Vendor-native integration | Unify AWS and Azure telemetry | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
 | **Open-source stack** | Self-operated, no vendor lock-in | Prometheus + Grafana + Loki + Tempo |
 
 **Considerations when building unified monitoring:**

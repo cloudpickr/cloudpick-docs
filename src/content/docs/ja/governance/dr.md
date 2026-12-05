@@ -115,7 +115,7 @@ DRリージョンにコアインフラを最小/縮小規模で常時稼働さ�
 
 | 役割 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| DRオーケストレーション | Elastic Disaster Recovery (DRS) | Azure Site Recovery (Resiliencyで統合管理) | —（アーキテクチャパターンとして構成） | Full Stack DR |
+| DRオーケストレーション | Elastic Disaster Recovery (DRS、EBS Multi-AZボリューム対応) | Azure Site Recovery (Resiliencyで統合管理)。Infrastructure Resiliency Manager(GA、Service Groupsとレジリエンシ目標に基づく評価) | —（アーキテクチャパターンとして構成） | Full Stack DR |
 | DBリアルタイムレプリケーション | RDS Cross-Region Read Replica、Aurora Global DB | Azure SQL Geo-Replication | Cloud SQL Cross-Region Replica | Data Guard (Active) |
 | トラフィック切り替え | Route 53 Failover | Traffic Manager / Front Door | Cloud DNS + Global LB | DNS Traffic Management |
 
@@ -161,7 +161,7 @@ DRテストを超えて、日常的に障害を注入してシステムの復元
 | ベンダー | ネイティブツール |
 | --- | --- |
 | AWS | [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/) |
-| Azure | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) |
+| Azure | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces(GA、クラシックExperimentsの代替)。AKS拡張(Public Preview) |
 
 Google CloudとOCIはネイティブなカオスエンジニアリングサービスを提供していません。Gremlin、LitmusChaosなどのベンダー中立なサードパーティツールを使用し、これらはAWS・Azureを含むすべてのクラウドでも動作します。
 
@@ -202,14 +202,15 @@ Google CloudとOCIはネイティブなカオスエンジニアリングサー�
 ### AWS
 
 - [AWS Disaster Recovery ホワイトペーパー](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html)
-- [AWS Elastic Disaster Recovery](https://docs.aws.amazon.com/drs/) — 2026年の更新: Fast Recoveryモード（変換プロセスをスキップして復旧時間を短縮）、IPv6対応、European Sovereign Cloud対応
+- [AWS Elastic Disaster Recovery](https://docs.aws.amazon.com/drs/) — 2026年の更新: Fast Recoveryモード（変換プロセスをスキップして復旧時間を短縮）、IPv6対応、European Sovereign Cloud対応、EBS Multi-AZボリューム対応
 - [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/)
 
 ### Azure
 
 - [Azure Site Recovery ドキュメント](https://learn.microsoft.com/en-us/azure/site-recovery/)
 - [Azure Resiliency (旧 Business Continuity Center)](https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview) — Zone Resiliency、HA、Backup & DR、ランサムウェア保護を統合する単一管理プラットフォームへリブランド
-- [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/)
+- [Azure Infrastructure Resiliency Manager](https://azure.microsoft.com/en-us/products/infrastructure-resiliency-manager) — GA。Service Groupsとレジリエンシ目標に基づく評価
+- [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces GA(クラシックExperimentsの代替)。AKS拡張はPublic Preview
 
 ### Google Cloud
 

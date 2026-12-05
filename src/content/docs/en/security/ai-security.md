@@ -67,7 +67,7 @@ When retrieving documents in a RAG pipeline, only documents the user is authoriz
 
 ## Controlling Agent Permissions
 
-Apply the principle of least privilege when an AI agent calls tools.
+Apply the principle of least privilege when an AI agent calls tools. [AWS Greenlight](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/) is a separate service from Bedrock Guardrails and is in Preview. It drafts policies from natural-language rules and verifies them with automated reasoning. Approved policies are enforced outside the agent through deterministic checks before tool calls run.
 
 - **Tool whitelisting** — explicitly restrict which tools the agent can call
 - **Read/write separation** — separate query tools from mutation tools, and require human approval for mutations
@@ -91,7 +91,7 @@ This incident was a **loss of containment at runtime**, not prompt injection. Mi
 | **Behavioral observability / log monitoring** | Observe the agent's network, tool, and file activity in real time and cut off anomalous deviations immediately (a key aggravating factor in the incident was the absence of log monitoring) |
 | **Human approval gate** | Require human approval for actions that affect external systems |
 
-From a multicloud standpoint, the agent runtime (a managed agent platform or self-built) should be evaluated on its **egress policy, isolation level, and audit-log availability** as part of vendor selection.
+From a multicloud standpoint, the agent runtime (a managed agent platform or self-built) should be evaluated on its **egress policy, isolation level, and audit-log availability** as part of vendor selection. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) for agents and for threats are in gated preview. Its [software supply chain blocking capability](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) is in public Preview and checks open-source packages before installation to block malicious packages. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) is a GA service that continuously collects audit evidence.
 
 ## Vendor Guardrail Services
 
@@ -99,7 +99,9 @@ From a multicloud standpoint, the agent runtime (a managed agent platform or sel
 | --- | --- | --- |
 | AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | Content filters, PII detection/masking, topic blocking, word filters, prompt attack detection, hallucination detection (Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | Harmful content detection (violence/hate/sexual/self-harm), prompt shields |
+| Azure | [Microsoft Defender runtime protection for local AI agents](https://news.microsoft.com/events/ignite/2026/book-of-news) | GA for supported Windows agents according to the Ignite 2026 announcement. Defender for Endpoint P2 provides Audit and Block modes. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) lists the feature as Preview |
 | Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | Configurable blocking thresholds per safety category |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | Screening for images embedded in supported documents (GA) |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **GA May 2026.** A Gemini-based autonomous security platform integrating Wiz, Mandiant, and Security Operations. Threat modeling, automated response, continuous monitoring |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Content moderation, PII detection, prompt injection defense |
 
@@ -107,20 +109,21 @@ From a multicloud standpoint, the agent runtime (a managed agent platform or sel
 Automated Reasoning checks currently support **English (US) only**, detect mode only, and no streaming. For Korean-language workloads, pair it with other hallucination detection methods (e.g., RAG-based verification).
 :::
 
-### Model-Level Guardrails — Claude Fable 5 / Mythos
+### Model-Level Guardrails and Access Controls
 
-In June 2026, Anthropic introduced a new approach in which **guardrails are built into the model itself**. Claude Fable 5 has Mythos-level capability while blocking dangerous requests in cybersecurity, biology, and chemistry at the model level.
+[Claude Fable 5.2 and Claude Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) share an underlying model and differ in safeguards and access controls.
 
 | Model | Approach | Availability |
 | --- | --- | --- |
-| **Claude Fable 5** | Mythos-level capability + built-in guardrails. Automatically blocks dangerous cyber/bio/chemistry-related requests | GA, all users |
-| **Claude Mythos 5** | Guardrails can be selectively disabled. Accessible only for cyber defense and research purposes | Limited access (trusted organizations only) |
+| [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | Safeguards apply to cybersecurity and biology requests | GA (November 9, 2026) |
+| [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Uses different safeguards from Fable | Limited to organizations approved through Anthropic verification programs. Preview on Amazon Bedrock |
+| [OpenAI GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) | Limited to approved OpenAI Daybreak Red customers | Restricted availability through Trusted Access on Amazon Bedrock since December 1, 2026 |
 
 **Operational implications:**
 
-- When using Fable 5 on Bedrock, Bedrock Guardrails and the model's built-in guardrails operate **in tandem**
+- When using Fable 5.2 on Bedrock, Bedrock Guardrails and the model's built-in guardrails operate **in tandem**
 - The model's built-in guardrails cannot be disabled by users, making them suitable for environments with high security requirements
-- There has been controversy over "silent downgrade" (not disclosing the reason for refusal), and Anthropic is working to improve transparency
+- The [Claude API documentation](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) specifies that when Fable 5.2 declines a request, the response identifies the policy category in `stop_details`
 
 ## Agent Security in CI/CD Pipelines
 

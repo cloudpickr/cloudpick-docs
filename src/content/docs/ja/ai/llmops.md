@@ -110,7 +110,8 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 | [Braintrust](https://www.braintrust.dev/) | トレース→評価データセット→CIゲート自動化、Topicsクラスタリング |
 | [Arize AX](https://arize.com/) | 継続的評価、トラジェクトリ精度、ドリフト検出 |
 | [Galileo](https://www.galileo.ai/) | Luna評価器(低コスト/低レイテンシ)、ツール選択品質、失敗クラスタリング |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)(AWS) | CloudWatch + OTEL自動計装、セッション/ツール/メモリメトリクス |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)(AWS) | CloudWatch + OTEL自動計装、セッション/ツール/メモリメトリクス、[セッション・トレース・スパン別の推定コスト可視化およびAWS Agent Registryベースのフリートコスト参照](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)（Preview、フリート表示はAgentCore Runtime上のエージェント対象） |
+| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)(AWS) | エージェント実験（CI回帰ゲート）・SLO、エージェントコスト可視化（Preview、Bedrockモデル呼び出し・評価を推定）、[CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/)による先制的な異常検知（Preview、閾値ルールなしでテレメトリを分析） |
 | [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability)(Azure) | OTELベースのマルチエージェントトレーシング、継続的評価、Azure Monitor連携 |
 | [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview)(Google) | Cloud Trace連携、ADKトレーシング、モデル+ツールタイムライン |
 | [Langfuse](https://langfuse.com/)(オープンソース) | セルフホスティング、フレームワーク非依存トレーシング、コスト追跡、プロンプト管理 |
@@ -126,7 +127,7 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 | --- | --- |
 | **モデルFallback** | 主モデルの障害/遅延時に代替モデルへ自動切り替え(例: メインのClaude系 → GPT系 → Gemini系) |
 | **Rate Limit対応** | ベンダーのRate Limitに達した際にキューイングまたは代替プロバイダへルーティング |
-| **Budget Guardrail** | 日次/月次コスト上限を設定。超過時にリクエストを拒否するか、より安価なモデルへ切り替え |
+| **Budget Guardrail** | 日次/月次コスト上限を設定。超過時にリクエストを拒否するか、より安価なモデルへ切り替え（例: [Amazon Bedrock Gateway](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/)（gated preview、対象顧客限定）はIdP・IAMベースで日次・週次・月次のドル上限を強制） |
 | **PIIマスキング** | プロンプト/応答ログの個人情報を自動マスキングしてから保存 |
 
 ## よくある間違い
@@ -154,6 +155,10 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 ### AWS
 
 - [AWS Bedrock Evaluationsドキュメント](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html)
+- [Amazon Bedrock AgentCoreコスト可視化発表（Preview）](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)
+- [Amazon CloudWatch Omniエージェント実験・コスト・SLO発表](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)
+- [Amazon CloudWatch Observations発表（Preview）](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/)
+- [Amazon Bedrock Gateway発表（gated preview）](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/)
 
 ### Azure
 

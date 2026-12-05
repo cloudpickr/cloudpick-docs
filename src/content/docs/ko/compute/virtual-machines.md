@@ -28,8 +28,8 @@ description: "범용, Arm, GPU 가상머신 제품과 이미지(OS 템플릿)를
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | EC2 Graviton (최신 m9g/c9g/r9g, m8g, t4g 등) | 자체 설계 Arm 프로세서(최신 Graviton5, 이전 세대 Graviton4/3/2 병행). x86 대비 높은 가격 대비 성능 |
-| Azure | Cobalt 100 (Dpsv6 등) / Dpsv5 시리즈 | 자체 설계 Cobalt 100 및 Ampere Altra 기반 |
+| AWS | EC2 Graviton (최신 m9g/c9g/r9g, m8g, t9g(버스터블, GA), t4g 등) | 자체 설계 Arm 프로세서(최신 Graviton5, 이전 세대 Graviton4/3/2 병행). x86 대비 높은 가격 대비 성능. Graviton5의 I9g/I9ge/X9g/X9gd는 GA, C9gn(Nitro v7 기반)과 X9gdz는 프리뷰. |
+| Azure | Cobalt 200 VM(GA) / Cobalt 100 (Dpsv6 등) / Dpsv5 시리즈 | 자체 설계 Cobalt 200/100 및 Ampere Altra 기반. Cobalt 200은 일부 리전에서 제공하며 2026년 말까지 확대 계획 |
 | Google Cloud | Axion (C4A) / Tau T2A | 자체 설계 Axion 및 Arm 기반 범용 |
 | OCI | Ampere A1 Compute | Ampere Altra 기반. 무료 티어 제공 |
 
@@ -37,9 +37,9 @@ description: "범용, Arm, GPU 가상머신 제품과 이미지(OS 템플릿)를
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | P5, **G7**, G5, Inf2, Trn1/Trn2 | NVIDIA (H100, **RTX PRO 4500 Blackwell**) + 자체 칩(Inferentia, Trainium). G7은 최초 주요 클라우드 RTX PRO Blackwell 제공 |
+| AWS | P7(GA, EC2 Capacity Blocks for ML 경유), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + 자체 칩(Inferentia, Trainium). G7은 최초 주요 클라우드 RTX PRO Blackwell 제공 |
 | Azure | NC, ND, NV 시리즈 | NVIDIA A100, H100 |
-| Google Cloud | A3, A2, G2 시리즈 + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 자체 TPU (7세대 Ironwood/TPU7x 최신) |
+| Google Cloud | A3, A2, G2 시리즈 + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 자체 TPU (7세대 Ironwood/TPU7x GA, 8세대 TPU 8t/8i 계열 출시 예정) |
 | OCI | GPU Instances (A10, A100, H100) | NVIDIA GPU. Bare Metal 옵션 제공 |
 
 :::note
@@ -75,8 +75,8 @@ VM은 **관리 부담이 가장 큰 컴퓨팅 서비스**입니다. OS 패치, �
 | CPU/메모리를 1 vCPU 단위로 자유 조합하고 싶을 때 | Google Cloud Compute Engine (Custom Machine Type) 또는 OCI (Flexible Shape) |
 | Arm 기반 비용 절감이 목표일 때 | AWS EC2 Graviton |
 | 무료 티어로 Arm VM을 사용하고 싶을 때 | OCI Ampere A1 |
-| GPU/AI 가속기 + 자체 칩(Inferentia, Trainium)이 필요할 때 | AWS EC2 (P5, Inf2, Trn1) |
-| Bare Metal 서버가 필요할 때 | OCI Bare Metal 또는 AWS Bare Metal |
+| GPU/AI 가속기 + 자체 칩(Inferentia, Trainium)이 필요할 때 | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
+| Bare Metal 서버가 필요할 때 | OCI Bare Metal, AWS Bare Metal 또는 Google Cloud C4D 베어메탈(GA). 로컬 SSD를 갖춘 `*-lssd-metal`과 인스턴스당 최대 10개 NIC 지원은 프리뷰 |
 
 ## 구매 옵션 (가격 모델)
 
@@ -96,7 +96,7 @@ VM은 **관리 부담이 가장 큰 컴퓨팅 서비스**입니다. OS 패치, �
 | --- | --- | --- | --- |
 | AWS | On-Demand | Reserved Instance + Savings Plans | Spot Instance |
 | Azure | Pay-As-You-Go | Reserved VM Instance + Savings Plan | Spot VM |
-| Google Cloud | On-Demand | Committed Use Discount (CUD) | Preemptible / Spot VM |
+| Google Cloud | On-Demand | Committed Use Discount (CUD). Google Cloud 콘솔에서 온디맨드 예약 생성 시 예약 리소스와 일치하는 하드웨어 리소스 기반 약정을 구매하고 연결할 수 있음(GA) | Preemptible / Spot VM |
 | OCI | Pay-As-You-Go | Monthly Flex / Annual Flex / Universal Credits | Preemptible Instance |
 
 > 위 수치는 문서 작성 시점 기준이며 변동될 수 있습니다. 최신 가격은 각 벤더 공식 가격표를 확인하세요.

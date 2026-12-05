@@ -23,8 +23,8 @@ description: "데이터 파이프라인(ETL/ELT)의 개념, 벤더별 서비스,
 
 | 벤더 | 배치 ETL/ELT | 스트리밍 | 오케스트레이션 |
 | --- | --- | --- | --- |
-| AWS | [Glue](https://docs.aws.amazon.com/glue/) (서버리스 Spark) | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/), [MWAA](https://docs.aws.amazon.com/mwaa/) (Airflow) |
-| Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/) | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factory 파이프라인, [Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
+| AWS | [Glue](https://docs.aws.amazon.com/glue/) (서버리스 Spark). [Glue 6.1](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/)은 내장 데이터 계보, 사용량 추적용 시스템 테이블, Apache Iceberg 구체화 뷰의 증분 갱신 개선을 정식 제공합니다(2026.11). [Glue Data Catalog](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/)는 Snowflake Horizon Catalog와 Databricks Unity Catalog의 데이터셋 탐색을 정식 지원합니다(2026.11). [AWS Context](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)는 데이터 간 관계, 비즈니스 용어, 정책을 그래프로 매핑하는 기능을 정식 제공하며, 적격 AWS 데이터·분석 서비스의 그래프 생성과 저장에는 추가 요금이 없습니다. 온톨로지와 일부 커넥터는 프리뷰입니다(2026.12). | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/), [MWAA](https://docs.aws.amazon.com/mwaa/) (Airflow) |
+| Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/). [Fabric Dataflow Gen2의 Mapping Data Flow 변환](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new#generally-available-features)은 정식 제공되며, Spark 기반 변환을 실행하거나 적격 Data Factory·Synapse 파이프라인을 마이그레이션할 때 사용할 수 있습니다(2026.11). | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factory 파이프라인, [Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
 | Google Cloud | [Dataflow](https://cloud.google.com/dataflow/docs) (Apache Beam) | Dataflow (통합) | [Cloud Composer](https://cloud.google.com/composer/docs) (Airflow), [Workflows](https://cloud.google.com/workflows/docs) |
 | OCI | [OCI Data Integration](https://docs.oracle.com/en-us/iaas/data-integration/home.htm) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) + [Data Flow](https://docs.oracle.com/en-us/iaas/data-flow/using/home.htm) (Spark) | OCI Data Integration 파이프라인 |
 
@@ -77,7 +77,7 @@ Zero-ETL은 **단순 복제**에 적합하고, 복잡한 변환·다중 소스 �
 | 요구사항 | 권장 |
 | --- | --- |
 | 단순 복제 (같은 벤더, 변환 불필요) | Zero-ETL |
-| 서버리스 배치 ETL (Spark) | Glue, Dataflow, Data Flow |
+| 서버리스 배치 ETL (Spark) | Glue 6.1 (정식 제공), Dataflow, Data Flow |
 | 코드 없는 ETL (GUI 기반) | Data Factory, OCI Data Integration |
 | 배치+스트리밍 통합 (Apache Beam) | Google Cloud Dataflow |
 | 워크플로 오케스트레이션 (DAG) | Airflow (MWAA, Cloud Composer), Step Functions |

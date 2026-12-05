@@ -33217,6 +33217,215 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "83b7cbcec2e73408abf83f54",
+      "path": "src/content/docs/ko/networking/multicloud-networking.md",
+      "axis": 2,
+      "reason": "AWS Interconnect - last mile is now generally available with Megaport (https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e7f69e3a519a06ab095bbcdf",
+      "path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+      "axis": 2,
+      "reason": "AWS Interconnect - last mile is now generally available with Megaport (https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9f11591ac45b567c5d27248f",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "Google Cloud VMware Engine (https://docs.cloud.google.com/release-notes#November_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e85f7b487da39831af66bee8",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "Google Cloud VMware Engine (https://docs.cloud.google.com/release-notes#November_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1bb36bae98fbd4e2d7d1fa6a",
+      "path": "src/content/docs/ko/storage/block-and-file.md",
+      "axis": 2,
+      "reason": "Google Cloud VMware Engine (https://docs.cloud.google.com/release-notes#November_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1ecac7cd0c1a5e393f29678b",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#November_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "844bf22433238422934f3494",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_04_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_04_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c13b5dfd16aff6a61afccdc1",
+      "path": "src/content/docs/ko/devops/monitoring.md",
+      "axis": 2,
+      "reason": "Cloud Monitoring (https://docs.cloud.google.com/release-notes#December_04_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_04_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2a36e2a61d1e4f64f2b61a15",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Airflow (https://docs.cloud.google.com/release-notes#December_04_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_04_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "376c4becf46ead9b0aa30734",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Ability to choose Autonomous Recovery Service as the backup destination in Oracle Database@Azure (https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-recovery-service.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-recovery-service.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3c8d153647b31a0f1b9be833",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "Ability to choose Autonomous Recovery Service as the backup destination in Oracle Database@Azure (https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-recovery-service.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-recovery-service.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "90505ee74226c0da46a9f589",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Ability to choose Autonomous Recovery Service as the backup destination in Oracle Database@Azure (https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-recovery-service.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-recovery-service.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6b6047d593f9cf379dd87c13",
+      "path": "src/content/docs/ko/ai/gpu-infra/distributed-training.md",
+      "axis": 2,
+      "reason": "TP and TPURGENT Services for Autonomous AI Lakehouse (https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-services-lakehouse.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/autonomous-database-dedicated/adbd-services-lakehouse.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b2a936b6d24a0cbe9f36540f",
+      "path": null,
+      "axis": 3,
+      "reason": "Vertex AI Search (https://docs.cloud.google.com/release-notes#November_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7ee0c0d3c2c4398836f07d2e",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps Marketplace (https://docs.cloud.google.com/release-notes#November_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ec528c3102924a4e1b816486",
+      "path": null,
+      "axis": 3,
+      "reason": "Gemini Enterprise (https://docs.cloud.google.com/release-notes#December_04_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_04_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "80e93d05aa8e6124a16bbe95",
+      "path": null,
+      "axis": 3,
+      "reason": "Dataform (https://docs.cloud.google.com/release-notes#December_04_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_04_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c689960a86af4d2e5f2d9bf0",
+      "path": null,
+      "axis": 3,
+      "reason": "Retain backups after database termination (https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3bb1274811d9e81d25294993",
+      "path": null,
+      "axis": 3,
+      "reason": "Semantic Context for Select AI (https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-semantic-select-ai.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-semantic-select-ai.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -33614,9 +33823,9 @@
       },
       "2026-11-24": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-08": {
         "aws": "complete",
@@ -33627,7 +33836,7 @@
       "2026-11-25": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-09": {
@@ -33649,7 +33858,7 @@
         "oci": "complete"
       },
       "2026-11-27": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -33727,6 +33936,18 @@
         "oci": "provisional"
       },
       "2026-12-04": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-17": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-05": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -34114,9 +34335,9 @@
       },
       "2026-11-24": {
         "aws": "2026-12-01T16:11:28.735Z",
-        "gcp": "2026-11-25T08:43:19.465Z",
+        "gcp": "2026-12-05T07:55:34.250Z",
         "azure": "2026-12-04T01:10:12.021Z",
-        "oci": "2026-11-25T08:43:19.465Z"
+        "oci": "2026-12-05T07:55:34.250Z"
       },
       "2026-10-08": {
         "aws": "2026-11-25T08:43:19.465Z",
@@ -34127,7 +34348,7 @@
       "2026-11-25": {
         "aws": "2026-12-02T21:39:35.030Z",
         "gcp": "2026-11-26T08:27:28.953Z",
-        "azure": "2026-11-26T08:27:28.953Z",
+        "azure": "2026-12-05T07:55:34.250Z",
         "oci": "2026-11-26T08:27:28.953Z"
       },
       "2026-10-09": {
@@ -34149,7 +34370,7 @@
         "oci": "2026-11-27T08:42:27.515Z"
       },
       "2026-11-27": {
-        "aws": "2026-11-28T07:56:00.417Z",
+        "aws": "2026-12-05T07:55:34.250Z",
         "gcp": "2026-11-28T07:56:00.417Z",
         "azure": "2026-11-28T07:56:00.417Z",
         "oci": "2026-11-28T07:56:00.417Z"
@@ -34227,10 +34448,22 @@
         "oci": "2026-12-04T01:10:12.021Z"
       },
       "2026-12-04": {
-        "aws": "2026-12-04T01:10:12.021Z",
-        "gcp": "2026-12-04T01:10:12.021Z",
-        "azure": "2026-12-04T01:10:12.021Z",
-        "oci": "2026-12-04T01:10:12.021Z"
+        "aws": "2026-12-05T07:55:34.250Z",
+        "gcp": "2026-12-05T07:55:34.250Z",
+        "azure": "2026-12-05T07:55:34.250Z",
+        "oci": "2026-12-05T07:55:34.250Z"
+      },
+      "2026-10-17": {
+        "aws": "2026-12-05T07:55:34.250Z",
+        "gcp": "2026-12-05T07:55:34.250Z",
+        "azure": "2026-12-05T07:55:34.250Z",
+        "oci": "2026-12-05T07:55:34.250Z"
+      },
+      "2026-12-05": {
+        "aws": "2026-12-05T07:55:34.250Z",
+        "gcp": "2026-12-05T07:55:34.250Z",
+        "azure": "2026-12-05T07:55:34.250Z",
+        "oci": "2026-12-05T07:55:34.250Z"
       }
     }
   },

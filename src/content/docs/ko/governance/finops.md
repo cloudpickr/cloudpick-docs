@@ -58,21 +58,25 @@ AI 워크로드(LLM API 호출, GPU 학습/추론)는 전통적 클라우드 비
 - **모델 계층화** — 간단한 분류는 경량 모델(GPT-5.6 Luna, Haiku), 복잡한 추론은 고성능 모델
 - **프롬프트 캐싱** — 반복되는 시스템 프롬프트를 캐싱하여 입력 토큰 절감
 - **비용 태그** — AI 워크로드를 별도 태그(`ai:true`, `model:claude-fable-5`)로 분리 추적
+- **플랫폼 내장 비용 제어** — [Microsoft Foundry 비용 제어](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)(Public Preview)처럼 프로젝트·모델 배포·에이전트·호스팅 에이전트 세션 단위로 지출·토큰 예산을 설정하고 임계치 도달 시 알림 또는 요청 차단을 적용(Preview 범위는 GPT·OpenAI o-시리즈 모델의 모델 토큰으로 한정되며, 타사 모델·PTU·도구/컴퓨트 비용은 제외)
 
 :::note
 GPU 학습/추론 인프라에 특화된 비용 최적화(용량 예약·스팟·right-sizing·유휴 회수·GPU-시간 배분)는 [GPU 인프라 — 추론 서빙·안정성·비용 최적화](../../ai/gpu-infra/serving-reliability-cost/#비용-최적화)를 참고하세요.
 :::
 
-### AWS FinOps Agent [Preview]
+### AWS Ops Agent for FinOps [Preview]
 
-2026년 6월 공개된 [AWS FinOps Agent](https://aws.amazon.com/blogs/aws-cloud-financial-management/aws-finops-agent-is-now-public-preview/)([공식 문서](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html) 기준 2026년 10월 현재 Public Preview)는 AWS Cost Anomaly Detection의 이벤트를 받아 비용 이상을 조사하고, 설정에 따라 조사 보고서를 Slack 또는 Jira로 전달할 수 있습니다.
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)(구 AWS FinOps Agent, [공식 문서](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html) 기준 Preview)는 [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)(구 AWS DevOps Agent)의 FinOps 전문 영역입니다. 관리 계정 또는 위임 관리자 계정에서 AWS Organization 단위로 한 번 설정해 조직 전체 계정의 비용 이상 조사, 자연어 비용 질의, 정기 비용 보고서 생성을 수행하며, 조사 보고서를 Slack 또는 Jira로 전달할 수 있습니다.
+
+함께 제공되는 [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)(Preview)는 별도 비용 데이터 파이프라인 없이 13개월 분량의 시간별·리소스 수준 비용·사용량 데이터를 CUR 2.0 스키마로 제공하는 관리형 데이터 계층으로, FinOps 에이전트가 SQL로 직접 조회해 리소스·태그별 비용 변화를 분석할 수 있게 합니다(Preview에서는 FinOps 에이전트 연동에 제공).
 
 | 기능 | 설명 |
 | --- | --- |
-| 이상 조사 | AWS Cost Anomaly Detection 이벤트를 받아 비용 이상 조사 |
-| 근본 원인 분석 | 비용 이상의 원인을 분석한 조사 보고서 제공 |
-| 결과 전달 | 선택적으로 조사 보고서를 Slack 또는 Jira로 전달 |
-| 상태 | Public Preview (2026.06) |
+| 이상 조사 및 질의 | AWS Cost Anomaly Detection 이벤트 기반 비용 이상 조사, 근본 원인 분석, 자연어 비용 질의 |
+| 조직 단위 설정 | 관리 계정 또는 위임 관리자 계정에서 AWS Organization 전체 계정 범위로 일괄 설정 |
+| Data Hub 연동 (Preview) | 13개월 시간별·리소스 수준 CUR 2.0 데이터를 SQL로 조회해 리소스·태그별 원인 분석 |
+| 결과 전달 및 연동 | 정기 보고서 생성, Slack·Jira 전달, AWS Ops Agent 채팅 연동 |
+| 상태 | Preview (2026.12 AWS Ops Agent for FinOps로 재편) |
 
 ## 실무 적용 순서
 
@@ -236,10 +240,12 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 
 | 유형 | 특징 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **인스턴스 예약** | 특정 인스턴스 타입 고정 | Reserved Instances | Reserved VM Instances | — | — |
+| **인스턴스 예약** | 특정 인스턴스 타입 고정 | Reserved Instances | Reserved VM Instances | 하드웨어 리소스 기반 CUD + 온디맨드 예약 | — |
 | **사용 금액 약정 (유연)** | 시간당 지출 금액 약정, 인스턴스 유형 변경 가능 | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
 | **자동 할인** | 약정 없이 사용량에 따라 자동 할인 | — | — | SUD (Sustained Use Discount) | — |
 | **스팟/Preemptible** | 중단 가능 대신 60–90% 할인 | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+
+Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예약을 생성할 때 예약 리소스 수량·유형에 맞는 [하드웨어 리소스 기반 CUD를 결합 구매·연결](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)할 수 있습니다(GA, 2026-11-25, [릴리스 노트](https://docs.cloud.google.com/compute/docs/release-notes)).
 
 ### 적용 전략
 
@@ -295,14 +301,18 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 ### AWS
 
 - [AWS Cost Management 문서](https://docs.aws.amazon.com/cost-management/)
+- [AWS Ops Agent for FinOps 문서 (Preview)](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
+- [AWS Billing and Cost Management Data Hub 발표 (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)
 
 ### Azure
 
 - [Microsoft Cost Management 문서](https://learn.microsoft.com/en-us/azure/cost-management-billing/)
+- [Microsoft Foundry 비용 제어 개요 (Public Preview)](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)
 
 ### Google Cloud
 
 - [Cloud Billing 문서](https://cloud.google.com/billing/docs)
+- [Compute Engine 예약 생성 시 약정 결합 구매](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)
 
 ### OCI
 

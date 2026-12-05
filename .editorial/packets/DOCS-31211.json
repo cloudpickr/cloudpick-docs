@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31211",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1·2: AWS AI Factories(EuroHPC 동명 구분), Azure Foundry Local on Azure Local GA, Oracle AI Database@* FedRAMP Class D 추진(계획)을 eu/sovereign-ai.md·us/fedramp.md·glossary.md(ko/en/ja)에 반영했다. 새 문서·제목·분할·사이드바는 없다.",
+    "문서 기준 마커는 기존 월(eu/sovereign-ai: 2026년 10월, us/fedramp·glossary: 2026년 9월)을 유지한다. 이 PR은 확인된 사실·혼동 방지 서술만 바꾼다.",
+    "보류: 없음. 사실표 3항목 모두 공식 1차 출처에서 직접 확인 후 반영했다. AWS AI Factories를 EU 정책 사업으로 서술하지 않았고, Oracle Class D는 취득·일정 미확정의 추진/계획으로만 적었다."
+  ],
+  "target_path": "src/content/docs/ko/eu/sovereign-ai.md",
+  "changed_paths": [
+    "src/content/docs/ko/eu/sovereign-ai.md",
+    "src/content/docs/en/eu/sovereign-ai.md",
+    "src/content/docs/ja/eu/sovereign-ai.md",
+    "src/content/docs/ko/us/fedramp.md",
+    "src/content/docs/en/us/fedramp.md",
+    "src/content/docs/ja/us/fedramp.md",
+    "src/content/docs/ko/glossary.md",
+    "src/content/docs/en/glossary.md",
+    "src/content/docs/ja/glossary.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "grok-4.7",
+    "provider": "xai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "AWS AI Factories는 2026년 12월 2일부터 Amazon Bedrock을 통해 Anthropic Claude 및 OpenAI 모델을 고객 데이터센터에서 온프레미스 추론으로 제공한다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+      "quote": "AWS AI Factories now offer Claude models from Anthropic and models from OpenAI through Amazon Bedrock, with inference running in customers' own data centers.",
+      "checked_at": "2026-12-04T20:44:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS AI Factories의 Claude·OpenAI 모델 제공 범위는 지역(geography)에 따라 다르다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+      "quote": "Claude and OpenAI models are available in AWS AI Factories, with model availability varying by geography.",
+      "checked_at": "2026-12-04T20:44:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Microsoft Foundry Local은 Azure Local에서 2026년 11월 17일 기준 GA이며, 연결·단절 환경에서 로컬 모델 추론을 지원한다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886",
+      "quote": "Foundry Local is now generally available on Azure Local. Organizations can deploy and run AI models close to their data, enabling local inference in connected and disconnected environments while maintaining control over their infrastructure, data, and operations.",
+      "checked_at": "2026-12-04T20:44:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Foundry Local의 Agent Service(에이전트 서비스)는 Preview이다.",
+      "source_url": "https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886",
+      "quote": "Agent service (preview): Build and orchestrate agents, even in fully disconnected environments.",
+      "checked_at": "2026-12-04T20:44:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Agents and Tools with Foundry Local 플랫폼은 Azure Arc-enabled Kubernetes on Azure Local에서 GA이며, Agent Service는 Preview로 남아 있다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes",
+      "quote": "Agents and Tools with Foundry Local is generally available on Azure Arc-enabled Kubernetes on Azure Local. The generally available platform includes document ingestion and retrieval, named knowledge sources, collections, Indexed Sources MCP, and customer-visible monitoring. Agent Service and managed knowledge-base connections are in preview.",
+      "checked_at": "2026-12-04T20:44:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Oracle은 Oracle AI Database@AWS, Oracle AI Database@Azure, Oracle AI Database@Google Cloud에 대해 FedRAMP Class D(구 FedRAMP High) 인증 취득을 계획(추진) 중이며, 2026년 10월 27일 발표 기준으로 인증 취득·일정은 확정되지 않았다.",
+      "source_url": "https://www.oracle.com/news/announcement/ai-world-oracle-plans-to-expand-multicloud-ai-database-services-to-us-government-and-public-sector-workloads-2026-10-27/",
+      "quote": "Oracle today announced plans to obtain FedRAMP Class D (formerly FedRAMP High) certification for Oracle AI Database@AWS, Oracle AI Database@Azure, and Oracle AI Database@Google Cloud.",
+      "checked_at": "2026-12-04T20:44:00Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

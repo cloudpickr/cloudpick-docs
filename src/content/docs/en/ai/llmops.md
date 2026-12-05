@@ -110,7 +110,8 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 | [Braintrust](https://www.braintrust.dev/) | Trace → eval dataset → CI gate automation, Topics clustering |
 | [Arize AX](https://arize.com/) | Continuous evaluation, trajectory accuracy, drift detection |
 | [Galileo](https://www.galileo.ai/) | Luna evaluators (low cost/latency), tool selection quality, failure clustering |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL auto-instrumentation, session/tool/memory metrics |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL auto-instrumentation, session/tool/memory metrics; [estimated cost visibility by session, trace, and span plus fleet-level cost view via AWS Agent Registry](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview; fleet view targets agents on AgentCore Runtime) |
+| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | Agent experiments (CI regression gates) and SLOs, agent cost visibility (Preview; estimates Amazon Bedrock model calls and evaluations), and proactive anomaly detection via [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) (Preview; analyzes telemetry without threshold rules) |
 | [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability) (Azure) | OTEL-based multi-agent tracing, continuous evaluation, Azure Monitor integration |
 | [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview) (Google) | Cloud Trace integration, ADK tracing, model + tool timeline |
 | [Langfuse](https://langfuse.com/) (Open-source) | Self-hosted, framework-agnostic tracing, cost tracking, prompt management |
@@ -126,7 +127,7 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 | --- | --- |
 | **Model Fallback** | Auto-switch to backup model on primary failure/latency (e.g., primary Claude family → GPT family → Gemini family) |
 | **Rate Limit Handling** | Queue or route to alternate provider when vendor rate limit reached |
-| **Budget Guardrail** | Daily/monthly cost cap. Reject requests or switch to cheaper model on exceed |
+| **Budget Guardrail** | Daily/monthly cost cap. Reject requests or switch to cheaper model on exceed (e.g., [Amazon Bedrock Gateway](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/) (gated preview for select customers) enforces daily, weekly, or monthly dollar limits tied to IdP or IAM identities) |
 | **PII Masking** | Auto-mask PII in prompt/response logs before storage |
 
 ## Common Mistakes
@@ -153,6 +154,10 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 
 ### AWS
 - [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html)
+- [Amazon Bedrock AgentCore cost visibility announcement (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)
+- [Amazon CloudWatch Omni agent experiments, agent cost, and SLOs announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)
+- [Amazon CloudWatch Observations announcement (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/)
+- [Amazon Bedrock Gateway announcement (gated preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/)
 
 ### Azure
 - [Azure AI Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/evaluate-generative-ai-app)

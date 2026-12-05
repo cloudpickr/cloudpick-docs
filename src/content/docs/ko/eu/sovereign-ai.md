@@ -42,6 +42,10 @@ EuroHPC는 2025–2026년 사이 최소 9기의 AI 특화 슈퍼컴퓨터를 신
 AI Factories(다수·중간 규모, 이미 19곳 가동)와 AI Gigafactories(소수·초대형, 아직 착공 전)는 **별개 등급의 사업**입니다. 두 용어를 혼동하지 않아야 합니다.
 :::
 
+:::note
+이 절의 AI Factories는 EU EuroHPC 공동사업의 공공 슈퍼컴퓨팅 거점입니다. AWS가 2026년 12월 2일부터 Amazon Bedrock을 통해 Anthropic·OpenAI 모델을 고객 데이터센터에서 온프레미스 추론으로 제공하는 AWS AI Factories와는 이름이 같을 뿐 별개입니다. 모델 제공 범위는 지역에 따라 다릅니다.
+:::
+
 ## 유럽 파운데이션 모델 제공사
 
 ### Mistral AI — 유럽 최대 상업 FM 제공사
@@ -77,6 +81,7 @@ AI Factories(다수·중간 규모, 이미 19곳 가동)와 AI Gigafactories(소
 
 - **AWS European Sovereign Cloud**: 2026년 1월 GA 발표 시점에 AI를 포함한 90개 이상의 서비스 카테고리 제공을 명시했으나, Bedrock·SageMaker 등 개별 AI/ML 서비스의 구체적 제공 범위는 발표 자료에 명시되지 않았습니다.
 - **Microsoft EU Data Boundary / Bleu·Delos**: EU Data Boundary는 Microsoft 365·Dynamics 365·Power Platform과 대부분의 Azure 서비스의 고객 데이터 EU 역내 처리를 보장하지만, Azure OpenAI 등 생성형 AI 서비스가 동일 범위로 포함되는지는 서비스별로 별도 확인이 필요합니다.
+- **Microsoft Foundry Local on Azure Local**: 2026년 11월 17일 GA. 연결·단절 환경에서 로컬 모델 추론을 지원합니다. Foundry Agent Service는 Preview입니다.
 - **S3NS(Google Cloud × Thales)**: 2025년 12월 SecNumCloud 자격을 취득한 PREMI3NS는 IaaS·CaaS·PaaS 20여 개 서비스로 시작했고, 2026년 상반기 2차 확장 심사에 Cloud Run·Dataproc·Confidential VM 등이 포함되었습니다. Vertex AI·Gemini 등 생성형 AI 서비스의 SecNumCloud 인증 편입 여부는 공식 확인이 필요합니다.
 
 :::caution
@@ -106,4 +111,7 @@ AI Factories(다수·중간 규모, 이미 19곳 가동)와 AI Gigafactories(소
 - [OpenEuroLLM 공식 사이트](https://openeurollm.eu/)
 - [OpenEuroLLM — 1년차 진행 보고](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
 - [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS — AI Factories에서 Anthropic·OpenAI 모델 온프레미스 추론 제공 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+- [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
+- [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)
 - [Thales — S3NS SecNumCloud 자격 취득 발표 (2025.12)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)

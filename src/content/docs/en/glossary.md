@@ -111,6 +111,7 @@ A vendor-neutral glossary of terms commonly used across the cloud documentation.
 | --- | --- |
 | LLM | Large Language Model. A large-scale language model trained on massive amounts of text. Examples include GPT, Claude, and Gemini. |
 | Foundation Model | A model pretrained on large-scale data and used broadly across a wide range of tasks. |
+| AI Factories | Homonyms that must not be conflated. (1) Public supercomputing hubs under the EU EuroHPC Joint Undertaking. (2) AWS AI Factories — an AWS offering that provides Anthropic and OpenAI models through Amazon Bedrock for on-premises inference in customers' data centers (available as of December 2, 2026; model availability varies by geography). |
 | RAG | Retrieval-Augmented Generation. An AI architecture that combines external knowledge retrieval results with LLM response generation. |
 | Vector Store | A storage system that stores the meaning of text or images as vectors and provides similarity search. |
 | Embedding | A conversion of text or images into a meaning-based array of numbers (a vector). Used for similarity search. |

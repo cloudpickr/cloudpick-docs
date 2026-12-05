@@ -1,0 +1,17 @@
+{
+"schema_version":1,
+"jira_key":"DOCS-31213",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["DOCS-31207에서 리뷰 예산(파일당 8,000자·전체 48,000자)에 맞추기 위해 분리한 PR이다. 범위: storage/backup.md, governance/dr.md. 문서 기준 마커는 유지한다.","문서 기준 마커는 2026년 9월(Last reviewed: September 2026 / 文書基準: 2026年9月)을 유지한다. 이 PR은 확인된 사실만 보강한다.","보류: (2) S3 Files VPC 밖 마운트—문서에 S3 Files 서술 위치 없음; (5) Azure Storage Actions 자동 전파—Storage Actions 서술 없음; (7) Azure Storage IPv6—낮은 우선순위·자연 위치 없음; (9) Azure VM 교차 구독 백업—기존 GA·동일 테넌트·리전 서술이 이미 일치; (13)"],
+"target_path":"src/content/docs/ko/storage/backup.md",
+"changed_paths":["src/content/docs/ko/storage/backup.md","src/content/docs/en/storage/backup.md","src/content/docs/ja/storage/backup.md","src/content/docs/ko/governance/dr.md","src/content/docs/en/governance/dr.md","src/content/docs/ja/governance/dr.md"],
+"generated_by_llm":true,
+"writer":{"model":"grok","provider":"xai"},
+"claim_ledger":[
+{"claim":"AWS Backup은 Cohesity 기반 어플라이언스로 온프레미스·자체 관리 워크로드를 사용량 기반 과금으로 보호한다(정식 제공 2026-11-29).","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/","quote":"AWS Backup now extends centralized data protection to on-premises resources and self-managed workloads on AWS,","checked_at":"2026-12-04T20:37:45Z","volatile":true,"status":"verified"},
+{"claim":"AWS Elastic Disaster Recovery는 EBS Multi-AZ 볼륨을 지원한다(정식 제공 2026-11-30).","source_url":"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/","quote":"AWS Elastic Disaster Recovery (AWS DRS) now supports Amazon EBS multi-AZ volumes, which synchronously","checked_at":"2026-12-04T20:38:00Z","volatile":true,"status":"verified"},
+{"claim":"Azure Infrastructure Resiliency Manager는 GA이며 Service Groups와 복원력 목표 기반 평가를 제공한다.","source_url":"https://techcommunity.microsoft.com/blog/reliability-and-resiliency-in-azure/azure-infrastructure-resiliency-manager-is-now-generally-available-with-ai-power/4573791","quote":"Azure Infrastructure Resiliency Manager is now generally available, and its zonal resiliency experience has","checked_at":"2026-12-04T20:38:40Z","volatile":true,"status":"verified"},
+{"claim":"Azure Chaos Studio Workspaces는 GA이며 클래식 Experiments 모델을 대체한다.","source_url":"https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview","quote":"Use Chaos Studio Workspaces, the current resource model, to discover resources, run Scenarios that simulate","checked_at":"2026-12-04T20:38:20Z","volatile":true,"status":"verified"},
+{"claim":"Azure Chaos Studio AKS 확장은 Public Preview이다(사실표의 GA와 다름).","source_url":"https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-aks-extension-overview","quote":"The Chaos Studio extension for AKS is in public preview. Chaos Studio Workspaces is generally available.","checked_at":"2026-12-04T20:38:50Z","volatile":true,"status":"verified"}
+]}

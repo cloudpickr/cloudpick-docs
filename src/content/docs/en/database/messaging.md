@@ -55,6 +55,10 @@ Direct (synchronous) calls between microservices increase coupling and propagate
 | **Event routing** | [EventBridge](https://docs.aws.amazon.com/eventbridge/) | [Event Grid](https://learn.microsoft.com/azure/event-grid/) | [Eventarc](https://cloud.google.com/eventarc/docs) | [OCI Events](https://docs.oracle.com/en-us/iaas/Content/Events/home.htm) |
 | **Streaming (Kafka-compatible)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/) (Kafka protocol compatible) | [Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) (Kafka compatible) |
 
+:::note
+The Azure Service Bus Premium tier supports [Geo-Replication](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication) of metadata and messages on partitioned namespaces as well (GA, Nov 2026; currently supports a single secondary region).
+:::
+
 ## What to choose when
 
 | Requirement | Recommendation |

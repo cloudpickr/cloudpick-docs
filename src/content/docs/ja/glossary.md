@@ -111,6 +111,7 @@ description: "クラウドドキュメントに頻出する用語を、ベンダ
 | --- | --- |
 | LLM | Large Language Model。大量のテキストで学習された大規模言語モデルです。GPT、Claude、Gemini等があります。 |
 | Foundation Model | ファウンデーションモデル。大規模データで事前学習され、さまざまなタスクに汎用的に使えるAIモデルです。 |
+| AI Factories | 同名異義の別概念です。(1) EU EuroHPC共同事業の公共スーパーコンピューティング拠点。(2) AWS AI Factories — Amazon Bedrock経由でAnthropic・OpenAIモデルを顧客データセンターでのオンプレミス推論として提供するAWS製品(2026年12月2日提供開始、地域・モデルにより差あり)。 |
 | RAG | Retrieval-Augmented Generation。外部知識の検索結果をLLMの回答生成に併用するAIアーキテクチャです。 |
 | Vector Store | テキストや画像の意味をベクトルとして保存し、類似度検索を提供するストレージです。 |
 | Embedding | テキストや画像を意味ベースの数値配列（ベクトル）に変換したものです。類似度検索に使用されます。 |

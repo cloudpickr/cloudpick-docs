@@ -42,6 +42,10 @@ EuroHPCは2025～2026年の間に少なくとも9基のAI特化型スーパー�
 AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少数・超大型、まだ着工前)は**別等級の事業**です。この2つの用語を混同しないよう注意が必要です。
 :::
 
+:::note
+この節のAI Factoriesは、EU EuroHPC共同事業の公共スーパーコンピューティング拠点です。AWSが2026年12月2日からAmazon Bedrock経由でAnthropic・OpenAIモデルを顧客データセンターでのオンプレミス推論として提供するAWS AI Factoriesとは、名称が同じなだけで別物です。モデルの提供範囲は地域によって異なります。
+:::
+
 ## 欧州ファウンデーションモデル提供企業
 
 ### Mistral AI — 欧州最大の商用FM提供企業
@@ -77,6 +81,7 @@ AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少�
 
 - **AWS European Sovereign Cloud**: 2026年1月のGA発表時点で、AIを含む90以上のサービスカテゴリの提供を明示しましたが、Bedrock・SageMakerなど個別のAI/MLサービスの具体的な提供範囲は発表資料に明示されていません。
 - **Microsoft EU Data Boundary / Bleu・Delos**: EU Data BoundaryはMicrosoft 365・Dynamics 365・Power Platformと大部分のAzureサービスの顧客データのEU域内処理を保証しますが、Azure OpenAIなど生成AIサービスが同一範囲に含まれるかはサービスごとに別途確認が必要です。
+- **Microsoft Foundry Local on Azure Local**: 2026年11月17日にGA。接続・切断環境でのローカルモデル推論をサポートします。Foundry Agent ServiceはPreviewです。
 - **S3NS(Google Cloud × Thales)**: 2025年12月にSecNumCloud資格を取得したPREMI3NSは、IaaS・CaaS・PaaSの20あまりのサービスから開始し、2026年上半期の第2次拡張審査にはCloud Run・Dataproc・Confidential VMなどが含まれました。Vertex AI・Geminiなど生成AIサービスのSecNumCloud認証への組み込み有無は公式確認が必要です。
 
 :::caution
@@ -105,5 +110,8 @@ AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少�
 - [OpenEuroLLM 公式サイト](https://openeurollm.eu/)
 - [OpenEuroLLM — 1年目の進捗報告](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
 - [AWS — European Sovereign Cloudリリース発表 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS — AI FactoriesでのAnthropic・OpenAIモデルのオンプレミス推論提供 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+- [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
+- [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)
 - [Thales — S3NS SecNumCloud資格取得発表 (2025.12)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
 - [Cohere — Aleph Alphaとの結合取引公式発表 (2026.4)](https://cohere.com/blog/cohere-alephalpha-join-forces)

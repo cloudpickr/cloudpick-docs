@@ -23,8 +23,8 @@ description: "データパイプライン(ETL/ELT)の概念、ベンダー別サ
 
 | ベンダー | バッチETL/ELT | ストリーミング | オーケストレーション |
 | --- | --- | --- | --- |
-| AWS | [Glue](https://docs.aws.amazon.com/glue/)(サーバーレスSpark) | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/)、[MWAA](https://docs.aws.amazon.com/mwaa/)(Airflow) |
-| Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/) | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factoryパイプライン、[Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
+| AWS | [Glue](https://docs.aws.amazon.com/glue/)(サーバーレスSpark)。[Glue 6.1](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/)は組み込みのデータリネージ、使用量追跡用のシステムテーブル、Apache Icebergのマテリアライズドビューの増分更新の改善を一般提供しています（2026年11月）。[Glue Data Catalog](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/)はSnowflake Horizon CatalogとDatabricks Unity Catalogのデータセットの検出を一般提供しています（2026年11月）。[AWS Context](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)はデータ間の関係、ビジネス用語、ポリシーをグラフにマッピングする機能を一般提供しています。対象となるAWSのデータ・分析サービスのグラフ作成と保存には追加料金がかかりません。オントロジーと一部のコネクタはプレビューです（2026年12月）。 | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/)、[MWAA](https://docs.aws.amazon.com/mwaa/)(Airflow) |
+| Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/)。[Fabric Dataflow Gen2のMapping Data Flow変換](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new#generally-available-features)は一般提供され、Sparkベースの変換の実行や対象となるData Factory・Synapseパイプラインの移行に利用できます（2026年11月）。 | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factoryパイプライン、[Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
 | Google Cloud | [Dataflow](https://cloud.google.com/dataflow/docs)(Apache Beam) | Dataflow(統合) | [Cloud Composer](https://cloud.google.com/composer/docs)(Airflow)、[Workflows](https://cloud.google.com/workflows/docs) |
 | OCI | [OCI Data Integration](https://docs.oracle.com/en-us/iaas/data-integration/home.htm) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) + [Data Flow](https://docs.oracle.com/en-us/iaas/data-flow/using/home.htm)(Spark) | OCI Data Integrationパイプライン |
 
@@ -77,7 +77,7 @@ Zero-ETLは**単純レプリケーション**に適しており、複雑な変�
 | 要件 | 推奨 |
 | --- | --- |
 | 単純レプリケーション(同一ベンダー、変換不要) | Zero-ETL |
-| サーバーレスバッチETL(Spark) | Glue、Dataflow、Data Flow |
+| サーバーレスバッチETL(Spark) | Glue 6.1（一般提供）、Dataflow、Data Flow |
 | コードレスETL(GUIベース) | Data Factory、OCI Data Integration |
 | バッチ+ストリーミング統合(Apache Beam) | Google Cloud Dataflow |
 | ワークフローオーケストレーション(DAG) | Airflow(MWAA、Cloud Composer)、Step Functions |

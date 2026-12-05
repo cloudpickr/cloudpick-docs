@@ -28,8 +28,8 @@ description: "汎用、Arm、GPU仮想マシン製品とイメージ(OSテンプ
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | EC2 Graviton (最新 m9g/c9g/r9g、m8g、t4gなど) | 自社設計のArmプロセッサ(最新Graviton5、旧世代Graviton4/3/2も併行提供)。x86に比べ高いコストパフォーマンス |
-| Azure | Cobalt 100 (Dpsv6など) / Dpsv5シリーズ | 自社設計Cobalt 100およびAmpere Altraベース |
+| AWS | EC2 Graviton (最新 m9g/c9g/r9g、m8g、t9g（バースト可能、GA）、t4gなど) | 自社設計のArmプロセッサ(最新Graviton5、旧世代Graviton4/3/2も併行提供)。x86に比べ高いコストパフォーマンス。Graviton5のI9g/I9ge/X9g/X9gdはGA、C9gn（Nitro v7ベース）とX9gdzはプレビュー。 |
+| Azure | Cobalt 200 VM（GA） / Cobalt 100 (Dpsv6など) / Dpsv5シリーズ | 自社設計Cobalt 200/100およびAmpere Altraベース。Cobalt 200は一部リージョンで提供し、2026年末までに拡大予定 |
 | Google Cloud | Axion (C4A) / Tau T2A | 自社設計AxionおよびArmベース汎用 |
 | OCI | Ampere A1 Compute | Ampere Altraベース。無料枠を提供 |
 
@@ -37,9 +37,9 @@ description: "汎用、Arm、GPU仮想マシン製品とイメージ(OSテンプ
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | P5、**G7**、G5、Inf2、Trn1/Trn2 | NVIDIA (H100、**RTX PRO 4500 Blackwell**) + 自社チップ(Inferentia、Trainium)。G7は主要クラウド初のRTX PRO Blackwell提供 |
+| AWS | P7（GA、EC2 Capacity Blocks for ML経由）、P5、**G7**、G5、Inf2、Trn1/Trn2、Trn3（GA） | NVIDIA (Rubin、H100、**RTX PRO 4500 Blackwell**) + 自社チップ(Inferentia、Trainium)。G7は主要クラウド初のRTX PRO Blackwell提供 |
 | Azure | NC、ND、NVシリーズ | NVIDIA A100、H100 |
-| Google Cloud | A3、A2、G2シリーズ + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 自社TPU (第7世代Ironwood/TPU7x最新) |
+| Google Cloud | A3、A2、G2シリーズ + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 自社TPU（第7世代Ironwood/TPU7xはGA、第8世代TPU 8t/8i系は提供予定） |
 | OCI | GPU Instances (A10、A100、H100) | NVIDIA GPU。Bare Metalオプション提供 |
 
 :::note
@@ -75,8 +75,8 @@ VMは**管理負担が最も大きいコンピューティングサービス**�
 | CPU/メモリを1 vCPU単位で自由に組み合わせたいとき | Google Cloud Compute Engine (Custom Machine Type) またはOCI (Flexible Shape) |
 | Armベースのコスト削減が目標のとき | AWS EC2 Graviton |
 | 無料枠でArm VMを使用したいとき | OCI Ampere A1 |
-| GPU/AIアクセラレータ + 自社チップ(Inferentia、Trainium)が必要なとき | AWS EC2 (P5、Inf2、Trn1) |
-| Bare Metalサーバーが必要なとき | OCI Bare MetalまたはAWS Bare Metal |
+| GPU/AIアクセラレータ + 自社チップ(Inferentia、Trainium)が必要なとき | AWS EC2 (P5、Inf2、Trn1/Trn2/Trn3) |
+| Bare Metalサーバーが必要なとき | OCI Bare Metal、AWS Bare Metal、またはGoogle Cloud C4Dベアメタル（GA）。ローカルSSDを備えた `*-lssd-metal` とインスタンスあたり最大10個のNICのサポートはプレビュー |
 
 ## 購入オプション (価格モデル)
 
@@ -96,7 +96,7 @@ VMは**管理負担が最も大きいコンピューティングサービス**�
 | --- | --- | --- | --- |
 | AWS | On-Demand | Reserved Instance + Savings Plans | Spot Instance |
 | Azure | Pay-As-You-Go | Reserved VM Instance + Savings Plan | Spot VM |
-| Google Cloud | On-Demand | Committed Use Discount (CUD) | Preemptible / Spot VM |
+| Google Cloud | On-Demand | Committed Use Discount (CUD)。Google Cloudコンソールでオンデマンド予約を作成する際に、予約するリソースに一致するハードウェアリソースベースのコミットメントを購入して紐付け可能（GA） | Preemptible / Spot VM |
 | OCI | Pay-As-You-Go | Monthly Flex / Annual Flex / Universal Credits | Preemptible Instance |
 
 > 上記の数値は文書作成時点の基準であり、変動する可能性があります。最新の価格は各ベンダーの公式価格表をご確認ください。

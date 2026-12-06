@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31218",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축4 레벨링: singapore/ai-governance.md의 긴 문장(AI Verify Foundation 멤버·운영 프로그램, SEA-LION 개발 주체·설계, SEA-LION v4.5·SEA-Guard)을 짧은 문장으로 나눴다. 표현(문장 구조)만 바꾸고 사실(수치·날짜·버전·상태어·고유명사·링크·코드·표)은 바꾸지 않았다.",
+    "레벨링이라 새 사실 주장이 없어 claim_ledger는 비어 있다(legal B). scripts/leveling-guard.py가 ko/en/ja 전 로케일에서 사실 불변을 통과했다.",
+    "이전 파일럿 PR #261(규제 경로라 C로 분류되어 닫힘)의 브랜치를 정리하면서, 사용자 요청에 따라 현재 master 기준으로 다시 작성했다. ko(SOT)를 먼저 고치고 en·ja에 같은 분할을 반영했다. 구조 변경 없음."
+  ],
+  "target_path": "src/content/docs/ko/singapore/ai-governance.md",
+  "changed_paths": [
+    "src/content/docs/ko/singapore/ai-governance.md",
+    "src/content/docs/en/singapore/ai-governance.md",
+    "src/content/docs/ja/singapore/ai-governance.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "kiro-agent",
+    "provider": "kiro"
+  },
+  "claim_ledger": []
+}

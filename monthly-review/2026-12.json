@@ -33440,6 +33440,72 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "bf5d3c9f2f1327e7f0a9c449",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "Compute Engine (https://docs.cloud.google.com/release-notes#November_25_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_25_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4013652b854ba39345a2421e",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_25_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_25_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "48191bc10df5ee6aeec8628b",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_25_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_25_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "24a003cdaf7c1859b29c560c",
+      "path": "src/content/docs/ko/devops/devsecops.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_25_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_25_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "129b0ed31d42caaa194f5982",
+      "path": null,
+      "axis": 3,
+      "reason": "Secure Web Proxy (https://docs.cloud.google.com/release-notes#November_25_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_25_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "914e1f2a344349bc33c3ee56",
+      "path": null,
+      "axis": 3,
+      "reason": "Container Optimized OS (https://docs.cloud.google.com/release-notes#November_25_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_25_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -33849,9 +33915,9 @@
       },
       "2026-11-25": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-09": {
         "aws": "complete",
@@ -33862,7 +33928,7 @@
       "2026-11-26": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-10": {
@@ -33884,7 +33950,7 @@
         "oci": "complete"
       },
       "2026-11-28": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -33962,6 +34028,18 @@
         "oci": "complete"
       },
       "2026-12-05": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-18": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-06": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -34361,9 +34439,9 @@
       },
       "2026-11-25": {
         "aws": "2026-12-02T21:39:35.030Z",
-        "gcp": "2026-11-26T08:27:28.953Z",
+        "gcp": "2026-12-06T07:41:27.009Z",
         "azure": "2026-12-05T07:55:34.250Z",
-        "oci": "2026-11-26T08:27:28.953Z"
+        "oci": "2026-12-06T07:41:27.009Z"
       },
       "2026-10-09": {
         "aws": "2026-11-26T08:27:28.953Z",
@@ -34374,7 +34452,7 @@
       "2026-11-26": {
         "aws": "2026-12-04T01:10:12.021Z",
         "gcp": "2026-11-27T08:42:27.515Z",
-        "azure": "2026-11-27T08:42:27.515Z",
+        "azure": "2026-12-06T07:41:27.009Z",
         "oci": "2026-11-27T08:42:27.515Z"
       },
       "2026-10-10": {
@@ -34396,7 +34474,7 @@
         "oci": "2026-11-28T07:56:00.417Z"
       },
       "2026-11-28": {
-        "aws": "2026-11-29T07:35:16.677Z",
+        "aws": "2026-12-06T07:41:27.009Z",
         "gcp": "2026-11-29T07:35:16.677Z",
         "azure": "2026-11-29T07:35:16.677Z",
         "oci": "2026-11-29T07:35:16.677Z"
@@ -34474,10 +34552,22 @@
         "oci": "2026-12-05T07:55:34.250Z"
       },
       "2026-12-05": {
-        "aws": "2026-12-05T07:55:34.250Z",
-        "gcp": "2026-12-05T07:55:34.250Z",
-        "azure": "2026-12-05T07:55:34.250Z",
-        "oci": "2026-12-05T07:55:34.250Z"
+        "aws": "2026-12-06T07:41:27.009Z",
+        "gcp": "2026-12-06T07:41:27.009Z",
+        "azure": "2026-12-06T07:41:27.009Z",
+        "oci": "2026-12-06T07:41:27.009Z"
+      },
+      "2026-10-18": {
+        "aws": "2026-12-06T07:41:27.009Z",
+        "gcp": "2026-12-06T07:41:27.009Z",
+        "azure": "2026-12-06T07:41:27.009Z",
+        "oci": "2026-12-06T07:41:27.009Z"
+      },
+      "2026-12-06": {
+        "aws": "2026-12-06T07:41:27.009Z",
+        "gcp": "2026-12-06T07:41:27.009Z",
+        "azure": "2026-12-06T07:41:27.009Z",
+        "oci": "2026-12-06T07:41:27.009Z"
       }
     }
   },

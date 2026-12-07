@@ -11203,13 +11203,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://azurespeedtest.azurewebsites.net",
-      "change_digest": "85797bb4612a123b7368bc8172a89417696d1300d5fab87d1df8387a3a245bdd",
+      "change_digest": "39311adbba51cc115180ce34fab7508a2ccfb073f43d0834b3be4e66ea5aba39",
       "source_url": "https://azurespeedtest.azurewebsites.net",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11218,13 +11218,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://byline.network/2025/08/8042/",
-      "change_digest": "e3ba68da3a91f17168980ee52facd93b2c428829e68ae7d6b02fe1047328d6fa",
+      "change_digest": "89faeb0d802c74447da41eddfd230dc986e8c103e5d36b7d617929943c04aba0",
       "source_url": "https://byline.network/2025/08/8042/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11464,13 +11464,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/ec2/instance-types/p6/",
-      "change_digest": "6a24d86610f6b8675f2fdc362803d9356fcc61177f5c2b5863f0e92d2c64c015",
+      "change_digest": "1d5814d52fbd99d260b32ea830b5edf124faea413228364f4357674f079cfc4e",
       "source_url": "https://aws.amazon.com/ec2/instance-types/p6/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11479,13 +11479,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/ko/",
-      "change_digest": "69bf12cfafa421f360b84469f1eaf78426b7fcd61e5f80c1250933c7475b0c85",
+      "change_digest": "291eb6b21f729709e33197abf62a32420e3d2182025245f175dd52b089b049b3",
       "source_url": "https://aws.amazon.com/ko/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11494,13 +11494,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://claude.com/blog/1m-context-ga",
-      "change_digest": "488e002ddb3691cf0d0e544e5caf198bde7c5a321936af53d18d55680f18a8f0",
+      "change_digest": "0d6afeeaac1b7ec98e0902a809701987ca6dd46ac7fa9055e909aef340c9f1ad",
       "source_url": "https://claude.com/blog/1m-context-ga",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11509,13 +11509,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://claude.com/pricing",
-      "change_digest": "ca5d5250c49f39e1e43e700270950717c5aab176fe491060167822b17d8bdd1b",
+      "change_digest": "f1a5b6eaf6314acac80d47df281a0a45e31696672ee59c5ce86391e05313b041",
       "source_url": "https://claude.com/pricing",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11524,13 +11524,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://claude.com/pricing",
-      "change_digest": "ca5d5250c49f39e1e43e700270950717c5aab176fe491060167822b17d8bdd1b",
+      "change_digest": "f1a5b6eaf6314acac80d47df281a0a45e31696672ee59c5ce86391e05313b041",
       "source_url": "https://claude.com/pricing",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -11539,13 +11539,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://claude.com/resources/articles/claude-duet",
-      "change_digest": "ca24986c5b9018ca1776c3aae132048798e13829bfaabd222571b3c4538113ad",
+      "change_digest": "160e50ce882309e215433a2ab27d5da72c1b27ecc364f6bc98752a225d778779",
       "source_url": "https://claude.com/resources/articles/claude-duet",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -33710,6 +33710,216 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "738d524369d4ad2e520fb591",
+      "path": "src/content/docs/ko/ai/ai-ml.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/ai-services/openai-service",
+      "change_digest": "be27e0c928557d6769bb29992f252aca4ca680e37b0bb943324b35fec608d480",
+      "source_url": "https://azure.microsoft.com/products/ai-services/openai-service",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "94ed976dcbaf0f0d93f39f91",
+      "path": "src/content/docs/ko/compute/modernization.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/app-service/",
+      "change_digest": "359b02c284320278a75ca9c268e63ec0d18ba7341de81d77305d2b6b20788dc9",
+      "source_url": "https://azure.microsoft.com/products/app-service/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "56d8844a1120f3d46927de1d",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/azure-arc/",
+      "change_digest": "1d9d882618bfc2026930ab4f21506be63e4a723670e4294660ed91eb310e4574",
+      "source_url": "https://azure.microsoft.com/products/azure-arc/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "1c84f6bd534a5c0793eabb75",
+      "path": "src/content/docs/ko/compute/hybrid-and-edge.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/azure-arc/",
+      "change_digest": "1d9d882618bfc2026930ab4f21506be63e4a723670e4294660ed91eb310e4574",
+      "source_url": "https://azure.microsoft.com/products/azure-arc/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "275c8bafeeceab1a8f20c565",
+      "path": "src/content/docs/ko/compute/migration.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/azure-migrate/",
+      "change_digest": "662e3fef571d3fd0a88048b2a7c0754b2f06eccae4b2fb530729e9fb97db359f",
+      "source_url": "https://azure.microsoft.com/products/azure-migrate/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "ad20d8e8d245aaeffdaa0fc8",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/managed-lustre",
+      "change_digest": "805a79dfaf21f1058e59339d806871f3a6067f01a3914a1b4e8bafc74ef4ffa8",
+      "source_url": "https://azure.microsoft.com/products/managed-lustre",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "e9c8f28ab528daa2e1763bdf",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/",
+      "change_digest": "4e5482fb6cb896ceff54c4471419eb7dc26e4329c8cc2e5fce0e06cdd78369ca",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "5cd2d9be3e39b68ef3eb2268",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/compliance/programs/",
+      "change_digest": "c88ed005bf95733c0f277d93b6aebdf4bae4d7b1e4b163fd60b8e29581f0d80c",
+      "source_url": "https://aws.amazon.com/compliance/programs/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "434148906ba880a97098b9ae",
+      "path": "src/content/docs/ko/ai/multicloud-ai.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/ec2/instance-types/g7/",
+      "change_digest": "102af3fb9e922ef8cbf86b90f229e2e9143d2e1b0b35162c178494ad3af7e31b",
+      "source_url": "https://aws.amazon.com/ec2/instance-types/g7/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "0cbd11734de374dd3e22b944",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/eks/pricing/",
+      "change_digest": "e9dc20c9e47172b18d59540a51acc93db96be00192d4f5ecd02aed2e63b902e4",
+      "source_url": "https://aws.amazon.com/eks/pricing/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "abcc8abcca132f5eda8d5c04",
+      "path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/interconnect/",
+      "change_digest": "60df113ab19f7cbdc275735fb5fa665e2ed6d5456ad84117a7d6c3aee891ad8b",
+      "source_url": "https://aws.amazon.com/interconnect/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "2517ec21e3471f56e40acaa7",
+      "path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/interconnect/multicloud/",
+      "change_digest": "e567d3d9ea215e00297bf821040e0310e48a6e0570875b663d42c25d1bb76f8e",
+      "source_url": "https://aws.amazon.com/interconnect/multicloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "77b77610be09eefe8b0173ff",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/kinesis/data-streams/",
+      "change_digest": "186b440f9c7d82bcfb19d940ca0d66cda69d75531bbe5c398a57621cace54663",
+      "source_url": "https://aws.amazon.com/kinesis/data-streams/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "f80b75762bfb4eccad49d343",
+      "path": "src/content/docs/ko/korea/ai/sovereign-fm-policy.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://byline.network/2025/12/30-493/",
+      "change_digest": "c151b1fae7c06535c09d2fa6ee43bdc89c8e5e723ca146c77d01358871fae738",
+      "source_url": "https://byline.network/2025/12/30-493/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "6438aae06f85725b9f283673",
+      "path": "src/content/docs/ko/korea/ai/sovereign-fm-policy.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://byline.network/2026/08/0806-3/",
+      "change_digest": "4bc86c900ddd86ac3b1322a654f5d07f64df0bc5a5e1bda30e5cc5a3def91caf",
+      "source_url": "https://byline.network/2026/08/0806-3/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -34826,7 +35036,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -34836,7 +35046,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -34846,7 +35056,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -34856,7 +35066,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -34897,7 +35107,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -34927,7 +35137,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -34947,7 +35157,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "84e61b481a6f8d7a78ec8093dce057a9e2b06a9ea80957e5c3766d9b595ef09c",
         "final_url": "https://arize.com/",
@@ -35017,7 +35227,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-06T07:41:36Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -35617,7 +35827,7 @@
         "paths": [
           "src/content/docs/ko/us/hipaa.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "7bd4393f5ada908f72d65d2c75b5531470d3feac7209d04c237d29b670b8f1ed",
         "final_url": "https://aws.amazon.com/compliance/hipaa-compliance/",
@@ -35627,7 +35837,7 @@
         "paths": [
           "src/content/docs/ko/japan/ismap.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "f72d220adcd1d83b173f21b75f25ae27dffe98593a8236a5f00f0ce2a7f0452c",
         "final_url": "https://aws.amazon.com/compliance/ismap/",
@@ -35637,7 +35847,7 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "b40773d1af5bad229a475c02d1398fe40921839e66c6d0430838192d0a488428",
         "final_url": "https://aws.amazon.com/compliance/iso-27001-faqs/",
@@ -35647,7 +35857,7 @@
         "paths": [
           "src/content/docs/ko/us/itar.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "d9e6a1ab5308863276899d103b6be3492a2f845af5a887d16f4a3983a92cd903",
         "final_url": "https://aws.amazon.com/compliance/itar/",
@@ -35657,7 +35867,7 @@
         "paths": [
           "src/content/docs/ko/korea/governance/compliance.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "23fba361713c42a205e518135fd96b93bd1dbf2aa7fdf745386ba2462b08f018",
         "final_url": "https://aws.amazon.com/compliance/k-isms/",
@@ -35667,9 +35877,9 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "25cc3155402d625293a3a0d4cb3c78234de2945068404aeb6157fe6100773cdf",
+        "hash": "2e2b5625838eb5d69533733586d768ae8fc4a6bcef8fcfaa9123074babf03653",
         "final_url": "https://aws.amazon.com/compliance/programs/",
         "hash_kind": "visible-v1"
       },
@@ -35677,7 +35887,7 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "2b985b78672694fe22b40639a38d37c1fe98fd95053cd4556e185334997936ff",
         "final_url": "https://aws.amazon.com/config/",
@@ -35687,7 +35897,7 @@
         "paths": [
           "src/content/docs/ko/governance/landing-zone.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "365d150edd05582adccb9b7d4574a809ac08678a250519c37c9ea46edd9e5eae",
         "final_url": "https://aws.amazon.com/controltower/",
@@ -35697,7 +35907,7 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "158ff6198de582eb826cb9510f850b9c06767475c62be147b8042eae0cd735ee",
         "final_url": "https://aws.amazon.com/datasync/",
@@ -35707,7 +35917,7 @@
         "paths": [
           "src/content/docs/ko/networking/vpc-subnet.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "cf51251d4ddb7cd73a91f7530cd4fdfcca5e4b9bb71ba5014024eaeba9ddb3b0",
         "final_url": "https://aws.amazon.com/directconnect/locations/",
@@ -35717,9 +35927,9 @@
         "paths": [
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "842ca06e21f4fe1b93b8d729daea5447298ed412bc0e57cca2ce5c994cc0ea6f",
+        "hash": "47aae506892227dee46d6974543abb819856a75cff6697feca8f2c19e6be4e36",
         "final_url": "https://aws.amazon.com/ec2/instance-types/g7/",
         "hash_kind": "visible-v1"
       },
@@ -35727,7 +35937,7 @@
         "paths": [
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "63d8d46c47cb4f3293a0f8b7c6bdd99a17ec38137e10e002ffb7656d5385bd87",
         "final_url": "https://aws.amazon.com/ec2/instance-types/p4/",
@@ -35737,7 +35947,7 @@
         "paths": [
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "2f58b1b475f8ba83283a2b852778a5b6f4f88849b95d5e83f32f2a022beb9ef4",
         "final_url": "https://aws.amazon.com/ec2/instance-types/p5/",
@@ -35747,9 +35957,9 @@
         "paths": [
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "50ede4a2e36a4e0fcfb0b6cc70ecd59c4db8a8483fb31dd51fcf489ba174cf5a",
+        "hash": "ffa2a67fb096dc066ea00ea3e352422b212fdce3d58726493a4237c1819e7ee5",
         "final_url": "https://aws.amazon.com/ec2/instance-types/p6/",
         "hash_kind": "visible-v1"
       },
@@ -35767,7 +35977,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "40a2928d8d49d3d7eee353488b376fe786fe423cf8ff9d6ff8088ebfe21a5b2f",
         "final_url": "https://aws.amazon.com/ec2/nitro/",
@@ -35777,7 +35987,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "b46312f96dc23fa354d08e760f0b0c79f716986dff16792c5f0fe1e0af9b54be",
         "final_url": "https://aws.amazon.com/ec2/nitro/nitro-enclaves/",
@@ -35787,9 +35997,9 @@
         "paths": [
           "src/content/docs/ko/compute/containers.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "b0dca3f329c365a49e4d21080d6d56f3e766e9ddff9fae9c123302050b586641",
+        "hash": "6396121bc4b3559d58366ae377d35c0fa5f2e661839e18e9d136b192a2738536",
         "final_url": "https://aws.amazon.com/eks/pricing/",
         "hash_kind": "visible-v1"
       },
@@ -35797,7 +36007,7 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "3a42071b7c6e38fb1c86361fb3997e112dffd553ae237eaefdeecc384c2b3b83",
         "final_url": "https://aws.amazon.com/elasticache/what-is-valkey/",
@@ -35807,7 +36017,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "62be2eb77c96cebb230e901a08fc876e9f9bf8bb1f56f2ca2812ed7832eab7e0",
         "final_url": "https://aws.amazon.com/fsx/lustre/",
@@ -35817,9 +36027,9 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "772e23b387814638e1fb86d17e0ba5df1481fbab59bf017bfcf80b4b77f3ea8c",
+        "hash": "f1109de6f2c474bbd613d494fdb906069ebf91991ab00287ef7bcb248318056b",
         "final_url": "https://aws.amazon.com/interconnect/",
         "hash_kind": "visible-v1"
       },
@@ -35827,9 +36037,9 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "50c5f82e2de248be07f25fbc6217af6dcf08bca900252c3724c09c6c38b11c9a",
+        "hash": "4fa4919586ec34727680cc0db812a068564cc9ab870c088f9b72b171cbd40d2f",
         "final_url": "https://aws.amazon.com/interconnect/multicloud/",
         "hash_kind": "visible-v1"
       },
@@ -35837,7 +36047,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "43b4e9e0a8b2f605998acca64978c77840b94bb139f768f7700e68f2e3044f48",
         "final_url": "https://aws.amazon.com/iot-core/",
@@ -35847,7 +36057,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "336c0f95f335115f03879fdc3b794faf9f03dfd859fa1bfbccae0fa65fd583f9",
         "final_url": "https://aws.amazon.com/iot-sitewise/",
@@ -35857,7 +36067,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "05b8bd5edabb9c1e3f778ad4482bc4c9edabcab689521eea8bafab56d300b2c4",
         "final_url": "https://aws.amazon.com/iot-twinmaker/",
@@ -35867,9 +36077,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "1981f93f7620713ebefd4a125715659df1f07502d4d2e78d5d0ddc2083c06346",
+        "hash": "e391d52df89b87ffa7d17c39123f7d9e973667ea45bf7bebb6b4df82bbd86a72",
         "final_url": "https://aws.amazon.com/kinesis/data-streams/",
         "hash_kind": "visible-v1"
       },
@@ -35877,7 +36087,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "59f5565a69822dc623c4929689c5c4e9d9abedaab1e1ecb840a846caf6087fbc",
         "final_url": "https://aws.amazon.com/kinesis/video-streams/",
@@ -35887,9 +36097,9 @@
         "paths": [
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "3d708a61af5a9461ab6d534d7f03ae585f9a16c1369e1f79aca12997c48d3b53",
+        "hash": "6d008f23e3f7fc18abf451d08e91f993271cc0399e8847f8d3a502f0ec5de8df",
         "final_url": "https://aws.amazon.com/ko/",
         "hash_kind": "visible-v1"
       },
@@ -36409,7 +36619,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "2426212aa3670b65710cfb5cc32540e786626afed708cac02d8624c16100ac4b",
         "hash_kind": "visible-v1",
@@ -36419,7 +36629,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36427,7 +36637,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "9c3eb997895774571753a7d1c278ab7732c15e3c5cdb64d74c9bdd4f97653faf",
         "hash_kind": "visible-v1",
@@ -36437,7 +36647,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "a5f6109090470e6bd665b914f09155baf36fcf03e48c3f448d7fc63882c5969b",
         "hash_kind": "visible-v1",
@@ -36447,7 +36657,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "b52ba39687372e1ac173257bc33fbbffa9610ade19e619160143f4d6d6bba25c",
         "hash_kind": "visible-v1",
@@ -36457,7 +36667,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "9e1be00660efd46e5ba6182c7d3c6f8653e3598b3014862791f4ec9a1eea5f56",
         "hash_kind": "visible-v1",
@@ -36467,7 +36677,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "dc5ef9aa9dadda63671cbd88765df00667f41c7a5670dd7defb3c48e3c43c538",
         "hash_kind": "visible-v1",
@@ -36477,9 +36687,9 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "8c930264f9cd3a5d9faaae5a7c86558837441c7a93b3b5b38cf79a8311b79061",
+        "hash": "9fc20cec3c8cf1aeced53414f0f2fbdf9d92d8430317b890b7f8ce0c9eac1cc0",
         "hash_kind": "visible-v1",
         "final_url": "https://azure.microsoft.com/en-us/products/ai-foundry/models/openai/"
       },
@@ -36487,9 +36697,9 @@
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "2996ded59845584433b15914b2beb8bc4c5cf4c21b6e06f51e51d5404166cd01",
+        "hash": "41c1a8bccb78a3e92a4d2a3ccff085ca4f2785a04c894932e9bcc8be1bd737be",
         "hash_kind": "visible-v1",
         "final_url": "https://azure.microsoft.com/en-us/products/app-service/"
       },
@@ -36498,9 +36708,9 @@
           "src/content/docs/ko/about-cloud/compare-clouds.md",
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "c8ef67c5a11f6d6f4c6ab41b070f419bf272cd2ef3410125336b9917fd321d3c",
+        "hash": "a2905a66d32a262129c632fcaf2985f88e7aff209f4cc472c5135c7a30dfbe76",
         "hash_kind": "visible-v1",
         "final_url": "https://azure.microsoft.com/en-us/products/azure-arc/"
       },
@@ -36508,12 +36718,11 @@
         "paths": [
           "src/content/docs/ko/compute/migration.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
-        "status": "unverified",
-        "hash": "406e04acea0ea4a46fb04d2e243a0174ed14127c5303f7376f337b5e8972ff36",
+        "checked_at": "2026-12-07T08:23:40Z",
+        "status": "observed",
+        "hash": "8a668720661d63960e18bcc0d3a2d06d09b55ce5814408e216cc7e95f5fe48c7",
         "hash_kind": "visible-v1",
-        "final_url": "https://azure.microsoft.com/en-us/products/azure-migrate/",
-        "error": "TimeoutError"
+        "final_url": "https://azure.microsoft.com/en-us/products/catalyst"
       },
       "https://azure.microsoft.com/products/catalyst/": {
         "paths": [
@@ -36530,7 +36739,7 @@
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "8477d8fe3f94fe4f134ebcb1bba5ad7ab295e512d0bad7a57e3320f38f5f3566",
         "hash_kind": "visible-v1",
@@ -36540,7 +36749,7 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "3d7debf5be34e28213457c47f2f83d2bf015d0eed3c2f98097d1acdb929b2ba3",
         "hash_kind": "visible-v1",
@@ -36550,17 +36759,19 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
-        "status": "unverified",
-        "error": "TimeoutError"
+        "checked_at": "2026-12-07T08:23:40Z",
+        "status": "observed",
+        "hash": "b4b4b1ddaae35ab827f52a038282ceda356df2a31b92e8dcdc7c862225047a05",
+        "hash_kind": "visible-v1",
+        "final_url": "https://www.microsoft.com/en-us/security/business/cloud-security/microsoft-defender-cloud/"
       },
       "https://azure.microsoft.com/products/managed-lustre": {
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "5413f26a783df863ad052172f71290b629387da2f1f48b4ab77dda931a091523",
+        "hash": "873f4279050a2b5a52d7064ada57af98e947e20aec55b4f31b62c79e9215a0bb",
         "hash_kind": "visible-v1",
         "final_url": "https://azure.microsoft.com/en-us/products/managed-lustre"
       },
@@ -36568,7 +36779,7 @@
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "17a1b97b5ffa76e74b176b7c8e4375baa333ece5aba3a5d2449fd9b6e4cfd664",
         "hash_kind": "visible-v1",
@@ -36578,7 +36789,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "fc09a3a99f51c15138134c17b31715ca1e3e7cd3b5a8050009c66623608fc97d",
         "hash_kind": "visible-v1",
@@ -36588,11 +36799,12 @@
         "paths": [
           "src/content/docs/ko/governance/exit-strategy.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
-        "status": "observed",
+        "checked_at": "2026-12-07T08:23:40Z",
+        "status": "unverified",
         "hash": "4faaf2d2f0c54ad389e0ae594db9fe9bda81cc93796830e6098f0413909262aa",
         "hash_kind": "visible-v1",
-        "final_url": "https://azure.microsoft.com/en-us/updates/?status=retirement"
+        "final_url": "https://azure.microsoft.com/en-us/updates/?status=retirement",
+        "error": "TimeoutError"
       },
       "https://azure.microsoft.com/updates?id=578681": {
         "paths": [
@@ -36608,9 +36820,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "96f7d4e9cf9ed8aa374a893abc98b2e06cb8921e0fdf9421ad8d6708d2751e4e",
+        "hash": "289beef84f09613a0a2f864a9c74d0d6e013385738efb34cb6a9ee253ad2a8d9",
         "hash_kind": "visible-v1",
         "final_url": "https://www.azurespeed.com/Azure/Latency"
       },
@@ -36618,7 +36830,7 @@
         "paths": [
           "src/content/docs/ko/devops/platform-engineering.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36626,18 +36838,17 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
-        "status": "unverified",
-        "hash": "cf0d113466e6ce909ff102166172ec2d44986462fe9085fe8e5fa6b978a51e7e",
+        "checked_at": "2026-12-07T08:23:40Z",
+        "status": "observed",
+        "hash": "63737881651f26a6758dac32dd168dcb69886089bb7bde1ade98f24a37464050",
         "hash_kind": "visible-v1",
-        "final_url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/",
-        "error": "unsupported-or-insufficient-visible-content"
+        "final_url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"
       },
       "https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/": {
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "29dc1a2ca61edc1fd9e1ea047f8815985d43d2ca08b27bdbc34f2dd42f312593",
         "hash_kind": "visible-v1",
@@ -36648,7 +36859,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "114facfea007b04dcdf13e3c82a417d6dfc0ca06cc2e6320b8bcd1270951601e",
         "hash_kind": "visible-v1",
@@ -36659,7 +36870,7 @@
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "hash": "33c319080309104f248ffde3a0787349fe99b1701b8982b5c57b22208e5bbc14",
         "hash_kind": "visible-v1",
@@ -36670,7 +36881,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -36678,9 +36889,9 @@
         "paths": [
           "src/content/docs/ko/korea/ai/sovereign-fm-policy.md"
         ],
-        "checked_at": "2026-11-15T06:41:56Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "01ccae85d704cada6a3bbd9140b800821a83b33b10b10e8b66b917600550a945",
+        "hash": "989f34fb844bdce1d8ec447db6be2c57dbba744a5307b5da61c2c7fda171e89c",
         "hash_kind": "visible-v1",
         "final_url": "https://byline.network/2025/08/8042/"
       },
@@ -36688,9 +36899,9 @@
         "paths": [
           "src/content/docs/ko/korea/ai/sovereign-fm-policy.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "d0d9acd34aa773e4975d43c37fd38ff4917098eaa0ab6d0eb06edc1fab874232",
+        "hash": "1dadacb54aa2f415789c291fca613458b83ec8be2f29cb95b8b5c616d53b1a99",
         "hash_kind": "visible-v1",
         "final_url": "https://byline.network/2025/12/30-493/"
       },
@@ -36698,9 +36909,9 @@
         "paths": [
           "src/content/docs/ko/korea/ai/sovereign-fm-policy.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "87e54a780e0730f2ba613f65809330a43038238d8e6f939fb211d582c3e76e64",
+        "hash": "c655d70ba82386adb303770d2a2b5be8d164637def8fa52594b0d8967c301367",
         "hash_kind": "visible-v1",
         "final_url": "https://byline.network/2026/08/0806-3/"
       },
@@ -36708,7 +36919,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36716,7 +36927,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36724,7 +36935,7 @@
         "paths": [
           "src/content/docs/ko/eu/national-schemes.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36740,9 +36951,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "41008114f378dedbd52beaa9efb0e6a76e704a3c1f82e20c31d307c105980657",
+        "hash": "a130eaa650118b351cb6e09731f773cb3686cda99b10c20bd8c941b69fabab8b",
         "hash_kind": "visible-v1",
         "final_url": "https://claude.com/resources/articles/1m-context-ga"
       },
@@ -36751,9 +36962,9 @@
           "src/content/docs/ko/ai/1p-vs-3p.md",
           "src/content/docs/ko/ai/licensing.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "f5d1f6517ca4d77a44dd812fc942f52fab1929ea2927343b94bf8896381dd42d",
+        "hash": "cb241ceb5c442c067325d863b54cbddca525246c782effdfa7cb7606ae83a107",
         "hash_kind": "visible-v1",
         "final_url": "https://claude.com/pricing"
       },
@@ -36761,9 +36972,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
-        "hash": "c10fcd54dbfad469e24c195b7f9ea151e3c34e9b68da40e28290d6a227d31dea",
+        "hash": "15b7a53483f4fecb61177463f01837dc427c79b4f90bb23aa53a12deafe24eb1",
         "hash_kind": "visible-v1",
         "final_url": "https://claude.com/resources/articles/claude-duet"
       },
@@ -36771,7 +36982,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36779,9 +36990,9 @@
         "paths": [
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/about/locations": {
         "paths": [
@@ -36789,7 +37000,7 @@
           "src/content/docs/ko/about-cloud/getting-started.md",
           "src/content/docs/ko/about-cloud/regions-and-zones.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "observed",
         "hash": "8c06f79a177b990e2b69fe28fb6b2f7370668975b6dcc7a188e3df0e7def2eaf",
         "hash_kind": "visible-v1",
@@ -36799,7 +37010,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/decision-framework.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36807,7 +37018,7 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -36815,7 +37026,7 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
         ],
-        "checked_at": "2026-11-16T06:38:00Z",
+        "checked_at": "2026-12-07T08:23:40Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },

@@ -33920,6 +33920,776 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "c84e7b0b789b0e0f99ba3931",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d59bc33225243a31401c3c93",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "95fbf12fa874906b8d9f8452",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations (https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ebfe36369cd729a0275433da",
+      "path": "src/content/docs/ko/ai/prompt-engineering.md",
+      "axis": 2,
+      "reason": "Introducing AWS Continuum for software supply chain (Preview) (https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "884749e7ac03a83ed5979b89",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Service-affiliated operating mode is now generally available for AWS Private CA (https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7d855ce8b21afd7e778914cb",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Service-affiliated operating mode is now generally available for AWS Private CA (https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d4498f52a19fae18b52be2b8",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Amazon CloudWatch Omni now includes agent experiments, agent cost, and SLOs (https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "fef4dba39ebc4114b60e5b54",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "AWS Direct Connect announces new location near Columbus, Ohio (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bf481f8b5f5de37e020b5af6",
+      "path": "src/content/docs/ko/devops/monitoring.md",
+      "axis": 2,
+      "reason": "AWS Quick introduces usage datasets for organization-wide observability (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7ee7c261abaf75f57d5214bd",
+      "path": "src/content/docs/ko/devops/observability.md",
+      "axis": 2,
+      "reason": "AWS Quick introduces usage datasets for organization-wide observability (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "eab9c034d636620e5c08d015",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "AWS Quick introduces usage datasets for organization-wide observability (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cffdd421d8a8004cc1d525f8",
+      "path": "src/content/docs/ko/security/secrets.md",
+      "axis": 2,
+      "reason": "AWS HealthOmics now supports runtime Nextflow configuration (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-runtime-nextflow-configuration/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-runtime-nextflow-configuration/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "29fc70546e22060b21fd6a18",
+      "path": "src/content/docs/ko/storage/object-storage.md",
+      "axis": 2,
+      "reason": "AWS HealthOmics introduces custom S3 prefixes for run outputs (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-custom-output-prefixes/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-custom-output-prefixes/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "94d678b861c5d1f6f82e1bf5",
+      "path": "src/content/docs/ko/database/cache.md",
+      "axis": 2,
+      "reason": "Durability for Amazon ElastiCache for Valkey is now available in the AWS European Sovereign Cloud (https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ed01ca862900508d6b4dbb39",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Durability for Amazon ElastiCache for Valkey is now available in the AWS European Sovereign Cloud (https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ad1ee35ea6ee04568c76693b",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Durability for Amazon ElastiCache for Valkey is now available in the AWS European Sovereign Cloud (https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1d3d055242b227d03d52820f",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "AWS Free Tier adds new ways to earn credits with AWS Amplify and Amazon DynamoDB (https://aws.amazon.com/about-aws/whats-new/2026/12/free-tier-credits-amplify-dynamodb/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/free-tier-credits-amplify-dynamodb/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5c8230bee1191f2727830e2c",
+      "path": "src/content/docs/ko/about-cloud/pricing-model.md",
+      "axis": 2,
+      "reason": "AWS Free Tier adds new ways to earn credits with AWS Amplify and Amazon DynamoDB (https://aws.amazon.com/about-aws/whats-new/2026/12/free-tier-credits-amplify-dynamodb/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/free-tier-credits-amplify-dynamodb/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bb03142f722e1f87d2d6856e",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "Amazon EC2 High Memory U7i instances now available in AWS Asia Pacific (New Zealand) region (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-new-zealand/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-new-zealand/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d9dd6f4fb8c6b5d80b914483",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Amazon EC2 High Memory U7i instances now available in AWS Asia Pacific (New Zealand) region (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-new-zealand/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-new-zealand/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "edcd6392ad09ebcf566b7c0b",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 2,
+      "reason": "AWS IoT Core now supports custom domain names for the AWS IoT credential provider (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-custom-domain-credentials/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-custom-domain-credentials/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3214d609e6bfa4b035588a07",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS IoT Core now supports custom domain names for the AWS IoT credential provider (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-custom-domain-credentials/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-custom-domain-credentials/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "26343659a0031aa755405397",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_27_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_27_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "119428f05f7a8c49d073948f",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_27_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_27_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "76dc4f87511c60692678ba71",
+      "path": "src/content/docs/ko/devops/devsecops.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#November_27_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_27_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1bdbdcc69dad9242bbbd0df7",
+      "path": "src/content/docs/ko/networking/load-balancer.md",
+      "axis": 2,
+      "reason": "Cloud Load Balancing (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "70e631116571fb9c179e1dab",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee X (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0ca5c0aebe4d86c234d8cdec",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Cloud Service Mesh (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0a4509559cecda1ac803dcb7",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Cloud Service Mesh (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d3b460747b29d946080b45d8",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Cloud Service Mesh (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5320c3e1dda1dd40234dee27",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a07b3dde37c35059723d7e30",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "809da3d11805c5adb25c0c69",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "adce979170b5021267f1bba1",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Agent Registry (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "818db947440dfe7f7d793db0",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Agent Registry (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2ff3fbba20399e34f834fc9f",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Agent Registry (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "528c9957cfd6d149b9351388",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "Backup and DR (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "05df2df787266e7a9a6e01c9",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "Backup and DR (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d038fbb804dfe15c7a2b68f6",
+      "path": "src/content/docs/ko/devops/monitoring.md",
+      "axis": 2,
+      "reason": "Cloud Monitoring (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "07001efe3982c03af0a0bcc9",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Bigtable (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d3816146459ed687ab0c2089",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions (https://azure.microsoft.com/updates?id=582748)",
+      "source_url": "https://azure.microsoft.com/updates?id=582748",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9445cb170c201450e91e5b08",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions (https://azure.microsoft.com/updates?id=582748)",
+      "source_url": "https://azure.microsoft.com/updates?id=582748",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "206f5116041b138cffc9ce97",
+      "path": "src/content/docs/ko/compute/modernization.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions (https://azure.microsoft.com/updates?id=582748)",
+      "source_url": "https://azure.microsoft.com/updates?id=582748",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "90674e0b4a94d2b00f7c88e6",
+      "path": "src/content/docs/ko/networking/dns.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces (https://azure.microsoft.com/updates?id=582502)",
+      "source_url": "https://azure.microsoft.com/updates?id=582502",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "296f7d23b27d2af76144471f",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces (https://azure.microsoft.com/updates?id=582502)",
+      "source_url": "https://azure.microsoft.com/updates?id=582502",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bd009f63d6314e8429188b9f",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces (https://azure.microsoft.com/updates?id=582502)",
+      "source_url": "https://azure.microsoft.com/updates?id=582502",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "dd7dc4cd090248c2f12e24d0",
+      "path": "src/content/docs/ko/devops/iac.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Terraform support for Azure HorizonDB (https://azure.microsoft.com/updates?id=578291)",
+      "source_url": "https://azure.microsoft.com/updates?id=578291",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "06d716cfdd15c2ef7f20ba47",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Terraform support for Azure HorizonDB (https://azure.microsoft.com/updates?id=578291)",
+      "source_url": "https://azure.microsoft.com/updates?id=578291",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7f695d7517893b9283a87aaf",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Console AI Availability in 21 Additional Regions (https://docs.oracle.com/iaas/releasenotes/console/consoleai-availability-dec-2026.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/console/consoleai-availability-dec-2026.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0e07b630a944a1f5d8d40133",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon MSK Express brokers now support Apache Kafka DeleteRecords API (https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cb30d04ab31e1195b37ade8a",
+      "path": null,
+      "axis": 3,
+      "reason": "AWS HealthOmics now supports up to 60K run parameters (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-run-parameters-by-reference/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-run-parameters-by-reference/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "40a554db78e9e73d6c96331e",
+      "path": null,
+      "axis": 3,
+      "reason": "Introducing the new Amazon Bedrock console (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ba6359b3d5e248a17f140451",
+      "path": null,
+      "axis": 3,
+      "reason": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint (https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "af768d4116d2233076f27f43",
+      "path": null,
+      "axis": 3,
+      "reason": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan (https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7d19f552ba14a443b550dc3d",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Connect Customer now supports multilingual conversational analytics (https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-multilingual-analytics/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-multilingual-analytics/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "75c2cf66fdf24f6d1e1795aa",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Connect Customer provides real-time conversational analytics for end-customer self-service experiences (https://aws.amazon.com/about-aws/whats-new/2026/12/connect-real-time-analytics-self-service/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-real-time-analytics-self-service/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1ea8d2f9178b9b8e784c841d",
+      "path": null,
+      "axis": 3,
+      "reason": "Knowledge Catalog (https://docs.cloud.google.com/release-notes#November_27_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_27_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0973e79c0184704a560517a1",
+      "path": null,
+      "axis": 3,
+      "reason": "Guest Environment (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6dfb2db1f4aaa4f9e385f4e9",
+      "path": null,
+      "axis": 3,
+      "reason": "Anthos Config Management (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a6f73103d7f59ab77edf0488",
+      "path": null,
+      "axis": 3,
+      "reason": "Gemini Enterprise (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e3dbc1596add5a39954256f2",
+      "path": null,
+      "axis": 3,
+      "reason": "Model Armor (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "12aec1db611ad7703cbb5d54",
+      "path": null,
+      "axis": 3,
+      "reason": "Cloud Logging (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6e0d1fdac4ab7dda51cb3068",
+      "path": null,
+      "axis": 3,
+      "reason": "Cloud Trace (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7c2b1173c38db99eece3b069",
+      "path": null,
+      "axis": 3,
+      "reason": "Colab Enterprise (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9e1c82130cd4f97681780c55",
+      "path": null,
+      "axis": 3,
+      "reason": "Dataform (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4682eafb35048bf526c847e5",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bfc87754d866b6fceb6fbbd1",
+      "path": null,
+      "axis": 3,
+      "reason": "BigQuery (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8a622b803502a025edf242b8",
+      "path": null,
+      "axis": 3,
+      "reason": "Dialogflow (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d77bd48e209e8031092b5e0e",
+      "path": null,
+      "axis": 3,
+      "reason": "Vertex AI Search (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f37a516adce05af8c2e543bb",
+      "path": null,
+      "axis": 3,
+      "reason": "Application Integration (https://docs.cloud.google.com/release-notes#December_07_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_07_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -34353,9 +35123,9 @@
       },
       "2026-11-27": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-11": {
         "aws": "complete",
@@ -34366,7 +35136,7 @@
       "2026-11-28": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-12": {
@@ -34400,7 +35170,7 @@
         "oci": "complete"
       },
       "2026-12-01": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -34466,6 +35236,18 @@
         "oci": "complete"
       },
       "2026-12-07": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-20": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-08": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -34889,9 +35671,9 @@
       },
       "2026-11-27": {
         "aws": "2026-12-05T07:55:34.250Z",
-        "gcp": "2026-11-28T07:56:00.417Z",
+        "gcp": "2026-12-08T10:58:56.152Z",
         "azure": "2026-12-07T08:23:27.394Z",
-        "oci": "2026-11-28T07:56:00.417Z"
+        "oci": "2026-12-08T10:58:56.152Z"
       },
       "2026-10-11": {
         "aws": "2026-11-28T07:56:00.417Z",
@@ -34902,7 +35684,7 @@
       "2026-11-28": {
         "aws": "2026-12-06T07:41:27.009Z",
         "gcp": "2026-11-29T07:35:16.677Z",
-        "azure": "2026-11-29T07:35:16.677Z",
+        "azure": "2026-12-08T10:58:56.152Z",
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-10-12": {
@@ -34936,7 +35718,7 @@
         "oci": "2026-12-01T16:11:28.735Z"
       },
       "2026-12-01": {
-        "aws": "2026-12-02T21:39:35.030Z",
+        "aws": "2026-12-08T10:58:56.152Z",
         "gcp": "2026-12-02T21:39:35.030Z",
         "azure": "2026-12-02T21:39:35.030Z",
         "oci": "2026-12-02T21:39:35.030Z"
@@ -35002,10 +35784,22 @@
         "oci": "2026-12-07T08:23:27.394Z"
       },
       "2026-12-07": {
-        "aws": "2026-12-07T08:23:27.394Z",
-        "gcp": "2026-12-07T08:23:27.394Z",
-        "azure": "2026-12-07T08:23:27.394Z",
-        "oci": "2026-12-07T08:23:27.394Z"
+        "aws": "2026-12-08T10:58:56.152Z",
+        "gcp": "2026-12-08T10:58:56.152Z",
+        "azure": "2026-12-08T10:58:56.152Z",
+        "oci": "2026-12-08T10:58:56.152Z"
+      },
+      "2026-10-20": {
+        "aws": "2026-12-08T10:58:56.152Z",
+        "gcp": "2026-12-08T10:58:56.152Z",
+        "azure": "2026-12-08T10:58:56.152Z",
+        "oci": "2026-12-08T10:58:56.152Z"
+      },
+      "2026-12-08": {
+        "aws": "2026-12-08T10:58:56.152Z",
+        "gcp": "2026-12-08T10:58:56.152Z",
+        "azure": "2026-12-08T10:58:56.152Z",
+        "oci": "2026-12-08T10:58:56.152Z"
       }
     }
   },

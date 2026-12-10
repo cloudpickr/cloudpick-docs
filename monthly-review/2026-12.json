@@ -16977,13 +16977,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/secret-manager/docs",
-      "change_digest": "7639aa990d6f2aba7785cb10c10f7af47a93501e1dd3292ec307992fa76bb35b",
+      "change_digest": "b522aa88e26c4a33845080aa599b1316c646c6137438b0b589bff83212b9977e",
       "source_url": "https://cloud.google.com/secret-manager/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -16992,13 +16992,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/security-command-center/docs",
-      "change_digest": "1d37eea449f8bb3ebc0384021b7cc3e752fd2adbb99d7d060e677cc6443d7ce3",
+      "change_digest": "8c298fcf5ef688bd841e42c738197c908649df38d1297657344991ff732dae1f",
       "source_url": "https://cloud.google.com/security-command-center/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17007,13 +17007,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/security-command-center/docs",
-      "change_digest": "1d37eea449f8bb3ebc0384021b7cc3e752fd2adbb99d7d060e677cc6443d7ce3",
+      "change_digest": "8c298fcf5ef688bd841e42c738197c908649df38d1297657344991ff732dae1f",
       "source_url": "https://cloud.google.com/security-command-center/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17022,13 +17022,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/security-command-center/docs/concepts-event-threat-detection-overview",
-      "change_digest": "74e6e4c9385faeb8e13eba4a477ff24428852ba1b95e249a41af635c897c21f3",
+      "change_digest": "9ef3f8c9345cc2ceddb9f6e64e65ebadef46135bd9f54f100a9a01fc36e5575a",
       "source_url": "https://cloud.google.com/security-command-center/docs/concepts-event-threat-detection-overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17037,13 +17037,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/security/compliance/hipaa",
-      "change_digest": "a31edbe5237a075b5d1355e8734eefa5e8d2bc8ac084798f473656fcdec0b401",
+      "change_digest": "01f137372e94eb7171ba920f9880e3c47ee98c7f7cd0c0502cfeace4b03fce28",
       "source_url": "https://cloud.google.com/security/compliance/hipaa",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17052,13 +17052,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/security/incident-response",
-      "change_digest": "78f037893fb88cdb4420c19cb1302cd4207b20cd56b2209b57b6117b4029b8f8",
+      "change_digest": "1c4ca9f308844df48497a4e8e3ef5783c4dd4230dbc612f91e0d7740876ef550",
       "source_url": "https://cloud.google.com/security/incident-response",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17067,13 +17067,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/service-mesh/docs",
-      "change_digest": "ec9f90d52446f2a57d9d9f1c54e23cf6725178078e2f548d300b693b74e344d6",
+      "change_digest": "2ce806f8c1c1e94004252dc0cc6209cccd6c34c3ac9f8348f4759bb0e2e6ca76",
       "source_url": "https://cloud.google.com/service-mesh/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17082,13 +17082,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/shell/docs",
-      "change_digest": "11c4709708d7fa46865ed478707e2296437f9932425db2c8c1bf1b11c6cf6524",
+      "change_digest": "b5c90d8f0e96f9242cff8a678ae5011a69e8ed5dd2fc9c4446c39bcf9ad2ad09",
       "source_url": "https://cloud.google.com/shell/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17097,13 +17097,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/sql/docs",
-      "change_digest": "ebdc415d9634864a08ab9fc1030480653ea09d122e2be2256a67a093455859a8",
+      "change_digest": "c0d0c16f1b31d77d506443965fb626c7af57b09db961de6e5f5d258f8da3093a",
       "source_url": "https://cloud.google.com/sql/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -17112,13 +17112,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/sql/docs/postgres/extensions",
-      "change_digest": "75b08181ac983740cfac6ee46909bccd180622c069890817ad94722c41250ae6",
+      "change_digest": "88bef93d3cfc0b8614d5b34f6c7df3bf80ecf3f5b151d96ffb0f8d12bb5198e2",
       "source_url": "https://cloud.google.com/sql/docs/postgres/extensions",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18079,13 +18079,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/sql/docs/postgres/high-availability",
-      "change_digest": "bc195bc118b61311bdb02369b30fd1db5ae4797ecf05bf8d496371012d218952",
+      "change_digest": "2120a26896dca9229c944f1a88f1bc986ed37cbec365b150a193fe6d5dac7f64",
       "source_url": "https://cloud.google.com/sql/docs/postgres/high-availability",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18094,13 +18094,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/sql/docs/postgres/sql-proxy",
-      "change_digest": "a678982224f0c95c8c276c507ed8909821e2286e02ba6e55520e3901d712e137",
+      "change_digest": "98d9d504b99bc55953edf8d5a8982d2424ec0c11d80be4201a20e742e2c82bfb",
       "source_url": "https://cloud.google.com/sql/docs/postgres/sql-proxy",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18109,13 +18109,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/stackdriver/docs/instrumentation/overview",
-      "change_digest": "96c517a455d0282ed0e324079780726bc44073aebe9c478db6092034a54db96f",
+      "change_digest": "087aed2106777254657877c621e6ef3821a365e35010e2be648f6fac382cc6aa",
       "source_url": "https://cloud.google.com/stackdriver/docs/instrumentation/overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18124,13 +18124,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/storage-transfer/docs",
-      "change_digest": "3e4c962c5b0fc39f954d1e3c1e26ac4160a0cca02aade6f88abf0ea7fc3126d9",
+      "change_digest": "f0a85991137c2b8c92073acb9209e23e6212add0fc1e0a7a8931454932a158fa",
       "source_url": "https://cloud.google.com/storage-transfer/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18139,13 +18139,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/storage/docs",
-      "change_digest": "4ff561185064c01cbf580cac6abfa4b485b916280913913602a5749ff58d6b34",
+      "change_digest": "908594d6b9f4f998afd24c5b017f2158c440857a632841d0a5a17ce35859d153",
       "source_url": "https://cloud.google.com/storage/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18154,13 +18154,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/storage/docs/autoclass",
-      "change_digest": "3ebb40815ea7394421f48d398f47cfbc43fc62d46c71d74668dcd525c20fc399",
+      "change_digest": "0dd2ba491ab62c811a992d431d9126eeab6691182ee2cec690e98ea2a91a129d",
       "source_url": "https://cloud.google.com/storage/docs/autoclass",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18169,13 +18169,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/storage/docs/cloud-storage-fuse/overview",
-      "change_digest": "0f88f4e2a2318c8688699e1f2de0fa820d1bf98d1dd26f24f375b1e3f2498863",
+      "change_digest": "460813dbf277d6137e7511711fcf716fe526c3cd3eade8b73d6cde1cbb9a4d58",
       "source_url": "https://cloud.google.com/storage/docs/cloud-storage-fuse/overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18184,13 +18184,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/storage/docs/gsutil",
-      "change_digest": "42b41657937cf9606a0280e1dff8198d803f351146328a1df81dd6b1c0f333d4",
+      "change_digest": "d8307950ecd290f2a70162e716c7b8c0f38eb68b1bcf0b56e74e4354c9727c81",
       "source_url": "https://cloud.google.com/storage/docs/gsutil",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18199,13 +18199,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/support/docs",
-      "change_digest": "5fda36e599c464b63ea0784274bd294c9f21245be1178347d212fc7ad0e6713d",
+      "change_digest": "792f91e31719b6263ac267e1711a1c6169112bf4d792bcacd5607a75f5c84c13",
       "source_url": "https://cloud.google.com/support/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18214,13 +18214,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/sustainability/region-carbon",
-      "change_digest": "a55788bc2774835aee633ad8af17827bee8be21642fc8ebf55c06c3d01ec3395",
+      "change_digest": "668cad09a3faef1c52fdd7c8c55301cbe6d65d58b81516ba3f5495e7b9851194",
       "source_url": "https://cloud.google.com/sustainability/region-carbon",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18229,13 +18229,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/tasks/docs",
-      "change_digest": "cfd3b082bc1e88c943478c163808788bcd2a5a32dd9ce0aff1d4d3a7eae7e9fb",
+      "change_digest": "2dd21b0371880260fc0d7d781375be74f3d633970e27bd4f0c8b8ab8faa99053",
       "source_url": "https://cloud.google.com/tasks/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18244,13 +18244,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/trace/docs",
-      "change_digest": "cbed9cb2a776751f90c8c82adf483c81dc1d197191a4d537ef57142eb47071d2",
+      "change_digest": "6809a2ca15dcdd04ff44519ce6bdd7ad3e246014d6bed959fc512543556ef085",
       "source_url": "https://cloud.google.com/trace/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18259,13 +18259,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/trace/docs",
-      "change_digest": "cbed9cb2a776751f90c8c82adf483c81dc1d197191a4d537ef57142eb47071d2",
+      "change_digest": "6809a2ca15dcdd04ff44519ce6bdd7ad3e246014d6bed959fc512543556ef085",
       "source_url": "https://cloud.google.com/trace/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18274,13 +18274,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/transfer-appliance/docs",
-      "change_digest": "c3512f5bbddabaa50dd7dfdf3fa95f452c2d4b65e3f22fe45823db7532dd2c93",
+      "change_digest": "422ba795eff0012f488318e265ea6c73682631a00e23ee900b2eecf4ef7baedd",
       "source_url": "https://cloud.google.com/transfer-appliance/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18289,13 +18289,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs",
-      "change_digest": "e2c5aa4a3fec1e909ddacd72919026f4c59440ce1ef7a8a3ea958e29502d7d7b",
+      "change_digest": "e3f1bbc197e8bf753dc5ec2d253f1dd32dda8727e5c56a870ba1b1ecc444a44d",
       "source_url": "https://cloud.google.com/vertex-ai/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18304,13 +18304,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs",
-      "change_digest": "e2c5aa4a3fec1e909ddacd72919026f4c59440ce1ef7a8a3ea958e29502d7d7b",
+      "change_digest": "e3f1bbc197e8bf753dc5ec2d253f1dd32dda8727e5c56a870ba1b1ecc444a44d",
       "source_url": "https://cloud.google.com/vertex-ai/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18319,13 +18319,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs",
-      "change_digest": "e2c5aa4a3fec1e909ddacd72919026f4c59440ce1ef7a8a3ea958e29502d7d7b",
+      "change_digest": "e3f1bbc197e8bf753dc5ec2d253f1dd32dda8727e5c56a870ba1b1ecc444a44d",
       "source_url": "https://cloud.google.com/vertex-ai/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18334,13 +18334,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs",
-      "change_digest": "e2c5aa4a3fec1e909ddacd72919026f4c59440ce1ef7a8a3ea958e29502d7d7b",
+      "change_digest": "e3f1bbc197e8bf753dc5ec2d253f1dd32dda8727e5c56a870ba1b1ecc444a44d",
       "source_url": "https://cloud.google.com/vertex-ai/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18349,13 +18349,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs/deprecations",
-      "change_digest": "6d3074d76b654c4b54bb3f8212e06d1bc8d5606a07c191624ad1be7d52d7af8e",
+      "change_digest": "cbae723b23bc4cc0f9fdb62b61c1f3ad8267583d02a86cc35d6bb48c0f6b7d64",
       "source_url": "https://cloud.google.com/vertex-ai/docs/deprecations",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18364,13 +18364,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
-      "change_digest": "6de4e92505dbddd181eae5cd413807e4a0e5d769fc2b44e7b37629b9fcdef571",
+      "change_digest": "c3ba81a8640a3dbe9193ed6418fcb533a91b1e3f255a8fd82b9b6b07b6742193",
       "source_url": "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18379,13 +18379,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs/training/distributed-training",
-      "change_digest": "770c6af6bb16103fd6fa861124f2c4ccd4a974d8cbc0394af62601c905d0e9f2",
+      "change_digest": "e5c346a6d1ab30997c24bc6d8451a85a9b87e28b7b6ca9f4da7732395adab1d0",
       "source_url": "https://cloud.google.com/vertex-ai/docs/training/distributed-training",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18394,13 +18394,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/docs/vector-search/overview",
-      "change_digest": "e411119c4e093aab70026ea77ed43c5b1f3783f114af2f9253806aa5d2a12997",
+      "change_digest": "29df5b0858a81d7aaeb0bce9f17a1f7843028f9604bb5f55714f4635d98f9ff9",
       "source_url": "https://cloud.google.com/vertex-ai/docs/vector-search/overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18409,13 +18409,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs",
-      "change_digest": "d86223f6aaf6100e333ce64d16bfa90084801426886eb8f7d8c8365f198092ad",
+      "change_digest": "b1941182cfea784fa23b957427d409fa5c10ba3b1ae51be1ab9b2e0b061b9ee9",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18424,13 +18424,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs",
-      "change_digest": "d86223f6aaf6100e333ce64d16bfa90084801426886eb8f7d8c8365f198092ad",
+      "change_digest": "b1941182cfea784fa23b957427d409fa5c10ba3b1ae51be1ab9b2e0b061b9ee9",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18439,13 +18439,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples",
-      "change_digest": "3f87258caa03c26373282e8d126ea785a7bd5950930455dcafe819e8979924d1",
+      "change_digest": "bf605cd69e2b1c2ff46148efa41a4b699850c542c16b9c76acad61d596b5fdf5",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18454,13 +18454,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies",
-      "change_digest": "ce0fa9402af403d9c7205d66ba1263801e878370b4667d6814bdc5d0dab30d4d",
+      "change_digest": "c4c804afed4020e8168fefa3d8af9cf08f95f284641327b9c4faa780b9ab8a95",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18469,13 +18469,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
-      "change_digest": "d00e152bd739ea1cc0152522884b6c3a5d43cd6028e67237f373fa01cc451868",
+      "change_digest": "79e178876970147d7ffedd49db1ad2296eca1071ffb4935db34af7e6253d2898",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18484,13 +18484,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
-      "change_digest": "d00e152bd739ea1cc0152522884b6c3a5d43cd6028e67237f373fa01cc451868",
+      "change_digest": "79e178876970147d7ffedd49db1ad2296eca1071ffb4935db34af7e6253d2898",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18499,13 +18499,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters",
-      "change_digest": "07df72d81bc701f74b6659ebb10efbac41e79b08e558d2cc6a622a81b8621be3",
+      "change_digest": "c4a4759987ae37df606848737670dcb7c5a1c7aebf2ea8e56aae4f7fcad0bbfd",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18514,13 +18514,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output",
-      "change_digest": "0f468bc11734711c182cf19bae38800345859860cb26976058904e23f9555b37",
+      "change_digest": "73a8bafe6607290d2941ef1e39af4ade9f4e45348bbd634959205aa07c28e3fd",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18529,13 +18529,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview",
-      "change_digest": "8456bdfb3ff2a5859c3359b55266986b9b52a75874818a17a3b52e3285c79b15",
+      "change_digest": "8474690d7965a02d683d10a371ae6299421308d86fea70a37ac63aaeb707ee81",
       "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18544,13 +18544,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vpc/docs",
-      "change_digest": "2430a13bf0fd8bb68614a6f019fee2cbcd957ea143ad55add095790191b5b6e3",
+      "change_digest": "f06dec7849cdb430814edc13559969f7702e310b7b66ccb8684f35374cfc53e9",
       "source_url": "https://cloud.google.com/vpc/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18559,13 +18559,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vpc/docs/private-google-access",
-      "change_digest": "f96bc03af41a94ef5c88f9be20f4f0faee58a0b69d15da2fb8ef0131490ca938",
+      "change_digest": "cdccb7c43557c0cb5455652ba91667973c557c91b85576e11566f49bebd87fa7",
       "source_url": "https://cloud.google.com/vpc/docs/private-google-access",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18574,13 +18574,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/vpc/docs/shared-vpc",
-      "change_digest": "73ac90f60c64e02067fecf2557e0ba382e28770c47cf35e5843003412decedd8",
+      "change_digest": "9fbf4854cefa6b85c67c00d02b5aafb63b23156bb954f7fbb867618b68d87784",
       "source_url": "https://cloud.google.com/vpc/docs/shared-vpc",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18589,13 +18589,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/workflows/docs",
-      "change_digest": "34e85e210742e009ffd170a7026bd94ca717283017fb0ac9075271b6b8057c50",
+      "change_digest": "ca77c4cb38f2ec706fb8c19eb73d0915010c41c2074a63f6533698b0a26e9dce",
       "source_url": "https://cloud.google.com/workflows/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18604,13 +18604,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cloud.google.com/workflows/docs",
-      "change_digest": "34e85e210742e009ffd170a7026bd94ca717283017fb0ac9075271b6b8057c50",
+      "change_digest": "ca77c4cb38f2ec706fb8c19eb73d0915010c41c2074a63f6533698b0a26e9dce",
       "source_url": "https://cloud.google.com/workflows/docs",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -37022,7 +37022,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -37032,7 +37032,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -37042,7 +37042,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -37052,7 +37052,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -37093,7 +37093,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -37123,7 +37123,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -37143,7 +37143,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "84e61b481a6f8d7a78ec8093dce057a9e2b06a9ea80957e5c3766d9b595ef09c",
         "final_url": "https://arize.com/",
@@ -37213,7 +37213,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-09T11:34:07Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -40314,9 +40314,9 @@
         "paths": [
           "src/content/docs/ko/security/secrets.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "92cfe2d0999c4e5c7eb10e7ab69922030445b7aba11febb68a26df7761255a2b",
+        "hash": "49e2b1920f82687ab1feb04695c5df5cdf6144a81b889d0489659efd3ea67e55",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/secret-manager/docs"
       },
@@ -40325,26 +40325,26 @@
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security-command-center": {
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security-command-center/docs": {
         "paths": [
           "src/content/docs/ko/devops/patch-and-vulnerability.md",
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "62a5c993170d198d6c397e2db94b8993a0ed67ed0e8f810fca4dcdddd9688f3f",
+        "hash": "a9634a565f25c01adefe51e7f977de8274522dc38f75211a4ecbbf9443d66780",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/security-command-center/docs"
       },
@@ -40352,9 +40352,9 @@
         "paths": [
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "9d15738ccad5a0fd39b747a97afa8fc81e1ebfd39944f29386d14d4afad2e377",
+        "hash": "dd6e1d192d9ecbc52c5622019adbdfd013e735ab0807e6ca0b17f705d5c5d0a5",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/security-command-center/docs/concepts-event-threat-detection-overview"
       },
@@ -40362,7 +40362,7 @@
         "paths": [
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40370,7 +40370,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40379,25 +40379,25 @@
           "src/content/docs/ko/devops/devsecops.md",
           "src/content/docs/ko/security/getting-started.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance": {
         "paths": [
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance/compliance-reports-manager": {
         "paths": [
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
         "hash": "4ed971d52bf740ab98a5a522074a225c8d46d2ba2128586b32e303ccae70567b",
         "hash_kind": "visible-v1",
@@ -40407,25 +40407,25 @@
         "paths": [
           "src/content/docs/ko/korea/governance/compliance.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance/ens": {
         "paths": [
           "src/content/docs/ko/eu/national-schemes.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance/hipaa": {
         "paths": [
           "src/content/docs/ko/us/hipaa.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "3932cf14f0c614daf5115e596c0bbef9299b6cad07190a337150d2a5216f9bbe",
+        "hash": "789b335138e72fae4191214eee489f0d41324b6203f5a572d8ffeef0501be9e8",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/docs/security/compliance/hipaa"
       },
@@ -40433,31 +40433,31 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance/k-isms": {
         "paths": [
           "src/content/docs/ko/korea/governance/compliance.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance/mtcs": {
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/security/compliance/ospar": {
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40465,9 +40465,9 @@
         "paths": [
           "src/content/docs/ko/security/incident-response.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "e2812197a1f8d338746df0dbcfadbe1b395e681dd69ceccb08f87453172feaf9",
+        "hash": "3ff500a06409226b77c251fda997211a0f1f7d0956c63c7987952aa183ca2c30",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/docs/security/incident-response"
       },
@@ -40475,9 +40475,9 @@
         "paths": [
           "src/content/docs/ko/compute/service-mesh.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "844586e36943fcca17900f2fb876a9ff7c3c754aaea91339aabd8847ec303e4b",
+        "hash": "2cf4ee7882a622fb51d2ff0fbd64f946868e990d24de1aa9af982c70bb675e33",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/service-mesh/docs"
       },
@@ -40485,9 +40485,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/console-cli-sdk.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "3107e61f2faef403b31649b403a42c44bcf7ceca0d338e7cc0b6df956ae9eeb3",
+        "hash": "36d0f12c007c8b796b31ed096c41f83dac418d72a8707b9d9012581033c49c0f",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/shell/docs"
       },
@@ -40495,41 +40495,41 @@
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/solutions/application-modernization/": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/solutions/camp": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/sovereign-cloud": {
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/sql/docs": {
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "0aa40fc5e979cb9730accefeb7738b2b8616020cde8121b1b4ff0cdab27f430a",
+        "hash": "f3ac2920c3698107fdce0c5421ef0e820411261cb37d069621ecf8d60486fea2",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/sql/docs"
       },
@@ -40537,9 +40537,9 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-18T07:36:33Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "4cff6588683bee44c9d5c0d480af1afb86b3426d16a9fec4a49115bf6fa7d3b7",
+        "hash": "b2feac0b1f1dd5e1c0e9f98c20ed9a9f0ad7d89d80a69ab1889fe888f266febf",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/sql/docs/postgres/extensions"
       },
@@ -40547,9 +40547,9 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "dfe112a388cec7002fea28546710de58f21d0f7ebda71594d2e60a1445b66b73",
+        "hash": "2d4706437754c410d3788bc10a949e3ae7ce7dd1fb83fb9b25a81d5a41a73a97",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/sql/docs/postgres/high-availability"
       },
@@ -40557,7 +40557,7 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40565,9 +40565,9 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "b5dd25a689398ddfd5e25a8de747567b251563b44fe6735d573cad5b29490d03",
+        "hash": "08d18da1eef471b10c1582998c9214c1f70cce66c1adfbe61eac35390298eda9",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/sql/docs/postgres/sql-proxy"
       },
@@ -40575,9 +40575,9 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "3484ada230f2188f9a67c0421b56977733daf629225584065996e2c6442a3ae6",
+        "hash": "6395594200ffbbc1a58a6196123d61703b39103a99abeb2ed59b8d29d36a4752",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers"
       },
@@ -40585,25 +40585,25 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/storage-transfer-service": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/storage-transfer/docs": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "a82614fe8f74511b21f222403898d564863f55fdaad53f22086dade4237693ba",
+        "hash": "fdaed34b160b06465ef9e94109937f460c280affd06bd12be75ab12d4123c44c",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/storage-transfer/docs/overview"
       },
@@ -40611,9 +40611,9 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "a3573c0b430f72e0c87a17044ab518009916b4318771a19b345560cc1e2b44bb",
+        "hash": "74b473983663cba9c7c5b63d90b06f62ae083626189b7f4734a5aa692845a257",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/storage/docs"
       },
@@ -40621,9 +40621,9 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "cbf5ee2b1edea6d9baec5e025d96295c74c00a4576b3d15aabfecefa12151ac4",
+        "hash": "2cf3b558a65b820e59de44e7053eb5b21a79afd7b1dacb2f7534d0fbd977779b",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/storage/docs/autoclass"
       },
@@ -40631,9 +40631,9 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "6233f76f24122e80c050a2c27af4c9e843b5b3b8028e5c3fd304e6e0e183b71b",
+        "hash": "74ad592ea9b349beb96223db0ca5294e1fa6e582f276136706b192c3f71301ad",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/storage/docs/cloud-storage-fuse/overview"
       },
@@ -40641,9 +40641,9 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "d0d5e587cbed88961178686d0a102dc2162c98e7a497d4b063679679137c3233",
+        "hash": "19538647809710d152acd832023627d46ce5ab1ecd50e2fcbbc1a51777704261",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/storage/docs/gsutil"
       },
@@ -40651,7 +40651,7 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40659,9 +40659,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "c7cc254bd7fc2868c8021a3b26ecc90bda6534e2645f1a4bbcba6d5092f70384",
+        "hash": "9d107570920ea161cfa474533efc4fd5d668f13ed46601be7bb9226ef25ce4f6",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/support/docs"
       },
@@ -40669,9 +40669,9 @@
         "paths": [
           "src/content/docs/ko/governance/sustainability.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "e071727516c54c099460aa745f494f03c8c8beb61ea1b24684d26ca56ce1cf52",
+        "hash": "20a104716d0f6bf4b54141864492f67ac97a3def7d830b0ac787864d6c81f0af",
         "hash_kind": "visible-v1",
         "final_url": "https://cloud.google.com/sustainability/region-carbon"
       },
@@ -40679,9 +40679,9 @@
         "paths": [
           "src/content/docs/ko/database/messaging.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "d590fa377d0b71518a9ef9612a4aee9e664dd109165ec81ce71095ebff2d81b7",
+        "hash": "c8e16324e3e25ca448f2691a62700d02582e492120bb2ce3c4e1327013c2f6b2",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/tasks/docs"
       },
@@ -40689,7 +40689,7 @@
         "paths": [
           "src/content/docs/ko/governance/exit-strategy.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40697,18 +40697,18 @@
         "paths": [
           "src/content/docs/ko/governance/exit-strategy.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/trace/docs": {
         "paths": [
           "src/content/docs/ko/devops/monitoring.md",
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "1eebc63358bf760ade544e24295c0dde53c80895e70cb1e38307b26ced8f98de",
+        "hash": "37be4be8882af54880f68acace44c6be4f8cd07a12f06bce07622c7b5f5a3d3d",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/trace/docs"
       },
@@ -40716,9 +40716,9 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "77dbf818bf0d6c00e86d48e6a2e47edd29b8b37ae247678b04b0e289e83ba4e4",
+        "hash": "dace5f59a06a10beb45c22a143ee487ec8d62c58f96b91982ad7f2a5791c332e",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/transfer-appliance/docs/4.0/overview"
       },
@@ -40726,7 +40726,7 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40737,19 +40737,19 @@
           "src/content/docs/ko/ai/getting-started.md",
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "1271036306e8ce7f1bb5fce903c035204d7883a9f7f1ffbed3ac7dc9296f7d69",
+        "hash": "03fb39e741e152db703aa84a82b8a0897b6e30c2aac18b8ec847ee35ced28683",
         "hash_kind": "visible-v1",
-        "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform"
+        "final_url": "https://docs.cloud.google.com/gemini/platform"
       },
       "https://cloud.google.com/vertex-ai/docs/deprecations": {
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "0068b32f3c29c609878e58724d772557e4d855672bd561588651bbd495df3707",
+        "hash": "d88ebe656259c50d35158609a529d037b53557e7b12f18b237545d51aa51f0a7",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations"
       },
@@ -40757,9 +40757,9 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "437837267b11f06be7ba2deb34a35137df108d11867ade7cd209c531c7b8ec08",
+        "hash": "1f27a1cfed33517cd98d8ac3ea303206b6c48938713fe00ad5bcf2ab5683892a",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
       },
@@ -40767,9 +40767,9 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/distributed-training.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "9579988b43f6e92ba9e7f8f2753351d85d665882c8836dc3522a36f6801995e1",
+        "hash": "d53978ab3760fb32ead900d1a26eae9dc0372664a92d5f6949269dc7e3908a69",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training"
       },
@@ -40777,9 +40777,9 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "cc1b673e28d0746ae40dc7aeb688f60f356fd2089c8b38d369019ee39c5a7303",
+        "hash": "76df280d58371def42f5a26dd5e8982df820228decda579ea2441bca7d2d6275",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview"
       },
@@ -40788,19 +40788,19 @@
           "src/content/docs/ko/ai/1p-vs-3p.md",
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "5944942fb0c04adfc8f730cfdd1fa6ef55f0c7b30e07de0d0829aeab8b1c8971",
+        "hash": "2a629e28c818266d9c205b5cb28cfc2d88436db5f10a87d261171337ca1c7a86",
         "hash_kind": "visible-v1",
-        "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models"
+        "final_url": "https://docs.cloud.google.com/gemini/platform/models"
       },
       "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "3be79f36c1fac546f90946add92a743e5217a5be15ed5c48c62a834410cc7075",
+        "hash": "613138344d18521bda62d6b37a0d202764af6deefa778e82aef7c6f8e30e802a",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples"
       },
@@ -40808,9 +40808,9 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "a35feaf743bc750cb6848d5c1f209d6ee95f9d15aeb8e8b5a34e0e68bbf6d44c",
+        "hash": "144058f5061388bcc6f537241f72a1de1ac30532216e338dd1bde12fe3067828",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
       },
@@ -40819,39 +40819,39 @@
           "src/content/docs/ko/ai/llmops.md",
           "src/content/docs/ko/ai/rag-patterns.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "2a4f45f67582f7b67c34edfb175316c777fb193060a4d857ee011f36de47a4dd",
+        "hash": "b723b0b818839b8a9b7814aff7b7861d388770741c846d4e0c38fd41ae1623bf",
         "hash_kind": "visible-v1",
-        "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
+        "final_url": "https://docs.cloud.google.com/gemini/platform/models/evaluation"
       },
       "https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters": {
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "b1e42e80a6baf66c1433d10e6a2f718bd34b3c739c862edb0dd83ea641e2b0f6",
+        "hash": "379ac80e13850e63a7bc6c4c7b4184361b5ec7d46c48a22513bb83b305f9ef74",
         "hash_kind": "visible-v1",
-        "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters"
+        "final_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters"
       },
       "https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "1ce9a20fc7a03d5c1621a5fafaef53b40637c31f014d21fbc331c8cfb729cfb9",
+        "hash": "f7ace4a20756dabf0cfab085eae0e6f986654444802d9f4c097c3f0f6d651b8c",
         "hash_kind": "visible-v1",
-        "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output"
+        "final_url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output"
       },
       "https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview": {
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "37a145391c0a6ec5fe14996de09913614d0c5621bf4214bff7229be176c0c03d",
+        "hash": "bb4745b9b5a0f90b2374a624a0c91cc47942f42b5bad04b4db11225a1e99ae73",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview"
       },
@@ -40859,7 +40859,7 @@
         "paths": [
           "src/content/docs/ko/ai/licensing.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "FetchError"
       },
@@ -40867,9 +40867,9 @@
         "paths": [
           "src/content/docs/ko/networking/vpc-subnet.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "58c6b4c0e6850310eadaf1ba68b293956c28ec5da6d3626725714d0e450b7ff9",
+        "hash": "599b66eb6435a0259ef0662b57e4b47898aee4b1c5931e40ee52fed843fed43c",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/vpc/docs"
       },
@@ -40877,9 +40877,9 @@
         "paths": [
           "src/content/docs/ko/security/network-isolation.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "d2ac251d7dd8a5aa93d886611c5d447b921053b2fbd5b11fd0ba7ee5162df034",
+        "hash": "60a6185bb27792f7ffcba1b38affe8c39bf020bc37073f3486e78ed3e71a83e0",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/vpc/docs/private-google-access"
       },
@@ -40887,9 +40887,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "6557233735cda589f48bbc0c908ce9d8b1c884121c90906a3e5891de9a3952da",
+        "hash": "68b11eac1e3cc20e1fac3d553835d628912e91c30a3883141aba7a6ab0801f35",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/vpc/docs/shared-vpc"
       },
@@ -40897,18 +40897,18 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "FetchError"
       },
       "https://cloud.google.com/workflows/docs": {
         "paths": [
           "src/content/docs/ko/compute/serverless.md",
           "src/content/docs/ko/database/data-pipeline.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
-        "hash": "2a4849677cdd93bd65ace61927c40f748229ec7ef831cca8443a119a7f5e6660",
+        "hash": "0778fb8c5bb9a16b297f1dc13dbdc69b7fb17e50e48b83d584971d9f59233e78",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/workflows/docs"
       },
@@ -40918,7 +40918,7 @@
           "src/content/docs/ko/about-cloud/console-cli-sdk.md",
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40926,7 +40926,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -40934,7 +40934,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-10T14:32:31Z",
         "status": "observed",
         "hash": "baaa34928fbce57d1856bdb1136f39669d90e17808b2845d236489f091275a52",
         "hash_kind": "visible-v1",

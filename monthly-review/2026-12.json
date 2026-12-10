@@ -35416,6 +35416,424 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "1a1d1a0926622d6f93cf6814",
+      "path": "src/content/docs/ko/about-cloud/pricing-model.md",
+      "axis": 2,
+      "reason": "You can now talk with AWS Quick (Preview) (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "88b2bcb016f363cb2b838d7f",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "You can now talk with AWS Quick (Preview) (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "94d95def5dda1e3552da4787",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 2,
+      "reason": "AWS Transform now validates modernized .NET applications (Preview) (https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1f5dd5a09a60085ca03046f9",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "AWS Transform now validates modernized .NET applications (Preview) (https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "50a60baebf0158ff34b920f8",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Amazon EKS Cluster Insights now provides CA rotation worker node status (https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "df03292d1337362f51ddc981",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Amazon EKS Cluster Insights now provides CA rotation worker node status (https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ff02a8d048d276f92ddcfae7",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Amazon EKS Cluster Insights now provides CA rotation worker node status (https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8186ea415c4c9507e70d45bf",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS Workload Credentials Provider now supports Region failover for AWS Secrets Manager (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "95c5f881d9d5366ed75bc3c0",
+      "path": "src/content/docs/ko/security/secrets.md",
+      "axis": 2,
+      "reason": "AWS Workload Credentials Provider now supports Region failover for AWS Secrets Manager (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "09dc96d638ebdccfa319c5f6",
+      "path": "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md",
+      "axis": 2,
+      "reason": "AWS Workload Credentials Provider now supports Region failover for AWS Secrets Manager (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "140a7d151ea8adc3da3916b9",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Firestore in Datastore mode (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c750c8ecd75f31e1875b89a0",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Firestore (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "22aae69d228ea3af54801b76",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Firestore with MongoDB compatibility (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d5fa0d9aefead2abb83eec5d",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "06780b981fa293384d290308",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5efcd9d4f89d091305508a6c",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9d05d948f9c7d40237d1d460",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "08c5004a11a257ca00f51ea1",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "70c30d99e9145cb4281a41c8",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "35d7af9492c2c2315192b195",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8330aeea3271a06f32e7dc45",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "Compute Engine (https://docs.cloud.google.com/release-notes#December_10_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_10_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "878f8798ad9034860cd9da3b",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL (https://azure.microsoft.com/updates?id=582477)",
+      "source_url": "https://azure.microsoft.com/updates?id=582477",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3e68ad7e6212dcfdd4c23f58",
+      "path": "src/content/docs/ko/compute/virtual-machines.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL (https://azure.microsoft.com/updates?id=582477)",
+      "source_url": "https://azure.microsoft.com/updates?id=582477",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1775983ecf8d1e7b29ebe341",
+      "path": "src/content/docs/ko/database/analytics.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL (https://azure.microsoft.com/updates?id=582477)",
+      "source_url": "https://azure.microsoft.com/updates?id=582477",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "45f70c6857cc7b0288a7f5f3",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Console AI Availability in 32 Additional Regions (https://docs.oracle.com/iaas/releasenotes/console/consoleai-availability-dec-2026.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/console/consoleai-availability-dec-2026.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b3e4d69465f1b47957423468",
+      "path": "src/content/docs/ko/database/analytics.md",
+      "axis": 2,
+      "reason": "Autoscaling for OCI Database with PostgreSQL (https://docs.oracle.com/iaas/releasenotes/postgresql/autoscaling.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/postgresql/autoscaling.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f940e0c4ef8a4c82bc3d6e94",
+      "path": "src/content/docs/ko/database/cache.md",
+      "axis": 2,
+      "reason": "Autoscaling for OCI Database with PostgreSQL (https://docs.oracle.com/iaas/releasenotes/postgresql/autoscaling.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/postgresql/autoscaling.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e1fee0a7e2ab39920c82d17e",
+      "path": "src/content/docs/ko/database/data-pipeline.md",
+      "axis": 2,
+      "reason": "Autoscaling for OCI Database with PostgreSQL (https://docs.oracle.com/iaas/releasenotes/postgresql/autoscaling.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/postgresql/autoscaling.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "11fb1569b106639a7e17b479",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Redshift simplifies federated permissions setup across multiple warehouses (https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions-multi-warehouse)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions-multi-warehouse",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c9450cffb7cc61502e92d965",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon RDS for SQL Server supports BYOM major version upgrade and Developer Edition snapshot restore (https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sql-server-byom-and-developer-edition-enhancements/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sql-server-byom-and-developer-edition-enhancements/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f251ad15ebc3d7f3c8b14b3f",
+      "path": null,
+      "axis": 3,
+      "reason": "AWS Direct Connect announces maintenance signaling BGP communities (https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ea0c7791f9470dbd4abd2e6b",
+      "path": null,
+      "axis": 3,
+      "reason": "Cortex Framework (https://docs.cloud.google.com/release-notes#November_29_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#November_29_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7d7ef01ac667d6f86ebf9617",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps Marketplace (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "24214a34361436fb0c9b73d1",
+      "path": null,
+      "axis": 3,
+      "reason": "Knowledge Catalog (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b7c01f1526e3e7fe868d5a89",
+      "path": null,
+      "axis": 3,
+      "reason": "Cloud Workstations (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "690b3d0968bf4d3a4b2a2760",
+      "path": null,
+      "axis": 3,
+      "reason": "Spanner (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "fb4b123b0775e27aebb3793b",
+      "path": null,
+      "axis": 3,
+      "reason": "BigQuery (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8b8aa77dd2beabbcbf8f2df7",
+      "path": null,
+      "axis": 3,
+      "reason": "Gemini Enterprise (https://docs.cloud.google.com/release-notes#December_09_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_09_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -35873,9 +36291,9 @@
       },
       "2026-11-29": {
         "aws": "failed",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-13": {
         "aws": "complete",
@@ -35886,7 +36304,7 @@
       "2026-11-30": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-14": {
@@ -35920,7 +36338,7 @@
         "oci": "complete"
       },
       "2026-12-03": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -35986,6 +36404,18 @@
         "oci": "complete"
       },
       "2026-12-09": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-22": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-10": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -36433,9 +36863,9 @@
       },
       "2026-11-29": {
         "aws": "2026-11-30T08:32:48.870Z",
-        "gcp": "2026-11-30T08:32:48.870Z",
+        "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
-        "oci": "2026-11-30T08:32:48.870Z"
+        "oci": "2026-12-10T14:32:21.316Z"
       },
       "2026-10-13": {
         "aws": "2026-11-30T08:32:48.870Z",
@@ -36446,7 +36876,7 @@
       "2026-11-30": {
         "aws": "2026-12-07T08:23:27.394Z",
         "gcp": "2026-12-01T16:11:28.735Z",
-        "azure": "2026-12-01T16:11:28.735Z",
+        "azure": "2026-12-10T14:32:21.316Z",
         "oci": "2026-12-01T16:11:28.735Z"
       },
       "2026-10-14": {
@@ -36480,7 +36910,7 @@
         "oci": "2026-12-04T01:10:12.021Z"
       },
       "2026-12-03": {
-        "aws": "2026-12-04T01:10:12.021Z",
+        "aws": "2026-12-10T14:32:21.316Z",
         "gcp": "2026-12-04T01:10:12.021Z",
         "azure": "2026-12-04T01:10:12.021Z",
         "oci": "2026-12-04T01:10:12.021Z"
@@ -36546,10 +36976,22 @@
         "oci": "2026-12-09T11:33:55.662Z"
       },
       "2026-12-09": {
-        "aws": "2026-12-09T11:33:55.662Z",
-        "gcp": "2026-12-09T11:33:55.662Z",
-        "azure": "2026-12-09T11:33:55.662Z",
-        "oci": "2026-12-09T11:33:55.662Z"
+        "aws": "2026-12-10T14:32:21.316Z",
+        "gcp": "2026-12-10T14:32:21.316Z",
+        "azure": "2026-12-10T14:32:21.316Z",
+        "oci": "2026-12-10T14:32:21.316Z"
+      },
+      "2026-10-22": {
+        "aws": "2026-12-10T14:32:21.316Z",
+        "gcp": "2026-12-10T14:32:21.316Z",
+        "azure": "2026-12-10T14:32:21.316Z",
+        "oci": "2026-12-10T14:32:21.316Z"
+      },
+      "2026-12-10": {
+        "aws": "2026-12-10T14:32:21.316Z",
+        "gcp": "2026-12-10T14:32:21.316Z",
+        "azure": "2026-12-10T14:32:21.316Z",
+        "oci": "2026-12-10T14:32:21.316Z"
       }
     }
   },

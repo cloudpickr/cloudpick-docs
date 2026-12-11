@@ -18619,13 +18619,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cohere.com/blog/cohere-alephalpha-join-forces",
-      "change_digest": "fe935f69a0d29e398b53566984ab4a57be9fbe71609328c2977e4e685e7b0d8e",
+      "change_digest": "b69edd0a06f536a6ff31ae3c98f26033d24d18e279712b88e04f1aaf3b106bcc",
       "source_url": "https://cohere.com/blog/cohere-alephalpha-join-forces",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -18649,13 +18649,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://cyber.gouv.fr/",
-      "change_digest": "b4cd3736bc3738d468bbcc092562527b7ca0bed46ad6026f3ddb428b49d77c28",
+      "change_digest": "31231a4ce8c7c8d7adaa73375ed6ae5137dc5f7550225a2446813ad478d8ff96",
       "source_url": "https://cyber.gouv.fr/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20440,13 +20440,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://developers.cloudflare.com/ai/models/typesafe/jev/",
-      "change_digest": "9f1f62551a92cffac85fad5c201482d51ec948c1830aed833914741eb7afe9a5",
+      "change_digest": "2c723de7dabf1a7349f8ebcfd39e4c2eb23f68d65c5ef6273eac62f57adc33ab",
       "source_url": "https://developers.cloudflare.com/ai/models/typesafe/jev/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20470,13 +20470,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
-      "change_digest": "d001a3a1f680d09eb9b98c18b0664ae79fdabb1ce925b98d6ad7ebda002be849",
+      "change_digest": "0d43da4067330c44d6eb4f9016191324435e82913194ce1839b7ebaa013a30ce",
       "source_url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20485,13 +20485,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive",
-      "change_digest": "314820f7d1087600d318d11c2e1ba7f472d48659179417562dd02525f16657b0",
+      "change_digest": "72c5603482b468d8c1e96f7b360ecbec83a1d49ed421219401f1f084d63bd4b4",
       "source_url": "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20500,13 +20500,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-      "change_digest": "8a0bcc003fc1ccbce420c5f4dbfea7a1b3852169ced9e437753b3401f32bfa1b",
+      "change_digest": "37ad4b537fe9706be894496855708d922b0813fccf1ebd6bc9d96d0d167de663",
       "source_url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20515,13 +20515,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.anthropic.com/",
-      "change_digest": "62a264df121c496b4f9ea963bcdaaf25c21db06160328f19c3b5e062b50913bc",
+      "change_digest": "b85d031906cfe09b3f7670ea894cf740a7ffd6202e022df2ef27b01fa91dcad2",
       "source_url": "https://docs.anthropic.com/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20545,13 +20545,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought",
-      "change_digest": "ff82f89effa26182672c679fd75875a3d6f6d77b49e8792764b941e2c8e815b5",
+      "change_digest": "0e214e96eaa49b4250e215bacb14488e43c76b11fb85e325a2e60cc0ba1692a6",
       "source_url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20560,13 +20560,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices",
-      "change_digest": "3506f82f1d912524ec3aa6ad462ba655e2f22999df7eb1ccbf3753c360cbf34e",
+      "change_digest": "10e58fd685a4f574f0b86a22d799ee2e3f0b6ab30dbbde24d3dd7a5567fa2990",
       "source_url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20575,13 +20575,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting",
-      "change_digest": "bd43e6515c5ef1b008395e08da5a19b4b8370cd0fa82174486bf0aa96ee2658a",
+      "change_digest": "19e26fb385b216f423c5d18141027ae6dfe1906f242216f46c90164f6c9aeb8b",
       "source_url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20590,13 +20590,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts",
-      "change_digest": "e10b4ea73e9733681aeceeb10bf21ab31ec2c8c8d9b38ee065096561bb79c65f",
+      "change_digest": "383620c4db85a48646ac0e41ad3d298a7ec866d0c3f42f53a77cb4d96ab0885f",
       "source_url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20605,13 +20605,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html",
-      "change_digest": "6ee22f286949526a7e7a21b0aebf8a51ff500d11c32b3f22c4b0f642d0cbd9d9",
+      "change_digest": "86041d4966881a2df309c5fff1704527be3ad70cc77b18cb80957c84b1569905",
       "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20620,13 +20620,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
-      "change_digest": "0c5978ca5851adfe9b08886190236986ea8a884450754b450723e94309a8fc04",
+      "change_digest": "2082c377789b46fe57f06853402c78ac7987819a673c14775da63cd78e0ad7a9",
       "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -36472,6 +36472,76 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "36471f2674e5a322b7c41505",
+      "path": "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+      "change_digest": "c6768d427968f169fa506b65c48d79222ae29199d7ecb55630193a706675f422",
+      "source_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "f30e137e3c03269362feadb6",
+      "path": "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://developer.nvidia.com/isaac/gr00t",
+      "change_digest": "1cda95347012bcb8351c95a489ecb47fdab2d4928704e8e899f33ec9e15b3fff",
+      "source_url": "https://developer.nvidia.com/isaac/gr00t",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "beb597bd6a86832c7723f3d2",
+      "path": "src/content/docs/ko/ai/physical-ai/overview.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://developer.nvidia.com/isaac/gr00t",
+      "change_digest": "1cda95347012bcb8351c95a489ecb47fdab2d4928704e8e899f33ec9e15b3fff",
+      "source_url": "https://developer.nvidia.com/isaac/gr00t",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "9738dd13817afd215b47dea6",
+      "path": "src/content/docs/ko/eu/nis2-ai-act.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act",
+      "change_digest": "4f74595cf03b40dddd9af5ad5c5d7175fc4cacf7189038026fb5dc3a86ca39b0",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "aeceee0d09189777bf5855d5",
+      "path": "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html",
+      "change_digest": "675d61bf5bde4f00420f8a9b5a1a3c9a812010f1382c627aea165b91303dac06",
+      "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -37684,7 +37754,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -37694,7 +37764,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -37704,7 +37774,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -37714,7 +37784,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -37755,7 +37825,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -37785,7 +37855,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -37805,7 +37875,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "84e61b481a6f8d7a78ec8093dce057a9e2b06a9ea80957e5c3766d9b595ef09c",
         "final_url": "https://arize.com/",
@@ -37875,7 +37945,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-10T14:32:31Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -37936,7 +38006,7 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "363dd7dbe2805d4fbe772097c2a03c42414b1c1db3a4d75f8b27440cb6b36e3a",
         "hash_kind": "visible-v1",
@@ -37946,7 +38016,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "923f7a2ed0d3d5f3960d0212491a456ce071e795283e55060c4a7efd58132c7b",
         "hash_kind": "visible-v1",
@@ -39458,7 +39528,7 @@
         "paths": [
           "src/content/docs/ko/networking/cdn.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "4faaf2d2f0c54ad389e0ae594db9fe9bda81cc93796830e6098f0413909262aa",
         "hash_kind": "visible-v1",
@@ -41606,9 +41676,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "d504ae541cd590dd5f4ba082f6d9a84c03b3d817f8e3828960840eb30195a4bc",
+        "hash": "ecae1038f784ecdd60fb80a76236fa6b8c97db38b19551c955134b90fee3e9da",
         "hash_kind": "visible-v1",
         "final_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
       },
@@ -41616,7 +41686,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/why-multicloud.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "baaa34928fbce57d1856bdb1136f39669d90e17808b2845d236489f091275a52",
         "hash_kind": "visible-v1",
@@ -41626,7 +41696,7 @@
         "paths": [
           "src/content/docs/ko/us/ai-policy.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41634,7 +41704,7 @@
         "paths": [
           "src/content/docs/ko/us/state-privacy.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41642,9 +41712,9 @@
         "paths": [
           "src/content/docs/ko/eu/sovereign-ai.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "e05e9be865ba65284d33b72fbd175ecec379c29773b8ebbfdf1e8dc9c6dfcb9b",
+        "hash": "952d0b4587d675c77198f3dd7068848bb2701fedf2c6ab89f697ef3816b44f2c",
         "hash_kind": "visible-v1",
         "final_url": "https://cohere.com/blog/cohere-alephalpha-join-forces"
       },
@@ -41652,7 +41722,7 @@
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "7e3cf6ffeb18219eeee6f98911a662463cff249938c065b3ffa8ebc25fac3414",
         "hash_kind": "visible-v1",
@@ -41662,7 +41732,7 @@
         "paths": [
           "src/content/docs/ko/eu/sovereign-ai.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "06b4fd89bd1399f2dcbe4d5657370e1e27f744e5d27946687255ec552969d680",
         "hash_kind": "visible-v1",
@@ -41672,18 +41742,17 @@
         "paths": [
           "src/content/docs/ko/eu/sovereign-ai.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
-        "status": "unverified",
+        "checked_at": "2026-12-11T15:15:29Z",
+        "status": "observed",
         "hash": "d62c82f79cb3567157af7332197c9b6f0c0c0563807825c37a9a4aab036ad8aa",
         "hash_kind": "visible-v1",
-        "final_url": "https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en",
-        "error": "HTTP 429"
+        "final_url": "https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en"
       },
       "https://community.oracle.com/mosc/categories/oci": {
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -41691,7 +41760,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "72ddae238fe5927ccf5cf02063f7416aeeaf6b721284504fb02eb39196e45d80",
         "hash_kind": "visible-v1",
@@ -41703,7 +41772,7 @@
           "src/content/docs/ko/about-cloud/console-cli-sdk.md",
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41713,7 +41782,7 @@
           "src/content/docs/ko/about-cloud/console-cli-sdk.md",
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41723,7 +41792,7 @@
           "src/content/docs/ko/ai/ai-ml.md",
           "src/content/docs/ko/ai/licensing.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41731,7 +41800,7 @@
         "paths": [
           "src/content/docs/ko/us/state-privacy.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41739,7 +41808,7 @@
         "paths": [
           "src/content/docs/ko/us/state-privacy.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "ca3ad1e25e422a256ce5c14f2fde430c2c593d2c71994ecec67f3ff2e0ec0f3d",
         "hash_kind": "visible-v1",
@@ -41749,7 +41818,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41757,7 +41826,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41765,7 +41834,7 @@
         "paths": [
           "src/content/docs/ko/security/zero-trust.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41773,7 +41842,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41781,7 +41850,7 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41789,7 +41858,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41797,7 +41866,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41805,7 +41874,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41813,7 +41882,7 @@
         "paths": [
           "src/content/docs/ko/security/incident-response.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41821,9 +41890,9 @@
         "paths": [
           "src/content/docs/ko/eu/national-schemes.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "dd969fb13485ab59b67905bb2c271a9505d63aa9897d28ba2ca3932bab6527bd",
+        "hash": "2ac0d55df31114873a8f46e34402981761e36e7b7cdcf71ecbc9cde6383150b6",
         "hash_kind": "visible-v1",
         "final_url": "https://cyber.gouv.fr/"
       },
@@ -41831,7 +41900,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-networking.md"
         ],
-        "checked_at": "2026-11-19T07:32:16Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -41839,15 +41908,17 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
-        "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "checked_at": "2026-12-11T15:15:29Z",
+        "status": "observed",
+        "hash": "85029fa842196715faca83b440467998ec2ef708fdc0ea4a1fb14cc013d70c6b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://deepmind.google/models/gemini/"
       },
       "https://delta.io/": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "8429e1afabf4967b8af7f27b1455cb497fa7178a4fec90f3caf901b7a080b137",
         "hash_kind": "visible-v1",
@@ -41857,7 +41928,7 @@
         "paths": [
           "src/content/docs/ko/devops/iac.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "aabf815343ff86ff1392ad747e326476820c91529c326ccd596d7f4c095f6a1a",
         "hash_kind": "visible-v1",
@@ -41867,7 +41938,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "6885ba1226a6ca8521f1f872390f0e6ec61f0027b430ca6604b877d3bf5cceb5",
         "hash_kind": "visible-v1",
@@ -41878,7 +41949,7 @@
           "src/content/docs/ko/ai/physical-ai/data-and-training.md",
           "src/content/docs/ko/ai/physical-ai/overview.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "5e4d93a54548d7128a357bf24701e86c29ce40e331a87d84d907e5e731f52a08",
         "hash_kind": "visible-v1",
@@ -41889,9 +41960,9 @@
           "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md",
           "src/content/docs/ko/ai/physical-ai/overview.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "8ac97b5dd4a828344249f43b4660426edd7e3af600ba8f0068c4e669ae1572ab",
+        "hash": "aa47fc224450a61eee19e66345c7c50a44da1fad6e89df4eab16c3d3659a3229",
         "hash_kind": "visible-v1",
         "final_url": "https://www.nvidia.com/en-us/industries/robotics/isaac-groot/"
       },
@@ -41899,7 +41970,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "422dd74e3930eecfdc70950dbebe0411bf3322c928273ab177882ed11055fe94",
         "hash_kind": "visible-v1",
@@ -41909,9 +41980,9 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "2b591b1db74f91bae6cd5a943aeccdeceaea693c6530a3cdaa9f8d55474f1d40",
+        "hash": "ed27516748ab7c850f80d2fb8695731f4cba92733be479612fee2acb8db55148",
         "hash_kind": "visible-v1",
         "final_url": "https://developers.cloudflare.com/ai/models/typesafe/jev/"
       },
@@ -41919,7 +41990,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "59aaf176221f059bf3953c1e4de2df4e00a331568dfa8cef1e81455bb390e179",
         "hash_kind": "visible-v1",
@@ -41929,7 +42000,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "dd6b8ed81fad0f071144583148f16118848a70b65853ba17bbb7573d8b909f4a",
         "hash_kind": "visible-v1",
@@ -41939,9 +42010,9 @@
         "paths": [
           "src/content/docs/ko/eu/sovereign-ai.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "8ce64026e2aafb87980de91a3597e5dfa64b2e7e9b6061617529ae4734e29c83",
+        "hash": "4f74ddd03f33e48e9a0a52191cd0c2d42bffbc5bc9c5d4d38805df0f7f792c14",
         "hash_kind": "visible-v1",
         "final_url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories"
       },
@@ -41949,9 +42020,9 @@
         "paths": [
           "src/content/docs/ko/eu/nis2-ai-act.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "b130ef4bff0b648657c787ce81e61c6aa960cb474f311bfa5b2a78dc15565d2a",
+        "hash": "7cd8f56e8881f4bfd8ce58cf050903e0c179cb5ed95c5a3b0fc0a3a621747aca",
         "hash_kind": "visible-v1",
         "final_url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"
       },
@@ -41959,9 +42030,9 @@
         "paths": [
           "src/content/docs/ko/eu/nis2-ai-act.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "c8a7296ee56a223c07827ef872bb25490a4e46fdadff4d6c9cedd2ea2c4f0a6c",
+        "hash": "2f652acd441c91be93998faabaaee5e6ce168b0a2c751ce62cbf7c917b6b8267",
         "hash_kind": "visible-v1",
         "final_url": "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive"
       },
@@ -41969,9 +42040,9 @@
         "paths": [
           "src/content/docs/ko/eu/nis2-ai-act.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "e1ee2f9269e41cb2ba3c4ffa709e515322375b3989478610db1b3040bb1674a5",
+        "hash": "3634a2bba01582393468bfac053e6cc8fe5006139674559573732771d45b0225",
         "hash_kind": "visible-v1",
         "final_url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
       },
@@ -41979,9 +42050,9 @@
         "paths": [
           "src/content/docs/ko/ai/1p-vs-3p.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "e358d81f17491a81353769b0c1595b67ad45161a9c9a8950bc19810f624f3a53",
+        "hash": "8134093518e6a4fb4dbe0d48b54890582d7cf3773af7cedf54c40bcd18212dd9",
         "hash_kind": "visible-v1",
         "final_url": "https://platform.claude.com/docs/en/home"
       },
@@ -41989,7 +42060,7 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "401aae370d87430a13ba177f291f4efcc34a3bdb4c2fce3f36c7721290af1f07",
         "hash_kind": "visible-v1",
@@ -41999,7 +42070,7 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "a84f8cbb9d414c2f6c1e718de20d7d7850d48f0e36c0e6c3edd3ac2d7c916544",
         "hash_kind": "visible-v1",
@@ -42009,9 +42080,9 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "22b6dc1c33afab4a44f99cb27390404ae62e637dc0188eecaa73df2f5e2ab72d",
+        "hash": "4334d8d2b7a32d917b105fd2eb9c5c46bba6dfff49948004ccc4dc292571a0b4",
         "hash_kind": "visible-v1",
         "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#leverage-thinking-and-interleaved-thinking-capabilities"
       },
@@ -42019,9 +42090,9 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "22b6dc1c33afab4a44f99cb27390404ae62e637dc0188eecaa73df2f5e2ab72d",
+        "hash": "4334d8d2b7a32d917b105fd2eb9c5c46bba6dfff49948004ccc4dc292571a0b4",
         "hash_kind": "visible-v1",
         "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
       },
@@ -42029,9 +42100,9 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "22b6dc1c33afab4a44f99cb27390404ae62e637dc0188eecaa73df2f5e2ab72d",
+        "hash": "4334d8d2b7a32d917b105fd2eb9c5c46bba6dfff49948004ccc4dc292571a0b4",
         "hash_kind": "visible-v1",
         "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively"
       },
@@ -42039,9 +42110,9 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "22b6dc1c33afab4a44f99cb27390404ae62e637dc0188eecaa73df2f5e2ab72d",
+        "hash": "4334d8d2b7a32d917b105fd2eb9c5c46bba6dfff49948004ccc4dc292571a0b4",
         "hash_kind": "visible-v1",
         "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role"
       },
@@ -42049,9 +42120,9 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/serving-reliability-cost.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "cd607134d9c1ebfe0cdf15e3a9031c156e0f61363692cd0584d16e0b81a70d1d",
+        "hash": "c66ba40c3453a5ae5d6e8e0f486a65a2713beca17a54c4b0cf185ba0a5b2eea5",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html"
       },
@@ -42059,9 +42130,9 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "5c06f403cfbfd9708a7826d6b64206d21b526b2fc9435ef9b8e6dccd371900ce",
+        "hash": "7623e6b313ab1492b9ef278c760ddc30024b56ac368d17ad76c6006d673699ee",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
       },
@@ -42069,7 +42140,7 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/serving-reliability-cost.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "dc1b34135b23ca49d69f177c03e7ba3438085bc4cacbbd8ccaa84c7c41a2abfb",
         "hash_kind": "visible-v1",
@@ -42079,7 +42150,7 @@
         "paths": [
           "src/content/docs/ko/networking/cdn.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "8bce2f6897c10e40b75373bbbcdcb7a7b8d040cb01e62fdacb91c6c95ca9e3ce",
         "hash_kind": "visible-v1",
@@ -42089,7 +42160,7 @@
         "paths": [
           "src/content/docs/ko/database/search.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42097,7 +42168,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42105,7 +42176,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "d97281e73cbe112ea639164fbfad379a422589242c5e631fd1d5771524a266fc",
         "hash_kind": "visible-v1",
@@ -42115,7 +42186,7 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "108121c8b0e17020d4f0da23bc0967f020532b958ae5eca15db1060a264e30c9",
         "hash_kind": "visible-v1",
@@ -42125,7 +42196,7 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "53b01cda92ee644fa54fafb1cf5c451b0976dade3a5a86ec279e2dd9a7d4a954",
         "hash_kind": "visible-v1",
@@ -42135,7 +42206,7 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "a834225589e481d246425b6e609b5998db4fdbdcc6c4d72ffd444e1b988952df",
         "hash_kind": "visible-v1",
@@ -42145,9 +42216,9 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
-        "hash": "723a1de1d41e290c4ee8a079ebe08595ac4a47b526b7d54f465364f7a5ca2ce9",
+        "hash": "bebb7f759b36c3b62886829c2075fdcb79c1d28f4b69704bb6057574a28e1a86",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
       },
@@ -42155,7 +42226,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "b06d3e98dd4a9873856942b19a88ba37542d56a1fca6d89090bbaa198d0bc83e",
         "hash_kind": "visible-v1",
@@ -42176,7 +42247,7 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "47a21de1c893d56fb5e836b8343f3179c4f62406535266d2029b6bb0db17a305",
         "hash_kind": "visible-v1",
@@ -42186,7 +42257,7 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "e53e32e57924bb1b2325abe7777cfe6737127a659ccc7b11db1fab2811b37058",
         "hash_kind": "visible-v1",
@@ -42196,7 +42267,7 @@
         "paths": [
           "src/content/docs/ko/compute/service-mesh.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "23e7260a467af406e442319cf54d60f4fc368976bad5b39d142fb84b7d3a1d27",
         "hash_kind": "visible-v1",
@@ -42206,7 +42277,7 @@
         "paths": [
           "src/content/docs/ko/security/secrets.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "124497f7fd254146b6ce5a0bb30438f9baec9c2520a00f994b1f31e88430addc",
         "hash_kind": "visible-v1",
@@ -42216,7 +42287,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-11T15:15:29Z",
         "status": "observed",
         "hash": "d9baf175a696de2425d14dba16f21668b7eedb1fcb985597910f3b85a76628a3",
         "hash_kind": "visible-v1",

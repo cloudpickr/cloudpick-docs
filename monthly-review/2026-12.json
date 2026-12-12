@@ -20680,13 +20680,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html",
-      "change_digest": "ba3d2a5ad96633e1d342f5a5674f19e63614f24e1e642fb3b51c728913d7ec9d",
+      "change_digest": "449f868b5355bd0f94a1c0c3dfffb1dcfce927fd7fc5833caa0e043373781071",
       "source_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -20710,13 +20710,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
-      "change_digest": "fd6ca52193d56f054979e66bead4f7124512b12675a58f7cf748ef5f4ecf9cba",
+      "change_digest": "da7013a55734863a5d5eb4846a00a21e8efb8c030308f370021b2cf17c23b57b",
       "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -22603,13 +22603,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
-      "change_digest": "536e50356c4a476df3bc7f4081fe63575d1f9a911d3166998ecb4bdf9ecaa839",
+      "change_digest": "b2e7bc644191f251274e99567ff2fcc43cf812402c9ff5798c2a527af28ff157",
       "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -22618,13 +22618,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html",
-      "change_digest": "b297a69de75fb96c46d11c8138d8f20a1be096f3f022b81d8a83c2d42c7f9bb8",
+      "change_digest": "a2d872a2786ca86ef629041399939cac6de72436ff136780accf906e231c6d79",
       "source_url": "https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -22633,13 +22633,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html",
-      "change_digest": "9c63a2c276b5b4121cebf09ddee2a893f606475d9fb582175f463a2886eecb33",
+      "change_digest": "e6e2ef59dfa39f4a2bacc1c90202fa29e3d0c04f940eee683b10d12b2e4c5181",
       "source_url": "https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -22648,13 +22648,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html",
-      "change_digest": "4cfd710a6c144d05a010eabc7c79b2d7fbdc1d19691f6de6670d7c74790e8ed8",
+      "change_digest": "6f1ffb2b5814372e54605e9160ab4e126fc47ca7416b9b1be4ee2b60e671ae50",
       "source_url": "https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -36960,6 +36960,118 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "39d55c60008eeaed59c65d8b",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html",
+      "change_digest": "6aa4cdab2b8cdbfeec58250171390e0cb5b62eafb47323f5c7901606ee357899",
+      "source_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "635c1d0a8578b6a33c9df6d2",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html",
+      "change_digest": "0c7dff348d6b1705c2a20093ff4cc48eacb05aff499064b693d211c2a934403a",
+      "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "876ee483ce7cbb3c316d9719",
+      "path": "src/content/docs/ko/devops/devsecops.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html",
+      "change_digest": "dddf13ce75a5a71d735c0be19ecfa5dc44ae499e4bb95ae18a9237666d4f2585",
+      "source_url": "https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "e5ee3ccc481ea63829b8dc19",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/userguide/AWS_Fargate.html",
+      "change_digest": "df1663f68f6ca6b0d0a1f066680fd1a32b1460f2b316648d27a9d6a52d3e2e01",
+      "source_url": "https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/userguide/AWS_Fargate.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "b0fe722b1651f87370eab0d4",
+      "path": "src/content/docs/ko/networking/dns.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/health-checks-creating.html",
+      "change_digest": "1fe890696eafdc7a224feff161f5b2b16266bd2f2bb97efec1573ff33ec0312e",
+      "source_url": "https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/health-checks-creating.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "205bd22cc16fc9158748e325",
+      "path": "src/content/docs/ko/networking/dns.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/routing-policy.html",
+      "change_digest": "14c16008ebc744a4981de20c70c460977c425725152e525c2b9af275bda328c8",
+      "source_url": "https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/routing-policy.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "e3ad4dd4759c620e8f922322",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/apigateway/latest/developerguide/apigateway-control-access-to-api.html",
+      "change_digest": "54f94385d4177c531880e9cb96022e82ce782f382b84b61a22d8a835648ef0c1",
+      "source_url": "https://docs.aws.amazon.com/ko_kr/apigateway/latest/developerguide/apigateway-control-access-to-api.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "224d6ff167d7a2c3ea88a622",
+      "path": "src/content/docs/ko/ai/vector-store.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/ko_kr/bedrock/latest/userguide/knowledge-base.html",
+      "change_digest": "24e2c9377adca7d7add44a9f04e7a198dbfb2b218d3861a34dbbe5e92661c398",
+      "source_url": "https://docs.aws.amazon.com/ko_kr/bedrock/latest/userguide/knowledge-base.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -38196,7 +38308,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -38206,7 +38318,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -38216,7 +38328,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -38226,7 +38338,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -38267,7 +38379,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -38297,7 +38409,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -38317,7 +38429,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "84e61b481a6f8d7a78ec8093dce057a9e2b06a9ea80957e5c3766d9b595ef09c",
         "final_url": "https://arize.com/",
@@ -38387,7 +38499,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-11T15:15:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -42739,7 +42851,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "813ae0e7298fa16265737bd52edd0320d1773f756c3b87baa971b306e3de5dcd",
         "hash_kind": "visible-v1",
@@ -42749,7 +42861,7 @@
         "paths": [
           "src/content/docs/ko/governance/sustainability.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42757,7 +42869,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42765,9 +42877,9 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "eeecc8c8cb8c5a0643068f4f24e7e8fc89419781c4331143c6c8100bf38d79b6",
+        "hash": "66f2311a292f10863ffd31a459240c550dd28b0cb7aed7c0fa07e2a019dc26b4",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html"
       },
@@ -42775,9 +42887,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "94b5f84a8286ebd1fe112828f423d793dbdb292f5c805d9ee9e998e25afefd3e",
+        "hash": "297ee247e34d6ea1b096b2cf83b4cff3d4b2431131053c367c0b583e3cef893f",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html"
       },
@@ -42786,7 +42898,7 @@
           "src/content/docs/ko/ai/1p-vs-3p.md",
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "26298686fc25124a82d0468bd65a1e14803082250aeace9f76a2f21b12660d5c",
         "hash_kind": "visible-v1",
@@ -42796,7 +42908,7 @@
         "paths": [
           "src/content/docs/ko/ai/agent-adoption.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "d00ab70f6e8e3faf47cef227fe40beda64f9ac66fd1f71878c749ad6c42b8c6a",
         "hash_kind": "visible-v1",
@@ -42806,7 +42918,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "d7113dc6bf682534bd8d77ea903b7d30af1d8cdce17058f3973574806a53ea03",
         "hash_kind": "visible-v1",
@@ -42816,7 +42928,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "4b142de807ccd87f3f20bc58d5fb990bd8399336618a557c7ffa9bd9d80b95c3",
         "hash_kind": "visible-v1",
@@ -42826,7 +42938,7 @@
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "185782656b60aa7996ff181dd1b93f55e5fb123e8cef7e8dba98758ea3366951",
         "hash_kind": "visible-v1",
@@ -42836,9 +42948,9 @@
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "cd21aac312aaf798af341a359dc44c2171eb51a10e4faaf3afb7f2e95e761765",
+        "hash": "964d65ddfd977839ebba93d1d53d2cdbb3e79fc8b8369474fe3295099ec46ee8",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
       },
@@ -42846,7 +42958,7 @@
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42854,7 +42966,7 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "93175037d10500668415d984cbcf0027e0d48b7e4101cdd28eaba674e309ca76",
         "hash_kind": "visible-v1",
@@ -42874,7 +42986,7 @@
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42882,7 +42994,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "a8b6832deeba5e4e9dd26a589988dda1eafa74718be63e2e98a33903c245db4a",
         "hash_kind": "visible-v1",
@@ -42892,7 +43004,7 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "d83d1e95b9774d700897691d3d4513b754a9b4a441861ac0b412e76dff3c3380",
         "hash_kind": "visible-v1",
@@ -42902,7 +43014,7 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "1b6f191b4ba9fe72324e19c9de35c2b266adfffdc10fc96b80ce77d89f261b6f",
         "hash_kind": "visible-v1",
@@ -42912,7 +43024,7 @@
         "paths": [
           "src/content/docs/ko/governance/landing-zone.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "050333fdfa7c8fa436a1f6b438460e7650478e2959346154f7de54eea7ae8b5f",
         "hash_kind": "visible-v1",
@@ -42922,7 +43034,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -42930,7 +43042,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "c6d4ec66f78ef4bb5652f930ccd27cd0a0aebc1ebd8ce4562eec4ee6a7141fbb",
         "hash_kind": "visible-v1",
@@ -42940,7 +43052,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -42948,7 +43060,7 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "70f72fd433631f5a2ee14a169f743a27aa8cd4c63a4a3385882b4fe0e2909c88",
         "hash_kind": "visible-v1",
@@ -42958,7 +43070,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-networking.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "062c10ef12cd093f8c2873dbdf372b36646c720636adb241d958ba72650bcfac",
         "hash_kind": "visible-v1",
@@ -42968,7 +43080,7 @@
         "paths": [
           "src/content/docs/ko/governance/dr.md"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "a6e59ba92933625cda72f14d0dd74cf1d97d4a25ec8db66a6d54a99d46fb2a8e",
         "hash_kind": "visible-v1",
@@ -42978,7 +43090,7 @@
         "paths": [
           "src/content/docs/ko/devops/kubernetes-operations.mdx"
         ],
-        "checked_at": "2026-11-20T07:24:29Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "9a3b77f90b75942a839233fbfa771285016f06b65f1157b2ea0d179c1b607361",
         "hash_kind": "visible-v1",
@@ -42988,9 +43100,9 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "d70d0ab71663db43622760475415cdaef11bd87934db738bf0fa3360938ffe47",
+        "hash": "e982d688c23069e7971b0967343c24aa1fa4c07488a7a877378793e9cc8de320",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html"
       },
@@ -42998,9 +43110,9 @@
         "paths": [
           "src/content/docs/ko/compute/containers.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "9913713ec288af9d66137cde186a2060f3d332bf7b0e750a8d82fd04f4e5e304",
+        "hash": "d941741006b09d11cf9506b061716a4ce1b2f0f6a7c2f227ec0847caa87d99cf",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html"
       },
@@ -43008,7 +43120,7 @@
         "paths": [
           "src/content/docs/ko/database/cache.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "265fdda9c20798751d23cb65550e7c984bc490af72a49c969b66a575430a96c1",
         "hash_kind": "visible-v1",
@@ -43028,7 +43140,7 @@
         "paths": [
           "src/content/docs/ko/database/messaging.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "eab8b2712d07269cc95ca0d4b5e7b2ec439071958bec78d8b6ab11847c03969c",
         "hash_kind": "visible-v1",
@@ -43038,9 +43150,9 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "4aacfd926a30ce56dc63930129c5c637a069ce65ea88166c7f5a86a236dd2da7",
+        "hash": "e0067ba4f62f1bb5bca5fd8d98bb4b0697209b51187516df2e79fb8172d88473",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html"
       },
@@ -43048,7 +43160,7 @@
         "paths": [
           "src/content/docs/ko/governance/dr.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "723140d2948e8a6beb6f33817405189d046c05cc0897b0cf51afbf8e655d0b5f",
         "hash_kind": "visible-v1",
@@ -43058,7 +43170,7 @@
         "paths": [
           "src/content/docs/ko/database/data-pipeline.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "f00a6662366fb80dcf76c68479bf132cfc67671cc2c61289ca5b382ccf6fd723",
         "hash_kind": "visible-v1",
@@ -43068,7 +43180,7 @@
         "paths": [
           "src/content/docs/ko/us/fedramp.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "8e4bafe5bd078499c46737640df0e8001667eb12190834cb2516cc097948958a",
         "hash_kind": "visible-v1",
@@ -43078,7 +43190,7 @@
         "paths": [
           "src/content/docs/ko/us/itar.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "f8355d0cb150c3b9740971bc5affc851c5ea8de51b702167e0835be5d81730bf",
         "hash_kind": "visible-v1",
@@ -43088,7 +43200,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -43096,7 +43208,7 @@
         "paths": [
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "f810cfaba8bdfd4be4abf837cf9c76f995575db3d04957c004e23188e2559565",
         "hash_kind": "visible-v1",
@@ -43106,7 +43218,7 @@
         "paths": [
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "96c687fe3fc3e015633df73052e7a638ffb7f6a90439705a6ae7f08ba0e5ff13",
         "hash_kind": "visible-v1",
@@ -43116,9 +43228,9 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "c37c8a95044a5cf60551ce7563410dca2032ccc18a4153e1c86bdf660b582872",
+        "hash": "6d2351878138850d9fcf8cf91a76d95b6af62f624777c463c3423cc3f4ecf47e",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html"
       },
@@ -43126,7 +43238,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -43135,7 +43247,7 @@
           "src/content/docs/ko/devops/patch-and-vulnerability.md",
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "60acd22030c6e7486b995358eb0569bd9a71d0d8deac5e47fc3d1ff88fb0b51e",
         "hash_kind": "visible-v1",
@@ -43145,7 +43257,7 @@
         "paths": [
           "src/content/docs/ko/database/data-pipeline.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "dc2df09d968b2bb7454bd538f367dfe0c36ca33ce09a48c2c24563e07102868c",
         "hash_kind": "visible-v1",
@@ -43155,7 +43267,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "2950e04bc16d5c44748fc788c9d5f91e6cd589f70266c9ebe202845153f7125b",
         "hash_kind": "visible-v1",
@@ -43165,7 +43277,7 @@
         "paths": [
           "src/content/docs/ko/storage/block-and-file.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "fd30d3d30c6d2bc19a928a075e9e3f6e8081ab2cf0e10fcb7fc205c233374690",
         "hash_kind": "visible-v1",
@@ -43175,7 +43287,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/regions-and-zones.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "73482eb718ca2783eaa05a86f73777ab950c4904fea3ead2fe7539f7369d9411",
         "hash_kind": "visible-v1",
@@ -43185,9 +43297,9 @@
         "paths": [
           "src/content/docs/ko/compute/containers.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "fce20c072ff5ea19cd10a87ca3fb1b4d30d4c2b3ad8c8d17263a05fcd9549d89",
+        "hash": "6f708915e43b8b061154ba7ea4254c8f80d59294b5992e3c4ec8a342d1fc9389",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/developerguide/Welcome.html"
       },
@@ -43195,7 +43307,7 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -43203,7 +43315,7 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "7b26531d259f68e55ba892510f406966b4540c7a60b75110c8778ec9d39fcc51",
         "hash_kind": "visible-v1",
@@ -43213,7 +43325,7 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -43221,7 +43333,7 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "6a51e0612b2f4287bcd52daab99a6c7da1199804b9b3db0f24325bdf60ac2f30",
         "hash_kind": "visible-v1",
@@ -43231,7 +43343,7 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "9bbbba2bd1b772adea77f338a74b44501ecb66484ad803374befbe1c456986bd",
         "hash_kind": "visible-v1",
@@ -43241,7 +43353,7 @@
         "paths": [
           "src/content/docs/ko/security/iam.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "57827aeb00695851f54bded3d510c6a169756500679d2c989056cbd9781008d0",
         "hash_kind": "visible-v1",
@@ -43251,7 +43363,7 @@
         "paths": [
           "src/content/docs/ko/security/iam.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "bdf06ac21c2a2a9030300339307cedc3e3e7dfe377f5ff74efce98728144f7e6",
         "hash_kind": "visible-v1",
@@ -43261,9 +43373,9 @@
         "paths": [
           "src/content/docs/ko/networking/dns.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "1d80dc24d599910f8f33eb23de3ec8b15440e17d6d7b7f3d334d4ebc4df238b8",
+        "hash": "33d4f141b7d46b459416730a092fd66d67373af445c833bbad82073e663c7142",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/health-checks-creating.html"
       },
@@ -43271,9 +43383,9 @@
         "paths": [
           "src/content/docs/ko/networking/dns.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "7ed304380277a8f3beafc695cf9a3eaef8b2198e7bbd3cbbba33bfa6afa5b6f9",
+        "hash": "2944771ba1d963788fe7fc63e207db42453bf211a5707dad46dcf2b033239f9a",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/routing-policy.html"
       },
@@ -43281,7 +43393,7 @@
         "paths": [
           "src/content/docs/ko/database/migration.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "a6243887552a6eeb98f55aba4837ed04eca107932190b430282ce5760a7efcf0",
         "hash_kind": "visible-v1",
@@ -43291,7 +43403,7 @@
         "paths": [
           "src/content/docs/ko/security/secrets.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "74f6f03f55c55cd7273178e7ac3fa2fbd1867f017cca4f8da4557125cbff73b5",
         "hash_kind": "visible-v1",
@@ -43301,7 +43413,7 @@
         "paths": [
           "src/content/docs/ko/networking/api-gateway.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "f7a6118f988cbf207f89c5d08622fec7d863a4355b5ab53c500f8b1452b82a72",
         "hash_kind": "visible-v1",
@@ -43311,9 +43423,9 @@
         "paths": [
           "src/content/docs/ko/networking/api-gateway.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "2500fb177d458f6a9cf3d9a0979fabb0427b21c531b59b23f742e7f056108837",
+        "hash": "63274aad25bfb965fadf65a735512043391e7b983d060d8903131738a687cef0",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/apigateway/latest/developerguide/apigateway-control-access-to-api.html"
       },
@@ -43321,7 +43433,7 @@
         "paths": [
           "src/content/docs/ko/networking/api-gateway.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "e378a05831e284e6cc081d7d5e11c319d1390c818e078816e34c0eccb4e7d133",
         "hash_kind": "visible-v1",
@@ -43331,7 +43443,7 @@
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -43339,7 +43451,7 @@
         "paths": [
           "src/content/docs/ko/compute/auto-scaling.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "8940122157f78e3125c944650e8de7f2064db477b597466af9e0ec1b8baf29bb",
         "hash_kind": "visible-v1",
@@ -43349,7 +43461,7 @@
         "paths": [
           "src/content/docs/ko/compute/auto-scaling.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -43357,7 +43469,7 @@
         "paths": [
           "src/content/docs/ko/storage/backup.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "80bdc5191bf4c847a5e25975a3ca31ad05c128cc73cf5fa2c06126ca7ea61233",
         "hash_kind": "visible-v1",
@@ -43367,9 +43479,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "7df43dbb0d767ee752effdc4cfe5aea3d66416e11d4177248819dd90177412da",
+        "hash": "170b0b8e52f805c1f028f9ecd4e2ae81a1a258950efb2708311c19809a7eaed3",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html"
       },
@@ -43377,9 +43489,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "3761e6b31ae0dc0014fde94526dfecc94606c0444385113d7357fc28f2ec3464",
+        "hash": "300cc482b1ba8e712d87f8687f706bea93bcd0c42d5e48dffd7c38b3b081bee2",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html"
       },
@@ -43387,7 +43499,7 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
         "hash": "26298686fc25124a82d0468bd65a1e14803082250aeace9f76a2f21b12660d5c",
         "hash_kind": "visible-v1",
@@ -43397,9 +43509,9 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-11-21T07:16:26Z",
+        "checked_at": "2026-12-12T14:52:42Z",
         "status": "observed",
-        "hash": "cbedf6f32cbefe4ef2786f73eedde8840f00297f16375c49f2b12a027eaf9244",
+        "hash": "d7c2e2649cd6fbfef2f43af8bf3cd016ef6c0f11303282d3ed8484cd59ba07ea",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/ko_kr/bedrock/latest/userguide/knowledge-base.html"
       },

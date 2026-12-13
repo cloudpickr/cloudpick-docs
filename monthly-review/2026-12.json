@@ -37072,6 +37072,149 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "f99fe88712d7bc5e375c5802",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ae52e0a5b2f25c54842cdd9c",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "dcb510198ec69a4f7989409a",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e2b194758051acee8934ac8f",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cb5b76a241a90301664b75ac",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ca6eea58dfcf0496fe763726",
+      "path": "src/content/docs/ko/compute/virtual-machines.md",
+      "axis": 2,
+      "reason": "Watermarking for OCI Generative AI models (https://docs.oracle.com/iaas/releasenotes/generative-ai/watermarking.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/watermarking.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ae5157f0f199494d4f9a6013",
+      "path": "src/content/docs/ko/devops/cicd.md",
+      "axis": 2,
+      "reason": "Watermarking for OCI Generative AI models (https://docs.oracle.com/iaas/releasenotes/generative-ai/watermarking.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/watermarking.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c40e0ea0abe07e0e6e508975",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Watermarking for OCI Generative AI models (https://docs.oracle.com/iaas/releasenotes/generative-ai/watermarking.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/watermarking.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1fd6df21d514b9855dc5764d",
+      "path": null,
+      "axis": 3,
+      "reason": "Cluster Toolkit (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ba7bb69e8941bd144df9f038",
+      "path": null,
+      "axis": 3,
+      "reason": "Secret Manager (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "757700081b7c59965c672355",
+      "path": null,
+      "axis": 3,
+      "reason": "Lakehouse (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "330bc9656a31e91b1103a494",
+      "path": null,
+      "axis": 3,
+      "reason": "Gemini Enterprise (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ad86cc423f42f0b5d345dabb",
+      "path": null,
+      "axis": 3,
+      "reason": "Looker (https://docs.cloud.google.com/release-notes#December_02_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_02_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -37565,9 +37708,9 @@
       },
       "2026-12-02": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-16": {
         "aws": "complete",
@@ -37578,7 +37721,7 @@
       "2026-12-03": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-12-04": {
@@ -37606,7 +37749,7 @@
         "oci": "complete"
       },
       "2026-12-06": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -37678,6 +37821,18 @@
         "oci": "complete"
       },
       "2026-12-12": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-25": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-13": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -38161,9 +38316,9 @@
       },
       "2026-12-02": {
         "aws": "2026-12-09T11:33:55.662Z",
-        "gcp": "2026-12-02T21:39:35.030Z",
+        "gcp": "2026-12-13T13:32:26.960Z",
         "azure": "2026-12-12T14:52:30.474Z",
-        "oci": "2026-12-02T21:39:35.030Z"
+        "oci": "2026-12-13T13:32:26.960Z"
       },
       "2026-10-16": {
         "aws": "2026-12-04T01:10:12.021Z",
@@ -38174,7 +38329,7 @@
       "2026-12-03": {
         "aws": "2026-12-10T14:32:21.316Z",
         "gcp": "2026-12-04T01:10:12.021Z",
-        "azure": "2026-12-04T01:10:12.021Z",
+        "azure": "2026-12-13T13:32:26.960Z",
         "oci": "2026-12-04T01:10:12.021Z"
       },
       "2026-12-04": {
@@ -38202,7 +38357,7 @@
         "oci": "2026-12-06T07:41:27.009Z"
       },
       "2026-12-06": {
-        "aws": "2026-12-07T08:23:27.394Z",
+        "aws": "2026-12-13T13:32:26.960Z",
         "gcp": "2026-12-07T08:23:27.394Z",
         "azure": "2026-12-07T08:23:27.394Z",
         "oci": "2026-12-07T08:23:27.394Z"
@@ -38274,10 +38429,22 @@
         "oci": "2026-12-12T14:52:30.474Z"
       },
       "2026-12-12": {
-        "aws": "2026-12-12T14:52:30.474Z",
-        "gcp": "2026-12-12T14:52:30.474Z",
-        "azure": "2026-12-12T14:52:30.474Z",
-        "oci": "2026-12-12T14:52:30.474Z"
+        "aws": "2026-12-13T13:32:26.960Z",
+        "gcp": "2026-12-13T13:32:26.960Z",
+        "azure": "2026-12-13T13:32:26.960Z",
+        "oci": "2026-12-13T13:32:26.960Z"
+      },
+      "2026-10-25": {
+        "aws": "2026-12-13T13:32:26.960Z",
+        "gcp": "2026-12-13T13:32:26.960Z",
+        "azure": "2026-12-13T13:32:26.960Z",
+        "oci": "2026-12-13T13:32:26.960Z"
+      },
+      "2026-12-13": {
+        "aws": "2026-12-13T13:32:26.960Z",
+        "gcp": "2026-12-13T13:32:26.960Z",
+        "azure": "2026-12-13T13:32:26.960Z",
+        "oci": "2026-12-13T13:32:26.960Z"
       }
     }
   },

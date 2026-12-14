@@ -31,7 +31,7 @@
     "fsevents@2.3.3": true
   },
   "devDependencies": {
-    "@netlify/functions": "^6.1.2",
+    "@netlify/functions": "^7.0.0",
     "@types/node": "^26.6.11"
   },
   "overrides": {

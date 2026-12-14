@@ -37257,6 +37257,193 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "d61314ab5a16819b85d5f4d5",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Spark (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c0ecabdd24cc4c4772bc039c",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1cb0784efab8e70be547e725",
+      "path": "src/content/docs/ko/compute/service-mesh.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e6bfafc6d7f376eac22a7c9e",
+      "path": "src/content/docs/ko/devops/devsecops.md",
+      "axis": 2,
+      "reason": "Google Cloud Contact Center as a Service (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e03087d8a6556abca3339247",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ba10ff989149d32c83953aa1",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a39565373b0927e28c3e1705",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7641631667567e79b0ee1fd6",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee X (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "82b7cdce17c0bab46b1fd73f",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "94a1e5bf6eba268e59a2a218",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6303b21817cbd4a2a89dd65c",
+      "path": null,
+      "axis": 3,
+      "reason": "Container Optimized OS (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "34684da5642c6a983752d068",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a4b66fc895c4914ab373855b",
+      "path": null,
+      "axis": 3,
+      "reason": "Bare Metal Solution (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e49f9da284492d771300989d",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps Marketplace (https://docs.cloud.google.com/release-notes#December_03_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9e2a5ccb80f4e31f0402c707",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#December_13_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_13_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e8378885aa082c286a7cb38d",
+      "path": null,
+      "axis": 3,
+      "reason": "Dialogflow (https://docs.cloud.google.com/release-notes#December_14_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_14_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cd8417da9075304ad91c7ed8",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#December_14_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_14_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -37762,14 +37949,14 @@
       },
       "2026-12-03": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-12-04": {
         "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-17": {
@@ -37803,7 +37990,7 @@
         "oci": "complete"
       },
       "2026-12-07": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -37875,6 +38062,18 @@
         "oci": "complete"
       },
       "2026-12-13": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-10-26": {
+        "aws": "complete",
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
+      },
+      "2026-12-14": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -38370,14 +38569,14 @@
       },
       "2026-12-03": {
         "aws": "2026-12-10T14:32:21.316Z",
-        "gcp": "2026-12-04T01:10:12.021Z",
+        "gcp": "2026-12-14T14:18:46.276Z",
         "azure": "2026-12-13T13:32:26.960Z",
-        "oci": "2026-12-04T01:10:12.021Z"
+        "oci": "2026-12-14T14:18:46.276Z"
       },
       "2026-12-04": {
         "aws": "2026-12-11T15:15:16.879Z",
         "gcp": "2026-12-05T07:55:34.250Z",
-        "azure": "2026-12-05T07:55:34.250Z",
+        "azure": "2026-12-14T14:18:46.276Z",
         "oci": "2026-12-05T07:55:34.250Z"
       },
       "2026-10-17": {
@@ -38411,7 +38610,7 @@
         "oci": "2026-12-07T08:23:27.394Z"
       },
       "2026-12-07": {
-        "aws": "2026-12-08T10:58:56.152Z",
+        "aws": "2026-12-14T14:18:46.276Z",
         "gcp": "2026-12-08T10:58:56.152Z",
         "azure": "2026-12-08T10:58:56.152Z",
         "oci": "2026-12-08T10:58:56.152Z"
@@ -38483,10 +38682,22 @@
         "oci": "2026-12-13T13:32:26.960Z"
       },
       "2026-12-13": {
-        "aws": "2026-12-13T13:32:26.960Z",
-        "gcp": "2026-12-13T13:32:26.960Z",
-        "azure": "2026-12-13T13:32:26.960Z",
-        "oci": "2026-12-13T13:32:26.960Z"
+        "aws": "2026-12-14T14:18:46.276Z",
+        "gcp": "2026-12-14T14:18:46.276Z",
+        "azure": "2026-12-14T14:18:46.276Z",
+        "oci": "2026-12-14T14:18:46.276Z"
+      },
+      "2026-10-26": {
+        "aws": "2026-12-14T14:18:46.276Z",
+        "gcp": "2026-12-14T14:18:46.276Z",
+        "azure": "2026-12-14T14:18:46.276Z",
+        "oci": "2026-12-14T14:18:46.276Z"
+      },
+      "2026-12-14": {
+        "aws": "2026-12-14T14:18:46.276Z",
+        "gcp": "2026-12-14T14:18:46.276Z",
+        "azure": "2026-12-14T14:18:46.276Z",
+        "oci": "2026-12-14T14:18:46.276Z"
       }
     }
   },

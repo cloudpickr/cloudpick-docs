@@ -40,16 +40,18 @@ jobs:
 
       # lychee 캐시 복원 — 이전 실행에서 검증된 링크 결과를 재사용해 반복 검사를 줄인다.
       # (lychee.toml의 cache=true와 함께 동작. actions/cache 없이는 run 간 캐시가 유지되지
-      #  않아 매번 전체 외부 링크를 새로 검사한다.) 실패해도 저장하도록 restore/save 분리.
+      #  않아 매번 전체 외부 링크를 새로 검사한다.)
       # 스케줄 실행은 link-rot 감지가 목적이므로 캐시를 복원하지 않고 항상 신선하게 검사한다.
+      # 키 prefix v2: 실패한 실행까지 캐시에 남겨 일시적 timeout이 재실행에서도
+      # "Error (cached)"로 반복되던 기존 cache-lychee-* 캐시를 무시하고 새로 시작한다.
       - name: Restore lychee cache
         id: restore-lychee-cache
         if: github.event_name != 'schedule'
         uses: actions/cache/restore@v6
         with:
           path: .lycheecache
-          key: cache-lychee-${{ github.sha }}
-          restore-keys: cache-lychee-
+          key: cache-lychee-v2-${{ github.sha }}
+          restore-keys: cache-lychee-v2-
 
       - name: Check external links
         id: lychee
@@ -72,11 +74,17 @@ jobs:
           fail: ${{ github.event_name != 'schedule' }}
           output: ./lychee/out.md
 
-      # 캐시 저장 — 링크 체크가 실패해도 부분 진행분을 저장(if: always())하여
-      # 다음 실행이 이어받도록 한다(공식 권장 split 패턴). 스케줄 실행은 복원을 건너뛰므로
-      # 캐시 키가 없을 수 있어, 복원 스텝이 실행된 경우에만 저장한다.
+      # 캐시 저장 — 전체 검사가 통과(exit_code 0)했을 때만 저장한다.
+      # lychee는 timeout·연결 오류까지 .lycheecache에 기록하므로, 실패한 실행을 저장하면
+      # 일시적 timeout이 3일 동안 모든 재실행에서 "Error (cached)"로 재사용되어
+      # required 체크(link-check)가 머지 불가로 막힌다. 통과한 결과만 다음 실행이 이어받는다.
+      # 스케줄 실행은 복원을 건너뛰므로, 복원 스텝이 실행된 경우에만 저장한다.
       - name: Save lychee cache
-        if: always() && steps.restore-lychee-cache.outcome == 'success' && steps.restore-lychee-cache.outputs.cache-hit != 'true'
+        if: >-
+          always() &&
+          steps.lychee.outputs.exit_code == '0' &&
+          steps.restore-lychee-cache.outcome == 'success' &&
+          steps.restore-lychee-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: .lycheecache

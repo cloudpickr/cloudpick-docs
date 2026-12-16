@@ -24877,13 +24877,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en",
-      "change_digest": "40e01d1b90ed27e3ddf384b13e2a23f5463ee4a6c640acf84c3e0eb0a673aba3",
+      "change_digest": "ddb885fcc19c117b4089d64353fd694f8adb5868719d566790c0965aef7cbe06",
       "source_url": "https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25420,13 +25420,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://en.edaily.co.kr/news/eda202608185493/",
-      "change_digest": "e41fca4ef6668582efd017a627a05fdd59eec3169c5073c34676ab2396e6135d",
+      "change_digest": "d2e6d0193b5f79c799b70fef53e1c87b84a90c60dd5f283a41458b6e09e34263",
       "source_url": "https://en.edaily.co.kr/news/eda202608185493/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25435,13 +25435,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://firebase.google.com/docs/auth",
-      "change_digest": "d0e22782a8bfcd07f45de01838e3b1ecc93b52c3e536e321e4e6ac0ad105f1f1",
+      "change_digest": "093cdf239e8c38836ca0fbcc0460c0ea2ea1283d2bba1e2c2fbfe3c75a942da0",
       "source_url": "https://firebase.google.com/docs/auth",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25450,13 +25450,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://firebase.google.com/docs/remote-config",
-      "change_digest": "94936f1857b6f98df61644091d872917b13dc234065043fbdcb87db2539fe96f",
+      "change_digest": "42cf12b0cea444462e54ff2e30dfa6dc72135a5e45d2b2a0f950db02e3dac349",
       "source_url": "https://firebase.google.com/docs/remote-config",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25465,13 +25465,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/",
-      "change_digest": "87601c07482bd9d23a770dbabc86988eaee416b342fac29df105ac6b6248c159",
+      "change_digest": "26030e099041688fa63c2dc07a9aee7880adab7d8110e25c32ca066559c470e2",
       "source_url": "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25495,13 +25495,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/Arize-ai/phoenix",
-      "change_digest": "d495b8505fcdc24d5f5c57ad19214034772c4c7042d509981419ed0d8abaaf09",
+      "change_digest": "f9ba391f37789d0bccebdc2a116710f5d7fab3cbaaf940e94bbdf2d11679f6ff",
       "source_url": "https://github.com/Arize-ai/phoenix",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25510,13 +25510,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/Farama-Foundation/Metaworld",
-      "change_digest": "6e9c45583c3821af99b7d6f7e24e2d99008109c4c8d4bb3578a15d431993451c",
+      "change_digest": "e4b02bd6e96ff38176295d2cc4fbe6584aea78b354994d7d065f945e80cdba5f",
       "source_url": "https://github.com/Farama-Foundation/Metaworld",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25525,13 +25525,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/Lifelong-Robot-Learning/LIBERO",
-      "change_digest": "b9ebdaa22674d8431ea8538cd5bbee0027b757cb32ee110195fd64e3275f1f06",
+      "change_digest": "4b5bf06df51f560b5f29b1024bedeec00cf7361af3530a6d9d9253f3932d7d4b",
       "source_url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25540,13 +25540,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/NVIDIA/Megatron-LM",
-      "change_digest": "56b1a27285892b97db47c5afb99381d1943ff8f558649225ed522174c951b0de",
+      "change_digest": "b4d340b4f78fd426fa044c4cf8d6d7a90cd1ed69aed79715a850d49e82392833",
       "source_url": "https://github.com/NVIDIA/Megatron-LM",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25555,13 +25555,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/SKT-AI/A.X-4.0",
-      "change_digest": "ebae735fb2e550ced2937c1d3158a6507192868eb064903fffc168e306fdcd2e",
+      "change_digest": "3a7b97d44f4908bf38e364920b14794978d6d74a77516aace1b83ff5b60dae98",
       "source_url": "https://github.com/SKT-AI/A.X-4.0",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25570,13 +25570,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/anchore/grype",
-      "change_digest": "be30f1585980648f791fdb3760f3a84d1d9812f046756ade5960fc99a6840c4d",
+      "change_digest": "6ac5d8bc02e27e2f632430a612364fb2c2334ff208426b270359c9a832cc32ee",
       "source_url": "https://github.com/anchore/grype",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25585,13 +25585,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/anthropics/claude-code",
-      "change_digest": "a51e1398a029c02ec2d190dfddb50c10dcc8b12b1995c9f1cc2100948d8ac397",
+      "change_digest": "aa0ef54dd73756690822f03f28ef3f17f8fbf47c5e8faa3d6a41f131c942348e",
       "source_url": "https://github.com/anthropics/claude-code",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25600,13 +25600,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/anthropics/prompt-eng-interactive-tutorial",
-      "change_digest": "11489decfcb55dfa97da9e1982137be4eb84d6e27eefd415c568bb3c642db743",
+      "change_digest": "e4cd6f83edfdcd0417d362c2ac6cc2b139ea95cbbfa7840cbe804e465038e406",
       "source_url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25630,13 +25630,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/crewAIInc/crewAI",
-      "change_digest": "dbfb735e9f2044c85fc81e0a4cdecf3c3754f101d42d062f31c7d59f8cd702ff",
+      "change_digest": "b168d2e0945762a0b762195e52cddb7870f76cfe14daff1f03eee7186d131aaa",
       "source_url": "https://github.com/crewAIInc/crewAI",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25645,13 +25645,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/droid-dataset/droid",
-      "change_digest": "311033df39eae0fc6d281abc3a22533f4dad3ce292b9cf5ad9e2f42ff7981527",
+      "change_digest": "1096f36fecd3856f44da0213049d7eba632d9c93f359d176133c82d66bd5983d",
       "source_url": "https://github.com/droid-dataset/droid",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25660,13 +25660,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/explodinggradients/ragas",
-      "change_digest": "1edc3d0b1f5beb1a9546d4756e6edadf3687e9047dad251e5f13a63917831ef0",
+      "change_digest": "111f21f784d3b103cf58f40795ac93f309b1bbab604cc3e556f02270d575ba41",
       "source_url": "https://github.com/explodinggradients/ragas",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25675,13 +25675,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/fastino-ai/GLiNER2",
-      "change_digest": "ecc0a04638364c8d2d55095c8e0336acb369571f1e2000c68cbbe102d7ae56e8",
+      "change_digest": "3d607bb40b5ea4c5e94d826d2517c32ffdcfc2e2807bf099e83ac60377302bea",
       "source_url": "https://github.com/fastino-ai/GLiNER2",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25690,13 +25690,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/features/copilot",
-      "change_digest": "2b65f56bcd99f25d6e9a9f6f2af3aaffa335372a32d85f777391c7d3343dbdce",
+      "change_digest": "61ac485a920482c52b78ef5dd633b1d8d5c15edc3b5903592afb4e4d4be97151",
       "source_url": "https://github.com/features/copilot",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25705,13 +25705,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/google-a2a/A2A",
-      "change_digest": "92175523eec83781c148437a11c9d24ae7c24f98d340eb309fac190a4934cd85",
+      "change_digest": "07b3ef0b92dcb4c524b021bfcdbb0d8783f7dbf2a2ae801c51511fdaea8fb308",
       "source_url": "https://github.com/google-a2a/A2A",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25720,13 +25720,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/google-coral/edgetpu",
-      "change_digest": "8b93ebe558f040cdec107cebc34c486d82111e1be0a05197ff0a256aacc22511",
+      "change_digest": "e5f135bba8c35fd60153fe9dbe8c1cd8b35311ed9666a0bae741726ecdd3fd9a",
       "source_url": "https://github.com/google-coral/edgetpu",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25735,13 +25735,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/google-deepmind/open_x_embodiment",
-      "change_digest": "8da7ae1d854091bf3959cd3c0ad6ba046de5644fbd3c597581050d1bc064c1a5",
+      "change_digest": "fbda57255dd3a98875a95869e79017e1af2119824f43b3330dfa3e5b4159ff64",
       "source_url": "https://github.com/google-deepmind/open_x_embodiment",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25750,13 +25750,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/huggingface/lerobot",
-      "change_digest": "46893515419713e0058b3cab6119479d012c863f4226227774ab365bdb76f6bc",
+      "change_digest": "d56f1f4c740e60a52dec1e379d2eb92be807187af2a6f7d0e43725a817b8ab28",
       "source_url": "https://github.com/huggingface/lerobot",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25765,13 +25765,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/langchain-ai/langgraph",
-      "change_digest": "01f475dff9bf25c2dbeb48e4e9defa73077e469434355e1b1bcbc640bf1ff1d1",
+      "change_digest": "5a993f6291f3fcd5e4f7f57eb078b0476e4c3dce583365aff771576bd6c8c549",
       "source_url": "https://github.com/langchain-ai/langgraph",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25780,13 +25780,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/mees/calvin",
-      "change_digest": "418517d00c57b3613250d713d797096aedcdb8a8fe96d1fd56b9e50ed598881f",
+      "change_digest": "ff9bfcc65e432dd71c058e3e24eaf9e7f359e820f3bd28306f1b4eddab5803bd",
       "source_url": "https://github.com/mees/calvin",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25795,13 +25795,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/robocasa/robocasa",
-      "change_digest": "447b3ab0696b7723bd3bdac77b2239cb36a01ab5fc955c1f5e067897b2e54b0c",
+      "change_digest": "31c9405a3b647cc8bd6734ca33cdfdfab1359d1106a72e5a49bb49533da59335",
       "source_url": "https://github.com/robocasa/robocasa",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25810,13 +25810,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/stelligent/cfn_nag",
-      "change_digest": "16c7efbb60cf81a03fdc9cd3821eb819dc019af7bf07632dbd3e7db44a84eb5a",
+      "change_digest": "b96e7db39c688a183ac9c9b8e737167ae7429838cc8a0284c10894f64a41de4a",
       "source_url": "https://github.com/stelligent/cfn_nag",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -25825,13 +25825,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://github.com/strands-labs/strands-decider",
-      "change_digest": "e89b550694aae0328aac8923241ffc967a6ca0339ebaf870751223c6c6dd4419",
+      "change_digest": "770a35791ddf2395831a2b0644293aff7ce689d04669f39544ae65805384b16d",
       "source_url": "https://github.com/strands-labs/strands-decider",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -39317,6 +39317,76 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "1d6494a49751903cba5deb90",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.oracle.com/en-us/iaas/nosql-database/index.html",
+      "change_digest": "d10d492e935fcf2b231bda7402569fb84b3a4b063baf4d8e454a8aba08fc5ebf",
+      "source_url": "https://docs.oracle.com/en-us/iaas/nosql-database/index.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "10f52232f4891dcd7dfbbe86",
+      "path": "src/content/docs/ko/ai/ai-ml.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.oracle.com/iaas/Content/generative-ai/home.htm",
+      "change_digest": "9540b6ad6ea3e8e668fee278a3efa4a7fff5c596308143f5a0a4a2194f16855f",
+      "source_url": "https://docs.oracle.com/iaas/Content/generative-ai/home.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "c6febe4fec3aa5ef50336c6d",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.oracle.com/iaas/Content/generative-ai/home.htm",
+      "change_digest": "9540b6ad6ea3e8e668fee278a3efa4a7fff5c596308143f5a0a4a2194f16855f",
+      "source_url": "https://docs.oracle.com/iaas/Content/generative-ai/home.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "975f8060c04acc2e8c64d13f",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://focus.finops.org/focus-specification/",
+      "change_digest": "c81de6d401297474ac5922d4315f8f90c6da56a254a71fe23b4829813a452f3e",
+      "source_url": "https://focus.finops.org/focus-specification/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "b43c02d97a89d92fc9cdbd95",
+      "path": "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://github.com/oracle-quickstart/oci-hpc",
+      "change_digest": "ddac44336d27ad3e8e6659fedf6f91362ffa9a63c9eaf9ce743c9dc54b1eef87",
+      "source_url": "https://github.com/oracle-quickstart/oci-hpc",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -40649,7 +40719,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -40659,7 +40729,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -40669,7 +40739,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -40679,7 +40749,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -40720,7 +40790,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -40750,7 +40820,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -40770,7 +40840,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "84e61b481a6f8d7a78ec8093dce057a9e2b06a9ea80957e5c3766d9b595ef09c",
         "final_url": "https://arize.com/",
@@ -40840,7 +40910,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-15T19:36:33Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -47956,7 +48026,7 @@
         "paths": [
           "src/content/docs/ko/governance/dr.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "782db9b385c6470a11253aee4b3e4abbd4da30e42b7b73a3adcd06adca852264",
         "hash_kind": "visible-v1",
@@ -47967,7 +48037,7 @@
           "src/content/docs/ko/database/search.md",
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "6a46970cf45b8e4bce15102f155b26850fd785824330adc6675845d01bcb1e08",
         "hash_kind": "visible-v1",
@@ -47977,7 +48047,7 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "6abe572a43c953afd7fad8ab2d867629c4ef0f8012ba488ddc163200cc954921",
         "hash_kind": "visible-v1",
@@ -47987,9 +48057,9 @@
         "paths": [
           "src/content/docs/ko/database/nosql.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "5b0b02cab70338ad9f71db379b4aa176926bf3c225f66944ac3fa447aefef27f",
+        "hash": "70ed657f1b8d00071b6ea0e95c1c63154caa744d31fb9f7b102d6b24bbfc5231",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.oracle.com/en-us/iaas/nosql-database/index.html"
       },
@@ -47997,7 +48067,7 @@
         "paths": [
           "src/content/docs/ko/devops/patch-and-vulnerability.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "7d304bde477989c04c40037dfac78cd1c0c7904e803f117e4f70a26359291d2e",
         "hash_kind": "visible-v1",
@@ -48007,7 +48077,7 @@
         "paths": [
           "src/content/docs/ko/devops/patch-and-vulnerability.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "e748b8f0bec67d26ea7d7e3e702128bd43a8ab263ae757ee401857cc9d89d9d3",
         "hash_kind": "visible-v1",
@@ -48017,7 +48087,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "248bf4e4ed71f1897af01cd5ff1fb8775fce6297ee2d7aced4a564551034bd7f",
         "hash_kind": "visible-v1",
@@ -48028,7 +48098,7 @@
           "src/content/docs/ko/about-cloud/well-architected.mdx",
           "src/content/docs/ko/governance/landing-zone.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "2df59cd3465b4012a26e91669e48913c030eb95c066fd11c24d5012031d6efb5",
         "hash_kind": "visible-v1",
@@ -48038,7 +48108,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/well-architected.mdx"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "cb11506f8977019b5a2592e7a4d48ca5979eef1c2cc4541f124b2ec28b734697",
         "hash_kind": "visible-v1",
@@ -48050,7 +48120,7 @@
           "src/content/docs/ko/about-cloud/why-multicloud.md",
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "80bad2af2ca931029d42d4a8e48225705790aabf636d4c2918de1326d7bb7c7f",
         "hash_kind": "visible-v1",
@@ -48060,7 +48130,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "d401dca11b0ae31d3cf16635be8fae598d8dd35d7ca6e9930b044f3a34cc8aaa",
         "hash_kind": "visible-v1",
@@ -48080,7 +48150,7 @@
         "paths": [
           "src/content/docs/ko/security/iam.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "7a6cb9edb49bb78e914d95e34b33163829675dfd2c22fc09fee7f987235fb020",
         "hash_kind": "visible-v1",
@@ -48090,7 +48160,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "2616cf23627a6b3ecff93dfcbc184871e386b309a3163780cca60600044adf3d",
         "hash_kind": "visible-v1",
@@ -48100,7 +48170,7 @@
         "paths": [
           "src/content/docs/ko/security/network-isolation.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "0e554223d43b012a2393668503d5f70957868ca29ab15572fa19c811b3142bbf",
         "hash_kind": "visible-v1",
@@ -48111,7 +48181,7 @@
           "src/content/docs/ko/ai/agents.md",
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "67ab23bfd8cbf8e3fb337148d10fd19056f16542f7fc34b876bab01f43825cd7",
         "hash_kind": "visible-v1",
@@ -48122,9 +48192,9 @@
           "src/content/docs/ko/ai/ai-ml.md",
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "495c70251e06ea9fb159d852b03db779d3602b626c2288a35234e6f6915ce74e",
+        "hash": "93e61dd3a500a755b46abe44d27f368bdc66c2f2e187d5b631ce3dc01e2d32bb",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm"
       },
@@ -48132,7 +48202,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "666d5857d6f3d7cf1308bee54be4ecacfdb948dda2c8c81ec37965604c1b4556",
         "hash_kind": "visible-v1",
@@ -48142,7 +48212,7 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "29b595e849f604e8db0714dc8cbaf1342e2e1ce18957f3ae8ef50271cb34e5be",
         "hash_kind": "visible-v1",
@@ -48162,7 +48232,7 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/distributed-training.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48170,7 +48240,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "7e175da8388caa73b21344d2e4f0df41379c6469008388759ae0035b865fc7b7",
         "hash_kind": "visible-v1",
@@ -48180,7 +48250,7 @@
         "paths": [
           "src/content/docs/ko/us/fedramp.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -48189,7 +48259,7 @@
           "src/content/docs/ko/devops/getting-started.md",
           "src/content/docs/ko/devops/slo.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48197,7 +48267,7 @@
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48205,9 +48275,9 @@
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-24T09:59:34Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "24bbf4f2f7b11327763cd295c98b6ba9b0f116ffcaa012af7667e61a790e08f0",
+        "hash": "9ed55eb027a7756bff187407eaf6bec4fb90d43ed022bc032462692fcfb0af5d",
         "hash_kind": "visible-v1",
         "final_url": "https://www.edpb.europa.eu/news_en"
       },
@@ -48215,7 +48285,7 @@
         "paths": [
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "TimeoutError"
       },
@@ -48223,7 +48293,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48231,9 +48301,9 @@
         "paths": [
           "src/content/docs/ko/korea/ai/sovereign-fm-policy.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "01cc1b1b8d7b8ac8e87ad40e6bc4fec81e80fc268cd8708d02a460a8a6061c82",
+        "hash": "7666ee4ceab7ed15a98f7d91309f691d6e6cd6a1dc22c88137b0c079207b0f0a",
         "hash_kind": "visible-v1",
         "final_url": "https://en.edaily.co.kr/news/eda202608185493/"
       },
@@ -48241,7 +48311,7 @@
         "paths": [
           "src/content/docs/ko/eu/nis2-ai-act.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48249,7 +48319,7 @@
         "paths": [
           "src/content/docs/ko/eu/gdpr-sovereignty.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48257,7 +48327,7 @@
         "paths": [
           "src/content/docs/ko/eu/dora.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48265,7 +48335,7 @@
         "paths": [
           "src/content/docs/ko/eu/nis2-ai-act.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48273,7 +48343,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/field-deployment.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "f50876433b2abdbec5d8f2d0139a0c719408a1f08aeec9edf437f0a30c0e2677",
         "hash_kind": "visible-v1",
@@ -48283,7 +48353,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/field-deployment.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "b49d6e619e47b0e535fffc31683ec9394f3909fa586332d98e17d2564e04af6a",
         "hash_kind": "visible-v1",
@@ -48294,7 +48364,7 @@
           "src/content/docs/ko/about-cloud/pricing-model.md",
           "src/content/docs/ko/about-cloud/why-multicloud.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48302,9 +48372,9 @@
         "paths": [
           "src/content/docs/ko/networking/api-gateway.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "36b79fd018b84bff9962cc71f4fbd1e7b89bb27bde96921bf78236e4c30ca4c4",
+        "hash": "3f2a3e2a034732f62839018ee4aeacaf925df6104df02a9cad3d9359f036162f",
         "hash_kind": "visible-v1",
         "final_url": "https://firebase.google.com/docs/auth"
       },
@@ -48312,9 +48382,9 @@
         "paths": [
           "src/content/docs/ko/security/secrets.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "6d53544d2e916f249087aeb9f41a5f9430f8b2b311800bb109174300091f9ee4",
+        "hash": "416c2801ac2d4592bd1b565cdbf5663880367fdc55e343b9f56640b82f785660",
         "hash_kind": "visible-v1",
         "final_url": "https://firebase.google.com/docs/remote-config"
       },
@@ -48322,7 +48392,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48331,7 +48401,7 @@
           "src/content/docs/ko/about-cloud/pricing-model.md",
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48339,19 +48409,19 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "62073a6276fc1c7023487a031e7309310ab89959ac0ea645676141801c615330",
+        "hash": "f0e1e97a74664d4f64d010be73c1c8104969544077ea62498b88e4ad0114dc4b",
         "hash_kind": "visible-v1",
-        "final_url": "https://focus.finops.org/docs/specification/v1-4/"
+        "final_url": "https://focus.finops.org/docs/specification/v1-5/"
       },
       "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/": {
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "e38b3fb9f5f8aee9628efecf0c7c8dcf6657eada2b14f16ccb8c4a3000062b69",
+        "hash": "b51967e8fd0868803599ba5105fa0d2416d3458b681d65240866dcfd2a7b8bc0",
         "hash_kind": "visible-v1",
         "final_url": "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/"
       },
@@ -48359,7 +48429,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "f98501cb03e8ab627de22b8b944b321cc828618122afa6cb9741eb4c6470576c",
         "hash_kind": "visible-v1",
@@ -48369,7 +48439,7 @@
         "paths": [
           "src/content/docs/ko/korea/index.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -48377,7 +48447,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "7ed1a16172b5e3a4d8c99e3779b72f85059a5a2fb4d02c3a6c9a917d56e1fdcd",
         "hash_kind": "visible-v1",
@@ -48387,9 +48457,9 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "9071846f46a7cf89ec047a0dc9473e90b60d915764bd2755ccbc7bf0ee985e63",
+        "hash": "9f67675fef5dfc7979c86a39c797642a8edd59c48c862d12ecb11a367def6882",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/Arize-ai/phoenix"
       },
@@ -48397,9 +48467,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "87b30e8362f13191245866f7f6344b3633053b894d0460186a2eaa46adcb68ae",
+        "hash": "867906e2efd8e5de1f4345c4132840c4ee9d96fd9795c2dfe4138e2e073ec4fa",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/Farama-Foundation/Metaworld"
       },
@@ -48407,9 +48477,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "421dea864ca14475f8df0c2f11d9256c2818622e876db60850cb47929adc75c0",
+        "hash": "7147cbaba0c2d8860c169d526cdc674c29387fc83d2f867e4acc8dcdd783798d",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
       },
@@ -48417,9 +48487,9 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/distributed-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "d4d06513112c562e8bf006d825febc4ff569fde8d460f2e99ff609ebcdada634",
+        "hash": "41d47f7f4bc9b4b454a6311e3de17cdda7c5f4122f4ec1ca83ff7604e46c15b4",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/NVIDIA/Megatron-LM"
       },
@@ -48427,9 +48497,9 @@
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "0ba747b4a5931fa057dd33a427a7711666ac5558d8cf010bbd08c996e02637db",
+        "hash": "6af623eefa5d08a4848b08a22447ad454aee8ed589fc7d5d4232d57fe1c547ae",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/SKT-AI/A.X-4.0"
       },
@@ -48437,9 +48507,9 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "b06cf38b29b322e7891ac670ca408b55addb12f86a68e1f372cef5faa6e6ad60",
+        "hash": "8e5395a2aaf04d976b953cd0fc8a6b0c0f8c0c742d72cdbbf88be2b11849db48",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/anchore/grype"
       },
@@ -48447,9 +48517,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "47279f24d1ad5e76d85f759ef4ba0fb798e3fb5a01f178909b0332722f8abe24",
+        "hash": "00dc46d7434178fc181e8f014a17db007ca8a6c32308449bdcc08a6d65fa8ce2",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/anthropics/claude-code"
       },
@@ -48457,9 +48527,9 @@
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "e049a4fe2f457db38c7847574d6a93ccc259562b83c6993401bedcd67afc6d07",
+        "hash": "550ff4bf45b9338227c00ac25e6f62a9ae0e413c4dd1d4b5b93d2801e5cdb74a",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
       },
@@ -48467,7 +48537,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
         "hash": "9c757d7337febd3fda47783be62b11adaa704fe3cbef27d4f81a69850bb0e5f3",
         "hash_kind": "visible-v1",
@@ -48477,9 +48547,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "5a1a36b893eca1a3fc5f4992f6222f0662524e0985d04a2f8541e020021a2d2e",
+        "hash": "fbfdfd2dc6938369741c198c42272e3d5090ba1774e67e255c5f890c79cf78fc",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/crewAIInc/crewAI"
       },
@@ -48487,9 +48557,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "d735ebd317f416872d0d182e34ce08b8b525d9a93b3b9332ff750fa908aee360",
+        "hash": "6d1bfc4b6ea8fff4ca3333240a58eb34218afc970107d8bb672edfd7a21b91c8",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/droid-dataset/droid"
       },
@@ -48497,9 +48567,9 @@
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "982deecb8d0a225f9baa0bdef423cc53ef8601bf7181414d494af7ede412cd25",
+        "hash": "5fdbbaaa65534e903efa1002798d75f57f2aebc84e69030dbb582b0acaf995dc",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/vibrantlabsai/ragas"
       },
@@ -48507,9 +48577,9 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "cbcc816d68f0e443e10850ed0e30c35219bd954cdd24e52d6bd4cb224819f0a9",
+        "hash": "8330b91dcba5c52da8384bb1f295a0c991e1fcdeb8e8cc3f258fe6533824ca5d",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/fastino-ai/GLiNER2"
       },
@@ -48517,9 +48587,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "5c991e5cae391880151b0d6b74634c124b7abab57d8132dcd4e81430035e8850",
+        "hash": "d49d132af687abc0ea2eccabde1f1f3da562256a7790326a942fadbc323cd0c7",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/features/copilot"
       },
@@ -48527,9 +48597,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "08ea586bd5fd733efabfbfcf5df75ccd7506eae3341a45c6900bfc1853fcccdd",
+        "hash": "577ca9713a082860272bac4d9213e53332812f190f2565941d0a5502c1b80d35",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/a2aproject/A2A"
       },
@@ -48537,9 +48607,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "58600345c2ef282ec549ceb90377ccb694d1efe2ec8688c9dd1e35a61241cccf",
+        "hash": "2dd6a76673d360c2d533801ab2d20b44488a5f08aae5fc74204ee46f9497a674",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/google-coral/edgetpu"
       },
@@ -48547,9 +48617,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "4349333f7b37502414e163921593273131ab23e1cb4abde703353786d2016aed",
+        "hash": "39a8550ee8b2f2dd66d9e81603bfc4f278ee7e5fa9ed709b27a34c30a5adee61",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/google-deepmind/open_x_embodiment"
       },
@@ -48557,9 +48627,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "056520806330b83d86cf99d2dd84b2ab558903accda8f536ec155df290cce4fa",
+        "hash": "9870f0060f038cc9d29c233b53b0793d3c2b65a385cc2fab919b2725b988ccda",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/huggingface/lerobot"
       },
@@ -48567,9 +48637,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "ed3db6a597a0dd46f90201addba0b9da1daf4eeb29b7602932298faf21da648e",
+        "hash": "00509006ef1fdf7570c3edbca04467d1f0039749b29b91ded47f9c1c2bbf8748",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/langchain-ai/langgraph"
       },
@@ -48577,9 +48647,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "cb6f6b683fbbae39e1b3b47ada1b047a4d3ea0f3f83b48a5a319d8cf5732a057",
+        "hash": "8202e712d3da19c2f379b626309eae90b33c3eaba902e779dce99a43b774cefb",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/mees/calvin"
       },
@@ -48587,9 +48657,9 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "53f5abd1c402191ca2cab33940d1aacaa4ddffc70777940b95826a1f70209c22",
+        "hash": "3cb54fd8a569c647a109cbd9332666a03bcfadbc32f4bacf182159c494b7aea6",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/oracle-quickstart/oci-hpc"
       },
@@ -48597,9 +48667,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "8645bb7a97bcc54e797bab8078f8b5f5ef6da6e429fae8008198df4d20062f8c",
+        "hash": "66577f69d31d504ebe0c5d305522774c2f7c835d13eb05f1070ee39b784e6fed",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/robocasa/robocasa"
       },
@@ -48607,9 +48677,9 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "6e927e4d99d4e75ce595ecd62a2216fa8357b55598cc84447ee2aae7a3200937",
+        "hash": "0f04ed455dfc0601f7fcee51e5c21bdf7ee7fff27d0fc195235ebd13a3549c32",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/stelligent/cfn_nag"
       },
@@ -48617,9 +48687,9 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-11-25T08:43:30Z",
+        "checked_at": "2026-12-16T11:46:30Z",
         "status": "observed",
-        "hash": "b063f10f3f321afa007010a9eed229d6b205d643734c3cfb4474a4fe7489d86f",
+        "hash": "08bb7a4e05bd3b6c490becf4b4e2c4cd85e278ab86ce559e3727438de729f34f",
         "hash_kind": "visible-v1",
         "final_url": "https://github.com/strands-labs/strands-decider"
       },

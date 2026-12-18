@@ -58,11 +58,19 @@ API Gateway自体は認証ロジックを処理せず、外部の認証サービ
 
 ## 主な違い
 
-**AWS API Gateway** — Lambdaとの統合が最も深く、サーバーレスバックエンドをAPIとして公開するのに最適化されています。用途別に3種類(REST API / HTTP API / WebSocket API)が分かれており、HTTP APIはREST API比で約1/3のコストです。ほとんどの新規プロジェクトはHTTP APIから始め、キャッシング・WAF・Usage Planが必要な場合にのみREST APIを選択します。 Amazon Bedrock Gateway と smart routing は、2026年12月1日から一部の顧客を対象に gated preview で提供されています。Bedrock Gateway は、Okta や Microsoft Entra ID などの IdP、または AWS IAM でリクエストを認証し、ユーザーやグループごとにモデルへのアクセスと日次・週次・月次のドル建て支出上限を制御します。Bedrock のモデルと対応する外部プロバイダーのモデルに接続でき、モデルが利用できない場合のフォールバックモデルを指定できます。呼び出しは Amazon S3 に記録され、Amazon CloudWatch と OpenTelemetry で観測し、AWS CloudTrail で支出上限の変更を監査できます。Smart routing はリクエストに応じてモデルを選択し、切り替え前にシャドーモードで選択結果を確認できます。Bedrock Gateway はモデル推論リクエストのアクセス・上限・監査を管理し、AgentCore Gateway はエージェントがツール、MCP ツール、他のエージェントを呼び出すための入口を提供します。
+**AWS API Gateway** — Lambdaとの統合が最も深く、サーバーレスバックエンドをAPIとして公開するのに最適化されています。用途別に3種類(REST API / HTTP API / WebSocket API)が分かれており、HTTP APIはREST API比で約1/3のコストです。ほとんどの新規プロジェクトはHTTP APIから始め、キャッシング・WAF・Usage Planが必要な場合にのみREST APIを選択します。
+
+Amazon Bedrock Gateway と smart routing は、2026年12月1日から一部の顧客を対象に gated preview で提供されています。Bedrock Gateway は、Okta や Microsoft Entra ID などの IdP、または AWS IAM でリクエストを認証し、ユーザーやグループごとにモデルへのアクセスと日次・週次・月次のドル建て支出上限を制御します。Bedrock のモデルと対応する外部プロバイダーのモデルに接続でき、モデルが利用できない場合のフォールバックモデルを指定できます。
+
+呼び出しは Amazon S3 に記録され、Amazon CloudWatch と OpenTelemetry で観測し、AWS CloudTrail で支出上限の変更を監査できます。Smart routing はリクエストに応じてモデルを選択し、切り替え前にシャドーモードで選択結果を確認できます。Bedrock Gateway はモデル推論リクエストのアクセス・上限・監査を管理し、AgentCore Gateway はエージェントがツール、MCP ツール、他のエージェントを呼び出すための入口を提供します。
 
 **Azure API Management** — 開発者ポータル、APIバージョン管理、ポリシーエンジンが内蔵されたフル機能プラットフォームです。単一サービスでREST、WebSocket、GraphQLすべてを処理します。オンプレミスAPIとクラウドAPIを1つのゲートウェイに統合できます。独立した Azure AI Gateway サービス（GA）は、AIモデルとMCPツールの公開・セキュリティ・ガバナンス機能を提供します。v2ティア（Basic v2、Standard v2、Premium v2）がすべてGAとなり、柔軟な価格/性能選択が可能です。
 
-Microsoftは2026年10月14日からAI Gatewayをリソースタイプ `Microsoft.ApiManagement/aigateways` に移行しています。既存の `AIGateway` SKUリソースは2027年1月15日より前に移行してください。 既存リソースの種類は直接変更できません。新しいリソースを作成し、アプリケーションのランタイムURLを更新し、新しいランタイムアクセスキーまたは Entra ID を使用してください。新しいゲートウェイのランタイム URL にキーで接続する場合は、`Authorization: Bearer` ヘッダーを使用します。旧リソースにキーで接続する場合は、`api-key` ヘッダーを使用します。他のAPIM SKUには影響しません。 [Azure AI Gateway 移行ガイド](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+Microsoftは2026年10月14日からAI Gatewayをリソースタイプ `Microsoft.ApiManagement/aigateways` に移行しています。既存の `AIGateway` SKUリソースは2027年1月15日より前に移行してください。
+
+既存リソースの種類は直接変更できません。新しいリソースを作成し、アプリケーションのランタイムURLを更新し、新しいランタイムアクセスキーまたは Entra ID を使用してください。
+
+新しいゲートウェイのランタイム URL にキーで接続する場合は、`Authorization: Bearer` ヘッダーを使用します。旧リソースにキーで接続する場合は、`api-key` ヘッダーを使用します。他のAPIM SKUには影響しません。 [Azure AI Gateway 移行ガイド](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
 **Google Cloud Apigee** — APIを製品として管理するエンタープライズプラットフォームです。単一サービスですべてのプロトコルを処理し、API利用状況分析、収益化(monetization)、パートナー管理機能が強みです。Gemini Code Assist統合による自然言語ベースのAPIスペック生成がGAとなり、API Hubを通じたエージェント登録・評価とGitベース同期をサポートします。
 

@@ -20,6 +20,8 @@ description: Compare AI platforms, model catalogs, GPU/AI accelerators, and Appl
 | **Generative AI** | Foundation models (LLM, multimodal) | Text/image/code generation. Used via API | Bedrock, Microsoft Foundry, Gemini |
 | **Agentic AI** | LLM + tool use + autonomous execution | Plans, executes, verifies given a goal | AgentCore, Foundry Agents, [details→](../../ai/agents/) |
 
+**Paradigm shift:** Traditional ML meant "collecting data and training models yourself." The **Transformer architecture** ("Attention Is All You Need") published by Google in 2017 was the turning point. Parallel training on massive text gave rise to foundation models such as GPT and BERT, opening the generative AI era of "calling pre-trained models via API." In agentic AI, these models are evolving to use tools and "complete tasks autonomously."
+
 :::note
 The table above is a deep-dive from a model-selection and technical-characteristics angle. For an introductory overview of what each generation is and which way of using AI it leads to, see [Getting Started with AI — Background: The AI Technology Lineage](../../ai/getting-started/#background-the-ai-technology-lineage).
 :::
@@ -70,6 +72,8 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 ### Foundation Model APIs
 
+Instead of training models yourself, you call vendor-hosted large language models (LLMs) via API. Each vendor offers both proprietary and partner models, and the ecosystem is expanding rapidly.
+
 | Provider | Key Models | 1P (Direct) | 3P (Cloud-hosted) |
 | --- | --- | --- | --- |
 | **OpenAI** | GPT-6 family (Astra flagship / Sol mid / Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
@@ -94,6 +98,8 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 ### Cloud Platform Strengths
 
+Each cloud platform hosting the models above provides distinct value-add capabilities:
+
 | Platform | Strengths |
 | --- | --- |
 | [Amazon Bedrock](https://aws.amazon.com/bedrock/) | Multi-model single API, AgentCore, AWS IAM/VPC integration, EDP consumption |
@@ -105,7 +111,7 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 | Vendor | Agent Platform | RAG |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB (Smart Parsing, Agentic Retriever), Web Search |
 | Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Azure AI Search |
 | Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | Vertex AI RAG Engine |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | OCI Search integration |
@@ -162,6 +168,8 @@ Physical AI — connecting AI to the physical world of sensors, robots, and equi
 
 ## Multicloud Model Access (2025–2026)
 
+Between 2025 and 2026, relationships between model providers and cloud vendors have been changing. The biggest shift is the end of OpenAI-Microsoft exclusivity, and other providers are also expanding their distribution channels.
+
 | Event | Impact |
 | --- | --- |
 | **OpenAI-Microsoft exclusivity ended (2026.04)** | OpenAI models available on non-Azure platforms |
@@ -172,7 +180,15 @@ Physical AI — connecting AI to the physical world of sensors, robots, and equi
 | **Gemini 4 and Claude Fable 5.2 release (2026.11)** | Gemini 4 (Hydrogen, Carbon, Neon) GA on the Gemini Enterprise Agent Platform; Fable 5.2 available through the API, Bedrock, Vertex, and Foundry |
 | **Amazon Ergo-1.0 GA on Bedrock (2026.12)** | AWS's own open-weight model is served on Bedrock, and the weights can also be downloaded from Hugging Face |
 
+**Operational implications:**
+
+- You can access the same model through multiple channels without being locked into a single cloud vendor
+- Model selection now considers not only "which model" but also "which platform offers more favorable cost, SLA, and region coverage"
+- See [Multicloud AI](../../ai/multicloud-ai/) for detailed multi-vendor combination strategies
+
 ## Inference Cost Optimization
+
+The primary cost of generative AI comes from **inference**. Below are cost-reduction options introduced by vendors across 2025–2026.
 
 | Strategy | Description | Vendor Support |
 | --- | --- | --- |
@@ -203,6 +219,7 @@ Inference pricing changes frequently. Check each vendor's official pricing page 
 ### AWS
 - [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/)
 - [Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/)
+- [Kiro](https://kiro.dev/)
 
 ### Azure
 - [Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
@@ -214,4 +231,5 @@ Inference pricing changes frequently. Check each vendor's official pricing page 
 
 ### OCI
 - [OCI AI Services](https://www.oracle.com/artificial-intelligence/ai-services/)
+- [OCI Data Science](https://docs.oracle.com/en-us/iaas/data-science/using/data-science.htm)
 - [OCI Enterprise AI](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)

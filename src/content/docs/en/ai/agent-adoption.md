@@ -77,9 +77,13 @@ Don't try to cover all roles with one tool. Work agents and coding agents differ
 | Vendor | Agent Governance Tools |
 | --- | --- |
 | **AWS** | Bedrock AgentCore (policy/observability), IAM, CloudTrail, Quick Admin |
-| **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (central agent management), Copilot Studio, Entra + Purview. Core usage and activity insights for Microsoft agents and governance of plugins and skills in Microsoft 365 Copilot and Copilot Cowork are GA. MCP server governance through Azure AI Gateway and LiteLLM and local and shadow agent governance are in Preview. Action Center is planned for Preview in December 2026. |
+| **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (central agent management), Copilot Studio, Entra + Purview |
 | **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
 | **OCI** | — (addressed via a combination of IAM, Logging, Cloud Guard. Check official docs for dedicated agent governance products) |
+
+- Azure: Core usage and activity insights for Microsoft agents and governance of plugins and skills in Microsoft 365 Copilot and Copilot Cowork are GA.
+- Azure: MCP server governance through Azure AI Gateway and LiteLLM and local and shadow agent governance are in Preview.
+- Azure: Action Center is planned for Preview in December 2026.
 
 ---
 

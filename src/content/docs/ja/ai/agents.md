@@ -55,9 +55,13 @@ LLMチャットはブラウザの中に閉じ込められていました。Deskt
 | ドメイン | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
 | セキュリティ | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (一部GA・新規は一部プレビュー) |
-| DevOps/SRE | AWS Ops Agent (GA, 旧称 AWS DevOps Agent), [ネットワーク接続の問題分析](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (Preview), [コード変更のリスク分析 GA (2027-02-02まで追加料金なし)](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/), [constellations](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) (チーム横断のインシデント調査を調整) | Azure Copilot | — |
+| DevOps/SRE | AWS Ops Agent (GA, 旧称 AWS DevOps Agent) | Azure Copilot | — |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot コスト最適化 | — |
 | コーディング | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
+
+- AWS DevOps/SRE: [ネットワーク接続の問題分析](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (Preview).
+- AWS DevOps/SRE: [コード変更のリスク分析 GA (2027-02-02まで追加料金なし)](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/).
+- AWS DevOps/SRE: [constellations](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) (チーム横断のインシデント調査を調整).
 
 ### 常時稼働プロアクティブエージェントへの移行
 
@@ -130,10 +134,16 @@ AgentCore GatewayおよびClaude製品群ですでにサポート中。
 
 | ベンダー | プラットフォーム | 特徴 |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | フレームワーク非依存、Harness(マネージド、オープンソースのStrands harnessとは別)、Memory、Gateway(ツール接続・呼び出し)、MCP. [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (2026-08-18 GA), [2026-11-29に電子商取引の決済を追加](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/). [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview、Harnessの外部ツール連携), [エージェント・フリートのコスト可視化](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview). [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview、使用したモデルとAWSリソースにのみ課金). |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | フレームワーク非依存、Harness(マネージド、オープンソースのStrands harnessとは別)、Memory、Gateway(ツール接続・呼び出し)、MCP |
 | Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API、MCP、[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)ガバナンス |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(オープンソース)、A2Aネイティブ、Agent Runtime. [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA、エージェント自身のIDで外部サービスやCloud Run・GKEのワークロードに認証). [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA)、Agent Substrate (GA)、Agent Gateway (Preview、Rapidチャネル). |
+| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(オープンソース)、A2Aネイティブ、Agent Runtime |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAGエージェント、Oracle DB連携、AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — A2AサーバーとMCPサーバーを組み込みツールとしてサポート (2026-11-10提供開始). |
+
+- Bedrock AgentCore: [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (2026-08-18 GA), [2026-11-29に電子商取引の決済を追加](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/).
+- Bedrock AgentCore: [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview、Harnessの外部ツール連携), [エージェント・フリートのコスト可視化](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview).
+- Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview、使用したモデルとAWSリソースにのみ課金).
+- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA、エージェント自身のIDで外部サービスやCloud Run・GKEのワークロードに認証).
+- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA)、Agent Substrate (GA)、Agent Gateway (Preview、Rapidチャネル).
 
 ### エージェントレジストリとゲートウェイ
 

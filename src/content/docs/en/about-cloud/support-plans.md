@@ -134,6 +134,13 @@ The list above only highlights representative communities. Many other vendor-spe
 - [ ] Do you have a process to regularly review recommendations from advisor services (Trusted Advisor, Azure Advisor, etc.)?
 - [ ] Have you evaluated whether you need an MSP (operations on your behalf, unified multicloud management, local-currency payment, etc.)?
 
+## Related Documents
+
+- [Well-Architected Framework](../../about-cloud/well-architected/) — operational excellence and reliability pillars and support structures
+- [Getting Started with Cloud](../../about-cloud/getting-started/) — operational readiness for initial adoption
+- [FinOps](../../governance/finops/) — including support plan and MSP costs in cost governance
+- [Monitoring](../../devops/monitoring/) — linking incident response and support escalation
+
 ## References
 
 ### AWS

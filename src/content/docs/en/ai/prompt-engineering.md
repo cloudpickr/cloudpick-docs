@@ -168,7 +168,7 @@ Which technique is actually better must be **confirmed by evaluation**. A/B-meas
 
 | Vendor | Key Recommendation | Reference |
 | --- | --- | --- |
-| **AWS Bedrock (Claude)** | Structure with XML tags (`<context>...</context>`), clear instructions first | [Claude best practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices) |
+| **AWS Bedrock (Claude)** | Structure with XML tags (`<context>...</context>`), clear instructions first | [Claude Fable 5.2 best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 | **Microsoft Foundry (GPT)** | Fix role via system prompt, provide format examples | [Azure prompt engineering guide](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering) |
 | **Google Cloud (Gemini)** | Clear instructions, explicit constraints, iterative experimentation | [Vertex AI Prompt strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies) |
 | **OCI (Cohere)** | Preamble for persona, precise JSON schema for tool use | [Cohere Prompt Engineering](https://docs.cohere.com/docs/prompt-engineering) |

@@ -172,7 +172,7 @@ Answer: 2024年オリンピック開催地はパリであり、ソウルとの�
 
 | ベンダー | 特徴的な推奨事項 | 参考 |
 | --- | --- | --- |
-| **AWS Bedrock (Claude)** | XMLタグで構造化(`<context>...</context>`)、明確な指示を先頭に配置 | [Claude Fable 5 best practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices) |
+| **AWS Bedrock (Claude)** | XMLタグで構造化(`<context>...</context>`)、明確な指示を先頭に配置 | [Claude Fable 5.2 best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 | **Microsoft Foundry(GPTシリーズ)** | システムプロンプトで役割を固定、形式の例を提示 | [Azureプロンプトエンジニアリングガイド](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering) |
 | **Google Cloud Vertex AI (Gemini)** | 明確な指示、制約条件の明示、反復実験 | [Vertex AI Prompt strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies) |
 | **OCI Enterprise AI (Cohere)** | Preamble(システム指示)でペルソナ設定、ツール使用時は正確なJSONスキーマ | [Cohere Prompt Engineering](https://docs.cohere.com/docs/prompt-engineering) |

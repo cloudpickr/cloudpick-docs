@@ -36,7 +36,7 @@ flowchart TD
 | Vendor | Internal transit | Direct inter-cloud connection |
 | --- | --- | --- |
 | AWS | Transit Gateway | AWS Interconnect – multicloud |
-| Azure | Virtual WAN / VNet Peering | (partner integration: Google Cross-Cloud, Oracle Interconnect) |
+| Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect (AWS GA, Google Cloud preview), Oracle Interconnect |
 | Google Cloud | Cloud Router / NCC | Google Cross-Cloud Interconnect |
 | OCI | DRG (Dynamic Routing Gateway) | Oracle Interconnect (Azure, Google Cloud, AWS) |
 
@@ -46,10 +46,10 @@ Major CSPs, despite being competitors, provide dedicated inter-vendor networks i
 
 At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multicloud interconnect based on an **open interoperability spec**. Microsoft Azure has also confirmed participation in this spec, and Oracle announced integration as well (April 2026). This is not a single vendor's initiative — it's an industry-wide movement toward standardizing multicloud interoperability.
 
-| Service | Connection segment | Status (as of September 2026) |
+| Service | Connection segment | Status |
 | --- | --- | --- |
-| [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA. Google Cloud (April 2026), OCI (July 2026, us-east-1). Azure in preview (Aug 2026) |
-| [**Google Cross-Cloud Interconnect**](https://cloud.google.com/network-connectivity/docs/interconnect/concepts/cross-cloud-overview) | Google Cloud ↔ AWS/Azure/OCI | GA. Based on the open interoperability spec |
+| [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA. Google Cloud (April 2026), OCI (July 2026, us-east-1). Azure GA (Nov 2026, AWS us-east-1, ap-southeast-2, eu-central-1) |
+| [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | Dedicated connection GA. Partner connection: AWS GA, Azure preview (1 Gbps) |
 | [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. Cross-cloud data transfer is free |
 | [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (July 2026). us-east-1. Cross-cloud data transfer is free |
 | [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/Network/Concepts/access-to-google-cloud-platform.htm) | OCI ↔ Google Cloud | GA. Cross-cloud data transfer is free |
@@ -60,9 +60,9 @@ At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multic
 
 | | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **AWS** | — | 🔶 Preview (Aug 2026) | ✅ GA | ✅ GA |
-| **Azure** | 🔶 Preview (Aug 2026) | — | ✅ GA | ✅ GA |
-| **Google Cloud** | ✅ GA | ✅ GA | — | ✅ GA |
+| **AWS** | — | ✅ GA | ✅ GA | ✅ GA |
+| **Azure** | ✅ GA | — | ✅ Dedicated GA / 🔶 Partner preview | ✅ GA |
+| **Google Cloud** | ✅ GA | ✅ Dedicated GA / 🔶 Partner preview | — | ✅ GA |
 | **OCI** | ✅ GA | ✅ GA | ✅ GA | — |
 
 ### Cross-Cloud Interconnect vs Dedicated Connection + IX
@@ -78,7 +78,7 @@ At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multic
 **Selection criteria:**
 
 - If direct inter-vendor connectivity is supported for the segment, Cross-Cloud Interconnect is simpler and has lower latency
-- For segments not yet supported (e.g., AWS ↔ Azure), or when on-premises must also be connected, use the IX-based approach
+- For segments not yet supported, or when on-premises must also be connected, use the IX-based approach
 
 ## Egress Cost Comparison
 

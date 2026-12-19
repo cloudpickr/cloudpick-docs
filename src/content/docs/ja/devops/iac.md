@@ -7,20 +7,20 @@ description: "IaCの概念、ベンダーネイティブ/マルチクラウド�
 
 ## 概要
 
-コンソールでクリックしてインフラを作成すれば速いですが、再現ができず、変更履歴も追跡できません。CLIスクリプトで自動化しても、「現在の状態がどうなっているか」をコードが把握していません。担当者が変わると、「このサーバーがなぜこのように設定されているのか」誰も分からない状況になります。
+コンソールで直接変更すると、同じ環境の再現や変更意図の追跡が難しくなります。CLIスクリプトを安全に再実行するには、現在の状態の確認と繰り返し実行への対応を設計します。
 
 **IaC**（Infrastructure as Code）は、インフラの望ましい状態をコードとして定義し、バージョン管理、コードレビュー、自動デプロイ、変更追跡を可能にします。オンプレミスでサーバー設定を文書で管理していたものを、実行可能なコードに置き換えるということです。
 
 | 方式 | 問題 | IaCで解決 |
 | --- | --- | --- |
-| コンソールクリック | 再現不可、履歴なし、ミスの追跡が困難 | コード＝ドキュメント＝実行可能な設計図 |
-| CLIスクリプト | 現在の状態が不明、冪等性なし | 宣言的: 現在の状態と比較して差分のみ適用 |
-| 手動ドキュメント化 | ドキュメントと実態の不一致 | コードがそのまま最新の状態（Single Source of Truth） |
+| コンソール操作 | 手順の再現と変更意図の追跡が難しい | 実行可能な構成をバージョン管理 |
+| CLIスクリプト | 状態確認と冪等性を別途実装する必要がある | 宣言型ツールが現在の構成と目標構成の差分から変更を計画 |
+| 手動ドキュメント | 文書と実際のリソースが乖離することがある | 目標状態をコードで定義 |
 
 ### 命令型 vs 宣言型
 
 - **命令型**（Imperative） — 「これを作れ、あれを削除しろ」と順序どおりに実行。CLIスクリプト。
-- **宣言型**（Declarative） — 「最終状態はこれだ」を定義。ツールが現在の状態と比較して差分のみ適用。IaCの主流。
+- **宣言型** （Declarative）— 目標状態を定義します。ツールが実際の状態と比較し、必要な変更を計画します。
 
 ## 製品比較
 
@@ -29,9 +29,9 @@ description: "IaCの概念、ベンダーネイティブ/マルチクラウド�
 | ベンダー | 製品 | 言語/形式 | 備考 |
 | --- | --- | --- | --- |
 | AWS | CloudFormation | YAML、JSON | AWS専用。スタック単位で管理 |
-| AWS | CDK（Cloud Development Kit） | TypeScript、Python、Java、Go、C# | プログラミング言語でCloudFormationを生成 |
+| AWS | AWS CDK（Cloud Development Kit） | TypeScript、JavaScript、Python、Java、Go、C# | コードから CloudFormation テンプレートを生成 |
 | Azure | Bicep | Bicep DSL | ARM Templateの簡潔な代替 |
-| Azure | ARM Templates | JSON | Azureネイティブ。複雑だが完全な機能 |
+| Azure | ARM Templates | JSON | Azure Resource Manager の宣言型テンプレート |
 | Google Cloud | Infrastructure Manager / Config Connector | HCL（Terraform） / K8s YAML | マネージドTerraform（サポート終了したDeployment Managerの後継）およびK8sベース管理 |
 | OCI | OCI Resource Manager | HCL（Terraform） | Terraformベース。OCIネイティブの管理型サービス |
 
@@ -39,9 +39,9 @@ description: "IaCの概念、ベンダーネイティブ/マルチクラウド�
 
 | 製品 | 言語 | 備考 |
 | --- | --- | --- |
-| Terraform / OpenTofu | HCL（HashiCorp Configuration Language） | 最も広く使用。全ベンダー対応。Terraform 1.16 / OpenTofu 1.12（2026年基準） |
-| Pulumi | TypeScript、Python、Go、C#、Java | 一般的なプログラミング言語を使用。テストが容易。Pulumi Neo（エージェントインフラ）リリース |
-| Crossplane | Kubernetes YAML | K8sクラスタからクラウドリソースを管理 |
+| Terraform / OpenTofu | HCL（HashiCorp Configuration Language） | プロバイダーで複数のクラウドを管理。安定版系列は Terraform 1.17 / OpenTofu 1.13 |
+| Pulumi | TypeScript、JavaScript、Python、Go、.NET、Java、YAML | 汎用言語と YAML に対応。Pulumi Agents に組み込みエージェント Neo を提供 |
+| Crossplane | Kubernetes YAML | Kubernetes API を拡張し、クラウドリソースと合成 API を管理 |
 
 ### 統合リソース管理API
 

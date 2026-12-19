@@ -34,7 +34,7 @@ description: "대상 인스턴스에 퍼블릭 IP를 부여하지 않고 접근�
 | **대상 퍼블릭 IP 필요** | 불필요 | 불필요 | 불필요 | 불필요 |
 | **대상 인바운드 포트** | 불필요 (서비스 엔드포인트로 아웃바운드 HTTPS) | Bastion에서 대상 SSH/RDP 포트 허용 | IAP에서 대상 TCP 포트 허용 | Bastion 프라이빗 엔드포인트에서 대상 포트 허용 |
 | **인증·권한** | IAM 정책 | Azure RBAC + VM 로그인 자격 증명 | IAM으로 터널 접근 제어 + VM 로그인 자격 증명 | IAM으로 세션 제어 + 세션 SSH 키 |
-| **세션 로그** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
+| **접근 감사·세션 기록** | CloudTrail / S3·CloudWatch Logs | Bastion 진단 로그 / Premium 세션 녹화 | Cloud Audit Logs | OCI Audit |
 | **파일 전송** | SSH 세션을 통한 SCP | Standard 이상에서 네이티브 클라이언트 사용 | SCP over IAP 터널 | SSH 터널 경유 |
 | **비용** | EC2 세션에 추가 서비스 요금 없음 | Developer 무료, 전용 SKU는 시간 및 데이터 전송 과금 | Google Cloud 내 기본 IAP는 무료 | Bastion 자체는 무료 |
 
@@ -128,45 +128,45 @@ description: "대상 인스턴스에 퍼블릭 IP를 부여하지 않고 접근�
 
 | 벤더 | API/관리 로그 | 세션 내용 로그 | 저장 위치 |
 | --- | --- | --- | --- |
-| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager 세션 로깅 (명령 입출력 스트림) | CloudTrail → S3, 세션 로그 → S3/CloudWatch Logs |
-| Azure | **Activity Log** (Bastion 연결 이벤트) | Bastion 진단 로그 (연결 메타데이터) | Log Analytics Workspace |
-| Google Cloud | **Cloud Audit Logs** (IAP 터널 생성/종료) | OS Login 감사 로그 (메타데이터만, 명령 내용 미기록) | Cloud Logging |
-| OCI | **Audit Log** (Bastion 세션 생성/만료) | OCI Logging (세션 메타데이터) | OCI Logging / Object Storage |
+| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager 셸의 명령 입출력(설정 필요) | CloudTrail → S3, 세션 로그 → S3/CloudWatch Logs |
+| Azure | Bastion 진단 로그(연결 메타데이터) | Premium에서 지원하는 그래픽 세션 녹화 | 진단 로그 → Log Analytics 등, 녹화 → Blob Storage |
+| Google Cloud | **Cloud Audit Logs** (IAP 접근 승인 기록) | 필요 시 대상 OS에서 설정 | 감사 로그 → Cloud Logging |
+| OCI | **OCI Audit** (Bastion API 호출) | 필요 시 대상 OS에서 설정 | API 감사 로그 → OCI Audit |
 
 **CloudTrail 연계 (AWS 예시):**
 
 CloudTrail은 세션 접근의 "관리 행위"를 자동으로 기록합니다:
 
 - `StartSession` — 누가 어떤 인스턴스에 세션을 열었는지 (사용자 ARN, 인스턴스 ID, 시간)
-- `TerminateSession` — 세션 종료 시점
-- `SendCommand` (Run Command) — 원격 명령 실행 기록 (명령 내용 포함)
-- 이 이벤트들은 [보안 태세 관리](../../security/security-posture/)의 GuardDuty/Security Hub와 연동하여 비정상 패턴을 자동 탐지할 수 있습니다
+- `TerminateSession` — 세션 종료 API 호출 시점
+- `SendCommand` (Run Command) — 원격 명령 실행 요청
+- 비정상 접근을 탐지하려면 감사 로그를 [보안 태세 관리](../../security/security-posture/)에 사용하는 모니터링 도구로 전송하고 그에 맞는 탐지 규칙을 구성하세요.
 
 **로깅 설정 체크리스트:**
 
-- [ ] API 감사 로그 활성화 확인 (CloudTrail/Activity Log/Audit Logs — 대부분 기본 활성)
+- [ ] 서비스와 이벤트 유형별로 필요한 API 감사 로그 및 접근 로그가 수집되는지 확인
 - [ ] 세션 내용 로깅 활성화 (AWS: Session Manager Preferences에서 S3/CloudWatch 설정)
 - [ ] 명령 입출력 기록 활성화 (AWS는 기본 비활성, 명시적으로 켜야 함)
-- [ ] 로그 보존 기간 설정 (규정 준수 요건에 따라 1년–7년)
+- [ ] 조직에 적용되는 규정과 정책에 맞춰 로그 보존 기간 설정
 - [ ] 로그 암호화 (KMS/Key Vault로 저장 시 암호화)
-- [ ] 로그 변조 방지 (S3 Object Lock, Immutable Storage 등)
+- [ ] 기록 서비스와 호환되는 변조 방지 설정 확인
 - [ ] SIEM 연동 (이상 패턴 탐지: 비정상 시간대 접근, 대량 명령 실행, 미승인 인스턴스 접근)
 
 :::caution
-**AWS Session Manager는 기본적으로 명령 입출력을 기록하지 않습니다.** Session Manager Preferences에서 S3 또는 CloudWatch Logs로의 로깅을 명시적으로 활성화해야 합니다. 활성화하지 않으면 CloudTrail에 "누가 접속했는지"만 남고 "무엇을 했는지"는 남지 않습니다.
+**AWS Session Manager의 셸 입출력을 남기려면 로깅을 구성하세요.** 세션 기본 설정에서 S3 또는 CloudWatch Logs를 지정합니다. SSH 및 포트 포워딩 세션의 내용은 Session Manager에서 기록할 수 없습니다.
 :::
 
 ## 자주 하는 실수
 
 - **SSH 22번 포트를 0.0.0.0/0으로 개방** — 인터넷에 관리 포트를 노출하지 마세요. 프록시 방식에서는 벤더가 지정한 연결 출발지에서만 대상 포트에 접근하도록 제한하세요.
 - **공용 SSH 키를 여러 팀원이 공유** — 누가 접속했는지 식별이 불가능합니다. IAM 기반 인증으로 개인별 접근을 추적하세요.
-- **세션 로깅을 활성화하지 않음** — 사고 발생 시 "누가 무엇을 했는지" 증거가 없습니다. AWS Session Manager는 기본 비활성이므로 명시적으로 켜야 합니다.
+- **세션 로깅을 활성화하지 않음** — 사고 조사에 사용할 수 있도록 지원되는 세션 유형의 기록을 활성화하고, 수집 여부를 검증하세요.
 
 ## 체크리스트
 
 - [ ] 프로덕션 인스턴스에 퍼블릭 IP 없이 관리형 서비스(Session Manager/Bastion/IAP)로만 접근하는가?
 - [ ] 프로덕션 접근 시 JIT(Just-In-Time) 승인 워크플로가 적용되어 있는가?
-- [ ] 모든 세션의 명령 입출력이 로깅되고, 보존 기간이 규정 준수 요건을 충족하는가?
+- [ ] 명령 입출력 기록이 필요한 접근 방식에서 기록을 검증했고, 보존 기간이 규정 준수 요건을 충족하는가?
 
 ## 참고하기
 

@@ -34,7 +34,7 @@ description: "対象インスタンスにパブリックIPを割り当てずに�
 | **対象のパブリックIP** | 不要 | 不要 | 不要 | 不要 |
 | **対象のインバウンドポート** | Session Manager用は不要(サービスエンドポイントへアウトバウンドHTTPS) | Bastionから対象のSSH/RDPポートを許可 | IAPから対象のTCPポートを許可 | Bastionのプライベートエンドポイントから対象ポートを許可 |
 | **認証・権限** | IAMポリシー | Azure RBAC + VMのログイン認証情報 | IAMでトンネルへのアクセスを制御 + VMのログイン認証情報 | IAMでセッションを制御 + セッションのSSHキー |
-| **セッションログ** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
+| **アクセス監査・セッション記録** | CloudTrail / S3・CloudWatch Logs | Bastion診断ログ / Premiumセッション録画 | Cloud Audit Logs | OCI Audit |
 | **ファイル転送** | SSHセッション経由のSCP | StandardまたはPremiumでネイティブクライアントを使用 | IAPトンネル経由のSCP | SSHトンネル経由 |
 | **コスト** | EC2セッションに追加サービス料金なし | Developerは無料、専用SKUは時間とデータ転送で課金 | Google Cloudリソース向けの基本機能は無料 | Bastion自体は無料 |
 
@@ -128,45 +128,45 @@ description: "対象インスタンスにパブリックIPを割り当てずに�
 
 | ベンダー | API/管理ログ | セッション内容ログ | 保存先 |
 | --- | --- | --- | --- |
-| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Managerセッションロギング(コマンド入出力ストリーム) | CloudTrail → S3、セッションログ → S3/CloudWatch Logs |
-| Azure | **Activity Log** (Bastion接続イベント) | Bastion診断ログ(接続メタデータ) | Log Analytics Workspace |
-| Google Cloud | **Cloud Audit Logs** (IAPトンネル作成/終了) | OS Login監査ログ(メタデータのみ、コマンド内容は未記録) | Cloud Logging |
-| OCI | **Audit Log** (Bastionセッション作成/満了) | OCI Logging(セッションメタデータ) | OCI Logging / Object Storage |
+| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Managerシェルの入出力(設定が必要) | CloudTrail → S3、セッションログ → S3/CloudWatch Logs |
+| Azure | Bastion診断ログ(接続メタデータ) | Premiumで対応するグラフィカルセッションの録画 | 診断ログ → Log Analyticsなど、録画 → Blob Storage |
+| Google Cloud | **Cloud Audit Logs** (IAPアクセス認可の記録) | 必要に応じて対象OSで設定 | 監査ログ → Cloud Logging |
+| OCI | **OCI Audit** (Bastion API呼び出し) | 必要に応じて対象OSで設定 | API監査ログ → OCI Audit |
 
 **CloudTrail連携(AWS例):**
 
 CloudTrailはセッションアクセスの「管理行為」を自動的に記録します:
 
 - `StartSession` — 誰がどのインスタンスにセッションを開いたか(ユーザーARN、インスタンスID、時刻)
-- `TerminateSession` — セッション終了時点
-- `SendCommand` (Run Command) — リモートコマンド実行記録(コマンド内容を含む)
-- これらのイベントは[セキュリティポスチャー管理](../../security/security-posture/)のGuardDuty/Security Hubと連携し、異常パターンを自動検知できます
+- `TerminateSession` — セッション終了APIの呼び出し時刻
+- `SendCommand` (Run Command) — リモートコマンドの実行リクエスト
+- 異常なアクセスを検知するには、監査ログを[セキュリティポスチャー管理](../../security/security-posture/)に使う監視ツールに転送し、検知ルールを設定してください。
 
 **ロギング設定チェックリスト:**
 
-- [ ] API監査ログの有効化確認(CloudTrail/Activity Log/Audit Logs — ほとんどは標準で有効)
+- [ ] サービスごとに必要なAPI監査ログとアクセスイベントが収集されていることを確認
 - [ ] セッション内容ロギングの有効化(AWS: Session Manager PreferencesでS3/CloudWatchを設定)
 - [ ] コマンド入出力記録の有効化(AWSは既定で無効、明示的に有効化が必要)
-- [ ] ログ保存期間の設定(コンプライアンス要件に応じて1年〜7年)
+- [ ] 適用される規定と組織のポリシーに従ってログの保存期間を設定
 - [ ] ログの暗号化(KMS/Key Vaultで保存時暗号化)
-- [ ] ログの改ざん防止(S3 Object Lock、Immutable Storageなど)
+- [ ] 改ざん防止設定が記録サービスと互換性を持つことを確認
 - [ ] SIEM連携(異常パターン検知: 異常な時間帯のアクセス、大量コマンド実行、未承認インスタンスへのアクセス)
 
 :::caution
-**AWS Session Managerは既定でコマンド入出力を記録しません。** Session Manager PreferencesでS3またはCloudWatch Logsへのロギングを明示的に有効化する必要があります。有効化しないと、CloudTrailには「誰が接続したか」のみが残り、「何をしたか」は残りません。
+**AWS Session Managerでシェルの入出力を残すには、ロギングを設定してください。** セッション設定でS3またはCloudWatch Logsを指定します。Session ManagerではSSHセッションやポートフォワーディングセッションの内容を記録できません。
 :::
 
 ## よくある間違い
 
 - **SSHの22番ポートを0.0.0.0/0に開放** — 管理ポートをインターネットに公開しないでください。プロキシ方式では、ベンダーが指定する接続元に対象ポートへのアクセスを制限します。
 - **共用SSHキーを複数のチームメンバーで共有** — 誰が接続したかの識別が不可能になります。IAMベースの認証で個人ごとのアクセスを追跡しましょう。
-- **セッションロギングを有効化していない** — インシデント発生時に「誰が何をしたか」の証拠がありません。AWS Session Managerは既定で無効のため明示的に有効化する必要があります。
+- **セッションロギングを有効化しない** — インシデント調査に使えるよう、対応するセッションタイプの記録を有効化し、収集されていることを確認してください。
 
 ## チェックリスト
 
 - [ ] 本番インスタンスにパブリックIPなしでマネージドサービス(Session Manager/Bastion/IAP)のみでアクセスしているか?
 - [ ] 本番アクセス時にJIT(Just-In-Time)承認ワークフローが適用されているか?
-- [ ] すべてのセッションのコマンド入出力がロギングされ、保存期間がコンプライアンス要件を満たしているか?
+- [ ] コマンド入出力の記録が必要なアクセス方式で記録を検証し、保存期間がコンプライアンス要件を満たしているか?
 
 ## 参考資料
 

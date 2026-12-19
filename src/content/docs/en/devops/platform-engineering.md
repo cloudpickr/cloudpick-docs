@@ -21,14 +21,14 @@ Platform engineering is not something every organization needs. Before picking t
 
 | Decision axis | Signals that support adoption | Signals it is still too early |
 | --- | --- | --- |
-| **Organization size** | Many development teams (roughly 5+ teams / 50+ people); infrastructure requests become a bottleneck as the number of services grows | A few teams can handle infrastructure themselves |
+| **Organization size** | Existing processes struggle to handle infrastructure requests from multiple teams | A few teams can handle infrastructure themselves |
 | **Repetitive work** | Environment provisioning and deployment requests recur, and ticket queues grow longer | Requests are infrequent and standardization pays off little |
 | **Self-service demand** | Developers want to deploy without knowing infrastructure details; a Golden Path is needed | Team requirements diverge so much that agreeing on a standard path is hard |
 | **Operating staff** | You can secure a dedicated team to run and improve the platform like a product | You have people to build the platform but no one to maintain it (risk of it being abandoned after adoption) |
 
 **Build vs. buy:**
 
-- **Buy/assemble (recommended starting point)** — A combination of mature OSS and managed services such as Backstage (portal) + Crossplane/Terraform (provisioning) + Argo CD (delivery). Most organizations do not need to build their own framework from scratch.
+- **Buy or assemble (recommended starting point)** — Start with the capabilities you need using existing tools such as Backstage (portal), Crossplane/Terraform (provisioning), and Argo CD (delivery).
 - **Build your own** — Only when regulatory, security, or scale requirements cannot be met by off-the-shelf tools. You must be able to bear the maintenance cost of the platform itself.
 
 **Centralization scope:** Rather than forcing a single company-wide platform, a realistic compromise is to **centralize the common foundation (authentication, policy, observability, cost tagging) while delegating areas that need team autonomy (choice of language and framework)**. Starting narrowly with the one or two most repetitive Golden Paths and expanding incrementally carries lower failure risk.
@@ -38,15 +38,15 @@ Platform engineering is not something every organization needs. Before picking t
 | Component | Role | Key tools |
 | --- | --- | --- |
 | **Developer portal** | Service catalog, owner tracking, onboarding | Backstage (CNCF Incubating), Port, Cortex |
-| **Infrastructure self-service** | Request an environment via PR → automatic provisioning | Crossplane, Terraform + Atlantis, Pulumi Operator |
+| **Infrastructure self-service** | Environment request → automated provisioning | Crossplane v2, Terraform + Atlantis, Pulumi Kubernetes Operator |
 | **Golden Path** | A recommended architecture template for a quick start | Backstage Software Templates, Cookiecutter |
-| **CI/CD pipeline (shared)** | Standardized build/deploy pipeline templates | Argo CD, Flux, Tekton, GitHub Actions reusable workflows |
+| **CI/CD pipeline (shared)** | Standardize build, validation, and deployment workflows | CI: Tekton, GitHub Actions reusable workflows / CD: Argo CD, Flux |
 | **Secrets management** | Injects vendor secrets into K8s/apps | External Secrets Operator, HashiCorp Vault |
 | **Observability stack** | Unified collection of metrics, logs, traces | OpenTelemetry, Prometheus, Grafana, Loki |
-| **Policy engine (guardrails)** | Automatically enforces security/cost/compliance | OPA/Gatekeeper, Kyverno, Checkov, tfsec |
-| **Cost visibility** | Cost allocation and alerts per team/service | OpenCost, Kubecost, Infracost |
+| **Policy engine (guardrails)** | Scan IaC during validation and apply policies at deployment | OPA/Gatekeeper, Kyverno, Checkov, Trivy |
+| **Cost visibility** | Allocate costs by team or service and estimate costs before deployment | OpenCost and Kubecost (allocation), Infracost (estimation) |
 | **Environment management** | Create/delete ephemeral (preview) environments | Argo CD ApplicationSet, vCluster |
-| **Internal module registry** | Vetted Terraform modules, Helm charts | Terraform Registry (private), Harbor |
+| **Internal module registry** | Vetted Terraform modules and Helm charts | HCP Terraform private registry (modules), Harbor (OCI Helm charts) |
 
 ### Open-Source Ecosystem Map
 
@@ -61,7 +61,7 @@ Platform engineering is not something every organization needs. Before picking t
 - Tekton — K8s-native CI/CD pipeline
 
 **Infrastructure abstraction:**
-- Crossplane — manages cloud resources via K8s CRDs, multicloud
+- Crossplane v2 — composes cloud resources and applications through Kubernetes APIs
 - Terraform + Atlantis — automates PR-based plan/apply
 
 **Policy & governance:**

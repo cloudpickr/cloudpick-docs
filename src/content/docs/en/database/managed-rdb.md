@@ -41,7 +41,7 @@ For operations after choosing a DB — scaling patterns, query performance, cach
 | AWS | Aurora | **Native** | MySQL/PostgreSQL compatible. In-house designed distributed storage. Supports Aurora PostgreSQL Limitless Database (automated horizontal sharding, GA) |
 | AWS | Aurora DSQL | **Native** | PostgreSQL-compatible distributed SQL. Serverless. Designed for 99.99% single-Region / 99.999% multi-Region availability. GA (May 2025). CDC support GA (Jul 2026). Audit logging GA (Nov 2026) |
 | Azure | Azure SQL Database / SQL Managed Instance | Managed | Based on SQL Server. Database Agents in Preview (Fabric Database Hub; manual response required) |
-| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | Managed | Managed open-source engines. PostgreSQL supports Elastic Clusters (Citus-based horizontal sharding) and Database Agents in limited preview (VS Code; approval required) |
+| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | Managed | Managed open-source engines. PostgreSQL supports Elastic Clusters (Citus-based horizontal sharding), percentage-based storage autogrow for Premium SSD v2 (GA, Dec 2026), PITR backup immutability (Preview, Nov 2026; cannot be disabled once enabled, Elastic Clusters not supported), the PostgreSQL 19 AI extension stack (azure_ai, pg_diskann, Apache AGE, pgvector; Preview, Dec 2026, Flexible Server only), and Database Agents in limited preview (VS Code; approval required) |
 | Azure | Azure HorizonDB | **Native** | PostgreSQL compatible. Disaggregated compute and distributed storage. Built-in vector indexing (pgvector, DiskANN). GA (Nov 2026) |
 | Google Cloud | Cloud SQL | Managed | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL blue-green deployments GA (Nov 2026) |
 | Google Cloud | AlloyDB | **Native** | PostgreSQL compatible. In-house design. Built-in vector search. AlloyDB Omni (K8s Operator 1.9.0 GA) for on-premises/multicloud. PostgreSQL 18 compatible. AlloyDB Express (PostgreSQL 18, scale-to-zero and monthly free tier for the first 12 months) Preview (Nov 2026) |
@@ -61,7 +61,7 @@ Standard managed offerings (RDS, Cloud SQL) use the existing DB engine as-is, wi
 | **Capacity** | Initial disk size specified; auto-scaling available for some products | Auto-scaling |
 
 :::note
-According to the October 2026 announcement, RDS for Oracle and SQL Server can also auto-scale additional storage volumes when a maximum limit is configured. See the [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/).
+According to the October 2026 announcement, RDS for Oracle and SQL Server can also auto-scale additional storage volumes when a maximum limit is configured ([AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)), and as of December 2026, DB instances using additional storage volumes also support cross-Region automated backups (GA).
 :::
 
 ### Globally distributed DB

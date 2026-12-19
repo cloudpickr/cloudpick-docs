@@ -41,7 +41,7 @@ On-premises AI/ML requires purchasing GPU servers, installing frameworks, and bu
 | Type | Input → Output | Representative Services | Use Cases |
 | --- | --- | --- | --- |
 | **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.5, Gemini 4 class | Chatbots, summarization, code generation |
-| **Image Generation** | Text → Image | GPT Image family, MAI-Image, Gemini image models (Nano Banana family) | Marketing, design |
+| **Image Generation** | Text → Image | GPT Image family, MAI-Image, Gemini image models (Nano Banana 3 GA, etc.) | Marketing, design |
 | **Speech (TTS/STT)** | Text ↔ Speech | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | Transcription, IVR, accessibility, voice agents |
 | **Video Generation** | Text → Video | Nova Reel (EOL 2026-09-30), Veo 3.1, Gemini Omni 1.2 Flash | Ads, short-form content |
 | **Video Understanding** | Video → Text | Bedrock (TwelveLabs Pegasus), Gemini platform (Gemini), Azure Content Understanding, OCI Generative AI (Video Understanding) | Video search, scene analysis, captioning/summarization |
@@ -64,7 +64,7 @@ Most of the types above **generate** content, but since September 2026 a class o
 
 Strands Decider 2B removes the generation head from a Qwen3.5-2B decoder and adds a pointer head (~1M parameters) that selects one of the enumerated options; latency varies widely by task and hardware per the vendor's own measurements (e.g., ~115ms overall median on an RTX 3090).
 
-The models above share a similar input/output contract but differ in **deployment form** (hosted vs. open-weight) and **runtime** (managed API vs. local CPU/GPU). The selection axes are "where will it run (data-residency constraints, edge or not)" and "required accuracy vs. latency."
+The models above share a similar input/output contract but differ in **deployment form** (hosted vs. open-weight) and **runtime** (managed API vs. local CPU/GPU). The selection axes are "where will it run (data-residency constraints, edge or not)" and "required accuracy vs. latency." Major cloud vendors are also entering this category: the Google Cloud Gemini platform offers the Decisions API and Gemini Decision 2, returning calibrated probability judgments over multimodal shared input with zero output tokens (Preview, Dec 2026; limited to global, us, and eu endpoints).
 
 :::note
 Decision models suit tasks where the decision space is clearly enumerated — classification, routing, policy adjudication. For free-form narration, summarization, or generation, a generative LLM is still the right fit; the two are complementary, not substitutes. Since Jev's September 2026 debut this category has grown quickly, including open-source reimplementations, so validate the supported question types, evaluation accuracy, and calibration quality against your own data before adoption. Many published benchmark figures are vendor self-measured, so don't take ranking or superiority claims at face value without independent verification.

@@ -41,7 +41,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | AWS | Aurora | **네이티브** | MySQL/PostgreSQL 호환. 자체 설계 분산 스토리지. Aurora PostgreSQL Limitless Database(자동 수평 샤딩, GA) 지원 |
 | AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07). 감사 로깅 GA (2026.11) |
 | Azure | Azure SQL Database / SQL Managed Instance | 관리형 | SQL Server 기반. Database Agents Preview (Fabric Database Hub, 수동 조치 필요) |
-| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | 관리형 | 오픈소스 엔진 관리형. PostgreSQL은 Elastic Clusters(Citus 기반 수평 샤딩) 및 Database Agents 제한 Preview (VS Code, 승인 필요) 지원 |
+| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | 관리형 | 오픈소스 엔진 관리형. PostgreSQL은 Elastic Clusters(Citus 기반 수평 샤딩), Premium SSD v2 스토리지 비율 단위 autogrow(GA, 2026.12), PITR 백업 불변성(Preview, 2026.11; 활성화 후 해제 불가·Elastic Clusters 미지원), PostgreSQL 19 AI 확장 스택(azure_ai·pg_diskann·Apache AGE·pgvector; Preview, 2026.12, Flexible Server 한정), Database Agents 제한 Preview (VS Code, 승인 필요) 지원 |
 | Azure | Azure HorizonDB | **네이티브** | PostgreSQL 호환. 컴퓨팅·스토리지 분리 분산 스토리지. 벡터 인덱싱(pgvector·DiskANN) 내장. GA (2026.11) |
 | Google Cloud | Cloud SQL | 관리형 | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL 블루-그린 배포 GA (2026.11) |
 | Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.9.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환. AlloyDB Express(PostgreSQL 18, scale-to-zero·첫 12개월 월 무료 티어) Preview (2026.11) |
@@ -61,7 +61,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | **용량** | 초기 크기 지정, 제품별 자동 확장 지원 | 자동 확장 |
 
 :::note
-2026년 10월 발표에 따르면 RDS for Oracle과 SQL Server는 추가 스토리지 볼륨에도 최대 한도를 설정해 자동 확장을 적용할 수 있습니다. [AWS 공식 발표](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)를 참고하세요.
+2026년 10월 발표에 따르면 RDS for Oracle과 SQL Server는 추가 스토리지 볼륨에도 최대 한도를 설정해 자동 확장을 적용할 수 있으며([AWS 공식 발표](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)), 2026년 12월부터는 추가 스토리지 볼륨을 사용하는 DB 인스턴스에서도 교차 리전 자동 백업(cross-Region automated backups)을 정식 지원합니다.
 :::
 
 ### 글로벌 분산 DB

@@ -25,11 +25,11 @@ description: "コンソール、CLI、SDK、Cloud Shellの役割とIaCとの関�
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
 | **コンソール現地言語** | 主要言語に対応 | 主要言語に対応 | コンソールで言語設定を確認 | 主要言語に対応 |
 | **モバイルアプリ** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
-| **特徴** | サービス別独立コンソール、リージョン選択必須 | 統合ダッシュボード、リソースグループ中心 | プロジェクト中心、検索機能が強力 | Compartment中心 |
+| **特徴** | サービス別独立コンソール、リージョンリソースはリージョン選択 | 統合ダッシュボード、リソースグループ中心 | プロジェクト中心、検索機能が強力 | Compartment中心 |
 
 ### コンソール使用時の注意点
 
-- **リージョン確認** — AWSとGoogle Cloudはコンソールでリージョンを明示的に選択する必要があります。誤ったリージョンでリソースを作成してしまうミスがよく発生します。
+- **リージョン確認** — AWSとGoogle Cloudのリージョンリソースは、コンソールで対象リージョンを確認する必要があります。誤ったリージョンでリソースを作成してしまうミスがよく発生します。
 - **本番環境の変更は控える** — コンソールでの手動変更は追跡が困難で再現できません。本番環境はCLIまたはIaCで管理することを推奨します。
 
 :::caution

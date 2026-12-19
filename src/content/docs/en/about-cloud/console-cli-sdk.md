@@ -25,11 +25,11 @@ Each vendor provides a console for managing cloud resources from a web browser.
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
 | **Console local-language support** | Major languages supported | Major languages supported | Check language settings in the console | Major languages supported |
 | **Mobile app** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
-| **Characteristics** | Separate console per service, region selection required | Unified dashboard, resource-group centric | Project-centric, strong search | Compartment-centric |
+| **Characteristics** | Separate console per service, region selection for regional resources | Unified dashboard, resource-group centric | Project-centric, strong search | Compartment-centric |
 
 ### Caveats When Using the Console
 
-- **Check the region** — In AWS and Google Cloud, you must explicitly select a region in the console. Creating resources in the wrong region is a common mistake.
+- **Check the region** — For regional resources in AWS and Google Cloud, confirm the target region in the console. Creating resources in the wrong region is a common mistake.
 - **Avoid manual production changes** — Manual changes made through the console are hard to trace and impossible to reproduce. It's recommended to manage production environments via CLI or IaC.
 
 :::caution

@@ -25,11 +25,11 @@ description: "콘솔, CLI, SDK, Cloud Shell의 역할과 IaC와의 관계를 벤
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
 | **콘솔 현지 언어** | 주요 언어 지원 | 주요 언어 지원 | 콘솔에서 언어 설정 확인 | 주요 언어 지원 |
 | **모바일 앱** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
-| **특징** | 서비스별 독립 콘솔, 리전 선택 필수 | 통합 대시보드, 리소스 그룹 중심 | 프로젝트 중심, 검색 강점 | Compartment 중심 |
+| **특징** | 서비스별 독립 콘솔, 리전 서비스는 리전 선택 | 통합 대시보드, 리소스 그룹 중심 | 프로젝트 중심, 검색 강점 | Compartment 중심 |
 
 ### 콘솔 사용 시 주의사항
 
-- **리전 확인** — AWS와 Google Cloud는 콘솔에서 리전을 명시적으로 선택해야 합니다. 잘못된 리전에서 리소스를 생성하는 실수가 흔합니다.
+- **리전 확인** — AWS와 Google Cloud의 리전 리소스는 콘솔에서 대상 리전을 확인해야 합니다. 잘못된 리전에서 리소스를 생성하는 실수가 흔합니다.
 - **프로덕션 변경 자제** — 콘솔에서의 수동 변경은 추적이 어렵고 재현이 불가능합니다. 프로덕션 환경은 CLI나 IaC로 관리하는 것을 권장합니다.
 
 :::caution

@@ -35,20 +35,20 @@ graph LR
 
 | 상황 | 조치 | 벤더별 방법 |
 | --- | --- | --- |
-| **API 키/자격 증명 유출** | 키 즉시 비활성화 + 활성 세션 무효화 | AWS: Access Key 비활성화 + 세션 취소, Azure: Entra ID 세션 취소, Google Cloud: Service Account 키 삭제 |
-| **역할/권한 탈취** | 해당 역할에 Deny 정책 추가 또는 세션 만료 강제 | AWS: SCP Deny, Azure: Conditional Access 차단, Google Cloud: Organization Policy |
-| **계정 전체 침해** | 계정/구독/프로젝트를 조직에서 격리 | AWS: SCP 전체 Deny, Azure: Subscription 비활성화, Google Cloud: Project 정지 |
+| **API 키·자격 증명 유출** | 키를 비활성화하고 이미 발급된 세션과 토큰을 별도로 회수 | AWS: Access Key 비활성화 및 관련 역할 세션 취소. Azure: Entra ID 사용자 세션 취소. Google Cloud: 유출된 서비스 계정 키를 비활성화하고, 이미 발급된 단기 자격 증명까지 회수해야 하면 서비스 계정 비활성화 |
+| **역할·권한 탈취** | 침해된 주체의 권한을 제한하고 이미 발급된 세션의 차단 여부 확인 | AWS: 역할 세션 취소와 함께 역할 신뢰 정책 수정 또는 SCP·권한 경계로 Deny를 유지(세션 취소는 취소 시점 이전 자격 증명만 차단). Azure: 사용자 접근 차단 및 세션 취소. Google Cloud: 침해된 주체에 부여한 IAM 역할 검토 및 회수 |
+| **계정 전체 침해** | 계정·구독·프로젝트 단위로 접근을 제한하고 증거 수집·복구 경로 확보 | 조직 관리 계정과 벤더 지원 채널을 통해 대응. 조치 전에 영향 범위와 복구 권한 확인 |
 
 ### 네트워크 기반 격리
 
 | 조치 | 방법 |
 | --- | --- |
-| **인스턴스 격리** | 방화벽 규칙을 "모든 인바운드/아웃바운드 차단"으로 교체 (삭제하면 안 됨 — 증거 보존) |
-| **서브넷 격리** | 서브넷 레벨 ACL로 해당 서브넷 트래픽 전면 차단 |
+| **인스턴스 격리** | 인바운드·아웃바운드를 제한하고 기존 연결이 차단됐는지 확인. Amazon EC2에서 보안 그룹만 교체하면 기존에 추적된 연결은 유지될 수 있음 |
+| **서브넷 격리** | 서브넷 경계를 통과하는 트래픽을 네트워크 ACL로 제한하고 실제 차단 범위 확인 |
 | **DNS 싱크홀** | 악성 도메인을 내부 DNS에서 싱크홀로 리다이렉트 |
 
 :::caution
-**격리 시 인스턴스를 종료(terminate)하지 마세요.** 메모리, 디스크, 네트워크 연결 정보가 사라집니다. 격리 후 스냅샷을 먼저 확보하세요.
+**격리 중에는 인스턴스 종료 전에 휘발성 증거를 수집하세요.** 메모리와 활성 연결 정보를 수집하고, 디스크는 별도로 스냅샷을 확보합니다. 수집 순서와 격리 범위는 사고의 확산 위험에 맞춰 결정하세요.
 :::
 
 ## 증거 보존
@@ -56,7 +56,7 @@ graph LR
 | 증거 유형 | 수집 방법 | 보존 위치 |
 | --- | --- | --- |
 | **디스크** | EBS/Managed Disk 스냅샷 | 포렌식 전용 계정의 암호화된 스토리지 |
-| **메모리** | SSM Run Command로 메모리 덤프 (LiME 등) | S3/Blob (암호화) |
+| **메모리** | 실행 중인 인스턴스에서 사전 검증한 도구로 메모리 수집 (예: AWS Systems Manager Run Command로 수집 도구 실행) | S3/Blob (암호화) |
 | **로그** | CloudTrail/Activity Log/Audit Log 보존 기간 연장 | 별도 로그 아카이브 계정 (변조 방지) |
 | **네트워크** | VPC Flow Logs, DNS 쿼리 로그 | 장기 보존 스토리지 |
 | **타임라인** | 이벤트 시간순 정리 | 사고 대응 문서 |
@@ -104,8 +104,8 @@ graph LR
 
 ### AWS
 
-- [AWS Security Incident Response Guide](https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.html)
-- [AWS Security Incident Response Service](https://aws.amazon.com/security-incident-response/) — 자동 탐지·분류, AI 기반 조사, 격리 기능, 24/7 Security Incident Response 엔지니어 접근을 결합한 관리형 서비스
+- [AWS Security Incident Response 사용자 가이드](https://docs.aws.amazon.com/security-ir/latest/userguide/)
+- [AWS Security Incident Response 서비스](https://aws.amazon.com/security-incident-response/) — 보안 탐지 결과 자동 모니터링·분류, AI 기반 조사, 격리 지원, 24시간 대응 엔지니어 지원을 제공하는 관리형 서비스
 
 ### Azure
 

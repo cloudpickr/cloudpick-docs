@@ -35,20 +35,20 @@ graph LR
 
 | Situation | Action | Vendor-specific method |
 | --- | --- | --- |
-| **API key/credential leak** | Immediately disable the key + invalidate active sessions | AWS: disable Access Key + revoke sessions, Azure: revoke Entra ID session, Google Cloud: delete Service Account key |
-| **Role/permission hijack** | Add a Deny policy to the role or force session expiration | AWS: SCP Deny, Azure: Conditional Access block, Google Cloud: Organization Policy |
-| **Full account compromise** | Isolate the account/subscription/project from the organization | AWS: full SCP Deny, Azure: disable subscription, Google Cloud: suspend project |
+| **Leaked API keys or credentials** | Disable the key and separately revoke sessions and tokens already issued | AWS: disable the access key and revoke affected role sessions. Azure: revoke Microsoft Entra ID user sessions. Google Cloud: disable the compromised service account key. If existing short-lived credentials must also be revoked, disable the service account |
+| **Compromised roles or permissions** | Restrict the compromised principal’s permissions and verify that issued sessions are blocked | AWS: revoke role sessions and keep a persistent Deny by updating the role trust policy or using an SCP or permissions boundary (session revocation blocks only credentials issued before the cutoff). Azure: block user access and revoke sessions. Google Cloud: review and revoke IAM roles granted to the compromised principal |
+| **Entire account compromised** | Restrict access at the account, subscription, or project level and preserve evidence collection and recovery access | Coordinate through the organization’s management account and vendor support. Verify the impact and recovery permissions before applying restrictions |
 
 ### Network-Based Isolation
 
 | Action | Method |
 | --- | --- |
-| **Instance isolation** | Replace firewall rules with "block all inbound/outbound" (don't delete them — preserve evidence) |
-| **Subnet isolation** | Block all traffic in the subnet with a subnet-level ACL |
+| **Instance isolation** | Restrict inbound and outbound traffic and verify existing connections are blocked. Replacing an Amazon EC2 security group alone can leave existing tracked connections open |
+| **Subnet isolation** | Restrict traffic crossing the subnet boundary with network ACLs and verify what was blocked |
 | **DNS sinkhole** | Redirect malicious domains to a sinkhole in internal DNS |
 
 :::caution
-**Do not terminate an instance during isolation.** Memory, disk, and network connection information will be lost. Take a snapshot first, then isolate.
+**Collect volatile evidence before terminating an instance.** Capture memory and active connection information, and take separate disk snapshots. Choose the collection order and isolation scope based on the risk of the incident spreading.
 :::
 
 ## Evidence Preservation
@@ -56,7 +56,7 @@ graph LR
 | Evidence type | Collection method | Storage location |
 | --- | --- | --- |
 | **Disk** | EBS/Managed Disk snapshot | Encrypted storage in a dedicated forensics account |
-| **Memory** | Memory dump via SSM Run Command (e.g., LiME) | S3/Blob (encrypted) |
+| **Memory** | Collect from the running instance using a tested tool (for example, launch the collector with AWS Systems Manager Run Command) | S3/Blob (encrypted) |
 | **Logs** | Extend CloudTrail/Activity Log/Audit Log retention | Separate log archive account (tamper-resistant) |
 | **Network** | VPC Flow Logs, DNS query logs | Long-term retention storage |
 | **Timeline** | Chronological reconstruction of events | Incident response documentation |
@@ -104,8 +104,8 @@ Things to prepare **before** an incident occurs:
 
 ### AWS
 
-- [AWS Security Incident Response Guide](https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.html)
-- [AWS Security Incident Response Service](https://aws.amazon.com/security-incident-response/) — A managed service combining automated detection and triage, AI-powered investigation, containment capabilities, and 24/7 access to Security Incident Response engineers
+- [AWS Security Incident Response User Guide](https://docs.aws.amazon.com/security-ir/latest/userguide/)
+- [AWS Security Incident Response service](https://aws.amazon.com/security-incident-response/) — a managed service for automated monitoring and triage of findings, AI-powered investigation, containment support, and 24/7 access to response engineers
 
 ### Azure
 

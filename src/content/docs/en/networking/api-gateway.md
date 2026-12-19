@@ -29,7 +29,7 @@ An API gateway can validate JWTs through a policy or integrate with an external 
 | AWS | Cognito | User pools + social login. Native integration with API Gateway |
 | AWS | Lambda Authorizer | Implement custom authentication logic in Lambda |
 | Azure | Entra ID (formerly Azure AD) | OAuth 2.0 / OpenID Connect |
-| Azure | APIM Policy (validate-jwt) | Configure JWT token validation as a policy |
+| Azure | APIM policies (`validate-azure-ad-token`, `validate-jwt`) | Use the dedicated policy for Microsoft Entra tokens and the generic policy for JWTs from other identity providers |
 | Google Cloud | Firebase Auth / Identity Platform | Social login, multi-factor authentication |
 | Google Cloud | Service Account + IAM | Service-to-service authentication |
 | OCI | OCI IAM / Identity Domains | OAuth 2.0, JWT validation |
@@ -41,19 +41,19 @@ An API gateway can validate JWTs through a policy or integrate with an external 
 | **Usage plans/quotas** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **Request validation** | Request Validator (model schema) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
 | **Custom domain** | Custom Domain + ACM certificate | Custom Domain + certificate | Apigee environment group hostname + TLS | Custom Domain + TLS certificate |
-| **WebSocket** | WebSocket API | WebSocket passthrough | Apigee WebSocket passthrough | — |
+| **WebSocket** | WebSocket API | WebSocket passthrough (except Consumption) | Apigee WebSocket passthrough | — |
 | **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL policy | — |
 
 ## Product Comparison
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | API Gateway (REST/HTTP/WebSocket) | Native integration with Lambda. Ideal for serverless API composition |
-| AWS | AppSync | GraphQL and Pub/Sub APIs. Supports real-time subscriptions |
+| AWS | API Gateway (REST/HTTP/WebSocket) | Lambda integration. REST API proxy integrations support response streaming |
+| AWS | AppSync | AppSync GraphQL and AppSync Events (Pub/Sub). Supports real-time subscriptions |
 | AWS | Amazon Bedrock Gateway | Gated preview for select customers. Controls model access and spending limits. |
-| Azure | API Management (APIM) | Built-in developer portal. Unifies multicloud/hybrid APIs. The separate Azure AI Gateway service (GA) governs AI models and MCP tools. |
-| Google Cloud | Apigee | Enterprise API management platform. Analytics/monetization features |
-| Google Cloud | API Gateway | Lightweight. Good fit for Cloud Functions/Cloud Run integration |
+| Azure | API Management (APIM) | Developer portal. Self-hosted gateway in classic Developer and Premium. Separate Azure AI Gateway (GA) governs AI models and MCP tools |
+| Google Cloud | Apigee | Analytics and monetization. LLM API proxies in Apigee X (GA) |
+| Google Cloud | API Gateway | Integrates with Cloud Run services and functions. Model routing in public preview (for pre-deployed Model Garden models) |
 | OCI | OCI API Gateway | OCI Functions integration. Supports authentication, rate limiting, request transformation |
 
 ## Key Differences
@@ -72,9 +72,9 @@ The resource type cannot be changed in place. Create a new resource and update t
 
 When authenticating with a key at the new gateway runtime URL, use the `Authorization: Bearer` header. When authenticating with a key on the earlier resource, use the `api-key` header. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — An API management platform with usage analytics, monetization, and partner management. Natural-language API specification generation with Gemini Code Assist is generally available. Agent registration in API Hub is in preview. API Hub also supports agent assessment and Git-based synchronization.
+**Google Cloud Apigee** — An API management platform with usage analytics, monetization, and partner management. Natural-language API specification generation with Gemini Code Assist is generally available. Apigee X LLM API proxies (GA) apply security, quota, and analytics policies to model traffic. API Hub supports registration with A2A agent cards in public preview. API Hub also supports agent assessment and Git-based synchronization.
 
-**OCI API Gateway** — Natively integrates with OCI Functions, and a single service lets you configure authentication (JWT validation), rate limiting, and request transformation as policies.
+**OCI API Gateway** — Integrates natively with OCI Functions and supports policies for authentication (JWT validation), rate limiting, and request transformation. The OAuth 2.0 login backend handles the identity provider's OpenID Connect callback.
 
 ## API Deployment Stages and Version Management
 
@@ -107,7 +107,7 @@ Amazon API Gateway REST API canaries send a share of traffic to a new API deploy
 
 Teams that defined API specs with Swagger on-premises can maintain the same workflow in the cloud.
 
-- **Import**: Automatically generate the API Gateway from an OpenAPI spec (supported by AWS, Azure APIM, and Apigee)
+- **Import**: Configure APIs from OpenAPI specs in AWS API Gateway, Azure APIM, and Apigee. Google Cloud API Gateway supports OpenAPI 2.0, 3.0.x, and 3.1.x. OCI API Gateway uses an OpenAPI 2.0 or 3.0 spec to populate parts of the deployment specification.
 - **Export**: Extract the OpenAPI spec from the API Gateway for documentation
 - **IaC integration**: Define the OpenAPI spec inline in CloudFormation/Terraform to manage the API configuration as code
 - **Developer portal**: Azure APIM and Apigee automatically generate interactive API documentation from the OpenAPI spec
@@ -118,7 +118,7 @@ Teams that defined API specs with Swagger on-premises can maintain the same work
 | --- | --- | --- |
 | Postman | Manual API testing, collection management, environment variables | Manage per-stage URLs as environments, auto-refresh auth tokens |
 | Swagger UI | Interactive documentation based on the OpenAPI spec | Auto-generated from the spec exported by API Gateway |
-| Vendor console testing | AWS console Test tab, APIM Test tab | Quick validation before deployment |
+| Vendor console testing | AWS REST API console Test tab, APIM Test tab | Send a request from the console and inspect the response |
 | curl / httpie | Fast CLI-based testing | Smoke testing in a CI/CD pipeline |
 
 Use Postman environment variables to switch dev/staging/prod URLs and manage API authentication settings such as OAuth tokens or IAM SigV4 signatures.

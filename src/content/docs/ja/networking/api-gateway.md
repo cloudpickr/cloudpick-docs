@@ -29,7 +29,7 @@ API Gateway はポリシーで JWT を検証したり、外部の ID プロバ�
 | AWS | Cognito | ユーザープール + ソーシャルログイン。API Gatewayとネイティブ連携 |
 | AWS | Lambda Authorizer | カスタム認証ロジックをLambdaで実装 |
 | Azure | Entra ID(旧Azure AD) | OAuth 2.0 / OpenID Connect |
-| Azure | APIM Policy (validate-jwt) | JWTトークン検証をポリシーとして設定 |
+| Azure | APIM ポリシー（`validate-azure-ad-token`、`validate-jwt`） | Microsoft Entra トークンは専用ポリシー、他の ID プロバイダーが発行した JWT は汎用ポリシーで検証 |
 | Google Cloud | Firebase Auth / Identity Platform | ソーシャルログイン、多要素認証 |
 | Google Cloud | Service Account + IAM | サービス間認証 |
 | OCI | OCI IAM / Identity Domains | OAuth 2.0、JWT検証 |
@@ -41,19 +41,19 @@ API Gateway はポリシーで JWT を検証したり、外部の ID プロバ�
 | **使用量プラン／クォータ** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **リクエスト検証** | Request Validator(モデルスキーマ) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
 | **カスタムドメイン** | Custom Domain + ACM 証明書 | Custom Domain + 証明書 | Apigee 環境グループのホスト名 + TLS | Custom Domain + TLS 証明書 |
-| **WebSocket** | WebSocket API | WebSocket パススルー | Apigee WebSocket パススルー | — |
+| **WebSocket** | WebSocket API | WebSocket パススルー（Consumption を除く） | Apigee WebSocket パススルー | — |
 | **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL ポリシー | — |
 
 ## 製品比較
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | API Gateway (REST/HTTP/WebSocket) | Lambdaとネイティブ統合。サーバーレスAPI構成に最適 |
-| AWS | AppSync | GraphQL と Pub/Sub API。リアルタイムサブスクリプションをサポート |
+| AWS | API Gateway (REST/HTTP/WebSocket) | Lambda 連携。REST API のプロキシ統合はレスポンスストリーミングに対応 |
+| AWS | AppSync | AppSync GraphQL と AppSync Events（Pub/Sub）。リアルタイムサブスクリプションに対応 |
 | AWS | Amazon Bedrock Gateway | 一部の顧客を対象とした gated preview。モデルへのアクセスと支出上限を管理します。 |
-| Azure | API Management (APIM) | 開発者ポータル内蔵。マルチクラウド/ハイブリッドAPI統合。 別サービスの Azure AI Gateway（GA）はAIモデルとMCPツールを管理します。 |
-| Google Cloud | Apigee | エンタープライズAPI管理プラットフォーム。分析/収益化機能 |
-| Google Cloud | API Gateway | 軽量。Cloud Functions/Cloud Run連携に適合 |
+| Azure | API Management (APIM) | 開発者ポータル。クラシックの Developer と Premium ではセルフホステッドゲートウェイを提供。独立した Azure AI Gateway（GA）は AI モデルと MCP ツールを管理 |
+| Google Cloud | Apigee | 分析・収益化。Apigee X の LLM API プロキシ（GA） |
+| Google Cloud | API Gateway | Cloud Run のサービス・関数と連携。モデルルーティングはパブリックプレビュー（デプロイ済みの Model Garden モデルが対象） |
 | OCI | OCI API Gateway | OCI Functions連携。認証、レート制限、リクエスト変換に対応 |
 
 ## 主な違い
@@ -72,9 +72,9 @@ Microsoftは2026年10月14日からAI Gatewayをリソースタイプ `Microsoft
 
 新しいゲートウェイのランタイム URL にキーで接続する場合は、`Authorization: Bearer` ヘッダーを使用します。旧リソースにキーで接続する場合は、`api-key` ヘッダーを使用します。他のAPIM SKUには影響しません。 [Azure AI Gateway 移行ガイド](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 使用量分析、収益化、パートナー管理を備えた API 管理プラットフォームです。Gemini Code Assist による自然言語での API 仕様生成は GA です。API Hub のエージェント登録はプレビューです。エージェント評価と Git ベースの同期にも対応します。
+**Google Cloud Apigee** — 使用量分析、収益化、パートナー管理を備えた API 管理プラットフォームです。Gemini Code Assist による自然言語での API 仕様生成は GA です。Apigee X の LLM API プロキシ（GA）はモデルのトラフィックにセキュリティ・割り当て・分析ポリシーを適用します。API Hub は A2A エージェントカードによる登録をパブリックプレビューでサポートします。エージェント評価と Git ベースの同期にも対応します。
 
-**OCI API Gateway** — OCI Functionsとネイティブ連携し、単一サービスで認証(JWT検証)、レート制限、リクエスト変換をポリシーベースで設定できます。
+**OCI API Gateway** — OCI Functions とネイティブ連携し、認証（JWT 検証）、レート制限、リクエスト変換をポリシーで設定できます。OAuth 2.0 ログインバックエンドは ID プロバイダーからの OpenID Connect コールバックを処理します。
 
 ## APIデプロイ段階とバージョン管理
 
@@ -107,7 +107,7 @@ Amazon API Gateway の REST API カナリアは、新しい API デプロイに�
 
 オンプレミスでSwaggerによりAPIスペックを定義していたチームは、クラウドでも同じワークフローを維持できます。
 
-- **Import**: OpenAPIスペックからAPI Gatewayを自動生成(AWS、Azure APIM、Apigeeすべて対応)
+- **Import**: AWS API Gateway、Azure APIM、Apigee では OpenAPI 仕様から API を構成できます。Google Cloud API Gateway は OpenAPI 2.0、3.0.x、3.1.x に対応します。OCI API Gateway は OpenAPI 2.0 または 3.0 の仕様を使ってデプロイメント仕様の一部を設定します。
 - **Export**: API GatewayからOpenAPIスペックを抽出してドキュメント化
 - **IaC連携**: CloudFormation/TerraformでOpenAPIスペックをインラインで定義し、API構成をコードとして管理
 - **開発者ポータル**: Azure APIM、ApigeeはOpenAPIスペックベースでインタラクティブなAPIドキュメントを自動生成
@@ -118,7 +118,7 @@ Amazon API Gateway の REST API カナリアは、新しい API デプロイに�
 | --- | --- | --- |
 | Postman | API手動テスト、コレクション管理、環境変数 | Stage別URLを環境として管理、認証トークンの自動更新 |
 | Swagger UI | OpenAPIスペックベースのインタラクティブドキュメント | API Gatewayからexportしたスペックで自動生成 |
-| ベンダーコンソールテスト | AWSコンソールTestタブ、APIM Testタブ | デプロイ前の迅速な検証 |
+| ベンダーコンソールテスト | AWS REST API コンソールの Test タブ、APIM の Test タブ | コンソールからリクエストを送信してレスポンスを確認 |
 | curl / httpie | CLIベースの迅速なテスト | CI/CDパイプラインでのスモークテスト |
 
 Postman の環境変数で dev/staging/prod の URL を切り替え、OAuth トークンや IAM SigV4 署名など API ごとの認証設定を管理できます。

@@ -7,7 +7,7 @@ description: "A structured reading guide to the security section, organizing the
 
 ## Security Starts with "What to Protect"
 
-The first step in cloud security is not setting up a firewall. You should approach it in the order **asset identification → threat modeling → protection priority**.
+Identify assets, classify data, model threats, and prioritize protections.
 
 1. **Asset identification** — if you don't know what to protect, you don't know what to block.
 2. **Data classification** — grade data as Public / Internal / Confidential / Restricted, and determine the level of protection appropriate for each grade.
@@ -16,14 +16,14 @@ The first step in cloud security is not setting up a firewall. You should approa
 
 ## A Shift in Cloud Security Perspective
 
-On-premises and cloud environments take different approaches to security.
+These security practices apply in both on-premises and cloud environments.
 
-| On-premises (traditional) | Cloud (modern) |
+| Starting point | Complementary practice |
 | --- | --- |
-| Perimeter defense (blocking with firewalls) | Zero trust (verify every request) |
-| Prevention-focused | Detection + automated response after the fact (audit logs, anomaly detection) |
-| Manual audits (quarterly) | Continuous auditing (real-time compliance) |
-| Static policy | Policy as code (OPA, SCP, Azure Policy) |
+| Perimeter defense (restrict traffic with firewalls) | Zero trust (verify access to resources) |
+| Preventive controls | Automated response informed by audit logs and anomaly detection |
+| Periodic manual audits | Continuous assessment of configuration and policy compliance |
+| Documented policies | Policy as code (OPA, AWS SCPs, Azure Policy) |
 | Change control boards | Guardrails + automated blocking (preventive controls) |
 
 :::note
@@ -50,27 +50,27 @@ Don't try to apply everything at once. Build maturity in stages.
 
 | Stage | Focus | Examples |
 | --- | --- | --- |
-| 1. Foundations | Least-privilege IAM, MFA, basic encryption | Locking the root account, enabling default encryption |
-| 2. Visibility | Logging, auditing, asset inventory | Enabling CloudTrail, Config, Security Hub |
+| 1. Foundations | Least-privilege IAM, MFA, basic encryption | Protect the root account and verify default encryption settings |
+| 2. Visibility | Logging, auditing, asset inventory | Configure AWS CloudTrail collection and enable AWS Config and AWS Security Hub CSPM |
 | 3. Automation | Policy as code, automated detection/blocking | SCP, GuardDuty, automated isolation |
 | 4. Continuous | Red teaming, security chaos engineering, threat intelligence | Penetration testing, regular threat modeling |
 
 ## Common Mistakes
 
-- **Adopting security tools before identifying assets** — turning on GuardDuty/Defender without knowing what to protect just piles up alerts without any way to prioritize them
+- **Adopting security tools before identifying assets** — define protected assets and their criticality to prioritize alerts from tools such as Amazon GuardDuty and Microsoft Defender for Cloud.
 - **Trying to apply everything at once** — ignoring the maturity stages and attempting to adopt zero trust all at once, ending up with nothing fully completed
-- **Operating without audit logs enabled** — failing to turn on CloudTrail/Activity Log makes it impossible to trace the cause when an incident occurs
+- **Relying on default audit logs** — AWS CloudTrail Event history and Azure Activity Log are available by default. Define the event types and retention your investigations need, then configure additional collection and export as needed.
 
 ## Checklist
 
 - [ ] Have you identified the assets to protect and completed data classification (public/internal/confidential/restricted)?
-- [ ] Have you enabled audit logs (CloudTrail, Activity Log, Audit Log) across all accounts?
+- [ ] Have you verified collection and retention of required audit events (CloudTrail, Azure Activity Log, Cloud Audit Logs) across all accounts?
 - [ ] Have you completed security maturity stage 1 (least-privilege IAM, MFA, basic encryption) first?
 
 ## References
 
 - [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
-- [AWS Security Best Practices](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html)
+- [AWS Well-Architected Security Pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html)
 - [Azure Security Documentation](https://learn.microsoft.com/azure/security/)
 - [Google Cloud Security Best Practices](https://cloud.google.com/security/best-practices)
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)

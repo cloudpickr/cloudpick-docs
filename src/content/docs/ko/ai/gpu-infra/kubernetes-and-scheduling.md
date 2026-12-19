@@ -24,7 +24,7 @@ GPU는 비싸고 귀합니다. 그래서 보통 한 팀이 독차지하지 않�
 쿠버네티스는 기본적으로 GPU를 인식하지 못하므로, 벤더 device plugin과 드라이버·오퍼레이터를 설치해 GPU를 스케줄링 가능한 리소스로 노출합니다.
 
 - **GPU 노드풀** — 범용 노드와 분리된 GPU 전용 노드풀을 구성합니다. ([노드 풀 구성](../../../compute/containers/#노드-풀-구성) 참고)
-- **device plugin / 오퍼레이터** — [NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)가 드라이버·device plugin·DCGM을 일괄 배포하는 사실상 표준입니다.
+- **device plugin / DRA / 오퍼레이터** — [NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)가 드라이버·device plugin·DCGM을 일괄 배포하는 사실상 표준입니다. Kubernetes v1.35에서 정식(Stable)화된 [DRA(Dynamic Resource Allocation)](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)를 통해 유연한 GPU 할당·공유로 전환하는 추세입니다.
 - **taint/toleration** — GPU 노드에 taint를 걸어 비 GPU 워크로드가 값비싼 GPU 노드를 점유하지 못하게 합니다.
 
 ## GPU 공유 — MIG와 time-slicing
@@ -34,7 +34,7 @@ GPU는 비싸고 귀합니다. 그래서 보통 한 팀이 독차지하지 않�
 | 방식 | 격리 수준 | 적합 워크로드 | 한계 |
 | --- | --- | --- | --- |
 | **MIG (Multi-Instance GPU)** | 하드웨어 파티션 (메모리·연산 격리) | 예측 가능한 다중 테넌트 추론 | 지원 GPU·프로파일 제약, 동적 변경 부담 |
-| **MPS (Multi-Process Service)** | 프로세스 공간 공유 (부분 격리) | 협조적 다중 프로세스, 소규모 추론 | 메모리 격리 미보장, 장애 전파 가능 |
+| **MPS (Multi-Process Service)** | 프로세스 공간 공유 (부분 격리) | 협조적 다중 프로세스, 소규모 추론 | 하드웨어 격리 미보장, 장애 전파 가능 |
 | **Time-slicing** | 시간 분할 (격리 없음) | 개발·실험, 버스티 워크로드 | 성능 간섭·OOM 위험, 공정성 미보장 |
 
 MIG는 하드웨어 격리로 가장 강하고, time-slicing은 격리가 없으며, MPS는 그 중간에서 여러 프로세스가 하나의 GPU 컨텍스트를 공유합니다. 세 방식 모두 NVIDIA GPU의 공통 기능이며 특정 벤더 전용이 아닙니다.
@@ -62,7 +62,7 @@ Time-slicing은 메모리·연산을 격리하지 않으므로 한 작업의 OOM
 | [Volcano](https://volcano.sh/) | 배치 스케줄러, gang scheduling·큐·선점 통합, HPC/AI 지향 |
 
 :::note
-Kueue와 Volcano는 모두 벤더 중립 오픈소스이며 어느 클라우드의 쿠버네티스에서도 동작합니다. 매니지드 학습 플랫폼(SageMaker HyperPod, Vertex AI 등)은 유사한 큐잉·gang scheduling을 내장 제공하므로, 직접 구성 대신 활용할 수 있습니다.
+Kueue와 Volcano는 모두 벤더 중립 오픈소스이며 어느 클라우드의 쿠버네티스에서도 동작합니다. 매니지드 플랫폼(SageMaker HyperPod 태스크 거버넌스, GKE Dynamic Workload Scheduler+Kueue 연동 등)은 유사한 큐잉·gang scheduling을 내장 또는 통합 제공하므로, 직접 구성 대신 활용할 수 있습니다.
 :::
 
 :::note
@@ -73,9 +73,9 @@ Kueue와 Volcano는 모두 벤더 중립 오픈소스이며 어느 클라우드�
 
 | 항목 | AWS (EKS) | Azure (AKS) | Google Cloud (GKE) | OCI (OKE) |
 | --- | --- | --- | --- | --- |
-| **GPU 노드풀** | 관리형 노드 그룹 | GPU 노드 풀 | GPU 노드 풀 | GPU 노드 풀 |
-| **드라이버 설치** | GPU Operator / EKS 최적화 AMI | GPU Operator / AKS GPU 이미지 | GPU Operator / GKE 드라이버 자동 설치 | GPU Operator / OKE 이미지 |
-| **GPU 공유** | MIG, MPS, time-slicing | MIG, MPS, time-slicing | MIG, MPS, time-slicing | MIG, MPS, time-slicing |
+| **GPU 노드풀** | 관리형 노드 그룹, EKS Auto Mode / Karpenter | GPU 노드 풀 | GPU 노드 풀 (Standard), Autopilot GPU Pod | GPU 노드 풀 |
+| **드라이버 설치** | GPU Operator / EKS 최적화 AMI / EKS Auto Mode(DRA 내장) | AKS 관리형 GPU 노드 풀(권장) / GPU Operator | GPU Operator / GKE 드라이버 자동 설치 | GPU Operator 애드온 / OKE GPU 이미지 |
+| **GPU 공유** | MIG, MPS, time-slicing | MIG, MPS, time-slicing | MIG, MPS, time-sharing | MIG, MPS, time-slicing |
 
 :::note
 GPU 공유·gang scheduling·오퍼레이터는 대부분 오픈소스 계층에서 동작하므로 벤더 간 개념이 유사합니다. 다만 노드풀 프로비저닝 API, 드라이버 자동 설치 방식, 지원 GPU 세대는 벤더마다 다르므로 각 벤더 공식 문서로 확인하세요.
@@ -122,7 +122,7 @@ GPU 클러스터는 CPU 중심 관측성만으로는 병목을 진단할 수 없
 
 ### 벤더별
 
-- [AWS — EKS GPU 워크로드](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
-- [Azure — AKS GPU 노드 풀](https://learn.microsoft.com/azure/aks/gpu-cluster)
-- [Google Cloud — GKE GPU](https://cloud.google.com/kubernetes-engine/docs/how-to/gpus)
+- [AWS — EKS NVIDIA GPU 관리](https://docs.aws.amazon.com/eks/latest/userguide/device-management-nvidia.html)
+- [Azure — AKS GPU 노드 풀](https://learn.microsoft.com/azure/aks/use-nvidia-gpu)
+- [Google Cloud — GKE GPU](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus)
 - [OCI — OKE GPU 노드](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengrunninggpunodes.htm)

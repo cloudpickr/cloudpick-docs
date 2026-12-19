@@ -43,14 +43,14 @@ Beyond integrated services, individual services offer options such as snapshots,
 
 ## Backup Frequency and Cost
 
-Shorter backup intervals reduce data loss but increase storage cost. Choose the appropriate interval per workload.
+Set backup intervals based on the recovery point objective and the amount of changed data. Check cost drivers such as storage, transfers, and restore requests.
 
-| Strategy | Frequency | Cost | Suitable Workload |
+| Strategy | Frequency | Main cost drivers | Example workloads |
 | --- | --- | --- | --- |
-| Daily snapshot | 24 hours | Low | Dev/test environments |
-| Hourly snapshot | 1 hour | Medium | General business systems |
-| Real-time replication (synchronous) | Continuous | High | Mission-critical, e.g. finance, payments |
-| Archive backup | Weekly/monthly | Very low | Long-term retention for compliance |
+| Daily snapshot | 24 hours | Stored data and retention | Dev/test environments |
+| Hourly snapshot | 1 hour | Stored changed blocks and retention | General business systems |
+| Synchronous replication (supplements backup) | Continuous | Replica infrastructure and transfers | Systems that require a low RPO |
+| Archive backup | Set by retention policy | Long-term storage and retrieval | Data kept for long-term retention |
 
 :::note
 Backup frequency is derived from the Recovery Point Objective (RPO). For details on aligning RPO/RTO with business needs, see [Disaster Recovery](../../governance/dr/).
@@ -65,26 +65,26 @@ Choose a backup method based on the trade-off between data volume and restore ti
 | **Full Backup** | Copies all data every time | Complete restore from a single backup | Requires significant storage space and time |
 | **Incremental Backup** | Stores only changes since the last backup | Saves storage space/time | Restore requires the full backup plus all incrementals |
 | **Differential Backup** | Stores changes since the last full backup | Restore requires only the full backup plus the most recent differential | Uses more space than incremental |
-| **Snapshot** | Stores disk state at a point in time incrementally | Fast creation/restore, block-level increments | Some vendors store only within the same region |
+| **Snapshot** | Records disk state at a point in time | Can store changes at block level | Storage location and restore options vary by service |
 
-Cloud environments mostly use **snapshot-based incremental backup**. The first backup is a full copy, but subsequent backups store only the changed blocks, making it efficient.
+For example, the first EBS snapshot stores the blocks written to the volume. Later snapshots store changed blocks incrementally. EBS manages the blocks needed to restore the point-in-time volume from each snapshot.
 
 :::note
-**Snapshot ≠ backup.** If a snapshot exists only in the same account/region, recovery becomes impossible in the event of account compromise or a regional outage. Apply the 3-2-1 rule and keep at least one copy in a separate account or a different region.
+Keeping snapshots only in the same account and region can make the recovery copy inaccessible during an account compromise or regional outage. Separate administrative permissions and a copy in another region address different risks.
 :::
 
 ## The 3-2-1 Backup Rule
 
-An industry-standard backup principle.
+This backup rule spreads recovery copies across media and locations.
 
 - **3** copies: the original plus 2 backups
 - **2** types of media: different storage media or services
-- **1** copy offsite: kept in a different region or a different account/subscription
+- **1** copy offsite: keep it in a location geographically separate from production, such as another region
 
-Example of implementing 3-2-1 in the cloud:
-- Original: an EBS volume in the production account
+Example of applying 3-2-1 to a cloud workload:
+- Original: a database on an EBS volume in the production account
 - Copy 1: an EBS snapshot in the same region
-- Copy 2: a snapshot in a different region or an isolated backup account (cross-region/cross-account replication)
+- Copy 2: a database export written to offline tape and kept at a separate facility
 
 ## Ransomware Preparedness
 

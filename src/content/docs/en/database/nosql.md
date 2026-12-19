@@ -34,7 +34,7 @@ Relational databases (SQL) structure data into tables, rows, and columns, and ar
 
 | DB | Type | Representative use case | Why this instead of an RDB |
 | --- | --- | --- | --- |
-| DynamoDB | Key-value/document | Sessions, shopping carts, game state, IoT | Unlimited scale, single-digit ms guarantee, flexible schema |
+| DynamoDB | Key-value/document | Sessions, shopping carts, game state, IoT | Virtually unlimited scale, single-digit ms performance, flexible schema |
 | MongoDB (Atlas/DocumentDB/Cosmos DB) | Document | Catalogs, CMS, user profiles | Schemaless, nested documents, fast development |
 | Cassandra / Bigtable | Wide-column | Time series, logs, recommendations | Large-scale writes, regional distribution |
 | Neptune / Cosmos DB Gremlin | Graph | Social, fraud detection, knowledge graphs | Relationship traversal is faster than joins |
@@ -44,8 +44,8 @@ Relational databases (SQL) structure data into tables, rows, and columns, and ar
 | Vendor | Service | Notes |
 | --- | --- | --- |
 | AWS | DocumentDB | MongoDB-compatible API, not fully MongoDB |
-| Azure | Cosmos DB for MongoDB | MongoDB API compatibility mode |
-| MongoDB Atlas | Atlas (AWS/Azure/Google Cloud) | Multi-cloud managed. Fully compatible. A vendor-neutral option |
+| Azure | Azure DocumentDB / Cosmos DB for MongoDB | Managed MongoDB-compatible (DocumentDB) and Cosmos DB compatibility API |
+| MongoDB Atlas | Atlas (AWS/Azure/Google Cloud) | Multi-cloud managed. Official MongoDB service. A vendor-neutral option |
 
 ## Product comparison
 
@@ -53,11 +53,11 @@ Relational databases (SQL) structure data into tables, rows, and columns, and ar
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | DynamoDB | Fully serverless. Millisecond latency. Automatic capacity scaling |
+| AWS | DynamoDB | Serverless (on-demand) and provisioned modes. Millisecond latency |
 | Azure | Cosmos DB | Multi-model (document, key-value, graph, wide-column). Global distribution |
-| Google Cloud | Firestore | Document DB. Optimized for mobile/web apps. Real-time sync |
+| Google Cloud | Firestore | Document DB. Real-time sync. Enterprise edition supports MongoDB-compatible API |
 | Google Cloud | Bigtable | Wide-column. Large-scale analytics/time series |
-| OCI | OCI NoSQL Database | Key-value + document + wide-column. Serverless capacity management |
+| OCI | OCI NoSQL Database | Key-value + document (JSON) + table. On-demand/provisioned capacity management |
 
 ### Search / log analytics engines
 
@@ -67,8 +67,8 @@ Search engines (the Elasticsearch/OpenSearch family) are an adjacent area to NoS
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | Neptune | |
-| Azure | Cosmos DB (Gremlin API) | |
+| AWS | Neptune | Supports Gremlin, openCypher, SPARQL; includes Neptune Analytics |
+| Azure | Cosmos DB (Gremlin API) | Apache TinkerPop Gremlin-compatible property graph |
 
 :::note
 For a detailed comparison of in-memory caches (Redis/Valkey), see [Cache and In-Memory](../../database/cache/).
@@ -76,13 +76,13 @@ For a detailed comparison of in-memory caches (Redis/Valkey), see [Cache and In-
 
 ## Key differences
 
-**AWS DynamoDB** — Fully serverless with no capacity management needed. Provides single-digit millisecond latency, and adding DAX (in-memory cache) enables microsecond-level responses.
+**AWS DynamoDB** — Serverless on-demand mode removes capacity management, with provisioned mode also available. Provides single-digit millisecond performance, and adding DAX (in-memory cache) enables microsecond-level responses for eventually consistent reads.
 
 **Azure Cosmos DB** — Supports document, key-value, graph, and wide-column all in one service. Global distribution (multi-region writes) is built in by default.
 
 **Google Cloud Firestore** — Real-time sync accessible directly from mobile/web clients is a strength. Bigtable specializes in large-scale analytics workloads.
 
-**OCI NoSQL Database** — Supports key-value, document, and wide-column in a single service, with serverless capacity management and predictable, low-latency performance.
+**OCI NoSQL Database** — Supports key-value, JSON document, and table models in a single service, with on-demand and provisioned capacity management and predictable, low-latency performance.
 
 :::note
 For consistency trade-offs and selection criteria for globally distributed DBs (DynamoDB Global Tables, Cosmos DB, Spanner, etc.), see [Managed RDB — Globally Distributed DB](../../database/managed-rdb/#globally-distributed-db).
@@ -105,7 +105,7 @@ flowchart TD
 | --- | --- |
 | Fully serverless key-value/document DB + millisecond latency | AWS DynamoDB |
 | Handle documents, key-value, and graph all in one DB | Azure Cosmos DB |
-| Global multi-region writes | Azure Cosmos DB |
+| Global multi-region writes | Azure Cosmos DB, AWS DynamoDB Global Tables |
 | Real-time sync for mobile/web apps | Google Cloud Firestore |
 | Large-scale time-series/IoT data writes | Google Cloud Bigtable |
 | Full-text search + log analytics | AWS OpenSearch / OCI Search |
@@ -153,12 +153,13 @@ For key design anti-patterns and general DB operations (connection pools, cachin
 
 ### AWS
 
-- [Amazon DynamoDB documentation](https://docs.aws.amazon.com/ko_kr/dynamodb/)
-- [Amazon Neptune documentation](https://docs.aws.amazon.com/ko_kr/neptune/)
+- [Amazon DynamoDB documentation](https://docs.aws.amazon.com/dynamodb/)
+- [Amazon Neptune documentation](https://docs.aws.amazon.com/neptune/)
 
 ### Azure
 
-- [Azure Cosmos DB documentation](https://learn.microsoft.com/ko-kr/azure/cosmos-db/)
+- [Azure Cosmos DB documentation](https://learn.microsoft.com/azure/cosmos-db/)
+- [Azure DocumentDB documentation](https://learn.microsoft.com/azure/documentdb/overview)
 
 ### Google Cloud
 

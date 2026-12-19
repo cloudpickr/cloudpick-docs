@@ -96,10 +96,10 @@ OCIは**Well-Architected Framework**を5つのPillarで構成し、アーキテ�
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **ツール名** | Well-Architected Tool | Well-Architected Review (Assessment) | Architecture Framework チェックリスト | Cloud Advisor |
-| **場所** | AWSコンソール内蔵 | Azure Advisor + 別途Assessment | ドキュメントベースのチェックリスト | OCIコンソール内蔵 |
+| **ツール名** | Well-Architected Tool | Well-Architected Review (Assessment) | Well-Architected Framework ガイド・エージェントスキル | Cloud Advisor |
+| **場所** | AWSコンソール内蔵 | Azure Advisor + Microsoft Learn Assessment | 公式ドキュメント・AIエージェントスキル | OCIコンソール内蔵 |
 | **自動分析** | 一部自動（Trusted Advisor連携） | Azure Advisorが自動推奨 | Recommenderが自動推奨 | Cloud Advisorが自動推奨 |
-| **レポート** | PDF/JSONエクスポート | Assessmentレポート | — | — |
+| **レポート** | PDFレポート（APIはJSON応答） | Assessmentレポート（CSVエクスポート） | — | — |
 | **費用** | 無料 | 無料 | 無料 | 無料 |
 
 ### AWS Well-Architected Tool
@@ -110,9 +110,9 @@ AWSコンソールに組み込まれたツールで、ワークロードを定�
 
 Azure Advisorが自動的にリソースを分析して推奨事項を提示し、別途のAssessmentツールを通じて体系的なレビューを行うことができます。
 
-### Google Cloud Architecture Framework
+### Google Cloud Well-Architected Framework
 
-ドキュメントベースのチェックリストとガイドを提供しており、RecommenderとActive Assistが自動的に最適化の推奨事項を提示します。
+公式ドキュメントベースのガイドとAIエージェント評価スキルを提供しており、RecommenderとActive Assistが自動的に最適化の推奨事項を提示します。
 
 ## Cloud Adoption Framework (CAF)
 
@@ -120,11 +120,11 @@ Well-Architected Frameworkが個々のワークロードの設計ベストプラ
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **名称** | AWS Cloud Adoption Framework | Azure Cloud Adoption Framework | Google Cloud Architecture Framework | OCI Landing Zone |
-| **構成** | 6つの観点（ビジネス、人材、ガバナンス、プラットフォーム、セキュリティ、運用） | 9段階の方法論（戦略、計画、準備、採用、ガバナンス、管理など） | Architecture Framework内に導入ガイドを含む | CIS BenchmarkベースのLanding Zone |
-| **特徴** | 観点（Perspective）別のステークホルダー中心 | 段階別の実行ガイド、Landing Zoneを含む | Architecture Frameworkと統合 | Terraformベースの自動デプロイ |
+| **名称** | AWS Cloud Adoption Framework | Azure Cloud Adoption Framework | Google Cloud Adoption Framework | OCI Landing Zone |
+| **構成** | 6つの観点（ビジネス、人材、ガバナンス、プラットフォーム、セキュリティ、運用） | 6つの基盤領域（戦略、計画、アーキテクチャ（準備）、ガバナンス、セキュリティ、管理）+ 共通シナリオ | 4つの主要領域（Lead、Learn、Scale、Secure） | CIS BenchmarkベースのLanding Zone |
+| **特徴** | 観点（Perspective）別のステークホルダー中心 | 段階別の実行ガイド、Landing Zoneとシナリオガイドを含む | 組織の準備度評価と成熟度モデルを提供 | Terraformベースの自動デプロイ |
 
-AWSとAzureは独立したCAFを提供しており、Google CloudはArchitecture Frameworkの中に導入ガイドを含む形になっています。AzureのCAFは特に詳細な段階別ガイドとLanding Zoneの構成方法を提供しているため、大規模組織のクラウド移行で多く参照されています。
+AWS、Azure、Google Cloudのいずれも独立したCAFを提供しています。AzureのCAFは6つの基盤領域とLanding Zone・共通シナリオガイドを提供し、Google Cloudは4つの主要領域（Lead・Learn・Scale・Secure）を中心に組織のクラウド導入準備を支援します。
 
 ## よくある間違い
 

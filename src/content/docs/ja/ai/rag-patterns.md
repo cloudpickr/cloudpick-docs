@@ -74,7 +74,7 @@ Azure AI Searchのチャンキング文書が勧める出発点([チャンキン
 
 ## Re-ranking
 
-ベクトル検索は高速ですが、「本当に関連性の高い順」に並べ替えることはできません。**Re-ranking** は検索結果の上位N件を別のモデルで再ランキングし、精度を高めます。
+エンベディング検索は意味の類似度を見ます。**Re-ranking** は検索結果の上位N件を別のモデルで並べ直します。
 
 ```mermaid
 graph LR
@@ -108,7 +108,7 @@ graph LR
 
 顧客環境でRAGを運用する際に見落としがちなのが**文書のアクセス権限**です。元の文書(SharePoint、ファイル共有、DB)にはユーザー・グループごとのアクセス権限(ACL)があり、これを無視して全体を単一のインデックスに入れると、権限のないユーザーに機密文書の内容が露出する可能性があります。
 
-ベンダー公式ガイドが共通して示すパターンは3段階です。
+本文書が扱うパターンは3段階です。
 
 - **インジェスト時に権限を同期** — 文書本文・エンベディングとともに、元のACL(許可/拒否のユーザー・グループ)やメタデータ(部署、分類レベルなど)をインデックスに保存します。
 - **クエリ時に identity ベースでフィルタ** — アプリケーションが認証したユーザー identity(グループ・ロールを含む)を検索リクエストに渡し、検索レイヤーがそのユーザーがアクセス可能な文書のみを返します。
@@ -135,9 +135,8 @@ graph LR
 - **Multi-Query** — 1つの質問を複数のバージョンに生成し、それぞれ検索
 - **HyDE(Hypothetical Document Embeddings)** — LLMが仮の回答を生成した後、その回答をエンベディングして検索
 
-公式ガイド:
+上記の技法は設計パターンです。Azureのenrichment文書は、チャンクのクリーニング、メタデータ、言い換え、チャンクが答えられる質問を扱います。Query Rewriting、Multi-Query、HyDEをその名前では説明していません。
 - [Azure — Enrichment Phase of RAG](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase)
-- [AWS — RAG最適化ガイド](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/introduction.html)
 
 ## 評価
 
@@ -163,10 +162,10 @@ RAGシステムは単に「答えが出る」だけでなく、**検索品質**�
 
 | ツール | 説明 | 参考 |
 | --- | --- | --- |
-| **RAGAS** | オープンソースのRAG評価フレームワーク | [RAGAS](https://github.com/explodinggradients/ragas) |
-| **Azure AI Evaluation SDK** | Faithfulness、Relevanceなどの組み込みメトリクス | [Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/develop/evaluate-sdk) |
-| **Amazon Bedrock Evaluations** | モデル/RAG評価の統合 | [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html) |
-| **Vertex AI Evaluation Service** | Gen AI評価フレームワーク | [Vertex AI Eval](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview) |
+| **RAGAS** | オープンソースのRAG評価フレームワーク | [RAGAS](https://github.com/vibrantlabsai/ragas) |
+| **Azure AI Evaluation SDK** | Groundedness、Relevanceの評価器。プレビューで、Foundry classicポータル向けの文書 | [Evaluation SDK](https://learn.microsoft.com/azure/foundry-classic/how-to/develop/evaluate-sdk) |
+| **Amazon Bedrock Evaluations** | RAGの検索・生成評価 | [Bedrock RAG evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html) |
+| **Gen AI evaluation service** | Gemini platformの生成AI評価 | [Gen AI evaluation](https://docs.cloud.google.com/gemini/platform/models/evaluation) |
 
 ## よくある間違い
 
@@ -186,8 +185,8 @@ RAGシステムは単に「答えが出る」だけでなく、**検索品質**�
 
 - [AWS Prescriptive Guidance: RAG options and architectures](https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/introduction.html)
 - [Writing best practices to optimize RAG applications](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/introduction.html)
-- [Bedrock Knowledge Basesチャンキングオプション](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html)
-- [Bedrock Knowledge Bases Reranker](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-reranker.html)
+- [Bedrock Knowledge Basesチャンキングオプション](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html)
+- [Bedrockリランカー](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html)
 
 ### Azure
 
@@ -198,11 +197,11 @@ RAGシステムは単に「答えが出る」だけでなく、**検索品質**�
 
 ### Google Cloud
 
-- [RAG Engine (Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview)
-- [Vertex AI Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking)
-- [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
+- [RAG Engine (Gemini platform)](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview)
+- [Agent Search Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking)
+- [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation)
 
 ### OCI
 
-- [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html)
-- [OCI Enterprise AIモデル](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm)
+- [Autonomous AI Databaseのベクトル](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/use-vectors-autonomous-database.html)
+- [OCI Generative AIモデル](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm)

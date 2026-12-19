@@ -74,7 +74,7 @@ Azure AI Search 청킹 문서가 권하는 시작점([청킹](https://learn.micr
 
 ## Re-ranking
 
-벡터 검색은 빠르지만 "정말 관련 있는 순서"로 정렬하지는 못합니다. **Re-ranking** 은 검색 결과 상위 N개를 별도 모델로 재정렬하여 정확도를 높입니다.
+임베딩 검색은 의미 유사도를 봅니다. **Re-ranking** 은 검색 결과 상위 N개를 별도 모델로 다시 정렬합니다.
 
 ```mermaid
 graph LR
@@ -108,7 +108,7 @@ graph LR
 
 고객 환경에서 RAG를 운영할 때 흔히 놓치는 지점은 **문서 접근 권한**입니다. 원본 문서(SharePoint, 파일 공유, DB)에는 사용자·그룹별 접근 권한(ACL)이 있는데, 이를 무시하고 전체를 하나의 인덱스에 넣으면 권한이 없는 사용자에게 기밀 문서 내용이 노출될 수 있습니다.
 
-벤더 공식 가이드가 공통으로 제시하는 패턴은 세 단계입니다.
+이 문서가 다루는 패턴은 세 단계입니다.
 
 - **인제스트 시 권한 동기화** — 문서 본문·임베딩과 함께 원본의 ACL(허용/거부 사용자·그룹)이나 메타데이터(부서, 분류 등급 등)를 인덱스에 저장합니다.
 - **쿼리 시 신원 기반 필터** — 애플리케이션이 인증한 사용자 신원(그룹·역할 포함)을 검색 요청에 전달하고, 검색 계층이 그 사용자가 접근 가능한 문서만 반환합니다.
@@ -125,7 +125,7 @@ graph LR
 검색 계층의 ACL 필터는 인증(authentication)을 대신하지 않습니다. AWS는 "ACL awareness is not authorization"이라고 명시적으로 경고합니다. 검색 필터만으로 인가를 보장하지 마세요.
 :::
 
-망분리·폐쇄망이나 고객별 권한 체계가 얽힌 환경에서 이 패턴을 실제 프로덕션 코드로 안착시키는 딜리버리 관점은 [현장 배포 (Field Deployment)](../../about-cloud/field-deployment/)를 참고하세요.
+폐쇄망이나 고객별 권한 체계가 얽힌 환경에서 이 패턴을 실제 프로덕션 코드로 안착시키는 딜리버리 관점은 [현장 배포 (Field Deployment)](../../about-cloud/field-deployment/)를 참고하세요.
 
 ## 쿼리 확장과 변환
 
@@ -135,9 +135,8 @@ graph LR
 - **Multi-Query** — 하나의 질문을 여러 버전으로 생성해 각각 검색
 - **HyDE (Hypothetical Document Embeddings)** — LLM이 가상의 답을 생성한 뒤, 그 답을 임베딩하여 검색
 
-공식 가이드:
+위 기법은 설계 패턴입니다. Azure enrichment 문서는 청크 정제, 메타데이터, 바꿔 쓰기, 청크가 답할 수 있는 질문을 다루며, Query Rewriting·Multi-Query·HyDE를 그 이름으로 설명하지는 않습니다.
 - [Azure — Enrichment Phase of RAG](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase)
-- [AWS — RAG 최적화 가이드](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/introduction.html)
 
 ## 평가
 
@@ -163,10 +162,10 @@ RAG 시스템은 단순히 "답이 나온다"가 아니라, **검색 품질**과
 
 | 도구 | 설명 | 참고 |
 | --- | --- | --- |
-| **RAGAS** | 오픈소스 RAG 평가 프레임워크 | [RAGAS](https://github.com/explodinggradients/ragas) |
-| **Azure AI Evaluation SDK** | Faithfulness, Relevance 등 내장 메트릭 | [Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/develop/evaluate-sdk) |
-| **Amazon Bedrock Evaluations** | 모델/RAG 평가 통합 | [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html) |
-| **Vertex AI Evaluation Service** | Gen AI 평가 프레임워크 | [Vertex AI Eval](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview) |
+| **RAGAS** | 오픈소스 RAG 평가 프레임워크 | [RAGAS](https://github.com/vibrantlabsai/ragas) |
+| **Azure AI Evaluation SDK** | Groundedness, Relevance 평가기. 프리뷰이며 Foundry classic 포털 문서 | [Evaluation SDK](https://learn.microsoft.com/azure/foundry-classic/how-to/develop/evaluate-sdk) |
+| **Amazon Bedrock Evaluations** | RAG 검색·생성 평가 | [Bedrock RAG evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html) |
+| **Gen AI evaluation service** | Gemini platform의 생성형 AI 평가 | [Gen AI evaluation](https://docs.cloud.google.com/gemini/platform/models/evaluation) |
 
 ## 자주 하는 실수
 
@@ -186,8 +185,8 @@ RAG 시스템은 단순히 "답이 나온다"가 아니라, **검색 품질**과
 
 - [AWS Prescriptive Guidance: RAG options and architectures](https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/introduction.html)
 - [Writing best practices to optimize RAG applications](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/introduction.html)
-- [Bedrock Knowledge Bases 청킹 옵션](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html)
-- [Bedrock Knowledge Bases Reranker](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-reranker.html)
+- [Bedrock Knowledge Bases 청킹 옵션](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html)
+- [Bedrock 리랭커](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html)
 
 ### Azure
 
@@ -198,11 +197,11 @@ RAG 시스템은 단순히 "답이 나온다"가 아니라, **검색 품질**과
 
 ### Google Cloud
 
-- [RAG Engine (Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview)
-- [Vertex AI Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking)
-- [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
+- [RAG Engine (Gemini platform)](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview)
+- [Agent Search Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking)
+- [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation)
 
 ### OCI
 
-- [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html)
-- [OCI Enterprise AI 모델](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm)
+- [Autonomous AI Database 벡터](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/use-vectors-autonomous-database.html)
+- [OCI Generative AI 모델](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm)

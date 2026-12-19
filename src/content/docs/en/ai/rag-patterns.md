@@ -74,7 +74,7 @@ Managed RAG is ideal for rapid prototyping. For fine-grained control over chunki
 
 ## Re-ranking
 
-Vector search is fast but doesn't rank by true relevance. **Re-ranking** re-scores the top-N results with a separate model.
+Embedding search looks at semantic similarity. **Re-ranking** reorders the top-N results with a separate model.
 
 ```mermaid
 graph LR
@@ -108,7 +108,7 @@ Vector search is weak at exact string matching (product codes like `SKU-12345`, 
 
 A commonly overlooked point when running RAG in a customer environment is **document access permissions**. Source documents (SharePoint, file shares, databases) carry per-user and per-group access control lists (ACLs); ignoring them and putting everything into a single index can expose confidential content to users who lack permission.
 
-The pattern that vendor official guides commonly present has three steps.
+The pattern this document covers has three steps.
 
 - **Sync permissions at ingestion** — store the source ACLs (allowed/denied users and groups) or metadata (department, classification level, etc.) in the index alongside the document body and embeddings.
 - **Filter by identity at query time** — the application passes the authenticated user identity (including groups and roles) with the search request, and the retrieval layer returns only the documents that user is permitted to access.
@@ -135,9 +135,8 @@ When user queries are short or ambiguous, use an LLM to rewrite or expand the qu
 - **Multi-Query** — Generate multiple query versions and search each.
 - **HyDE (Hypothetical Document Embeddings)** — LLM generates a hypothetical answer, then embeds that answer for retrieval.
 
-Official guides:
+These techniques are design patterns. The Azure enrichment page covers chunk cleaning, metadata, rephrasing, and questions a chunk can answer. It does not describe Query Rewriting, Multi-Query, or HyDE by those names.
 - [Azure — Enrichment Phase of RAG](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase)
-- [AWS — RAG Optimization Guide](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/introduction.html)
 
 ## Evaluation
 
@@ -161,12 +160,12 @@ RAG systems require measuring **retrieval quality** and **response quality** sep
 
 ### Evaluation Tools
 
-| Tool | Description |
-| --- | --- |
-| [RAGAS](https://github.com/explodinggradients/ragas) | Open-source RAG evaluation framework |
-| [Azure AI Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/develop/evaluate-sdk) | Built-in Faithfulness, Relevance metrics |
-| [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html) | Integrated model/RAG evaluation |
-| [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview) | Gen AI evaluation framework |
+| Tool | Description | Reference |
+| --- | --- | --- |
+| **RAGAS** | Open-source RAG evaluation framework | [RAGAS](https://github.com/vibrantlabsai/ragas) |
+| **Azure AI Evaluation SDK** | Groundedness and Relevance evaluators. Preview, and the page applies to the Foundry classic portal | [Evaluation SDK](https://learn.microsoft.com/azure/foundry-classic/how-to/develop/evaluate-sdk) |
+| **Amazon Bedrock Evaluations** | RAG retrieve and generate evaluation | [Bedrock RAG evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html) |
+| **Gen AI evaluation service** | Generative AI evaluation on Gemini platform | [Gen AI evaluation](https://docs.cloud.google.com/gemini/platform/models/evaluation) |
 
 ## Common Mistakes
 
@@ -185,8 +184,8 @@ RAG systems require measuring **retrieval quality** and **response quality** sep
 ### AWS
 - [RAG Options and Architectures](https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/introduction.html)
 - [Writing Best Practices to Optimize RAG Applications](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/introduction.html)
-- [Bedrock Knowledge Bases Chunking](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html)
-- [Bedrock Knowledge Bases Reranker](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-reranker.html)
+- [Bedrock Knowledge Bases Chunking](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html)
+- [Bedrock reranker](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html)
 
 ### Azure
 - [Design and Develop a RAG Solution](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide)
@@ -195,10 +194,10 @@ RAG systems require measuring **retrieval quality** and **response quality** sep
 - [Azure AI Search Semantic Ranker](https://learn.microsoft.com/azure/search/semantic-search-overview)
 
 ### Google Cloud
-- [RAG Engine (Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview)
-- [Vertex AI Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking)
-- [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
+- [RAG Engine (Gemini platform)](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview)
+- [Agent Search Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking)
+- [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation)
 
 ### OCI
-- [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html)
-- [OCI Enterprise AI Models](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm)
+- [Autonomous AI Database vectors](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/use-vectors-autonomous-database.html)
+- [OCI Generative AI Models](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm)

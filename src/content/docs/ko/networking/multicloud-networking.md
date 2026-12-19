@@ -76,20 +76,20 @@ RFC 1918 프라이빗 대역(`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`)을
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **서비스명** | Direct Connect | ExpressRoute | Cloud Interconnect | FastConnect |
-| **최대 대역폭** | 100 Gbps | 100 Gbps | 200 Gbps | 100 Gbps |
+| **최대 대역폭** | 400 Gbps (일부 위치) | 400 Gbps (ExpressRoute Direct, 일부 위치) | 400 Gbps (번들 최대 3.2 Tbps) | 400 Gbps |
 | **접속 거점 (PoP)** | 벤더별 IX/컬로케이션. 국가 가이드 참고 | 동일 | 동일 | 동일 |
-| **최소 약정** | 없음 (포트 시간당 과금) | 없음–1년 | 없음 | 없음 (포트 시간당 과금) |
-| **이그레스 할인** | 일반 대비 약 50% 할인 | 무제한 이그레스 포함 | 일반 대비 할인 | 이그레스 10TB/월 무료 |
+| **최소 약정** | 없음 (포트 시간당 과금) | 없음 (월정액 종량제; 파트너 약정 별도) | 없음 | 없음 (포트 시간당 과금) |
+| **이그레스 할인** | 일반 인터넷 대비 할인 (리전별 상이) | Metered/Unlimited 선택 (Unlimited·Local 포함) | 일반 대비 할인 | 프라이빗 VC 데이터 전송 무료 ($0) |
 
 > 위 수치는 문서 작성 시점 기준이며 변동될 수 있습니다. 최신 가격은 각 벤더 공식 가격표를 확인하세요.
 
 :::note
-**Azure ExpressRoute의 특이점:** 이그레스 요금이 회선 요금에 포함되어 있어, 대량 데이터 이동 시 가장 경제적일 수 있습니다.
+**Azure ExpressRoute의 특이점:** Unlimited Data 플랜 또는 Local 회선을 선택하면 이그레스 요금이 회선 요금에 포함되어, 대량 데이터 이동 시 비용 예측에 유리할 수 있습니다.
 :::
 
 ### Cloud Exchange (Megaport, Equinix Fabric)
 
-Cloud Exchange는 하나의 물리적 연결로 여러 클라우드에 동시 접속할 수 있는 서비스입니다. 멀티클라우드 환경에서 가장 효율적인 연결 방식입니다.
+Cloud Exchange는 하나의 물리적 연결로 여러 클라우드에 동시 접속할 수 있는 서비스입니다. 여러 클라우드를 동시에 연결할 때 운영 효율이 높은 방식입니다.
 
 ```mermaid
 graph LR
@@ -101,7 +101,7 @@ graph LR
 
 **Cloud Exchange 선택지 (글로벌):**
 - **Megaport**, **Equinix Fabric** — 다수 리전에 PoP. 대상 국가의 로컬 PoP 여부는 국가 가이드에서 확인
-- 국가별 IX(예: 한국의 KINX)는 [한국](../../korea/) 등 국가 가이드를 참고하세요
+- 국가별 로컬 IX는 각 국가 가이드를 참고하세요
 
 :::note
 **언제 사용:** 3개 이상의 클라우드를 연결할 때, 온프레미스도 함께 연결할 때
@@ -111,7 +111,7 @@ graph LR
 
 | 기준 | Site-to-Site VPN | 전용 연결 (DX/ER/CI/FC) | Cloud Exchange |
 | --- | --- | --- | --- |
-| **대역폭** | ~1 Gbps | 10–100 Gbps | 1–10 Gbps |
+| **대역폭** | 1–5 Gbps (터널당) | 10–400 Gbps | 1–10 Gbps |
 | **지연 시간** | 인터넷 경유 (변동) | 전용 회선 (안정) | 전용 회선 (안정) |
 | **구축 시간** | 수 분–수 시간 | 수 주–수 개월 | 수일–수 주 |
 | **초기 비용** | 낮음 | 높음 (포트비, 회선비) | 중간 |
@@ -162,4 +162,4 @@ graph LR
 
 - [RFC 1918 — Address Allocation for Private Internets](https://datatracker.ietf.org/doc/html/rfc1918)
 - [Megaport](https://www.megaport.com/) — 글로벌 Cloud Exchange
-- [Equinix Fabric](https://www.equinix.com/interconnection-services/equinix-fabric) — 글로벌 Cloud Exchange. 국가별 IX는 국가 가이드 참고
+- [Equinix Fabric](https://www.equinix.com/product-solutions/connectivity/fabric) — 글로벌 Cloud Exchange. 국가별 IX는 국가 가이드 참고

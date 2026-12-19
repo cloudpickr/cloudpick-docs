@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31253",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1·2 completeness 점검: managed-rdb.md(ko/en/ja)의 범용 관리형 RDB, 글로벌 분산 DB, 핵심 차이점, Database@Cloud 표에서 누락된 대표 제품·기능(Aurora Limitless Database, Azure SQL Managed Instance/Flexible Server Elastic Clusters, Spanner PostgreSQL 인터페이스, OCI Database with PostgreSQL, Globally Distributed Autonomous AI Database)과 공식 리브랜딩명(Autonomous AI Database, Oracle AI Database@Google Cloud)을 공식 1차 문서 대조 후 간결하게 보강.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 지시서에 따라 유지.",
+    "보류: Azure Cosmos DB for PostgreSQL은 공식 문서상 은퇴 경로(retirement path)로 신규 프로젝트 비권장되어 제외하고 대체 기능인 PostgreSQL Flexible Server Elastic Clusters를 반영."
+  ],
+  "target_path": "src/content/docs/ko/database/managed-rdb.md",
+  "changed_paths": [
+    "src/content/docs/ko/database/managed-rdb.md",
+    "src/content/docs/en/database/managed-rdb.md",
+    "src/content/docs/ja/database/managed-rdb.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Amazon Aurora PostgreSQL Limitless Database는 자동 수평 확장을 제공하며 정식 출시(GA)되었다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2024/10/amazon-aurora-postgresql-limitless-database-generally-available/",
+      "quote": "Today, AWS announces the general availability of Amazon Aurora PostgreSQL Limitless Database",
+      "volatile": true,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora PostgreSQL Limitless Database는 자동 수평 확장(샤딩)을 제공한다.",
+      "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless.html",
+      "quote": "Amazon Aurora PostgreSQL Limitless Database provides automated horizontal scaling to process millions",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL 패밀리는 SQL Server 엔진 기반 관리형 서비스로 Azure SQL Database와 Azure SQL Managed Instance를 포함한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?view=azuresql",
+      "quote": "Azure SQL is a family of managed, secure, and intelligent products that use the SQL Server database engine",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Database for MySQL은 Flexible Server 형태로 정식 제공(GA)된다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview",
+      "quote": "Azure Database for MySQL flexible server is a fully managed, production-ready relational database service",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Database for PostgreSQL Flexible Server의 Elastic Clusters는 Citus 확장 기반의 수평 샤딩을 관리형으로 제공한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/postgresql/elastic-clusters/concepts-elastic-clusters",
+      "quote": "a managed offering of the open-source Citus extension to PostgreSQL that enables horizontal sharding",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud Spanner는 GoogleSQL과 함께 PostgreSQL 인터페이스를 지원한다.",
+      "source_url": "https://docs.cloud.google.com/spanner/docs/postgresql-interface",
+      "quote": "The PostgreSQL interface for Spanner lets you take advantage of Spanner's fully managed",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Autonomous Database는 공식적으로 Autonomous AI Database로 제공된다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html",
+      "quote": "Autonomous AI Database provides an easy-to-use, fully autonomous database that scales elastically",
+      "volatile": true,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "OCI는 완전 관리형 PostgreSQL 호환 서비스인 OCI Database with PostgreSQL을 제공한다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/postgresql/home.htm",
+      "quote": "OCI Database with PostgreSQL Our fully managed, PostgreSQL compatible service leads with price-performance",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Globally Distributed Autonomous AI Database는 여러 리전에 걸친 샤드 배치와 Data Guard 또는 Raft 복제를 지원한다.",
+      "source_url": "https://docs.oracle.com/en/cloud/paas/globally-distributed-autonomous-database/user/overview-distributed-adb1.html",
+      "quote": "Nodes can all be placed in one region or can be placed in different regions.",
+      "volatile": false,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    },
+    {
+      "claim": "Oracle Database@Google Cloud는 Oracle AI Database@Google Cloud로 제공되며 Google Cloud 데이터센터 내 OCI 관리 Exadata 인프라와 Autonomous AI Database를 지원한다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/database-at-gcp/home.htm",
+      "quote": "Oracle Exadata Database Service on Dedicated Infrastructure or Oracle Autonomous AI Database",
+      "volatile": true,
+      "checked_at": "2026-12-19T04:27:41Z",
+      "status": "verified"
+    }
+  ]
+}

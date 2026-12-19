@@ -38,15 +38,15 @@ For operations after choosing a DB — scaling patterns, query performance, cach
 | Vendor | Product | Type | Supported engines |
 | --- | --- | --- | --- |
 | AWS | RDS | Managed | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2 |
-| AWS | Aurora | **Native** | MySQL/PostgreSQL compatible. In-house designed distributed storage |
+| AWS | Aurora | **Native** | MySQL/PostgreSQL compatible. In-house designed distributed storage. Supports Aurora PostgreSQL Limitless Database (automated horizontal sharding, GA) |
 | AWS | Aurora DSQL | **Native** | PostgreSQL-compatible distributed SQL. Serverless. Designed for 99.99% single-Region / 99.999% multi-Region availability. GA (May 2025). CDC support GA (Jul 2026). Audit logging GA (Nov 2026) |
-| Azure | Azure SQL Database | Managed | Based on SQL Server. Database Agents in Preview (Fabric Database Hub; manual response required) |
-| Azure | Azure Database for MySQL/PostgreSQL | Managed | Managed open-source engines. Database Agents for PostgreSQL flexible server in limited preview (VS Code; approval required) |
+| Azure | Azure SQL Database / SQL Managed Instance | Managed | Based on SQL Server. Database Agents in Preview (Fabric Database Hub; manual response required) |
+| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | Managed | Managed open-source engines. PostgreSQL supports Elastic Clusters (Citus-based horizontal sharding) and Database Agents in limited preview (VS Code; approval required) |
 | Azure | Azure HorizonDB | **Native** | PostgreSQL compatible. Disaggregated compute and distributed storage. Built-in vector indexing (pgvector, DiskANN). GA (Nov 2026) |
 | Google Cloud | Cloud SQL | Managed | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL blue-green deployments GA (Nov 2026) |
 | Google Cloud | AlloyDB | **Native** | PostgreSQL compatible. In-house design. Built-in vector search. AlloyDB Omni (K8s Operator 1.9.0 GA) for on-premises/multicloud. PostgreSQL 18 compatible. AlloyDB Express (PostgreSQL 18, scale-to-zero and monthly free tier for the first 12 months) Preview (Nov 2026) |
-| OCI | Autonomous Database | **Native** | Based on Oracle DB. Automatic tuning/patching/scaling |
-| OCI | MySQL HeatWave | Managed | MySQL compatible. Unified OLTP + OLAP processing |
+| OCI | Autonomous AI Database | **Native** | Based on Oracle DB. Automatic tuning/patching/scaling |
+| OCI | MySQL HeatWave / OCI Database with PostgreSQL | Managed | Managed MySQL (unified OLTP + OLAP processing) and PostgreSQL |
 
 ### What is a cloud-native DB
 
@@ -72,10 +72,10 @@ A DB that distributes data worldwide across regions and allows reads/writes in e
 | --- | --- | --- | --- | --- |
 | **RDB** | AWS | Aurora Global Database | — (reads distributed only; writes single-region) | Strong consistency (primary) |
 | **RDB** | AWS | Aurora DSQL | Supported (active-active multi-region) | Strong consistency (distributed transactions) |
-| **RDB** | Google Cloud | Spanner | Supported | Strong consistency (global transactions) |
+| **RDB** | Google Cloud | Spanner (GoogleSQL / PostgreSQL interface) | Supported | Strong consistency (global transactions) |
 | **NoSQL** | Azure | Cosmos DB | Supported | 5 selectable consistency levels |
 | **NoSQL** | AWS | DynamoDB Global Tables | Supported | Eventual consistency (MREC) or strong consistency (MRSC) |
-| **RDB** | OCI | Autonomous Data Guard | — (cross-region replication) | Strong consistency (primary) |
+| **RDB** | OCI | Autonomous Data Guard / Globally Distributed Autonomous AI Database | Autonomous Data Guard is single-region write (cross-region replication); Globally Distributed supports cross-region shard placement | Strong consistency (primary / per shard) |
 
 ### Why global DBs are hard
 
@@ -104,7 +104,7 @@ Global DBs are expensive and complex to design. For most workloads, review in th
 
 **Google Cloud AlloyDB** — PostgreSQL compatible. Built-in vector search is a strength for AI workload integration, and PostgreSQL 17 and later support built-in SQL AI functions such as `ai.analyze_sentiment` with smart batching acceleration (GA, Nov 2026). AlloyDB Omni enables on-premises and multicloud (including GDC) deployments, with PostgreSQL 18 compatibility and Transparent Data Encryption (TDE) support. AlloyDB Express, aimed at rapid prototyping and agentic workflows, provides scale-to-zero compute when idle and a monthly free tier for the first 12 months (Preview, Nov 2026; PostgreSQL 18 only).
 
-**OCI Autonomous Database** — Based on Oracle DB. Automatic tuning, automatic patching, automatic scaling. Autonomous Database Serverless also offers Autonomous AI Vector Database for RAG, vector similarity search, and embedding model management (released Nov 2026). MySQL HeatWave also supports unified OLTP+OLAP processing.
+**OCI Autonomous AI Database** — Based on Oracle DB. Automatic tuning, automatic patching, automatic scaling. Autonomous AI Database Serverless also offers Autonomous AI Vector Database for RAG, vector similarity search, and embedding model management (released Nov 2026). MySQL HeatWave supports unified OLTP+OLAP processing, and OCI Database with PostgreSQL is also available as a managed service.
 
 ## Database@Cloud
 
@@ -114,7 +114,7 @@ Oracle is pursuing a strategy of placing its own database directly inside compet
 | --- | --- | --- |
 | [Oracle Database@Azure](https://www.oracle.com/cloud/azure/) | Azure DC | Native provisioning from the Azure Portal. Offered as Oracle AI Database@Azure and supports linking multiple private offers and Azure subscriptions from the same Azure tenant to one OCI tenancy (GA, Oct 2026; one private offer per subscription) |
 | [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | Direct provisioning from the AWS console. Rebranded as Oracle AI Database@AWS. Supported regions and per-service physical zone availability continue to expand; see the [official Regional Availability documentation](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm) for the latest list |
-| [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Used directly from the Google Cloud console |
+| [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Used directly from the Google Cloud console. Offered as Oracle AI Database@Google Cloud, supporting OCI-managed Exadata infrastructure and Autonomous AI Database inside Google Cloud data centers |
 
 With the app and DB in the same data center, this minimizes latency, eliminates egress cost, and satisfies data sovereignty requirements.
 
@@ -125,7 +125,7 @@ With the app and DB in the same data center, this minimizes latency, eliminates 
 | MySQL/PostgreSQL + high availability + automatic storage expansion | AWS Aurora |
 | Migrating an existing SQL Server workload | Azure SQL Database |
 | PostgreSQL + integrated AI/vector search | Google Cloud AlloyDB, Azure HorizonDB |
-| Oracle DB + automatic tuning/patching | OCI Autonomous Database |
+| Oracle DB + automatic tuning/patching | OCI Autonomous AI Database |
 | Zero compute cost while idle (dev/test) | Aurora Serverless, Azure SQL Serverless |
 | Unified OLTP + OLAP MySQL | OCI MySQL HeatWave |
 

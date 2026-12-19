@@ -26,7 +26,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 | AWS | SSM Parameter Store | 간단한 키-값 저장. 무료 티어 있음. 자동 교체는 제한적 |
 | Azure | Key Vault (Secrets) | 시크릿 + 키 + 인증서 통합 관리 |
 | Google Cloud | Secret Manager | 버전 관리 내장. IAM으로 접근 제어 |
-| OCI | OCI Vault (Secrets) | 시크릿 저장 + 버전 관리. IAM 정책으로 접근 제어 |
+| OCI | OCI Secret Management Service (구 OCI Vault Secrets) | 시크릿 저장 + 버전 관리. IAM 정책으로 접근 제어 |
 
 ### 암호화 키 관리 (KMS)
 
@@ -34,10 +34,10 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | KMS (Key Management Service) | 벤더 관리 키 / 고객 관리 키(CMK) / BYOK |
+| AWS | KMS (Key Management Service) | 벤더 관리 키 / 고객 관리 키(CMK) / BYOK / 외부 키 스토어(XKS) |
 | Azure | Key Vault (Keys) | HSM 지원 (Premium에서 HSM 기반 AES 대칭 키 `oct-HSM` 지원). Managed HSM으로 전용 HSM |
 | Google Cloud | Cloud KMS | HSM, 외부 키 관리(EKM) 지원 |
-| OCI | OCI Vault (Keys) | 소프트웨어 키 / HSM 키. BYOK 지원 |
+| OCI | OCI Vault (Keys) | 소프트웨어 키 / HSM 키. BYOK, 외부 키 관리(EKM), Dedicated KMS 지원 |
 
 ### 인증서 관리
 
@@ -45,7 +45,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 | --- | --- | --- |
 | AWS | ACM (Certificate Manager) | 무료 공인 인증서 발급. ALB/CloudFront 자동 연동 |
 | Azure | App Service Certificates / Key Vault | Key Vault에서 인증서 수명 주기 관리 |
-| Google Cloud | Certificate Manager | 무료 관리형 인증서. Load Balancer 자동 연동 |
+| Google Cloud | Certificate Manager | Google 관리형 인증서 (프로젝트당 월 100개까지 무료). Load Balancer 자동 연동 |
 | OCI | OCI Certificates | 인증서 발급 및 수명 주기 관리. Load Balancer 연동 |
 
 ## 핵심 차이점
@@ -56,11 +56,11 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 
 **Google Cloud** — Secret Manager가 버전 관리를 기본 제공하여, 시크릿 변경 이력을 추적하고 이전 버전으로 롤백할 수 있습니다. 교체 스케줄(Rotation Schedule)을 네이티브로 설정할 수 있어, 지정 주기마다 Pub/Sub로 알림을 보내 Cloud Function에서 교체를 실행하는 패턴을 쉽게 구현할 수 있습니다.
 
-**OCI** — Vault 하나로 시크릿과 암호화 키를 통합 관리하며, HSM 키와 소프트웨어 키를 선택할 수 있습니다. IAM 정책으로 세밀한 접근 제어가 가능합니다.
+**OCI** — Vault에서 암호화 키를 관리하며(HSM 키와 소프트웨어 키 선택 가능), 시크릿 기능은 전용 Secret Management Service로 이전되었습니다. IAM 정책으로 세밀한 접근 제어가 가능합니다.
 
 ## 암호화 키 관리 모델
 
-암호화 키를 누가 생성하고 관리하는지에 따라 3가지 모델이 있습니다.
+암호화 키를 누가 생성하고 관리하는지에 따라 4가지 모델이 있습니다.
 
 | 모델 | 설명 | 특징 |
 | --- | --- | --- |

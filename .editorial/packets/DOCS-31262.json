@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31262",
+  "policy_action": "marker-refresh",
+  "tier_hint": "C",
+  "tier_reasons": [
+    "2026년 12월 전체 검토(줄 단위 공식 출처 대조, 미확인 줄 전부 해소)를 마친 ai/ai-ml 문서(ko/en/ja 3파일)의 기준 마커를 2026년 10월→12월로 승격한다. 마커 라인의 월 토큰만 바뀌며(분기별 리뷰 대상 안내 문구는 유지) 본문은 불변이다. 근거: PR #342, #344, #357(358), #368–#370과 감사표.",
+    "모든 marker-refresh는 C다. 새 사실 주장이 없어 claim_ledger는 비어 있다. Refs #306."
+  ],
+  "target_path": "src/content/docs/en/ai/ai-ml.md",
+  "changed_paths": [
+    "src/content/docs/en/ai/ai-ml.md",
+    "src/content/docs/ja/ai/ai-ml.md",
+    "src/content/docs/ko/ai/ai-ml.md"
+  ],
+  "generated_by_llm": false,
+  "claim_ledger": [],
+  "marker_refresh": {
+    "from_month": {
+      "ko": "2026년 10월",
+      "en": "October 2026",
+      "ja": "2026年10月"
+    },
+    "to_month": {
+      "ko": "2026년 12월",
+      "en": "December 2026",
+      "ja": "2026年12月"
+    },
+    "manifest_sha256": "312b02149a566df87a33ce962bf8a69379644a92a5d9843577722ee504407820",
+    "changed_paths_count": 3
+  }
+}

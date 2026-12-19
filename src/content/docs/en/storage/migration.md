@@ -20,20 +20,20 @@ Migration refers to moving large volumes of data from on-premises or another clo
 
 ## Choosing a Transfer Method
 
-Transfer time is determined by data size and network speed.
+The theoretical transfer time is the data size in decimal units divided by the link rate.
 
 | Data size | 1Gbps network | 10Gbps network | Recommended method |
 | --- | --- | --- | --- |
-| 100GB | ~15 minutes | ~2 minutes | Online (standard transfer) |
-| 1TB | ~2.5 hours | ~15 minutes | Online (DataSync, Storage Transfer Service) |
-| 10TB | ~25 hours | ~2.5 hours | Online + dedicated connection (Direct Connect, ExpressRoute) |
-| 100TB | ~10 days | ~25 hours | Offline (Snowball, Data Box) |
-| 1PB | ~100 days | ~10 days | Offline (Data Box Heavy, Transfer Appliance) |
+| 100GB | About 13 minutes | About 1.3 minutes | Online (standard transfer) |
+| 1TB | About 2.2 hours | About 13 minutes | Online (DataSync, Storage Transfer Service) |
+| 10TB | About 22 hours | About 2.2 hours | Online + dedicated connection (Direct Connect, ExpressRoute) |
+| 100TB | About 9.3 days | About 22 hours | Compare online transfer and device shipping (e.g., Data Box) |
+| 1PB | About 93 days | About 9.3 days | Consider shipping multiple devices or using a high-speed dedicated connection |
 
-> The figures above are illustrative and vary by region/time. Check each vendor's official pricing page for current rates.
+> These times assume continuous use at the full link rate.
 
 :::caution
-Actual transfer time, including network efficiency, retries, and verification time, is typically 1.5–2x the calculations above.
+Estimate transfer time using measured throughput and budget separately for retries and verification.
 :::
 
 ## Cost Considerations
@@ -42,17 +42,17 @@ For storage migration, the choice of transfer method has a major impact on cost.
 
 | Item | Online transfer | Offline transfer |
 | --- | --- | --- |
-| **Egress cost (on export)** | $0.05–$0.126 per GB | Fixed device fee |
-| **Ingestion cost** | Free (mostly) | Free |
-| **Storage cost** | Same | Same |
-| **Device rental fee** | None | $50–$15,000 (varies by size) |
-| **Transfer time** | Depends on network speed | Fixed at 2–3 weeks |
+| **Egress cost (on export)** | Check source transfer charges | Check export service and shipping fees |
+| **Ingestion cost** | Check transfer service and write request charges | Check import service and write request charges |
+| **Storage cost** | Check destination storage charges | Check destination storage charges |
+| **Device rental fee** | Check transfer agent and dedicated link costs | Check device rental and extended-use fees |
+| **Transfer time** | Estimate from measured network throughput | Include shipping, return, and ingestion time |
 | **Labor cost** | Can be automated | Requires handling device pickup/return |
 
-> The figures above are illustrative and vary by region/time. Check each vendor's official pricing page for current rates.
+> Check each vendor's official pricing page for current rates.
 
 :::note
-**Tip:** For a one-time migration of 10TB or more, offline transfer is generally cheaper and faster. For ongoing synchronization or small-scale migrations, the online method is preferable.
+For one-time migrations, compare online transfer time at measured throughput with device shipping schedules. Consider online transfer for ongoing synchronization.
 :::
 
 ## Online Transfer Services
@@ -66,21 +66,21 @@ For storage migration, the choice of transfer method has a major impact on cost.
 | Azure | [AzCopy](https://learn.microsoft.com/azure/storage/common/storage-use-azcopy-v10) | CLI-based high-performance Blob transfer |
 | Azure | [Azure File Sync](https://learn.microsoft.com/azure/storage/file-sync/) | Synchronizes an on-premises Windows file server with Azure Files |
 | Google Cloud | [Storage Transfer Service](https://cloud.google.com/storage-transfer-service) | Transfers from S3/Azure Blob/HTTP into Cloud Storage |
-| Google Cloud | [gsutil / gcloud storage](https://cloud.google.com/storage/docs/gsutil) | CLI-based parallel transfer |
-| OCI | [OCI Data Transfer](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm) | Supports both CLI and offline methods |
-| OCI | [rclone / OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) | General-purpose sync tool |
+| Google Cloud | [gcloud storage](https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud) | Recommended CLI for Cloud Storage transfers |
+| OCI | [OCI CLI Object Storage sync](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/os/object/sync.html) | Synchronizes a local file system with Object Storage |
+| OCI | [rclone](https://docs.oracle.com/en-us/iaas/Content/Object/data-migration.htm) | Migrates data to Object Storage |
 
 ### Object Storage-to-Object Storage Replication
 
-Continuously replicates from one object storage to another. Used for multi-cloud environments or DR purposes.
+For disaster recovery, consider bucket-to-bucket replication within a cloud or built-in redundancy in a multi-region bucket.
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | S3 Cross-Region Replication (CRR) | Supports both same-account and cross-account |
-| AWS | S3 Replication Time Control (RTC) | SLA of 99.99% replicated within 15 minutes |
+| AWS | S3 Replication Time Control (RTC) | SLA of 99.9% replicated within 15 minutes per region pair per month |
 | Azure | Blob Object Replication | Asynchronous replication across accounts |
-| Google Cloud | Cloud Storage Cross-Region / Multi-Region | Automatic replication when selecting the storage class |
-| OCI | Object Storage Replication | Replication across regions/namespaces |
+| Google Cloud | Cloud Storage Dual-region / Multi-region | Automatic replication across regions based on the bucket location type |
+| OCI | Object Storage Replication | Asynchronous replication to a region and bucket specified by policy |
 
 ## Offline Transfer Services
 

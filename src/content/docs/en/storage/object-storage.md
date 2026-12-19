@@ -58,11 +58,11 @@ If you're unsure, start with the standard class. After analyzing access patterns
 
 **AWS S3** — Integrates with tools and applications that use the S3 API.
 
-AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Tables support direct streaming ingestion via the PutRows API into Iceberg tables, and general purpose buckets can use GetPart to read individual parts of a multipart upload even before the upload completes.
+AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Tables support direct streaming ingestion via the PutRows API into Iceberg tables, and general purpose buckets can use GetPart to read individual parts of a multipart upload even before the upload completes. S3 Vectors can record requests in [server access logs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html) and deliver them to a general purpose bucket in the same account and Region.
 
 S3 Metadata removed the monthly live inventory maintenance fee that previously applied to buckets with more than one billion objects. S3 Annotations attaches custom metadata to object versions. Enable annotation tables in S3 Metadata to query annotations from Athena and similar tools.
 
-**Azure Blob Storage** — Blob Storage and Data Lake Storage Gen2 are unified within the same storage account. Hierarchical namespace (folder structure) support makes file management convenient for big data workloads. Integration with Microsoft Fabric simplifies building analytics pipelines.
+**Azure Blob Storage** — Blob Storage and Data Lake Storage Gen2 are unified within the same storage account. Hierarchical namespace (folder structure) support makes file management convenient for big data workloads. Integration with Microsoft Fabric simplifies building analytics pipelines. [IPv6 support](https://learn.microsoft.com/azure/storage/common/storage-ipv6-endpoints) is in public preview and uses a separate public IPv6 endpoint.
 
 **Google Cloud Cloud Storage** — Multi-region and dual-region locations replicate data across regions automatically. Autoclass can switch storage classes automatically, and BigQuery can query Google Cloud Lakehouse (formerly BigLake) tables.
 

@@ -58,11 +58,11 @@ AWS S3 Intelligent-Tiering、Azure Blob Storage Smart tier、Google Cloud Autocl
 
 **AWS S3** — S3 APIを使うツールやアプリケーションと連携できます。
 
-S3 Tables、S3 Metadata、S3 Vectors、**S3 Annotations**など、ストレージ自体に分析・AI機能を内蔵する方向へ進化しています。S3 TablesはPutRows APIでIcebergテーブルへ行を直接ストリーミング取り込みでき、汎用バケットではGetPartでマルチパートアップロードの個々のパートをアップロード完了前にも読み取れます。
+S3 Tables、S3 Metadata、S3 Vectors、**S3 Annotations**など、ストレージ自体に分析・AI機能を内蔵する方向へ進化しています。S3 TablesはPutRows APIでIcebergテーブルへ行を直接ストリーミング取り込みでき、汎用バケットではGetPartでマルチパートアップロードの個々のパートをアップロード完了前にも読み取れます。 S3 Vectorsはリクエストを [サーバーアクセスログ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html) に記録し、同じアカウントとリージョンの汎用バケットに配信できます。
 
 S3 Metadataでは、10億オブジェクトを超えるバケットに適用されていたlive inventoryの月次維持料金が廃止されました。S3 Annotationsはオブジェクトのバージョンにカスタムメタデータを付与します。S3 Metadataのannotationテーブルを有効にすると、Athenaなどからクエリできます。
 
-**Azure Blob Storage** — Blob StorageとData Lake Storage Gen2が同一のストレージアカウントで統合されます。階層的な名前空間(フォルダ構造)をサポートし、ビッグデータワークロードでのファイル管理が容易です。Microsoft Fabricとの統合により、分析パイプラインの構成が簡単になります。
+**Azure Blob Storage** — Blob StorageとData Lake Storage Gen2が同一のストレージアカウントで統合されます。階層的な名前空間(フォルダ構造)をサポートし、ビッグデータワークロードでのファイル管理が容易です。Microsoft Fabricとの統合により、分析パイプラインの構成が簡単になります。 [IPv6サポート](https://learn.microsoft.com/azure/storage/common/storage-ipv6-endpoints) はパブリックプレビューで、専用のIPv6パブリックエンドポイントを使用します。
 
 **Google Cloud Cloud Storage** — Multi-regionとDual-regionでは複数のリージョンに自動で複製されます。Autoclassでストレージクラスを自動切り替えでき、Google Cloud Lakehouse（旧BigLake）のテーブルをBigQueryからクエリできます。
 

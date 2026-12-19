@@ -50,7 +50,7 @@ Use this reference if you're familiar with one vendor and want to find the equiv
 | **Message queue** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **Event streaming** | MSK (Kafka) | Event Hubs | Pub/Sub | Streaming (Kafka-compatible) |
 | **Search** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
-| **Data pipeline (ETL)** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
+| **Data pipeline (ETL)** | Glue / MWAA | Data Factory | Dataflow / Managed Service for Apache Airflow | OCI Data Integration |
 | **Monitoring** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
 | **AI/LLM platform** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 

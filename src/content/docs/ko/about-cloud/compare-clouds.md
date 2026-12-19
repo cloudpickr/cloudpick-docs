@@ -50,7 +50,7 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 | **메시지 큐** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **이벤트 스트리밍** | MSK (Kafka) | Event Hubs | Pub/Sub | Streaming (Kafka 호환) |
 | **검색** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
-| **데이터 파이프라인 (ETL)** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
+| **데이터 파이프라인 (ETL)** | Glue / MWAA | Data Factory | Dataflow / Managed Service for Apache Airflow | OCI Data Integration |
 | **모니터링** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
 | **AI/LLM 플랫폼** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 

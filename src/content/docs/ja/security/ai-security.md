@@ -91,7 +91,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 | **行動の可観測性・ログ監視** | エージェントのネットワーク・ツール・ファイル活動をリアルタイムに観測し、異常な逸脱を即座に遮断（本事件の主要な悪化要因はログ監視の欠如だった） |
 | **人間の承認ゲート** | 外部システムに影響を与える行為は人間の承認を必須とする |
 
-マルチクラウドの観点では、エージェント実行環境（マネージドエージェントプラットフォームまたは自前構築）の**エグレスポリシー・隔離レベル・監査ログ提供の有無**をベンダー選定基準に含めるべきです。 [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) の for agents と for threats は、gated preview です。[ソフトウェアサプライチェーンのブロック機能](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) は公開 Preview で、インストール前にオープンソースパッケージを検査し、不正なパッケージをブロックします。[AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) は監査証跡を継続的に収集する GA サービスです。
+マルチクラウドの観点では、エージェント実行環境（マネージドエージェントプラットフォームまたは自前構築）の**エグレスポリシー・隔離レベル・監査ログ提供の有無**をベンダー選定基準に含めるべきです。 [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) の for agents と for threats は、gated preview です。[ソフトウェアサプライチェーンのブロック機能](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) は公開 Preview で、インストール前にオープンソースパッケージを検査し、不正なパッケージをブロックします。[AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) は監査証跡を継続的に収集する GA サービスです。 [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/) は Active Threat Defense のマネージドルールグループで、エージェント型攻撃フレームワーク（AOF）に関連するトラフィックを検出します。[AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) は Amazon IP レピュテーションリストを使用して、関連インフラストラクチャからのリクエストを検出します。
 
 ## ベンダー別ガードレールサービス
 
@@ -101,7 +101,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 有害コンテンツ検知 (暴力/憎悪/性的/自傷)、プロンプトシールド |
 | Azure | [Microsoft Defender のローカル AI エージェント向けランタイム保護](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 の発表では、対応する Windows エージェント向けに GA。Defender for Endpoint P2 で Audit と Block モードを提供。[Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) では Preview と表記 |
 | Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 安全カテゴリ別の遮断しきい値設定 |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 対応ドキュメントに埋め込まれた画像のスクリーニング（GA） |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 対応ドキュメントに埋め込まれた画像のスクリーニング（GA）。プロジェクトレベルのフロア設定でデータレジデンシーの適用が GA。フィルターバージョン v1・v2 は提供終了（Retired。1つのリージョンでは v1 が Stable のまま）。終了したバージョンを指定する既存テンプレートには、そのリージョンの Stable バージョンが適用される。 |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026年5月GA。** Geminiベースの自律型セキュリティプラットフォーム。Wiz + Mandiant + Security Operationsを統合。脅威モデリング、自動対応、継続的モニタリング |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | コンテンツモデレーション、PII検知、プロンプトインジェクション対策 |
 

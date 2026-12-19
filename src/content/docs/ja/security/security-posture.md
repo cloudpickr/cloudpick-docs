@@ -26,11 +26,11 @@ description: "クラウドセキュリティ態勢管理(CSPM)、ワークロー
 
 | 領域 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **CSPM** | [Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html) | [Defender for Cloud (CSPM)](https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management) | [Security Command Center Enterprise](https://cloud.google.com/security-command-center/docs) — Google Unified SecurityポートフォリオのCSPM構成要素。Mandiant脅威インテリジェンス統合 | [Cloud Guard](https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm) |
+| **CSPM** | [Security Hub / Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html) | [Defender for Cloud (CSPM)](https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management) | [Security Command Center](https://cloud.google.com/security-command-center/docs) (Standard・Premium、Enterpriseティアは2027-05-21終了予定) — Mandiant脅威インテリジェンス統合 | [Cloud Guard](https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm) |
 | **CWPP** | [GuardDuty Runtime Monitoring](https://docs.aws.amazon.com/guardduty/latest/ug/runtime-monitoring.html) + [Inspector](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html) | [Defender for Servers/Containers](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-servers-introduction) | [SCC Premium (VM Threat Detection)](https://cloud.google.com/security-command-center/docs/concepts-vm-threat-detection-overview) | [Cloud Guard (Threat Detector)](https://docs.oracle.com/en-us/iaas/cloud-guard/using/detect-recipes.htm) |
 | **脅威検知** | [GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html) | [Defender for Cloud + Sentinel](https://learn.microsoft.com/azure/sentinel/overview) | [SCC Event Threat Detection](https://cloud.google.com/security-command-center/docs/concepts-event-threat-detection-overview) | [Cloud Guard (Activity Detector)](https://docs.oracle.com/en-us/iaas/cloud-guard/using/detect-recipes.htm) |
-| **SIEM/SOAR** | [Security Lake](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html) + サードパーティ | [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/) | [Chronicle SIEM](https://cloud.google.com/chronicle/docs) | [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm) (ログ分析) + サードパーティSIEM |
-| **コスト** | GuardDuty従量課金、Security Hubは検査ごとに課金 | Defenderはプラン別課金 | SCC Standardは無料 / Premium・Enterpriseは課金 | Cloud Guardは無料 |
+| **SIEM/SOAR** | [Security Lake](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html) + サードパーティ | [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/) | [Google Security Operations](https://cloud.google.com/chronicle/docs) (旧Chronicle SIEM) | [Oracle Log Analytics](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) (旧OCI Logging Analytics、ログ分析) + サードパーティSIEM |
+| **コスト** | GuardDuty従量課金、Security Hub Essentialsプランはリソース単位課金(30日間無料トライアル)、Extendedプランは別課金、Security Hub CSPMは別課金 | Defenderはプラン別課金 | SCC Standardは無料 / Premiumは課金 (Enterpriseは2027-05-21終了予定) | Cloud Guardは無料 (有料テナンシの構成・活動検知を標準提供) |
 
 ## CIS Benchmarks
 
@@ -51,7 +51,7 @@ description: "クラウドセキュリティ態勢管理(CSPM)、ワークロー
 
 | ベンダー | サービス | CIS対応 |
 | --- | --- | --- |
-| AWS | Security Hub | CIS AWS Foundations Benchmark v1.4/v3.0の自動評価。スコアダッシュボード |
+| AWS | Security Hub CSPM | CIS AWS Foundations Benchmark v1.4/v3.0/v5.0の自動評価。スコアダッシュボード |
 | Azure | Defender for Cloud | CIS Azure Foundationsベースのコンプライアンスダッシュボード。推奨事項の自動生成 |
 | Google Cloud | Security Command Center | CIS Google Cloud Foundationsベースのスキャン。Security Health Analytics |
 | OCI | Cloud Guard | CIS OCI Foundations BenchmarkベースのDetectorレシピを標準提供 |
@@ -91,11 +91,11 @@ Defender for Cloudがワークロードごとの脅威を検知し、Sentinelが
 
 #### Google Cloud Security Command Center
 
-Event Threat DetectionがCloud Audit Logs、VPC Flow Logsを分析して脅威を検知します。Chronicle SIEMと連携すると、大規模なログ分析と脅威ハンティングが可能になります。
+Event Threat DetectionがCloud Audit Logs、VPC Flow Logsを分析して脅威を検知します。Google Security Operations(旧Chronicle SIEM)と連携すると、大規模なログ分析と脅威ハンティングが可能になります。
 
 #### OCI Cloud Guard
 
-**Detector** (検知)と**Responder** (対応)で構成されます。構成上の問題や活動の異常を検知すると、自動的に対応アクション(リソース無効化、タグ追加、通知など)を実行します。標準提供され、追加コストはありません。
+**Detector** (検知)と**Responder** (対応)で構成されます。構成上の問題や活動の異常を検知すると、自動的に対応アクション(リソース無効化、タグ追加、通知など)を実行します。有料テナンシでは構成・活動検知機能が追加コストなしで標準提供されます(Instance Securityなど一部機能は別途課金)。
 
 ## 自動対応 (Auto-Remediation)
 
@@ -160,7 +160,7 @@ graph LR
 ### Google Cloud
 
 - [Google Cloud Security Command Center ドキュメント](https://cloud.google.com/security-command-center/docs)
-- [Google Cloud Chronicle SIEM](https://cloud.google.com/chronicle/docs)
+- [Google Security Operations (旧Chronicle SIEM)](https://cloud.google.com/chronicle/docs)
 
 ### OCI
 

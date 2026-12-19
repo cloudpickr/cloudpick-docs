@@ -31,7 +31,6 @@ GitBook 시절 주소인 `https://docs.cloudpick.kr/~gitbook/mcp`는 접속 자�
 {
   "mcpServers": {
     "cloudpick-docs": {
-      "type": "streamable-http",
       "url": "https://docs.cloudpick.kr/mcp"
     }
   }
@@ -40,45 +39,39 @@ GitBook 시절 주소인 `https://docs.cloudpick.kr/~gitbook/mcp`는 접속 자�
 
 ### Claude Desktop
 
-`claude_desktop_config.json`:
+원격 MCP 서버는 로컬 `stdio` 전용인 `claude_desktop_config.json` 대신 Connectors 설정에서 추가합니다. **Settings → Connectors**에서 `+ Add` → `Add custom connector`를 선택한 뒤, 원격 MCP 서버 URL에 `https://docs.cloudpick.kr/mcp`를 입력하고 Sign-in method로 `No sign-in`을 선택하세요.
+
+### Cursor
+
+`.cursor/mcp.json` (프로젝트) 또는 `~/.cursor/mcp.json` (글로벌):
 
 ```json
 {
   "mcpServers": {
     "cloudpick-docs": {
-      "type": "streamable-http",
       "url": "https://docs.cloudpick.kr/mcp"
     }
-  }
-}
-```
-
-### Cursor
-
-Settings → MCP Servers → Add:
-
-```json
-{
-  "cloudpick-docs": {
-    "url": "https://docs.cloudpick.kr/mcp"
   }
 }
 ```
 
 ### VS Code (GitHub Copilot)
 
-`.vscode/mcp.json`:
+워크스페이스 루트의 `.mcp.json` 또는 `~/.copilot/mcp-config.json`(`$COPILOT_HOME/mcp-config.json`):
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "cloudpick-docs": {
       "type": "http",
-      "url": "https://docs.cloudpick.kr/mcp"
+      "url": "https://docs.cloudpick.kr/mcp",
+      "tools": ["*"]
     }
   }
 }
 ```
+
+신규 Copilot 설정에는 위 `mcpServers` 형식을 사용합니다(구 `.vscode/mcp.json`의 `servers` 형식은 deprecated).
 
 ## 사용 가능한 도구
 

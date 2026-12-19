@@ -96,10 +96,10 @@ Each vendor provides a workload review tool based on its Well-Architected Framew
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Tool name** | Well-Architected Tool | Well-Architected Review (Assessment) | Architecture Framework checklist | Cloud Advisor |
-| **Location** | Built into AWS Console | Azure Advisor + separate Assessment | Document-based checklist | Built into OCI Console |
+| **Tool name** | Well-Architected Tool | Well-Architected Review (Assessment) | Well-Architected Framework guides & agent skills | Cloud Advisor |
+| **Location** | Built into AWS Console | Azure Advisor + Microsoft Learn Assessment | Official docs & AI agent skills | Built into OCI Console |
 | **Automated analysis** | Partially automated (integrates with Trusted Advisor) | Azure Advisor recommends automatically | Recommender recommends automatically | Cloud Advisor recommends automatically |
-| **Report** | PDF/JSON export | Assessment report | — | — |
+| **Report** | PDF report (JSON via API) | Assessment report (CSV export) | — | — |
 | **Cost** | Free | Free | Free | Free |
 
 ### AWS Well-Architected Tool
@@ -110,9 +110,9 @@ A tool built into the AWS Console. You define a workload and answer questions fo
 
 Azure Advisor automatically analyzes resources and presents recommendations, and a separate Assessment tool enables a systematic review.
 
-### Google Cloud Architecture Framework
+### Google Cloud Well-Architected Framework
 
-Provides a document-based checklist and guidance, with Recommender and Active Assist automatically presenting optimization recommendations.
+Provides official documentation guides and AI agent evaluation skills, with Recommender and Active Assist automatically presenting optimization recommendations.
 
 ## Cloud Adoption Framework (CAF)
 
@@ -120,11 +120,11 @@ While the Well-Architected Framework covers design best practices for individual
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Name** | AWS Cloud Adoption Framework | Azure Cloud Adoption Framework | Google Cloud Architecture Framework | OCI Landing Zone |
-| **Structure** | 6 perspectives (business, people, governance, platform, security, operations) | 9-stage methodology (strategy, plan, ready, adopt, govern, manage, etc.) | Adoption guidance included within the Architecture Framework | CIS Benchmark-based Landing Zone |
-| **Characteristics** | Stakeholder-centric, organized by perspective | Step-by-step execution guidance, includes Landing Zone | Integrated with the Architecture Framework | Terraform-based automated deployment |
+| **Name** | AWS Cloud Adoption Framework | Azure Cloud Adoption Framework | Google Cloud Adoption Framework | OCI Landing Zone |
+| **Structure** | 6 perspectives (business, people, governance, platform, security, operations) | 6 foundational areas (strategy, planning, architecture (ready), governance, security, management) + common scenarios | 4 themes (Lead, Learn, Scale, Secure) | CIS Benchmark-based Landing Zone |
+| **Characteristics** | Stakeholder-centric, organized by perspective | Step-by-step execution guidance, includes Landing Zone and scenario guides | Organizational readiness assessment and maturity model | Terraform-based automated deployment |
 
-AWS and Azure offer independent CAFs, while Google Cloud takes the form of including adoption guidance within its Architecture Framework. Azure's CAF is particularly well referenced by large organizations for cloud adoption, thanks to its detailed step-by-step guidance and Landing Zone configuration methods.
+AWS, Azure, and Google Cloud each offer an independent CAF. Azure's CAF provides six foundational areas alongside Landing Zone and common scenario guidance, while Google Cloud supports organizational cloud readiness around four themes (Lead, Learn, Scale, and Secure).
 
 ## Common mistakes
 

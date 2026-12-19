@@ -170,15 +170,15 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 
 ## マルチクラウドモデルアクセスの変化 (2025-2026)
 
-2025～2026年にかけて、モデル提供社とクラウドベンダー間の関係が変化しています。最大の変化はOpenAI-Microsoft独占の終了であり、その他の提供社もチャネルを拡大しています。
+2025～2026年には、モデル提供各社がクラウドでの提供経路を拡大しました。OpenAIとMicrosoftも契約を改定し、OpenAIが複数のクラウドを通じて製品を提供できるようになりました。
 
 | 時期 | イベント | 影響 |
 | --- | --- | --- |
-| 2026.04 | **OpenAI-Microsoft独占終了** | OpenAIモデルをAzure以外のプラットフォームでも提供可能に |
-| 2026.04 | **OpenAIモデル → Bedrock提供開始** | 独占終了直後にGPT-5.xがBedrockに登場 |
-| 2025-2026 | **SpaceXAI(旧xAI) Grokのマルチクラウド展開** | Azure AI Foundry(2025.09), Vertex AI, OCI, Bedrock(Grok 4.7、GovCloud 2026.10含む) |
+| 2026.04 | **OpenAI–Microsoft間の契約改定** | Microsoftのライセンスが非独占となり、Azureでの先行提供の原則は継続 |
+| 2026.04～06 | **OpenAIモデルをBedrockで提供** | 4月に限定プレビューが始まり、6月にGPT-5.5とGPT-5.4を一般提供 |
+| 2025～2026 | **Grokのマルチクラウド提供** | Azure AI FoundryでGrok 4（2025.09）、Google Cloud・OCI・BedrockでGrok 4.7を提供（BedrockのAWS GovCloud (US)は2026.10に追加） |
 | 2025-2026 | **Anthropic Claudeのチャネル強化** | Bedrock/Vertexに加え、Microsoft Foundryでも提供 |
-| 2026.09 | **フラッグシップ世代刷新の波** | OpenAI GPT-6系(Astra/Sol/Luna)、Anthropic Opus 5.5がAPI・Bedrock・Vertex・Foundryへ展開 |
+| 2026.09 | **GPT-6シリーズとClaude Opus 5.5の提供開始** | GPT-6 Astra・Sol・LunaはOpenAI API、Claude Opus 5.5はClaude API・Bedrock・Google Cloud・Foundryで提供 |
 | 2026.11 | **Gemini 4・Claude Fable 5.2の提供開始** | Gemini 4(Hydrogen・Carbon・Neon)がGemini Enterprise Agent PlatformでGA、Fable 5.2がAPI・Bedrock・Vertex・Foundryで提供 |
 | 2026.12 | **Amazon Ergo-1.0 Bedrock GA** | AWS自社開発のオープンウェイトモデルをBedrockで提供し、重みはHugging Faceからも入手可能 |
 
@@ -194,11 +194,11 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 
 | 戦略 | 説明 | ベンダー対応 |
 | --- | --- | --- |
-| **Flex/バッチ推論** | レイテンシに敏感でないワークロードを低優先度で処理してコスト削減 | Bedrock Flex Inference, Azure Batch API, Vertex Batch Predictions |
-| **モデルルーティング** | 単純なクエリは軽量モデル(Flash/Haiku/mini)、複雑なクエリのみ高性能モデルに分岐 | Bedrock IntelligentPromptRouter, Bedrock smart routing(gated Preview), 自社構築 |
-| **プロンプトキャッシング** | 同一のシステムプロンプト/コンテキストをキャッシュして繰り返しトークンのコストを削減 | Anthropic Prompt Caching, OpenAI Cached Tokens, Gemini Context Caching |
+| **Flex/バッチ推論** | 応答の遅延を許容できる処理にFlex料金ティアまたは非同期バッチを使ってコストを削減 | Amazon Bedrock Flex, Azure OpenAI Batch API, Geminiのバッチ推論 |
+| **モデルルーティング** | リクエストの複雑さに応じて軽量モデルと高性能モデルに振り分け | Bedrock intelligent prompt routing, Bedrock smart routing（一部の顧客向けプレビュー）, 独自実装 |
+| **プロンプトキャッシング** | 共通のプロンプト接頭部やコンテキストを再利用し、キャッシュヒット時の入力コストを削減 | Anthropic Prompt Caching, OpenAI Prompt Caching, Gemini Context Caching |
 | **長期コンテキスト vs RAG** | モデルのコンテキストウィンドウ拡張(1M+トークン)によりRAGなしでも十分な場合が発生 | Gemini 4系, Claude Opus系 |
-| **GPU価格競争** | ハイパースケーラー間でのGPUインスタンス価格引き下げ傾向 | AWS, Azure, GCP競争的値下げ |
+| **GPUインスタンスのコスト比較** | 必要なGPUと処理量を基準にインスタンスのコストを比較 | 各ベンダーの公式料金ページを参照 |
 
 :::note
 推論コストはモデル別、ベンダー別に随時変更されます。正確な現在の価格は各ベンダーの公式価格ページを確認してください。コストトラッキングと予算管理は[LLMOps](../../ai/llmops/)で詳しく扱います。
@@ -226,16 +226,16 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 
 ### Azure
 
-- [Microsoft Foundry(旧Azure OpenAI) Service文書](https://learn.microsoft.com/ja-jp/azure/ai-services/openai/)
+- [Microsoft Foundry文書](https://learn.microsoft.com/ja-jp/azure/foundry/)
 - [Azure Machine Learning文書](https://learn.microsoft.com/ja-jp/azure/machine-learning/)
 
 ### Google Cloud
 
-- [Vertex AI文書](https://cloud.google.com/vertex-ai/docs)
-- [Gemini API文書](https://cloud.google.com/vertex-ai/generative-ai/docs)
+- [Google Cloud Geminiプラットフォーム文書](https://docs.cloud.google.com/gemini/platform)
+- [Gemini API文書](https://aistudio.google.com/docs)
 
 ### OCI
 
 - [OCI AI Services文書](https://www.oracle.com/artificial-intelligence/ai-services/)
-- [OCI Data Science文書](https://docs.oracle.com/en-us/iaas/data-science/using/data-science.htm)
+- [OCI Data Science文書](https://docs.oracle.com/en-us/iaas/Content/data-science/using/home.htm)
 - [OCI Enterprise AI(旧OCI Generative AI)文書](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)

@@ -76,7 +76,7 @@ VMは**管理負担が最も大きいコンピューティングサービス**�
 | Armベースのコスト削減が目標のとき | AWS EC2 Graviton |
 | 無料枠でArm VMを使用したいとき | OCI Ampere A1 |
 | GPU/AIアクセラレータ + 自社チップ(Inferentia、Trainium)が必要なとき | AWS EC2 (P5、Inf2、Trn1/Trn2/Trn3) |
-| Bare Metalサーバーが必要なとき | OCI Bare Metal、AWS Bare Metal、またはGoogle Cloud C4Dベアメタル（GA）。ローカルSSDを備えた `*-lssd-metal` とインスタンスあたり最大10個のNICのサポートはプレビュー |
+| Bare Metalサーバーが必要なとき | OCI Bare Metal、AWS Bare Metal、またはGoogle Cloud C4Dベアメタル（GA）。ローカルSSDを備えた `*-lssd-metal` とインスタンスあたり最大10個のNICのサポートは2026-12-15にGAとなり、ベアメタルインスタンスには専用ホストサーバーが必要です |
 
 ## 購入オプション (価格モデル)
 

@@ -41,8 +41,8 @@ Apache Lucene (検索エンジンライブラリ)
 ```
 
 - **Solr**: 依然として使用されていますが、クラウド管理型サービスがほとんどありません。オンプレミスのレガシーに残っているケースが多い
-- **Elasticsearch**: Elastic社がライセンスを変更 (SSPL)。Elastic Cloudで管理型を提供
-- **OpenSearch**: AWSがフォーク。クラウド管理型の主流。Valkeyと似た文脈 (ライセンス問題 → オープンソースフォーク)
+- **Elasticsearch**: Elastic社がライセンスを変更(ELv2/SSPL、後にAGPLv3を追加)。Elastic Cloudで管理型を提供
+- **OpenSearch**: AWSが2021年にフォークし、Linux Foundation傘下のプロジェクトとして運営。Valkeyと似た文脈 (ライセンス問題 → オープンソースフォーク)
 
 ### ログ分析がなぜ「検索」なのか
 
@@ -64,10 +64,10 @@ Apache Lucene (検索エンジンライブラリ)
 
 | ベンダー | 全文検索 | AI検索 (ハイブリッド) | ログ分析 |
 | --- | --- | --- | --- |
-| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
-| Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/) | AI Search (ベクトル + キーワード + セマンティック) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
-| Google Cloud | — (Firestore全文検索は限定的) | [Vertex AI Search](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
-| OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm) |
+| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (管理型・Serverless) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/) | Foundry IQ / AI Search (ベクトル + キーワード + セマンティック) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
+| Google Cloud | — (専用エンジンなし; Firestore Enterpriseはテキスト検索対応) | [Agent Search (旧Vertex AI Search)](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
+| OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Log Analytics (旧Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) |
 
 ## いつ何を選ぶべきか
 
@@ -76,7 +76,7 @@ Apache Lucene (検索エンジンライブラリ)
 | 製品カタログ検索 (キーワード + フィルター) | OpenSearch, Azure AI Search |
 | AIベースの質問応答 (RAG) | [ベクトルストア](../../ai/vector-store/) + ハイブリッド検索 |
 | 大量ログ検索 + ダッシュボード | OpenSearch (Dashboards), Log Analytics, Cloud Logging |
-| コスト最小化のログ長期保管 + クエリ | S3 + Athena, BigQuery, OCI Object Storage + Logging Analytics |
+| コスト最小化のログ長期保管 + クエリ | S3 + Athena, BigQuery, OCI Object Storage + Log Analytics |
 | 多言語・CJK形態素解析が必要 | OpenSearch (kuromoji, noriプラグイン), Azure AI Search (言語別アナライザー) |
 
 ## よくある間違い
@@ -100,15 +100,15 @@ Apache Lucene (検索エンジンライブラリ)
 
 ### Azure
 
-- [Azure AI Search 文書](https://learn.microsoft.com/azure/search/)
+- [Foundry IQ (Azure AI Search) 文書](https://learn.microsoft.com/azure/search/)
 - [Log Analytics 文書](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs)
 
 ### Google Cloud
 
-- [Vertex AI Search 文書](https://cloud.google.com/generative-ai-app-builder/docs)
+- [Agent Search (旧Vertex AI Search) 文書](https://cloud.google.com/generative-ai-app-builder/docs)
 - [Cloud Logging 文書](https://cloud.google.com/logging/docs)
 
 ### OCI
 
 - [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm)
-- [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm)
+- [OCI Log Analytics (旧Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm)

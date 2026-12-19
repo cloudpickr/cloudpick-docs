@@ -41,7 +41,7 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ。Aurora PostgreSQL Limitless Database（自動水平シャーディング、GA）対応 |
 | AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07）。監査ロギングGA（2026.11） |
 | Azure | Azure SQL Database / SQL Managed Instance | 管理型 | SQL Serverベース。Database AgentsはPreview（Fabric Database Hub、手動対応が必要） |
-| Azure | Azure Database for MySQL/PostgreSQL（Flexible Server） | 管理型 | オープンソースエンジン管理型。PostgreSQLはElastic Clusters（Citusベースの水平シャーディング）およびDatabase Agents限定Preview（VS Code、承認が必要）に対応 |
+| Azure | Azure Database for MySQL/PostgreSQL（Flexible Server） | 管理型 | オープンソースエンジン管理型。PostgreSQLはElastic Clusters（Citusベースの水平シャーディング）、Premium SSD v2の割合ベースストレージ自動拡張（GA、2026.12）、PITRバックアップ不変性（Preview、2026.11；有効化後は無効化不可・Elastic Clusters非対応）、PostgreSQL 19向けAI拡張スタック（azure_ai・pg_diskann・Apache AGE・pgvector；Preview、2026.12、Flexible Server限定）、Database Agents限定Preview（VS Code、承認が必要）に対応 |
 | Azure | Azure HorizonDB | **ネイティブ** | PostgreSQL互換。コンピューティング・ストレージ分離の分散ストレージ。ベクトルインデックス（pgvector・DiskANN）内蔵。GA（2026.11） |
 | Google Cloud | Cloud SQL | 管理型 | MySQL、PostgreSQL、SQL Server。Cloud SQL for MySQLブルーグリーンデプロイGA（2026.11） |
 | Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.9.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換。AlloyDB Express（PostgreSQL 18、scale-to-zero・最初の12か月間の月次無料枠）Preview（2026.11） |
@@ -61,7 +61,7 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | **容量** | 初期ディスクサイズを指定し、製品によって自動拡張に対応 | 自動拡張 |
 
 :::note
-2026年10月の発表によると、RDS for OracleとSQL Serverでは、最大上限を設定して追加ストレージボリュームにも自動拡張を適用できます。[AWS公式発表](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)を参照してください。
+2026年10月の発表によると、RDS for OracleとSQL Serverでは、最大上限を設定して追加ストレージボリュームにも自動拡張を適用でき（[AWS公式発表](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)）、2026年12月からは追加ストレージボリュームを使用するDBインスタンスでもクロスリージョン自動バックアップ（cross-Region automated backups）を正式サポートしています。
 :::
 
 ### グローバル分散DB

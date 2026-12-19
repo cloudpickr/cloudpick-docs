@@ -44,7 +44,6 @@ FDEs and SAs (Solutions Architects) both connect customers with technology, but 
 | **Customer relationship** | Advisory | Embedded |
 | **Deliverables** | Architecture diagrams, proposals, integration guides | Production code, custom integrations, deployment scripts |
 | **Success metrics** | Sales conversion rate, platform adoption rate | Deployment success rate, system stability, TTV (Time-to-Value) |
-| **Compensation (2026)** | $160K–$270K+ TC | $180K–$550K+ TC (frontier AI labs: $1M+) |
 
 ### Who Gets Hired, and When
 
@@ -62,9 +61,9 @@ FDEs and SIs (System Integrators) both write code on-site at the customer, but t
 | **Affiliation** | Product company (model company, SaaS vendor) | Separate consulting/SI firm |
 | **Purpose** | Land the company's own product in the customer's environment and feed product feedback back to headquarters | Build and deliver a system within the SOW (statement of work) scope on schedule |
 | **Code ownership** | Can contribute to the product core; reusable patterns feed back into the product | Owned by the customer; transitions to a maintenance contract after project completion |
-| **Duration** | Until the product lands (weeks to months, recurring) | SOW duration (months to years, clearly ending) |
+| **Duration** | Recurring until the product lands | Ends when the SOW period ends |
 | **Success metrics** | Product adoption rate, TTV, contribution to product improvement | Meeting deadlines, passing acceptance tests, sign-off |
-| **Staffing model** | Small elite team (1–3 people) | Large-scale staffing (dozens to hundreds) |
+| **Staffing model** | Small team | Larger staffing |
 | **Playbook** | None (works where a playbook doesn't yet exist) | Exists (methodology, deliverable templates) |
 | **Product feedback** | Core role — reflects field problems into the product roadmap | Limited — separate organization from the vendor |
 
@@ -73,7 +72,7 @@ In large public-sector and financial projects, a local SI commonly builds the ov
 :::
 
 :::caution
-In the 2025–2026 market, about 40% of postings labeled "FDE" are reportedly just rebranded SE (Sales Engineer) or PS (Professional Services) roles. You can distinguish them by code ownership, production responsibility, and whether there's a quota/OTE component.
+A title alone does not distinguish an FDE from an SE (Sales Engineer) or PS (Professional Services) role. Check production code ownership, operational responsibility, and whether a sales quota applies.
 :::
 
 ---
@@ -130,7 +129,7 @@ Understanding and connecting the customer's data is at the core of FDE work.
 
 ### AI/Agent Deployment
 
-The direct driver behind the surge in FDE demand in 2025–2026.
+Official 2026 announcements describe FDEs as engineers embedded in customer environments to deploy AI systems to production.
 
 - [Getting Started with AI](../../ai/getting-started/) — understanding AI products
 - [Advanced RAG Patterns](../../ai/rag-patterns/) — building RAG on customer data
@@ -159,16 +158,9 @@ Every customer environment differs, but these are the tools FDEs commonly work w
 
 ---
 
-## The Shift to Agentic Delivery
+## Agentic Delivery
 
-As of 2026, how FDEs work is changing.
-
-**Before**: Writing glue code by hand on-site, manual integration, taking weeks to months
-
-**Now**: A small human team combined with AI agents
-- Agents handle scaffolding, evaluation, and long-running workflows
-- Humans (FDEs) focus on discovery, governance, and go-live decisions
-- AWS's AI-Driven Development Lifecycle formalizes this pattern
+On June 30, 2026, AWS announced that AWS FDE uses agentic deployment technology and the AI-Driven Development Lifecycle. AI-DLC pairs AI-powered execution with human oversight: AI creates a plan and defers critical decisions to humans.
 
 For agent architecture patterns and the specific deployment/operations considerations (tool permissions, guardrails, human-in-the-loop), see [AI Agents](../../ai/agents/) for more detail.
 
@@ -181,9 +173,9 @@ For agent architecture patterns and the specific deployment/operations considera
 | Path | Description |
 | --- | --- |
 | IC track | FDE → Senior → Staff/Principal FDE |
-| Product transition | Field feedback → PM/TPM (the person who best understands product gaps) |
+| Product transition | Field feedback → PM/TPM |
 | GTM leadership | Leading a technical sales/deployment organization |
-| Founding a company | Many founders are former Palantir FDEs — the position that understands customer problems most deeply |
+| Founding a company | Understanding field problems → founding a product or service company |
 
 ---
 

@@ -27,7 +27,7 @@ That said, cloud isn't always cheaper. Workloads that run at a constant load 24/
 | --- | --- | --- | --- | --- |
 | **On-Demand** | None (base price) | — | None | Dev/test, services with unpredictable traffic |
 | **Reserved/Committed** | Varies by vendor and commitment type | Typically 1 or 3 years | None (contract-guaranteed) | Stable production, 24/7 operations |
-| **Spot/Preemptible** | 60-90% | — | **Yes** (vendor can reclaim) | Batch, CI/CD, data analytics |
+| **Spot/Preemptible** | Varies by vendor | — | **Yes** (vendor can reclaim) | Batch, CI/CD, data analytics |
 | **Free Tier** | 100% (within free limits) | — | Billed or stopped once free limits are exceeded | Learning, PoCs, small-scale experiments |
 
 ### On-Demand (Pay-As-You-Go)
@@ -40,11 +40,11 @@ Committing usage can earn a lower rate than on-demand. AWS Standard Reserved Ins
 
 ### Spot/Preemptible Instances
 
-You can use a vendor's idle resources at a 60-90% discount compared to on-demand. However, because the vendor can reclaim these resources, they can be interrupted at any time. They suit workloads resilient to interruption, such as batch processing, data analytics, and CI/CD builds.
+You can use a vendor's idle resources below the on-demand price. AWS Spot Instances are up to 90% off On-Demand, and Azure Spot Virtual Machines up to 90% off pay-as-you-go. Google Cloud Spot VMs offer up to 91% off for many machine types. OCI preemptible capacity costs 50% less than on-demand in all regions. The vendor can reclaim these resources, so they can be interrupted at any time. They suit batch processing, data analytics, and CI/CD builds.
 
 Handling interruptions:
 
-- **Interruption notice** — The vendor sends a notification to the metadata endpoint 2 minutes before reclamation (AWS) or 30 seconds before (Google Cloud/Azure). Your application must detect this signal, checkpoint any in-progress work, and shut down gracefully.
+- **Interruption notice** — AWS warns two minutes before it stops or terminates a Spot Instance. Azure gives 30 seconds' notice before evicting a Spot VM. A Google Cloud Spot VM defaults to a 0-second preemption notice, and you can set 120 seconds at creation. The following shutdown period is up to 30 seconds. OCI emits a preemption event two minutes before termination begins. Detect the signal, checkpoint in-progress work, and shut down gracefully.
 - **State recovery** — Periodically save job state to external storage (S3, Blob, and so on) as a checkpoint, and resume from the last checkpoint when a new instance starts.
 - **Automatic retry** — An Auto Scaling Group or Managed Instance Group automatically replaces interrupted instances. Combined with a job queue (SQS, and so on), failed jobs are automatically reprocessed on another instance.
 
@@ -57,21 +57,21 @@ Every vendor offers a free usage allowance for new users. It's a structure desig
 | Pricing Model | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **On-demand** | On-Demand | Pay-As-You-Go | On-Demand | Pay-As-You-Go |
-| **Committed discount (instance)** | Reserved Instances | Reserved VM Instances | — | — |
-| **Committed discount (flexible)** | Savings Plans | Azure Savings Plan | CUD (Committed Use) | Universal Credits |
-| **Spot** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
+| **Committed discount (instance)** | Reserved Instances | Reserved VM Instances | Resource-based CUD | — |
+| **Committed discount (flexible)** | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits |
+| **Spot** | Spot Instances | Spot Virtual Machines | Spot VMs | Preemptible Instances |
 | **Automatic discount** | — | — | SUD (Sustained Use) | — |
-| **Free egress** | — | — | 200GB/month | **10TB/month** |
-| **Free tier** | 12 months + Always Free | 12 months + Always Free | 90 days $300 + Always Free | Always Free (generous) |
-| **Billing unit** | Per second | Per second | Per second | Per second |
+| **Free egress** | 100GB/month | 100GB/month | Premium default 1 GiB/month; Standard 200 GiB/month | **10TB/month** |
+| **Free tier** | Up to $200 credit, Free plan up to 6 months, Always Free | 12-month free amounts + Always Free; $200 credit for 30 days | $300 credit for 90 days + Always Free | $300 credit for 30 days + Always Free |
+| **Billing unit** | Per second (60-second minimum) | VMs billed per minute | 1-minute minimum, then per second | VMs per second (1-minute minimum) |
 
 ### Key Differences
 
-**Google Cloud's SUD (Sustained Use Discounts)** — Automatic discount of up to 30% when usage exceeds a certain duration within a month, with no commitment required.
+**Google Cloud's SUD (Sustained Use Discounts)** — Applied automatically from monthly usage with no commitment. The maximum monthly discount is 20% or 30%, depending on the resource and machine type.
 
-**OCI's egress policy** — Free egress up to 10TB per month. This can create a significant cost difference in multi-cloud environments where data movement is frequent.
+**OCI's egress policy** — Always Free resources include 10 TB per month of outbound data. Frequent multi-cloud data movement can create a cost difference.
 
-**OCI Universal Credits** — A flexible commitment model usable across all OCI services, not tied to a specific service.
+**OCI Universal Credits** — Annual commitment credits apply to eligible Oracle IaaS and PaaS usage. The minimum term is 12 months.
 
 ## Watch Out for Hidden Costs
 

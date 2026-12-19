@@ -45,36 +45,36 @@ Direct console changes make it harder to reproduce an environment and track why 
 
 ### Unified Resource Management API
 
-For an IaC tool to manage resources, it must call each service's individual API. AWS has standardized this into a single API.
+IaC tools read and change resources through vendor management APIs. A common interface can cover supported resource types.
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | Cloud Control API | Manages all AWS + 3rd-party resources through a single CRUD-L API. Used as a backend by IaC tools like Terraform |
-| Azure | Azure Resource Manager (ARM) REST API | Controls every Azure resource through a single management layer. Can be called directly via the AzAPI Terraform provider |
-| Google Cloud | Infrastructure Manager API / individual APIs | Managed Terraform execution API and Config Connector (K8s API) |
+| AWS | Cloud Control API | Common CRUD-L operations for supported AWS and third-party resource types. Used by the Terraform AWSCC provider |
+| Azure | Azure Resource Manager (ARM) REST API | Azure resource management layer. Called directly by the AzAPI Terraform provider |
+| Google Cloud | Infrastructure Manager API / Kubernetes API | Managed Terraform runs or Kubernetes resource reconciliation through Config Connector |
 | OCI | OCI Resource Manager API | Terraform state management + resource provisioning API |
 
-Because Terraform can use Cloud Control API as the backend for new AWS resources instead of an individual service API, IaC support for newly released services arrives faster.
+When using the AWSCC provider with Terraform, check whether Cloud Control API supports the resource type.
 
 ## Key Differences
 
-**AWS CloudFormation / CDK** — Integrates fastest with AWS services. CloudFormation support is typically the first to arrive when a new service launches. CDK can leverage a programming language's conditionals, loops, and abstractions, making it advantageous for managing large-scale infrastructure. CDK Mixins GA (Mar 2026) makes composing reusable infrastructure patterns easier. CDK v2 remains current, with the Construct Library and CLI split into separate packages.
+**AWS CloudFormation / CDK** — CDK uses language features such as conditionals, loops, and abstractions to generate CloudFormation templates. CDK Mixins became generally available in March 2026 and let you compose reusable configurations. CDK v2 ships the Construct Library and CLI as separate packages.
 
 **Azure Bicep** — Replaces the complex JSON of ARM Templates with a concise DSL. The VS Code extension provides autocomplete and validation.
 
-**Terraform** — The de facto standard in multicloud environments. A single language (HCL) can manage AWS, Azure, and Google Cloud all at once. Requires state file management. The latest stable version is the 1.16 series, providing dynamic module sources (variables in source/version fields), a formal variable/output deprecation mechanism, and inline type conversion functions.
+**Terraform** — Uses providers to manage AWS, Azure, Google Cloud, and other resources in a single language (HCL). Terraform records the mapping between managed configuration and deployed resources in state.
 
-**OpenTofu** — An MPL-2.0 open-source fork of Terraform and CNCF Sandbox project (joined Apr 2025). The latest stable version is 1.12. It independently develops differentiating features such as state file encryption, early variable evaluation, and ephemeral values, while maintaining high compatibility with Terraform HCL.
+**OpenTofu** — An MPL-2.0 open-source fork of Terraform and a CNCF Sandbox project. Supports state encryption and early variable evaluation. Check module and provider compatibility before migrating.
 
 **OCI Resource Manager** — A Terraform-based managed IaC service that lets you operate state file management and resource provisioning together from the OCI console.
 
 ## Terraform State Management
 
-Terraform stores the current infrastructure state in a `terraform.tfstate` file. This file serves the following roles:
+Terraform stores state in the configured backend. The default local backend uses a file named `terraform.tfstate`. State serves the following roles.
 
 - **Resource mapping** — Links resources in code to actual cloud resource IDs
-- **Dependency tracking** — Determines which resources to process first/last on a change
-- **Performance optimization** — Uses cached state instead of querying every resource each time
+- **Dependency metadata** — Helps determine deletion order after a resource is removed from configuration
+- **Attribute cache** — Records resource attributes in state. A default `plan` refreshes them from the deployed resources
 
 ### Local vs Remote Backend
 
@@ -84,18 +84,18 @@ The `terraform.tfstate` file contains resource IDs, IPs, etc., and secrets can b
 
 | Approach | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Local state** | Simple to configure | No team collaboration, risk of file loss, secrets stored as plaintext |
-| **Remote backend** | Team collaboration, locking, encryption, version control | Requires initial setup |
+| **Local state** | Simple to configure | Sharing and recovery require separate handling. Secrets can be stored in plaintext |
+| **Remote backend** | Shared state. Locking, encryption, and versioning depend on the backend and its configuration | Requires initial setup |
 
 ### Remote Backend Options
 
 | Backend | Use case |
 | --- | --- |
-| **S3 + DynamoDB** | AWS environment. S3 stores state, DynamoDB provides concurrent-execution locking |
+| **Amazon S3** | State storage and locking with `use_lockfile`. DynamoDB-based locking is deprecated |
 | **Azure Storage** | Azure environment. Blob Storage + Lease-based locking |
 | **GCS** | Google Cloud environment. Object versioning tracks history |
-| **OCI Resource Manager** | OCI-managed backend. Manages state and execution together within OCI |
-| **Terraform Cloud / HCP Terraform** | Multicloud. Integrated UI, policy, and team management |
+| **OCI Resource Manager** | Managed service for Terraform state and job execution in OCI |
+| **HCP Terraform** | Multicloud. Integrated UI, policy, and team management |
 
 ## Module Design Best Practices
 

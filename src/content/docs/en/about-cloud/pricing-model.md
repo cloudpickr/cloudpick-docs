@@ -79,26 +79,26 @@ These are the most commonly overlooked items in cloud costs. Because these costs
 
 ### Data Transfer (Egress) Costs
 
-Uploading data to the cloud (ingress) is free, but sending data out of the cloud (egress) is billed. This cost can be substantial for workloads that frequently transfer large volumes of data externally.
+Sending data out of the cloud (egress) is billed beyond the free allowance. Azure, Google Cloud, and OCI document inbound data transfer as free. Egress cost can be substantial for workloads that frequently transfer large volumes externally.
 
 | Vendor | Free Allowance | Rate Beyond That | When Switching to Another Cloud |
 | --- | --- | --- | --- |
-| AWS | 100GB/month | $0.09-0.12/GB (varies by region) | Free (application required) |
-| Azure | 100GB/month | $0.08-0.12/GB | Free (application required) |
-| Google Cloud | 200GB/month | $0.08-0.12/GB | Free (application required) |
-| OCI | **10TB/month** | $0.0085/GB | Not applicable (default free allowance is generally sufficient) |
+| AWS | 100GB/month (except China and GovCloud; aggregated across services and Regions) | Varies by Region and tier | Free when moving all data off AWS or off one service (eligibility check) |
+| Azure | 100GB/month | Varies by source continent and routing | Free (credit request) |
+| Google Cloud | Premium default 1 GiB/month; Standard 200 GiB/month | Varies by tier and destination | Free (submit an Exit Notice) |
+| OCI | **10TB/month** | Varies by origin region group | — |
 
 :::note
-AWS, Azure, and Google Cloud all offer policies that waive egress costs when fully migrating to another cloud or on-premises. However, advance application is required, and this does not apply to routine data transfer.
+AWS, Azure, and Google Cloud provide a process that waives egress charges or returns them as credit when moving data to another cloud or on-premises. This does not apply to routine data transfer.
 :::
 
 ### Multi-Cloud Data Movement — Cost and Latency
 
 The biggest practical barriers when considering multi-cloud are **inter-cloud data transfer costs** and **latency caused by physical distance**.
 
-**Data gravity:** Compute resources inevitably gravitate toward where data has accumulated. The cost of moving petabyte-scale data to another vendor can reach tens of thousands to hundreds of thousands of dollars.
+**Data gravity:** Compute resources inevitably gravitate toward where data has accumulated. Moving large volumes of data to another vendor can increase egress cost.
 
-**Latency when distributing across clouds:** Splitting tiers across clouds — for example, Web (AWS) and DB (OCI) — adds round-trip latency (RTT). RTT between AZs within the same region is about 1ms, but a dedicated connection between clouds adds 5–20ms. This difference can significantly affect perceived performance for services with heavy API call volume.
+**Latency when distributing across clouds:** Splitting tiers across clouds — for example, Web (AWS) and DB (OCI) — adds round-trip latency (RTT). Latency on a cross-cloud connection can be higher than inside one region. For services with heavy API call volume, this difference can affect perceived performance.
 
 **Decision criteria for multi-cloud distribution:**
 
@@ -147,7 +147,7 @@ Each vendor provides tools for monitoring and optimizing costs.
 
 ### Standards and Frameworks
 
-- [FinOps Foundation — FinOps Framework](https://finops.org/framework) — Cloud cost management framework
+- [FinOps Foundation — FinOps Framework](https://www.finops.org/framework/) — Cloud cost management framework
 - [FinOps Foundation — FOCUS Specification](https://focus.finops.org/) — Standardization spec for multi-cloud cost data
 - [Flexera State of the Cloud Report](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) — Annual report on cloud cost/adoption trends
 
@@ -163,7 +163,7 @@ Each vendor provides tools for monitoring and optimizing costs.
 - [Azure Pricing](https://azure.microsoft.com/ko-kr/pricing/)
 - [Azure Pricing Calculator](https://azure.microsoft.com/ko-kr/pricing/calculator/)
 - [Azure Cost Management](https://azure.microsoft.com/ko-kr/products/cost-management/)
-- [Azure Free Account](https://azure.microsoft.com/ko-kr/free/)
+- [Azure Free Account](https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account)
 
 ### Google Cloud
 

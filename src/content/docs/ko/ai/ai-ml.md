@@ -43,7 +43,7 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 | **텍스트 (LLM)** | 텍스트 → 텍스트 | GPT-6 계열, Claude Opus 5.5, Gemini 4 계열 | 챗봇, 요약, 코드 생성 |
 | **이미지 생성** | 텍스트 → 이미지 | GPT Image 계열, MAI-Image, Gemini 이미지 모델(Nano Banana 계열) | 마케팅, 디자인 |
 | **음성 (TTS/STT)** | 텍스트 ↔ 음성 | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | 회의록, ARS, 접근성, 음성 에이전트 |
-| **비디오 생성** | 텍스트 → 비디오 | Nova Reel, Veo 3.1, Gemini Omni 1.2 Flash | 광고, 숏폼 |
+| **비디오 생성** | 텍스트 → 비디오 | Nova Reel(2026-09-30 EOL), Veo 3.1, Gemini Omni 1.2 Flash | 광고, 숏폼 |
 | **비디오 이해** | 비디오 → 텍스트 | Bedrock(TwelveLabs Pegasus), Vertex AI(Gemini), Azure AI Content Understanding, OCI Generative AI(Video Understanding) | 영상 검색, 장면 분석, 자막·요약 |
 | **멀티모달** | 텍스트+이미지(+음성 등은 모델별) → 텍스트 | GPT-6 계열, Gemini 4 계열, Claude Opus 5.5 | 문서 이해, 이미지 분석 |
 | **임베딩** | 텍스트/이미지 → 벡터 | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG, 유사도 검색 |
@@ -87,7 +87,7 @@ Strands Decider 2B는 Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 �
 | **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic 등) + **Nova 2**(Lite는 GA, Pro는 Preview, Nova 2.5 Sonic은 음성 GA), **Amazon Ergo-1.0**(오픈웨이트 MoE, 2026년 12월 GA) | — (Bedrock 전용) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry 전용) | Azure Foundry |
 | **Mistral** | Mistral 5 Flash, Mistral 5 Nano(오픈웨이트 MoE), Large 4, Small 4 (Codestral 25.08은 2026-12-31 종료) | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
-| **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
+| **Upstage** | Solar Pro 4, Solar Mini 4.5, Solar Open 2(오픈웨이트, API 서빙 2026-08-12 종료. Solar Pro 3 버전은 2026-10-30 폐기) | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | 직접 계약 | Marketplace, 셀프호스팅 |
 
 :::note
@@ -114,8 +114,8 @@ Strands Decider 2B는 Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 �
 | 벤더 | 에이전트 플랫폼 | RAG |
 | --- | --- | --- |
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB(Smart Parsing, Agentic Retriever), Web Search |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Azure AI Search |
-| Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | Vertex AI RAG Engine |
+| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/foundry/agents/overview) | Azure AI Search |
+| Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | RAG Engine |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | OCI Search 연동 |
 
 ### 코드 어시스턴트 / AI 에이전트

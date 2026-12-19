@@ -82,25 +82,25 @@ At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multic
 
 ## Egress Cost Comparison
 
-The largest cost factor in moving data between clouds is egress (outbound) fees.
+Estimate inter-cloud transfer costs using egress (outbound), port, and circuit charges.
 
-| Segment | Unit price (representative region example; varies by region) | Notes |
+| Segment | Pricing structure or example | Notes |
 | --- | --- | --- |
-| AWS → internet | $0.126/GB (first 10TB) | Decreases afterward |
-| Azure → internet | $0.12/GB | First 100GB/month free ([Bandwidth pricing](https://azure.microsoft.com/pricing/details/bandwidth/)) |
-| Google Cloud → internet | $0.12/GB | First 200GB/month free |
-| OCI → internet | 10TB/month free, then –$0.0085/GB | Very cheap compared to competitors |
-| AWS → Direct Connect | ~$0.04/GB | Circuit cost separate |
+| AWS → internet | Rates vary by region and usage tier | First 100 GB/month free across services and regions, excluding China and GovCloud |
+| Azure → internet | $0.087/GB (North America and Europe, Premium Global Network, next 10 TB after free tier) | First 100 GB/month free ([Bandwidth pricing](https://azure.microsoft.com/pricing/details/bandwidth/)) |
+| Google Cloud → internet | Standard Tier example: $0.085/GiB after the free tier up to 10,240 GiB | Standard Tier includes the first 200 GiB/month per account |
+| OCI → internet | First 10 TB/month free | Overage rate varies by source geography |
+| AWS → Direct Connect | Rates vary by source region and Direct Connect location | Separate port-hour charges |
 | Azure → ExpressRoute | Included (Unlimited plan) | Included in circuit cost |
 | Google Cloud → Interconnect | ~$0.05/GB | Circuit cost separate |
 | OCI → FastConnect | No data transfer volume charge (private peering) | Port and circuit costs separate |
 
-> The figures above are as of the time of writing and are subject to change. Check each vendor's official pricing for the latest figures.
+> Google Cloud Interconnect transfer rates depend on the connection location and VLAN attachment region. The table rounds the $0.0484/GiB rate for connections within Indonesia. Connection or VLAN attachment charges are separate. Check each vendor’s official pricing for current rates.
 
 ### Cost Optimization Tips
 
 - **Data locality:** place frequently-communicating workloads in the same cloud
-- **Dedicated connections:** for over 1TB/month, a dedicated connection is more economical than a VPN
+- **Dedicated connections:** compare usage-based charges and fixed circuit costs with VPN costs
 - **Compression/caching:** compress data before transferring it across cloud boundaries
 - **Asynchronous batching:** move data that doesn't require real-time delivery in a nightly batch
 
@@ -112,7 +112,7 @@ DNS is at the core of service discovery in a multicloud environment. Since each 
 
 | Vendor | Service | Characteristics |
 | --- | --- | --- |
-| AWS | Route 53 Private Hosted Zone | VPC association, conditional forwarding |
+| AWS | Route 53 Private Hosted Zone | VPC association. Conditional forwarding uses Resolver rules |
 | Azure | Azure Private DNS Zone | VNet link |
 | Google Cloud | Cloud DNS Private Zone | VPC binding |
 | OCI | OCI DNS Private View | VCN association |
@@ -125,7 +125,7 @@ Forward to each cloud's private DNS endpoint based on the domain suffix.
 | --- | --- |
 | `*.aws.internal` | Route 53 Inbound Endpoint |
 | `*.azure.internal` | Azure DNS Private Resolver |
-| `*.gcp.internal` | Cloud DNS Inbound Policy |
+| `*.gcp.internal` | Entry point created by a Cloud DNS inbound server policy |
 | `*.oci.internal` | OCI DNS Inbound Endpoint |
 | `*.corp.internal` | On-premises DNS |
 
@@ -177,5 +177,5 @@ Forward to each cloud's private DNS endpoint based on the domain suffix.
 
 - [Megaport](https://www.megaport.com/) — a global Cloud Exchange
 - [Equinix Fabric](https://www.equinix.com/interconnection-services/equinix-fabric) — a global Cloud Exchange. For country-specific IX, see the country guides
-- [NIST Multi-Cloud Security Public Working Group](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture)
+- [NIST Multi-Cloud Security Public Working Group](https://csrc.nist.gov/projects/mcspwg)
 - [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)

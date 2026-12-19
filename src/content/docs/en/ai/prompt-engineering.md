@@ -172,12 +172,14 @@ Which technique is actually better must be **confirmed by evaluation**. A/B-meas
 
 | Vendor | Key Recommendation | Reference |
 | --- | --- | --- |
-| **AWS Bedrock (Claude)** | Structure with XML tags (`<context>...</context>`), clear instructions first | [Claude Fable 5.2 best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
-| **Microsoft Foundry (GPT)** | Fix role via system prompt, provide format examples | [Azure prompt engineering guide](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering) |
-| **Google Cloud (Gemini)** | Clear instructions, explicit constraints, iterative experimentation | [Vertex AI Prompt strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies) |
-| **OCI (Cohere)** | Preamble for persona, precise JSON schema for tool use | [Cohere Prompt Engineering](https://docs.cohere.com/docs/prompt-engineering) |
+| **AWS Bedrock (Claude)** | Structure with XML tags (`<context>...</context>`), clear and direct instructions | [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
+| **Microsoft Foundry (GPT)** | Put instructions in the system message; use few-shot examples | [Azure prompt engineering guide](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering) |
+| **Google Cloud Gemini platform (Gemini)** | Clear instructions, explicit constraints, iterative experimentation | [Gemini platform Prompt strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies) |
+| **OCI Enterprise AI (Cohere)** | Instructions in a system message; JSON Schema for tool use | [Cohere prompt guide](https://docs.cohere.com/docs/crafting-effective-prompts) · [Cohere tool use](https://docs.cohere.com/docs/tool-use-overview) |
 
 ## Prompt Improvement Loop
+
+Anthropic's official guide emphasizes this workflow:
 
 ```mermaid
 graph LR
@@ -190,11 +192,11 @@ graph LR
     E -->|Yes| G[Deploy]
 ```
 
-A "good prompt" is never completed in one shot. Build an **eval set** of 20–50 representative questions and compare evaluation scores on each prompt change.
+A "good prompt" is never completed in one shot. Build an **eval set** of representative questions and compare evaluation scores on each prompt change.
 
 ## Common Mistakes
 
-- **Too many instructions in one prompt** — 5+ directives are easily missed by models.
+- **Too many instructions in one prompt** — Putting several tasks in one prompt makes them easy to miss.
 - **Demanding complex formats without examples** — Few-shot examples are far more effective.
 - **Testing only representative questions** — Quality can collapse on edge cases.
 - **Not re-evaluating prompts on model upgrades** — Same prompt may produce different output across model versions.
@@ -205,15 +207,16 @@ A "good prompt" is never completed in one shot. Build an **eval set** of 20–50
 - [Bedrock Prompt Engineering Guidelines](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html)
 
 ### Azure
-- [Microsoft Foundry — Prompt engineering techniques](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering)
+- [Microsoft Foundry — Prompt engineering techniques](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering)
 - [Microsoft — Generative AI for Beginners](https://learn.microsoft.com/shows/generative-ai-for-beginners/)
 
 ### Google Cloud
-- [Vertex AI — Prompting strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies)
+- [Google Cloud Gemini platform — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
 
 ### Standards & Community
-- [Anthropic — Prompt engineering overview](https://docs.anthropic.com/claude/docs/prompt-engineering)
-- [Cohere — Prompt engineering](https://docs.cohere.com/docs/prompt-engineering)
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Cohere — Crafting effective prompts](https://docs.cohere.com/docs/crafting-effective-prompts)
+- [OpenAI — Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
 - [Wei et al., 2022 — Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903)
 - [Yao et al., 2022 — ReAct](https://arxiv.org/abs/2210.03629)
 - [Brown et al., 2020 — GPT-3 (Few-shot learning)](https://arxiv.org/abs/2005.14165)

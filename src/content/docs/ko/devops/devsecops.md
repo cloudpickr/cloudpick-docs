@@ -31,7 +31,7 @@ graph LR
 
 보안 검증을 왼쪽(개발 초기)으로 이동할수록:
 
-- **수정 비용 감소** — 프로덕션에서 발견된 취약점은 개발 단계 대비 10–100배 비용
+- **수정 비용 감소** — 배포 이후 프로덕션에서 발견된 취약점은 개발 초기 단계 대비 수정 비용이 크게 증가
 - **배포 속도 유지** — 자동화된 보안 게이트가 수동 리뷰 병목을 제거
 - **개발자 역량 강화** — 즉각적 피드백으로 보안 인식 향상
 
@@ -53,7 +53,7 @@ graph LR
 
 | 벤더/도구 | 서비스 | 특징 |
 | --- | --- | --- |
-| AWS | [Amazon Inspector (코드 스캔)](https://docs.aws.amazon.com/inspector/latest/user/scanning-code.html) | Lambda/ECR 코드 취약점 자동 스캔. Python, Java, JavaScript 등 |
+| AWS | [Amazon Inspector (코드 보안·스캔)](https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html) | 코드 저장소(SAST·SCA·IaC) 및 Lambda 커스텀 코드 취약점 자동 스캔 |
 | Azure | [Microsoft Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + GitHub Advanced Security | CodeQL 기반. GitHub/Azure DevOps 네이티브 통합 |
 | Google Cloud | 네이티브 SAST 없음 — Cloud Build에 [Semgrep](https://semgrep.dev/) 또는 [SonarQube](https://www.sonarsource.com/products/sonarqube/) 통합 | 서드파티 도구를 파이프라인에 연동 |
 | 벤더 중립 | [SonarQube](https://www.sonarsource.com/products/sonarqube/), [Semgrep](https://semgrep.dev/), [Snyk Code](https://snyk.io/product/snyk-code/) | 멀티클라우드 환경에서 일관된 분석 |
@@ -66,9 +66,9 @@ graph LR
 | --- | --- |
 | [OWASP ZAP](https://www.zaproxy.org/) | 오픈소스. CI/CD 파이프라인 통합 가능 |
 | [Burp Suite](https://portswigger.net/burp) | 상용. 수동 침투 테스트 + 자동 스캔 |
-| [Nuclei](https://nuclei.projectdiscovery.io/) | 오픈소스. 템플릿 기반 취약점 스캔. CI 통합 용이 |
+| [Nuclei](https://docs.projectdiscovery.io/opensource/nuclei/overview) | 오픈소스. 템플릿 기반 취약점 스캔. CI 통합 용이 |
 
-각 CSP에는 네이티브 DAST 도구가 없으므로, 위 벤더 중립 도구를 스테이징 환경에서 실행하는 것이 일반적입니다.
+Google Cloud는 Security Command Center의 [Web Security Scanner](https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview)로 웹 앱 취약점을 점검하지만, 멀티클라우드나 CI/CD 스테이징 파이프라인에서는 위 벤더 중립 도구를 실행하는 것이 일반적입니다.
 
 ## SCA (Software Composition Analysis)
 
@@ -77,9 +77,9 @@ graph LR
 | 벤더/도구 | 서비스 | 특징 |
 | --- | --- | --- |
 | AWS | [Inspector SBOM](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html) | SBOM 생성 + CVE 매칭 |
-| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) | Defender for DevOps로 Azure DevOps/GitHub 통합. Dependabot은 GitHub 기능 |
-| Google Cloud | [Artifact Analysis](https://cloud.google.com/artifact-analysis/docs) | 컨테이너 이미지 + 언어 패키지 스캔 |
-| 벤더 중립 | [Snyk Open Source](https://snyk.io/product/snyk-open-source/), [Trivy](https://trivy.dev/), [Grype](https://github.com/anchore/grype) | 멀티 레지스트리, 멀티 언어 지원 |
+| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain) | Defender for DevOps로 Azure DevOps/GitHub 통합. Dependabot은 GitHub 기능 |
+| Google Cloud | [Artifact Analysis](https://docs.cloud.google.com/artifact-analysis/docs) | 컨테이너 이미지 + 언어 패키지 스캔 |
+| 벤더 중립 | [Snyk Open Source](https://snyk.io/product/open-source-security-management/), [Trivy](https://trivy.dev/), [Grype](https://github.com/anchore/grype) | 멀티 레지스트리, 멀티 언어 지원 |
 
 ## IaC 보안 검증
 

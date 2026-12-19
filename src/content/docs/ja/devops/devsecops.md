@@ -31,7 +31,7 @@ graph LR
 
 セキュリティ検証を左（開発初期）に移動させるほど:
 
-- **修正コストの削減** — プロダクションで発見された脆弱性は、開発段階に比べて10〜100倍のコストがかかる
+- **修正コストの削減** — デプロイ後のプロダクションで発見された脆弱性は、開発初期段階に比べて修正コストが大きく増加
 - **デプロイ速度の維持** — 自動化されたセキュリティゲートが手動レビューのボトルネックを排除
 - **開発者のスキル向上** — 即座のフィードバックによりセキュリティ意識が向上
 
@@ -53,7 +53,7 @@ graph LR
 
 | ベンダー/ツール | サービス | 特徴 |
 | --- | --- | --- |
-| AWS | [Amazon Inspector（コードスキャン）](https://docs.aws.amazon.com/inspector/latest/user/scanning-code.html) | Lambda/ECRコード脆弱性の自動スキャン。Python、Java、JavaScriptなど |
+| AWS | [Amazon Inspector（コードセキュリティ・スキャン）](https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html) | コードリポジトリ（SAST/SCA/IaC）およびLambdaカスタムコードの脆弱性を自動スキャン |
 | Azure | [Microsoft Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + GitHub Advanced Security | CodeQLベース。GitHub/Azure DevOpsネイティブ統合 |
 | Google Cloud | ネイティブSASTなし — Cloud Buildに[Semgrep](https://semgrep.dev/)または[SonarQube](https://www.sonarsource.com/products/sonarqube/)を統合 | サードパーティツールをパイプラインに連携 |
 | ベンダー中立 | [SonarQube](https://www.sonarsource.com/products/sonarqube/)、[Semgrep](https://semgrep.dev/)、[Snyk Code](https://snyk.io/product/snyk-code/) | マルチクラウド環境で一貫した分析 |
@@ -66,9 +66,9 @@ graph LR
 | --- | --- |
 | [OWASP ZAP](https://www.zaproxy.org/) | オープンソース。CI/CDパイプラインに統合可能 |
 | [Burp Suite](https://portswigger.net/burp) | 商用。手動侵入テスト＋自動スキャン |
-| [Nuclei](https://nuclei.projectdiscovery.io/) | オープンソース。テンプレートベースの脆弱性スキャン。CI統合が容易 |
+| [Nuclei](https://docs.projectdiscovery.io/opensource/nuclei/overview) | オープンソース。テンプレートベースの脆弱性スキャン。CI統合が容易 |
 
-各CSPにはネイティブなDASTツールがないため、上記のベンダー中立ツールをステージング環境で実行するのが一般的です。
+Google CloudはSecurity Command Centerの[Web Security Scanner](https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview)でWebアプリの脆弱性を検査できますが、マルチクラウドやCI/CDステージングパイプラインでは上記のベンダー中立ツールを実行するのが一般的です。
 
 ## SCA（Software Composition Analysis）
 
@@ -77,9 +77,9 @@ graph LR
 | ベンダー/ツール | サービス | 特徴 |
 | --- | --- | --- |
 | AWS | [Inspector SBOM](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html) | SBOM生成＋CVEマッチング |
-| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) | Defender for DevOpsでAzure DevOps/GitHubを統合。DependabotはGitHub機能 |
-| Google Cloud | [Artifact Analysis](https://cloud.google.com/artifact-analysis/docs) | コンテナイメージ＋言語パッケージスキャン |
-| ベンダー中立 | [Snyk Open Source](https://snyk.io/product/snyk-open-source/)、[Trivy](https://trivy.dev/)、[Grype](https://github.com/anchore/grype) | マルチレジストリ、マルチ言語対応 |
+| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain) | Defender for DevOpsでAzure DevOps/GitHubを統合。DependabotはGitHub機能 |
+| Google Cloud | [Artifact Analysis](https://docs.cloud.google.com/artifact-analysis/docs) | コンテナイメージ＋言語パッケージスキャン |
+| ベンダー中立 | [Snyk Open Source](https://snyk.io/product/open-source-security-management/)、[Trivy](https://trivy.dev/)、[Grype](https://github.com/anchore/grype) | マルチレジストリ、マルチ言語対応 |
 
 ## IaCセキュリティ検証
 

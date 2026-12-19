@@ -61,7 +61,7 @@ flowchart LR
 | --- | --- | --- |
 | AWS | CodeBuild | 完全管理型。分単位課金。Dockerイメージビルド対応 |
 | Azure | Azure Pipelines | GitHub/Azure Repos連携。無料枠（月1,800分） |
-| Google Cloud | Cloud Build | コンテナベース。1日120分無料 |
+| Google Cloud | Cloud Build | コンテナベース。月2,500ビルド分無料（デフォルトプールe2-standard-2基準） |
 | OCI | OCI DevOps Build Pipelines | 管理型ビルド。OCIサービスとのネイティブ連携 |
 
 ### デプロイ（CD）
@@ -80,7 +80,7 @@ flowchart LR
 | --- | --- | --- |
 | AWS | CodeCommit | 2025年11月に新規登録を再開（GA復帰）。既存のGitホスティング |
 | Azure | Azure Repos | Gitベース。Azure DevOpsに含まれる |
-| Google Cloud | Cloud Source Repositories | 2024年に新規作成を停止。Secure Source ManagerまたはGitHub/GitLabの使用を推奨 |
+| Google Cloud | Cloud Source Repositories | 2024年6月に新規顧客向け提供を終了。Secure Source ManagerまたはGitHub/GitLabの使用を推奨 |
 | OCI | OCI DevOps Code Repositories | Gitベース。OCI DevOpsに含まれる |
 
 ### アーティファクトリポジトリ
@@ -90,7 +90,7 @@ flowchart LR
 | AWS | CodeArtifact | Maven、npm、PyPI、NuGetパッケージ |
 | Azure | Azure Artifacts | Azure DevOpsに含まれる |
 | Google Cloud | Artifact Registry | コンテナイメージ＋言語別パッケージの統合管理 |
-| OCI | OCI Artifact Registry | コンテナイメージ＋汎用アーティファクト |
+| OCI | OCI Artifact Registry / Container Registry | 汎用アーティファクト（Artifact Registry）＋コンテナイメージ（Container Registry） |
 
 ## 主な違い
 
@@ -167,7 +167,7 @@ flowchart LR
 
 ## AIエージェントとCI/CD — GitHub Agentic Workflows
 
-2026年、CI/CDパイプラインに**AIコーディングエージェント**を統合するパターンが登場しました。[GitHub Agentic Workflows](https://github.github.com/gh-aw/)（2026.02 Technical Preview）は、既存の決定論的なCI/CDに「Continuous AI」能力を追加します。
+2026年、CI/CDパイプラインに**AIコーディングエージェント**を統合するパターンが登場しました。[GitHub Agentic Workflows](https://github.github.com/gh-aw/)（2026年10月GA）は、既存の決定論的なCI/CDに「Continuous AI」能力を追加します。
 
 ### 概念
 
@@ -178,7 +178,7 @@ flowchart LR
 
 ### 動作方式
 
-GitHub Actionsのワークフロー上でAIエージェント（Copilot、Claude Code、OpenAI Codex）を**イベントトリガー**または**スケジュール**で実行します。エージェントは専用の一時環境（GitHub Actions runner）でコードを分析・修正し、PRを作成します。
+GitHub Actionsのワークフロー上でAIエージェント（GitHub Copilot、Claude Code、OpenAI Codex、Google Geminiなど）を**イベントトリガー**または**スケジュール**で実行します。エージェントは専用の一時環境（GitHub Actions runner）でコードを分析・修正し、PRを作成します。
 
 ```yaml
 # 例: 毎朝エージェントが課題を分類し、テストを改善
@@ -194,7 +194,7 @@ on:
 - **課題の自動分類** — 新しい課題が開かれると、エージェントがラベリング・優先順位付けを実施
 - **CI失敗の自動分析** — ビルド失敗時にエージェントが原因を分析し、修正PRを作成
 - **ドキュメントの自動維持** — コード変更時に関連ドキュメントを自動更新
-- **Copilot Code Review** — PRに対してエージェントが自動レビュー（6/1からActions minutesを消費）
+- **Copilot Code Review** — PRに対してエージェントが自動レビュー（GitHubホストランナー使用時にActions minutesとAIクレジットを消費）
 
 :::caution
 **セキュリティ上の注意:** AIエージェントがCI/CDで非信頼入力（課題本文、PR説明）を処理すると、**間接的なプロンプトインジェクション**によりシークレットが漏洩する可能性があります。エージェントには最小権限のみを付与し、非信頼入力をサニタイズしてください。詳細は[AIセキュリティ — CI/CDエージェントのセキュリティ](../../security/ai-security/)を参照してください。
@@ -209,20 +209,20 @@ on:
 
 ### AWS
 
-- [AWS CodeBuildドキュメント](https://docs.aws.amazon.com/ko_kr/codebuild/)
-- [AWS CodeDeployドキュメント](https://docs.aws.amazon.com/ko_kr/codedeploy/)
-- [AWS CodePipelineドキュメント](https://docs.aws.amazon.com/ko_kr/codepipeline/)
+- [AWS CodeBuildドキュメント](https://docs.aws.amazon.com/codebuild/)
+- [AWS CodeDeployドキュメント](https://docs.aws.amazon.com/codedeploy/)
+- [AWS CodePipelineドキュメント](https://docs.aws.amazon.com/codepipeline/)
 
 ### Azure
 
-- [Azure Pipelinesドキュメント](https://learn.microsoft.com/ko-kr/azure/devops/pipelines/)
-- [Azure DevOpsドキュメント](https://learn.microsoft.com/ko-kr/azure/devops/)
+- [Azure Pipelinesドキュメント](https://learn.microsoft.com/azure/devops/pipelines/)
+- [Azure DevOpsドキュメント](https://learn.microsoft.com/azure/devops/)
 
 ### Google Cloud
 
-- [Cloud Buildドキュメント](https://cloud.google.com/build/docs)
-- [Cloud Deployドキュメント](https://cloud.google.com/deploy/docs)
-- [Artifact Registryドキュメント](https://cloud.google.com/artifact-registry/docs)
+- [Cloud Buildドキュメント](https://docs.cloud.google.com/build/docs)
+- [Cloud Deployドキュメント](https://docs.cloud.google.com/deploy/docs)
+- [Artifact Registryドキュメント](https://docs.cloud.google.com/artifact-registry/docs)
 
 ### OCI
 

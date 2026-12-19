@@ -31,7 +31,7 @@ graph LR
 
 The further left (earlier in development) security verification moves:
 
-- **Reduced remediation cost** — Vulnerabilities found in production cost 10-100x more to fix than those caught during development
+- **Reduced remediation cost** — Vulnerabilities found in production after deployment are significantly more expensive to fix than those caught early in development
 - **Maintained deployment speed** — Automated security gates eliminate manual review bottlenecks
 - **Stronger developer capability** — Immediate feedback improves security awareness
 
@@ -53,7 +53,7 @@ The further left (earlier in development) security verification moves:
 
 | Vendor/tool | Service | Characteristics |
 | --- | --- | --- |
-| AWS | [Amazon Inspector (code scanning)](https://docs.aws.amazon.com/inspector/latest/user/scanning-code.html) | Automatic code vulnerability scanning for Lambda/ECR. Python, Java, JavaScript, etc. |
+| AWS | [Amazon Inspector (Code Security & scanning)](https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html) | Automatic vulnerability scanning for code repositories (SAST/SCA/IaC) and custom Lambda code |
 | Azure | [Microsoft Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + GitHub Advanced Security | CodeQL-based. Native GitHub/Azure DevOps integration |
 | Google Cloud | No native SAST — integrate [Semgrep](https://semgrep.dev/) or [SonarQube](https://www.sonarsource.com/products/sonarqube/) into Cloud Build | Connect a third-party tool into the pipeline |
 | Vendor-neutral | [SonarQube](https://www.sonarsource.com/products/sonarqube/), [Semgrep](https://semgrep.dev/), [Snyk Code](https://snyk.io/product/snyk-code/) | Consistent analysis across multicloud environments |
@@ -66,9 +66,9 @@ The further left (earlier in development) security verification moves:
 | --- | --- |
 | [OWASP ZAP](https://www.zaproxy.org/) | Open source. Can be integrated into a CI/CD pipeline |
 | [Burp Suite](https://portswigger.net/burp) | Commercial. Manual penetration testing + automated scanning |
-| [Nuclei](https://nuclei.projectdiscovery.io/) | Open source. Template-based vulnerability scanning. Easy CI integration |
+| [Nuclei](https://docs.projectdiscovery.io/opensource/nuclei/overview) | Open source. Template-based vulnerability scanning. Easy CI integration |
 
-No CSP offers a native DAST tool, so it's common to run the vendor-neutral tools above against a staging environment.
+Google Cloud provides [Web Security Scanner](https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview) in Security Command Center for web app vulnerability scanning, though in multicloud or CI/CD staging pipelines it is common to run the vendor-neutral tools above.
 
 ## SCA (Software Composition Analysis)
 
@@ -77,9 +77,9 @@ No CSP offers a native DAST tool, so it's common to run the vendor-neutral tools
 | Vendor/tool | Service | Characteristics |
 | --- | --- | --- |
 | AWS | [Inspector SBOM](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html) | SBOM generation + CVE matching |
-| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) | Defender for DevOps integrates Azure DevOps/GitHub; Dependabot is a GitHub feature |
-| Google Cloud | [Artifact Analysis](https://cloud.google.com/artifact-analysis/docs) | Scans container images + language packages |
-| Vendor-neutral | [Snyk Open Source](https://snyk.io/product/snyk-open-source/), [Trivy](https://trivy.dev/), [Grype](https://github.com/anchore/grype) | Supports multiple registries and languages |
+| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain) | Defender for DevOps integrates Azure DevOps/GitHub; Dependabot is a GitHub feature |
+| Google Cloud | [Artifact Analysis](https://docs.cloud.google.com/artifact-analysis/docs) | Scans container images + language packages |
+| Vendor-neutral | [Snyk Open Source](https://snyk.io/product/open-source-security-management/), [Trivy](https://trivy.dev/), [Grype](https://github.com/anchore/grype) | Supports multiple registries and languages |
 
 ## IaC Security Validation
 

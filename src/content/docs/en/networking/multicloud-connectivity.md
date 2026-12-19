@@ -93,7 +93,7 @@ The largest cost factor in moving data between clouds is egress (outbound) fees.
 | AWS → Direct Connect | ~$0.04/GB | Circuit cost separate |
 | Azure → ExpressRoute | Included (Unlimited plan) | Included in circuit cost |
 | Google Cloud → Interconnect | ~$0.05/GB | Circuit cost separate |
-| OCI → FastConnect | Included in the 10TB/month free tier | Circuit cost separate |
+| OCI → FastConnect | No data transfer volume charge (private peering) | Port and circuit costs separate |
 
 > The figures above are as of the time of writing and are subject to change. Check each vendor's official pricing for the latest figures.
 

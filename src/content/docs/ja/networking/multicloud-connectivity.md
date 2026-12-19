@@ -35,9 +35,9 @@ flowchart TD
 
 | ベンダー | 内部トランジット | クラウド間直接接続 |
 | --- | --- | --- |
-| AWS | Transit Gateway | AWS Interconnect – multicloud |
-| Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect（AWS GA、Google Cloudプレビュー）、Oracle Interconnect |
-| Google Cloud | Network Connectivity Center (NCC) | Google Cross-Cloud Interconnect |
+| AWS | AWS Transit Gateway / AWS Cloud WAN | AWS Interconnect – multicloud |
+| Azure | Virtual WAN / VNet Peering | [Azure Multicloud Interconnect](https://learn.microsoft.com/azure/multicloud-interconnect/overview)（AWS GA、Google Cloud プレビュー）、Oracle Interconnect for Azure |
+| Google Cloud | Network Connectivity Center (NCC) | Cross-Cloud Interconnect / Partner Cross-Cloud Interconnect |
 | OCI | DRG（Dynamic Routing Gateway） | Oracle Interconnect（Azure、Google Cloud、AWS） |
 
 ## ベンダー間直接接続（Cross-Cloud Interconnect）
@@ -49,7 +49,7 @@ flowchart TD
 | サービス | 接続区間 | ステータス |
 | --- | --- | --- |
 | [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA。Google Cloud（2026年4月）、OCI（2026年7月、us-east-1）。Azure GA（2026年11月、AWS us-east-1・ap-southeast-2・eu-central-1） |
-| [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 専用接続はGA。Partner接続はAWSがGA、Azureがプレビュー（1 Gbps） |
+| [**Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 専用接続は GA。[Partner 接続](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-cci-for-csp-overview)は AWS が GA（NCC 連携を含む）、Azure がパブリックプレビュー（1 Gbps） |
 | [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA。OCI の転送料金なし。Azure は ExpressRoute のプランによる |
 | [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA（2026年7月）。us-east-1 に対応。AWS は帯域幅とティアに応じた時間料金を適用 |
 | [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-gcp.htm) | OCI ↔ Google Cloud | GA。クロスクラウドデータ転送は無料 |
@@ -91,8 +91,8 @@ flowchart TD
 | Google Cloud → インターネット | Standard Tier の例は $0.085/GiB（無料枠を超え 10,240 GiB まで） | Standard Tier はアカウントあたり最初の月 200 GiB が無料 |
 | OCI → インターネット | 最初の月 10 TB は無料 | 超過分は送信元の地域別に課金 |
 | AWS → Direct Connect | 送信元リージョンと Direct Connect 拠点別の課金 | ポート時間料金は別途 |
-| Azure → ExpressRoute | 含む（Unlimitedプラン） | 回線費に含まれる |
-| Google Cloud → Interconnect | ~$0.05/GB | 回線費別途 |
+| Azure → ExpressRoute | Metered Data は送信量に応じて課金。Unlimited Data は転送を含む | 固定ポート料金は別途 |
+| Google Cloud → Interconnect | 約 $0.05/GiB | 回線費別途 |
 | OCI → FastConnect | データ転送量に応じた料金なし（プライベートピアリング） | ポート料金と回線費は別途 |
 
 > Google Cloud Interconnect の転送料金は、接続拠点と VLAN アタッチメントのリージョンによって異なります。表はインドネシア国内の $0.0484/GiB を丸めた例です。回線または VLAN アタッチメントの料金は別途かかります。最新料金は各ベンダーの公式料金表を確認してください。
@@ -112,7 +112,7 @@ flowchart TD
 
 | ベンダー | サービス | 特徴 |
 | --- | --- | --- |
-| AWS | Route 53 Private Hosted Zone | VPC に関連付け。条件付きフォワーディングには Resolver ルールを使用 |
+| AWS | Route 53 Private Hosted Zone | VPC に関連付け。条件付きフォワーディングには Route 53 VPC Resolver のルールを使用 |
 | Azure | Azure Private DNS Zone | VNetリンク |
 | Google Cloud | Cloud DNS Private Zone | VPCバインディング |
 | OCI | OCI DNS Private View | VCN接続 |
@@ -123,10 +123,10 @@ flowchart TD
 
 | ドメインパターン | フォワーディング先 |
 | --- | --- |
-| `*.aws.internal` | Route 53 Inbound Endpoint |
-| `*.azure.internal` | Azure DNS Private Resolver |
+| `*.aws.internal` | Route 53 VPC Resolver のインバウンドエンドポイント |
+| `*.azure.internal` | Azure DNS Private Resolver のインバウンドエンドポイント |
 | `*.gcp.internal` | Cloud DNS のインバウンドサーバーポリシーが作成したエントリポイント |
-| `*.oci.internal` | OCI DNS Inbound Endpoint |
+| `*.oci.internal` | OCI Private DNS Resolver のリスニングエンドポイント |
 | `*.corp.internal` | オンプレミスDNS |
 
 **実装方法:**
@@ -135,7 +135,7 @@ flowchart TD
 3. オンプレミスDNSサーバーまたはハブVPCのDNSを中央フォワーダーとして使用
 
 :::note
-**ヒント:** Route 53 Resolverのアウトバウンドエンドポイントをハブとして使用すると、AWSからAzure/Google Cloudのプライベートレコードを照会できます。
+**ヒント:** Route 53 VPC Resolver のアウトバウンドエンドポイントをハブとして使用すると、AWS から Azure/Google Cloud のプライベートレコードを照会できます。
 :::
 
 ## よくある間違い

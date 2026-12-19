@@ -101,25 +101,25 @@ description: "大容量データをクラウドへ移行するオンライン/�
 
 ### オフライン転送の手順
 
-1. ベンダーのコンソール/APIで機器を注文
+1. 配送型サービスのポータルでデバイスを注文
 2. ベンダーが機器を配送
 3. オンプレミスでデータを機器にコピー
 4. 機器をベンダーへ返送
 5. ベンダーがデータセンターからクラウドストレージへアップロード
 6. 検証後、機器のデータを安全に削除
 
-転送期間は一般的に2～3週間程度かかり、ネットワークのイグレスコストを大幅に削減できます。
+配送型デバイスを使う場合は、在庫、配送・返送日程、データ取り込み時間を確認してください。
 
 ## ハイブリッドキャッシュ/ゲートウェイ
 
-オンプレミスのアプリケーションを変更せずにクラウドストレージを使用できるようにする方式です。
+オンプレミスのアプリケーションからクラウドストレージへのアクセスを提供する方式です。必要なファイルプロトコルや動作に対応しているか確認してください。
 
 | ベンダー | 製品 | 提供形態 |
 | --- | --- | --- |
 | AWS | [Storage Gateway](https://aws.amazon.com/storagegateway/) | File/Volume/Tape Gateway |
 | Azure | [Azure File Sync](https://learn.microsoft.com/azure/storage/file-sync/) | ファイルサーバーの拡張 |
 | Google Cloud | [Cloud Storage FUSE](https://cloud.google.com/storage/docs/cloud-storage-fuse/overview) | ファイルシステムのようにマウント |
-| OCI | [Storage Gateway](https://docs.oracle.com/en-us/iaas/Content/StorageGateway/home.htm) | NFS v4インターフェース |
+| OCI | [Storage Gateway](https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm) | 既存ユーザーのみ利用可能 |
 
 ## 検証と整合性
 
@@ -130,11 +130,11 @@ description: "大容量データをクラウドへ移行するオンライン/�
 - **サンプリングテスト** — ランダムなファイルをダウンロードして実際に閲覧可能か確認
 - **権限維持の確認** — 所有者、読み書き権限、ACLの保持状況
 
-ベンダーのツールはほとんどの場合自動検証を行いますが、重要なデータは手動検証も併用するのが安全です。
+転送ツールが自動で検証する範囲を確認し、重要なデータは別途検証してください。
 
 ## よくある間違い
 
-- **ネットワーク転送時間を過小評価** — 理論的な帯域幅で計算するが、実際は1.5～2倍かかる。再試行、検証、ネットワーク効率を考慮する必要がある
+- **ネットワーク転送時間の過小評価** — 実測スループットで算出し、再試行と検証の時間を考慮してください。
 - **転送後の整合性検証を省略** — チェックサム比較なしにファイル数のみ確認し、破損したファイルを後になって発見する
 - **イグレスコストを事前に算定しない** — 数十TBのオンライン転送では、イグレスコストがオフライン機器のレンタル費より高くなる場合がある
 
@@ -168,6 +168,6 @@ description: "大容量データをクラウドへ移行するオンライン/�
 
 ### OCI
 
-- [OCI Data Transferドキュメント](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm)
-- [OCI Storage Gatewayドキュメント](https://docs.oracle.com/en-us/iaas/Content/StorageGateway/home.htm)
+- [OCI Data Transferの提供終了のお知らせ](https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm)
+- [OCI Storage Gatewayの提供終了のお知らせ](https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm)
 - [OCI Object Storage Replication](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingreplication.htm)

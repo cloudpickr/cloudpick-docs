@@ -101,25 +101,25 @@ description: "대용량 데이터를 클라우드로 이전하는 온라인/오�
 
 ### 오프라인 전송 단계
 
-1. 벤더 콘솔/API에서 장치 주문
+1. 배송형 서비스의 콘솔에서 장치를 주문
 2. 벤더가 장치를 배송
 3. 온프레미스에서 데이터를 장치에 복사
 4. 장치를 벤더에게 반송
 5. 벤더가 데이터센터에서 클라우드 스토리지로 업로드
 6. 검증 후 장치의 데이터는 안전하게 삭제
 
-전송 기간은 일반적으로 2–3주 정도 소요되며, 네트워크 이그레스 비용을 크게 절감할 수 있습니다.
+배송형 장비를 사용할 때는 장비 수급, 배송·반송, 데이터 적재 일정을 함께 확인하세요.
 
 ## 하이브리드 캐시/게이트웨이
 
-온프레미스 애플리케이션이 변경 없이 클라우드 스토리지를 사용하게 하는 방식입니다.
+온프레미스 애플리케이션에 클라우드 스토리지 접근을 제공하는 방식입니다. 필요한 파일 프로토콜과 동작이 지원되는지 확인하세요.
 
 | 벤더 | 제품 | 제공 형태 |
 | --- | --- | --- |
 | AWS | [Storage Gateway](https://aws.amazon.com/storagegateway/) | File/Volume/Tape Gateway |
 | Azure | [Azure File Sync](https://learn.microsoft.com/azure/storage/file-sync/) | 파일 서버 확장 |
 | Google Cloud | [Cloud Storage FUSE](https://cloud.google.com/storage/docs/cloud-storage-fuse/overview) | 파일 시스템처럼 마운트 |
-| OCI | [Storage Gateway](https://docs.oracle.com/en-us/iaas/Content/StorageGateway/home.htm) | NFS v4 인터페이스 |
+| OCI | [Storage Gateway](https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm) | 기존 고객만 이용 가능 |
 
 ## 검증과 무결성
 
@@ -130,11 +130,11 @@ description: "대용량 데이터를 클라우드로 이전하는 온라인/오�
 - **샘플링 테스트** — 무작위 파일을 다운로드하여 실제 열람 가능 확인
 - **권한 유지 확인** — 소유자, 읽기/쓰기 권한, ACL 보존 여부
 
-벤더 도구들은 대부분 자동 검증을 수행하지만, 중요 데이터는 수동 검증도 병행하는 것이 안전합니다.
+전송 도구가 자동으로 검증하는 범위를 확인하고, 중요 데이터는 별도로 검증하세요.
 
 ## 자주 하는 실수
 
-- **네트워크 전송 시간을 과소 추정** — 이론적 대역폭으로 계산하지만 실제는 1.5–2배 소요. 재시도, 검증, 네트워크 효율을 고려해야 함
+- **네트워크 전송 시간을 과소 추정** — 실측 처리량으로 산정하고 재시도 및 검증 시간을 반영하세요.
 - **전송 후 무결성 검증을 생략** — 체크섬 비교 없이 파일 수만 확인하여 손상된 파일을 뒤늦게 발견
 - **이그레스 비용을 사전에 산정하지 않음** — 수십 TB 온라인 전송 시 이그레스 비용이 오프라인 장비 임대비보다 비쌀 수 있음
 
@@ -168,6 +168,6 @@ description: "대용량 데이터를 클라우드로 이전하는 온라인/오�
 
 ### OCI
 
-- [OCI Data Transfer 문서](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm)
-- [OCI Storage Gateway 문서](https://docs.oracle.com/en-us/iaas/Content/StorageGateway/home.htm)
+- [OCI Data Transfer 서비스 종료 공지](https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm)
+- [OCI Storage Gateway 서비스 종료 공지](https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm)
 - [OCI Object Storage Replication](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingreplication.htm)

@@ -89,11 +89,11 @@ Check each vendor's official pricing page for current rates.
 
 | Use case | Description | Why object storage |
 | --- | --- | --- |
-| Static web hosting | Serving SPAs and static sites | CDN integration, serverless, unlimited scaling |
+| Static web hosting | Serving SPAs and static sites | Use it as a CDN origin |
 | Data lake | Repository for raw data | No schema required, low-cost at large scale, supports diverse formats |
-| Log/event archive | Storing audit logs and event streams | Append-only, automatic archiving via lifecycle policy |
+| Log/event archive | Storing audit logs and event streams | Automatic archiving via lifecycle policy |
 | ML training data | Images, text, feature stores | Large-scale unstructured data, parallel reads |
-| Backup/DR | DB snapshots, system images | 99.999999999% durability, cross-region replication |
+| Backup/DR | DB snapshots, system images | Use replication options to maintain a copy in another region |
 | Media storage/streaming | Original video and image files | Large scale, CDN origin, input for transcoding pipelines |
 
 :::note
@@ -102,7 +102,7 @@ For analytics services on top of a data lake, see [Data Analytics Services](../.
 
 ## The Evolution of Object Storage
 
-Object storage has grown beyond simple file storage to become the **foundational storage layer for data lakes**. In the past, data had to be copied into a separate data warehouse for analysis, but now the **lakehouse** architecture — analyzing data directly where it sits in object storage — has become standard.
+A lakehouse can query tables in object storage.
 
 ### The Lakehouse Pattern
 
@@ -120,30 +120,30 @@ Object uploads trigger events that automatically run transformation/analysis.
 
 | Vendor | Trigger | Processing |
 | --- | --- | --- |
-| AWS | S3 Event Notification | Lambda, Step Functions, EventBridge |
-| Azure | Blob Trigger | Functions, Data Factory |
-| Google Cloud | Cloud Storage Trigger | Cloud Functions, Dataflow |
-| OCI | OCI Events | OCI Functions, Data Flow |
+| AWS | S3 Event Notifications | Lambda, Step Functions via EventBridge |
+| Azure | Blob Storage events (Event Grid) | Functions, Data Factory |
+| Google Cloud | Cloud Storage events (Eventarc) | Cloud Run functions |
+| OCI | OCI Events | OCI Functions |
 
 ### Vendor Data Platform Services
 
 | Feature | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Data lake** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **Table storage (Iceberg)** | S3 Tables (PutRows direct streaming ingestion) | Data Lake Storage + Synapse | BigLake (native Iceberg) | — |
-| **Automatic metadata management** | S3 Metadata (monthly fee for live inventory above 1B objects removed from 2026-12-01) | Blob Index Tags | — | — |
-| **Vector storage/search** | S3 Vectors (GA) | AI Search + Blob integration | BigQuery Vector Index | AI Vector Search (Autonomous DB) |
-| **Direct SQL query** | S3 Select, Athena | Query Acceleration, Synapse | BigQuery External Tables | OCI Data Flow (Spark) |
+| **Data lake** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + Google Cloud Lakehouse | OCI Object Storage + Oracle AI Data Platform |
+| **Table storage (Iceberg)** | S3 Tables (PutRows direct streaming ingestion) | Fabric OneLake (Iceberg table shortcuts) | Google Cloud Lakehouse (Iceberg) | Oracle AI Data Platform (backed by OCI Object Storage) |
+| **Metadata management** | S3 Metadata (live inventory) | Blob Index Tags (user-defined) | Storage Insights inventory reports | — |
+| **Vector storage/search** | S3 Vectors (GA) | AI Search + Blob integration | BigQuery Vector Index | Autonomous AI Vector Database |
+| **Direct SQL query** | Athena | Synapse, Query Acceleration | BigQuery External Tables | OCI Data Flow (Spark) |
 
 :::note
-Every vendor is pursuing a "storage to data platform" direction. AWS is embedding capabilities into S3 itself, Azure is integrating Data Lake Storage with Fabric, and Google Cloud is taking the BigLake + BigQuery integration approach.
+Check the query engine’s supported formats and access methods.
 :::
 
 ## Common Mistakes
 
 - **No lifecycle policy configured** — Without a lifecycle policy, old data remains in a high-cost storage class indefinitely, accumulating unnecessary cost.
 - **Leaving public access unblocked** — Failing to block public access to a bucket/container can expose sensitive data to the internet.
-- **Versioning not enabled** — Without versioning enabled, accidentally overwritten or deleted data cannot be recovered.
+- **Overlooking recovery settings** — Check recovery through versioning, soft delete, or backups.
 
 ## Checklist
 
@@ -160,7 +160,7 @@ Every vendor is pursuing a "storage to data platform" direction. AWS is embeddin
 - [Amazon S3 storage classes](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/storage-class-intro.html)
 - [S3 Intelligent-Tiering](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/intelligent-tiering.html)
 - [S3 Tables documentation](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-tables.html)
-- [S3 Metadata documentation](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-metadata.html)
+- [S3 Metadata documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html)
 - [AWS Lake Formation documentation](https://docs.aws.amazon.com/ko_kr/lake-formation/)
 - [Amazon Athena documentation](https://docs.aws.amazon.com/ko_kr/athena/)
 
@@ -177,7 +177,7 @@ Every vendor is pursuing a "storage to data platform" direction. AWS is embeddin
 - [Google Cloud Storage documentation](https://cloud.google.com/storage/docs)
 - [Cloud Storage classes](https://cloud.google.com/storage/docs/storage-classes)
 - [Autoclass documentation](https://cloud.google.com/storage/docs/autoclass)
-- [BigLake documentation](https://cloud.google.com/biglake)
+- [Google Cloud Lakehouse documentation](https://docs.cloud.google.com/lakehouse/docs)
 - [BigQuery External Tables](https://cloud.google.com/bigquery/docs/external-data-cloud-storage)
 
 ### OCI

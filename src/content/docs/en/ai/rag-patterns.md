@@ -88,10 +88,10 @@ graph LR
 
 | Vendor | Service | Reference |
 | --- | --- | --- |
-| AWS | Bedrock Knowledge Bases Reranker (Amazon Rerank, Cohere Rerank) | [Reranker Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-reranker.html) |
+| AWS | Bedrock reranker (Amazon Rerank 1.0, Cohere Rerank 3.5) | [Reranker Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html) |
 | Azure | Azure AI Search Semantic Ranker | [Semantic Ranker](https://learn.microsoft.com/azure/search/semantic-search-overview) |
-| Google Cloud | Vertex AI Ranking API | [Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking) |
-| OCI | Cohere Rerank (OCI Enterprise AI) | [OCI Enterprise AI Models](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
+| Google Cloud | Agent Search Ranking API | [Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) |
+| OCI | Cohere Rerank 4 (OCI Generative AI). Cohere Rerank 3.5 is Deprecated | [OCI Generative AI Models](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
 
 ## Hybrid Search
 
@@ -99,10 +99,10 @@ Vector search is weak at exact string matching (product codes like `SKU-12345`, 
 
 | Vendor | Hybrid Approach | Reference |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25 or S3 Vectors hybrid search (RRF, `ENHANCED` index) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
-| Azure | Azure AI Search hybrid query | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
-| Google Cloud | Vertex AI Search (auto hybrid) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
-| OCI | OCI AI Vector Search with SQL combination | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |
+| AWS | OpenSearch Serverless hybrid search, or S3 Vectors hybrid search (RRF, `ENHANCED` index) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
+| Azure | Azure AI Search hybrid query (full-text and vector search, RRF) | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
+| Google Cloud | Agent Search (combines keyword and semantic search) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
+| OCI | Oracle AI Vector Search hybrid search (full-text and vector search) | [Hybrid search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html) |
 
 ## Enterprise Access Control (ACL-aware Retrieval)
 
@@ -117,12 +117,12 @@ The pattern that vendor official guides commonly present has three steps.
 | Vendor | Document-level access control | Reference |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval (pre-retrieval filter + real-time verification), metadata filtering | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — ADLS Gen2 ACL and container RBAC and Blob container RBAC indexing with query permission filtering (GA with data plane REST API `2026-10-01`); string-based security trimming is also supported; Purview sensitivity label enforcement is preview | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
-| Google Cloud | Gemini Enterprise — matches data-source `acl_info` against the authenticated principal for query-time access checks | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
-| OCI | Generative AI Agents RAG — access enforced at the database layer (mTLS and DB authentication by default), policy applied before retrieved evidence reaches the model | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
+| Azure | Azure AI Search — SharePoint ACL, ADLS Gen2 ACL/RBAC, and Blob container RBAC indexing with query permission filtering (GA with data plane REST API `2026-10-01`); string-based security trimming is also supported; Purview sensitivity label enforcement is preview | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Google Cloud | Gemini Enterprise — matches data-source `acl_info` against the identity-provider user for query-time access checks | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
+| OCI | Generative AI Agents — connects Oracle AI Database 26ai as a BYO vector store. Some connections require a private endpoint or mTLS; this guide does not document document ACL filtering | [OCI Generative AI Agents DB guide](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 
 :::caution
-A retrieval-layer ACL filter does not replace authentication. AWS explicitly warns that "ACL awareness is not authorization," and the other vendors' access controls are likewise designed on the assumption that the upstream application authenticates the user and passes a verified identity. Do not rely on the search filter alone to guarantee authorization.
+A retrieval-layer ACL filter does not replace authentication. AWS explicitly warns that "ACL awareness is not authorization." Do not rely on the search filter alone to guarantee authorization.
 :::
 
 For the delivery perspective of landing this pattern as production code in network-isolated/air-gapped or customer-specific permission environments, see [Field Deployment](../../about-cloud/field-deployment/).

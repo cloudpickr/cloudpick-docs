@@ -26,3 +26,7 @@ This section covers regulatory and certification status. We recommend checking t
 
 - [Compliance](../governance/compliance/)
 - [Data Protection and Workload Security](../security/data-protection/)
+
+## References
+
+- For international certifications and the vendor hub, see [Compliance](../governance/compliance/).

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31231",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "ko 기준 번역 복구, 사실 변경 없음: en/ja의 singapore/index.md, korea/index.md에 빠진 참고하기 절을 ko 원문대로 번역해 복구",
+    "국가 경로 문서라 C(사람 승인) 대상. 기준 마커 유지."
+  ],
+  "target_path": "src/content/docs/en/korea/index.md",
+  "changed_paths": [
+    "src/content/docs/en/korea/index.md",
+    "src/content/docs/en/singapore/index.md",
+    "src/content/docs/ja/korea/index.md",
+    "src/content/docs/ja/singapore/index.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "claim_ledger": []
+}

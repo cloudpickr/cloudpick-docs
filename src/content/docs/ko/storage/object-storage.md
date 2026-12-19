@@ -56,7 +56,11 @@ AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근
 
 ## 핵심 차이점
 
-**AWS S3** — 2006년 출시된 퍼블릭 클라우드 초기 객체 스토리지 서비스로, S3 API가 업계 호환 표준으로 널리 채택되었습니다. 대부분의 3rd party 도구, 다른 클라우드 벤더, 온프레미스 스토리지가 S3 호환 API를 지원합니다. S3 Tables, S3 Metadata, S3 Vectors, **S3 Annotations** 등 스토리지 자체에 분석·AI 기능을 내장하는 방향으로 진화하고 있습니다. S3 Tables는 PutRows API로 Iceberg 테이블에 행을 직접 스트리밍 적재할 수 있고, 일반 목적 버킷에서는 GetPart로 멀티파트 업로드의 개별 파트를 업로드 완료 전에도 읽을 수 있습니다. S3 Metadata의 live inventory 테이블은 2026년 12월 1일부터 10억 객체 초과분에 대한 월 유지 요금이 제거되었습니다. S3 Annotations는 객체에 최대 1GB의 쿼리 가능 컨텍스트(메타데이터)를 직접 부착할 수 있어, AI 에이전트가 별도 메타데이터 시스템 없이 데이터를 발견·이해·처리할 수 있습니다.
+**AWS S3** — 2006년 출시된 퍼블릭 클라우드 초기 객체 스토리지 서비스로, S3 API가 업계 호환 표준으로 널리 채택되었습니다. 대부분의 3rd party 도구, 다른 클라우드 벤더, 온프레미스 스토리지가 S3 호환 API를 지원합니다.
+
+S3 Tables, S3 Metadata, S3 Vectors, **S3 Annotations** 등 스토리지 자체에 분석·AI 기능을 내장하는 방향으로 진화하고 있습니다. S3 Tables는 PutRows API로 Iceberg 테이블에 행을 직접 스트리밍 적재할 수 있고, 일반 목적 버킷에서는 GetPart로 멀티파트 업로드의 개별 파트를 업로드 완료 전에도 읽을 수 있습니다.
+
+S3 Metadata의 live inventory 테이블은 2026년 12월 1일부터 10억 객체 초과분에 대한 월 유지 요금이 제거되었습니다. S3 Annotations는 객체에 최대 1GB의 쿼리 가능 컨텍스트(메타데이터)를 직접 부착할 수 있어, AI 에이전트가 별도 메타데이터 시스템 없이 데이터를 발견·이해·처리할 수 있습니다.
 
 **Azure Blob Storage** — Blob Storage와 Data Lake Storage Gen2가 동일한 스토리지 계정에서 통합됩니다. 계층적 네임스페이스(폴더 구조)를 지원하여 빅데이터 워크로드에서 파일 관리가 편리합니다. Microsoft Fabric과의 통합으로 분석 파이프라인 구성이 간편합니다.
 

@@ -20,6 +20,8 @@ description: Compare AI platforms, model catalogs, GPU/AI accelerators, and Appl
 | **Generative AI** | Foundation models (LLM, multimodal) | Text/image/code generation. Used via API | Bedrock, Microsoft Foundry, Gemini |
 | **Agentic AI** | LLM + tool use + autonomous execution | Plans, executes, verifies given a goal | AgentCore, Foundry Agents, [details→](../../ai/agents/) |
 
+**Paradigm shift:** Traditional ML meant "collecting data and training models yourself." The **Transformer architecture** ("Attention Is All You Need") published by Google in 2017 was the turning point. Parallel training on massive text gave rise to foundation models such as GPT and BERT, opening the generative AI era of "calling pre-trained models via API." In agentic AI, these models are evolving to use tools and "complete tasks autonomously."
+
 :::note
 The table above is a deep-dive from a model-selection and technical-characteristics angle. For an introductory overview of what each generation is and which way of using AI it leads to, see [Getting Started with AI — Background: The AI Technology Lineage](../../ai/getting-started/#background-the-ai-technology-lineage).
 :::
@@ -58,7 +60,9 @@ Most of the types above **generate** content, but since September 2026 a class o
 | --- | --- | --- | --- |
 | **Jev** | TypeSafe AI | Hosted | The model TypeSafe named "System One" and released in mid-September 2026. Typed questions (Noul, Choice, Score) returning probability/confidence decisions. 32,000-token context, $0.042 per 1M input tokens / no output charge, zero data retention. Offered via [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) |
 | **GLiNER2.5-Decide** | Fastino Labs | Open-weight (Apache 2.0) | Released late September 2026. Per the model card, 340M parameters that **run on a CPU without a GPU**. DeBERTa-v3 encoder-based, specialized for operational decisions such as routing, sentiment, yes/no gates, and ordinal scores. Returns probability distributions, confidence, and constraint-feasibility metadata. A decision derivative of the open-source [GLiNER2](https://github.com/fastino-ai/GLiNER2) family |
-| **Strands Decider 2B** | Strands Labs | Open-weight (Apache 2.0) | Released early October 2026. Removes the generation head from a Qwen3.5-2B decoder and adds a pointer head (~1M parameters) that selects one of the enumerated options. Runs locally (CPU, CUDA, MPS, MLX) and returns confidence from the option distribution. The release ships the adapter and head; the Qwen base weights are downloaded separately. Latency varies widely by task and hardware per the vendor's own measurements (e.g., ~115ms overall median on an RTX 3090). [Blog](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+| **Strands Decider 2B** | Strands Labs | Open-weight (Apache 2.0) | Released early October 2026. Runs locally (CPU, CUDA, MPS, MLX) and returns confidence from the option distribution. Ships the adapter and head; Qwen base weights must be downloaded separately. [Blog](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+
+Strands Decider 2B removes the generation head from a Qwen3.5-2B decoder and adds a pointer head (~1M parameters) that selects one of the enumerated options; latency varies widely by task and hardware per the vendor's own measurements (e.g., ~115ms overall median on an RTX 3090).
 
 The models above share a similar input/output contract but differ in **deployment form** (hosted vs. open-weight) and **runtime** (managed API vs. local CPU/GPU). The selection axes are "where will it run (data-residency constraints, edge or not)" and "required accuracy vs. latency."
 
@@ -70,17 +74,19 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 ### Foundation Model APIs
 
+Instead of training models yourself, you call vendor-hosted large language models (LLMs) via API. Each vendor offers both proprietary and partner models, and the ecosystem is expanding rapidly.
+
 | Provider | Key Models | 1P (Direct) | 3P (Cloud-hosted) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6 family (Astra flagship / Sol mid / Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **OpenAI** | GPT-6 family (GPT-6.3 Astra flagship / GPT-6.2 Sol general / GPT-6.1 Terra visual & computer use / GPT-6 Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
 | **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 4 generation (Carbon/Neon/Hydrogen) and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
+| **Google** | Gemini 4 family (Carbon/Neon/Hydrogen/Argon), Gemini Helium, and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
 | **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
 | **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI (import), self-host |
 | **Meta** | Llama 4 (open-weight), Muse family | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI |
 | **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite GA, Pro Preview, Nova 2.5 Sonic speech GA), **Amazon Ergo-1.0** (open-weight MoE, GA December 2026) | — (Bedrock only) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry only) | Azure Foundry |
-| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Mistral** | Mistral 5 Flash, Mistral 5 Nano (open-weight MoE), Large 4, Small 4 (Codestral 25.08 retires 2026-12-31) | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
 | **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | Direct contract | Marketplace, self-host |
 
@@ -94,6 +100,8 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 ### Cloud Platform Strengths
 
+Each cloud platform hosting the models above provides distinct value-add capabilities:
+
 | Platform | Strengths |
 | --- | --- |
 | [Amazon Bedrock](https://aws.amazon.com/bedrock/) | Multi-model single API, AgentCore, AWS IAM/VPC integration, EDP consumption |
@@ -105,7 +113,7 @@ Decision models suit tasks where the decision space is clearly enumerated — cl
 
 | Vendor | Agent Platform | RAG |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB (Smart Parsing, Agentic Retriever), Web Search |
 | Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Azure AI Search |
 | Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | Vertex AI RAG Engine |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | OCI Search integration |
@@ -135,9 +143,9 @@ Once you have chosen GPU instances, how to combine them into a cluster for train
 
 **Amazon Bedrock** — Provides access to a wide range of provider models — including its own **Amazon Nova** models (1st-generation Premier/Pro/Lite/Micro/Sonic, etc., and **Nova 2** Lite/Pro, etc. — check the [official model list](https://aws.amazon.com/nova/models/) for generation and availability status), the open-weight model **Amazon Ergo-1.0** (GA December 2026), as well as Anthropic Claude, the OpenAI GPT series, and more — through a single API. It offers a broad model selection, and its strength lies in operational capabilities such as AgentCore for building AI agents.
 
-**Microsoft Foundry** — Formerly Azure AI Foundry, now the unified upper-level platform that consolidated the brand. It is the primary channel for using OpenAI models (the GPT-6 family and the GPT-5.6 family) in enterprise environments, and it also offers a wide range of third-party models such as Anthropic and Meta. It has added its own **MAI model family** (MAI-Image-2.6 GA and 2.7 Preview, Voice, Transcribe — check the [Foundry model documentation](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) for status) and **Foundry Local** (for local/air-gapped execution). Its greatest strength is deep integration with the existing Microsoft ecosystem, including Microsoft 365, GitHub, and Power Platform.
+**Microsoft Foundry** — Formerly Azure AI Foundry, now the unified upper-level platform that consolidated the brand. It is the primary channel for using OpenAI models (the GPT-6 family — GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, etc. — and the GPT-5.6 family) in enterprise environments, and it also offers a wide range of third-party models such as Anthropic and Meta. It has added its own **MAI model family** (MAI-Image-2.6 GA and 2.7 Preview, Voice, Transcribe — check the [Foundry model documentation](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) for status) and **Foundry Local** (for local/air-gapped execution). Its greatest strength is deep integration with the existing Microsoft ecosystem, including Microsoft 365, GitHub, and Power Platform.
 
-**Gemini Enterprise Agent Platform** — A full agent-centric overhaul of the former Vertex AI. Its strengths are the native multimodal capabilities of Google's own **Gemini 4 generation** (Carbon/Neon/Hydrogen) and Gemini 3.x Flash class (check the [official documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) for each variant's generation and Preview/GA status and limits) and its TPU infrastructure. Its differentiators are long context, reasoning mode, **Gemini Omni** (multimodal), low-code agent development through Agent Studio, and integration with Google Search/BigQuery. Gemini 4 Neon is limited to verified enterprise customers in select regions.
+**Gemini Enterprise Agent Platform** — A full agent-centric overhaul of the former Vertex AI. Its strengths are the native multimodal capabilities of Google's own **Gemini 4 family** (Carbon/Neon/Hydrogen/Argon), **Gemini Helium**, and Gemini 3.x Flash class (check the [official documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) for each variant's generation and Preview/GA status and limits) and its TPU infrastructure. Its differentiators are long context, reasoning mode, **Gemini Omni** (multimodal), low-code agent development through Agent Studio, and integration with Google Search/BigQuery. Gemini Helium (GA 2026-12-18), Neon, and Carbon are limited to verified enterprise customers in select regions, while Gemini 4 Argon was deprecated on the Gemini API (1P) on 2026-12-15 with existing project requests automatically routed to Carbon, though it remains GA on the Agent Platform.
 
 **OCI Enterprise AI** — An expanded platform that evolved from the former OCI Generative AI. It hosts models such as Cohere, Meta Llama, SpaceXAI Grok, and Google Gemini on OCI infrastructure, and supports high-performance workloads with Dedicated AI Clusters and RDMA-based Bare Metal GPUs. It has added **AI Guardrails** (content moderation, PII detection, prompt injection defense) and **Enterprise AI Agents** (GA). Through its partnership with OpenAI, OpenAI models (API) and Codex are available on the OCI Marketplace via Oracle Universal Credits, and its strength is native integration with Oracle Database and applications.
 
@@ -162,6 +170,8 @@ Physical AI — connecting AI to the physical world of sensors, robots, and equi
 
 ## Multicloud Model Access (2025–2026)
 
+Between 2025 and 2026, relationships between model providers and cloud vendors have been changing. The biggest shift is the end of OpenAI-Microsoft exclusivity, and other providers are also expanding their distribution channels.
+
 | Event | Impact |
 | --- | --- |
 | **OpenAI-Microsoft exclusivity ended (2026.04)** | OpenAI models available on non-Azure platforms |
@@ -172,7 +182,15 @@ Physical AI — connecting AI to the physical world of sensors, robots, and equi
 | **Gemini 4 and Claude Fable 5.2 release (2026.11)** | Gemini 4 (Hydrogen, Carbon, Neon) GA on the Gemini Enterprise Agent Platform; Fable 5.2 available through the API, Bedrock, Vertex, and Foundry |
 | **Amazon Ergo-1.0 GA on Bedrock (2026.12)** | AWS's own open-weight model is served on Bedrock, and the weights can also be downloaded from Hugging Face |
 
+**Operational implications:**
+
+- You can access the same model through multiple channels without being locked into a single cloud vendor
+- Model selection now considers not only "which model" but also "which platform offers more favorable cost, SLA, and region coverage"
+- See [Multicloud AI](../../ai/multicloud-ai/) for detailed multi-vendor combination strategies
+
 ## Inference Cost Optimization
+
+The primary cost of generative AI comes from **inference**. Below are cost-reduction options introduced by vendors across 2025–2026.
 
 | Strategy | Description | Vendor Support |
 | --- | --- | --- |
@@ -203,6 +221,7 @@ Inference pricing changes frequently. Check each vendor's official pricing page 
 ### AWS
 - [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/)
 - [Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/)
+- [Kiro](https://kiro.dev/)
 
 ### Azure
 - [Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
@@ -214,4 +233,5 @@ Inference pricing changes frequently. Check each vendor's official pricing page 
 
 ### OCI
 - [OCI AI Services](https://www.oracle.com/artificial-intelligence/ai-services/)
+- [OCI Data Science](https://docs.oracle.com/en-us/iaas/data-science/using/data-science.htm)
 - [OCI Enterprise AI](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)

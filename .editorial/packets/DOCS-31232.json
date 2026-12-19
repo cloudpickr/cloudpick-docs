@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31232",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "재구성: ai-ml.md의 Strands Decider 2B 표 셀(362자)에서 부가 설명을 표 아래 문단으로 옮겼다. 사실 변경 없음(표 셀 변경이라 레벨링 아님).",
+    "문서 기준 마커 유지. 새 사실 주장 없음(claim_ledger 비어 있음)."
+  ],
+  "target_path": "src/content/docs/ko/ai/ai-ml.md",
+  "changed_paths": [
+    "src/content/docs/ko/ai/ai-ml.md",
+    "src/content/docs/en/ai/ai-ml.md",
+    "src/content/docs/ja/ai/ai-ml.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": []
+}

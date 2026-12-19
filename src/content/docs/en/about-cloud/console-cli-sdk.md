@@ -30,7 +30,7 @@ Each vendor provides a console for managing cloud resources from a web browser.
 ### Caveats When Using the Console
 
 - **Check the region** — For regional resources in AWS and Google Cloud, confirm the target region in the console. Creating resources in the wrong region is a common mistake.
-- **Avoid manual production changes** — Manual changes made through the console are hard to trace and impossible to reproduce. It's recommended to manage production environments via CLI or IaC.
+- **Avoid manual production changes** — Manual console changes may still appear in an audit log such as CloudTrail. They are hard to reproduce as code history, so manage production environments with the CLI or IaC.
 
 :::caution
 Manual console changes may still appear in an audit log such as CloudTrail, but they are hard to reproduce as code history. Treat **changes via an IaC pipeline** as the rule, and use the console only for status checks and emergency response.
@@ -114,7 +114,7 @@ For details on comparing IaC tools, Terraform state management, module design, a
 
 - **"Creating it through the console is enough"** — Resources created via the console have no code history, so they are hard to reproduce, and auditing depends on activity logs such as CloudTrail. Production should be managed with IaC.
 - **"CLI and SDK are the same thing"** — The CLI is a tool for running one-off commands in a terminal, while the SDK is a library integrated into application code. Their purposes differ.
-- **"Cloud Shell means no local installation is needed"** — Cloud Shell is a temporary environment, and its state may reset when the session ends. Ongoing operations require a local CLI installation.
+- **"Cloud Shell means no local installation is needed"** — The Cloud Shell runtime may be recycled when a session ends, but home-directory files may persist between sessions depending on the vendor. Ongoing operations require a local CLI installation.
 
 ## Checklist
 

@@ -50,7 +50,7 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | **メッセージキュー** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **イベントストリーミング** | MSK（Kafka） | Event Hubs | Pub/Sub | Streaming（Kafka互換） |
 | **検索** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
-| **データパイプライン（ETL）** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
+| **データパイプライン（ETL）** | Glue / MWAA | Data Factory | Dataflow / Managed Service for Apache Airflow | OCI Data Integration |
 | **モニタリング** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
 | **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 

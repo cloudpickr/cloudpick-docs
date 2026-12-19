@@ -66,17 +66,17 @@ graph LR
 | Area | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Detection** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **Investigation** | Detective | Sentinel (Investigation) | Google Unified Security (formerly Chronicle) | Logging Analytics |
-| **Automated response** | EventBridge → Lambda/Step Functions | Sentinel Playbook (Logic Apps) | Cloud Functions / Workflows | Events → Functions |
+| **Investigation** | Amazon Detective, AWS Security Incident Response | Microsoft Sentinel (Defender portal) | Google Security Operations (a component of Google Unified Security) | Oracle Log Analytics |
+| **Automated response** | EventBridge → Lambda/Step Functions | Microsoft Sentinel playbooks (Logic Apps) | Cloud Run functions / Workflows | Events → Functions |
 | **Forensics** | Snapshot + SSM + Athena (log queries) | Disk Snapshot + Log Analytics | Disk Snapshot + BigQuery | Block Volume Backup + Logging |
-| **Long-term log retention** | S3 + Glacier (Object Lock) | Immutable Blob Storage | Cloud Storage (Retention Lock) | Object Storage (Retention Rules) |
+| **Long-term log retention** | Amazon S3 (Object Lock) | Azure Blob Storage (immutable storage) | Cloud Storage (Bucket Lock) | Object Storage (Retention Rules) |
 
 ## Advance Preparation
 
 Things to prepare **before** an incident occurs:
 
 - [ ] **Dedicated forensics account** — a separate account/subscription/project for isolating and preserving evidence
-- [ ] **Break-glass account** — inactive by default, activated only during an incident. Post-use auditing is mandatory
+- [ ] **Emergency access (break-glass) accounts** — reserve for emergencies, regularly verify access if the usual authentication path fails, and audit each use
 - [ ] **Log retention policy** — retain audit logs (CloudTrail/Activity Log/Audit Log/OCI Audit) for at least one year (with tamper-resistance settings)
 - [ ] **Communication plan** — contact information for the security team, executives, legal, and vendor support
 - [ ] **Runbook** — documented response procedures per incident type (IAM key leak, data breach, ransomware, etc.)
@@ -91,8 +91,8 @@ Things to prepare **before** an incident occurs:
 ## Common Mistakes
 
 - **Writing the runbook only after an incident occurs** — facing an incident without advance preparation leads to delayed decisions, lost evidence, and expanded damage
-- **Immediately terminating a compromised instance** — memory, disk, and network connection information is lost, making forensics impossible. Take a snapshot first, then isolate
-- **Short audit log retention periods** — leaving the default 90-day retention means past logs are already deleted by the time an incident is investigated
+- **Terminating a compromised instance immediately** — volatile evidence such as memory and active connection information can be lost. Collect the required data before termination.
+- **Relying on default audit log retention** — check the default for each log type and configure export or separate retention for the investigation window you need.
 
 ## Checklist
 
@@ -113,7 +113,7 @@ Things to prepare **before** an incident occurs:
 
 ### Google Cloud
 
-- [Google Cloud Responding to Security Incidents](https://cloud.google.com/security/incident-response)
+- [Google Cloud Responding to Security Incidents](https://docs.cloud.google.com/docs/security/incident-response)
 
 ### OCI
 

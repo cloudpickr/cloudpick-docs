@@ -127,7 +127,7 @@ Azure는 AWS와 Google Cloud 사용자를 위한 전환 가이드를 제공합�
 
 ### Oracle Cloud
 
-- [OCI Migration Hub (온프레미스 및 타 클라우드에서 OCI로)](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
+- [OCI로 Oracle 온프레미스 애플리케이션 마이그레이션](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
 - [OCI Cloud Adoption Framework](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/home.htm)
 
 ### AWS
@@ -148,7 +148,7 @@ AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않
 
 ### 벤더 공식 네트워크 성능 자료
 
-- [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
+- [AWS — Network Synthetic Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — 네트워크 왕복 지연 시간 통계](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
 - [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
@@ -156,7 +156,6 @@ AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않
 
 아래 도구는 참고용이며, 특정 시점의 측정 결과가 벤더의 전반적 성능을 대표하지 않습니다.
 
-- [GCPing](https://gcping.com) — Google Cloud 리전별 지연 시간 측정
 - [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Azure 리전별 지연 시간 측정
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — 멀티 벤더 리전 간 지연 시간
 - [Cloud Ping Test](https://cloudping.me) — 멀티 벤더 동시 비교

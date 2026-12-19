@@ -127,7 +127,7 @@ Azure provides migration guides for AWS and Google Cloud users.
 
 ### Oracle Cloud
 
-- [OCI Migration Hub (from on-premises and other clouds to OCI)](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
+- [Migrate Oracle on-premises applications to OCI](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
 - [OCI Cloud Adoption Framework](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/home.htm)
 
 ### AWS
@@ -148,7 +148,7 @@ It's difficult to make a simple network performance comparison across vendors an
 
 ### Official Vendor Network Performance Resources
 
-- [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
+- [AWS — Network Synthetic Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — Network Round-Trip Latency Statistics](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
 - [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
@@ -156,7 +156,6 @@ It's difficult to make a simple network performance comparison across vendors an
 
 The tools below are for reference only; a measurement at a given point in time does not represent a vendor's overall performance.
 
-- [GCPing](https://gcping.com) — Latency measurement by Google Cloud region
 - [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Latency measurement by Azure region
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — Latency between multi-vendor regions
 - [Cloud Ping Test](https://cloudping.me) — Simultaneous multi-vendor comparison

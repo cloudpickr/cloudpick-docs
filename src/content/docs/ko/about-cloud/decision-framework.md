@@ -41,7 +41,7 @@ description: "클라우드 벤더와 서비스를 선택할 때 고려할 기준
 
 ### 4. 팀 역량과 생태계
 
-- 기존 Microsoft 스택(AD, Office 365)이 있으면 Azure가 자연스럽습니다.
+- 기존 Microsoft 스택(AD, Microsoft 365)이 있으면 Azure가 자연스럽습니다.
 - 팀이 AWS에 익숙하면 초기 생산성이 높습니다.
 - 주요 서비스의 공식 현지 언어 문서와 커뮤니티 지원도 고려합니다.
 
@@ -60,7 +60,7 @@ description: "클라우드 벤더와 서비스를 선택할 때 고려할 기준
 
 - 온디맨드 vs 약정 가격
 - 이그레스 비용 (특히 멀티클라우드 환경에서 중요)
-- 로컬 리전 가격은 미국 리전 대비 높은 것이 일반적 (종종 10–30%)
+- 리전별 가격은 벤더와 리전에 따라 다를 수 있다
 - 관리형 서비스 프리미엄
 - 자세한 내용은 [비용 구조 이해하기](../../about-cloud/pricing-model/) 참고
 
@@ -95,11 +95,11 @@ description: "클라우드 벤더와 서비스를 선택할 때 고려할 기준
 | **핵심 운영 시스템** | 안정성, 팀 역량, 지원 SLA | 조직의 주력 벤더 |
 | **AI/ML 학습** | GPU 가용성, ML 도구, 가격 | Google Cloud, AWS |
 | **AI/ML 추론** | 레이턴시, 모델 호스팅 비용 | 사용자 근처 리전 |
-| **데이터 분석** | 웨어하우스 기능, BI 통합 | Google Cloud BigQuery, Azure Synapse |
+| **데이터 분석** | 웨어하우스 기능, BI 통합 | Google Cloud BigQuery, Fabric Data Warehouse / Synapse |
 | **Microsoft 워크로드** | Entra ID 통합, 라이선스 혜택 | Azure |
 | **Oracle DB** | 라이선스, 성능 최적화 | OCI |
 | **DR 사이트** | 리전 다양성, 비용 | 주력 벤더와 다른 지역/벤더 |
-| **개발/테스트** | 비용, 빠른 프로비저닝 | Always Free 제공 벤더 고려 |
+| **개발/테스트** | 비용, 빠른 프로비저닝 | 무료 티어를 제공하는 벤더 고려 |
 
 ## 멀티클라우드 vs 단일 벤더 의사결정
 
@@ -143,7 +143,7 @@ graph TD
 
 ### 4. 팀 역량 무시
 
-- 아무리 뛰어난 기술이어도 팀이 쓸 줄 모르면 장애 대응 속도가 떨어집니다.
+- 팀이 쓸 줄 모르는 기술은 장애 대응 속도가 떨어집니다.
 - 신규 도입 시 교육/채용 계획을 함께 세웁니다.
 
 ### 5. 강점만 보고 약점 무시
@@ -193,6 +193,6 @@ graph TD
 
 ### 표준 및 커뮤니티
 
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services)
-- [CNCF Annual Survey](https://www.cncf.io/reports/)
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services)
+- [CNCF Annual Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/)
 - [FinOps Foundation](https://www.finops.org/)

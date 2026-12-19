@@ -67,40 +67,40 @@ Why the error budget matters:
 
 | Distinction | CSP SLA | Your service's SLA |
 | --- | --- | --- |
-| **Target** | An individual component (EC2, RDS, S3, etc.) | The entire service experienced by the end user |
-| **Scope** | "This component won't go down" | "The user will get a normal response" |
-| **Calculation** | Guaranteed by the vendor | Achieved by your own architecture |
-| **Compensation** | Credit refund if the SLA is missed | Customer churn, contract breach |
+| **Target** | A cloud service the customer uses (EC2, RDS, S3, etc.) | The entire service the end user uses |
+| **Scope** | Configuration requirements and exclusions for the cloud service | Covered requests and exclusions for the end-user service |
+| **Calculation** | Measurement method defined in the provider contract | Measurement method defined in the customer contract |
+| **Compensation** | Service credits or other remedies under the contract | Remedies specified in the customer contract |
 
 ### Multiplying Availability in a Series
 
-If a service passes through LB → App → DB → Cache:
+Suppose LB → App → DB → Cache are all required and each component fails independently:
 
 > 99.99% × 99.95% × 99.9% × 99.99% = **about 99.83%** (roughly 15 hours of downtime annually)
 
-Even if the CSP guarantees 99.9%+ on each, chaining them together brings the overall number down.
+This example uses hypothetical component availability. Actual SLAs can have different measurement methods and conditions. Avoid multiplying SLA commitments to derive your service’s SLA.
 
 ### How to Increase Availability
 
 | Pattern | Effect | Example |
 | --- | --- | --- |
-| Parallel redundancy (Active-Active) | 1 - (1-A)² | Multi-AZ, regional redundancy |
+| Parallel redundancy (Active-Active) | If only one of two independent components with availability A is needed, `1 − (1 − A)²` | Multi-AZ, regional redundancy |
 | Circuit breaker / fallback | Isolates dependency failures | Direct DB lookup when the cache fails |
 | Asynchronous processing | Removes synchronous dependencies | Decouple with a message queue |
 | Graceful degradation | Only a subset of functionality stops | Show a default list when recommendations fail |
 
 ### SLO > SLA (Using the Error Budget)
 
-- SLA promised to the customer: 99.9% (8.7 hours/year)
-- Internal SLO target: 99.95% (4.4 hours/year)
-- The difference = the error budget → used for deployment, experimentation, and maintenance
-- If the SLO equals the SLA, the error budget is zero → nothing can be done
+- Customer SLA: 99.9% annual time-based availability
+- Internal SLO measured the same way: 99.95% annual availability
+- The internal error budget is `100% − 99.95% = 0.05%` (about 4 hours 23 minutes over 365 days).
+- The 0.05 percentage-point gap provides headroom above the contractual threshold. Setting the same target for both removes that headroom.
 
 ## Common Mistakes
 
-- **Setting the SLO equal to the SLA** — The error budget becomes zero, leaving no room for deployment or experimentation. Set the SLO higher than the SLA to secure margin.
+- **Leaving no headroom for the SLA** — When both targets use the same metric and measurement window, set the internal availability target above the SLA to give the team headroom.
 - **Using server metrics (CPU, memory) as the SLI** — These don't directly connect to user experience. Choose user-facing metrics such as request success rate or p99 response time.
-- **Targeting 99.99% from the start** — The cost of achieving it grows exponentially. Measure the current level first, then improve gradually.
+- **Targeting 99.99% from the start** — Measure the current level, then choose a target based on user needs and operating cost.
 
 ## Checklist
 
@@ -111,5 +111,5 @@ Even if the CSP guarantees 99.9%+ on each, chaining them together brings the ove
 ## References
 
 - [Google SRE Book — Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
-- [DORA Metrics](https://dora.dev/)
-- [OpenSLO Specification](https://openslo.com/)
+- [DORA Metrics](https://dora.dev/guides/dora-metrics/)
+- [OpenSLO Specification](https://openslo.com/specification/)

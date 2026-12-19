@@ -44,7 +44,7 @@ In the cloud, hundreds of services and thousands of resources are accessible via
 | Vendor | Model | Characteristics |
 | --- | --- | --- |
 | **AWS** | Policy-based (JSON) | Combines identity-based and resource-based policies |
-| **Azure** | RBAC (role-based) | Built-in/custom roles. Scoped to subscription/resource group/resource. Dynamic control via Conditional Access |
+| **Azure** | RBAC (role-based) | Built-in/custom roles. Scoped to management group/subscription/resource group/resource. Dynamic control via Conditional Access |
 | **Google Cloud** | RBAC (role-based, hierarchical inheritance) | Inherits organization → folder → project. Direct use of external tokens via Workload Identity Federation |
 | **OCI** | Policy-based | Syntax `Allow <subject> to <verb> <resource-type> in <location>`. Compartment hierarchy inheritance |
 

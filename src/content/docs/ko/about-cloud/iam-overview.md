@@ -44,7 +44,7 @@ ID 유형별 관리(사람/기기/서드파티), 최소 권한 실천, 보안 �
 | 벤더 | 모델 | 특징 |
 | --- | --- | --- |
 | **AWS** | 정책 기반 (JSON) | ID 기반 + 리소스 기반 정책 조합 |
-| **Azure** | RBAC (역할 기반) | 기본/커스텀 역할. 범위(구독/리소스그룹/리소스) 지정. Conditional Access로 동적 제어 |
+| **Azure** | RBAC (역할 기반) | 기본/커스텀 역할. 범위(관리 그룹/구독/리소스 그룹/리소스) 지정. Conditional Access로 동적 제어 |
 | **Google Cloud** | RBAC (역할 기반, 계층 상속) | 조직→폴더→프로젝트 상속. Workload Identity Federation으로 외부 토큰 직접 사용 |
 | **OCI** | 정책 기반 | `Allow <subject> to <verb> <resource-type> in <location>` 구문. 컴파트먼트 계층 상속 |
 

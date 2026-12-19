@@ -48,10 +48,10 @@ description: "クラウドドキュメントに頻出する用語を、ベンダ
 | Least Privilege | 最小権限の原則。必要最小限の権限のみを付与するセキュリティ原則です。 |
 | JITアクセス（Just-In-Time Access） | Just-In-Time Access。常時権限の代わりに、必要な時にリクエスト→承認→時間制限付きで権限を付与するアクセス方式です。 |
 | Zero Trust | 「決して信頼せず、常に検証せよ」というセキュリティモデルです。ネットワーク境界ではなく、IDとコンテキストに基づいてアクセスを制御します。 |
-| 網分離（Network Segregation） | Network Segregation。業務ネットワークとインターネットを分離し、外部脅威が内部に到達するのを遮断する、韓国の主要なセキュリティ統制です。物理的分離と論理的分離（VPC分離等）で実装します。 |
-| N2SF | 国家網セキュリティ体系。従来の一律的な網分離を、C（機密）/S（センシティブ）/O（公開）の等級別に差別化したセキュリティへ転換する、韓国のフレームワークです。2025年に韓国NCSC（国家サイバー安保センター）が1.0を公開しました。 |
+| 網分離（Network Segregation） | Network Segregation。業務ネットワークとインターネットを分離し、外部脅威が内部に到達するのを遮断するセキュリティ統制です。物理的分離と論理的分離（VPC分離等）で実装します。 |
+| N2SF | 国家網セキュリティ体系（National Network Security Framework）。従来の一律的な網分離を、C（機密）/S（センシティブ）/O（公開）の等級別に差別化したセキュリティへ転換する、韓国のフレームワークです。2025年に韓国NCSC（国家サイバー安保センター）が1.0を公開しました。 |
 | CSAP | クラウドセキュリティ認証制度。韓国の公共機関にクラウドを提供しようとするCSPが取得すべき認証です。上・中・下の3等級制で運用されます。 |
-| SCP | Service Control Policy。AWS Organizationsでアカウントごとに許可/拒否するAPIを制限する予防的ガードレールです。Azure Policy、Google Cloud Organization Policyが同様の役割を果たします。 |
+| SCP | Service Control Policy。AWS Organizationsで組織ルート・OU・アカウント単位に最大許容権限を制限する予防的ガードレールです。Azure Policy、Google Cloud Organization Policyが同様の役割を果たします。 |
 | ガードレール（Guardrail） | Guardrail。組織のポリシーを自動的に強制し、危険な設定や行為を事前に防ぐ予防的統制です。 |
 | マイクロセグメンテーション（Microsegmentation） | Microsegmentation。ネットワークを細かく分割し、ワークロード間の通信を最小権限に制限する技法です。Zero Trustの中核的な実装手段です。 |
 | ワークロードアイデンティティ（Workload Identity） | Workload Identity。人間ではなくアプリケーション/サービスに付与するIDです。長期的な認証情報なしにクラウドリソースへアクセスできるようにします。 |

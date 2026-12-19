@@ -73,7 +73,7 @@ DNSホストゾーンは、ドメインのレコードを管理するコンテ�
 | --- | --- | --- |
 | AWS | Route 53 | ドメイン登録 + DNS + ヘルスチェック + ルーティングポリシーのオールインワン。100% SLA |
 | Azure | Azure DNS + Traffic Manager | DNSホスティングとトラフィックルーティングが別サービスに分離。**100% SLA** |
-| Google Cloud | Cloud DNS | 100% SLA。DNSSECを標準サポート。独自のヘルスチェックなし |
+| Google Cloud | Cloud DNS | 100% SLA。ルーティングポリシー・ヘルスチェックおよびDNSSECをサポート |
 | OCI | OCI DNS | グローバルAnycast。Traffic Managementでルーティングポリシーを提供 |
 
 ### ルーティングポリシー
@@ -84,9 +84,9 @@ DNSレベルでトラフィックを制御できるルーティングポリシ�
 | --- | --- | --- | --- | --- | --- |
 | **地理的** | ユーザーの位置に基づくルーティング | Geolocation / Geoproximity | Geographic | Geolocation | Geolocation Steering |
 | **重み付け** | 比率ベースの分散（A/Bテスト、段階的デプロイ） | Weighted | Weighted | Weighted Round Robin | Load Balancer |
-| **フェイルオーバー** | ヘルスチェック失敗時に代替エンドポイントへ切り替え | Failover | Priority | —（別途ヘルスチェック） | Failover |
+| **フェイルオーバー** | ヘルスチェック失敗時に代替エンドポイントへ切り替え | Failover | Priority | Failover | Failover |
 | **レイテンシ** | 最も高速なリージョンへルーティング | Latency | Performance | — | — |
-| **マルチバリュー** | 複数IPの返却 + ヘルスチェック | Multivalue Answer | — | — | — |
+| **マルチバリュー** | 複数IPの返却 + ヘルスチェック | Multivalue Answer | MultiValue | — | — |
 
 ### ヘルスチェック
 
@@ -94,14 +94,14 @@ DNSレベルでトラフィックを制御できるルーティングポリシ�
 | --- | --- | --- |
 | AWS | Route 53 Health Checks | HTTP/HTTPS/TCP。CloudWatchアラーム連携。障害時に自動DNS切り替え |
 | Azure | Traffic Manager Probes | HTTP/HTTPS/TCP。エンドポイント監視 |
-| Google Cloud | — | Cloud DNS独自のヘルスチェックなし。Cloud Load Balancingのヘルスチェックと組み合わせ |
+| Google Cloud | Cloud DNS Health Checks | HTTP/HTTPS/TCP。内部LB・外部エンドポイントのヘルスチェックおよび自動フェイルオーバー |
 | OCI | Health Checks | HTTP/HTTPS/TCP。DNS Traffic Managementと連携 |
 
 ## 主要な違い
 
 - **AWS Route 53** — ドメイン登録からルーティングまでオールインワン。ルーティングポリシーが最も豊富です（Geoproximity、Multivalueなど）。
 - **Azure** — DNSホスティング（Azure DNS）とグローバルトラフィックルーティング（Traffic Manager）が別サービスです。Traffic ManagerはDNSベースのグローバルロードバランサーの役割を果たします。
-- **Google Cloud Cloud DNS** — DNSSECの標準サポート、Split-horizonのネイティブサポートが強みです。独自のヘルスチェックがないため、フェイルオーバーはCloud Load Balancingと組み合わせる必要があります。
+- **Google Cloud Cloud DNS** — 100% SLA、自動鍵管理を含むDNSSEC、Public/Private Zoneの組み合わせによるSplit-horizonをサポートします。ルーティングポリシー内のヘルスチェックで内部LBおよび外部エンドポイントの自動フェイルオーバーを構成できます。
 - **OCI DNS** — Traffic Managementで地理的ルーティング、フェイルオーバーなどのポリシーを提供し、Health Checksと連携して自動DNS切り替えが可能です。
 
 ## DNSSEC
@@ -112,7 +112,7 @@ DNSレベルでトラフィックを制御できるルーティングポリシ�
 | --- | --- |
 | AWS Route 53 | DNSSEC署名および登録に対応 |
 | Azure DNS | DNSSEC署名に対応 |
-| Google Cloud Cloud DNS | DNSSEC署名に対応（デフォルト有効化オプションあり） |
+| Google Cloud Cloud DNS | DNSSEC署名に対応（ゾーンごとに有効化、鍵の自動管理） |
 | OCI DNS | DNSSEC署名に対応 |
 
 ## よくある間違い

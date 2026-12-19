@@ -15,10 +15,10 @@ description: "CSP 기술 지원 플랜, MSP 파트너 역할, 어드바이저 �
 
 | 벤더 | 플랜 체계 | 비고 |
 | --- | --- | --- |
-| AWS | Basic → Business Support+ → Enterprise → Unified Operations | [2027년 1월부터 새 체계 적용](https://aws.amazon.com/premiumsupport/plans/) |
-| Azure | Basic → Developer → Standard → Professional Direct → Unified | |
+| AWS | Basic → Business Support+ → Enterprise Support → Unified Operations | [기존 Developer·Business·Enterprise On-Ramp은 2027년 1월 1일 지원 종료](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html) |
+| Azure | Basic → Developer → Standard → Professional Direct → Unified Enterprise | Unified Enterprise는 Microsoft 365·Dynamics 365 포함 |
 | Google Cloud | Basic → Standard → Enhanced → Premium | |
-| OCI | Basic → Paid (Premier) | Premier는 전담 CSM 배정 |
+| OCI | Free Tier(커뮤니티) → 유료 계정(Oracle Cloud Support 포함) | 전담 지원은 Customer Success Services 별도 계약 |
 
 프로덕션 워크로드를 운영한다면 유료 플랜 가입을 권장합니다. 장애 발생 시 응답 시간이 크게 달라지며, 아키텍처 리뷰나 비용 최적화 조언도 받을 수 있습니다.
 
@@ -36,10 +36,10 @@ description: "CSP 기술 지원 플랜, MSP 파트너 역할, 어드바이저 �
 
 | 벤더 | TAM 배정 플랜 | 명칭 |
 | --- | --- | --- |
-| AWS | Enterprise / Unified Operations | Technical Account Manager |
-| Azure | Unified (구 Premier) | Designated Support Engineer |
+| AWS | Enterprise Support / Unified Operations | Technical Account Manager |
+| Azure | Unified Enterprise | Customer Success Account Manager (CSAM) |
 | Google Cloud | Premium | Technical Account Manager |
-| OCI | Premier | Customer Success Manager (CSM) |
+| OCI | Customer Success Services (별도 계약) | Technical Account Manager (TAM) |
 
 :::note
 TAM은 벤더 내부 조직과의 연결 통로 역할을 합니다. 대규모 도입이나 규제 시장 진입 시 TAM이 있으면 벤더 내부 리소스(보안 팀, 규정 준수 팀, 서비스 팀)에 빠르게 접근할 수 있습니다.
@@ -49,15 +49,15 @@ TAM은 벤더 내부 조직과의 연결 통로 역할을 합니다. 대규모 �
 
 유료 플랜의 가장 큰 차이는 장애 발생 시 응답 시간입니다.
 
-| 심각도 | 설명 | AWS Enterprise | Azure Professional Direct | Google Cloud Enhanced | OCI Premier |
+| 심각도 | 설명 | AWS Enterprise Support | Azure Professional Direct | Google Cloud Enhanced | OCI Cloud Support (유료 계정 포함) |
 | --- | --- | --- | --- | --- | --- |
-| **심각 (Critical)** | 프로덕션 중단 | < 15분 | < 1시간 | < 1시간 | < 1시간 |
-| **긴급 (Urgent)** | 프로덕션 일부 영향 | < 4시간 | < 4시간 | < 4시간 | < 2시간 |
-| **일반 (Normal)** | 비프로덕션 영향 | < 12시간 | < 8시간 | < 8시간 | < 6시간 |
-| **문의 (Low)** | 일반 질문 | < 24시간 | < 24시간 | < 24시간 | < 24시간 |
+| **심각 (Critical)** | 프로덕션 중단 | < 15분 (비즈니스 크리티컬) / < 1시간 (프로덕션) | < 1시간 (Sev A) | 1시간 이내 (P1) | 15분 이내 (Sev 1, 24x7) |
+| **긴급 (Urgent)** | 프로덕션 일부 영향 | < 4시간 | < 2시간 (Sev B) | 4시간 이내 (P2) | 2시간 이내 (Sev 2, 영업시간) |
+| **일반 (Normal)** | 비프로덕션 영향 | < 12시간 | < 4영업시간 (Sev C) | 8시간 이내 (P3) | 3시간 이내 (Sev 3, 영업시간) |
+| **문의 (Low)** | 일반 질문 | < 24시간 | — (3단계 체계) | 8시간 이내 (P4) | 8시간 이내 (Sev 4, 영업시간) |
 
 :::note
-표의 값은 벤더 공식 SLA 기준이며, 플랜/계약에 따라 달라질 수 있습니다. 최신 수치는 각 벤더 공식 Support 페이지에서 확인하세요.
+표의 값은 벤더 공식 초기 응답 목표(합리적 노력 기준 포함)이며 플랜·계약에 따라 달라질 수 있습니다. 최상위 플랜에서는 더 빠른 응답을 제공합니다(예: AWS Unified Operations < 5분, Azure Unified Enterprise Sev 1 < 15분, Google Cloud Premium P1 15분).
 :::
 
 ## 어드바이저 / 권장 사항 서비스

@@ -15,10 +15,10 @@ description: "CSP技術サポートプラン、MSPパートナーの役割、ア
 
 | ベンダー | プラン体系 | 備考 |
 | --- | --- | --- |
-| AWS | Basic → Business Support+ → Enterprise → Unified Operations | [2027年1月から新体系適用](https://aws.amazon.com/premiumsupport/plans/) |
-| Azure | Basic → Developer → Standard → Professional Direct → Unified | |
+| AWS | Basic → Business Support+ → Enterprise Support → Unified Operations | [従来のDeveloper・Business・Enterprise On-Rampは2027年1月1日サポート終了](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html) |
+| Azure | Basic → Developer → Standard → Professional Direct → Unified Enterprise | Unified EnterpriseはMicrosoft 365・Dynamics 365を含む |
 | Google Cloud | Basic → Standard → Enhanced → Premium | |
-| OCI | Basic → Paid (Premier) | Premierは専任CSMを配置 |
+| OCI | Free Tier(コミュニティ) → 有料アカウント(Oracle Cloud Support付帯) | 専任支援はCustomer Success Servicesを別途契約 |
 
 本番ワークロードを運用している場合は、有料プランへの加入を推奨します。障害発生時の応答時間が大きく変わるほか、アーキテクチャレビューやコスト最適化のアドバイスも受けられます。
 
@@ -36,10 +36,10 @@ description: "CSP技術サポートプラン、MSPパートナーの役割、ア
 
 | ベンダー | TAM配置プラン | 名称 |
 | --- | --- | --- |
-| AWS | Enterprise / Unified Operations | Technical Account Manager |
-| Azure | Unified(旧Premier) | Designated Support Engineer |
+| AWS | Enterprise Support / Unified Operations | Technical Account Manager |
+| Azure | Unified Enterprise | Customer Success Account Manager (CSAM) |
 | Google Cloud | Premium | Technical Account Manager |
-| OCI | Premier | Customer Success Manager (CSM) |
+| OCI | Customer Success Services (別途契約) | Technical Account Manager (TAM) |
 
 :::note
 TAMはベンダー内部組織との連携チャネルとしての役割を果たします。大規模導入や規制市場への参入時にTAMがいれば、ベンダー内部のリソース(セキュリティチーム、コンプライアンスチーム、サービスチーム)に迅速にアクセスできます。
@@ -49,15 +49,15 @@ TAMはベンダー内部組織との連携チャネルとしての役割を果�
 
 有料プランの最も大きな違いは、障害発生時の応答時間です。
 
-| 深刻度 | 説明 | AWS Enterprise | Azure Professional Direct | Google Cloud Enhanced | OCI Premier |
+| 深刻度 | 説明 | AWS Enterprise Support | Azure Professional Direct | Google Cloud Enhanced | OCI Cloud Support (有料アカウント付帯) |
 | --- | --- | --- | --- | --- | --- |
-| **重大 (Critical)** | 本番停止 | < 15分 | < 1時間 | < 1時間 | < 1時間 |
-| **緊急 (Urgent)** | 本番の一部影響 | < 4時間 | < 4時間 | < 4時間 | < 2時間 |
-| **通常 (Normal)** | 非本番影響 | < 12時間 | < 8時間 | < 8時間 | < 6時間 |
-| **問い合わせ (Low)** | 一般的な質問 | < 24時間 | < 24時間 | < 24時間 | < 24時間 |
+| **重大 (Critical)** | 本番停止 | < 15分 (ビジネスクリティカル) / < 1時間 (本番) | < 1時間 (Sev A) | 1時間以内 (P1) | 15分以内 (Sev 1、24x7) |
+| **緊急 (Urgent)** | 本番の一部影響 | < 4時間 | < 2時間 (Sev B) | 4時間以内 (P2) | 2時間以内 (Sev 2、営業時間) |
+| **通常 (Normal)** | 非本番影響 | < 12時間 | < 4営業時間 (Sev C) | 8時間以内 (P3) | 3時間以内 (Sev 3、営業時間) |
+| **問い合わせ (Low)** | 一般的な質問 | < 24時間 | — (3段階体系) | 8時間以内 (P4) | 8時間以内 (Sev 4、営業時間) |
 
 :::note
-表の値はベンダー公式SLA基準であり、プラン・契約によって異なる場合があります。最新の数値は各ベンダーの公式Supportページでご確認ください。
+表の値はベンダー公式の初回応答目標(合理的努力基準を含む)であり、プラン・契約によって異なる場合があります。最上位プランではより迅速な応答が提供されます(例: AWS Unified Operations < 5分、Azure Unified Enterprise Sev 1 < 15分、Google Cloud Premium P1 15分)。
 :::
 
 ## アドバイザー/推奨事項サービス

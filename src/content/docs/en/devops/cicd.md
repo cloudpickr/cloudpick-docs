@@ -61,7 +61,7 @@ When environments are separated:
 | --- | --- | --- |
 | AWS | CodeBuild | Fully managed. Billed by the minute. Supports Docker image builds |
 | Azure | Azure Pipelines | GitHub/Azure Repos integration. Free tier (1,800 minutes/month) |
-| Google Cloud | Cloud Build | Container-based. 120 minutes/day free |
+| Google Cloud | Cloud Build | Container-based. 2,500 build-minutes/month free (default pool e2-standard-2) |
 | OCI | OCI DevOps Build Pipelines | Managed builds. Native integration with OCI services |
 
 ### Deploy (CD)
@@ -80,7 +80,7 @@ When environments are separated:
 | --- | --- | --- |
 | AWS | CodeCommit | Reopened to new customers in Nov 2025 (returned to GA). Existing Git hosting |
 | Azure | Azure Repos | Git-based. Included in Azure DevOps |
-| Google Cloud | Cloud Source Repositories | New repository creation discontinued in 2024. Secure Source Manager or GitHub/GitLab recommended |
+| Google Cloud | Cloud Source Repositories | Unavailable to new customers since June 2024. Secure Source Manager or GitHub/GitLab recommended |
 | OCI | OCI DevOps Code Repositories | Git-based. Included in OCI DevOps |
 
 ### Artifact Repositories
@@ -90,7 +90,7 @@ When environments are separated:
 | AWS | CodeArtifact | Maven, npm, PyPI, NuGet packages |
 | Azure | Azure Artifacts | Included in Azure DevOps |
 | Google Cloud | Artifact Registry | Unified container images + language-specific packages |
-| OCI | OCI Artifact Registry | Container images + general artifacts |
+| OCI | OCI Artifact Registry / Container Registry | Generic artifacts (Artifact Registry) + container images (Container Registry) |
 
 ## Key Differences
 
@@ -167,7 +167,7 @@ Building a pipeline once isn't the end. The pipeline itself needs ongoing mainte
 
 ## AI Agents and CI/CD — GitHub Agentic Workflows
 
-In 2026, a pattern emerged for integrating **AI coding agents** into CI/CD pipelines. [GitHub Agentic Workflows](https://github.github.com/gh-aw/) (Technical Preview, Feb 2026) adds "Continuous AI" capability to traditional deterministic CI/CD.
+In 2026, a pattern emerged for integrating **AI coding agents** into CI/CD pipelines. [GitHub Agentic Workflows](https://github.github.com/gh-aw/) (GA, October 2026) adds "Continuous AI" capability to traditional deterministic CI/CD.
 
 ### Concept
 
@@ -178,7 +178,7 @@ In 2026, a pattern emerged for integrating **AI coding agents** into CI/CD pipel
 
 ### How It Works
 
-AI agents (Copilot, Claude Code, OpenAI Codex) run in GitHub Actions workflows, triggered by **events** or on a **schedule**. The agent analyzes and fixes code in a dedicated ephemeral environment (a GitHub Actions runner) and opens a PR.
+AI agents (GitHub Copilot, Claude Code, OpenAI Codex, Google Gemini, etc.) run in GitHub Actions workflows, triggered by **events** or on a **schedule**. The agent analyzes and fixes code in a dedicated ephemeral environment (a GitHub Actions runner) and opens a PR.
 
 ```yaml
 # Example: an agent triages issues and improves tests every morning
@@ -194,7 +194,7 @@ on:
 - **Automatic issue triage** — When a new issue opens, the agent labels and prioritizes it
 - **Automatic CI failure analysis** — On a build failure, the agent analyzes the cause and opens a fix PR
 - **Automatic documentation maintenance** — Related docs are updated automatically when code changes
-- **Copilot Code Review** — The agent automatically reviews PRs (consumes Actions minutes starting 6/1)
+- **Copilot Code Review** — The agent automatically reviews PRs (consumes GitHub Actions minutes on GitHub-hosted runners and AI credits)
 
 :::caution
 **Security caution:** When an AI agent processes untrusted input (issue bodies, PR descriptions) in CI/CD, **indirect prompt injection** can leak secrets. Grant agents the minimum privileges necessary, and sanitize untrusted input. See [AI Security — CI/CD Agent Security](../../security/ai-security/) for details.
@@ -209,20 +209,20 @@ on:
 
 ### AWS
 
-- [AWS CodeBuild Documentation](https://docs.aws.amazon.com/ko_kr/codebuild/)
-- [AWS CodeDeploy Documentation](https://docs.aws.amazon.com/ko_kr/codedeploy/)
-- [AWS CodePipeline Documentation](https://docs.aws.amazon.com/ko_kr/codepipeline/)
+- [AWS CodeBuild Documentation](https://docs.aws.amazon.com/codebuild/)
+- [AWS CodeDeploy Documentation](https://docs.aws.amazon.com/codedeploy/)
+- [AWS CodePipeline Documentation](https://docs.aws.amazon.com/codepipeline/)
 
 ### Azure
 
-- [Azure Pipelines Documentation](https://learn.microsoft.com/ko-kr/azure/devops/pipelines/)
-- [Azure DevOps Documentation](https://learn.microsoft.com/ko-kr/azure/devops/)
+- [Azure Pipelines Documentation](https://learn.microsoft.com/azure/devops/pipelines/)
+- [Azure DevOps Documentation](https://learn.microsoft.com/azure/devops/)
 
 ### Google Cloud
 
-- [Cloud Build Documentation](https://cloud.google.com/build/docs)
-- [Cloud Deploy Documentation](https://cloud.google.com/deploy/docs)
-- [Artifact Registry Documentation](https://cloud.google.com/artifact-registry/docs)
+- [Cloud Build Documentation](https://docs.cloud.google.com/build/docs)
+- [Cloud Deploy Documentation](https://docs.cloud.google.com/deploy/docs)
+- [Artifact Registry Documentation](https://docs.cloud.google.com/artifact-registry/docs)
 
 ### OCI
 

@@ -66,17 +66,17 @@ graph LR
 | 領域 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **検知** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **調査** | Amazon Detective、AWS Security Incident Response | Microsoft Sentinel (Defender ポータル) | Google Security Operations (Google Unified Security の構成要素) | Oracle Log Analytics |
-| **自動対応** | EventBridge → Lambda/Step Functions | Microsoft Sentinel プレイブック (Logic Apps) | Cloud Run functions / Workflows | Events → Functions |
+| **調査** | Detective | Sentinel (Investigation) | Google Unified Security (旧 Chronicle) | Logging Analytics |
+| **自動対応** | EventBridge → Lambda/Step Functions | Sentinel Playbook (Logic Apps) | Cloud Functions / Workflows | Events → Functions |
 | **フォレンジック** | スナップショット + SSM + Athena (ログクエリ) | Disk Snapshot + Log Analytics | Disk Snapshot + BigQuery | Block Volume Backup + Logging |
-| **ログの長期保持** | Amazon S3 (Object Lock) | Azure Blob Storage (不変ストレージ) | Cloud Storage (Bucket Lock) | Object Storage (Retention Rules) |
+| **ログ長期保存** | S3 + Glacier (Object Lock) | Immutable Blob Storage | Cloud Storage (Retention Lock) | Object Storage (Retention Rules) |
 
 ## 事前準備事項
 
 インシデントが発生する**前に**準備しておくべきもの:
 
 - [ ] **フォレンジック専用アカウント** — 証拠を隔離保存するための別アカウント/サブスクリプション/プロジェクト
-- [ ] **緊急アクセス (Break-glass) アカウント** — 日常業務では使用せず、通常の認証経路に障害が起きてもアクセスできることを定期的に確認。使用時は監査を実施
+- [ ] **緊急アクセス (Break-glass) アカウント** — 普段は無効化しておき、インシデント時のみ有効化。事後監査必須
 - [ ] **ログ保存ポリシー** — 監査ログ(CloudTrail/Activity Log/Audit Log/OCI Audit)を最低1年以上保存 (改ざん防止設定)
 - [ ] **連絡体制** — セキュリティチーム、経営陣、法務、ベンダーサポートの連絡先
 - [ ] **Runbook** — インシデント種類別の対応手順の文書化 (IAMキー漏洩、データ漏洩、ランサムウェアなど)
@@ -91,8 +91,8 @@ graph LR
 ## よくある間違い
 
 - **インシデント発生後になってからランブックを作成** — 事前準備なくインシデントに直面すると、判断の遅れ、証拠の消失、被害拡大につながります
-- **侵害されたインスタンスを直ちに終了する** — メモリやアクティブな接続情報などの揮発性の証拠が失われるおそれがあります。終了前に必要なデータを収集してください。
-- **監査ログのデフォルト保持期間に依存する** — ログの種類ごとにデフォルト保持期間を確認し、調査に必要な期間に合わせてエクスポートや別途保持を設定してください。
+- **侵害されたインスタンスを即座に終了(terminate)** — メモリ、ディスク、ネットワーク接続情報が失われ、フォレンジックが不可能になります。隔離後にまずスナップショットを確保する必要があります
+- **監査ログの保存期間が短い** — デフォルトの90日保存のままにしているため、インシデント調査時に過去のログがすでに削除されている状態
 
 ## チェックリスト
 
@@ -113,7 +113,7 @@ graph LR
 
 ### Google Cloud
 
-- [Google Cloud Responding to Security Incidents](https://docs.cloud.google.com/docs/security/incident-response)
+- [Google Cloud Responding to Security Incidents](https://cloud.google.com/security/incident-response)
 
 ### OCI
 

@@ -91,7 +91,7 @@ For when an external organization or SaaS service needs access to your cloud res
 
 | Vendor | Cross-account/tenant | External IdP integration |
 | --- | --- | --- |
-| AWS | Cross-account IAM Role (external account ID specified in trust policy) | OIDC/SAML Federation, IAM Identity Center, IAM Credential Broker (Public Preview, November 29, 2026; for external SaaS and other cloud access) |
+| AWS | Cross-account IAM Role (external account ID specified in trust policy). [IAM Cross Organization Delegation and Access (CODA)](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/) delegates cross-organization access for a customer-approved period. Requires opt-in through AWS Support | OIDC/SAML Federation, IAM Identity Center, IAM Credential Broker (Public Preview, November 29, 2026; for external SaaS and other cloud access) |
 | Azure | B2B Collaboration (Entra ID guests), Lighthouse (for MSPs) | Entra External ID, Workload Identity Federation |
 | Google Cloud | Cross-project IAM binding, Workload Identity Pool | Workforce Identity Federation, Workload Identity Federation |
 | OCI | Cross-tenancy Policy (`define tenancy`), Identity Domain Federation | SAML/OIDC Federation |
@@ -106,7 +106,7 @@ To uphold the principle of least privilege, you need to continuously monitor act
 
 | Vendor | Product | Function |
 | --- | --- | --- |
-| AWS | IAM Access Analyzer | Finds unused access and drafts policies from CloudTrail activity |
+| AWS | IAM Access Analyzer | Finds unused access and drafts policies from CloudTrail activity. [Accounts that disable role manager receive a no-cost unused access analyzer for 120 days, once per account](https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/) |
 | AWS | CloudTrail | Event history shows management events. Data events require separate configuration |
 | Azure | Entra ID Governance (Access Reviews) | Schedules access reviews and applies decisions |
 | Google Cloud | IAM Recommender | Detects unused permissions + recommends reductions |
@@ -125,7 +125,7 @@ Creating separate accounts with each vendor when using multiple clouds leads to 
 | Approach | Description | Tools |
 | --- | --- | --- |
 | **Central IdP + federation** | Authenticate once with a single IdP, then federate to each cloud via SAML/OIDC | Microsoft Entra ID, Okta, Google Workspace |
-| **AWS Identity Center** | AWS-native SSO. Can integrate with an external IdP | AWS IAM Identity Center |
+| **AWS Identity Center** | AWS-native SSO. [Up to three external SAML 2.0 IdPs per instance](https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/), with SCIM provisioning required | AWS IAM Identity Center |
 | **Cross-cloud workload identity** | Handles service-to-service authentication without long-term keys | OIDC Federation, Workload Identity |
 | **External SaaS and cross-cloud credential brokering** | Brokers credentials so applications and agents can access Snowflake, Databricks, Salesforce, and services in Azure and GCP without rebuilding OAuth and credential handling in every app (Public Preview, November 29, 2026) | AWS IAM Credential Broker (Public Preview) |
 

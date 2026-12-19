@@ -90,10 +90,10 @@ For IAM design details, see [IAM Overview](../../about-cloud/iam-overview/) → 
 
 | Vendor | Permission Boundary | Cost Boundary | Relationship |
 | --- | --- | --- | --- |
-| **AWS** | Account | Account | **Same** — splitting accounts automatically separates costs |
+| **AWS** | Account | Management account (consolidated billing) | Track usage and costs per member account on a consolidated bill |
 | **Azure** | Subscription | Billing Account / Profile | **Separate** — multiple Subscriptions can be grouped under one billing entity |
-| **Google Cloud** | Project | Billing Account | **Separate** — a Project can be moved to a different Billing Account |
-| **OCI** | Compartment | Tenancy | **Separate** — isolated by Compartment, costs consolidated at the Tenancy level |
+| **Google Cloud** | Project | Cloud Billing account | Link multiple projects to a billing account |
+| **OCI** | Tenancy / Compartment | Mapped subscription | Multiple tenancies can share a subscription, with costs visible to the parent tenancy |
 
 ### Design Examples by Organization Size
 
@@ -101,31 +101,31 @@ For IAM design details, see [IAM Overview](../../about-cloud/iam-overview/) → 
 | --- | --- | --- | --- | --- |
 | **Startup** | 3 Accounts (dev/stg/prod) | 1 Subscription + 3 Resource Groups | 3 Projects + 1 Billing Account | 3 Compartments |
 | **Mid-size company** | Per-team Account + shared-services Account | Per-team Subscription + Management Group | Per-team Folder + per-service Project | Nested per-team Compartments |
-| **Large enterprise/public sector** | Per-entity Org or Billing Transfer | Per-entity Billing Profile + central MG | Per-entity Billing Account + central Org | Per-entity Tenancy |
+| **Enterprise/public sector** | Organization per legal entity, with billing transfer as needed | Billing Profile per legal entity + central Management Group | Billing Account per legal entity + central Organization | Tenancy per legal entity + Organization Management |
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Cost allocation** | Tag-based | Resource Group + tags | Labels + Project | Compartment + tags |
+| **Cost allocation** | Member account + cost allocation tags | Resource Group + tags | Labels + Project | Compartment + tags |
 | **Budget alerts** | AWS Budgets | Azure Budgets | Budget Alerts | OCI Budgets |
-| **Billing transfer** | Billing Transfer (2025) | Subscription Transfer | Billing Account change | Cross-Tenancy |
+| **Billing transfer** | Billing Transfer (delegate consolidated billing to an external account) | Subscription Transfer | Change the linked Cloud Billing account | Subscription Mapping |
 
 :::note
-If you use consolidated billing through a partner (MSP/reseller), coordinate with the partner in advance before any billing transfer.
+If you use consolidated billing through a partner (MSP or reseller), check the contract and procedure with the partner before transferring billing.
 :::
 
 ## Service Quotas
 
-Each account has resource caps (VPCs per region, instance counts, API calls per second, etc.). Splitting accounts also splits the quotas.
+Quota scopes vary by service. Check where a quota applies, such as an account, project, or region, before relying on separation.
 
 | Vendor | Check quota | Request increase |
 | --- | --- | --- |
 | AWS | [Service Quotas](https://docs.aws.amazon.com/servicequotas/) | Console or Support ticket |
 | Azure | Subscription → Usage + quotas | Request via Portal |
-| Google Cloud | IAM → Quotas | Request via Console |
-| OCI | Governance → Service Limits | Support request |
+| Google Cloud | IAM & Admin → Quotas & System Limits | Request changes to adjustable quotas in the console |
+| OCI | Tenancy Management → Limits, Quotas and Usage | Console Help → Request a limit increase |
 
 :::caution
-Check your quotas before going to production. It's common for a workload to be fine in development but hit a limit at production scale. GPUs and large instances can take time to approve, so request them with plenty of lead time.
+Check required quotas before production and allow time for increase requests in the rollout schedule.
 :::
 
 ## Cross-Account Resource Sharing
@@ -134,10 +134,10 @@ Separating accounts provides isolation, but there are cases where sharing across
 
 | Vendor | Service | Example shared resources |
 | --- | --- | --- |
-| AWS | [RAM (Resource Access Manager)](https://docs.aws.amazon.com/ram/) | Subnets, Transit Gateway, AMIs |
-| Azure | VNet Peering + RBAC | VNet, DNS Zone, Image Gallery |
+| AWS | [RAM (Resource Access Manager)](https://docs.aws.amazon.com/ram/) | Subnets, Transit Gateway |
+| Azure | VNet Peering / Azure RBAC | VNet connectivity / access to DNS zones and Azure Compute Gallery |
 | Google Cloud | [Shared VPC](https://cloud.google.com/vpc/docs/shared-vpc) | Host project subnet → service projects |
-| OCI | Cross-Tenancy Policy + DRG | VCN, Object Storage buckets |
+| OCI | Cross-tenancy IAM policies / DRG peering | Object Storage bucket access / VCN connectivity |
 
 ## Common Mistakes
 
@@ -175,4 +175,4 @@ Separating accounts provides isolation, but there are cases where sharing across
 
 - [OCI Compartments](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcompartments.htm)
 - [OCI IAM](https://docs.oracle.com/en-us/iaas/Content/Identity/home.htm)
-- [Organization Management and Billing](https://docs.oracle.com/en-us/iaas/Content/GSG/Concepts/settinguptenancy.htm)
+- [OCI Organization Management overview](https://docs.oracle.com/en-us/iaas/Content/General/organization/organization_management_overview.htm)

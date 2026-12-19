@@ -38,15 +38,15 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | ベンダー | 製品 | タイプ | サポートエンジン |
 | --- | --- | --- | --- |
 | AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server、IBM Db2 |
-| AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ |
+| AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ。Aurora PostgreSQL Limitless Database（自動水平シャーディング、GA）対応 |
 | AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07）。監査ロギングGA（2026.11） |
-| Azure | Azure SQL Database | 管理型 | SQL Serverベース。Database AgentsはPreview（Fabric Database Hub、手動対応が必要） |
-| Azure | Azure Database for MySQL/PostgreSQL | 管理型 | オープンソースエンジン管理型。PostgreSQL flexible server向けDatabase Agentsは限定Preview（VS Code、承認が必要） |
+| Azure | Azure SQL Database / SQL Managed Instance | 管理型 | SQL Serverベース。Database AgentsはPreview（Fabric Database Hub、手動対応が必要） |
+| Azure | Azure Database for MySQL/PostgreSQL（Flexible Server） | 管理型 | オープンソースエンジン管理型。PostgreSQLはElastic Clusters（Citusベースの水平シャーディング）およびDatabase Agents限定Preview（VS Code、承認が必要）に対応 |
 | Azure | Azure HorizonDB | **ネイティブ** | PostgreSQL互換。コンピューティング・ストレージ分離の分散ストレージ。ベクトルインデックス（pgvector・DiskANN）内蔵。GA（2026.11） |
 | Google Cloud | Cloud SQL | 管理型 | MySQL、PostgreSQL、SQL Server。Cloud SQL for MySQLブルーグリーンデプロイGA（2026.11） |
 | Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.9.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換。AlloyDB Express（PostgreSQL 18、scale-to-zero・最初の12か月間の月次無料枠）Preview（2026.11） |
-| OCI | Autonomous Database | **ネイティブ** | Oracle DBベース。自動チューニング/パッチ/スケーリング |
-| OCI | MySQL HeatWave | 管理型 | MySQL互換。OLTP + OLAP統合処理 |
+| OCI | Autonomous AI Database | **ネイティブ** | Oracle DBベース。自動チューニング/パッチ/スケーリング |
+| OCI | MySQL HeatWave / OCI Database with PostgreSQL | 管理型 | MySQL（OLTP + OLAP統合処理）およびPostgreSQLの管理型サービスを提供 |
 
 ### クラウドネイティブDBとは
 
@@ -72,10 +72,10 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | --- | --- | --- | --- | --- |
 | **RDB** | AWS | Aurora Global Database | — (読み取りのみ分散、書き込みは単一リージョン) | 強い一貫性(プライマリ) |
 | **RDB** | AWS | Aurora DSQL | サポート（アクティブ-アクティブ マルチリージョン） | 強い一貫性（分散トランザクション） |
-| **RDB** | Google Cloud | Spanner | サポート | 強い一貫性(グローバルトランザクション) |
+| **RDB** | Google Cloud | Spanner（GoogleSQL / PostgreSQLインターフェース） | サポート | 強い一貫性(グローバルトランザクション) |
 | **NoSQL** | Azure | Cosmos DB | サポート | 5段階のレベル選択可能 |
 | **NoSQL** | AWS | DynamoDB Global Tables | サポート | 結果整合性（MREC）または強い一貫性（MRSC） |
-| **RDB** | OCI | Autonomous Data Guard | — (クロスリージョンレプリケーション) | 強い一貫性(プライマリ) |
+| **RDB** | OCI | Autonomous Data Guard / Globally Distributed Autonomous AI Database | Autonomous Data Guardは単一リージョン書き込み（クロスリージョンレプリケーション）、Globally Distributedはリージョン間のシャード配置に対応 | 強い一貫性（プライマリ / シャード単位） |
 
 ### グローバルDBが難しい理由
 
@@ -104,7 +104,7 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 **Google Cloud AlloyDB** — PostgreSQL互換。ベクトル検索が内蔵されており、AIワークロードとの統合が強みで、PostgreSQL 17以降では`ai.analyze_sentiment`などのSQL内蔵AI関数とスマートバッチング（smart batching）高速化をサポートします（GA、2026.11）。AlloyDB Omniにより、オンプレミスやマルチクラウド（GDC含む）環境にもデプロイ可能で、PostgreSQL 18互換と透過的データ暗号化（TDE）をサポートします。迅速なプロトタイピングやエージェントワークフロー向けのAlloyDB Expressは、アイドル時のscale-to-zeroと最初の12か月間の月次無料枠を提供します（Preview、2026.11；PostgreSQL 18限定）。
 
-**OCI Autonomous Database** — Oracle DBベース。自動チューニング、自動パッチ、自動スケーリング。Autonomous Database Serverlessでは、RAG・ベクトル類似検索と埋め込みモデル管理を支援するAutonomous AI Vector Databaseも提供しています（2026.11リリース）。MySQL HeatWaveによるOLTP+OLAP統合処理もサポートします。
+**OCI Autonomous AI Database** — Oracle DBベース。自動チューニング、自動パッチ、自動スケーリング。Autonomous AI Database Serverlessでは、RAG・ベクトル類似検索と埋め込みモデル管理を支援するAutonomous AI Vector Databaseも提供しています（2026.11リリース）。MySQL HeatWaveによるOLTP+OLAP統合処理に対応し、OCI Database with PostgreSQLも管理型で提供しています。
 
 ## Database@Cloud
 
@@ -114,7 +114,7 @@ Oracleは自社データベースを競合他社のデータセンター内に�
 | --- | --- | --- |
 | [Oracle Database@Azure](https://www.oracle.com/cloud/azure/) | Azure DC | Azure Portalからネイティブプロビジョニング。Oracle AI Database@Azureとして提供され、単一OCIテナンシへの同一Azureテナント内複数プライベートオファー・Azureサブスクリプション連携に対応（GA、2026.10；1サブスクリプションにつきプライベートオファー1件） |
 | [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | AWSコンソールから直接プロビジョニング。Oracle AI Database@AWSにリブランディング。対応リージョンおよびサービス別の利用可能物理ゾーンは継続的に拡大しており、最新一覧は[公式リージョン可用性ドキュメント](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm)を参照 |
-| [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Google Cloudコンソールから直接使用 |
+| [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Google Cloudコンソールから直接使用。Oracle AI Database@Google Cloudとして提供され、Google Cloudデータセンター内のOCI管理ExadataインフラおよびAutonomous AI Databaseに対応 |
 
 アプリとDBが同一データセンターにあるため、レイテンシ最小化、イグレスコストなし、データ主権の充足が可能です。
 
@@ -125,7 +125,7 @@ Oracleは自社データベースを競合他社のデータセンター内に�
 | MySQL/PostgreSQL + 高可用性 + 自動ストレージ拡張 | AWS Aurora |
 | 既存SQL Serverワークロードのマイグレーション | Azure SQL Database |
 | PostgreSQL + AI/ベクトル検索統合 | Google Cloud AlloyDB、Azure HorizonDB |
-| Oracle DB + 自動チューニング/パッチ | OCI Autonomous Database |
+| Oracle DB + 自動チューニング/パッチ | OCI Autonomous AI Database |
 | アイドル時にコンピュートコスト0(開発/テスト) | Aurora Serverless、Azure SQL Serverless |
 | OLTP + OLAP統合MySQL | OCI MySQL HeatWave |
 

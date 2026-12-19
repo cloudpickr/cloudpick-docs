@@ -29,7 +29,7 @@ API Gateway는 정책으로 JWT를 직접 검증하거나 외부 ID 공급자 �
 | AWS | Cognito | 사용자 풀 + 소셜 로그인. API Gateway와 네이티브 연동 |
 | AWS | Lambda Authorizer | 커스텀 인증 로직을 Lambda로 구현 |
 | Azure | Entra ID (구 Azure AD) | OAuth 2.0 / OpenID Connect |
-| Azure | APIM Policy (validate-jwt) | JWT 토큰 검증을 정책으로 설정 |
+| Azure | APIM 정책 (`validate-azure-ad-token`, `validate-jwt`) | Microsoft Entra 토큰은 전용 정책으로, 다른 ID 공급자의 JWT는 범용 정책으로 검증 |
 | Google Cloud | Firebase Auth / Identity Platform | 소셜 로그인, 멀티팩터 인증 |
 | Google Cloud | Service Account + IAM | 서비스 간 인증 |
 | OCI | OCI IAM / Identity Domains | OAuth 2.0, JWT 검증 |
@@ -41,19 +41,19 @@ API Gateway는 정책으로 JWT를 직접 검증하거나 외부 ID 공급자 �
 | **사용량 계획/쿼터** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **요청 검증** | Request Validator (모델 스키마) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
 | **커스텀 도메인** | Custom Domain + ACM 인증서 | Custom Domain + 인증서 | Apigee 환경 그룹 호스트 이름 + TLS | Custom Domain + TLS 인증서 |
-| **WebSocket** | WebSocket API | WebSocket 패스스루 | Apigee WebSocket 패스스루 | — |
+| **WebSocket** | WebSocket API | WebSocket 패스스루(Consumption 제외) | Apigee WebSocket 패스스루 | — |
 | **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL 정책 | — |
 
 ## 제품 비교
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | API Gateway (REST/HTTP/WebSocket) | Lambda와 네이티브 통합. 서버리스 API 구성에 최적 |
-| AWS | AppSync | GraphQL 및 Pub/Sub API. 실시간 구독 지원 |
+| AWS | API Gateway (REST/HTTP/WebSocket) | Lambda 연동. REST API의 프록시 통합은 응답 스트리밍 지원 |
+| AWS | AppSync | AppSync GraphQL 및 AppSync Events(Pub/Sub). 실시간 구독 지원 |
 | AWS | Amazon Bedrock Gateway | 선택 고객 대상 gated preview. 모델 접근과 지출 한도를 관리합니다. |
-| Azure | API Management (APIM) | 개발자 포털 내장. 멀티 클라우드/하이브리드 API 통합. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 관리합니다. |
-| Google Cloud | Apigee | 엔터프라이즈 API 관리 플랫폼. 분석/수익화 기능 |
-| Google Cloud | API Gateway | 경량. Cloud Functions/Cloud Run 연동에 적합 |
+| Azure | API Management (APIM) | 개발자 포털. Developer·Premium 클래식에 자체 호스팅 게이트웨이. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구 관리 |
+| Google Cloud | Apigee | 분석·수익화. Apigee X의 LLM API 프록시(GA) |
+| Google Cloud | API Gateway | Cloud Run 서비스·함수 연동. 모델 라우팅 공개 프리뷰(사전 배포된 Model Garden 모델 대상) |
 | OCI | OCI API Gateway | OCI Functions 연동. 인증, 속도 제한, 요청 변환 지원 |
 
 ## 핵심 차이점
@@ -72,9 +72,9 @@ Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft
 
 새 게이트웨이의 런타임 URL에 키로 연결할 때는 `Authorization: Bearer` 헤더를 사용합니다. 이전 리소스에 키로 연결할 때는 `api-key` 헤더를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. API Hub에서는 프리뷰로 에이전트 등록을 지원합니다. 에이전트 평가와 Git 기반 동기화도 지원합니다.
+**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. 에이전트 평가와 Git 기반 동기화도 지원합니다.
 
-**OCI API Gateway** — OCI Functions와 네이티브 연동되며, 단일 서비스에서 인증(JWT 검증), 속도 제한, 요청 변환을 정책 기반으로 설정할 수 있습니다.
+**OCI API Gateway** — OCI Functions와 네이티브 연동되며, 인증(JWT 검증), 속도 제한, 요청 변환을 정책 기반으로 설정할 수 있습니다. OAuth 2.0 로그인 백엔드는 ID 공급자의 OpenID Connect 콜백을 처리합니다.
 
 ## API 배포 단계와 버전 관리
 
@@ -107,7 +107,7 @@ Amazon API Gateway의 REST API Canary는 새 API 배포로 트래픽 일부를 �
 
 온프레미스에서 Swagger로 API 스펙을 정의하던 팀은 클라우드에서도 동일한 워크플로우를 유지할 수 있습니다.
 
-- **Import**: OpenAPI 스펙으로 API Gateway를 자동 생성 (AWS, Azure APIM, Apigee 모두 지원)
+- **Import**: AWS API Gateway, Azure APIM, Apigee에서 OpenAPI 스펙으로 API를 구성합니다. Google Cloud API Gateway는 OpenAPI 2.0, 3.0.x, 3.1.x를 지원합니다. OCI API Gateway는 OpenAPI 2.0 또는 3.0 스펙으로 배포 명세의 일부를 채웁니다.
 - **Export**: API Gateway에서 OpenAPI 스펙을 추출하여 문서화
 - **IaC 연동**: CloudFormation/Terraform에서 OpenAPI 스펙을 인라인으로 정의하여 API 구성을 코드로 관리
 - **개발자 포털**: Azure APIM, Apigee는 OpenAPI 스펙 기반으로 인터랙티브 API 문서를 자동 생성
@@ -118,7 +118,7 @@ Amazon API Gateway의 REST API Canary는 새 API 배포로 트래픽 일부를 �
 | --- | --- | --- |
 | Postman | API 수동 테스트, 컬렉션 관리, 환경 변수 | Stage별 URL을 환경으로 관리, 인증 토큰 자동 갱신 |
 | Swagger UI | OpenAPI 스펙 기반 인터랙티브 문서 | API Gateway에서 export한 스펙으로 자동 생성 |
-| 벤더 콘솔 테스트 | AWS 콘솔 Test 탭, APIM Test 탭 | 배포 전 빠른 검증 |
+| 벤더 콘솔 테스트 | AWS REST API 콘솔 Test 탭, APIM Test 탭 | 콘솔에서 요청을 보내 응답 확인 |
 | curl / httpie | CLI 기반 빠른 테스트 | CI/CD 파이프라인에서 스모크 테스트 |
 
 Postman 환경 변수로 dev/staging/prod URL을 전환하고 OAuth 토큰이나 IAM SigV4 서명 등 각 API의 인증 설정을 관리할 수 있습니다.

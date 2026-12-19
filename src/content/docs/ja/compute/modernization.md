@@ -156,10 +156,10 @@ graph LR
 
 | 製品 | 目的 |
 | --- | --- |
-| [App2Container](https://aws.amazon.com/app2container/) | Java/.NETアプリをコンテナへ自動変換 |
-| [Migration Hub Refactor Spaces](https://aws.amazon.com/migration-hub/features/#Migration_Hub_Refactor_Spaces) | Strangler Figパターンをマネージドインフラで支援 |
-| [AWS Mainframe Modernization](https://aws.amazon.com/mainframe-modernization/) | メインフレームアプリケーションのマイグレーション/モダナイゼーション |
-| [AWS Transform](https://aws.amazon.com/transform/) | AIベースのレガシーコード変換(.NET/メインフレーム) |
+| [AWS Transform](https://aws.amazon.com/transform/) | エージェント型AIによるインフラ・アプリケーション(Windows/.NET・メインフレーム・カスタムコード)のモダナイゼーションと継続的な技術的負債解消 |
+| [App2Container](https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html) | Java/.NETアプリのコンテナ化(2025年11月に新規顧客受付終了、新規利用はAWS Transform推奨) |
+| [Migration Hub Refactor Spaces](https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/what-is-mhub-refactor-spaces.html) | Strangler Figパターンのマネージドインフラ(2025年11月に新規顧客受付終了、Migration Hubは2027年3月31日提供終了、新規利用はAWS Transform推奨) |
+| [AWS Mainframe Modernization](https://docs.aws.amazon.com/m2/latest/userguide/what-is-m2.html) | メインフレームのモダナイゼーション(新規顧客受付終了、ベンダー直接オファリングまたはAWS Transform推奨) |
 
 ### Azure
 
@@ -167,17 +167,17 @@ graph LR
 | --- | --- |
 | [Azure App Service](https://azure.microsoft.com/products/app-service/) | Webアプリのマネージドホスティング(Replatform)。Linuxで.NET 11・Python 3.15(GA)およびNode.js 26 LTSをサポートし、マネージド地理冗長(アクティブ-アクティブ/アクティブ-パッシブ、Public Preview)を提供 |
 | [Azure Container Apps](https://azure.microsoft.com/products/container-apps/) | サーバーレスコンテナ |
-| [Azure Migrate: Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Javaアプリのコンテナ化 |
-| [Azure Service Fabric](https://azure.microsoft.com/products/service-fabric/) | マイクロサービスプラットフォーム |
-| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Azure MigrateとGitHub Copilotモダナイゼーションを統合したエージェント主導のモダナイゼーションソリューション。Catalystエージェント(旧migration agent)とGitHub Copilotガバナンスrulebooks・BYOMはGA、統合アプリ・DBモダナイゼーションおよびBizTalk → Logic Apps移行などはPublic Preview |
+| [Azure Catalyst: App Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes?view=migrate) | ASP.NET/Javaアプリのコンテナ化(旧Azure Migrate: App Containerization) |
+| [Azure Service Fabric](https://learn.microsoft.com/azure/service-fabric/service-fabric-overview) | マイクロサービスプラットフォーム |
+| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Azure Catalyst(旧Azure Migrate)とGitHub Copilotモダナイゼーションを統合したエージェント主導のモダナイゼーションソリューション。Catalystエージェント(旧migration agent、一部拡張機能はPreview)とGitHub Copilotガバナンスrulebooks・BYOMはGA、統合アプリ・DBモダナイゼーションおよびBizTalk → Logic Apps移行などはPublic Preview |
 
 ### Google Cloud
 
 | 製品 | 目的 |
 | --- | --- |
 | [Cloud Application Modernization Program (CAMP)](https://cloud.google.com/solutions/camp) | 評価からモダナイゼーションまでの総合フレームワーク |
-| [Migrate to Containers](https://cloud.google.com/migrate/containers/docs) | VM → GKEコンテナ |
-| [Cloud Run](https://cloud.google.com/run/docs) | サーバーレスコンテナ(Refactorの移行先) |
+| [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs) | VM → GKEコンテナ |
+| [Cloud Run](https://docs.cloud.google.com/run/docs) | サーバーレスコンテナ(Refactorの移行先) |
 | [Apigee](https://cloud.google.com/apigee) | API管理 + Strangler Figルーティング |
 
 ### OCI

@@ -156,10 +156,10 @@ graph LR
 
 | 제품 | 목적 |
 | --- | --- |
-| [App2Container](https://aws.amazon.com/app2container/) | Java/.NET 앱을 컨테이너로 자동 변환 |
-| [Migration Hub Refactor Spaces](https://aws.amazon.com/migration-hub/features/#Migration_Hub_Refactor_Spaces) | Strangler Fig 패턴을 관리형 인프라로 지원 |
-| [AWS Mainframe Modernization](https://aws.amazon.com/mainframe-modernization/) | 메인프레임 애플리케이션 마이그레이션/현대화 |
-| [AWS Transform](https://aws.amazon.com/transform/) | AI 기반 레거시 코드 변환 (.NET/메인프레임) |
+| [AWS Transform](https://aws.amazon.com/transform/) | 에이전틱 AI 기반 인프라·애플리케이션(Windows/.NET·메인프레임·커스텀 코드) 현대화 및 지속적 기술 부채 해소 |
+| [App2Container](https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html) | Java/.NET 앱 컨테이너 변환 (2025년 11월 신규 고객 등록 종료, 신규는 AWS Transform 권장) |
+| [Migration Hub Refactor Spaces](https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/what-is-mhub-refactor-spaces.html) | Strangler Fig 패턴 관리형 인프라 (2025년 11월 신규 고객 등록 종료, Migration Hub는 2027년 3월 31일 종료, 신규는 AWS Transform 권장) |
+| [AWS Mainframe Modernization](https://docs.aws.amazon.com/m2/latest/userguide/what-is-m2.html) | 메인프레임 현대화 (신규 고객 등록 종료, 벤더 직접 오퍼링 또는 AWS Transform 권장) |
 
 ### Azure
 
@@ -167,17 +167,17 @@ graph LR
 | --- | --- |
 | [Azure App Service](https://azure.microsoft.com/products/app-service/) | 웹앱 관리형 호스팅 (Replatform). Linux에서 .NET 11·Python 3.15(GA) 및 Node.js 26 LTS 지원, 관리형 지리 중복(활성-활성/활성-대기, Public Preview) 제공 |
 | [Azure Container Apps](https://azure.microsoft.com/products/container-apps/) | 서버리스 컨테이너 |
-| [Azure Migrate: Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Java 앱 컨테이너화 |
-| [Azure Service Fabric](https://azure.microsoft.com/products/service-fabric/) | 마이크로서비스 플랫폼 |
-| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Azure Migrate와 GitHub Copilot 현대화를 통합한 에이전트 기반 현대화 솔루션. Catalyst 에이전트(구 migration agent)와 GitHub Copilot 거버넌스 rulebooks·BYOM은 GA, 통합 앱·DB 현대화 및 BizTalk → Logic Apps 전환 등은 Public Preview |
+| [Azure Catalyst: App Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes?view=migrate) | ASP.NET/Java 앱 컨테이너화 (구 Azure Migrate: App Containerization) |
+| [Azure Service Fabric](https://learn.microsoft.com/azure/service-fabric/service-fabric-overview) | 마이크로서비스 플랫폼 |
+| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Azure Catalyst(구 Azure Migrate)와 GitHub Copilot 현대화를 통합한 에이전트 기반 현대화 솔루션. Catalyst 에이전트(구 migration agent, 일부 확장 기능 Preview)와 GitHub Copilot 거버넌스 rulebooks·BYOM은 GA, 통합 앱·DB 현대화 및 BizTalk → Logic Apps 전환 등은 Public Preview |
 
 ### Google Cloud
 
 | 제품 | 목적 |
 | --- | --- |
 | [Cloud Application Modernization Program (CAMP)](https://cloud.google.com/solutions/camp) | 평가 → 모더나이제이션 종합 프레임워크 |
-| [Migrate to Containers](https://cloud.google.com/migrate/containers/docs) | VM → GKE 컨테이너 |
-| [Cloud Run](https://cloud.google.com/run/docs) | 서버리스 컨테이너 (Refactor 목적지) |
+| [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs) | VM → GKE 컨테이너 |
+| [Cloud Run](https://docs.cloud.google.com/run/docs) | 서버리스 컨테이너 (Refactor 목적지) |
 | [Apigee](https://cloud.google.com/apigee) | API 관리 + Strangler Fig 라우팅 |
 
 ### OCI

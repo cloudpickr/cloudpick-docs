@@ -13,7 +13,7 @@ This is similar to putting authentication/routing logic into a reverse proxy (Ng
 
 ### Key Features
 
-- **Authentication/authorization** — Access control via API keys, OAuth, JWT, IAM
+- **Authentication/authorization** — Access control via OAuth, JWT, and IAM
 - **Rate limiting (throttling)** — Protects the backend by limiting requests per second
 - **Request/response transformation** — Adding headers, body mapping, protocol conversion
 - **Caching** — Caches responses for repeated requests
@@ -131,7 +131,7 @@ Cloud APIs have complex authentication flows (OAuth, API Key, IAM Sig v4) and fr
 
 ## Checklist
 
-- [ ] Is authentication/authorization (API Key, JWT, IAM) applied to every endpoint?
+- [ ] Is authentication/authorization (such as JWT or IAM) applied to every endpoint?
 - [ ] Is rate limiting (throttling) configured to prevent backend overload?
 - [ ] Is the OpenAPI spec synced with IaC so the API configuration is managed as code?
 

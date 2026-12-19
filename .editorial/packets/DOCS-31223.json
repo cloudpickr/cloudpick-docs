@@ -6,7 +6,8 @@
   "tier_reasons": [
     "ko 기준 번역 복구, 사실 변경 없음",
     "기존 문서 기준 마커 유지; 원문에 있는 표, 링크, 관련 문서와 참고 절을 번역 복구하고 중복 제목을 제거함.",
-    "범위 밖 불일치는 수정하지 않음."
+    "범위 밖 불일치는 수정하지 않음.",
+    "리뷰 지적 반영: ko 원문의 A100 GPU 메모리 수치(40/80GB, 80GB)가 공식 사양과 달라 AWS·Azure·Google은 40GB로 정정하고, OCI BM.GPU.A100-v2.8은 인용한 공식 페이지에서 메모리를 확인할 수 없어 메모리 표기를 뺐다. ko/en/ja 동일 반영."
   ],
   "target_path": "src/content/docs/en/about-cloud/support-plans.md",
   "changed_paths": [
@@ -21,5 +22,30 @@
     "model": "gpt-6.2-sol",
     "provider": "openai"
   },
-  "claim_ledger": []
+  "claim_ledger": [
+    {
+      "claim": "AWS p4d.24xlarge는 A100 GPU 8개, GPU 메모리 320GB(HBM2)이며 640GB는 p4de.24xlarge이다.",
+      "source_url": "https://aws.amazon.com/ec2/instance-types/p4/",
+      "quote": "320 GB HBM2",
+      "checked_at": "2026-12-19T02:00:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure ND A100 v4(Standard_ND96asr_v4)는 NVIDIA A100 40GB GPU 8개를 제공한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series",
+      "quote": "eight NVIDIA Ampere A100 40GB Tensor Core GPUs",
+      "checked_at": "2026-12-19T02:00:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud A2 Standard 머신 유형(a2-highgpu-8g 포함)은 A100 40GB GPU를 사용하며 80GB는 A2 Ultra이다.",
+      "source_url": "https://docs.cloud.google.com/compute/docs/gpus",
+      "quote": "these machine types have A100 40GB GPUs",
+      "checked_at": "2026-12-19T02:00:00Z",
+      "volatile": false,
+      "status": "verified"
+    }
+  ]
 }

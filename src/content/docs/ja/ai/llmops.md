@@ -28,7 +28,7 @@ graph LR
 | 評価タイプ | 方法 | ツール |
 | --- | --- | --- |
 | **Golden Set** | 正解のあるテストセットで正確度を測定 | 自前構築 + 自動採点 |
-| **LLM-as-Judge** | 別のLLMが応答品質を評価 | Bedrock Evaluations, Vertex AI Eval |
+| **LLM-as-Judge** | 別のLLMが応答品質を評価 | Bedrock Evaluations, Gen AI evaluation service |
 | **Human Review** | 人がサンプルをレビュー | ラベリングツール(Label Studioなど) |
 | **回帰テスト** | プロンプト/モデル変更後、既存の品質維持を確認 | CIパイプラインに統合 |
 
@@ -40,10 +40,10 @@ RAGの検索・応答品質指標(Recall@K、MRR、NDCG、Faithfulness、Answer 
 
 | ベンダー | サービス | 特徴 |
 | --- | --- | --- |
-| AWS | [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html) | 自動評価 + 人による評価。モデル比較 |
-| Azure | [Azure AI Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/evaluate-generative-ai-app) | Python SDKベース。CI/CD統合 |
-| Google Cloud | [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview) | 自動指標 + 人による評価 |
-| ベンダー中立 | [Ragas](https://docs.ragas.io/), [DeepEval](https://docs.confident-ai.com/) | オープンソースRAG評価フレームワーク |
+| AWS | [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html) | 自動評価、判定モデル、人による評価。モデル比較 |
+| Azure | [Microsoft Foundry評価](https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app) | FoundryポータルとAzure AI Evaluation SDK |
+| Google Cloud | [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation) | 適応型ルーブリック、計算指標、コンソールとSDK |
+| ベンダー中立 | [Ragas](https://docs.ragas.io/en/stable/), [DeepEval](https://deepeval.com/) | オープンソースのLLMアプリケーション評価 |
 
 ## プロンプト/モデルバージョン管理
 
@@ -162,13 +162,14 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 
 ### Azure
 
-- [Azure AI Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/evaluate-generative-ai-app)
+- [Microsoft Foundryポータル評価](https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app)
 
 ### Google Cloud
 
-- [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
+- [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation)
 - [Google SRE Book — Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 
 ### 標準とコミュニティ
 
-- [Ragas — RAG評価フレームワーク](https://docs.ragas.io/)
+- [Ragas — LLMアプリケーション評価](https://docs.ragas.io/en/stable/)
+- [DeepEval](https://deepeval.com/)

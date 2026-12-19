@@ -28,7 +28,7 @@ Verify quality before deployment.
 | Type | Method | Tools |
 | --- | --- | --- |
 | **Golden Set** | Measure accuracy against test set with known answers | Custom + auto-scoring |
-| **LLM-as-Judge** | Another LLM evaluates response quality | Bedrock Evaluations, Vertex AI Eval |
+| **LLM-as-Judge** | Another LLM evaluates response quality | Bedrock Evaluations, Gen AI evaluation service |
 | **Human Review** | Humans review samples | Labeling tools (Label Studio, etc.) |
 | **Regression Test** | Confirm existing quality after prompt/model change | CI pipeline integration |
 
@@ -40,10 +40,10 @@ RAG retrieval/response quality metrics (Recall@K, MRR, NDCG, Faithfulness, Answe
 
 | Vendor | Service | Characteristics |
 | --- | --- | --- |
-| AWS | [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html) | Auto + human eval, model comparison |
-| Azure | [Azure AI Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/evaluate-generative-ai-app) | Python SDK, CI/CD integration |
-| Google Cloud | [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview) | Auto metrics + human eval |
-| Vendor-neutral | [Ragas](https://docs.ragas.io/), [DeepEval](https://docs.confident-ai.com/) | Open-source RAG evaluation frameworks |
+| AWS | [Bedrock Evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html) | Automatic evaluation, judge model, human evaluation. Model comparison |
+| Azure | [Microsoft Foundry evaluation](https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app) | Foundry portal and the Azure AI Evaluation SDK |
+| Google Cloud | [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation) | Adaptive rubrics, computation metrics, console and SDK |
+| Vendor-neutral | [Ragas](https://docs.ragas.io/en/stable/), [DeepEval](https://deepeval.com/) | Open-source LLM application evaluation |
 
 ## Prompt/Model Version Management
 
@@ -160,11 +160,12 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 - [Amazon Bedrock Gateway announcement (gated preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/)
 
 ### Azure
-- [Azure AI Evaluation SDK](https://learn.microsoft.com/azure/ai-studio/how-to/evaluate-generative-ai-app)
+- [Microsoft Foundry portal evaluation](https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app)
 
 ### Google Cloud
-- [Vertex AI Evaluation Service](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
+- [Gen AI evaluation service](https://docs.cloud.google.com/gemini/platform/models/evaluation)
 - [Google SRE Book — Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 
 ### Standards & Community
-- [Ragas — RAG Evaluation Framework](https://docs.ragas.io/)
+- [Ragas — LLM application evaluation](https://docs.ragas.io/en/stable/)
+- [DeepEval](https://deepeval.com/)

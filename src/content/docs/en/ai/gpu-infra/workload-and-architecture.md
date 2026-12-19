@@ -128,16 +128,16 @@ Cloud vendors often provide both Slurm and Kubernetes paths across their product
 
 | Orchestrator | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Slurm (HPC)** | [HyperPod + Slurm](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html) (managed) | [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws) (solution template deployed in the customer tenant) | [Cluster Director](https://cloud.google.com/products/cluster-director) (managed) · [Cluster Toolkit](https://cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster) (self-deployed) | [HPC Cluster Stack + Slurm](https://github.com/oracle-quickstart/oci-hpc) (self-deployed on GPU cluster networking) |
+| **Slurm (HPC)** | [HyperPod + Slurm](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html) (managed) | [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws) (solution template deployed in the customer tenant) | [Cluster Director](https://cloud.google.com/products/cluster-director) (managed) · [Cluster Toolkit](https://docs.cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster) (self-deployed) | [HPC Cluster Stack + Slurm](https://github.com/oracle-quickstart/oci-hpc) (self-deployed on GPU cluster networking) |
 | **Kubernetes** | HyperPod + EKS / EKS | AKS | GKE | OKE |
-| **Hybrid** | — | — | [Cluster Director — Slurm on GKE](https://cloud.google.com/blog/products/compute/cluster-director-is-now-generally-available) (Preview) | — |
+| **Hybrid** | — | — | [Slurm Operator add-on for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview) (Preview) | — |
 
 :::caution
 The entries above are **different implementations that play the same role**; they are not one-to-one equivalents. Read the table with three distinctions in mind.
 
 - **Operating model** — Vendor-managed services, solution templates deployed in the customer tenant, and self-deployed toolkits assign procurement, update, and incident-response responsibilities differently.
-- **Maturity** — Cluster Director's Slurm on GKE is in **Preview** as of September 2026. Confirm the current release stage before assuming it for production.
-- **What `—` means** — No first-party hybrid was identified for that vendor as of September 2026. It does not mean a third-party or self-built configuration is impossible.
+- **Maturity** — The Slurm Operator add-on for GKE is in **Preview** as of December 2026 and is supported only on Standard clusters. Confirm the current release stage before assuming it for production.
+- **What `—` means** — No first-party hybrid was identified for that vendor as of December 2026. It does not mean a third-party or self-built configuration is impossible.
 
 Verify per-vendor provisioning method, resiliency features, and integration depth against each vendor's official documentation.
 :::
@@ -165,7 +165,7 @@ This document covers Slurm only up to the orchestrator-choice axis, delegating d
 - [ ] Did you classify the workload as pre-training/fine-tuning/inference and identify the dominant bottleneck (compute/memory/communication)?
 - [ ] Did you design the three tiers (intra-node/inter-node/storage) separately?
 - [ ] Did you explicitly request proximity placement (placement group/cluster network) for multi-node training?
-- [ ] Did you verify GPU-NIC NUMA alignment and NCCL topology awareness?
+- [ ] Did you verify GPU-NIC alignment and NCCL topology awareness?
 - [ ] Did you evaluate the portability/operational trade-off between managed clusters and self-built configuration?
 
 ## References

@@ -55,7 +55,7 @@ Use this reference if you're familiar with one vendor and want to find the equiv
 | **AI/LLM platform** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
-Service names can change quickly. Google Cloud separately maintains a [comparison document](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) mapping AWS/Azure services against its own.
+Service names can change quickly. Google Cloud separately maintains a [comparison document](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) mapping AWS/Azure services against its own.
 :::
 
 ## Vendor Characteristics
@@ -109,22 +109,21 @@ Services that let you manage resources in another cloud through your own managem
 | Service | Vendor | Description |
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | Unified management of AWS/Google Cloud/on-premises servers, Kubernetes, and DBs from the Azure Portal |
-| **[GKE Enterprise (formerly Anthos)](https://cloud.google.com/kubernetes-engine/enterprise/docs)** | Google Cloud | Unified management of Kubernetes across AWS/Azure/on-premises from Google Cloud |
+| **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Groups Kubernetes clusters inside and outside Google Cloud into a fleet for joint management |
 | **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Integrated solution for interoperability with Azure/AWS/Google Cloud |
 
 ## Official Comparison Materials from Vendors
 
 ### Microsoft Azure
 
-Azure provides the most systematic migration guides for AWS and Google Cloud users.
+Azure provides migration guides for AWS and Google Cloud users.
 
 - [Azure for AWS Professionals](https://learn.microsoft.com/azure/architecture/aws-professional/)
-  - [AWS to Azure Services Comparison](https://learn.microsoft.com/azure/architecture/aws-professional/services)
 - [Azure for Google Cloud Professionals](https://learn.microsoft.com/azure/architecture/gcp-professional/)
 
 ### Google Cloud
 
-- [Comparing AWS and Azure Services to Google Cloud](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [Comparing AWS and Azure Services to Google Cloud](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
 
 ### Oracle Cloud
 
@@ -135,7 +134,7 @@ Azure provides the most systematic migration guides for AWS and Google Cloud use
 
 AWS doesn't provide a direct service-comparison page like other vendors, but it does offer guides for users migrating from other vendors.
 
-- [Cloud Migration to AWS](https://aws.amazon.com/cloud-migration/)
+- [Cloud Migration to AWS](https://aws.amazon.com/migration-and-modernization/)
 - [AWS Service Overview (full service list)](https://aws.amazon.com/products/)
 
 ## Caveats When Comparing Performance
@@ -151,14 +150,14 @@ It's difficult to make a simple network performance comparison across vendors an
 
 - [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — Network Round-Trip Latency Statistics](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
-- [Google Cloud — Performance Dashboard](https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
+- [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
 ### Reference Measurement Tools
 
 The tools below are for reference only; a measurement at a given point in time does not represent a vendor's overall performance.
 
 - [GCPing](https://gcping.com) — Latency measurement by Google Cloud region
-- [Azure Speed Test 2.0](https://azurespeedtest.azurewebsites.net) — Latency measurement by Azure region
+- [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Latency measurement by Azure region
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — Latency between multi-vendor regions
 - [Cloud Ping Test](https://cloudping.me) — Simultaneous multi-vendor comparison
 
@@ -179,6 +178,6 @@ The tools below are for reference only; a measurement at a given point in time d
 ### Community and Research
 
 - [Synergy Research Group](https://www.srgresearch.com/) — Quarterly cloud market share reports
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — Cloud vendor evaluation
-- [CNCF Cloud Native Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/) — Cloud adoption statistics
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — User reviews of cloud platform services
+- [CNCF Cloud Native Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/) — Cloud native adoption statistics
 - [Public Cloud Services Comparison](https://comparecloud.in) — Community-based service comparison

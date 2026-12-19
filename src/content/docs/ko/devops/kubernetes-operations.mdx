@@ -126,30 +126,30 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 
 <Tabs>
 <TabItem label="AWS EKS">
-- 컨트롤 플레인 관리형, 노드는 사용자 관리 (Managed Node Group 또는 Fargate)
-- IRSA 및 EKS Pod Identity로 Pod별 IAM Role 매핑 (IAM for agents Preview 지원 — EKS Pod Identity를 통해 에이전트·워크로드에 SPIFFE 호환 검증 가능 ID와 자동 갱신 단기 자격 증명 발급)
-- VPC CNI (Pod에 VPC IP 직접 할당)
-- ALB Ingress Controller로 AWS ALB 자동 생성
+- AWS는 컨트롤 플레인을 관리합니다. 컴퓨팅은 Managed Node Groups, Fargate, EKS Auto Mode 등으로 운영할 수 있습니다.
+- IRSA 또는 EKS Pod Identity로 Pod에 IAM 권한을 부여합니다. IAM for agents의 에이전트·워크로드 ID는 Preview이며 EKS에서 SPIFFE 호환 ID를 발급할 수 있습니다.
+- Amazon VPC CNI에서는 Pod에 VPC IP를 할당합니다.
+- AWS Load Balancer Controller가 Ingress 또는 Gateway에 대해 ALB를 구성합니다.
 </TabItem>
 
 <TabItem label="Azure AKS">
-- 컨트롤 플레인 무료 (노드 비용만)
+- 클러스터 관리 요금은 Free·Standard·Premium 티어로 구분됩니다. AKS Automatic은 Standard 티어로 사전 구성됩니다.
 - Entra ID 통합 (RBAC + Conditional Access)
-- Azure CNI 또는 kubenet
+- Azure CNI Overlay 또는 Pod Subnet을 사용합니다. 기존 kubenet은 2028년 3월 31일에 지원이 종료됩니다.
 - KEDA 네이티브 통합 (이벤트 기반 오토스케일링)
 </TabItem>
 
 <TabItem label="Google Cloud GKE">
-- **Autopilot 모드**: 노드 관리 완전 자동화 (Pod 단위 과금)
-- Workload Identity로 Service Account Key 불필요
+- **Autopilot 모드** — GKE가 노드를 관리합니다. 범용 워크로드는 Pod의 리소스 요청을 기준으로 과금됩니다.
+- Workload Identity Federation for GKE로 서비스 계정 키 없이 Google Cloud 리소스에 접근합니다.
 - Gateway API 네이티브 지원
 - Release Channel로 자동 업그레이드 관리
 </TabItem>
 
 <TabItem label="OCI OKE">
-- 컨트롤 플레인 무료
-- Virtual Node (서버리스 노드) 옵션
-- OCI IAM 동적 그룹으로 Pod 권한 매핑
+- Basic 클러스터에는 클러스터 관리 요금이 없으며 Enhanced 클러스터는 별도 과금됩니다.
+- Enhanced 클러스터에서 Virtual Nodes(서버리스 노드)를 사용할 수 있습니다.
+- Enhanced 클러스터의 OKE workload identity로 Kubernetes 서비스 계정에 OCI IAM 권한을 부여합니다.
 - Flannel 또는 OCI VCN-Native Pod Networking
 </TabItem>
 </Tabs>
@@ -157,8 +157,8 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 ## 자주 하는 실수
 
 - **클러스터 업그레이드를 미루다가 지원 종료 버전에 도달** — 강제 업그레이드나 보안 패치 중단으로 이어집니다. 분기마다 업그레이드 계획을 수립하세요.
-- **Network Policy 없이 운영** — 기본값은 모든 Pod 간 통신 허용입니다. 침해 시 횡적 이동(lateral movement)이 무제한으로 가능합니다.
-- **VPC 서브넷 IP를 작게 잡아 Pod 스케줄링 실패** — VPC CNI 환경에서 노드+Pod가 모두 VPC IP를 소비합니다. 초기 설계 시 충분한 CIDR(/20 이상)을 할당하세요.
+- **Network Policy 없이 운영** — Pod 트래픽에 필요한 연결만 허용하도록 정책을 설계하고, 네트워크 플러그인이 정책을 적용하는지 확인하세요.
+- **서브넷 IP 부족으로 Pod 배치 실패** — VPC 네이티브 환경에서는 최대 노드 수, 노드당 Pod 수, 업그레이드 중 임시 노드를 고려해 IP 범위를 산정하세요.
 
 ## 체크리스트
 
@@ -182,6 +182,6 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 
 ### 표준 및 커뮤니티
 
-- [AWS EKS Best Practices Guide](https://aws.github.io/aws-eks-best-practices/)
-- [Argo CD 문서](https://argo-cd.readthedocs.io/)
-- [CNCF Kubernetes Security Best Practices](https://kubernetes.io/docs/concepts/security/)
+- [AWS EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html)
+- [Argo CD 문서](https://argo-cd.readthedocs.io/en/stable/)
+- [Kubernetes 보안 문서](https://kubernetes.io/docs/concepts/security/)

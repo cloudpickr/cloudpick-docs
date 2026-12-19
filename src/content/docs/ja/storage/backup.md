@@ -27,7 +27,7 @@ description: "統合バックアップサービス、RPO/RTOのトレードオ�
 | 対象 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **ブロックディスク** | EBSスナップショット | Managed Diskスナップショット | Persistent Diskスナップショット | Block Volumeバックアップ |
-| **VM復旧** | AMI | VM Restore Point | Machine Image | ブートボリュームのバックアップ。データボリュームは別途保護 |
+| **VM復旧** | AMI | VM Restore Point。[Instant Access](https://learn.microsoft.com/azure/virtual-machines/virtual-machines-create-restore-points#instant-access)（GA）により、アプリケーション整合性のある復元ポイントからPremium SSD v2またはUltra Diskのデータディスクの復元をバックグラウンドコピー完了前に開始可能 | Machine Image | ブートボリュームのバックアップ。データボリュームは別途保護 |
 | **マネージドDB** | RDS自動バックアップ + スナップショット | Azure SQL Database自動バックアップ | Cloud SQL自動バックアップ | Base Database Service自動バックアップ |
 | **オブジェクトストレージ** | S3バージョニング + Replication | Blobバージョニング + Replication | Object Versioning | ソースのバージョニング、レプリケーションは旧バージョンを除外 |
 

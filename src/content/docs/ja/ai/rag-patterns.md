@@ -88,10 +88,10 @@ graph LR
 
 | ベンダー | サービス | 参考 |
 | --- | --- | --- |
-| AWS | Bedrock Knowledge Bases Reranker(Amazon Rerank, Cohere Rerank) | [Rerankerガイド](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-reranker.html) |
+| AWS | Bedrockリランカー(Amazon Rerank 1.0、Cohere Rerank 3.5) | [Rerankerガイド](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html) |
 | Azure | Azure AI Search Semantic Ranker | [Semantic Ranker](https://learn.microsoft.com/azure/search/semantic-search-overview) |
-| Google Cloud | Vertex AI Ranking API | [Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking) |
-| OCI | Cohere Rerank(OCI Enterprise AI) | [OCI Enterprise AIモデル](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
+| Google Cloud | Agent Search Ranking API | [Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) |
+| OCI | Cohere Rerank 4(OCI Generative AI)。Cohere Rerank 3.5はDeprecated | [OCI Generative AIモデル](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
 
 ## ハイブリッド検索
 
@@ -99,10 +99,10 @@ graph LR
 
 | ベンダー | ハイブリッド対応方式 | 参考 |
 | --- | --- | --- |
-| AWS | OpenSearch Vector + BM25またはS3 Vectorsハイブリッド検索(RRF、`ENHANCED` インデックス) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn-retrieval.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
-| Azure | Azure AI Searchハイブリッドクエリ | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
-| Google Cloud | Vertex AI Search(自動ハイブリッド) | [Vertex AI Search](https://cloud.google.com/enterprise-search) |
-| OCI | OCI AI Vector SearchでSQLにより組み合わせ | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) |
+| AWS | OpenSearch Serverlessのハイブリッド検索、またはS3 Vectorsのハイブリッド検索(RRF、`ENHANCED` インデックス) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
+| Azure | Azure AI Searchハイブリッドクエリ(全文検索とベクトル検索、RRF) | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
+| Google Cloud | Agent Search(キーワード検索とセマンティック検索を組み合わせ) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
+| OCI | Oracle AI Vector Searchのハイブリッド検索(全文検索とベクトル検索) | [ハイブリッド検索](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html) |
 
 ## エンタープライズアクセス制御(ACL-aware検索)
 
@@ -117,12 +117,12 @@ graph LR
 | ベンダー | 文書レベルのアクセス制御 | 参考 |
 | --- | --- | --- |
 | AWS | Bedrock Managed Knowledge Base — ACL-aware retrieval(事前フィルタ + リアルタイム検証)、メタデータフィルタリング | [ACL-aware retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html) |
-| Azure | Azure AI Search — ADLS Gen2 ACL・コンテナーRBACとBlobコンテナーRBACのインデックスおよびクエリ権限フィルター(GA、データプレーン REST API `2026-10-01`)。文字列ベースのsecurity trimmingにも対応。Purviewの機密ラベル適用はプレビュー | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
-| Google Cloud | Gemini Enterprise — データソースの `acl_info` を認証プリンシパルと照合しクエリ時にアクセス検査 | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
-| OCI | Generative AI Agents RAG — DB層でアクセスを強制(mTLS・DB認証がデフォルト)、検索した根拠がモデルに届く前にポリシーを適用 | [OCI Generative AI Agents RAG](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
+| Azure | Azure AI Search — SharePoint ACL、ADLS Gen2 ACL・RBAC、BlobコンテナーRBACのインデックスおよびクエリ権限フィルター(GA、データプレーン REST API `2026-10-01`)。文字列ベースのsecurity trimmingにも対応。Purviewの機密ラベル適用はプレビュー | [Document-level access control](https://learn.microsoft.com/azure/search/search-document-level-access-overview) |
+| Google Cloud | Gemini Enterprise — データソースの `acl_info` をIDプロバイダーのユーザーと照合し、クエリ時にアクセス検査 | [Configure access controls](https://docs.cloud.google.com/gemini/enterprise/docs/identity) |
+| OCI | Generative AI Agents — Oracle AI Database 26aiをBYOベクトルストアとして接続。一部の接続はプライベートエンドポイントまたはmTLSを要求し、このガイドは文書ACLフィルターを記載していない | [OCI Generative AI Agents DBガイド](https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/oracle-db-guidelines.htm) |
 
 :::caution
-検索レイヤーのACLフィルタは認証(authentication)の代わりにはなりません。AWSは「ACL awareness is not authorization」と明示的に警告しており、他のベンダーのアクセス制御も上位アプリケーションがユーザーを認証し検証済みの identity を渡すことを前提に設計されています。検索フィルタのみで認可を保証しないでください。
+検索レイヤーのACLフィルタは認証(authentication)の代わりにはなりません。AWSは「ACL awareness is not authorization」と明示的に警告しています。検索フィルタのみで認可を保証しないでください。
 :::
 
 閉域網・エアギャップや顧客固有の権限体系が絡む環境で、このパターンを実際の本番コードとして定着させるデリバリーの観点は[現場デプロイ (Field Deployment)](../../about-cloud/field-deployment/)を参照してください。

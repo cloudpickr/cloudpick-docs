@@ -156,10 +156,10 @@ Principle **6 (stateless)** in particular is key to cloud scaling. Sessions, cac
 
 | Product | Purpose |
 | --- | --- |
-| [App2Container](https://aws.amazon.com/app2container/) | Automatically containerize Java/.NET apps |
-| [Migration Hub Refactor Spaces](https://aws.amazon.com/migration-hub/features/#Migration_Hub_Refactor_Spaces) | Supports the Strangler Fig pattern with managed infrastructure |
-| [AWS Mainframe Modernization](https://aws.amazon.com/mainframe-modernization/) | Mainframe application migration/modernization |
-| [AWS Transform](https://aws.amazon.com/transform/) | AI-based legacy code conversion (.NET/mainframe) |
+| [AWS Transform](https://aws.amazon.com/transform/) | Agentic AI modernization for infrastructure, applications (Windows/.NET, mainframe, custom code), and continuous technical debt reduction |
+| [App2Container](https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html) | Containerize Java/.NET apps (closed to new customers since November 2025; AWS recommends AWS Transform for new adoption) |
+| [Migration Hub Refactor Spaces](https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/what-is-mhub-refactor-spaces.html) | Managed infrastructure for the Strangler Fig pattern (closed to new customers since November 2025; Migration Hub retires March 31, 2027; AWS recommends AWS Transform for new adoption) |
+| [AWS Mainframe Modernization](https://docs.aws.amazon.com/m2/latest/userguide/what-is-m2.html) | Mainframe modernization (closed to new customers; AWS recommends vendor-direct offerings or AWS Transform) |
 
 ### Azure
 
@@ -167,17 +167,17 @@ Principle **6 (stateless)** in particular is key to cloud scaling. Sessions, cac
 | --- | --- |
 | [Azure App Service](https://azure.microsoft.com/products/app-service/) | Managed web app hosting (Replatform). Supports .NET 11 and Python 3.15 (GA) plus Node.js 26 LTS on Linux, and managed geo-redundancy (active-active/active-passive, Public Preview) |
 | [Azure Container Apps](https://azure.microsoft.com/products/container-apps/) | Serverless containers |
-| [Azure Migrate: Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | Containerize ASP.NET/Java apps |
-| [Azure Service Fabric](https://azure.microsoft.com/products/service-fabric/) | Microservices platform |
-| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Agent-led modernization solution unifying Azure Migrate and GitHub Copilot modernization. Catalyst agent (formerly migration agent) and GitHub Copilot governance rulebooks/BYOM are GA; integrated app/database modernization and BizTalk → Logic Apps migration are in Public Preview |
+| [Azure Catalyst: App Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes?view=migrate) | Containerize ASP.NET/Java apps (formerly Azure Migrate: App Containerization) |
+| [Azure Service Fabric](https://learn.microsoft.com/azure/service-fabric/service-fabric-overview) | Microservices platform |
+| [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) | Agent-led modernization solution unifying Azure Catalyst (formerly Azure Migrate) and GitHub Copilot modernization. Catalyst agent (formerly migration agent; some expanded capabilities in Preview) and GitHub Copilot governance rulebooks/BYOM are GA; integrated app/database modernization and BizTalk → Logic Apps migration are in Public Preview |
 
 ### Google Cloud
 
 | Product | Purpose |
 | --- | --- |
 | [Cloud Application Modernization Program (CAMP)](https://cloud.google.com/solutions/camp) | End-to-end framework from assessment to modernization |
-| [Migrate to Containers](https://cloud.google.com/migrate/containers/docs) | VM → GKE containers |
-| [Cloud Run](https://cloud.google.com/run/docs) | Serverless containers (Refactor target) |
+| [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs) | VM → GKE containers |
+| [Cloud Run](https://docs.cloud.google.com/run/docs) | Serverless containers (Refactor target) |
 | [Apigee](https://cloud.google.com/apigee) | API management + Strangler Fig routing |
 
 ### OCI

@@ -66,15 +66,15 @@ Each vendor offers a service that automatically analyzes your environment and re
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | Trusted Advisor | Checks cost, security, performance, fault tolerance, and service limits. Full checks require Business Support or higher |
+| AWS | Trusted Advisor | Checks cost optimization, performance, security, fault tolerance, service limits, and operational excellence. Full checks require Business Support+ or higher |
 | Azure | Azure Advisor | Recommendations for cost, security, reliability, operational excellence, and performance. Available on all plans |
-| Google Cloud | Recommender / Active Assist | Recommendations for cost, security, performance, and management efficiency. Available on all plans |
-| OCI | Cloud Advisor | Recommendations for cost optimization, security, and performance. Available on all tenancies |
+| Google Cloud | Recommender / Active Assist | Recommendations for cost, security, performance, reliability, manageability, and sustainability. Mostly free (some premium features and BigQuery export have separate requirements) |
+| OCI | Cloud Advisor | Recommendations for cost optimization, security, performance, and availability. Available on all tenancies |
 
 Checking these services regularly and applying their recommendations can improve both cost and security.
 
 :::caution
-Some recommendations are only fully exposed on paid support plans. For example, AWS Trusted Advisor provides only core checks on the Basic plan, while full checks (such as cost optimization) are enabled only on Business Support or higher.
+Some recommendations are only fully exposed on paid support plans. For example, AWS Trusted Advisor provides only core checks on the Basic plan, while full checks (such as cost optimization) are enabled only on Business Support+ or higher.
 :::
 
 ## MSP (Managed Service Provider) partners
@@ -110,13 +110,13 @@ Even without a paid plan, you can get answers to technical questions through the
 
 | Vendor | Community | Notes |
 | --- | --- | --- |
-| AWS | [re:Post](https://repost.aws/) | Q&A community. Unanswered questions are escalated to AWS engineers |
+| AWS | [re:Post](https://repost.aws/) | Q&A community. Prioritized responses and support case escalation for paid support plans |
 | AWS | [re:Post Knowledge Center](https://repost.aws/knowledge-center) | Collection of frequently asked questions |
-| Azure | [Microsoft Q&A](https://learn.microsoft.com/ko-kr/answers/) | Product-specific Q&A |
+| Azure | [Microsoft Q&A](https://learn.microsoft.com/answers/) | Product-specific Q&A |
 | Azure | [Tech Community](https://techcommunity.microsoft.com/) | Blogs, forums, events |
-| Google Cloud | [Google Cloud Community](https://www.googlecloudcommunity.com/) | Discussion forum |
+| Google Cloud | [Google Developer Forums (Google Cloud)](https://discuss.google.dev/) | Official developer discussion forum |
 | Google Cloud | [Stack Overflow (google-cloud tag)](https://stackoverflow.com/questions/tagged/google-cloud-platform) | Development-related Q&A |
-| OCI | [Oracle Cloud Community](https://community.oracle.com/mosc/categories/oci) | Official Oracle forum |
+| OCI | [Cloud Customer Connect](https://community.oracle.com/customerconnect/) | Official Oracle community forum |
 
 :::note
 The list above only highlights representative communities. Many other vendor-specific, topic-specific, and regional communities also exist.
@@ -145,21 +145,21 @@ The list above only highlights representative communities. Many other vendor-spe
 
 ### AWS
 
-- [AWS Support Plans](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html)
-- [AWS Partner Program](https://aws.amazon.com/ko/partners/)
+- [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
+- [AWS Partner Program](https://aws.amazon.com/partners/)
 
 ### Azure
 
-- [Azure Support Plans](https://learn.microsoft.com/ko-kr/azure/azure-portal/supportability/how-to-create-azure-support-request)
-- [Azure Advisor](https://learn.microsoft.com/ko-kr/azure/advisor/)
-- [Azure Partners](https://partner.microsoft.com/ko-kr/)
+- [Azure Support Plans](https://azure.microsoft.com/support/plans/)
+- [Azure Advisor](https://learn.microsoft.com/azure/advisor/)
+- [Azure Partners](https://partner.microsoft.com/)
 
 ### Google Cloud
 
-- [Google Cloud Support](https://cloud.google.com/support/docs)
-- [Recommender](https://cloud.google.com/recommender/docs)
-- [Google Cloud Partners](https://cloud.google.com/find-a-partner)
+- [Google Cloud Support](https://docs.cloud.google.com/support/docs)
+- [Recommender](https://docs.cloud.google.com/recommender/docs)
+- [Google Cloud Partners](https://cloud.google.com/find-a-partner/)
 
 ### OCI
 

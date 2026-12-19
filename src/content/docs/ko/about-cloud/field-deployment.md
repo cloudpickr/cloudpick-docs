@@ -15,20 +15,20 @@ description: "현장 배포 엔지니어(FDE)의 역할, 필요 역량, 그리�
 
 ---
 
-## 역할의 기원과 확산
+## 역할과 확산
 
-Palantir가 2000년대 중반, 미국 정보기관에 Gotham을 배포하면서 만든 역할입니다. 기밀 데이터, 미문서화된 스키마, 기존 배포 방식의 실패 → 엔지니어를 고객 현장에 직접 파견하여 문제를 해결하는 모델이 탄생했습니다.
+Palantir는 Forward Deployed Software Engineer(Delta)의 초점을 "한 고객, 여러 역량"으로 설명합니다. Delta의 업무에는 파트너 미션에 맞는 솔루션 구축, 실제로 동작하는 AI 시스템 설계, 새로 발견한 문제를 핵심 플랫폼에 반영하는 일이 포함됩니다.
 
-2024년 이후 AI 제품이 같은 문제에 직면하면서 폭발적으로 확산되었습니다. 강력하지만 범용적인 제품(LLM, 에이전트)이 고객의 복잡한 레거시 환경에서 실제 가치를 만들려면, 현장에서 코드를 쓰는 사람이 필요하기 때문입니다.
+2026년 OpenAI와 AWS는 고객 조직 안에 FDE를 임베드해 프로덕션 AI 시스템을 배포하는 조직을 공식 발표했습니다.
 
-### 2025-2026 주요 이벤트
+### 2026년 주요 이벤트
 
 | 시기 | 이벤트 | 규모 |
 | --- | --- | --- |
-| 2026년 5월 | OpenAI Deployment Company 설립 (TPG 주도 투자) | ~$4B |
-| 2026년 5월 | Anthropic 엔터프라이즈 서비스 JV "Ode" (Blackstone, Goldman Sachs) | ~$1.5B |
-| 2026년 6월 | AWS Forward Deployed Engineering 조직 신설 | ~$1B |
-| 2025-2026 | FDE 채용 공고 전년 대비 800%–1,000%+ 증가 | 39+ 기업, 220+ 오픈 포지션 |
+| 2026년 5월 4일 | Anthropic이 Blackstone, Hellman & Friedman, Goldman Sachs와 AI 서비스 회사 설립을 발표. 7월 15일 공식 명칭은 Ode with Anthropic | 공식 발표에 투자 규모 없음 |
+| 2026년 5월 11일 | OpenAI Deployment Company 출범. 파트너십은 TPG가 주도 | 초기 투자 40억 달러 초과 |
+| 2026년 6월 30일 | AWS Forward Deployed Engineering 조직 발표 | 10억 달러 투자 |
+| 2026년 11월 17일 | AWS FDE가 15개국으로 확대 | 상용·공공 부문 고객 |
 
 ---
 
@@ -44,7 +44,6 @@ FDE와 SA(Solutions Architect)는 모두 고객과 기술을 연결하지만, �
 | **고객 관계** | 자문형 (Advisory) | 임베드형 (Embedded) |
 | **산출물** | 아키텍처 다이어그램, 제안서, 통합 가이드 | 프로덕션 코드, 커스텀 통합, 배포 스크립트 |
 | **성공 지표** | 세일즈 전환율, 플랫폼 채택률 | 배포 성공률, 시스템 안정성, TTV(Time-to-Value) |
-| **보상 (2026 기준)** | $160K–$270K+ TC | $180K–$550K+ TC (프론티어 AI 랩 기준 $1M+) |
 
 ### 언제 누구를 채용하는가
 
@@ -62,9 +61,9 @@ FDE와 SI(System Integrator)는 모두 고객 현장에서 코드를 작성하�
 | **소속** | 제품 회사 (모델사, SaaS 벤더) | 별도 컨설팅/SI 법인 |
 | **목적** | 자사 제품을 고객 환경에 안착시키고, 제품 피드백을 본사에 환류 | SOW(작업 명세서) 범위의 시스템을 납기 내 구축·납품 |
 | **코드 소유** | 제품 코어에 기여 가능. 재사용 가능한 패턴을 제품에 환류 | 고객 소유. 프로젝트 종료 후 유지보수 계약으로 전환 |
-| **기간** | 제품이 안착할 때까지 (수주–수개월, 반복) | SOW 기간 (수개월–수년, 종료 명확) |
+| **기간** | 제품이 안착할 때까지 반복 | SOW 기간이 끝나면 종료 |
 | **성공 지표** | 제품 채택률, TTV, 제품 개선에 기여 | 납기 준수, 인수 테스트 통과, 검수 |
-| **인력 모델** | 소수 정예 (1–3명) | 대규모 투입 (수십–수백 명) |
+| **인력 모델** | 소수 팀 | 다수 인력 투입 |
 | **플레이북** | 없음 (플레이북이 아직 없는 곳에서 일함) | 있음 (방법론, 산출물 템플릿) |
 | **제품 피드백** | 핵심 역할 — 현장 문제를 제품 로드맵에 반영 | 제한적 — 벤더와 별도 조직 |
 
@@ -73,7 +72,7 @@ FDE와 SI(System Integrator)는 모두 고객 현장에서 코드를 작성하�
 :::
 
 :::caution
-2025-2026 시장에서 "FDE"로 표기된 공고 중 약 40%는 실질적으로 SE(Sales Engineer)나 PS(Professional Services)를 리브랜딩한 것으로 알려져 있습니다. 코드 소유권, 프로덕션 책임, 쿼터/OTE 유무로 구분할 수 있습니다.
+타이틀만으로 FDE와 SE(Sales Engineer), PS(Professional Services)를 구분할 수는 없습니다. 프로덕션 코드 소유, 운영 책임, 영업 쿼터 유무를 함께 확인하세요.
 :::
 
 ---
@@ -86,9 +85,9 @@ FDE와 SI(System Integrator)는 모두 고객 현장에서 코드를 작성하�
 
 | 과제 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| 남의 계정에서 일하기 | 고객의 AWS/Azure/GCP 계정에서 최소 권한으로 작업 | [계정과 조직 구조](../../about-cloud/accounts-and-organizations/) |
+| 남의 계정에서 일하기 | 고객의 AWS/Azure/Google Cloud/OCI 계정에서 최소 권한으로 작업 | [계정과 조직 구조](../../about-cloud/accounts-and-organizations/) |
 | 협상된 IAM | 고객 보안팀과 조율한 제한된 접근 권한 | [IAM 개요](../../about-cloud/iam-overview/) |
-| 망분리 환경 | 에어갭, 프록시 전용, 제한된 인터넷 접근 | [망분리와 네트워크 격리](../../security/network-isolation/) |
+| 에어갭 환경 | 에어갭, 프록시 전용, 제한된 인터넷 접근 | [망분리와 네트워크 격리](../../security/network-isolation/) |
 | 원격 접근 제약 | 고객별 VPN, 배스천 호스트, 제로 트러스트 접근 | [원격 접근 관리](../../devops/remote-access/) |
 | 규정 준수 | 고객의 산업별 규제 (금융: PCI-DSS, 의료: HIPAA, 공공: FedRAMP) | [규정 준수](../../governance/compliance/) |
 
@@ -103,7 +102,7 @@ FDE는 고객 환경에 따라 어떤 클라우드든 다룰 수 있어야 합�
 
 ### 보안과 거버넌스
 
-고객 보안팀은 FDE에게 가장 까다로운 이해관계자입니다.
+고객 보안팀은 FDE가 조율해야 하는 주요 이해관계자입니다.
 
 - [IAM 심화](../../security/iam/) — 크로스 어카운트, 임시 자격 증명
 - [시크릿 관리](../../security/secrets/) — 고객 환경의 시크릿 접근
@@ -130,7 +129,7 @@ FDE가 프로덕션 코드를 소유한다면, 운영도 함께 알아야 합니
 
 ### AI/에이전트 배포
 
-2025-2026년 FDE 수요 폭증의 직접 원인입니다.
+2026년 공식 발표는 FDE를 고객 환경에 임베드해 AI 시스템을 프로덕션에 배포하는 역할로 설명합니다.
 
 - [AI 시작하기](../../ai/getting-started/) — AI 제품 이해
 - [RAG 고급 패턴](../../ai/rag-patterns/) — 고객 데이터 기반 RAG 구축
@@ -150,7 +149,7 @@ FDE가 프로덕션 코드를 소유한다면, 운영도 함께 알아야 합니
 | 백엔드 | FastAPI, NestJS, Spring Boot |
 | 프론트엔드 | React, Next.js (운영 대시보드, 고객 포탈) |
 | 데이터 | PostgreSQL, Spark, dbt, Airflow, Kafka |
-| 클라우드 | AWS, Azure, GCP (EC2, K8s, Lambda, S3 등) |
+| 클라우드 | AWS, Azure, Google Cloud, OCI |
 | 컨테이너 | Docker, Kubernetes, Helm |
 | IaC | Terraform, Pulumi, CloudFormation |
 | CI/CD | GitHub Actions, GitLab CI, Argo CD |
@@ -159,16 +158,9 @@ FDE가 프로덕션 코드를 소유한다면, 운영도 함께 알아야 합니
 
 ---
 
-## 에이전틱 딜리버리로의 전환
+## 에이전틱 딜리버리
 
-2026년 기준, FDE의 업무 방식이 변하고 있습니다.
-
-**이전**: 현장에서 직접 글루코드 작성, 수동 통합, 수 주–수 개월 소요
-
-**현재**: 소규모 인간 팀 + AI 에이전트 조합
-- 에이전트가 스캐폴딩, 평가(eval), 장기 워크플로우 수행
-- 인간(FDE)은 디스커버리, 거버넌스, 고라이브(go-live) 판단에 집중
-- AWS AI-Driven Development Lifecycle이 이 패턴을 공식화
+AWS는 2026년 6월 30일 AWS FDE가 에이전트 배포 기술과 AI-Driven Development Lifecycle을 사용한다고 발표했습니다. AI-DLC는 AI 실행과 사람의 감독을 함께 두며, AI가 계획을 만들고 중요한 결정은 사람에게 맡깁니다.
 
 에이전트 아키텍처 패턴과 배포·운영의 구체적 고려사항(도구 권한, 가드레일, Human-in-the-Loop)은 [AI 에이전트](../../ai/agents/)에서 더 자세히 다룹니다.
 
@@ -181,16 +173,18 @@ FDE가 프로덕션 코드를 소유한다면, 운영도 함께 알아야 합니
 | 경로 | 설명 |
 | --- | --- |
 | IC 트랙 | FDE → Senior → Staff/Principal FDE |
-| 제품 전환 | 현장 피드백 → PM/TPM (제품 갭을 가장 잘 아는 사람) |
+| 제품 전환 | 현장 피드백 → PM/TPM |
 | GTM 리더십 | 기술 영업/배포 조직 리드 |
-| 창업 | Palantir FDE 출신 창업자 다수 — 고객 문제를 가장 깊이 아는 위치 |
+| 창업 | 현장 문제 이해 → 제품·서비스 창업 |
 
 ---
 
 ## 참고하기
 
-- [Palantir Forward Deployed Engineering 모델](https://fde.academy/blog/how-palantir-invented-the-forward-deployed-engineer-model)
-- [Pragmatic Engineer: Forward Deployed Engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
-- [FDE vs Solutions Architect (2026)](https://fde.academy/blog/forward-deployed-engineer-vs-solutions-architect)
-- [Forbes: AI Giants Bet Billions On FDE (2026)](https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/)
+- [Palantir 커리어: Delta 역할](https://www.palantir.com/careers/)
+- [Palantir: Software Engineer와 Forward Deployed Software Engineer](https://www.palantir.com/careers/students-and-early-talent/)
+- [OpenAI Deployment Company 발표](https://openai.com/index/openai-launches-the-deployment-company/)
+- [Anthropic 엔터프라이즈 AI 서비스 회사 발표](https://www.anthropic.com/news/enterprise-ai-services-company)
+- [Ode with Anthropic 공식 발표](https://www.ode.com/press/anthropic-blackstone-and-hellman-friedman-introduce-ode-with-anthropic-an-enterprise-ai-services-firm)
 - [AWS Forward Deployed Engineering 발표](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [AWS AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)

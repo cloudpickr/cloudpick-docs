@@ -21,14 +21,14 @@ Every vendor offers a Well-Architected Framework, but the composition and emphas
 
 | Pillar area | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Operational excellence** | Operational Excellence | Operational Excellence | Operational Excellence | — |
-| **Security** | Security | Security | Security, Privacy, Compliance | Security |
-| **Reliability** | Reliability | Reliability | Reliability | Reliability |
-| **Performance efficiency** | Performance Efficiency | Performance Efficiency | Performance Optimization | Performance |
-| **Cost optimization** | Cost Optimization | Cost Optimization | Cost Optimization | Cost Optimization |
-| **Sustainability** | Sustainability | — | — | — |
-| **Framework name** | Well-Architected | Well-Architected | Architecture Framework | Best Practices Framework |
-| **Number of Pillars** | **6** | **5** | **5** | **4** |
+| **Operational excellence** | Operational Excellence | Operational Excellence | Operational Excellence | Operational Efficiency |
+| **Security** | Security | Security | Security, Privacy, and Compliance | Security and Compliance |
+| **Reliability** | Reliability | Reliability | Reliability | Reliability and Resilience |
+| **Performance efficiency** | Performance Efficiency | Performance Efficiency | Performance Optimization | Performance and Cost Optimization (combined) |
+| **Cost optimization** | Cost Optimization | Cost Optimization | Cost Optimization | Performance and Cost Optimization (combined) |
+| **Sustainability** | Sustainability | — | Sustainability | — |
+| **Framework name** | Well-Architected | Well-Architected | Well-Architected Framework | Well-Architected Framework |
+| **Number of Pillars** | **6** | **5** | **6** | **5** (includes Distributed Cloud) |
 
 <Tabs>
 <TabItem label="AWS — 6 Pillars">
@@ -41,7 +41,7 @@ AWS was the first to publish a Well-Architected Framework, in 2012, and it now c
 5. **Cost Optimization** — Eliminate unnecessary cost
 6. **Sustainability** — Minimize environmental impact
 
-AWS's unique feature is the **Sustainability Pillar**. Added in 2021, it covers principles for choosing energy-efficient resources and optimizing usage.
+AWS added the **Sustainability Pillar** in 2021, covering principles for choosing energy-efficient resources and optimizing usage.
 
 **Framework name:** Well-Architected Framework
 </TabItem>
@@ -55,36 +55,38 @@ Azure's Well-Architected Framework consists of 5 Pillars.
 4. **Operational Excellence** — Operational processes, monitoring, deployment
 5. **Performance Efficiency** — Scalability, performance optimization
 
-It reflects Microsoft's enterprise experience, including guidance that considers hybrid environments and integration with Microsoft 365 and Active Directory.
+It reflects Microsoft's enterprise experience, including guidance that considers hybrid environments and integration with Microsoft 365 and Microsoft Entra ID.
 
 **Framework name:** Well-Architected Framework
 </TabItem>
 
-<TabItem label="Google Cloud — 5 Pillars">
-Google Cloud offers its framework under the name **Architecture Framework**, and a distinctive feature is that it addresses **system design principles** separately, in addition to the 5 Pillars.
+<TabItem label="Google Cloud — 6 Pillars">
+Google Cloud structures its **Well-Architected Framework** (formerly Architecture Framework) into 6 Pillars alongside cross-pillar perspectives (such as AI and ML, and financial services).
 
 1. **Operational Excellence** — Efficient operations, automation, monitoring
 2. **Security, Privacy, and Compliance** — Combines security and regulatory compliance into a single Pillar
 3. **Reliability** — Availability, resilience, disaster recovery
 4. **Cost Optimization** — Cost management, resource optimization
 5. **Performance Optimization** — Scalability, latency optimization
+6. **Sustainability** — Designing and operating energy-efficient, environmentally sustainable workloads
 
-A distinctive feature is combining security and compliance into a single Pillar, aligned with Google Cloud's Shared Fate model.
+Combining security and compliance into a single Pillar aligns with Google Cloud's Shared Fate model.
 
-**Framework name:** Architecture Framework
+**Framework name:** Well-Architected Framework
 </TabItem>
 
-<TabItem label="OCI — 4 Pillars">
-OCI provides its architecture guidance under the name **Best Practices Framework**.
+<TabItem label="OCI — 5 Pillars">
+OCI organizes its **Well-Architected Framework** into 5 Pillars of architectural best practices.
 
-1. **Security** — Automated security using Cloud Guard and Security Zones
-2. **Reliability** — Availability design based on Fault Domains and ADs
-3. **Performance** — High-performance computing with bare metal, RDMA networking, etc.
-4. **Cost Optimization** — Leveraging Universal Credits and free egress policies
+1. **Security and Compliance** — IAM, data protection, Cloud Guard, and Security Zones
+2. **Reliability and Resilience** — Availability and disaster recovery design based on Fault Domains and ADs
+3. **Performance and Cost Optimization** — Compute, storage, and network optimization alongside cost management (including 10 TB/month free outbound data transfer)
+4. **Operational Efficiency** — IaC deployment, workload monitoring, and OS management
+5. **Distributed Cloud** — Deployment design spanning public cloud, dedicated regions, hybrid (Oracle Cloud@Customer), edge, and multicloud
 
-A distinctive feature is the ability to enforce security policy through **Security Zones**. In a compartment where a Security Zone is applied, creation of resources that violate security best practices is automatically blocked.
+Enforcing security policies through **Security Zones** and addressing distributed cloud as a dedicated Pillar are distinctive features.
 
-**Framework name:** Best Practices Framework
+**Framework name:** Well-Architected Framework for OCI
 </TabItem>
 </Tabs>
 
@@ -94,10 +96,10 @@ Each vendor provides a workload review tool based on its Well-Architected Framew
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Tool name** | Well-Architected Tool | Well-Architected Review (Assessment) | Architecture Framework checklist | Cloud Advisor |
-| **Location** | Built into AWS Console | Azure Advisor + separate Assessment | Document-based checklist | Built into OCI Console |
+| **Tool name** | Well-Architected Tool | Well-Architected Review (Assessment) | Well-Architected Framework guides & agent skills | Cloud Advisor |
+| **Location** | Built into AWS Console | Azure Advisor + Microsoft Learn Assessment | Official docs & AI agent skills | Built into OCI Console |
 | **Automated analysis** | Partially automated (integrates with Trusted Advisor) | Azure Advisor recommends automatically | Recommender recommends automatically | Cloud Advisor recommends automatically |
-| **Report** | PDF/JSON export | Assessment report | — | — |
+| **Report** | PDF report (JSON via API) | Assessment report (CSV export) | — | — |
 | **Cost** | Free | Free | Free | Free |
 
 ### AWS Well-Architected Tool
@@ -108,9 +110,9 @@ A tool built into the AWS Console. You define a workload and answer questions fo
 
 Azure Advisor automatically analyzes resources and presents recommendations, and a separate Assessment tool enables a systematic review.
 
-### Google Cloud Architecture Framework
+### Google Cloud Well-Architected Framework
 
-Provides a document-based checklist and guidance, with Recommender and Active Assist automatically presenting optimization recommendations.
+Provides official documentation guides and AI agent evaluation skills, with Recommender and Active Assist automatically presenting optimization recommendations.
 
 ## Cloud Adoption Framework (CAF)
 
@@ -118,11 +120,11 @@ While the Well-Architected Framework covers design best practices for individual
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Name** | AWS Cloud Adoption Framework | Azure Cloud Adoption Framework | Google Cloud Architecture Framework | OCI Landing Zone |
-| **Structure** | 6 perspectives (business, people, governance, platform, security, operations) | 9-stage methodology (strategy, plan, ready, adopt, govern, manage, etc.) | Adoption guidance included within the Architecture Framework | CIS Benchmark-based Landing Zone |
-| **Characteristics** | Stakeholder-centric, organized by perspective | Step-by-step execution guidance, includes Landing Zone | Integrated with the Architecture Framework | Terraform-based automated deployment |
+| **Name** | AWS Cloud Adoption Framework | Azure Cloud Adoption Framework | Google Cloud Adoption Framework | OCI Landing Zone |
+| **Structure** | 6 perspectives (business, people, governance, platform, security, operations) | 6 foundational areas (strategy, planning, architecture (ready), governance, security, management) + common scenarios | 4 themes (Lead, Learn, Scale, Secure) | CIS Benchmark-based Landing Zone |
+| **Characteristics** | Stakeholder-centric, organized by perspective | Step-by-step execution guidance, includes Landing Zone and scenario guides | Organizational readiness assessment and maturity model | Terraform-based automated deployment |
 
-AWS and Azure offer independent CAFs, while Google Cloud takes the form of including adoption guidance within its Architecture Framework. Azure's CAF is particularly well referenced by large organizations for cloud adoption, thanks to its detailed step-by-step guidance and Landing Zone configuration methods.
+AWS, Azure, and Google Cloud each offer an independent CAF. Azure's CAF provides six foundational areas alongside Landing Zone and common scenario guidance, while Google Cloud supports organizational cloud readiness around four themes (Lead, Learn, Scale, and Secure).
 
 ## Common mistakes
 
@@ -147,29 +149,30 @@ AWS and Azure offer independent CAFs, while Google Cloud takes the form of inclu
 
 - [CNCF Cloud Native Trail Map](https://landscape.cncf.io/) — Cloud-native technology adoption guide
 - [The Twelve-Factor App](https://12factor.net/) — Cloud-native application design principles
-- [ISO/IEC 25010 — Systems and software quality models](https://www.iso.org/standard/35733.html) — Software quality model
+- [ISO/IEC 25010:2023 — Systems and software Quality Requirements and Evaluation (SQuaRE)](https://www.iso.org/standard/78176.html) — Software quality model
 
 ### AWS
 
-- [Well-Architected Framework](https://aws.amazon.com/ko/architecture/well-architected/)
-- [Well-Architected Tool](https://aws.amazon.com/ko/well-architected-tool/)
+- [Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
+- [Well-Architected Tool](https://aws.amazon.com/well-architected-tool/)
 - [Well-Architected Labs](https://www.wellarchitectedlabs.com/)
-- [Cloud Adoption Framework](https://aws.amazon.com/ko/cloud-adoption-framework/)
+- [Cloud Adoption Framework](https://aws.amazon.com/cloud-adoption-framework/)
 
 ### Azure
 
-- [Well-Architected Framework](https://learn.microsoft.com/ko-kr/azure/well-architected/)
-- [Well-Architected Review](https://learn.microsoft.com/ko-kr/assessments/azure-architecture-review/)
-- [Cloud Adoption Framework](https://learn.microsoft.com/ko-kr/azure/cloud-adoption-framework/)
+- [Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/)
+- [Well-Architected Review](https://learn.microsoft.com/assessments/azure-architecture-review/)
+- [Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/)
 
 ### Google Cloud
 
-- [Architecture Framework](https://cloud.google.com/architecture/framework)
-- [Architecture Center](https://cloud.google.com/architecture)
-- [Cloud setup checklist](https://cloud.google.com/docs/enterprise/setup-checklist)
+- [Well-Architected Framework](https://docs.cloud.google.com/architecture/framework)
+- [Architecture Center](https://docs.cloud.google.com/architecture)
+- [Google Cloud Adoption Framework](https://cloud.google.com/adoption-framework)
+- [Cloud setup guide](https://docs.cloud.google.com/docs/enterprise/cloud-setup)
 
 ### OCI
 
-- [OCI Best Practices Framework](https://docs.oracle.com/en/solutions/oci-best-practices/)
+- [OCI Well-Architected Framework](https://docs.oracle.com/en/solutions/oci-best-practices/)
 - [OCI Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm)
 - [OCI Landing Zone](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)

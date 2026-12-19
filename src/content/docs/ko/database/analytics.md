@@ -34,9 +34,9 @@ description: "데이터 웨어하우스, 데이터 레이크하우스, 분석 �
 | 벤더 | 데이터 웨어하우스 | 특징 | 과금 모델 |
 | --- | --- | --- | --- |
 | AWS | [Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html) | 클러스터 기반 + Serverless 옵션. S3 데이터 직접 쿼리(Spectrum) | 노드 시간 또는 RPU(Serverless) |
-| Azure | [Azure Synapse Analytics](https://learn.microsoft.com/azure/synapse-analytics/) | 통합 분석 플랫폼 (SQL + Spark + Data Explorer). 서버리스 SQL 풀 | DWU(전용) 또는 쿼리 데이터 처리량(서버리스) |
+| Azure | [Azure Synapse Analytics](https://learn.microsoft.com/azure/synapse-analytics/) · [Microsoft Fabric](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview) | Synapse는 SQL·Spark. Fabric은 OneLake 기반 Data Warehouse. Synapse Data Explorer는 2025-10-07 종료 | Synapse: DWU(전용) 또는 쿼리 데이터 처리량(서버리스). Fabric: 용량 |
 | Google Cloud | [BigQuery](https://cloud.google.com/bigquery/docs) | 완전 서버리스. 인프라 관리 불필요. ML 내장(BQML) | 쿼리 스캔량 또는 슬롯(용량 예약) |
-| OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) + [Autonomous Data Warehouse](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html) | Oracle DB 기반 자동 튜닝. BI 시각화 통합 | OCPU 시간 |
+| OCI | [Autonomous AI Lakehouse](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html) | Autonomous Data Warehouse의 후속 워크로드. Iceberg 등 오픈 포맷. 자동 튜닝 | ECPU |
 
 ### 핵심 차이점
 
@@ -46,13 +46,13 @@ BigQuery Storage API `v1beta1`은 2027년 8월 31일 종료됩니다. 사용 중
 
 **Redshift (AWS)** — 클러스터 기반과 Serverless 옵션을 모두 제공합니다. S3의 데이터를 Redshift Spectrum으로 직접 쿼리할 수 있어 데이터 레이크와 통합이 용이합니다. Serverless에서 AI 기반 자동 스케일링이 신규 워크그룹의 기본값으로 적용됩니다(2026.04). 3년 예약(Serverless Reservations)으로 비용을 추가 절감할 수 있습니다.
 
-스냅샷 복원 시 zero-ETL/S3 이벤트 통합이 자동 보존됩니다(2026.07). [Serverless express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/)은 Redshift Serverless를 지원하는 상용 리전에서 정식 제공됩니다(2026.12). 엔드포인트 유휴 시간에는 요금이 부과되지 않습니다. Redshift는 Apache Iceberg 테이블의 [다중 문장 트랜잭션, 자동 쓰기 충돌 해결, 타임 트래블](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/)을 정식 지원합니다(2026.11).
+Redshift Serverless에서 같은 네임스페이스로 스냅샷을 복원하면 zero-ETL·S3 이벤트 통합이 자동 보존됩니다(2026.07). 프로비저닝 클러스터와 다른 네임스페이스로의 복원은 해당하지 않습니다. [Serverless express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/)은 Redshift Serverless를 지원하는 상용 리전에서 제공됩니다(2026.12). 엔드포인트 유휴 시간에는 요금이 부과되지 않습니다. Redshift는 Apache Iceberg 테이블의 [다중 문장 트랜잭션, 자동 쓰기 충돌 해결, 타임 트래블](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/)을 지원합니다(2026.11).
 
-**Synapse (Azure)** — SQL 분석, Apache Spark, Data Explorer를 하나의 플랫폼에서 제공합니다. 서버리스 SQL 풀로 데이터 레이크를 직접 쿼리할 수 있으며, Power BI와 네이티브 통합됩니다. Microsoft Fabric으로의 통합이 진행 중입니다. Fabric은 VS Code 통합 강화, 노트북 복원력 개선, ML·거버넌스 기능 확장, 실시간 데이터 처리 등 지속적으로 기능을 추가하고 있습니다(Fabric April 2026 Feature Summary 등).
+**Synapse와 Fabric (Azure)** — Azure Synapse Analytics는 SQL 분석과 Apache Spark를 제공합니다. 서버리스 SQL 엔드포인트로 데이터 레이크를 쿼리할 수 있으며 Power BI와 통합됩니다. Synapse Data Explorer(Preview)는 2025년 10월 7일 종료되었고, Microsoft는 Fabric Eventhouse로의 이전을 안내합니다. Fabric Data Warehouse는 컴퓨팅과 스토리지를 분리하고 Delta 테이블로 저장합니다.
 
-Microsoft Fabric의 서버리스 PostgreSQL인 [Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498)는 공개 프리뷰입니다. [Fabric apps](https://news.microsoft.com/events/ignite/2026/book-of-news)는 거버넌스가 적용된 데이터로 앱을 구성하는 기능을 정식 제공합니다. [Microsoft Copilot을 통한 앱 제작 통합](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/)은 Frontier 공개 프리뷰입니다(2026.11).
+Microsoft Fabric의 서버리스 PostgreSQL인 [Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498)는 공개 프리뷰입니다. [Fabric Apps](https://learn.microsoft.com/en-us/fabric/apps/overview)는 Rayfin SDK로 Fabric에서 데이터 앱을 만듭니다. 출시 상태는 공식 출처가 갈립니다. 2026년 11월 Azure 블로그는 정식 제공이라고 하고, [Fabric What's New](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new)는 Rayfin SDK 백엔드를 프리뷰로 표시합니다. [Microsoft Copilot을 통한 앱 제작 통합](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/)은 Frontier 공개 프리뷰입니다(2026.11).
 
-**Autonomous DW (OCI)** — Oracle Database 기반으로 자동 튜닝, 자동 스케일링을 제공합니다. 기존 Oracle 워크로드와 호환성이 높습니다. Oracle은 [Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/)를 OCI의 퍼스트파티 서비스로 제공할 예정이라고 발표했습니다(2026.10).
+**Autonomous AI Lakehouse (OCI)** — Autonomous Data Warehouse의 후속 워크로드로, Oracle Database 기반 자동 튜닝과 Apache Iceberg 등 오픈 포맷을 지원합니다. 신규 생성 시 컴퓨트는 ECPU로 지정합니다. Oracle은 [Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/)를 OCI의 퍼스트파티 서비스로 제공할 예정이라고 발표했습니다(2026.10).
 
 ## 데이터 레이크 vs 데이터 웨어하우스 vs 레이크하우스
 

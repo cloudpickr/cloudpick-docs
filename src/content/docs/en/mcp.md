@@ -31,7 +31,6 @@ The old GitBook address `https://docs.cloudpick.kr/~gitbook/mcp` still connects,
 {
   "mcpServers": {
     "cloudpick-docs": {
-      "type": "streamable-http",
       "url": "https://docs.cloudpick.kr/mcp"
     }
   }
@@ -40,45 +39,39 @@ The old GitBook address `https://docs.cloudpick.kr/~gitbook/mcp` still connects,
 
 ### Claude Desktop
 
-`claude_desktop_config.json`:
+Add remote MCP servers through Connectors rather than `claude_desktop_config.json` (which is for local `stdio` servers). Open **Settings → Connectors**, select `+ Add` → `Add custom connector`, enter `https://docs.cloudpick.kr/mcp` as the remote MCP server URL, and choose `No sign-in` as the sign-in method.
+
+### Cursor
+
+`.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 
 ```json
 {
   "mcpServers": {
     "cloudpick-docs": {
-      "type": "streamable-http",
       "url": "https://docs.cloudpick.kr/mcp"
     }
-  }
-}
-```
-
-### Cursor
-
-Settings → MCP Servers → Add:
-
-```json
-{
-  "cloudpick-docs": {
-    "url": "https://docs.cloudpick.kr/mcp"
   }
 }
 ```
 
 ### VS Code (GitHub Copilot)
 
-`.vscode/mcp.json`:
+Workspace-root `.mcp.json` or `~/.copilot/mcp-config.json` (`$COPILOT_HOME/mcp-config.json`):
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "cloudpick-docs": {
       "type": "http",
-      "url": "https://docs.cloudpick.kr/mcp"
+      "url": "https://docs.cloudpick.kr/mcp",
+      "tools": ["*"]
     }
   }
 }
 ```
+
+Use the portable `mcpServers` format above for new Copilot configurations (the legacy `.vscode/mcp.json` `servers` format is deprecated).
 
 ## Available Tools
 

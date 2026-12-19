@@ -27,7 +27,7 @@ description: "VPC/VNet/VCN 개념, 서브넷 설계, 보안 계층, 라우팅, V
 | OCI | VCN | 리전 | 리전 또는 AD | Security Lists와 NSG 조합 |
 
 :::caution
-**Azure VNet 변경 (2026.03~):** API 버전 `2025-07-01` 이후 새로 생성하는 가상 네트워크의 서브넷이 **기본 프라이빗**으로 변경되었습니다(enforcement 시점: 2026년 3월 31일). 기존에는 서브넷의 VM에 공인 IP가 할당될 수 있었으나, 이제 명시적으로 NAT Gateway 또는 공인 IP를 설정해야 아웃바운드 인터넷 접근이 가능합니다. 기존 VNet은 영향 없으며 신규 생성 시에만 적용됩니다. [공식 안내](https://techcommunity.microsoft.com/blog/azurenetworkingblog/private-subnets-by-default-in-azure-virtual-networks-what-changed-and-how-to-use/4513778)
+**Azure VNet 변경 (2026.03–):** 2026년 3월 31일 이후 출시된 API로 새로 만드는 가상 네트워크의 서브넷은 **기본 프라이빗**입니다. 명시적 아웃바운드가 없으면 VM에 Microsoft 소유 기본 아웃바운드 IP가 붙을 수 있었으나, 프라이빗 서브넷의 VM은 NAT Gateway·공인 IP·표준 Load Balancer 아웃바운드 규칙 같은 명시적 방법이 있어야 공용 엔드포인트에 도달합니다. 기존 VNet은 바뀌지 않으며, 이전 API 배포는 이전 기본값을 유지합니다. [공식 안내](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access)
 :::
 
 ## 서브넷 설계
@@ -59,7 +59,7 @@ VPC 크기는 특정 크기를 일률 처방할 수 없으며, **AZ 수 × 계�
 | 고려사항 | 사이징 원칙 및 권장 | 설명 |
 | --- | --- | --- |
 | **일반 워크로드 서브넷** | `/24` (256 IP) 시작 | 웹/앱 티어 표준 크기. 컨테이너 밀도가 높다면 보조(Secondary) CIDR 연계를 검토합니다. |
-| **전용 인프라 서브넷** | 목적별 최소 할당 (`/26`–`/28`) | • **AWS TGW Attachment**: `/28` (AZ당 1개 ENI만 소비하므로 IP 낭비 방지)<br/>• **PrivateLink / Endpoint**: 엔드포인트 수에 맞춰 `/27`–`/28`<br/>• **벤더 전용 요건**: Azure `GatewaySubnet`(최소 `/27`), `AzureFirewallSubnet`(최소 `/26`), GCP Proxy-only 서브넷(`/24`) 등 벤더별 필수 크기 준수 |
+| **전용 인프라 서브넷** | 목적별 최소 할당 (`/26`–`/28`) | • **AWS TGW Attachment**: 작은 CIDR 권장(예: `/28`)<br/>• **PrivateLink / Endpoint**: 엔드포인트 수에 맞춰 `/27`–`/28`<br/>• **벤더 전용 요건**: Azure `GatewaySubnet`(Basic 외 SKU는 `/27` 이상, Basic은 `/29`까지 가능), `AzureFirewallSubnet`(최소 `/26`), GCP Proxy-only 서브넷(최소 `/26`, 권장 `/23`) 등 벤더별 필수 크기 준수 |
 | **벤더 예약 IP** | 벤더별 3–5개 예약 | AWS/Azure는 서브넷당 5개, GCP는 4개(처음 2개와 마지막 2개), OCI는 3개 예약. 소형 서브넷(`/28`, 16개) 할당 시 실제 가용 IP를 고려해야 합니다. |
 | **AZ 분산** | 최소 2개, 권장 3개 AZ에 배치 | 서브넷을 복수 AZ에 대칭 분산하여 가용영역 장애 격리(Fault Domain)를 확보합니다. |
 
@@ -85,8 +85,8 @@ CIDR 설계는 나중에 바꾸기 가장 어려운 아키텍처 결정입니다
 | --- | --- | --- | --- | --- | --- |
 | **인스턴스** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | 인바운드/아웃바운드 규칙 |
 | **서브넷** | Network ACL | NSG (서브넷 연결) | — | Security Lists | 서브넷 경계 필터링 |
-| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud Firewall | OCI Network Firewall | IDS/IPS, 도메인 필터링 |
-| **DDoS** | Shield | DDoS Protection. Custom Policy(GA)로 지원되는 공용 IP 엔드포인트의 프로토콜별 탐지 임계값을 고정할 수 있습니다. | Cloud Armor | OCI WAF | L3/L4 자동 완화 |
+| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall | IDS/IPS, 도메인 필터링 |
+| **DDoS** | Shield | DDoS Protection. Custom Policy(GA)로 지원되는 공용 IP 엔드포인트의 프로토콜별 탐지 임계값을 고정할 수 있습니다. | Cloud Armor | OCI 기본 L3/L4 완화 | L3/L4 자동 완화 |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | L7 공격 차단 |
 
 ### 원격 접근
@@ -108,8 +108,8 @@ CIDR 설계는 나중에 바꾸기 가장 어려운 아키텍처 결정입니다
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **라우팅 단위** | 서브넷별 | 서브넷별 (UDR) | VPC 전체 (암묵적) + 커스텀 | 서브넷별 |
-| **기본 인터넷 경로** | 명시적 추가 필요 | 기본 제공 (NSG로 제어) | 기본 제공 (방화벽으로 제어) | 명시적 추가 필요 |
-| **NAT** | NAT Gateway (AZ별) | NAT Gateway (서브넷별) | Cloud NAT (리전별) | NAT Gateway (VCN별) |
+| **기본 인터넷 경로** | 명시적 추가 필요 | 시스템 기본 경로는 있으나, 2026-03-31 이후 API의 새 VNet은 서브넷이 기본 프라이빗이라 명시적 아웃바운드가 필요 | 기본 제공 (방화벽으로 제어) | 명시적 추가 필요 |
+| **NAT** | 영역(zonal) 퍼블릭 NAT Gateway는 퍼블릭 서브넷에 둠. 리전 NAT Gateway는 VPC 단위 리소스로 퍼블릭 서브넷이 필요 없고 다중 AZ로 확장됨 | NAT Gateway (서브넷에 연결) | Cloud NAT (리전·VPC·Cloud Router 단위) | NAT Gateway (VCN별) |
 | **특이점** | 서브넷별 세밀한 제어 | System Routes 자동 생성 | 글로벌 VPC라 리전 간 자동 | Security List가 별도 |
 
 ### 안티패턴
@@ -148,7 +148,7 @@ flowchart TD
 | AWS | VPC Peering | Transit Gateway |
 | Azure | VNet Peering (글로벌) | Virtual WAN |
 | Google Cloud | VPC Peering / Shared VPC | 글로벌 VPC로 대부분 불필요 |
-| OCI | Local/Remote Peering Gateway | DRG v2 |
+| OCI | Local/Remote Peering Gateway | DRG |
 
 ## 프라이빗 서비스 연결
 
@@ -170,7 +170,7 @@ flowchart TD
 | 구분 | 전용선 | VPN (IPSec) |
 | --- | --- | --- |
 | **경로** | 벤더 PoP까지 물리 회선 | 인터넷 경유 암호화 터널 |
-| **대역폭** | 1–100 Gbps | 일반적으로 1–5 Gbps |
+| **대역폭** | 연결 유형·벤더별 상이 (AWS 전용 포트는 1·10·100·400 Gbps) | 터널 상한이 벤더별 상이 (AWS 표준 터널 최대 1.25 Gbps, 대용량 터널 최대 5 Gbps) |
 | **지연/안정성** | 낮고 일정 | 인터넷 상태에 따라 변동 |
 | **비용** | 회선비 + 포트비 (월 고정) | 시간당 과금 (상대적 저렴) |
 | **구축 기간** | 수 주–수 개월 | 수 분–수 시간 |

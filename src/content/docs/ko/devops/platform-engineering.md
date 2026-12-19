@@ -21,14 +21,14 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 
 | 판단 축 | 도입을 뒷받침하는 신호 | 아직 이른 신호 |
 | --- | --- | --- |
-| **조직 규모** | 개발팀 다수(대략 5팀·50명+), 서비스 수 증가로 인프라 요청이 병목 | 소수 팀이 직접 인프라를 다뤄도 충분 |
+| **조직 규모** | 여러 팀의 인프라 요청을 기존 운영 방식으로 처리하기 어려움 | 소수 팀이 직접 인프라를 다뤄도 충분 |
 | **반복 업무** | 환경 프로비저닝·배포 요청이 반복되고 티켓 대기가 길어짐 | 요청 빈도가 낮고 표준화 이득이 작음 |
 | **셀프서비스 수요** | 개발자가 인프라 세부를 몰라도 배포하길 원함, Golden Path 필요 | 팀별 요구가 제각각이라 표준 경로 합의가 어려움 |
 | **운영 인력** | 플랫폼을 제품처럼 지속 운영·개선할 전담 인원 확보 가능 | 플랫폼을 만들 사람은 있으나 유지할 사람이 없음(도입 후 방치 위험) |
 
 **구축 vs 구매:**
 
-- **구매/조립(권장 출발점)** — Backstage(포털) + Crossplane/Terraform(프로비저닝) + Argo CD(배포) 등 성숙한 OSS·매니지드 조합. 대부분의 조직은 자체 프레임워크를 처음부터 만들 필요가 없습니다.
+- **구매/조립(권장 출발점)** — Backstage(포털), Crossplane/Terraform(프로비저닝), Argo CD(배포)처럼 이미 제공되는 도구를 조합해 필요한 기능부터 구성하세요.
 - **자체 구축** — 규제·보안·규모 요건이 기성 도구로 충족되지 않을 때만. 플랫폼 자체의 유지보수 비용을 감당할 수 있어야 합니다.
 
 **중앙화 범위:** 전사 단일 플랫폼을 강제하기보다, **공통 기반(인증·정책·관측·비용 태깅)은 중앙화하고 팀별 자율성이 필요한 영역(언어·프레임워크 선택)은 위임**하는 절충이 현실적입니다. 초기에는 가장 반복적인 1–2개 Golden Path부터 좁게 시작해 점진 확장하는 것이 실패 위험이 낮습니다.
@@ -38,42 +38,42 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 | 컴포넌트 | 역할 | 주요 도구 |
 | --- | --- | --- |
 | **개발자 포털** | 서비스 카탈로그, 소유자 추적, 온보딩 | Backstage (CNCF Incubating), Port, Cortex |
-| **인프라 셀프서비스** | PR로 환경 요청 → 자동 프로비저닝 | Crossplane, Terraform + Atlantis, Pulumi Operator |
+| **인프라 셀프서비스** | 환경 요청 → 자동 프로비저닝 | Crossplane v2, Terraform + Atlantis, Pulumi Kubernetes Operator |
 | **Golden Path** | 권장 아키텍처 템플릿으로 빠른 시작 | Backstage Software Templates, Cookiecutter |
-| **CI/CD 파이프라인 (공통)** | 표준화된 빌드/배포 파이프라인 템플릿 | Argo CD, Flux, Tekton, GitHub Actions reusable workflows |
+| **CI/CD 파이프라인 (공통)** | 빌드·검증 워크플로와 배포 표준화 | CI: Tekton, GitHub Actions reusable workflows / CD: Argo CD, Flux |
 | **시크릿 관리** | 벤더 시크릿을 K8s/앱에 주입 | External Secrets Operator, HashiCorp Vault |
 | **관측가능성 스택** | 메트릭, 로그, 트레이스 통합 수집 | OpenTelemetry, Prometheus, Grafana, Loki |
-| **정책 엔진 (가드레일)** | 보안/비용/규정 준수 자동 강제 | OPA/Gatekeeper, Kyverno, Checkov, tfsec |
-| **비용 가시성** | 팀/서비스별 비용 할당, 알림 | OpenCost, Kubecost, Infracost |
+| **정책 엔진 (가드레일)** | 검증 단계의 IaC 검사와 배포 단계의 정책 적용 | OPA/Gatekeeper, Kyverno, Checkov, Trivy |
+| **비용 가시성** | 팀·서비스별 비용 배분과 배포 전 비용 추정 | OpenCost, Kubecost(비용 배분), Infracost(비용 추정) |
 | **환경 관리** | 임시 환경(Preview Env) 생성/삭제 | Argo CD ApplicationSet, vCluster |
-| **내부 모듈 레지스트리** | 검증된 Terraform 모듈, Helm 차트 | Terraform Registry (private), Harbor |
+| **내부 모듈 레지스트리** | 검증된 Terraform 모듈, Helm 차트 | HCP Terraform private registry(모듈), Harbor(OCI Helm 차트) |
 
-### 오픈소스 생태계 맵
+### 도구 생태계 맵
 
 **포털 & 카탈로그:**
-- Backstage (Spotify, CNCF Incubating) — 가장 넓은 생태계, 플러그인 풍부
-- Port — SaaS, 코드 불필요
-- Cortex — SaaS, 스코어카드 강점
+- Backstage (CNCF Incubating) — 플러그인 기반 포털
+- Port — SaaS 개발자 포털
+- Cortex — SaaS 개발자 포털, 스코어카드 제공
 
 **GitOps & 배포:**
-- Argo CD — K8s 배포 표준, 멀티 클러스터
-- Flux — 경량, CNCF Graduated
+- Argo CD — Kubernetes용 GitOps 배포, 멀티 클러스터
+- Flux — Kubernetes용 GitOps (CNCF Graduated)
 - Tekton — K8s 네이티브 CI/CD 파이프라인
 
 **인프라 추상화:**
-- Crossplane — K8s CRD로 클라우드 리소스 관리, 멀티클라우드
+- Crossplane v2 — Kubernetes API로 클라우드 리소스와 애플리케이션을 구성
 - Terraform + Atlantis — PR 기반 plan/apply 자동화
 
 **정책 & 거버넌스:**
 - OPA/Gatekeeper — K8s Admission Control
-- Kyverno — YAML 기반 정책 (OPA보다 진입장벽 낮음)
+- Kyverno — YAML로 선언하는 정책 리소스
 
 **관측가능성:**
 - OpenTelemetry — 벤더 중립 계측 표준 (CNCF Graduated)
-- Prometheus + Grafana — 메트릭 수집/시각화 사실상 표준
+- Prometheus + Grafana — 메트릭 수집 및 시각화
 
 **시크릿:**
-- HashiCorp Vault — 가장 성숙, 멀티클라우드
+- HashiCorp Vault — 멀티클라우드 시크릿 관리
 - External Secrets Operator — K8s에서 벤더 시크릿 매니저 연동
 
 ## 멀티클라우드 표준화
@@ -82,7 +82,7 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 
 | 추상화 계층 | 방법 | 도구 |
 | --- | --- | --- |
-| **인프라 프로비저닝** | 벤더 중립 IaC | [Crossplane](https://www.crossplane.io/) (K8s 네이티브), Terraform 모듈 |
+| **인프라 프로비저닝** | 공통 인터페이스로 클라우드별 구현 캡슐화 | [Crossplane](https://www.crossplane.io/) (K8s 네이티브), Terraform 모듈 |
 | **배포** | 통합 GitOps | Argo CD (멀티 클러스터) |
 | **시크릿** | 통합 시크릿 관리 | External Secrets Operator |
 | **관측** | 통합 메트릭/로그 | OpenTelemetry + Grafana |
@@ -113,7 +113,7 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 ### 표준 및 커뮤니티
 
 - [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
-- [Backstage 문서](https://backstage.io/docs/)
-- [Crossplane 문서](https://docs.crossplane.io/)
+- [Backstage 문서](https://backstage.io/docs/landing-page/doc-landing-page/)
+- [Crossplane 문서](https://docs.crossplane.io/latest/)
 - [Humanitec Platform Orchestrator](https://humanitec.com/)
 - [Team Topologies — Platform Teams](https://teamtopologies.com/)

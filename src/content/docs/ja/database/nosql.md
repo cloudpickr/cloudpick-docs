@@ -34,7 +34,7 @@ description: "キー・バリュー、ドキュメント、ワイドカラム、
 
 | DB | 種類 | 代表的な使用事例 | なぜRDBではなくこれか |
 | --- | --- | --- | --- |
-| DynamoDB | キー・バリュー/ドキュメント | セッション、ショッピングカート、ゲーム状態、IoT | 無限スケール、1桁ミリ秒保証、柔軟なスキーマ |
+| DynamoDB | キー・バリュー/ドキュメント | セッション、ショッピングカート、ゲーム状態、IoT | 大規模スケール、1桁ミリ秒性能、柔軟なスキーマ |
 | MongoDB (Atlas/DocumentDB/Cosmos DB) | ドキュメント | カタログ、CMS、ユーザープロファイル | スキーマレス、ネストされたドキュメント、迅速な開発 |
 | Cassandra / Bigtable | ワイドカラム | 時系列、ログ、レコメンデーション | 大規模書き込み、リージョン分散 |
 | Neptune / Cosmos DB Gremlin | グラフ | ソーシャル、不正検知、ナレッジグラフ | 関係探索がJOINより高速 |
@@ -44,8 +44,8 @@ description: "キー・バリュー、ドキュメント、ワイドカラム、
 | ベンダー | サービス | 備考 |
 | --- | --- | --- |
 | AWS | DocumentDB | MongoDB互換API、完全なMongoDBではない |
-| Azure | Cosmos DB for MongoDB | MongoDB API互換モード |
-| MongoDB Atlas | Atlas (AWS/Azure/Google Cloud) | マルチクラウド管理型。互換性が完璧。ベンダー中立の選択肢 |
+| Azure | Azure DocumentDB / Cosmos DB for MongoDB | MongoDB互換マネージド(DocumentDB)およびCosmos DB互換API |
+| MongoDB Atlas | Atlas (AWS/Azure/Google Cloud) | マルチクラウド管理型。MongoDB公式サービス。ベンダー中立の選択肢 |
 
 ## 製品比較
 
@@ -53,11 +53,11 @@ description: "キー・バリュー、ドキュメント、ワイドカラム、
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | DynamoDB | 完全サーバーレス。ミリ秒レイテンシ。容量自動拡張 |
+| AWS | DynamoDB | サーバーレス(オンデマンド)およびプロビジョニング対応。ミリ秒レイテンシ |
 | Azure | Cosmos DB | マルチモデル(ドキュメント、キー・バリュー、グラフ、ワイドカラム)。グローバル分散 |
-| Google Cloud | Firestore | ドキュメントDB。モバイル/Webアプリに最適化。リアルタイム同期 |
+| Google Cloud | Firestore | ドキュメントDB。リアルタイム同期。EnterpriseエディションはMongoDB互換API対応 |
 | Google Cloud | Bigtable | ワイドカラム。大規模分析/時系列 |
-| OCI | OCI NoSQL Database | キー・バリュー + ドキュメント + ワイドカラム。サーバーレス容量管理 |
+| OCI | OCI NoSQL Database | キー・バリュー + ドキュメント(JSON) + テーブル。オンデマンド/プロビジョニング容量管理 |
 
 ### 検索/ログ分析エンジン
 
@@ -67,8 +67,8 @@ description: "キー・バリュー、ドキュメント、ワイドカラム、
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | Neptune | |
-| Azure | Cosmos DB (Gremlin API) | |
+| AWS | Neptune | Gremlin・openCypher・SPARQL対応、Neptune Analytics提供 |
+| Azure | Cosmos DB (Gremlin API) | Apache TinkerPop Gremlin互換プロパティグラフ |
 
 :::note
 インメモリキャッシュ(Redis/Valkey)の詳細比較は[キャッシュとインメモリ](../../database/cache/)を参考にしてください。
@@ -76,13 +76,13 @@ description: "キー・バリュー、ドキュメント、ワイドカラム、
 
 ## 主な違い
 
-**AWS DynamoDB** — 完全サーバーレスで容量管理が不要です。1桁ミリ秒のレイテンシを提供し、DAX(インメモリキャッシュ)を追加すればマイクロ秒レベルの応答も可能です。
+**AWS DynamoDB** — サーバーレスのオンデマンドモードでは容量管理が不要で、プロビジョニングモードも選択できます。1桁ミリ秒の性能を提供し、DAX(インメモリキャッシュ)を追加すれば結果整合性読み取りでマイクロ秒レベルの応答も可能です。
 
 **Azure Cosmos DB** — 1つのサービスでドキュメント、キー・バリュー、グラフ、ワイドカラムをすべてサポートします。グローバル分散(マルチリージョン書き込み)が標準機能として組み込まれています。
 
 **Google Cloud Firestore** — モバイル/Webクライアントから直接アクセスできるリアルタイム同期が強みです。Bigtableは大規模分析ワークロードに特化しています。
 
-**OCI NoSQL Database** — キー・バリュー、ドキュメント、ワイドカラムを1つのサービスでサポートし、サーバーレス容量管理と予測可能な低レイテンシ性能を提供します。
+**OCI NoSQL Database** — キー・バリュー、JSONドキュメント、テーブルモデルを1つのサービスでサポートし、オンデマンド・プロビジョニング容量管理と予測可能な低レイテンシ性能を提供します。
 
 :::note
 グローバル分散DB(DynamoDB Global Tables、Cosmos DB、Spannerなど)の一貫性トレードオフと選択基準は[マネージドRDB — グローバル分散DB](../../database/managed-rdb/#グローバル分散db)を参考にしてください。
@@ -105,7 +105,7 @@ flowchart TD
 | --- | --- |
 | 完全サーバーレスなキー・バリュー/ドキュメントDB + ミリ秒レイテンシ | AWS DynamoDB |
 | 1つのDBでドキュメント、キー・バリュー、グラフをすべて処理 | Azure Cosmos DB |
-| グローバルなマルチリージョン書き込み | Azure Cosmos DB |
+| グローバルなマルチリージョン書き込み | Azure Cosmos DB, AWS DynamoDB Global Tables |
 | モバイル/Webアプリのリアルタイム同期 | Google Cloud Firestore |
 | 大規模な時系列/IoTデータの書き込み | Google Cloud Bigtable |
 | 全文検索 + ログ分析 | AWS OpenSearch / OCI Search |
@@ -153,12 +153,13 @@ NoSQLはRDBと異なり、**クエリパターンを先に決めてからキー�
 
 ### AWS
 
-- [Amazon DynamoDB 文書](https://docs.aws.amazon.com/ko_kr/dynamodb/)
-- [Amazon Neptune 文書](https://docs.aws.amazon.com/ko_kr/neptune/)
+- [Amazon DynamoDB 文書](https://docs.aws.amazon.com/dynamodb/)
+- [Amazon Neptune 文書](https://docs.aws.amazon.com/neptune/)
 
 ### Azure
 
-- [Azure Cosmos DB 文書](https://learn.microsoft.com/ko-kr/azure/cosmos-db/)
+- [Azure Cosmos DB 文書](https://learn.microsoft.com/azure/cosmos-db/)
+- [Azure DocumentDB 文書](https://learn.microsoft.com/azure/documentdb/overview)
 
 ### Google Cloud
 

@@ -49,9 +49,9 @@ A vendor-neutral glossary of terms commonly used across the cloud documentation.
 | JIT Access | Just-In-Time Access. An access model of request→approval→time-limited grant, instead of standing permissions. |
 | Zero Trust | A security model based on "never trust, always verify." Access is controlled based on identity and context rather than network perimeter. |
 | Network Segregation | Separating business networks from the internet to block external threats from reaching internal systems. Implemented through physical separation and logical separation (such as VPC isolation). |
-| N2SF | Korea's National Network Security Framework. A framework that shifts from uniform network segregation toward tiered security based on classification levels — C (Confidential), S (Sensitive), O (Open). Version 1.0 was published by Korea's NCSC in 2025. |
+| N2SF | Korea's National Network Security Framework. A framework that shifts from uniform network segregation toward tiered security based on classification levels — C (Classified), S (Sensitive), O (Open). Version 1.0 was published by Korea's NCSC in 2025. |
 | CSAP | Korea's Cloud Security Assurance Program. A certification that CSPs must obtain to provide cloud services to Korean public sector agencies. Operated under a three-tier system: High, Medium, Low. |
-| SCP | Service Control Policy. A preventive guardrail in AWS Organizations that restricts which APIs are allowed or denied per account. Azure Policy and Google Cloud Organization Policy serve a similar role. |
+| SCP | Service Control Policy. A preventive guardrail in AWS Organizations that limits the maximum available permissions at the organization root, OU, or account level. Azure Policy and Google Cloud Organization Policy serve a similar role. |
 | Guardrail | A preventive control that automatically enforces organizational policy to block risky configurations or actions before they happen. |
 | Microsegmentation | A technique that finely partitions the network to restrict communication between workloads to least privilege. A core implementation mechanism of Zero Trust. |
 | Workload Identity | An identity granted to applications/services rather than people. It allows access to cloud resources without long-term credentials. |

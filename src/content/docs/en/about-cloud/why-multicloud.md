@@ -29,8 +29,8 @@ In practice, these three often overlap. If you operate "on-premises + AWS + Goog
 
 Multicloud is already a mainstream strategy.
 
-- According to the CNCF Annual Survey 2024, about 60% of enterprises use 2 or more clouds.
-- The Flexera 2024 State of the Cloud Report finds that 89% of enterprises have adopted a multicloud strategy.
+- According to the Flexera 2024 State of the Cloud Report, 89% of respondents use multicloud.
+- In the Flexera 2026 State of the Cloud Report, 73% of organizations operate hybrid clouds and multicloud adoption rose by 2 percentage points year over year, though only 14% operate exclusively in a public multicloud environment without a private cloud.
 
 ## Motivations for adoption
 
@@ -46,10 +46,10 @@ Depending on national regulations, certain data may need to be stored in a speci
 
 A strategy of combining each vendor's strengths.
 
-- **AI/ML**: Train with Google Cloud Vertex AI + BigQuery, serve with Amazon SageMaker AI
+- **AI/ML**: Train with Google Cloud Gemini platform (formerly Vertex AI) + BigQuery, serve with Amazon SageMaker AI
 - **Data analytics**: Google Cloud BigQuery (analytics) + AWS S3 (storage)
-- **Enterprise**: Azure Entra ID (identity integration) + AWS (infrastructure)
-- **Database-centric**: OCI Autonomous Database + AWS (application servers)
+- **Enterprise**: Microsoft Entra ID (identity integration) + AWS (infrastructure)
+- **Database-centric**: OCI Autonomous AI Database + AWS (application servers)
 
 ### M&A and organizational integration
 
@@ -144,7 +144,7 @@ If you're considering adopting multicloud, answer the questions below.
 
 ### AWS
 
-- [AWS — Prescriptive Guidance: Strategy for multicloud](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud/welcome.html)
+- [AWS — Multicloud Solutions](https://aws.amazon.com/multicloud/)
 
 ### Azure
 
@@ -152,7 +152,7 @@ If you're considering adopting multicloud, answer the questions below.
 
 ### Google Cloud
 
-- [Google Cloud — Hybrid and Multi-cloud Reference Architectures](https://cloud.google.com/architecture/network-hybrid-multicloud)
+- [Google Cloud — Hybrid and Multi-cloud Reference Architectures](https://docs.cloud.google.com/architecture/network-hybrid-multicloud)
 
 ### OCI
 
@@ -160,10 +160,11 @@ If you're considering adopting multicloud, answer the questions below.
 
 ### Standards and community
 
-- [ISO/IEC 22123-1 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — Official multicloud definition
-- [ISO/IEC 22123-3 — Multi-cloud reference architecture](https://www.iso.org/standard/90339.html) — Multicloud reference architecture standard
+- [ISO/IEC 22123-1 — Cloud computing: Vocabulary](https://www.iso.org/standard/82758.html) — Official multicloud definition
+- [ISO/IEC 22123-3 — Cloud computing: Reference architecture](https://www.iso.org/standard/82759.html) — Cloud computing reference architecture standard
 - [NIST SP 500-292 — Cloud Computing Reference Architecture](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) — Cloud reference architecture
-- [NIST Multi-Cloud Security Public Working Group](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) — Multicloud security reference
+- [NIST Multi-Cloud Security Public Working Group](https://csrc.nist.gov/projects/mcspwg) — Multicloud security reference
 - [CNCF Annual Survey 2024](https://www.cncf.io/reports/cncf-annual-survey-2024/) — Cloud-native adoption status, multicloud statistics
-- [FinOps Foundation — FOCUS Specification](https://finops.org/framework) — Multicloud cost data standardization
+- [Flexera — 2026 State of the Cloud Report](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) — Hybrid and multicloud adoption status
+- [FinOps Foundation — FOCUS Specification](https://focus.finops.org/) — Multicloud cost data standardization
 - [Cloud Security Alliance — Security Guidance](https://cloudsecurityalliance.org/research/guidance) — Multicloud security guidance

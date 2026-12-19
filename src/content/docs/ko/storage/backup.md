@@ -7,50 +7,50 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ## 개요
 
-온프레미스에서는 백업 소프트웨어를 설치하고, 테이프 라이브러리나 별도 스토리지에 백업을 수행합니다. 백업 대상(VM, DB, 파일)마다 도구가 다르고, 보존 정책 관리도 수동입니다.
+온프레미스에서는 백업 소프트웨어와 테이프 라이브러리 또는 별도 스토리지로 백업과 보존 정책을 운영할 수 있습니다.
 
-클라우드에서는 **통합 백업 서비스**를 통해 여러 서비스(VM, 블록 스토리지, 파일, 데이터베이스 등)의 백업을 하나의 정책으로 관리할 수 있습니다. 스케줄, 보존 기간, 크로스 리전 복제를 중앙에서 설정하고, 복구도 콘솔에서 수행합니다.
+클라우드의 **통합 백업 서비스** 는 지원되는 VM, 블록 스토리지, 파일, 데이터베이스의 스케줄과 보존 기간을 중앙에서 관리합니다. 복구 위치와 리전 간 백업 복사 지원 여부는 워크로드마다 다릅니다.
 
 ## 제품 비교
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3 등 통합. 크로스 리전/크로스 계정 백업 지원. 온프레미스·자체 관리 워크로드(Cohesity 기반, 사용량 기반 과금) |
-| Azure | Azure Backup | VM, Disks, Files, SQL, Blob 등 통합. Recovery Services Vault로 관리 |
-| Google Cloud | Backup and DR Service | Compute Engine, GKE, Cloud SQL 등 통합 |
-| OCI | OCI Backup | Block Volume, Boot Volume, DB 시스템 백업. 정책 기반 자동 백업 |
+| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3 등. 리소스별 리전 간·계정 간 백업 복사. Cohesity 기술 기반 하이브리드 백업 |
+| Azure | Azure Backup | Recovery Services vault(VM, Files, VM의 SQL Server), Backup vault(Disks, Blob, AKS 등) |
+| Google Cloud | Backup and DR Service | Compute Engine, Cloud SQL, AlloyDB, Filestore 등. GKE는 별도 서비스인 Backup for GKE 사용 |
+| OCI | Block Volume 백업 / Autonomous Recovery Service | 볼륨은 Block Volume에서 정책 기반으로 보호. Oracle DB는 Recovery Service로 보호 |
 
 ### 개별 서비스 백업
 
-통합 서비스 외에도 각 스토리지/DB 서비스 자체에 백업 기능이 내장되어 있습니다.
+통합 서비스 외에도 개별 서비스의 스냅샷, 이미지, 자동 백업 등을 활용할 수 있습니다. 객체 버전 관리와 복제는 백업 설계에 활용할 수 있는 별도 기능입니다.
 
 | 대상 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **블록 디스크** | EBS 스냅샷 | Managed Disk 스냅샷 | Persistent Disk 스냅샷 | Block Volume 백업 |
-| **VM 전체** | AMI | VM Image / Restore Point | Machine Image | Custom Image |
-| **관리형 DB** | RDS 자동 백업 + 스냅샷 | Azure SQL 자동 백업 | Cloud SQL 자동 백업 | DB System 자동 백업 |
-| **객체 스토리지** | S3 버전 관리 + Replication | Blob 버전 관리 + Replication | Object Versioning | Object Storage 버전 관리 + Replication |
+| **VM 복구** | AMI | VM Restore Point | Machine Image | 부트 볼륨 백업, 데이터 볼륨은 별도 보호 |
+| **관리형 DB** | RDS 자동 백업 + 스냅샷 | Azure SQL Database 자동 백업 | Cloud SQL 자동 백업 | Base Database Service 자동 백업 |
+| **객체 스토리지** | S3 버전 관리 + Replication | Blob 버전 관리 + Replication | Object Versioning | 원본 버전 관리, 복제는 이전 버전 미포함 |
 
 ## 핵심 차이점
 
-**AWS Backup** — 가장 많은 AWS 서비스를 지원하며, 크로스 계정 백업으로 보안 계정에 백업을 격리할 수 있습니다. Backup Vault Lock으로 백업 삭제를 방지하는 WORM(Write Once Read Many) 기능도 제공합니다. Cohesity 데이터 보호 기술을 사용해 온프레미스 리소스와 자체 관리 워크로드도 중앙에서 보호할 수 있으며, 과금은 사용량 기반입니다.
+**AWS Backup** — 지원되는 리소스의 복구 지점을 별도 계정에 복사할 수 있습니다. Backup Vault Lock의 Compliance 모드는 유예 기간이 지나 잠기면 보존 기간 중 삭제를 방지합니다. Cohesity 기반 어플라이언스로 지원되는 온프레미스·자체 관리 리소스를 보호할 수 있으며, Vault Lock은 클라우드 자격 증명 모음에 복사한 복구 지점에 적용됩니다.
 
-**Azure Backup** — Recovery Services Vault 하나로 VM, 디스크, 파일, SQL을 통합 관리합니다. Azure Site Recovery와 연동하면 백업과 DR을 하나의 체계로 운영할 수 있습니다. Azure VM은 같은 테넌트와 리전의 다른 구독에 있는 Recovery Services Vault에도 백업할 수 있습니다(GA). Confidential VM은 이 구독 간 백업에서 제외됩니다. [지원 범위](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 기존 백업 데이터는 자격 증명 모음 간에 이동할 수 없습니다. [Azure Backup 지원 매트릭스](https://learn.microsoft.com/azure/backup/backup-support-matrix)
+**Azure Backup** — 워크로드에 따라 Recovery Services vault 또는 Backup vault를 사용합니다. Azure Site Recovery는 별도로 복제와 장애 조치를 담당합니다. Azure VM은 같은 테넌트와 리전의 다른 구독에 있는 Recovery Services vault에도 백업할 수 있습니다(GA). Confidential VM은 이 구독 간 백업에서 제외됩니다. [지원 범위](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 기존 백업 데이터는 자격 증명 모음 간에 이동할 수 없습니다. [Azure Backup 지원 매트릭스](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 
-**Google Cloud Backup and DR** — 관리 콘솔에서 백업 계획을 정의하고, 복구 시 원본 또는 다른 위치로 복원할 수 있습니다.
+**Google Cloud Backup and DR** — 지원되는 워크로드는 백업 계획으로 관리합니다. 중앙 관리 프로젝트의 백업 계획을 여러 서비스 프로젝트의 리소스에 적용할 수 있습니다.
 
-**OCI Backup** — Block Volume, Boot Volume, DB 시스템의 정책 기반 자동 백업을 지원하며, 크로스 리전 복제로 DR을 구성할 수 있습니다.
+**OCI** — Block Volume에서 블록·부트 볼륨을 정책 기반으로 백업하고 백업을 다른 리전으로 복사할 수 있습니다. Base Database Service는 관리형 자동 백업의 대상으로 Autonomous Recovery Service를 사용할 수 있습니다.
 
 ## 백업 주기와 비용
 
-백업은 주기가 짧을수록 데이터 손실이 적지만 저장 비용이 증가합니다. 워크로드별로 적절한 주기를 선택해야 합니다.
+백업 간격은 목표 복구 시점과 데이터 변경량을 고려해 정합니다. 저장 용량, 전송량, 복원 요청 등 비용 요인도 확인합니다.
 
-| 전략 | 주기 | 비용 | 적합한 워크로드 |
+| 전략 | 주기 | 주요 비용 요인 | 적합한 워크로드 예시 |
 | --- | --- | --- | --- |
-| 일 1회 스냅샷 | 24시간 | 낮음 | 개발/테스트 환경 |
-| 시간별 스냅샷 | 1시간 | 중간 | 일반 업무 시스템 |
-| 실시간 복제 (동기) | 연속 | 높음 | 금융, 결제 등 미션 크리티컬 |
-| 아카이브 백업 | 주/월 단위 | 매우 낮음 | 규정 준수용 장기 보관 |
+| 일 1회 스냅샷 | 24시간 | 저장량·보존 기간 | 개발/테스트 환경 |
+| 시간별 스냅샷 | 1시간 | 변경 블록 저장량·보존 기간 | 일반 업무 시스템 |
+| 동기 복제 (백업 보완) | 연속 | 복제 대상 인프라·전송량 | 낮은 RPO가 필요한 시스템 |
+| 아카이브 백업 | 보존 정책에 따라 결정 | 장기 저장·복원 비용 | 장기 보관 데이터 |
 
 :::note
 백업 주기는 목표 복구 시점(RPO)으로부터 도출됩니다. RPO/RTO와 비즈니스 얼라인먼트에 대해서는 [재해복구](../../governance/dr/)에서 자세히 다룹니다.
@@ -65,36 +65,36 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 | **Full Backup** | 전체 데이터를 매번 복사 | 단일 백업으로 완전 복원 가능 | 저장 공간과 시간 많이 소요 |
 | **Incremental Backup** | 마지막 백업 이후 변경분만 저장 | 저장 공간/시간 절약 | 복원 시 Full + 모든 Incremental 필요 |
 | **Differential Backup** | 마지막 Full 이후 변경분 저장 | 복원 시 Full + 최근 Differential 1개만 필요 | Incremental보다 공간 더 사용 |
-| **Snapshot** | 특정 시점의 디스크 상태를 증분으로 저장 | 빠른 생성/복원, 블록 레벨 증분 | 일부 벤더는 같은 리전에만 저장 |
+| **Snapshot** | 특정 시점의 디스크 상태 기록 | 블록 단위 증분 저장 가능 | 저장 위치와 복원 옵션은 서비스별로 다름 |
 
-클라우드에서는 대부분 **스냅샷 기반 증분 백업**을 사용합니다. 첫 백업은 전체 복사지만, 이후에는 변경된 블록만 저장하여 효율적입니다.
+예를 들어 EBS 스냅샷은 첫 스냅샷에 볼륨에 기록된 블록을 저장하고, 이후에는 변경된 블록을 증분 저장합니다. EBS는 각 스냅샷에서 해당 시점의 볼륨을 복원하는 데 필요한 블록을 관리합니다.
 
 :::note
-**스냅샷 ≠ 백업.** 스냅샷이 같은 계정/리전에만 있으면 계정 해킹이나 리전 장애 시 복구가 불가능합니다. 3-2-1 원칙을 적용하여 최소 1개는 별도 계정이나 다른 리전에 보관하세요.
+스냅샷을 같은 계정과 리전에만 두면 계정 침해나 리전 장애 때 복구에 필요한 사본에 접근하지 못할 수 있습니다. 관리 권한 분리와 다른 리전의 사본은 각각 다른 위험을 줄입니다.
 :::
 
 ## 3-2-1 백업 규칙
 
-업계 표준 백업 원칙입니다.
+복구 사본의 저장 매체와 위치를 분산하는 백업 원칙입니다.
 
 - **3** 복사본: 원본 + 2개의 백업
 - **2** 종류의 미디어: 서로 다른 저장 매체 또는 서비스
-- **1**개는 오프사이트: 다른 리전 또는 다른 계정/구독에 보관
+- **1**개는 오프사이트: 운영 환경과 지리적으로 분리된 위치에 보관 (예: 다른 리전)
 
-클라우드에서 3-2-1을 구현하는 예:
-- 원본: 프로덕션 계정의 EBS 볼륨
+클라우드 워크로드에 3-2-1을 적용하는 예:
+- 원본: 프로덕션 계정의 EBS 볼륨에 저장한 데이터베이스
 - 복사본 1: 같은 리전의 EBS 스냅샷
-- 복사본 2: 다른 리전 또는 격리된 백업 계정의 스냅샷 (크로스 리전/크로스 계정 복제)
+- 복사본 2: 데이터베이스 내보내기 파일을 오프라인 테이프에 기록하여 별도 시설에 보관
 
 ## 랜섬웨어 대비
 
-백업 자체가 랜섬웨어 공격 대상이 될 수 있습니다. 불변(immutable) 백업이 필수입니다.
+백업도 랜섬웨어의 공격 대상이 될 수 있으므로 불변 사본과 관리 권한 분리를 고려합니다.
 
 | 기능 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **불변 백업** | Backup Vault Lock (WORM) | Recovery Services Vault Immutability | Backup Vault Immutability | Immutable Backup |
-| **MFA 삭제 보호** | Backup Vault Lock | Soft Delete + MFA | Bucket Lock | Resource Lock |
-| **크로스 계정 격리** | Backup Account 분리 + Vault 복제 | Cross-tenant Backup | Cross-Project Backup | Cross-Tenancy Backup |
+| **불변 백업** | AWS Backup Vault Lock(Compliance), Logically air-gapped vault | 잠긴 Immutable vault | 최소 보존 기간을 강제하는 Backup vault | Block Volume Retention Lock(Compliance) |
+| **중요 작업 보호** | Logically air-gapped vault의 복원 접근에 다자간 승인 | Resource Guard를 통한 다중 사용자 권한 부여 | 프로젝트 삭제 방지용 lien 해제에 PAM 다자간 승인 | Block Volume 삭제 방지(Governance) |
+| **격리·복구 경계** | 별도 백업 계정으로 복사 | VM 구독 간 백업(동일 테넌트), 테넌트 간 복원(Preview, 자격 증명 모음에 저장된 복구 지점만) | 중앙 백업 프로젝트에서 서비스 프로젝트 보호 | Oracle이 관리하는 별도 테넌시의 Autonomous Recovery Service |
 
 ## DR과의 관계
 
@@ -104,8 +104,8 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 | 한계 | 설명 |
 | --- | --- |
-| **RPO 갭** | 스냅샷은 주기적(매시간/매일). 마지막 스냅샷 이후 변경분은 유실 |
-| **RTO 지연** | 스냅샷에서 볼륨 복원 → 인스턴스 연결 → 서비스 기동까지 수십 분–수 시간 |
+| **RPO 갭** | 스냅샷 이후 변경분은 해당 스냅샷으로 복구할 수 없음 |
+| **RTO 지연** | 볼륨 복원, 인스턴스 연결, 서비스 기동에 걸리는 시간을 모두 포함해야 함 |
 | **인프라 미포함** | 스냅샷은 디스크 데이터만. 네트워크, LB, DNS, IAM 등 인프라 전체를 복구해야 서비스가 뜸 |
 | **의존성 정합성** | DB + 앱 + 캐시를 각각 다른 시점에 스냅샷하면 데이터 불일치 발생 가능 |
 | **테스트 부재** | 스냅샷이 있어도 복구 절차를 테스트하지 않으면 실제 장애 시 실패할 수 있음 |
@@ -114,12 +114,12 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 | 구분 | 백업 (스냅샷) | DR (재해복구) |
 | --- | --- | --- |
-| 목적 | 데이터 손실 방지 | 서비스 연속성 보장 |
+| 목적 | 시점 사본에서 데이터 복구 | 장애 후 서비스 복구 및 연속성 확보 |
 | 복구 대상 | 개별 파일/볼륨/DB | 서비스 전체 (인프라 + 데이터 + 설정) |
-| RPO | 시간–일 단위 | 초–분 단위 (실시간 복제) |
-| RTO | 수십 분–수 시간 | 초–분 (자동 페일오버) |
-| 방식 | 스냅샷 + 크로스 리전 복사 | Pilot Light / Warm Standby / Active-Active |
-| 비용 | 저렴 (스토리지 비용만) | 대기 인프라 비용 발생 |
+| RPO | 복구에 사용할 수 있는 최신 스냅샷 시점에 좌우 | 백업 주기 또는 복제 지연 등 전략에 좌우 |
+| RTO | 데이터 복원 시간에 좌우 | 인프라 기동·장애 조치·검증 시간 등을 포함 |
+| 방식 | 스냅샷 + 필요 시 리전 간 복사 | 백업·복원 / Pilot Light / Warm Standby / Active-Active |
+| 비용 | 백업 관리·저장·복원 비용 | 전략에 따라 복제·대기 인프라 등의 비용 추가 |
 
 :::note
 실제 DR 전략과 구현 방법은 [재해복구](../../governance/dr/)를 참고하세요.
@@ -132,13 +132,13 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ## 자주 하는 실수
 
-- **스냅샷을 같은 계정/리전에만 보관** — 계정 해킹이나 리전 장애 시 백업까지 함께 유실됨. 3-2-1 규칙에 따라 별도 계정/리전에 복제 필요
+- **스냅샷을 같은 계정과 리전에만 보관** — 계정 침해와 리전 장애에 대비해 별도 권한으로 관리하는 오프사이트 사본을 마련하세요.
 - **백업을 만들어 놓고 복구 테스트를 하지 않음** — 실제 장애 시 복구 절차가 동작하지 않거나 데이터가 손상된 것을 뒤늦게 발견
-- **불변(Immutable) 백업을 설정하지 않음** — 랜섬웨어가 백업까지 암호화/삭제하여 복구가 불가능해짐
+- **불변 백업을 설정하지 않음** — 랜섬웨어가 백업을 삭제하거나 암호화할 수 있으므로 보존 기간에 맞는 불변 사본을 구성하세요.
 
 ## 체크리스트
 
-- [ ] 3-2-1 규칙에 따라 최소 1개의 백업을 별도 계정 또는 다른 리전에 보관하는가
+- [ ] 3-2-1 원칙에 따라 다른 리전 등 오프사이트에 백업 사본을 보관하는가
 - [ ] 분기 1회 이상 실제 복구 테스트를 수행하고 결과를 문서화하는가
 - [ ] Backup Vault Lock / Immutability 설정으로 백업 삭제를 방지하는가
 
@@ -156,8 +156,8 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ### Google Cloud
 
-- [Backup and DR Service 문서](https://cloud.google.com/backup-disaster-recovery/docs)
-- [Persistent Disk 스냅샷](https://cloud.google.com/compute/docs/disks/create-snapshots)
+- [Backup and DR Service 문서](https://docs.cloud.google.com/backup-disaster-recovery/docs)
+- [Persistent Disk 스냅샷](https://docs.cloud.google.com/compute/docs/disks/create-snapshots)
 
 ### OCI
 

@@ -70,8 +70,8 @@ OLTP(トランザクション)とOLAP(分析)を同じDBで処理すると、互
 
 | 機能 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **マルチAZ同期** | RDS Multi-AZ, Auroraストレージレプリケーション | Zone-redundant HA | Cloud SQL HA | ADB自動HA |
-| **読み取りレプリカ** | Aurora Read Replica | Read Replica | Cloud SQL Read Replica | ADB Read-only Replica |
+| **マルチAZ同期** | RDS Multi-AZ, Auroraストレージレプリケーション | Zone-redundant HA | Cloud SQL HA | ADB自動HA (Autonomous Data Guardローカルスタンバイ) |
+| **読み取りレプリカ** | RDS / Aurora Read Replica | Read Replica | Cloud SQL Read Replica | ADB Refreshable Clone (読み取り専用) |
 | **クロスリージョン** | Aurora Global Database | Geo-replication | Cross-Region Replica | Autonomous Data Guard |
 
 ## バックアップとPITR
@@ -79,9 +79,9 @@ OLTP(トランザクション)とOLAP(分析)を同じDBで処理すると、互
 | ベンダー | バックアップ保持期間 | PITR |
 | --- | --- | --- |
 | AWS RDS / Aurora | 最大35日 | 秒単位の復旧 |
-| Azure SQL Database | 最大35日 | 秒単位の復旧 |
-| Google Cloud Cloud SQL / AlloyDB | 最大365日 | 秒単位の復旧 |
-| OCI Autonomous Database | 最大60日 | 秒単位の復旧 |
+| Azure SQL Database | 最大35日 (Basicは7日) | 秒単位の復旧 |
+| Google Cloud Cloud SQL / AlloyDB | 自動バックアップ最大365個・1年 | PITR 1～35日 (Cloud SQL Enterpriseは7日、AlloyDBはマイクロ秒) |
+| OCI Autonomous AI Database | 最大60日 | 任意時点の復旧 |
 
 :::note
 バックアップ戦略とDR構成の詳細は[バックアップと復旧](../../storage/backup/)、[災害復旧](../../governance/dr/)を参考にしてください。
@@ -93,7 +93,7 @@ DBコネクションは有限のリソースです。特にサーバーレス/�
 
 | 問題 | 対応 |
 | --- | --- |
-| コネクション枯渇 | コネクションプーラー(RDS Proxy, Cloud SQL Auth Proxy, PgBouncer)を使用 |
+| コネクション枯渇 | コネクションプーラー(RDS Proxy, Cloud SQL Managed Connection Pooling, PgBouncer)を使用 |
 | サーバーレス関数の同時実行数爆発 | Reserved Concurrencyで制限 + コネクションプーラーが必須 |
 | アイドルコネクションの占有 | idle timeoutの設定、コネクションの再利用 |
 
@@ -151,18 +151,18 @@ NoSQLはRDBと異なり、**クエリパターンを先に決めてからキー�
 ### Azure
 
 - [Azure Database for PostgreSQL ドキュメント](https://learn.microsoft.com/azure/postgresql/)
-- [Azure SQL Database 高可用性](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla)
+- [Azure SQL Database 高可用性](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla-local-zone-redundancy?view=azuresql)
 - [Azure SQL Database 読み取りスケールアウト(リードレプリカ)](https://learn.microsoft.com/azure/azure-sql/database/read-scale-out)
 
 ### Google Cloud
 
 - [Cloud SQL 高可用性の概要](https://cloud.google.com/sql/docs/postgres/high-availability)
 - [Cloud SQL リードレプリカ](https://cloud.google.com/sql/docs/postgres/replication)
-- [Cloud SQL Auth Proxy](https://cloud.google.com/sql/docs/postgres/sql-proxy)
+- [Cloud SQL Managed Connection Pooling](https://cloud.google.com/sql/docs/postgres/managed-connection-pooling)
 
 ### OCI
 
-- [OCI Autonomous Database ドキュメント](https://docs.oracle.com/en-us/iaas/autonomous-database/index.html)
+- [OCI Autonomous AI Database ドキュメント](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-intro-adb.html)
 - [Autonomous Data Guard](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-data-guard.html)
 
 ### 標準・ツール

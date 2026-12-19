@@ -26,27 +26,27 @@ ID種別ごとの管理（人/デバイス/サードパーティ）、最小権�
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | IAM + IAM Identity Center | ユーザー、グループ、ロール、ポリシー。Identity Centerでマルチアカウントの SSO |
-| Azure | Microsoft Entra ID（旧Azure AD） | ディレクトリサービス + RBAC。Microsoft 365と統合 |
-| Google Cloud | Cloud IAM | プロジェクト/フォルダ/組織レベルのRBAC。サービスアカウントによるサービス間認証 |
+| Azure | Microsoft Entra ID（旧Azure AD） | クラウドIDサービス。Agent IDプラットフォームはGA |
+| Google Cloud | IAM | プロジェクト/フォルダ/組織レベルのアクセス管理。サービスアカウントでワークロードを認証 |
 | OCI | OCI IAM with Identity Domains | ユーザー、グループ、ポリシー、コンパートメントベースのアクセス制御 |
 
 ## 認証方式
 
 | 方式 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **コンソールログイン** | ユーザー名 + パスワード + MFA | Entra IDアカウント + MFA | Googleアカウント + MFA | ユーザー名 + パスワード + MFA |
-| **CLI/SDK** | Access Keyまたは`aws login` | `az login`（ブラウザ） | `gcloud auth login`（ブラウザ） | API Keyまたは`oci session authenticate` |
+| **コンソールログイン** | ユーザー名 + パスワード | Entra IDアカウント | Googleアカウント | ユーザー名 + パスワード |
+| **CLI/SDK** | Access Key、`aws login`、Identity Centerは`aws sso login` | `az login` | `gcloud auth login` | API signing keyまたは`oci session authenticate` |
 | **サービス間** | IAM Role（一時的な認証情報） | Managed Identity | Service Account | Instance Principal |
-| **外部IdP連携** | SAML/OIDC Federation | Entra ID外部ID | Workforce Identity Federation | SAML/OIDC Federation |
+| **外部IdP連携** | SAML 2.0またはOIDC | SAML連携、External ID | Workforce Identity Federation（OIDCまたはSAML 2.0） | SAML 2.0、OpenID Connect IdP |
 
 ## 権限管理モデル
 
 | ベンダー | モデル | 特徴 |
 | --- | --- | --- |
-| **AWS** | ポリシーベース（JSON） | ID ベース + リソースベースのポリシーの組み合わせ。最も細かいが複雑 |
-| **Azure** | RBAC（ロールベース） | 組み込み/カスタムロール。範囲（サブスクリプション/リソースグループ/リソース）指定。Conditional Accessによる動的制御 |
+| **AWS** | ポリシーベース（JSON） | IDベース + リソースベースのポリシーの組み合わせ |
+| **Azure** | RBAC（ロールベース） | 組み込み/カスタムロール。範囲（管理グループ/サブスクリプション/リソースグループ/リソース）指定。Conditional Accessによる動的制御 |
 | **Google Cloud** | RBAC（ロールベース、階層継承） | 組織→フォルダ→プロジェクトの継承。Workload Identity Federationで外部トークンを直接使用 |
-| **OCI** | ポリシーベース（HCL類似） | `Allow group X to manage Y in compartment Z`という直感的な構文。コンパートメント階層の継承 |
+| **OCI** | ポリシーベース | `Allow <subject> to <verb> <resource-type> in <location>`構文。コンパートメント階層の継承 |
 
 ## 認証情報方式の比較
 
@@ -55,7 +55,7 @@ ID種別ごとの管理（人/デバイス/サードパーティ）、最小権�
 | AWS | Access Key | IAM Role（Instance Profile, Task Role） | OIDC/SAML Federation |
 | Azure | Service Principal Secret | Managed Identity | Entra External ID, Workload Identity Federation |
 | Google Cloud | Service Account Key（JSON） | Attached Service Account | Workload Identity Federation |
-| OCI | API Signing Key | Instance Principal | SAML/OIDC Federation |
+| OCI | API Signing Key | Instance Principal | SAML 2.0、OpenID Connect |
 
 ## よくある間違い
 
@@ -73,17 +73,17 @@ ID種別ごとの管理（人/デバイス/サードパーティ）、最小権�
 
 ### AWS
 
-- [AWS IAMドキュメント](https://docs.aws.amazon.com/ko_kr/iam/)
-- [IAM Identity Center](https://docs.aws.amazon.com/ko_kr/singlesignon/)
+- [AWS IAMドキュメント](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+- [IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
 
 ### Azure
 
-- [Microsoft Entra IDドキュメント](https://learn.microsoft.com/ko-kr/entra/identity/)
-- [Azure RBAC](https://learn.microsoft.com/ko-kr/azure/role-based-access-control/)
+- [Microsoft Entra IDドキュメント](https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra)
+- [Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
 
 ### Google Cloud
 
-- [Cloud IAMドキュメント](https://cloud.google.com/iam/docs)
+- [IAMドキュメント](https://docs.cloud.google.com/iam/docs)
 
 ### OCI
 

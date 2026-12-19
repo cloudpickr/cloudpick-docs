@@ -1,6 +1,6 @@
 ---
 title: "원격 접근 관리"
-description: "SSH/RDP 없이 안전하게 인스턴스에 접근하는 관리형 서비스를 벤더별로 비교합니다."
+description: "대상 인스턴스에 퍼블릭 IP를 부여하지 않고 접근하는 관리형 서비스를 벤더별로 비교합니다."
 ---
 
 > 문서 기준: 2026년 9월
@@ -11,7 +11,7 @@ description: "SSH/RDP 없이 안전하게 인스턴스에 접근하는 관리형
 네트워크 격리·서브넷 설계는 [VPC와 서브넷](../../networking/vpc-subnet/), 신원·권한 제어는 [IAM](../../security/iam/)을 먼저 참고하세요. 이 문서는 퍼블릭 IP 노출 없이 인스턴스에 접근하는 관리형 원격 접근에 초점을 둡니다.
 :::
 
-서버에 접근할 때 전통적으로 SSH(Linux)나 RDP(Windows)를 사용합니다. 하지만 퍼블릭 IP 노출, SSH 키 관리, 보안 그룹 개방 등의 문제가 있습니다.
+서버 관리에 SSH나 RDP를 사용합니다. 인터넷에서 직접 접속하는 경우에는 관리 포트 노출과 SSH 키 관리에 주의해야 합니다.
 
 클라우드 벤더는 **에이전트 기반 또는 프록시 기반**의 관리형 접근 서비스를 제공하여, 퍼블릭 IP 없이도 프라이빗 서브넷의 인스턴스에 안전하게 접근할 수 있게 합니다.
 
@@ -19,34 +19,34 @@ description: "SSH/RDP 없이 안전하게 인스턴스에 접근하는 관리형
 
 | 항목 | 전통적 (SSH/RDP 직접) | 관리형 서비스 |
 | --- | --- | --- |
-| **퍼블릭 IP** | 필요 (또는 Bastion Host 별도 운영) | 불필요 |
-| **포트 개방** | 22/3389 인바운드 허용 필요 | 인바운드 규칙 불필요 |
-| **키 관리** | SSH 키 배포/교체 직접 관리 | IAM 기반 인증 (키 불필요) |
-| **감사 로그** | 별도 구성 필요 | 세션 로그 자동 기록 |
-| **네트워크 경로** | 인터넷 → 인스턴스 | 벤더 내부 채널 (아웃바운드만) |
+| **대상 퍼블릭 IP** | 인터넷 직접 접속 시 필요 | 불필요 |
+| **포트 개방** | 대상의 SSH/RDP 포트에 클라이언트 접근 허용 | 에이전트는 아웃바운드 연결, 프록시는 대상 포트에 제한된 인바운드 허용 |
+| **키 관리** | 호스트 인증 수단을 직접 관리 | 서비스 접근은 IAM 등으로 제어. 호스트 인증은 연결 방식에 따라 별도 적용 |
+| **감사 로그** | 호스트 로그 구성 | 접근 감사와 세션 내용 기록을 서비스별로 구성 |
+| **네트워크 경로** | 클라이언트 → 대상 | 서비스 채널 또는 관리형 프록시 → 대상 |
 
 ## 벤더별 서비스 비교
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **서비스명** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
+| **서비스명** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
 | **방식** | 에이전트 기반 (SSM Agent) | 프록시 기반 (PaaS) | 프록시 기반 (TCP 포워딩) | 프록시 기반 (관리형 Bastion) |
-| **퍼블릭 IP 필요** | 불필요 | 불필요 | 불필요 | 불필요 |
-| **인바운드 포트** | 불필요 (아웃바운드 443만) | 불필요 | 불필요 | 불필요 |
-| **인증** | IAM 정책 | Entra ID + RBAC | IAM + IAP 정책 | IAM 정책 |
-| **세션 로그** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
-| **파일 전송** | 지원 (S3 경유 또는 포트 포워딩) | 네이티브 파일 업로드 | SCP over IAP 터널 | SSH 터널 경유 |
-| **비용** | 무료 (SSM Agent 기본 포함) | SKU별 시간 과금 | 무료 (IAP 자체) | 무료 (세션 단위) |
+| **대상 퍼블릭 IP 필요** | 불필요 | 불필요 | 불필요 | 불필요 |
+| **대상 인바운드 포트** | 불필요 (서비스 엔드포인트로 아웃바운드 HTTPS) | Bastion에서 대상 SSH/RDP 포트 허용 | IAP에서 대상 TCP 포트 허용 | Bastion 프라이빗 엔드포인트에서 대상 포트 허용 |
+| **인증·권한** | IAM 정책 | Azure RBAC + VM 로그인 자격 증명 | IAM으로 터널 접근 제어 + VM 로그인 자격 증명 | IAM으로 세션 제어 + 세션 SSH 키 |
+| **접근 감사·세션 기록** | CloudTrail / S3·CloudWatch Logs | Bastion 진단 로그 / Premium 세션 녹화 | Cloud Audit Logs | OCI Audit |
+| **파일 전송** | SSH 세션을 통한 SCP | Standard 이상에서 네이티브 클라이언트 사용 | SCP over IAP 터널 | SSH 터널 경유 |
+| **비용** | EC2 세션에 추가 서비스 요금 없음 | Developer 무료, 전용 SKU는 시간 및 데이터 전송 과금 | Google Cloud 내 기본 IAP는 무료 | Bastion 자체는 무료 |
 
 ## 핵심 차이점
 
-**AWS Systems Manager Session Manager** — EC2에 기본 설치된 SSM Agent를 통해 동작합니다. 별도 인프라 배포 없이 IAM 권한만으로 즉시 사용 가능하며, 추가 비용이 없습니다. 포트 포워딩으로 RDS 등 다른 리소스에도 터널링할 수 있습니다.
+**AWS Systems Manager Session Manager** — 관리형 노드에 SSM Agent, 필요한 IAM 권한과 서비스 엔드포인트 연결을 구성합니다. 포트 포워딩으로 RDS 등 관리형 노드에서 연결할 수 있는 다른 리소스에도 접근할 수 있습니다. 기존 Session Manager 콘솔 페이지는 2026년 12월 31일 지원 종료 예정이며, 세션 시작·기록 조회·기본 설정은 Systems Manager 통합 콘솔에서 사용할 수 있습니다.
 
-**Azure Bastion** — VNet에 배포하는 PaaS 서비스로, 브라우저(Azure Portal)에서 직접 SSH/RDP 세션을 열 수 있습니다. 별도 클라이언트 설치가 불필요하지만, Bastion 호스트 자체에 시간 과금이 발생합니다.
+**Azure Bastion** — Azure Portal에서 브라우저로 SSH/RDP 세션을 열 수 있습니다. Premium SKU는 Bastion 자체에도 퍼블릭 IP를 할당하지 않는 프라이빗 전용 배포를 지원합니다.
 
-**Google Cloud Identity-Aware Proxy (IAP)** — Google의 제로 트러스트 접근 모델의 일부입니다. TCP 포워딩을 통해 SSH/RDP뿐 아니라 임의 포트에 대한 터널을 생성할 수 있습니다. 웹 애플리케이션 접근 제어에도 동일한 IAP를 사용합니다.
+**Google Cloud Identity-Aware Proxy (IAP)** — TCP 포워딩으로 대상 VM의 SSH/RDP 등 허용된 TCP 포트에 연결합니다. 웹 애플리케이션 접근 제어에도 IAP를 사용할 수 있습니다.
 
-**OCI Bastion** — 관리형 Bastion 서비스로, 세션 생성 시 TTL(최대 3시간)을 지정합니다. 세션 만료 후 자동 정리되어 장기 접근 경로가 남지 않습니다.
+**OCI Bastion** — 세션 생성 시 TTL(최대 3시간)을 지정합니다. TTL이 지나면 해당 세션을 사용할 수 없습니다.
 
 :::note
 **VPN 의존도 축소:** AWS Verified Access가 HTTP(S) 외에 TCP/SSH/RDP/DB 프로토콜까지 지원하면서, 지원 대상 프로토콜에 대해 VPN 의존도를 크게 줄일 수 있습니다. 각 벤더의 ZTNA 서비스 비교는 [제로 트러스트](../../security/zero-trust/)를 참고하세요.
@@ -94,10 +94,10 @@ description: "SSH/RDP 없이 안전하게 인스턴스에 접근하는 관리형
 
 **JIT 접근 구현 예시:**
 
-- **AWS** — IAM Identity Center + Permission Set (시간 제한) 또는 SSM Session Manager + Approval Workflow
-- **Azure** — Privileged Identity Management (PIM) — 역할 활성화 시 승인 + TTL
+- **AWS** — Systems Manager Just-in-time node access에서 노드 접근 요청과 승인 정책을 구성
+- **Azure** — Privileged Identity Management (PIM)에서 역할 활성화 기간을 제한하고 필요 시 승인 요구
 - **Google Cloud** — PAM (Privileged Access Manager) — Just-In-Time 접근 요청/승인
-- **OCI** — OCI Bastion 세션 TTL (최대 3시간) + IAM 동적 그룹
+- **OCI** — IAM 정책으로 Bastion 세션을 생성할 수 있는 사용자를 제한하고 세션 TTL 지정(최대 3시간)
 
 ### 접근 방식 선택 기준
 
@@ -105,7 +105,7 @@ description: "SSH/RDP 없이 안전하게 인스턴스에 접근하는 관리형
 | --- | --- |
 | 일상적 운영 (로그 확인, 설정 변경) | 관리형 서비스 사용 |
 | 긴급 장애 대응 | 관리형 서비스 + 사전 권한 설정 (break-glass) |
-| 대량 서버 명령 실행 | AWS Run Command / Azure Run Command / Google Cloud OS Config |
+| 대량 서버 명령 실행 | AWS Run Command / Azure Run Command |
 | 개발/테스트 환경 임시 접근 | IAP 터널 또는 Session Manager 포트 포워딩 |
 | 규정상 SSH 키 사용 필수 | OCI Bastion (SSH 키 기반 세션) |
 
@@ -128,52 +128,52 @@ description: "SSH/RDP 없이 안전하게 인스턴스에 접근하는 관리형
 
 | 벤더 | API/관리 로그 | 세션 내용 로그 | 저장 위치 |
 | --- | --- | --- | --- |
-| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager 세션 로깅 (명령 입출력 스트림) | CloudTrail → S3, 세션 로그 → S3/CloudWatch Logs |
-| Azure | **Activity Log** (Bastion 연결 이벤트) | Bastion 진단 로그 (연결 메타데이터) | Log Analytics Workspace |
-| Google Cloud | **Cloud Audit Logs** (IAP 터널 생성/종료) | OS Login 감사 로그 (메타데이터만, 명령 내용 미기록) | Cloud Logging |
-| OCI | **Audit Log** (Bastion 세션 생성/만료) | OCI Logging (세션 메타데이터) | OCI Logging / Object Storage |
+| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager 셸의 명령 입출력(설정 필요) | CloudTrail → S3, 세션 로그 → S3/CloudWatch Logs |
+| Azure | Bastion 진단 로그(연결 메타데이터) | Premium에서 지원하는 그래픽 세션 녹화 | 진단 로그 → Log Analytics 등, 녹화 → Blob Storage |
+| Google Cloud | **Cloud Audit Logs** (IAP 접근 승인 기록) | 필요 시 대상 OS에서 설정 | 감사 로그 → Cloud Logging |
+| OCI | **OCI Audit** (Bastion API 호출) | 필요 시 대상 OS에서 설정 | API 감사 로그 → OCI Audit |
 
 **CloudTrail 연계 (AWS 예시):**
 
 CloudTrail은 세션 접근의 "관리 행위"를 자동으로 기록합니다:
 
 - `StartSession` — 누가 어떤 인스턴스에 세션을 열었는지 (사용자 ARN, 인스턴스 ID, 시간)
-- `TerminateSession` — 세션 종료 시점
-- `SendCommand` (Run Command) — 원격 명령 실행 기록 (명령 내용 포함)
-- 이 이벤트들은 [보안 태세 관리](../../security/security-posture/)의 GuardDuty/Security Hub와 연동하여 비정상 패턴을 자동 탐지할 수 있습니다
+- `TerminateSession` — 세션 종료 API 호출 시점
+- `SendCommand` (Run Command) — 원격 명령 실행 요청
+- 비정상 접근을 탐지하려면 감사 로그를 [보안 태세 관리](../../security/security-posture/)에 사용하는 모니터링 도구로 전송하고 그에 맞는 탐지 규칙을 구성하세요.
 
 **로깅 설정 체크리스트:**
 
-- [ ] API 감사 로그 활성화 확인 (CloudTrail/Activity Log/Audit Logs — 대부분 기본 활성)
+- [ ] 서비스와 이벤트 유형별로 필요한 API 감사 로그 및 접근 로그가 수집되는지 확인
 - [ ] 세션 내용 로깅 활성화 (AWS: Session Manager Preferences에서 S3/CloudWatch 설정)
 - [ ] 명령 입출력 기록 활성화 (AWS는 기본 비활성, 명시적으로 켜야 함)
-- [ ] 로그 보존 기간 설정 (규정 준수 요건에 따라 1년–7년)
+- [ ] 조직에 적용되는 규정과 정책에 맞춰 로그 보존 기간 설정
 - [ ] 로그 암호화 (KMS/Key Vault로 저장 시 암호화)
-- [ ] 로그 변조 방지 (S3 Object Lock, Immutable Storage 등)
+- [ ] 기록 서비스와 호환되는 변조 방지 설정 확인
 - [ ] SIEM 연동 (이상 패턴 탐지: 비정상 시간대 접근, 대량 명령 실행, 미승인 인스턴스 접근)
 
 :::caution
-**AWS Session Manager는 기본적으로 명령 입출력을 기록하지 않습니다.** Session Manager Preferences에서 S3 또는 CloudWatch Logs로의 로깅을 명시적으로 활성화해야 합니다. 활성화하지 않으면 CloudTrail에 "누가 접속했는지"만 남고 "무엇을 했는지"는 남지 않습니다.
+**AWS Session Manager의 셸 입출력을 남기려면 로깅을 구성하세요.** 세션 기본 설정에서 S3 또는 CloudWatch Logs를 지정합니다. SSH 및 포트 포워딩 세션의 내용은 Session Manager에서 기록할 수 없습니다.
 :::
 
 ## 자주 하는 실수
 
-- **SSH 22번 포트를 0.0.0.0/0으로 개방** — 봇의 무차별 대입 공격에 즉시 노출됩니다. 관리형 접근 서비스를 사용하면 인바운드 포트 개방이 불필요합니다.
+- **SSH 22번 포트를 0.0.0.0/0으로 개방** — 인터넷에 관리 포트를 노출하지 마세요. 프록시 방식에서는 벤더가 지정한 연결 출발지에서만 대상 포트에 접근하도록 제한하세요.
 - **공용 SSH 키를 여러 팀원이 공유** — 누가 접속했는지 식별이 불가능합니다. IAM 기반 인증으로 개인별 접근을 추적하세요.
-- **세션 로깅을 활성화하지 않음** — 사고 발생 시 "누가 무엇을 했는지" 증거가 없습니다. AWS Session Manager는 기본 비활성이므로 명시적으로 켜야 합니다.
+- **세션 로깅을 활성화하지 않음** — 사고 조사에 사용할 수 있도록 지원되는 세션 유형의 기록을 활성화하고, 수집 여부를 검증하세요.
 
 ## 체크리스트
 
 - [ ] 프로덕션 인스턴스에 퍼블릭 IP 없이 관리형 서비스(Session Manager/Bastion/IAP)로만 접근하는가?
 - [ ] 프로덕션 접근 시 JIT(Just-In-Time) 승인 워크플로가 적용되어 있는가?
-- [ ] 모든 세션의 명령 입출력이 로깅되고, 보존 기간이 규정 준수 요건을 충족하는가?
+- [ ] 명령 입출력 기록이 필요한 접근 방식에서 기록을 검증했고, 보존 기간이 규정 준수 요건을 충족하는가?
 
 ## 참고하기
 
 ### AWS
 
 - [AWS Systems Manager Session Manager 문서](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
-- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/execute-remote-commands.html)
+- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html)
 
 ### Azure
 
@@ -182,9 +182,9 @@ CloudTrail은 세션 접근의 "관리 행위"를 자동으로 기록합니다:
 
 ### Google Cloud
 
-- [Google Cloud IAP TCP 포워딩 문서](https://cloud.google.com/iap/docs/using-tcp-forwarding)
+- [Google Cloud IAP TCP 포워딩 문서](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
 
 ### OCI
 
 - [OCI Bastion 문서](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm)
-- [OCI IAM 동적 그룹과 정책](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingdynamicgroups.htm)
+- [OCI Bastion IAM 정책](https://docs.oracle.com/en-us/iaas/Content/Bastion/Reference/bastionpolicyreference.htm)

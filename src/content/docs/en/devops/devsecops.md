@@ -31,7 +31,7 @@ graph LR
 
 The further left (earlier in development) security verification moves:
 
-- **Reduced remediation cost** — Vulnerabilities found in production cost 10-100x more to fix than those caught during development
+- **Reduced remediation cost** — Vulnerabilities found in production after deployment are significantly more expensive to fix than those caught early in development
 - **Maintained deployment speed** — Automated security gates eliminate manual review bottlenecks
 - **Stronger developer capability** — Immediate feedback improves security awareness
 
@@ -53,7 +53,7 @@ The further left (earlier in development) security verification moves:
 
 | Vendor/tool | Service | Characteristics |
 | --- | --- | --- |
-| AWS | [Amazon Inspector (code scanning)](https://docs.aws.amazon.com/inspector/latest/user/scanning-code.html) | Automatic code vulnerability scanning for Lambda/ECR. Python, Java, JavaScript, etc. |
+| AWS | [Amazon Inspector (Code Security & scanning)](https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html) | Automatic vulnerability scanning for code repositories (SAST/SCA/IaC) and custom Lambda code |
 | Azure | [Microsoft Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + GitHub Advanced Security | CodeQL-based. Native GitHub/Azure DevOps integration |
 | Google Cloud | No native SAST — integrate [Semgrep](https://semgrep.dev/) or [SonarQube](https://www.sonarsource.com/products/sonarqube/) into Cloud Build | Connect a third-party tool into the pipeline |
 | Vendor-neutral | [SonarQube](https://www.sonarsource.com/products/sonarqube/), [Semgrep](https://semgrep.dev/), [Snyk Code](https://snyk.io/product/snyk-code/) | Consistent analysis across multicloud environments |
@@ -66,9 +66,9 @@ The further left (earlier in development) security verification moves:
 | --- | --- |
 | [OWASP ZAP](https://www.zaproxy.org/) | Open source. Can be integrated into a CI/CD pipeline |
 | [Burp Suite](https://portswigger.net/burp) | Commercial. Manual penetration testing + automated scanning |
-| [Nuclei](https://nuclei.projectdiscovery.io/) | Open source. Template-based vulnerability scanning. Easy CI integration |
+| [Nuclei](https://docs.projectdiscovery.io/opensource/nuclei/overview) | Open source. Template-based vulnerability scanning. Easy CI integration |
 
-No CSP offers a native DAST tool, so it's common to run the vendor-neutral tools above against a staging environment.
+Google Cloud provides [Web Security Scanner](https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview) in Security Command Center for web app vulnerability scanning, though in multicloud or CI/CD staging pipelines it is common to run the vendor-neutral tools above.
 
 ## SCA (Software Composition Analysis)
 
@@ -77,9 +77,9 @@ No CSP offers a native DAST tool, so it's common to run the vendor-neutral tools
 | Vendor/tool | Service | Characteristics |
 | --- | --- | --- |
 | AWS | [Inspector SBOM](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html) | SBOM generation + CVE matching |
-| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) | Defender for DevOps integrates Azure DevOps/GitHub; Dependabot is a GitHub feature |
-| Google Cloud | [Artifact Analysis](https://cloud.google.com/artifact-analysis/docs) | Scans container images + language packages |
-| Vendor-neutral | [Snyk Open Source](https://snyk.io/product/snyk-open-source/), [Trivy](https://trivy.dev/), [Grype](https://github.com/anchore/grype) | Supports multiple registries and languages |
+| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain) | Defender for DevOps integrates Azure DevOps/GitHub; Dependabot is a GitHub feature |
+| Google Cloud | [Artifact Analysis](https://docs.cloud.google.com/artifact-analysis/docs) | Scans container images + language packages |
+| Vendor-neutral | [Snyk Open Source](https://snyk.io/product/open-source-security-management/), [Trivy](https://trivy.dev/), [Grype](https://github.com/anchore/grype) | Supports multiple registries and languages |
 
 ## IaC Security Validation
 
@@ -91,7 +91,7 @@ Detects security misconfigurations before deployment in [infrastructure code](..
 | [tfsec](https://aquasecurity.github.io/tfsec/) (now part of Trivy) | Terraform | Merged into Trivy. Native HCL analysis |
 | [KICS](https://kics.io/) | Terraform, CloudFormation, Ansible, Docker | Open source. Supports multiple IaC formats |
 | [cfn-nag](https://github.com/stelligent/cfn_nag) | CloudFormation | AWS-specific |
-| [Azure Policy (DeployIfNotExists)](https://learn.microsoft.com/azure/governance/policy/concepts/effects#deployifnotexists) | ARM/Bicep | Enforces policy at deployment time |
+| [Azure Policy (Deny / DeployIfNotExists)](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) | ARM/Bicep | Denies at deployment (Deny) or remediates after deployment (DeployIfNotExists) |
 
 ### Example IaC Security Validation Pipeline
 
@@ -112,10 +112,10 @@ Defines security policies as code so they can be enforced automatically.
 | --- | --- | --- |
 | [AWS SCP (Service Control Policies)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) | AWS | Enforces allow/deny actions at the Organization level |
 | [Azure Policy](https://learn.microsoft.com/azure/governance/policy/overview) | Azure | Evaluates policy on resource creation/change. Deny/audit/auto-remediate |
-| [Google Cloud Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview) | Google Cloud | Organization-level constraints (region restrictions, service restrictions, etc.) |
-| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/security-zone/home.htm) | OCI | Attaches security policies to compartments. Denies violating operations (preventive policy enforcement) |
+| [Google Cloud Organization Policy](https://docs.cloud.google.com/organization-policy/overview) | Google Cloud | Organization-level constraints (region restrictions, service restrictions, etc.) |
+| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/Content/security-zone/home.htm) | OCI | Attaches security policies to compartments. Denies violating operations (preventive policy enforcement) |
 | [OPA (Open Policy Agent)](https://www.openpolicyagent.org/) | Vendor-neutral | Define general-purpose policy in the Rego language. Kubernetes, Terraform, API gateways, etc. |
-| [HashiCorp Sentinel](https://www.hashicorp.com/sentinel) | Vendor-neutral | Enforces policy in Terraform Enterprise/Cloud |
+| [HashiCorp Sentinel](https://developer.hashicorp.com/sentinel) | Vendor-neutral | Enforces policy in HCP Terraform / Terraform Enterprise |
 
 ### Policy-as-Code Application Examples
 
@@ -123,7 +123,7 @@ Defines security policies as code so they can be enforced automatically.
 | --- | --- |
 | "All S3 buckets must be encrypted" | AWS Config Rule + auto-remediation Lambda |
 | "Production resources allowed only in specific regions" | SCP / Organization Policy / Azure Policy |
-| "Deny resource creation without tags" | Azure Policy (Deny) / AWS Tag Policy |
+| "Deny resource creation without tags" | Azure Policy (Deny) / AWS SCP (tag condition) |
 | "Container images only from approved registries" | OPA Gatekeeper (Kubernetes Admission) |
 | "Deny Terraform plan that assigns a public IP" | Sentinel / Checkov CI gate |
 
@@ -133,10 +133,10 @@ Detects secrets (API keys, passwords, tokens) committed to a code repository. Fo
 
 | Tool | Characteristics |
 | --- | --- |
-| [GitHub Secret Scanning](https://docs.github.com/en/code-security/secret-scanning) | Automatic detection on push. Automatically notifies vendors via the partner program |
+| [GitHub Secret Scanning](https://docs.github.com/en/code-security/how-tos/secure-your-secrets) | Automatic detection on push. Automatically notifies vendors via the partner program |
 | [GitLeaks](https://gitleaks.io/) | Open source. Pre-commit hook + CI integration |
-| [TruffleHog](https://trufflesecurity.com/trufflehog) | Scans the entire Git history. 600+ secret patterns |
-| [Amazon Q Developer (code scanning)](https://aws.amazon.com/q/developer/) | Detects secrets/vulnerabilities in code (formerly CodeGuru Security). IDE plugin migration to [Kiro](https://kiro.dev/) complete. The Q Developer IDE plugin is in maintenance mode (EOS April 2027) |
+| [TruffleHog](https://trufflesecurity.com/trufflehog) | Scans the entire Git history. 800+ secret patterns |
+| [Amazon Q Developer (code scanning)](https://aws.amazon.com/q/developer/) | Detects secrets/vulnerabilities in code (formerly CodeGuru Security). Q Developer IDE plugins reach EOS on April 30, 2027, with migration guided to [Kiro](https://kiro.dev/) |
 
 :::caution
 **Block secret commits at the source with a pre-commit hook.** Once a secret enters the Git history, force-pushing it away can still leave it in caches. Prevention is the best strategy.
@@ -180,6 +180,6 @@ Detects secrets (API keys, passwords, tokens) committed to a code repository. Fo
 ### Standards and Community
 
 - [OWASP DevSecOps Guideline](https://devsecops.owasp.org/)
-- [NIST SP 800-218 (Secure Software Development Framework)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
+- [NIST SP 800-218 (Secure Software Development Framework)](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [CIS Software Supply Chain Security Guide](https://www.cisecurity.org/cis-benchmarks)
 - [SLSA (Supply-chain Levels for Software Artifacts)](https://slsa.dev/)

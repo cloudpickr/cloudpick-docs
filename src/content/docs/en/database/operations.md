@@ -70,8 +70,8 @@ Before adding an index, always check how the current query behaves via `EXPLAIN`
 
 | Feature | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Multi-AZ synchronous** | RDS Multi-AZ, Aurora storage replication | Zone-redundant HA | Cloud SQL HA | ADB automatic HA |
-| **Read replica** | Aurora Read Replica | Read Replica | Cloud SQL Read Replica | ADB Read-only Replica |
+| **Multi-AZ synchronous** | RDS Multi-AZ, Aurora storage replication | Zone-redundant HA | Cloud SQL HA | ADB automatic HA (Autonomous Data Guard local standby) |
+| **Read replica** | RDS / Aurora Read Replica | Read Replica | Cloud SQL Read Replica | ADB Refreshable Clone (read-only) |
 | **Cross-region** | Aurora Global Database | Geo-replication | Cross-Region Replica | Autonomous Data Guard |
 
 ## Backup and PITR
@@ -79,9 +79,9 @@ Before adding an index, always check how the current query behaves via `EXPLAIN`
 | Vendor | Backup retention | PITR |
 | --- | --- | --- |
 | AWS RDS / Aurora | Up to 35 days | Second-level recovery |
-| Azure SQL Database | Up to 35 days | Second-level recovery |
-| Google Cloud Cloud SQL / AlloyDB | Up to 365 days | Second-level recovery |
-| OCI Autonomous Database | Up to 60 days | Second-level recovery |
+| Azure SQL Database | Up to 35 days (7 days for Basic) | Second-level recovery |
+| Google Cloud Cloud SQL / AlloyDB | Up to 365 automated backups / 1 year | PITR 1–35 days (7 days on Cloud SQL Enterprise; microsecond on AlloyDB) |
+| OCI Autonomous AI Database | Up to 60 days | Point-in-time recovery |
 
 :::note
 For backup strategy and DR configuration details, see [Backup and Recovery](../../storage/backup/) and [Disaster Recovery](../../governance/dr/).
@@ -93,7 +93,7 @@ DB connections are a finite resource. In serverless/auto-scaling environments es
 
 | Problem | Response |
 | --- | --- |
-| Connection exhaustion | Use a connection pooler (RDS Proxy, Cloud SQL Auth Proxy, PgBouncer) |
+| Connection exhaustion | Use a connection pooler (RDS Proxy, Cloud SQL Managed Connection Pooling, PgBouncer) |
 | Serverless function concurrency spikes | Limit with Reserved Concurrency + a connection pooler is essential |
 | Idle connections holding resources | Set idle timeouts, reuse connections |
 
@@ -151,18 +151,18 @@ For cache pattern definitions (Cache-Aside, Write-Through, Write-Behind, etc.) a
 ### Azure
 
 - [Azure Database for PostgreSQL documentation](https://learn.microsoft.com/azure/postgresql/)
-- [Azure SQL Database high availability](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla)
+- [Azure SQL Database high availability](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla-local-zone-redundancy?view=azuresql)
 - [Azure SQL Database read scale-out (read replicas)](https://learn.microsoft.com/azure/azure-sql/database/read-scale-out)
 
 ### Google Cloud
 
 - [Cloud SQL high availability overview](https://cloud.google.com/sql/docs/postgres/high-availability)
 - [Cloud SQL read replicas](https://cloud.google.com/sql/docs/postgres/replication)
-- [Cloud SQL Auth Proxy](https://cloud.google.com/sql/docs/postgres/sql-proxy)
+- [Cloud SQL Managed Connection Pooling](https://cloud.google.com/sql/docs/postgres/managed-connection-pooling)
 
 ### OCI
 
-- [OCI Autonomous Database documentation](https://docs.oracle.com/en-us/iaas/autonomous-database/index.html)
+- [OCI Autonomous AI Database documentation](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-intro-adb.html)
 - [Autonomous Data Guard](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-data-guard.html)
 
 ### Standards & Tools

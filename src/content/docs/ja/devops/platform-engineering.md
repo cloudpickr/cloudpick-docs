@@ -21,14 +21,14 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 
 | 判断軸 | 導入を後押しするシグナル | まだ早いシグナル |
 | --- | --- | --- |
-| **組織規模** | 開発チームが多数(おおむね5チーム・50名以上)、サービス数の増加でインフラ依頼がボトルネックに | 少数のチームが自らインフラを扱っても十分 |
+| **組織規模** | 複数チームのインフラ依頼を既存の運用方法で処理しきれない | 少数のチームが自らインフラを扱っても十分 |
 | **反復業務** | 環境プロビジョニング・デプロイの依頼が繰り返され、チケットの待ち時間が長くなる | 依頼頻度が低く、標準化の効果が小さい |
 | **セルフサービス需要** | 開発者がインフラの詳細を知らなくてもデプロイしたい、Golden Pathが必要 | チームごとの要求がばらばらで、標準経路の合意が難しい |
 | **運用人員** | プラットフォームを製品のように継続運用・改善する専任人員を確保できる | プラットフォームを作る人はいるが維持する人がいない(導入後に放置されるリスク) |
 
 **構築 vs 購入:**
 
-- **購入/組み立て(推奨する出発点)** — Backstage(ポータル) + Crossplane/Terraform(プロビジョニング) + Argo CD(デリバリー)など、成熟したOSS・マネージドの組み合わせ。ほとんどの組織は独自フレームワークをゼロから作る必要はありません。
+- **購入・組み立て(推奨する出発点)** — Backstage(ポータル)、Crossplane/Terraform(プロビジョニング)、Argo CD(デリバリー)などの既存ツールを組み合わせ、必要な機能から構成します。
 - **自前構築** — 規制・セキュリティ・規模の要件が既製ツールで満たせない場合のみ。プラットフォーム自体の保守コストを負担できることが前提です。
 
 **中央集権の範囲:** 全社単一のプラットフォームを強制するよりも、**共通基盤(認証・ポリシー・可観測性・コストタギング)は中央集権化し、チームごとの自律性が必要な領域(言語・フレームワークの選択)は委譲する**折衷が現実的です。初期は最も反復的な1–2個のGolden Pathから狭く始めて段階的に拡張するほうが、失敗リスクが低くなります。
@@ -38,42 +38,42 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 | コンポーネント | 役割 | 主要ツール |
 | --- | --- | --- |
 | **開発者ポータル** | サービスカタログ、所有者の追跡、オンボーディング | Backstage (CNCF Incubating), Port, Cortex |
-| **インフラセルフサービス** | PRで環境をリクエスト → 自動プロビジョニング | Crossplane, Terraform + Atlantis, Pulumi Operator |
+| **インフラセルフサービス** | 環境のリクエスト → 自動プロビジョニング | Crossplane v2、Terraform + Atlantis、Pulumi Kubernetes Operator |
 | **Golden Path** | 推奨アーキテクチャテンプレートによる迅速な開始 | Backstage Software Templates, Cookiecutter |
-| **CI/CDパイプライン(共通)** | 標準化されたビルド/デプロイパイプラインのテンプレート | Argo CD, Flux, Tekton, GitHub Actions reusable workflows |
+| **CI/CDパイプライン(共通)** | ビルド・検証ワークフローとデプロイの標準化 | CI: Tekton、GitHub Actions reusable workflows / CD: Argo CD、Flux |
 | **シークレット管理** | ベンダーシークレットをK8s/アプリに注入 | External Secrets Operator, HashiCorp Vault |
 | **可観測性スタック** | メトリクス、ログ、トレースの統合収集 | OpenTelemetry, Prometheus, Grafana, Loki |
-| **ポリシーエンジン(ガードレール)** | セキュリティ/コスト/コンプライアンスの自動強制 | OPA/Gatekeeper, Kyverno, Checkov, tfsec |
-| **コスト可視化** | チーム/サービス別コスト配賦、アラート | OpenCost, Kubecost, Infracost |
+| **ポリシーエンジン(ガードレール)** | 検証時のIaCスキャンとデプロイ時のポリシー適用 | OPA/Gatekeeper、Kyverno、Checkov、Trivy |
+| **コスト可視化** | チーム・サービス別のコスト配賦とデプロイ前のコスト見積もり | OpenCost、Kubecost(コスト配賦)、Infracost(コスト見積もり) |
 | **環境管理** | 一時環境(プレビュー環境)の作成/削除 | Argo CD ApplicationSet, vCluster |
-| **内部モジュールレジストリ** | 検証済みのTerraformモジュール、Helmチャート | Terraform Registry (private), Harbor |
+| **内部モジュールレジストリ** | 検証済みのTerraformモジュールとHelmチャート | HCP Terraform private registry(モジュール)、Harbor(OCI Helmチャート) |
 
-### オープンソースエコシステムマップ
+### ツールエコシステムマップ
 
 **ポータル&カタログ:**
-- Backstage (Spotify、CNCF Incubating) — 最も広いエコシステム、豊富なプラグイン
-- Port — SaaS、コード不要
-- Cortex — SaaS、スコアカードに強み
+- Backstage (CNCF Incubating) — プラグインベースの開発者ポータル
+- Port — SaaS開発者ポータル
+- Cortex — スコアカードを備えたSaaS開発者ポータル
 
 **GitOps&デプロイ:**
-- Argo CD — K8sデプロイの標準、マルチクラスター
-- Flux — 軽量、CNCF Graduated
+- Argo CD — Kubernetes向けGitOpsデプロイ、マルチクラスター対応
+- Flux — Kubernetes向けGitOps (CNCF Graduated)
 - Tekton — K8sネイティブCI/CDパイプライン
 
 **インフラ抽象化:**
-- Crossplane — K8s CRDでクラウドリソースを管理、マルチクラウド
+- Crossplane v2 — Kubernetes APIでクラウドリソースとアプリケーションを構成
 - Terraform + Atlantis — PRベースのplan/apply自動化
 
 **ポリシー&ガバナンス:**
 - OPA/Gatekeeper — K8s Admission Control
-- Kyverno — YAMLベースのポリシー(OPAより導入障壁が低い)
+- Kyverno — YAMLで宣言するポリシーリソース
 
 **可観測性:**
 - OpenTelemetry — ベンダー中立の計測標準(CNCF Graduated)
-- Prometheus + Grafana — メトリクス収集/可視化の事実上の標準
+- Prometheus + Grafana — メトリクスの収集と可視化
 
 **シークレット:**
-- HashiCorp Vault — 最も成熟、マルチクラウド
+- HashiCorp Vault — マルチクラウドのシークレット管理
 - External Secrets Operator — K8sでベンダーシークレットマネージャーと連携
 
 ## マルチクラウド標準化
@@ -82,7 +82,7 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 
 | 抽象化レイヤー | 方法 | ツール |
 | --- | --- | --- |
-| **インフラプロビジョニング** | ベンダー中立IaC | [Crossplane](https://www.crossplane.io/) (K8sネイティブ), Terraformモジュール |
+| **インフラプロビジョニング** | 共通インターフェースでクラウドごとの実装を隠蔽 | [Crossplane](https://www.crossplane.io/) (Kubernetesネイティブ)、Terraformモジュール |
 | **デプロイ** | 統合GitOps | Argo CD (マルチクラスター) |
 | **シークレット** | 統合シークレット管理 | External Secrets Operator |
 | **可観測性** | 統合メトリクス/ログ | OpenTelemetry + Grafana |
@@ -113,7 +113,7 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 ### 標準とコミュニティ
 
 - [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
-- [Backstageドキュメント](https://backstage.io/docs/)
-- [Crossplaneドキュメント](https://docs.crossplane.io/)
+- [Backstageドキュメント](https://backstage.io/docs/landing-page/doc-landing-page/)
+- [Crossplaneドキュメント](https://docs.crossplane.io/latest/)
 - [Humanitec Platform Orchestrator](https://humanitec.com/)
 - [Team Topologies — Platform Teams](https://teamtopologies.com/)

@@ -1,6 +1,6 @@
 ---
 title: "Remote Access Management"
-description: "Compares managed services across vendors for securely accessing instances without SSH/RDP."
+description: "Compares managed services for accessing target instances without assigning them public IP addresses."
 ---
 
 > Last reviewed: September 2026
@@ -11,7 +11,7 @@ description: "Compares managed services across vendors for securely accessing in
 For network isolation and subnet design, see [VPC and Subnets](../../networking/vpc-subnet/); for identity and permission control, see [IAM](../../security/iam/) first. This document focuses on managed remote access that reaches instances without exposing public IPs.
 :::
 
-Traditionally, SSH (Linux) or RDP (Windows) is used to access servers. However, this comes with issues such as public IP exposure, SSH key management, and open security groups.
+SSH and RDP are common server administration protocols. Direct access over the internet requires care around management port exposure and SSH key handling.
 
 Cloud vendors provide **agent-based or proxy-based** managed access services, enabling secure access to instances in a private subnet without a public IP.
 
@@ -19,34 +19,34 @@ Cloud vendors provide **agent-based or proxy-based** managed access services, en
 
 | Item | Traditional (direct SSH/RDP) | Managed service |
 | --- | --- | --- |
-| **Public IP** | Required (or operate a separate Bastion Host) | Not required |
-| **Port exposure** | Inbound 22/3389 must be allowed | No inbound rule needed |
-| **Key management** | Manually distribute/rotate SSH keys | IAM-based authentication (no keys needed) |
-| **Audit logs** | Requires separate configuration | Session logs recorded automatically |
-| **Network path** | Internet → instance | Vendor internal channel (outbound only) |
+| **Target public IP** | Required for direct access over the internet | Not required |
+| **Port access** | Allow clients to reach the target SSH/RDP port | Agents connect outbound, proxies require scoped inbound access to the target port |
+| **Credential management** | Manage host credentials directly | IAM or equivalent controls service access. Host authentication depends on the connection method |
+| **Audit logs** | Configure host logs | Configure access auditing and session capture according to service capabilities |
+| **Network path** | Client → target | Service channel or managed proxy → target |
 
 ## Vendor Service Comparison
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Service name** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
+| **Service name** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
 | **Method** | Agent-based (SSM Agent) | Proxy-based (PaaS) | Proxy-based (TCP forwarding) | Proxy-based (managed Bastion) |
-| **Public IP required** | No | No | No | No |
-| **Inbound port** | None needed (outbound 443 only) | Not needed | Not needed | Not needed |
-| **Authentication** | IAM policy | Entra ID + RBAC | IAM + IAP policy | IAM policy |
-| **Session logs** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
-| **File transfer** | Supported (via S3 or port forwarding) | Native file upload | SCP over an IAP tunnel | Via SSH tunnel |
-| **Cost** | Free (SSM Agent included by default) | Billed hourly by SKU | Free (IAP itself) | Free (per session) |
+| **Target public IP required** | No | No | No | No |
+| **Target inbound ports** | None for Session Manager (outbound HTTPS to service endpoints) | Allow Bastion to reach the SSH/RDP port | Allow IAP to reach the target TCP port | Allow the Bastion private endpoint to reach the target port |
+| **Authentication and authorization** | IAM policies | Azure RBAC + VM sign-in credentials | IAM for tunnel access + VM sign-in credentials | IAM for session access + session SSH key |
+| **Access auditing and session capture** | CloudTrail / S3 or CloudWatch Logs | Bastion diagnostic logs / Premium session recording | Cloud Audit Logs | OCI Audit |
+| **File transfer** | SCP over SSH sessions | Native client with Standard or Premium | SCP over an IAP tunnel | Via an SSH tunnel |
+| **Cost** | No additional service charge for EC2 sessions | Developer is free, dedicated SKUs incur hourly and data transfer charges | Basic IAP for Google Cloud resources has no additional charge | No charge for Bastion itself |
 
 ## Key Differences
 
-**AWS Systems Manager Session Manager** — Works through the SSM Agent that's preinstalled on EC2. It's usable immediately with just IAM permissions, no separate infrastructure deployment, and no extra cost. Port forwarding lets you tunnel to other resources like RDS as well.
+**AWS Systems Manager Session Manager** — Configure SSM Agent, the required IAM permissions, and service endpoint connectivity for managed nodes. Port forwarding can reach other resources accessible from the managed node, such as RDS. The legacy Session Manager console page is scheduled for deprecation on December 31, 2026. You can start sessions, view history, and manage preferences in the unified Systems Manager console.
 
-**Azure Bastion** — A PaaS service deployed into a VNet that lets you open SSH/RDP sessions directly from a browser (Azure Portal). No separate client installation is needed, but the Bastion host itself is billed hourly.
+**Azure Bastion** — Open SSH or RDP sessions in a browser through the Azure portal. The Premium SKU supports private-only deployment, which requires no public IP on the bastion itself.
 
-**Google Cloud Identity-Aware Proxy (IAP)** — Part of Google's zero-trust access model. TCP forwarding lets you create a tunnel not just for SSH/RDP but for any arbitrary port. The same IAP is also used for web application access control.
+**Google Cloud Identity-Aware Proxy (IAP)** — TCP forwarding connects to allowed TCP ports on target VMs, including SSH and RDP. IAP can also control access to web applications.
 
-**OCI Bastion** — A managed Bastion service where you specify a TTL (up to 3 hours) when creating a session. It's automatically cleaned up after the session expires, leaving no long-lived access path.
+**OCI Bastion** — Set a time to live of up to three hours when creating a session. The session expires at the end of that period.
 
 :::note
 **Reducing VPN reliance:** With AWS Verified Access supporting TCP/SSH/RDP/DB protocols in addition to HTTP(S), VPN reliance can be greatly reduced for the supported protocols. For a comparison of each vendor's ZTNA service, see [Zero Trust](../../security/zero-trust/).
@@ -94,10 +94,10 @@ Since shell access can't be eliminated entirely, design a policy for **who can a
 
 **Examples of JIT access implementation:**
 
-- **AWS** — IAM Identity Center + Permission Set (time-limited), or SSM Session Manager + Approval Workflow
-- **Azure** — Privileged Identity Management (PIM) — approval + TTL when activating a role
+- **AWS** — Configure node access requests and approval policies with Systems Manager Just-in-time node access
+- **Azure** — Limit role activation duration in Privileged Identity Management (PIM) and require approval when needed
 - **Google Cloud** — PAM (Privileged Access Manager) — Just-In-Time access request/approval
-- **OCI** — OCI Bastion session TTL (up to 3 hours) + IAM dynamic groups
+- **OCI** — Use IAM policies to restrict who can create Bastion sessions and set the session TTL (up to three hours)
 
 ### Access Method Selection Criteria
 
@@ -105,7 +105,7 @@ Since shell access can't be eliminated entirely, design a policy for **who can a
 | --- | --- |
 | Routine operations (log checks, config changes) | Use a managed service |
 | Emergency incident response | Managed service + pre-configured permissions (break-glass) |
-| Bulk command execution across servers | AWS Run Command / Azure Run Command / Google Cloud OS Config |
+| Bulk command execution across servers | AWS Run Command / Azure Run Command |
 | Temporary access to dev/test environments | IAP tunnel or Session Manager port forwarding |
 | SSH keys required by regulation | OCI Bastion (SSH key-based session) |
 
@@ -128,52 +128,52 @@ Shell access needs to be recorded: **who, when, on which instance, and what was 
 
 | Vendor | API/management log | Session content log | Storage location |
 | --- | --- | --- | --- |
-| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager session logging (command input/output stream) | CloudTrail → S3, session logs → S3/CloudWatch Logs |
-| Azure | **Activity Log** (Bastion connection events) | Bastion diagnostic logs (connection metadata) | Log Analytics Workspace |
-| Google Cloud | **Cloud Audit Logs** (IAP tunnel creation/termination) | OS Login audit logs (metadata only, command content not recorded) | Cloud Logging |
-| OCI | **Audit Log** (Bastion session creation/expiration) | OCI Logging (session metadata) | OCI Logging / Object Storage |
+| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager shell input and output (requires configuration) | CloudTrail → S3, session logs → S3/CloudWatch Logs |
+| Azure | Bastion diagnostic logs (connection metadata) | Graphical session recording in Premium | Diagnostic logs → Log Analytics or another configured destination, recordings → Blob Storage |
+| Google Cloud | **Cloud Audit Logs** (IAP authorization events) | Configure on the target OS as needed | Audit logs → Cloud Logging |
+| OCI | **OCI Audit** (Bastion API calls) | Configure on the target OS as needed | API audit logs → OCI Audit |
 
 **CloudTrail integration (AWS example):**
 
 CloudTrail automatically records the "management actions" of session access:
 
 - `StartSession` — Who opened a session on which instance (user ARN, instance ID, time)
-- `TerminateSession` — Session end time
-- `SendCommand` (Run Command) — Record of remote command execution (including command content)
-- These events can integrate with [Security Posture Management](../../security/security-posture/)'s GuardDuty/Security Hub to automatically detect abnormal patterns
+- `TerminateSession` — Time the API was called to terminate a session
+- `SendCommand` (Run Command) — Request to run a remote command
+- To detect anomalous access, send audit logs to the monitoring tools used for [security posture management](../../security/security-posture/) and configure detection rules.
 
 **Logging configuration checklist:**
 
-- [ ] Confirm API audit logging is enabled (CloudTrail/Activity Log/Audit Logs — enabled by default in most cases)
+- [ ] Check that each service collects the required API audit and access events
 - [ ] Enable session content logging (AWS: configure S3/CloudWatch in Session Manager Preferences)
 - [ ] Enable command input/output recording (disabled by default on AWS — must be explicitly turned on)
-- [ ] Set a log retention period (1-7 years depending on compliance requirements)
+- [ ] Set log retention according to applicable regulations and organizational policy
 - [ ] Encrypt logs (encrypt at rest with KMS/Key Vault)
-- [ ] Prevent log tampering (S3 Object Lock, immutable storage, etc.)
+- [ ] Check that tamper protection is compatible with the recording service
 - [ ] SIEM integration (detect anomalous patterns: access at unusual hours, mass command execution, access to unapproved instances)
 
 :::caution
-**AWS Session Manager doesn't record command input/output by default.** You must explicitly enable logging to S3 or CloudWatch Logs in Session Manager Preferences. If not enabled, CloudTrail records only "who connected," not "what they did."
+**Configure logging to capture AWS Session Manager shell input and output.** Select S3 or CloudWatch Logs in session preferences. Session Manager cannot record the contents of SSH or port-forwarding sessions.
 :::
 
 ## Common Mistakes
 
-- **Opening SSH port 22 to 0.0.0.0/0** — This immediately exposes the instance to bot brute-force attacks. Using a managed access service removes the need to open an inbound port.
+- **Opening SSH port 22 to 0.0.0.0/0** — Keep management ports off the public internet. For proxy-based access, restrict the target port to the connection sources documented by the vendor.
 - **Sharing a common SSH key across multiple team members** — You can't identify who connected. Use IAM-based authentication to track access per individual.
-- **Not enabling session logging** — There's no evidence of "who did what" when an incident occurs. AWS Session Manager is disabled by default, so it must be explicitly turned on.
+- **Leaving session logging disabled** — Enable recording for supported session types and verify that logs are collected for incident investigations.
 
 ## Checklist
 
 - [ ] Do production instances have no public IP and get accessed only through a managed service (Session Manager/Bastion/IAP)?
 - [ ] Is a JIT (Just-In-Time) approval workflow applied for production access?
-- [ ] Is command input/output logged for every session, and does the retention period meet compliance requirements?
+- [ ] Have you verified command input/output capture for access methods that require it, and does retention meet compliance requirements?
 
 ## References
 
 ### AWS
 
 - [AWS Systems Manager Session Manager Documentation](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
-- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/execute-remote-commands.html)
+- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html)
 
 ### Azure
 
@@ -182,9 +182,9 @@ CloudTrail automatically records the "management actions" of session access:
 
 ### Google Cloud
 
-- [Google Cloud IAP TCP Forwarding Documentation](https://cloud.google.com/iap/docs/using-tcp-forwarding)
+- [Google Cloud IAP TCP Forwarding Documentation](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
 
 ### OCI
 
 - [OCI Bastion Documentation](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm)
-- [OCI IAM Dynamic Groups and Policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingdynamicgroups.htm)
+- [OCI Bastion IAM policies](https://docs.oracle.com/en-us/iaas/Content/Bastion/Reference/bastionpolicyreference.htm)

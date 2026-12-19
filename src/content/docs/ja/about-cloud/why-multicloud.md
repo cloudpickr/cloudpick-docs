@@ -29,8 +29,8 @@ ISO/IEC 22123-1では、マルチクラウドを *「2つ以上のクラウド�
 
 マルチクラウドはすでに主流の戦略です。
 
-- CNCF Annual Survey 2024によると、企業の約60%が2つ以上のクラウドを使用しています。
-- Flexera 2024 State of the Cloud Reportでは、企業の89%がマルチクラウド戦略を採用していると報告されています。
+- Flexera 2024 State of the Cloud Reportによると、回答企業の89%がマルチクラウドを利用しています。
+- Flexera 2026 State of the Cloud Reportでは、回答企業の73%がハイブリッドクラウドを運用しており、マルチクラウド採用も前年比で2ポイント上昇したものの、プライベートクラウドなしでパブリックマルチクラウドのみを単独運用する企業は14%にとどまります。
 
 ## 導入動機
 
@@ -46,10 +46,10 @@ ISO/IEC 22123-1では、マルチクラウドを *「2つ以上のクラウド�
 
 各ベンダーの強みを組み合わせる戦略です。
 
-- **AI/ML**: Google Cloud Vertex AI + BigQueryで学習、Amazon SageMaker AIでサービング
+- **AI/ML**: Google Cloud Gemini platform(旧Vertex AI) + BigQueryで学習、Amazon SageMaker AIでサービング
 - **データ分析**: Google Cloud BigQuery(分析) + AWS S3(保存)
-- **エンタープライズ**: Azure Entra ID(ID統合) + AWS(インフラ)
-- **DB中心**: OCI Autonomous DB + AWS(アプリサーバー)
+- **エンタープライズ**: Microsoft Entra ID(ID統合) + AWS(インフラ)
+- **DB中心**: OCI Autonomous AI Database + AWS(アプリサーバー)
 
 ### M&Aと組織統合
 
@@ -144,7 +144,7 @@ M&A時に被買収企業が異なるベンダーを使用している場合、�
 
 ### AWS
 
-- [AWS — Prescriptive Guidance: Strategy for multicloud](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud/welcome.html)
+- [AWS — Multicloud Solutions](https://aws.amazon.com/multicloud/)
 
 ### Azure
 
@@ -152,7 +152,7 @@ M&A時に被買収企業が異なるベンダーを使用している場合、�
 
 ### Google Cloud
 
-- [Google Cloud — Hybrid and Multi-cloud Reference Architectures](https://cloud.google.com/architecture/network-hybrid-multicloud)
+- [Google Cloud — Hybrid and Multi-cloud Reference Architectures](https://docs.cloud.google.com/architecture/network-hybrid-multicloud)
 
 ### OCI
 
@@ -160,10 +160,11 @@ M&A時に被買収企業が異なるベンダーを使用している場合、�
 
 ### 標準とコミュニティ
 
-- [ISO/IEC 22123-1 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — マルチクラウドの公式定義
-- [ISO/IEC 22123-3 — Multi-cloud reference architecture](https://www.iso.org/standard/90339.html) — マルチクラウドリファレンスアーキテクチャ標準
+- [ISO/IEC 22123-1 — Cloud computing: Vocabulary](https://www.iso.org/standard/82758.html) — マルチクラウドの公式定義
+- [ISO/IEC 22123-3 — Cloud computing: Reference architecture](https://www.iso.org/standard/82759.html) — クラウドコンピューティングリファレンスアーキテクチャ標準
 - [NIST SP 500-292 — Cloud Computing Reference Architecture](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) — クラウドリファレンスアーキテクチャ
-- [NIST Multi-Cloud Security Public Working Group](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) — マルチクラウドセキュリティリファレンス
+- [NIST Multi-Cloud Security Public Working Group](https://csrc.nist.gov/projects/mcspwg) — マルチクラウドセキュリティリファレンス
 - [CNCF Annual Survey 2024](https://www.cncf.io/reports/cncf-annual-survey-2024/) — クラウドネイティブ採用状況、マルチクラウド統計
-- [FinOps Foundation — FOCUS Specification](https://finops.org/framework) — マルチクラウドコストデータの標準化
+- [Flexera — 2026 State of the Cloud Report](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) — ハイブリッド・マルチクラウド採用状況
+- [FinOps Foundation — FOCUS Specification](https://focus.finops.org/) — マルチクラウドコストデータの標準化
 - [Cloud Security Alliance — Security Guidance](https://cloudsecurityalliance.org/research/guidance) — マルチクラウドセキュリティガイド

@@ -41,8 +41,8 @@ Apache Lucene (search engine library)
 ```
 
 - **Solr**: Still used, but there are almost no cloud-managed offerings. Often remains in on-premises legacy systems
-- **Elasticsearch**: Elastic changed its license (SSPL). Offered as managed via Elastic Cloud
-- **OpenSearch**: Forked by AWS. The mainstream managed option in the cloud. A similar story to Valkey (license issue → open-source fork)
+- **Elasticsearch**: Elastic changed its license (ELv2/SSPL, later adding AGPLv3). Offered as managed via Elastic Cloud
+- **OpenSearch**: Forked by AWS in 2021 and now hosted under the Linux Foundation. A similar story to Valkey (license issue → open-source fork)
 
 ### Why log analytics is really "search"
 
@@ -64,10 +64,10 @@ This document focuses on full-text search and log analytics.
 
 | Vendor | Full-text search | AI search (hybrid) | Log analytics |
 | --- | --- | --- | --- |
-| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
-| Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/) | AI Search (vector + keyword + semantic) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
-| Google Cloud | — (Firestore full-text search is limited) | [Vertex AI Search](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
-| OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm) |
+| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (managed & Serverless) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/) | Foundry IQ / AI Search (vector + keyword + semantic) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
+| Google Cloud | — (no dedicated engine; Firestore Enterprise supports text search) | [Agent Search (formerly Vertex AI Search)](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
+| OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Log Analytics (formerly Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) |
 
 ## What to choose when
 
@@ -76,7 +76,7 @@ This document focuses on full-text search and log analytics.
 | Product catalog search (keyword + filters) | OpenSearch, Azure AI Search |
 | AI-based question answering (RAG) | [Vector Store](../../ai/vector-store/) + hybrid search |
 | Large-scale log search + dashboards | OpenSearch (Dashboards), Log Analytics, Cloud Logging |
-| Cost-minimized long-term log retention + querying | S3 + Athena, BigQuery, OCI Object Storage + Logging Analytics |
+| Cost-minimized long-term log retention + querying | S3 + Athena, BigQuery, OCI Object Storage + Log Analytics |
 | Multilingual and CJK morphological analysis needed | OpenSearch (nori, kuromoji plugins), Azure AI Search (language-specific analyzers) |
 
 ## Common mistakes
@@ -100,15 +100,15 @@ This document focuses on full-text search and log analytics.
 
 ### Azure
 
-- [Azure AI Search documentation](https://learn.microsoft.com/azure/search/)
+- [Foundry IQ (Azure AI Search) documentation](https://learn.microsoft.com/azure/search/)
 - [Log Analytics documentation](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs)
 
 ### Google Cloud
 
-- [Vertex AI Search documentation](https://cloud.google.com/generative-ai-app-builder/docs)
+- [Agent Search (formerly Vertex AI Search) documentation](https://cloud.google.com/generative-ai-app-builder/docs)
 - [Cloud Logging documentation](https://cloud.google.com/logging/docs)
 
 ### OCI
 
 - [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm)
-- [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm)
+- [OCI Log Analytics (formerly Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm)

@@ -70,8 +70,8 @@ OLTP(트랜잭션)와 OLAP(분석)을 같은 DB에서 처리하면 서로 성능
 
 | 기능 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **멀티 AZ 동기** | RDS Multi-AZ, Aurora 스토리지 복제 | Zone-redundant HA | Cloud SQL HA | ADB 자동 HA |
-| **읽기 복제본** | Aurora Read Replica | Read Replica | Cloud SQL Read Replica | ADB Read-only Replica |
+| **멀티 AZ 동기** | RDS Multi-AZ, Aurora 스토리지 복제 | Zone-redundant HA | Cloud SQL HA | ADB 자동 HA (Autonomous Data Guard 로컬 대기) |
+| **읽기 복제본** | RDS / Aurora Read Replica | Read Replica | Cloud SQL Read Replica | ADB Refreshable Clone (읽기 전용) |
 | **크로스 리전** | Aurora Global Database | Geo-replication | Cross-Region Replica | Autonomous Data Guard |
 
 ## 백업과 PITR
@@ -79,9 +79,9 @@ OLTP(트랜잭션)와 OLAP(분석)을 같은 DB에서 처리하면 서로 성능
 | 벤더 | 백업 보존 기간 | PITR |
 | --- | --- | --- |
 | AWS RDS / Aurora | 최대 35일 | 초 단위 복구 |
-| Azure SQL Database | 최대 35일 | 초 단위 복구 |
-| Google Cloud Cloud SQL / AlloyDB | 최대 365일 | 초 단위 복구 |
-| OCI Autonomous Database | 최대 60일 | 초 단위 복구 |
+| Azure SQL Database | 최대 35일 (Basic 7일) | 초 단위 복구 |
+| Google Cloud Cloud SQL / AlloyDB | 자동 백업 최대 365개·1년 | PITR 1–35일 (Cloud SQL Enterprise 7일, AlloyDB 마이크로초) |
+| OCI Autonomous AI Database | 최대 60일 | 임의 시점 복구 |
 
 :::note
 백업 전략과 DR 구성 상세는 [백업과 복구](../../storage/backup/), [재해복구](../../governance/dr/)를 참고하세요.
@@ -93,7 +93,7 @@ DB 커넥션은 유한한 리소스입니다. 특히 서버리스/오토스케�
 
 | 문제 | 대응 |
 | --- | --- |
-| 커넥션 고갈 | 커넥션 풀러(RDS Proxy, Cloud SQL Auth Proxy, PgBouncer) 사용 |
+| 커넥션 고갈 | 커넥션 풀러(RDS Proxy, Cloud SQL Managed Connection Pooling, PgBouncer) 사용 |
 | 서버리스 함수 동시성 폭발 | Reserved Concurrency로 제한 + 커넥션 풀러 필수 |
 | 유휴 커넥션 점유 | idle timeout 설정, 커넥션 재사용 |
 
@@ -151,18 +151,18 @@ NoSQL은 RDB와 달리 **쿼리 패턴을 먼저 정하고 키를 설계**해야
 ### Azure
 
 - [Azure Database for PostgreSQL 문서](https://learn.microsoft.com/azure/postgresql/)
-- [Azure SQL Database 고가용성](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla)
+- [Azure SQL Database 고가용성](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla-local-zone-redundancy?view=azuresql)
 - [Azure SQL Database 읽기 복제본(읽기 배율 확장)](https://learn.microsoft.com/azure/azure-sql/database/read-scale-out)
 
 ### Google Cloud
 
 - [Cloud SQL 고가용성 개요](https://cloud.google.com/sql/docs/postgres/high-availability)
 - [Cloud SQL 읽기 복제본](https://cloud.google.com/sql/docs/postgres/replication)
-- [Cloud SQL Auth Proxy](https://cloud.google.com/sql/docs/postgres/sql-proxy)
+- [Cloud SQL Managed Connection Pooling](https://cloud.google.com/sql/docs/postgres/managed-connection-pooling)
 
 ### OCI
 
-- [OCI Autonomous Database 문서](https://docs.oracle.com/en-us/iaas/autonomous-database/index.html)
+- [OCI Autonomous AI Database 문서](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-intro-adb.html)
 - [Autonomous Data Guard](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-data-guard.html)
 
 ### 표준·도구

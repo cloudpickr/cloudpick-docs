@@ -35,9 +35,9 @@ flowchart TD
 
 | Vendor | Internal transit | Direct inter-cloud connection |
 | --- | --- | --- |
-| AWS | Transit Gateway | AWS Interconnect – multicloud |
-| Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect (AWS GA, Google Cloud preview), Oracle Interconnect |
-| Google Cloud | Network Connectivity Center (NCC) | Google Cross-Cloud Interconnect |
+| AWS | AWS Transit Gateway / AWS Cloud WAN | AWS Interconnect – multicloud |
+| Azure | Virtual WAN / VNet Peering | [Azure Multicloud Interconnect](https://learn.microsoft.com/azure/multicloud-interconnect/overview) (AWS GA, Google Cloud preview), Oracle Interconnect for Azure |
+| Google Cloud | Network Connectivity Center (NCC) | Cross-Cloud Interconnect / Partner Cross-Cloud Interconnect |
 | OCI | DRG (Dynamic Routing Gateway) | Oracle Interconnect (Azure, Google Cloud, AWS) |
 
 ## Direct Inter-Vendor Connections (Cross-Cloud Interconnect)
@@ -49,7 +49,7 @@ At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multic
 | Service | Connection segment | Status |
 | --- | --- | --- |
 | [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA. Google Cloud (April 2026), OCI (July 2026, us-east-1). Azure GA (Nov 2026, AWS us-east-1, ap-southeast-2, eu-central-1) |
-| [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | Dedicated connection GA. Partner connection: AWS GA, Azure preview (1 Gbps) |
+| [**Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | Dedicated connection GA. [Partner connectivity](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-cci-for-csp-overview) is GA for AWS (including NCC integration) and in public preview for Azure (1 Gbps) |
 | [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. No OCI transfer fee. Azure charges depend on the ExpressRoute plan |
 | [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (July 2026). us-east-1. AWS bills hourly by bandwidth and tier |
 | [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-gcp.htm) | OCI ↔ Google Cloud | GA. Cross-cloud data transfer is free |
@@ -91,8 +91,8 @@ Estimate inter-cloud transfer costs using egress (outbound), port, and circuit c
 | Google Cloud → internet | Standard Tier example: $0.085/GiB after the free tier up to 10,240 GiB | Standard Tier includes the first 200 GiB/month per account |
 | OCI → internet | First 10 TB/month free | Overage rate varies by source geography |
 | AWS → Direct Connect | Rates vary by source region and Direct Connect location | Separate port-hour charges |
-| Azure → ExpressRoute | Included (Unlimited plan) | Included in circuit cost |
-| Google Cloud → Interconnect | ~$0.05/GB | Circuit cost separate |
+| Azure → ExpressRoute | Metered Data charges for outbound transfer. Unlimited Data includes transfer | Separate fixed port fee |
+| Google Cloud → Interconnect | About $0.05/GiB | Circuit cost separate |
 | OCI → FastConnect | No data transfer volume charge (private peering) | Port and circuit costs separate |
 
 > Google Cloud Interconnect transfer rates depend on the connection location and VLAN attachment region. The table rounds the $0.0484/GiB rate for connections within Indonesia. Connection or VLAN attachment charges are separate. Check each vendor’s official pricing for current rates.
@@ -112,7 +112,7 @@ DNS is at the core of service discovery in a multicloud environment. Since each 
 
 | Vendor | Service | Characteristics |
 | --- | --- | --- |
-| AWS | Route 53 Private Hosted Zone | VPC association. Conditional forwarding uses Resolver rules |
+| AWS | Route 53 Private Hosted Zone | VPC association. Conditional forwarding uses Route 53 VPC Resolver rules |
 | Azure | Azure Private DNS Zone | VNet link |
 | Google Cloud | Cloud DNS Private Zone | VPC binding |
 | OCI | OCI DNS Private View | VCN association |
@@ -123,10 +123,10 @@ Forward to each cloud's private DNS endpoint based on the domain suffix.
 
 | Domain pattern | Forwarding target |
 | --- | --- |
-| `*.aws.internal` | Route 53 Inbound Endpoint |
-| `*.azure.internal` | Azure DNS Private Resolver |
+| `*.aws.internal` | Route 53 VPC Resolver inbound endpoint |
+| `*.azure.internal` | Azure DNS Private Resolver inbound endpoint |
 | `*.gcp.internal` | Entry point created by a Cloud DNS inbound server policy |
-| `*.oci.internal` | OCI DNS Inbound Endpoint |
+| `*.oci.internal` | OCI Private DNS Resolver listening endpoint |
 | `*.corp.internal` | On-premises DNS |
 
 **Implementation steps:**
@@ -135,7 +135,7 @@ Forward to each cloud's private DNS endpoint based on the domain suffix.
 3. Use the on-premises DNS server or the hub VPC's DNS as the central forwarder
 
 :::note
-**Tip:** Using Route 53 Resolver's outbound endpoint as the hub lets AWS look up private records in Azure/Google Cloud.
+**Tip:** Using the Route 53 VPC Resolver outbound endpoint as the hub lets AWS look up private records in Azure/Google Cloud.
 :::
 
 ## Common Mistakes

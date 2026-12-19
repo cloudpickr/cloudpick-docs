@@ -19,28 +19,28 @@ However, with VMs users must still manage OS patching, security configuration, a
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | EC2 (M/C/R instances) | Widest variety of instance types. Per-second billing |
-| Azure | Virtual Machines (D/F/E series) | Strength in Windows workloads (license savings with Azure Hybrid Benefit) |
-| Google Cloud | Compute Engine (N/C/E/M machine series) | Custom Machine Type (freely configure CPU/memory ratio) |
-| OCI | OCI Compute | Flexible Shape allows freely combining CPU/memory. Ampere A1 free tier |
+| AWS | EC2 (M/C/R instances: latest M8/M9g, C8/C9g, R8/R9g, etc.) | Widest variety of instance types. Per-second billing |
+| Azure | Virtual Machines (D/F/E series: latest v7/v6, etc.) | Strength in Windows workloads (license savings with Azure Hybrid Benefit) |
+| Google Cloud | Compute Engine (N/C/E/M machine series: latest N4/N4D, C4/C4D, M4, etc.) | Custom Machine Type (freely configure CPU/memory ratio) |
+| OCI | OCI Compute (Standard4/Standard3, E6/E5, Ampere A4/A2/A1, etc.) | Flexible Shape allows freely combining CPU/memory. Ampere A1 free tier |
 
 ### Arm-based VM
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | EC2 Graviton (latest m9g/c9g/r9g, m8g, t9g (burstable, GA), t4g, etc.) | In-house designed Arm processors (latest Graviton5; earlier Graviton4/3/2 still offered). Better price-performance than x86. Graviton5 I9g/I9ge/X9g/X9gd are GA. C9gn (based on Nitro v7) and X9gdz are in preview. |
-| Azure | Cobalt 200 VMs (GA) / Cobalt 100 (Dpsv6, etc.) / Dpsv5 series | Based on in-house Cobalt 200/100 and Ampere Altra. Cobalt 200 is available in select regions, with expansion planned by the end of 2026. |
+| Azure | Cobalt 200 VMs (Dpsv7/Epsv7, etc., GA) / Cobalt 100 (Dpsv6, etc.) / Dpsv5 series | Based on in-house Cobalt 200/100 and Ampere Altra. Cobalt 200 is available in select regions, with expansion planned by the end of 2026. |
 | Google Cloud | Axion (C4A, N4A) / Tau T2A | In-house designed Axion and Arm-based general purpose |
-| OCI | Ampere A1 Compute | Based on Ampere Altra. Free tier available |
+| OCI | Ampere A4 / A2 / A1 Compute | Based on AmpereOne M (A4), AmpereOne (A2), and Ampere Altra (A1). Ampere A1 free tier available |
 
 ### GPU / AI accelerators
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | P7 (GA, through EC2 Capacity Blocks for ML), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + in-house chips (Inferentia, Trainium). G7 is the first major cloud offering of RTX PRO 4500 Blackwell |
-| Azure | NC, ND, NV series | NVIDIA A100, H100 |
-| Google Cloud | A3, A2, G2 series + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + in-house TPU (7th-generation Ironwood/TPU7x is GA, with 8th-generation TPU 8t/8i families coming soon) |
-| OCI | GPU Instances (A10, A100, H100) | NVIDIA GPU. Bare Metal option available |
+| AWS | P7 (GA, through EC2 Capacity Blocks for ML), P6 (P6-B200/B300, P6e-GB200/GB300), P5/P5en, G7/G7e, G6/G6e, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, GB300/GB200, B300/B200, H200/H100, RTX PRO 4500/6000 Blackwell, L40S/L4) + in-house chips (Inferentia, Trainium). G7 is the first major cloud offering of RTX PRO 4500 Blackwell |
+| Azure | ND (GB300-v6, GB200-v6, H200 v5, H100 v5, MI300X v5, etc.), NC (RTX PRO 6000 BSE v6, H100 v5, etc.), NV series | NVIDIA (GB300, GB200, H200, H100, A100, RTX PRO 6000 Blackwell) and AMD Instinct MI300X |
+| Google Cloud | A5X, A4X Max/A4X, A4, A3 (Ultra, etc.), A2, G4, G2 series + TPU (v5p/v6e/Ironwood) | NVIDIA (Vera Rubin, GB300/GB200, B200, H200/H100, RTX PRO 6000 Blackwell, L4) + in-house TPU (7th-generation Ironwood/TPU7x is GA, with 8th-generation TPU 8t/8i families coming soon) |
+| OCI | GPU Instances (GB300, GB200, B300, B200, H200, H100, RTX PRO 6000 Blackwell, L40S, A100, A10 / AMD MI355X, MI300X) | NVIDIA and AMD Instinct GPUs. Bare Metal option available |
 
 :::note
 To combine multiple GPU instances into one cluster for large-scale training/inference, you need to design the network, placement, distributed training, and capacity. See the [GPU Infrastructure](../../ai/gpu-infra/workload-and-architecture/) document set.
@@ -75,7 +75,7 @@ VMs are the **compute service with the greatest management burden**. You have to
 | You want to flexibly combine CPU and memory | Google Cloud Compute Engine (Custom Machine Type) or OCI (Flexible Shape) |
 | Your goal is Arm-based cost savings | AWS EC2 Graviton |
 | You want to use an Arm VM on the free tier | OCI Ampere A1 |
-| You need GPU/AI accelerators + in-house chips (Inferentia, Trainium) | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
+| You need GPU/AI accelerators + in-house chips (Inferentia, Trainium) | AWS EC2 (P7/P6/P5, Inf2, Trn1/Trn2/Trn3) |
 | You need a bare metal server | OCI Bare Metal, AWS Bare Metal, or Google Cloud C4D bare metal (GA). Local SSD `*-lssd-metal` machine types and support for up to 10 NICs per instance are GA as of 2026-12-15. A bare metal instance requires a dedicated host server. |
 
 ## Purchasing options (pricing models)

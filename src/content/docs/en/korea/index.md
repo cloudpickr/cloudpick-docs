@@ -69,6 +69,3 @@ This section covers policy and regulatory developments that change quickly. We r
 - [Data Protection and Workload Security](../security/data-protection/)
 - [Sovereign Landing Zone](../governance/landing-zone/#sovereign-landing-zone)
 
-## References
-
-- For international certifications and the vendor hub, see [Compliance](../governance/compliance/).

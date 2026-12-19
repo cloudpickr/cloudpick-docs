@@ -8,17 +8,13 @@
     "기존 문서 기준 마커 유지; 원문에 있는 표, 링크, 관련 문서와 참고 절을 번역 복구하고 중복 제목을 제거함.",
     "범위 밖 불일치는 수정하지 않음."
   ],
-  "target_path": "src/content/docs/en/ai/1p-vs-3p.md",
+  "target_path": "src/content/docs/en/about-cloud/support-plans.md",
   "changed_paths": [
     "src/content/docs/en/about-cloud/support-plans.md",
     "src/content/docs/en/ai/1p-vs-3p.md",
     "src/content/docs/en/ai/multicloud-ai.md",
     "src/content/docs/en/database/messaging.md",
-    "src/content/docs/en/korea/index.md",
-    "src/content/docs/en/singapore/index.md",
-    "src/content/docs/ja/ai/gpu-infra/distributed-training.md",
-    "src/content/docs/ja/korea/index.md",
-    "src/content/docs/ja/singapore/index.md"
+    "src/content/docs/ja/ai/gpu-infra/distributed-training.md"
   ],
   "generated_by_llm": true,
   "writer": {

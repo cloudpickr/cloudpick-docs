@@ -134,18 +134,18 @@ Gartnerが提示しAWSが拡張した**7Rフレームワーク**は、ワーク�
 
 | ベンダー | 製品 | 機能 |
 | --- | --- | --- |
-| AWS | [Application Migration Service (MGN)](https://aws.amazon.com/application-migration-service/) | ブロックレベルレプリケーション。最小ダウンタイムRehost |
-| Azure | [Azure Migrate: Server Migration](https://learn.microsoft.com/azure/migrate/migrate-services-overview) | VMware/Hyper-V/物理サーバー → Azure VM |
-| Google Cloud | [Migrate to Virtual Machines](https://cloud.google.com/migrate/virtual-machines/docs) | VMware/AWS/Azure → Compute Engine |
+| AWS | [AWS Transform MGN](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html) (旧Application Migration Service) | ブロックレベル連続レプリケーション。最小ダウンタイムRehost (エージェントレス複製は2027年12月サポート終了予定) |
+| Azure | [Azure Catalyst](https://learn.microsoft.com/azure/migrate/migrate-services-overview) (旧Azure Migrate: Server Migration) | VMware/Hyper-V/物理サーバー → Azure VM |
+| Google Cloud | [Migrate to Virtual Machines](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0) | VMware/AWS/Azure → Compute Engine |
 | OCI | [OCI Cloud Migrations](https://docs.oracle.com/en-us/iaas/Content/cloud-migration/home.htm) | VMware/AWS → OCI |
 
 ### コンテナ化
 
 | ベンダー | 製品 | 機能 |
 | --- | --- | --- |
-| AWS | [App2Container](https://aws.amazon.com/app2container/) | Java/.NETアプリをコンテナ化 |
-| Azure | [Migrate to containers](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Java → AKS |
-| Google Cloud | [Migrate to Containers](https://cloud.google.com/migrate/containers/docs) | VM → GKEコンテナ |
+| AWS | [AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html) (旧App2Container新規終了) | ソースコードのコンテナ化(ECS/EKS)および.NETモダナイゼーション |
+| Azure | [Azure Catalyst: App Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Java → AKS |
+| Google Cloud | [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs) | VM → GKEコンテナ |
 
 ## よくある間違い
 
@@ -157,22 +157,22 @@ Gartnerが提示しAWSが拡張した**7Rフレームワーク**は、ワーク�
 
 ### AWS
 
-- [AWS Cloud Migration](https://aws.amazon.com/cloud-migration/)
-- [AWS Migration Hub](https://aws.amazon.com/migration-hub/)
-- [AWS Application Migration Service](https://aws.amazon.com/application-migration-service/)
+- [AWS Migration and Modernization](https://aws.amazon.com/migration-and-modernization/)
+- [AWS Transform 文書](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html)
+- [AWS Transform MGN 文書](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)
 - [AWS Prescriptive Guidance: Migration Strategies (7R)](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 
 ### Azure
 
-- [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/)
-- [Cloud Adoption Framework — Migrate](https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/)
-- [Azure Migrate 文書](https://learn.microsoft.com/azure/migrate/)
+- [Azure Catalyst](https://azure.microsoft.com/products/catalyst/)
+- [Cloud Adoption Framework — Migrate](https://learn.microsoft.com/azure/cloud-adoption-framework/migration/readiness-discovery-inventory)
+- [Azure Catalyst 文書](https://learn.microsoft.com/azure/migrate/)
 
 ### Google Cloud
 
-- [Migration Center](https://cloud.google.com/migration-center/docs)
-- [Migrate to Virtual Machines](https://cloud.google.com/migrate/virtual-machines/docs)
-- [Migrate to Containers](https://cloud.google.com/migrate/containers/docs)
+- [Migration Center](https://docs.cloud.google.com/migration-center/docs)
+- [Migrate to Virtual Machines](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0)
+- [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs)
 
 ### OCI
 

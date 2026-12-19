@@ -134,18 +134,18 @@ Items to verify at the actual cutover moment.
 
 | Vendor | Product | Capability |
 | --- | --- | --- |
-| AWS | [Application Migration Service (MGN)](https://aws.amazon.com/application-migration-service/) | Block-level replication. Minimal-downtime Rehost |
-| Azure | [Azure Migrate: Server Migration](https://learn.microsoft.com/azure/migrate/migrate-services-overview) | VMware/Hyper-V/physical servers → Azure VM |
-| Google Cloud | [Migrate to Virtual Machines](https://cloud.google.com/migrate/virtual-machines/docs) | VMware/AWS/Azure → Compute Engine |
+| AWS | [AWS Transform MGN](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html) (formerly Application Migration Service) | Continuous block-level replication. Minimal-downtime Rehost (agentless replication ends support December 2027) |
+| Azure | [Azure Catalyst](https://learn.microsoft.com/azure/migrate/migrate-services-overview) (formerly Azure Migrate: Server Migration) | VMware/Hyper-V/physical servers → Azure VM |
+| Google Cloud | [Migrate to Virtual Machines](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0) | VMware/AWS/Azure → Compute Engine |
 | OCI | [OCI Cloud Migrations](https://docs.oracle.com/en-us/iaas/Content/cloud-migration/home.htm) | VMware/AWS → OCI |
 
 ### Containerization
 
 | Vendor | Product | Capability |
 | --- | --- | --- |
-| AWS | [App2Container](https://aws.amazon.com/app2container/) | Containerize Java/.NET apps |
-| Azure | [Migrate to containers](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Java → AKS |
-| Google Cloud | [Migrate to Containers](https://cloud.google.com/migrate/containers/docs) | VM → GKE containers |
+| AWS | [AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html) (App2Container closed to new customers) | Source code containerization (ECS/EKS) and .NET modernization |
+| Azure | [Azure Catalyst: App Containerization](https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes) | ASP.NET/Java → AKS |
+| Google Cloud | [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs) | VM → GKE containers |
 
 ## Common mistakes
 
@@ -157,22 +157,22 @@ Items to verify at the actual cutover moment.
 
 ### AWS
 
-- [AWS Cloud Migration](https://aws.amazon.com/cloud-migration/)
-- [AWS Migration Hub](https://aws.amazon.com/migration-hub/)
-- [AWS Application Migration Service](https://aws.amazon.com/application-migration-service/)
+- [AWS Migration and Modernization](https://aws.amazon.com/migration-and-modernization/)
+- [AWS Transform documentation](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html)
+- [AWS Transform MGN documentation](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)
 - [AWS Prescriptive Guidance: Migration Strategies (7R)](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 
 ### Azure
 
-- [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/)
-- [Cloud Adoption Framework — Migrate](https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/)
-- [Azure Migrate documentation](https://learn.microsoft.com/azure/migrate/)
+- [Azure Catalyst](https://azure.microsoft.com/products/catalyst/)
+- [Cloud Adoption Framework — Migrate](https://learn.microsoft.com/azure/cloud-adoption-framework/migration/readiness-discovery-inventory)
+- [Azure Catalyst documentation](https://learn.microsoft.com/azure/migrate/)
 
 ### Google Cloud
 
-- [Migration Center](https://cloud.google.com/migration-center/docs)
-- [Migrate to Virtual Machines](https://cloud.google.com/migrate/virtual-machines/docs)
-- [Migrate to Containers](https://cloud.google.com/migrate/containers/docs)
+- [Migration Center](https://docs.cloud.google.com/migration-center/docs)
+- [Migrate to Virtual Machines](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0)
+- [Migrate to Containers](https://docs.cloud.google.com/migrate/containers/docs)
 
 ### OCI
 

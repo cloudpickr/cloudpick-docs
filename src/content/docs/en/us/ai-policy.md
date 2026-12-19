@@ -64,11 +64,15 @@ Contrary to the federal deregulatory stance, state-level AI legislation has cont
 
 | State | Law | Status (as of September 2026) |
 | --- | --- | --- |
-| Colorado | Colorado AI Act (SB 24-205) | Original effective date of 2/1/2026 → delayed to 6/30/2026 by an August 2025 amendment → **repealed and replaced by SB 189 on 5/14/2026**, scaling back from comprehensive high-risk AI regulation to a disclosure-and-rights framework centered on Automated Decision-Making Technology (ADMT), with the effective date reset to **1/1/2027**. Separately, on 4/27/2026 a federal district court approved a stipulated stay agreed between the parties in the xAI lawsuit (with DOJ intervention in support), staying enforcement of the original act (SB 24-205) until 14 days after a merits ruling — a **procedural standstill**, not a ruling on the law's constitutionality |
+| Colorado | Colorado AI Act (SB 24-205) | Repealed and replaced on 5/14/2026. Effective date 1/1/2027. Stayed on 4/27/2026 until 14 days after a merits ruling. |
 | Texas | TRAIGA (Texas Responsible AI Governance Act, HB 149) | Effective 1/1/2026. Rather than Colorado-style comprehensive high-risk AI regulation, takes a narrower approach centered on **enumerated prohibited conduct** — AI that encourages suicide or crime, child sexual abuse material, non-consensual deepfakes, government social scoring, and the like — **plus a state-government AI-use disclosure requirement** |
 | California | SB 53 (Transparency in Frontier AI Act), AB 2013 (Training Data Transparency Act) | Both effective 1/1/2026. SB 53 requires frontier model developers to disclose their safety frameworks; AB 2013 requires detailed disclosure of generative AI systems' training data sources, types, and whether they include copyrighted material or personal information |
 | Illinois | HB 3773 and others | Effective 1/1/2026, regulating disclosure of AI use and preventing discrimination in areas such as employment |
 | New York | RAISE Act and others | Includes provisions taking effect in 2027, directed at frontier model safety regulation |
+
+- **Colorado** — Original effective date of 2/1/2026 → delayed to 6/30/2026 by an August 2025 amendment.
+- **Colorado** — The original act was **repealed and replaced by SB 189**, scaling back from comprehensive high-risk AI regulation to a disclosure-and-rights framework centered on Automated Decision-Making Technology (ADMT), with the effective date reset.
+- **Colorado** — Separately, a federal district court approved a stipulated stay agreed between the parties in the xAI lawsuit (with DOJ intervention in support), staying enforcement of the original act (SB 24-205) until after a merits ruling — a **procedural standstill**, not a ruling on the law's constitutionality.
 
 :::caution
 As the Colorado case shows, state AI law is a highly fluid area marked by repeated **effective-date delays, amendments, and litigation-driven enforcement halts**. Before operating or expanding AI services in a given state, the latest enforcement status should be individually confirmed with that state's Attorney General's office or a reliable legal tracker.

@@ -134,10 +134,13 @@ FinOpsの出発点は、**誰が、何に、いくら使ったか**を正確に�
 
 | ベンダー | タグ強制/監査 | 備考 |
 | --- | --- | --- |
-| AWS | [AWS Tag Policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)、[Resource Groups Tagging API](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html)、[Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) | Organizationレベルでタグポリシーを定義、Config Ruleで違反を検知 |
+| AWS | AWS Tag Policies、Resource Groups Tagging API、Cost Allocation Tags | Organizationレベルでタグポリシーを定義、Config Ruleで違反を検知 |
 | Azure | [Azure Policy タグenforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies)、[Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Management Group単位でタグポリシーを適用、継承ポリシーを提供 |
 | Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview)、[Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels)、[Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource TagsはIAMとポリシーに、Labelsはコスト分析に使用（用途を分離） |
-| OCI | [Tag Namespaces](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm)、[Tag Defaults](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm)、[Cost Tracking Tags](https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm) | Tag Namespaceでキーを管理、Tag DefaultsでCompartmentレベルの自動タグ付け |
+| OCI | Tag Namespaces、Tag Defaults、Cost Tracking Tags | Tag Namespaceでキーを管理、Tag DefaultsでCompartmentレベルの自動タグ付け |
+
+- **AWS** — タグ強制・監査ツールのリンク: [タグポリシー](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)、[リソースグループのタグ付け](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html)、[コスト配分タグ](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)。
+- **OCI** — タグ強制・監査ツールのリンク: [タグネームスペース](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm)、[タグデフォルト](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm)、[コスト追跡タグ](https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm)。
 
 ### デプロイパイプラインでの強制
 

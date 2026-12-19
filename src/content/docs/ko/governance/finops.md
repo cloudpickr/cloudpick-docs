@@ -134,10 +134,13 @@ FinOps의 출발점은 **누가, 무엇에, 얼마를 썼는가** 를 정확히 
 
 | 벤더 | 태그 강제/감사 | 참고 |
 | --- | --- | --- |
-| AWS | [AWS Tag Policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [Resource Groups Tagging API](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) | Organization 수준에서 태그 정책 정의, Config Rule로 규정 위반 탐지 |
+| AWS | AWS Tag Policies, Resource Groups Tagging API, Cost Allocation Tags | Organization 수준에서 태그 정책 정의, Config Rule로 규정 위반 탐지 |
 | Azure | [Azure Policy 태그 enforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies), [Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Management Group 단위로 태그 정책 적용, 상속 정책 제공 |
 | Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource Tags는 IAM과 정책에, Labels는 비용 분석에 사용 (용도 분리) |
-| OCI | [Tag Namespaces](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm), [Tag Defaults](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm), [Cost Tracking Tags](https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm) | Tag Namespace로 키 관리, Tag Defaults로 Compartment 수준 자동 태깅 |
+| OCI | Tag Namespaces, Tag Defaults, Cost Tracking Tags | Tag Namespace로 키 관리, Tag Defaults로 Compartment 수준 자동 태깅 |
+
+- **AWS** — 태그 강제·감사 도구 링크: [태그 정책](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [리소스 그룹 태깅](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [비용 할당 태그](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html).
+- **OCI** — 태그 강제·감사 도구 링크: [태그 네임스페이스](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm), [태그 기본값](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm), [비용 추적 태그](https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm).
 
 ### 배포 파이프라인에서의 강제
 

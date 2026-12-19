@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31229",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "governance/finops.md 태그 도구 표 137·140행, governance/landing-zone.md 가드레일 표 49행, us/ai-policy.md 콜로라도 현황 표 67행의 긴 셀을 ko/en/ja에서 짧게 줄이고 링크·Preview 제약·연혁을 표 바로 아래 불릿으로 옮긴 표현·배치 정리, 사실 변경 없음.",
+    "문서 기준 마커(ko: finops·landing-zone 2026년 10월, ai-policy 2026년 9월)는 유지한다. finops.md 58행과 문서 분리는 범위 밖이라 변경하지 않았다.",
+    "보류 항목 없음. 표 셀 내용을 바꿨으므로 표 바이트 동일 검사는 실패하며, 이 변경은 일반 재구성이다."
+  ],
+  "target_path": "src/content/docs/ko/governance/finops.md",
+  "changed_paths": [
+    "src/content/docs/ko/governance/finops.md",
+    "src/content/docs/en/governance/finops.md",
+    "src/content/docs/ja/governance/finops.md",
+    "src/content/docs/ko/governance/landing-zone.md",
+    "src/content/docs/en/governance/landing-zone.md",
+    "src/content/docs/ja/governance/landing-zone.md",
+    "src/content/docs/ko/us/ai-policy.md",
+    "src/content/docs/en/us/ai-policy.md",
+    "src/content/docs/ja/us/ai-policy.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "grok",
+    "provider": "xai"
+  },
+  "claim_ledger": []
+}

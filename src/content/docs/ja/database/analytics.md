@@ -66,12 +66,12 @@ Microsoft Fabric内のサーバーレスPostgreSQLである[Fabric HorizonDB](ht
 
 | ベンダー | レイクハウスアプローチ |
 | --- | --- |
-| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena(Apache Icebergサポート)。RedshiftのIceberg機能・サードパーティカタログ検出は一般提供、DuckDBを利用するAthenaはプレビュー（2026年12月、ワークグループで選択）、EMRとRedshiftのDuckDB導入は計画段階。 |
-| Azure | ADLS Gen2 + Synapse + Delta Lake(Microsoft Fabricに統合) |
-| Google Cloud | GCS + BigQuery(BigLakeで外部テーブル統合) |
-| OCI | Object Storage + Autonomous DW + OCI Data Flow(Spark) |
+| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena(Apache Icebergサポート)。RedshiftのIceberg機能と、GlueのSnowflake・Databricksカタログ連携は2026年11月に発表。DuckDBを利用するAthenaはプレビュー（2026年12月、ワークグループで選択）。EMRとRedshiftのDuckDBは予定。 |
+| Azure | ADLS Gen2 + Synapse + Delta Lake。新規レイクハウスはMicrosoft Fabric OneLake |
+| Google Cloud | GCS + BigQuery。外部テーブルはBigLakeテーブル（製品名BigLakeはGoogle Cloud Lakehouseに変更） |
+| OCI | Object Storage + Autonomous AI Lakehouse + OCI Data Flow(Spark) |
 
-- **AWS** — RedshiftのIcebergトランザクションとタイムトラベルは一般提供されています。Glue Data CatalogはSnowflake Horizon CatalogとDatabricks Unity Catalogのデータセットの検出を一般提供しています。
+- **AWS** — RedshiftはIcebergの複数ステートメントトランザクションとタイムトラベルをサポートします（2026年11月）。Glue Data CatalogはSnowflake Horizon CatalogとDatabricks Unity Catalogの連携を発表しました（2026年11月）。
 - **AWS** — [DuckDBを利用するAthena](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)はワークグループで選べるプレビューです（2026年12月）。EMRとRedshiftへのDuckDB導入は[計画段階](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)です。
 
 ## BI可視化ツール
@@ -81,9 +81,9 @@ Microsoft Fabric内のサーバーレスPostgreSQLである[Fabric HorizonDB](ht
 | ベンダー | BIツール | 特徴 |
 | --- | --- | --- |
 | AWS | [AWS Quick Sight](https://aws.amazon.com/quick/) | AWS Quick傘下のBI機能(旧QuickSight)。AIエージェントベースの自然言語クエリ、ダッシュボード、分析。Quick Desktopアプリからもアクセス可能 |
-| Azure | [Power BI](https://powerbi.microsoft.com/) | 最も広いユーザー基盤、Excelフレンドリー、Copilot統合 |
-| Google Cloud | [Looker / Looker Studio](https://cloud.google.com/looker) | LookMLベースのセマンティックレイヤー、Looker Studioは無料 |
-| OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) | Oracleネイティブ、セルフサービス可視化 |
+| Azure | [Power BI](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview) | Excel連携、Copilot統合、Microsoft FabricのBIワークロード |
+| Google Cloud | [Looker](https://cloud.google.com/looker) / [Data Studio](https://docs.cloud.google.com/data-studio/welcome) | LookMLベースのセマンティックレイヤー。Data Studio（旧Looker Studio）は無償版を提供 |
+| OCI | [Oracle Analytics Cloud](https://docs.oracle.com/en/cloud/paas/analytics-cloud/) | Oracleネイティブ。対話型可視化とレポート・ダッシュボード |
 | 3rd party | Tableau、Metabase、Apache Superset | ベンダー中立、マルチクラウド環境で有用 |
 
 BIツールが重要な理由:
@@ -98,14 +98,14 @@ BIツールが重要な理由:
 | インフラ管理の最小化 + クエリベース課金 | BigQuery |
 | 既存AWSデータレイク(S3)との統合 | Redshift + Spectrum |
 | SQL + Spark + BI統合プラットフォーム | Synapse / Microsoft Fabric |
-| Oracle DBワークロード + 自動チューニング | OCI Autonomous DW |
+| Oracle DBワークロード + 自動チューニング | OCI Autonomous AI Lakehouse |
 | コスト予測可能性(固定容量) | Redshiftクラスタ / BigQueryスロット予約 |
 | 断続的な分析(コスト最小化) | BigQueryオンデマンド / Redshift Serverless / Synapseサーバーレス |
 
 ## よくある間違い
 
 - **運用DBで直接分析クエリを実行** — OLTPとOLAPを分離しないと分析クエリがトランザクション処理性能を低下させます。必ず分析専用プラットフォームに分離してください。
-- **クエリスキャン量ベースの課金でSELECT *を乱用** — BigQueryなどスキャン量課金モデルで必要なカラムのみを指定しないと、コストが数十倍増加します。
+- **クエリスキャン量ベースの課金でSELECT *を乱用** — BigQueryなどスキャン量課金モデルで必要なカラムのみを指定しないと、スキャン量が増えてコストが大きくなります。
 - **データレイクにガバナンスなしでデータを蓄積** — スキーマ管理、アクセス制御、データカタログなしで蓄積すると「データスワンプ(Data Swamp)」になります。
 
 ## チェックリスト
@@ -125,6 +125,7 @@ BIツールが重要な理由:
 ### Azure
 
 - [Azure Synapse Analytics ドキュメント](https://learn.microsoft.com/azure/synapse-analytics/)
+- [Microsoft Fabric ドキュメント](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview)
 
 ### Google Cloud
 
@@ -132,7 +133,7 @@ BIツールが重要な理由:
 
 ### OCI
 
-- [OCI Autonomous Data Warehouse ドキュメント](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html)
+- [Oracle Autonomous AI Lakehouse](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html)
 
 ### 標準とコミュニティ
 

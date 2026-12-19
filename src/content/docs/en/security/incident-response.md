@@ -36,7 +36,7 @@ graph LR
 | Situation | Action | Vendor-specific method |
 | --- | --- | --- |
 | **Leaked API keys or credentials** | Disable the key and separately revoke sessions and tokens already issued | AWS: disable the access key and revoke affected role sessions. Azure: revoke Microsoft Entra ID user sessions. Google Cloud: disable the compromised service account key. If existing short-lived credentials must also be revoked, disable the service account |
-| **Compromised roles or permissions** | Restrict the compromised principal’s permissions and verify that issued sessions are blocked | AWS: revoke role sessions. Azure: block user access and revoke sessions. Google Cloud: review and revoke IAM roles granted to the compromised principal |
+| **Compromised roles or permissions** | Restrict the compromised principal’s permissions and verify that issued sessions are blocked | AWS: revoke role sessions and keep a persistent Deny by updating the role trust policy or using an SCP or permissions boundary (session revocation blocks only credentials issued before the cutoff). Azure: block user access and revoke sessions. Google Cloud: review and revoke IAM roles granted to the compromised principal |
 | **Entire account compromised** | Restrict access at the account, subscription, or project level and preserve evidence collection and recovery access | Coordinate through the organization’s management account and vendor support. Verify the impact and recovery permissions before applying restrictions |
 
 ### Network-Based Isolation

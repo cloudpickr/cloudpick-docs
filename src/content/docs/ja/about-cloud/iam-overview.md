@@ -44,7 +44,7 @@ ID種別ごとの管理（人/デバイス/サードパーティ）、最小権�
 | ベンダー | モデル | 特徴 |
 | --- | --- | --- |
 | **AWS** | ポリシーベース（JSON） | IDベース + リソースベースのポリシーの組み合わせ |
-| **Azure** | RBAC（ロールベース） | 組み込み/カスタムロール。範囲（サブスクリプション/リソースグループ/リソース）指定。Conditional Accessによる動的制御 |
+| **Azure** | RBAC（ロールベース） | 組み込み/カスタムロール。範囲（管理グループ/サブスクリプション/リソースグループ/リソース）指定。Conditional Accessによる動的制御 |
 | **Google Cloud** | RBAC（ロールベース、階層継承） | 組織→フォルダ→プロジェクトの継承。Workload Identity Federationで外部トークンを直接使用 |
 | **OCI** | ポリシーベース | `Allow <subject> to <verb> <resource-type> in <location>`構文。コンパートメント階層の継承 |
 

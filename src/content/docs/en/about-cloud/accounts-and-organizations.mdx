@@ -13,12 +13,12 @@ Consider why on-premises environments separate servers by department. Sharing th
 
 | Problem | Why Multi-Account Solves It |
 | --- | --- |
-| **No security boundary** | The account is the isolation unit — an incident in one account doesn't propagate to another |
-| **Difficult cost tracking** | Costs are automatically separated per account/project |
-| **Complex permission management** | Independent IAM per account + organization policies cap the maximum scope |
-| **Shared service quotas** | Quotas are independent per account — one team exhausting its quota doesn't affect another |
+| **No security boundary** | Separating resources across accounts or projects can reduce the blast radius of an incident |
+| **Difficult cost tracking** | Use accounts or projects to group usage costs |
+| **Complex permission management** | Grant permissions at resource hierarchy scopes and apply higher-level organization policies |
+| **Shared service quotas** | Limit the impact of exhausting quotas that apply per account |
 
-To solve these problems, every vendor recommends a **multi-account structure**.
+Consider a multi-account structure when you need to isolate environments and track costs.
 
 :::note
 For **how to actually build** a multi-account structure — VPC separation, guardrails, rollout order, checklists — see [Landing Zone](../../governance/landing-zone/). This document covers the concepts of why and how to divide accounts.
@@ -28,18 +28,18 @@ For **how to actually build** a multi-account structure — VPC separation, guar
 
 | Concept | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Organization** | Organization | Tenant | Organization | Tenancy |
-| **Intermediate group** | OU (Organizational Unit) | Management Group | Folder | Compartment (nested) |
-| **Isolation unit** | Account | Subscription | Project | Compartment |
-| **Resource group** | — (replaced by tags) | Resource Group | — (replaced by labels) | — |
-| **Organization policy** | SCP | Azure Policy | Organization Policy | Compartment Policy |
+| **Organization** | Organization | Microsoft Entra tenant | Organization | Organization (managed by the parent tenancy) |
+| **Intermediate group** | OU (Organizational Unit) | Management Group | Folder | Compartment (nested within a tenancy) |
+| **Isolation unit** | Account | Subscription | Project | Tenancy or Compartment (permission scope) |
+| **Resource group** | AWS Resource Groups (tag- or stack-based) | Resource Group | — (use labels to categorize) | Compartment |
+| **Organization policy** | SCP, RCP | Azure Policy | Organization Policy | Organization Management Governance Rules |
 
 <Tabs>
 <TabItem label="AWS">
 **Organization → OU → Account**
 
-- Account = permission boundary = cost boundary (identical)
-- SCPs limit the maximum allowed scope for an OU/Account (guardrails)
+- An account scopes permissions and usage reporting. The organization management account consolidates member account charges.
+- SCPs limit permissions for principals in member accounts. RCPs limit access permissions for member account resources in supported services.
 - Control Tower provides automated setup based on best practices
 </TabItem>
 
@@ -54,16 +54,16 @@ For **how to actually build** a multi-account structure — VPC separation, guar
 <TabItem label="Google Cloud">
 **Organization → Folder → Project**
 
-- Project = permission boundary, Billing Account = cost boundary (separate, most flexible)
-- A Project can be freely moved to a different Billing Account
+- A project scopes resource permissions, and a Cloud Billing account pays for the project's usage.
+- With the required permissions, you can change the Cloud Billing account linked to a project.
 - Organization Policy constrains at the Folder/Project level
 </TabItem>
 
 <TabItem label="OCI">
-**Tenancy → Compartment (nested)**
+**Organization → Tenancy → Compartment (nested)**
 
-- Compartment = permission boundary, Tenancy = cost boundary (separate)
-- Compartment plays the role of both OU and Account simultaneously
+- Organization Management can manage parent and child tenancies and map subscriptions.
+- A tenancy is a resource isolation boundary. A compartment groups resources and scopes delegated permissions within a tenancy.
 - IAM Policy inherits at the Compartment level
 </TabItem>
 </Tabs>
@@ -74,11 +74,11 @@ Account separation alone isn't enough. Three layers must work together.
 
 | Layer | Role | Example |
 | --- | --- | --- |
-| **Account isolation** | Limits the blast radius of failures/incidents | Account, Subscription, Project, Compartment |
-| **Organization policy (guardrails)** | Limits the maximum scope an account can act within | SCP, Azure Policy, Organization Policy |
+| **Account isolation** | Limit the blast radius of failures or incidents | Account, Subscription, Project, Tenancy |
+| **Organization policies (guardrails)** | Constrain resource configuration or maximum permissions | SCP, RCP, Azure Policy, Organization Policy, OCI Governance Rules |
 | **IAM (permission granting)** | Grants actual permissions to users/services | IAM Policy, RBAC, IAM Binding |
 
-Example: if an SCP allows only permitted regions, then no matter how broad the permissions granted via IAM, access to other regions remains impossible.
+An explicit deny in an SCP blocks the request for principals in affected member accounts even if IAM allows it.
 
 :::note
 For IAM design details, see [IAM Overview](../../about-cloud/iam-overview/) → [IAM Design in Practice](../../security/iam/).

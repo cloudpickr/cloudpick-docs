@@ -13,12 +13,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 | 問題 | マルチアカウントで解決される理由 |
 | --- | --- |
-| **セキュリティ境界の欠如** | アカウントが分離単位 — あるアカウントの事故が他のアカウントに波及しない |
-| **コスト追跡の困難** | アカウント/プロジェクト単位でコストが自動的に分離される |
-| **権限管理の複雑さ** | アカウント別の独立したIAM + 組織ポリシーで最大範囲を制限 |
-| **サービスクォータの共有** | アカウント別クォータが独立 — 一つのチームが使い切っても他のチームには無関係 |
+| **セキュリティ境界の欠如** | アカウントやプロジェクトを分けることで、事故の影響範囲を抑えられる |
+| **コスト追跡の困難** | アカウントやプロジェクトをコスト集計に利用 |
+| **権限管理の複雑さ** | リソース階層ごとに権限を付与し、上位の組織ポリシーを適用 |
+| **サービスクォータの共有** | アカウント単位のクォータを使い切った場合の影響範囲を分離 |
 
-これらの問題を解決するため、各ベンダーとも**マルチアカウント構造**を推奨しています。
+環境の分離やコスト追跡が必要な場合は、マルチアカウント構造を検討してください。
 
 :::note
 マルチアカウント構造を**実際に構築する方法** — VPC分離、ガードレール、導入手順、チェックリスト — は[ランディングゾーン](../../governance/landing-zone/)を参照してください。この文書は「なぜ、どのような構造で」分けるべきかという概念を扱います。
@@ -28,18 +28,18 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 | 概念 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **組織** | Organization | Tenant | Organization | Tenancy |
-| **中間グループ** | OU (Organizational Unit) | Management Group | Folder | Compartment（入れ子） |
-| **分離単位** | Account | Subscription | Project | Compartment |
-| **リソースグループ** | —（タグで代替） | Resource Group | —（ラベルで代替） | — |
-| **組織ポリシー** | SCP | Azure Policy | Organization Policy | Compartment Policy |
+| **組織** | Organization | Microsoft Entraテナント | Organization | Organization（親テナンシーが管理） |
+| **中間グループ** | OU (Organizational Unit) | Management Group | Folder | Compartment（テナンシー内で入れ子） |
+| **分離単位** | Account | Subscription | Project | TenancyまたはCompartment（権限のスコープ） |
+| **リソースグループ** | AWS Resource Groups（タグまたはスタックベース） | Resource Group | —（ラベルで分類） | Compartment |
+| **組織ポリシー** | SCP、RCP | Azure Policy | Organization Policy | Organization Management Governance Rules |
 
 <Tabs>
 <TabItem label="AWS">
 **Organization → OU → Account**
 
-- Account = 権限境界 = コスト境界（同一）
-- SCPでOU/Accountの最大許容範囲を制限（ガードレール）
+- Accountは権限と使用量の集計単位です。Organizationの管理アカウントはメンバーアカウントの請求を統合します。
+- SCPはメンバーアカウントのプリンシパルの権限を制限します。RCPは対応サービスにおけるメンバーアカウントのリソースへのアクセス権限を制限します。
 - Control Towerでベストプラクティスに基づく自動構成
 </TabItem>
 
@@ -54,16 +54,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Google Cloud">
 **Organization → Folder → Project**
 
-- Project = 権限境界、Billing Account = コスト境界（分離、最も柔軟）
-- Projectを別のBilling Accountに自由に移動可能
+- Projectはリソースへの権限付与の範囲で、Cloud Billingアカウントはそのプロジェクトの利用料金を支払う単位です。
+- 必要な権限があれば、プロジェクトにリンクされたCloud Billingアカウントを変更できます。
 - Organization PolicyでFolder/Projectレベルの制約を設定
 </TabItem>
 
 <TabItem label="OCI">
-**Tenancy → Compartment（入れ子）**
+**Organization → Tenancy → Compartment（入れ子）**
 
-- Compartment = 権限境界、Tenancy = コスト境界（分離）
-- CompartmentがOU + Accountの役割を同時に果たす
+- Organization Managementで親テナンシーと子テナンシーを管理し、サブスクリプションをマッピングできます。
+- Tenancyはリソースの分離単位です。Compartmentはテナンシー内でリソースを分類し、権限を委譲する範囲です。
 - IAM PolicyがCompartment単位で継承される
 </TabItem>
 </Tabs>
@@ -74,11 +74,11 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 | 階層 | 役割 | 例 |
 | --- | --- | --- |
-| **アカウント分離** | 障害/事故のblast radiusを制限 | Account、Subscription、Project、Compartment |
-| **組織ポリシー（ガードレール）** | アカウントが実行できる最大範囲を制限 | SCP、Azure Policy、Organization Policy |
+| **アカウント分離** | 障害や事故の影響範囲を制限 | Account、Subscription、Project、Tenancy |
+| **組織ポリシー（ガードレール）** | リソース構成や権限の上限を制限 | SCP、RCP、Azure Policy、Organization Policy、OCI Governance Rules |
 | **IAM（権限付与）** | ユーザー/サービスに実際の権限を付与 | IAM Policy、RBAC、IAM Binding |
 
-例: SCPで「許可されたリージョンのみ使用」を設定すると、IAMでどれだけ広い権限を付与しても、他のリージョンにはアクセスできません。
+SCPでリクエストを明示的に拒否すると、対象メンバーアカウントのプリンシパルは、IAMで許可されていてもそのリクエストを実行できません。
 
 :::note
 IAM設計の詳細は[IAM概要](../../about-cloud/iam-overview/) → [IAM実務設計](../../security/iam/)を参照してください。

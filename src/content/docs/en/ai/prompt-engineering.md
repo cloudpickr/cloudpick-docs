@@ -13,7 +13,7 @@ New to LLMs/prompts? Read [Getting Started with AI](../../ai/getting-started/) f
 
 Prompt engineering addresses **"how to question/instruct a model to get the desired output."** The same model produces vastly different quality depending on the prompt.
 
-Per Anthropic's official guide, prompt engineering is an *"empirical science"* — the most important thing is **defining evaluation criteria → iterative testing**. It's not about finding a "good prompt" but improving through measurable metrics — [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/claude/docs/prompt-engineering)
+Anthropic's official guide says to have a **clear definition of success criteria, ways to empirically test against those criteria, and a first draft prompt** before improving a prompt. It's not about finding a "good prompt" but improving against measurable criteria — [Anthropic Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 
 ## Core Principles
 
@@ -27,9 +27,11 @@ Common principles emphasized by Microsoft, Google, and Anthropic guides:
 - **Iterate with evaluation** — Measure quality on representative cases, then refine.
 
 Sources:
-- [Microsoft — Prompt engineering techniques](https://learn.microsoft.com/azure/cognitive-services/openai/concepts/prompt-engineering)
-- [Google Cloud — Prompting strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies)
-- [Anthropic — Prompt engineering overview](https://docs.anthropic.com/claude/docs/prompt-engineering)
+- [Microsoft — Prompt engineering techniques](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering)
+- [Google Cloud — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+
+Microsoft's page says these techniques are not recommended for reasoning models such as gpt-5 and o-series models.
 
 ## Key Patterns
 
@@ -59,12 +61,12 @@ Answer:
 ```
 
 Sources:
-- [Google Cloud — Give examples (few-shot prompting)](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples)
-- [Anthropic — Use examples (multishot prompting)](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting)
+- [Google Cloud — Give examples (few-shot prompting)](https://docs.cloud.google.com/gemini/platform/models/prompts/few-shot-examples)
+- [Anthropic — Use examples (multishot prompting)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Chain-of-Thought (CoT)
 
-Guide the model to reason step by step. Dramatically improves accuracy on math, logic, and complex classification.
+Guide the model to reason step by step. Microsoft's guide says models make more reasoning errors when they try to answer right away, and recommends asking the model to include the steps and the result of each step.
 
 ```
 Solve this step by step.
@@ -75,11 +77,13 @@ Steps:
 1.
 ```
 
-Latest frontier models (Claude, GPT, Gemini families, etc.) sometimes perform CoT internally, but explicit "Think step by step" instructions remain effective.
+Claude says that when thinking is off, you can fall back on chain-of-thought prompting. OpenAI's reasoning guide says reasoning-capable GPT-5 models usually work best with a clear goal, strong constraints, and an explicit output contract, without prescribing every intermediate step. Google says that if you use Thinking, try prompting without step-by-step reasoning instructions.
 
 Sources:
 - [Microsoft — Chain of thought prompting](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/chain-of-thought-prompting)
-- [Anthropic — Let Claude think (CoT)](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought)
+- [Anthropic — Let Claude think (CoT)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI — Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
+- [Google Cloud — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
 - [Wei et al., 2022 — Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)
 
 ### Role Assignment (System Prompt / Persona)

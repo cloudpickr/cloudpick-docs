@@ -88,14 +88,14 @@ Used when network transfer is impractical due to data size, or when the network 
 
 | Vendor | Product | Capacity | Feature |
 | --- | --- | --- | --- |
-| AWS | Snowball Edge | ~80 TB | Not available to new customers as of Nov 7, 2025 (existing customers only). New customers should use Data Transfer Terminal or [DataSync](https://aws.amazon.com/datasync/) |
-| AWS | Snowcone / Snowmobile | — | Discontinued (Snowcone HDD/SSD retired Nov 2024; Snowmobile service ended) |
+| AWS | Snowball Edge | Varies by model | Existing customers only |
+| AWS | [Data Transfer Terminal](https://aws.amazon.com/data-transfer-terminal/) | Depends on customer devices | Bring devices to a facility and upload over a high-speed connection |
 | Azure | [Data Box Disk](https://azure.microsoft.com/products/databox/) | ~35 TB | SSD-based, small capacity |
-| Azure | [Data Box](https://azure.microsoft.com/products/databox/) | ~100 TB | Standard device |
-| Azure | Data Box Heavy | ~1 PB | Large-capacity device |
-| Google Cloud | [Transfer Appliance](https://cloud.google.com/transfer-appliance/docs) | TA40: ~40 TB, TA300: ~300 TB | Standard/large-capacity |
-| OCI | [Data Transfer Appliance](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm) | ~150 TB | Transfer via a rented device |
-| OCI | Data Transfer Disk | ~32 TB | Customer purchases the disk and ships it |
+| Azure | [Data Box Next-gen](https://learn.microsoft.com/azure/databox/data-box-overview) | 120 TB or 525 TB (usable) | Next-generation devices |
+| Azure | Data Box Heavy | — | Retired and unavailable to order |
+| Google Cloud | [Transfer Appliance](https://docs.cloud.google.com/transfer-appliance/docs/4.0/overview) | TA40: about 40 TB, TA300 V2: about 300 TB | Shipped device |
+| OCI | [Data Transfer Appliance](https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm) | — | Existing customers only |
+| OCI | Data Transfer Disk | — | Existing customers only |
 
 > The figures above are illustrative and vary by region/time. Check each vendor's official pricing page for current rates.
 

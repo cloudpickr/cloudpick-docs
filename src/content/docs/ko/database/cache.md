@@ -7,7 +7,7 @@ description: "인메모리 캐시의 개념, 캐시 패턴, 벤더별 관리형 
 
 ## 개요
 
-데이터베이스 조회는 디스크 I/O가 발생하여 수 ms–수십 ms가 걸립니다. **인메모리 캐시**는 자주 조회되는 데이터를 메모리에 저장하여 응답 시간을 마이크로초 단위로 줄입니다.
+데이터베이스 조회는 디스크 I/O 때문에 메모리 조회보다 느립니다. **인메모리 캐시**는 자주 조회되는 데이터를 메모리에 두어 응답 시간을 줄입니다. Redis 문서는 서버 처리 시간을 서브마이크로초 범위로 설명합니다.
 
 :::note
 캐시 운영 시 주의할 안티패턴(영구 저장소처럼 사용, TTL 미설정, 캐시 의존 아키텍처 등)은 [데이터베이스 운영 — 캐시 안티패턴](../../database/operations/#캐시-운영-주의사항)을 참고하세요.
@@ -26,36 +26,36 @@ description: "인메모리 캐시의 개념, 캐시 패턴, 벤더별 관리형 
 
 | 벤더 | 서비스 | 엔진 | 특징 |
 | --- | --- | --- | --- |
-| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/elasticache/) | Valkey (Redis 포크) | **기본 권장**. Serverless 옵션. 벡터 검색 지원 |
-| AWS | [ElastiCache for Redis](https://docs.aws.amazon.com/elasticache/) | Redis | 기존 워크로드 호환용 |
-| AWS | [MemoryDB for Valkey](https://docs.aws.amazon.com/memorydb/) | Valkey | 내구성 보장 (디스크 영속). 프라이머리 DB로 사용 가능 |
-| Azure | [Azure Cache for Redis](https://learn.microsoft.com/azure/azure-cache-for-redis/) | Redis | Enterprise 티어 (Redis Enterprise 기반) |
-| Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | **기본 권장**. Cluster 모드, 자동 장애 조치 |
+| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/elasticache/) | Valkey (Redis 포크) | 신규 클러스터 기본 엔진. Serverless 옵션. 검색은 노드형 Valkey 8.2 이상, Serverless Valkey 9.0 또는 9.1 |
+| AWS | [ElastiCache for Redis](https://docs.aws.amazon.com/elasticache/) | Redis OSS | 기존 워크로드 호환용 |
+| AWS | [MemoryDB for Valkey](https://docs.aws.amazon.com/memorydb/) | Valkey | 내구성 있는 인메모리 DB. 프라이머리 DB로 사용 가능 |
+| Azure | [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) | Redis Enterprise | Azure Cache for Redis 후속. Enterprise는 2027-03-31, Basic·Standard·Premium은 2028-09-30 종료 |
+| Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | Cluster Mode Enabled/Disabled. 복제본과 자동 장애 조치 |
 | Google Cloud | [Memorystore for Redis](https://cloud.google.com/memorystore/docs) | Redis | 기존 호환용 |
-| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm) | Redis 호환 | 관리형 Redis 클러스터 |
+| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 8.1 권장. Valkey 7.2, Redis 7.0 | 관리형 캐시 클러스터 |
 
 :::note
-**Valkey란?** Redis가 2024년 라이선스를 변경(BSD → SSPL/RSALv2)하면서, Linux Foundation 산하에서 오픈소스 포크로 탄생한 프로젝트입니다. 기존 Redis 클라이언트와 호환되며, AWS와 Google Cloud가 기본 엔진으로 전환했습니다. 신규 프로젝트는 Valkey 기반을 권장합니다.
+**Valkey란?** Redis가 2024년 라이선스를 변경(BSD → RSALv2/SSPL)하면서, Linux Foundation 산하에서 BSD 라이선스 오픈소스 포크로 나온 프로젝트입니다. 기존 Redis 클라이언트와 호환됩니다. AWS는 신규 ElastiCache 클러스터의 기본 엔진을 Valkey로 두고, OCI Cache는 신규 배포에 Valkey 8.1을 권장합니다.
 :::
 
 ## Valkey/Redis vs Memcached
 
 | 항목 | Valkey/Redis | Memcached |
 | --- | --- | --- |
-| **데이터 구조** | String, Hash, List, Set, Sorted Set, Stream | String만 (key-value) |
-| **영속성** | RDB/AOF 스냅샷 가능 | 없음 (순수 캐시) |
-| **복제/HA** | 리플리카 + 자동 장애 조치 | 없음 (클라이언트 샤딩) |
+| **데이터 구조** | String, Hash, List, Set, Sorted Set, Stream | 단순 자료형(문자열·객체) |
+| **영속성** | RDB/AOF 스냅샷 가능 | 없음 |
+| **복제/HA** | 리플리카 지원. 자동 장애 조치는 Sentinel 등으로 구성 | 복제 없음, 자동 장애 조치 없음 |
 | **Pub/Sub** | 지원 | 미지원 |
-| **적합한 경우** | 세션 스토어, 리더보드, 실시간 분석, Pub/Sub | 단순 캐시, 대용량 객체 캐싱 |
+| **적합한 경우** | 세션 스토어, 리더보드, 실시간 분석, Pub/Sub | 단순 캐시 |
 
 ## 언제 무엇을 선택할 것인가
 
 | 요구사항 | 권장 |
 | --- | --- |
-| DB 읽기 부하 분산 (일반 캐시) | ElastiCache/Memorystore Valkey (또는 Redis) (Cache-Aside) |
+| DB 읽기 부하 분산 (일반 캐시) | ElastiCache·Memorystore Valkey, Azure Managed Redis, OCI Cache (Cache-Aside) |
 | 세션 스토어 (TTL + 구조화 데이터) | Valkey / Redis (Hash 타입) |
 | 프라이머리 DB 대체 (내구성 필요) | MemoryDB for Valkey |
-| 단순 key-value, 최대 처리량 | Memcached |
+| 단순 key-value 캐시 | Memcached |
 | 실시간 리더보드/카운터 | Valkey / Redis (Sorted Set) |
 
 ## 자주 하는 실수
@@ -84,7 +84,8 @@ description: "인메모리 캐시의 개념, 캐시 패턴, 벤더별 관리형 
 
 ### Azure
 
-- [Azure Cache for Redis 문서](https://learn.microsoft.com/azure/azure-cache-for-redis/)
+- [Azure Managed Redis 문서](https://learn.microsoft.com/en-us/azure/redis/overview)
+- [Azure Cache for Redis 종료 FAQ](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq)
 
 ### Google Cloud
 
@@ -92,4 +93,4 @@ description: "인메모리 캐시의 개념, 캐시 패턴, 벤더별 관리형 
 
 ### OCI
 
-- [OCI Cache 문서](https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm)
+- [OCI Cache 문서](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm)

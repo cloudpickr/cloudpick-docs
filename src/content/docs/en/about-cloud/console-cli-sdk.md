@@ -21,19 +21,19 @@ Each vendor provides a console for managing cloud resources from a web browser.
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Name** | AWS Management Console | Azure Portal | Google Cloud Console | OCI Console |
+| **Name** | AWS Management Console | Azure Portal | Google Cloud Console | Oracle Cloud Console |
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
-| **Console local-language support** | Major languages supported | Major languages supported | Varies by language | Varies by language |
-| **Mobile app** | AWS Console Mobile App | Azure Mobile App | Google Cloud App | OCI Mobile App |
-| **Characteristics** | Separate console per service, region selection required | Unified dashboard, resource-group centric | Project-centric, strong search | Compartment-centric, clean UI |
+| **Console local-language support** | Major languages supported | Major languages supported | Check language settings in the console | Major languages supported |
+| **Mobile app** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
+| **Characteristics** | Separate console per service, region selection for regional resources | Unified dashboard, resource-group centric | Project-centric, strong search | Compartment-centric |
 
 ### Caveats When Using the Console
 
-- **Check the region** — In AWS and Google Cloud, you must explicitly select a region in the console. Creating resources in the wrong region is a common mistake.
-- **Avoid manual production changes** — Manual changes made through the console are hard to trace and impossible to reproduce. It's recommended to manage production environments via CLI or IaC.
+- **Check the region** — For regional resources in AWS and Google Cloud, confirm the target region in the console. Creating resources in the wrong region is a common mistake.
+- **Avoid manual production changes** — Manual console changes may still appear in an audit log such as CloudTrail. They are hard to reproduce as code history, so manage production environments with the CLI or IaC.
 
 :::caution
-Making direct changes to a production environment through the console leaves no change history and cannot be reproduced. Treat **changes via an IaC pipeline** as the rule, and use the console only for status checks and emergency response.
+Manual console changes may still appear in an audit log such as CloudTrail, but they are hard to reproduce as code history. Treat **changes via an IaC pipeline** as the rule, and use the console only for status checks and emergency response.
 :::
 
 ## CLI (Command Line Interface)
@@ -43,9 +43,9 @@ Each vendor provides a CLI tool for managing cloud resources from a terminal.
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **CLI name** | AWS CLI (`aws`) | Azure CLI (`az`) | Google Cloud CLI (`gcloud`) | OCI CLI (`oci`) |
-| **Additional CLI** | — | Azure PowerShell | — | — |
-| **Install** | [Install guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | [Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli) | [Install guide](https://cloud.google.com/sdk/docs/install) | [Install guide](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
-| **Authentication** | `aws login` (browser auth, CLI v2.32+) | `az login` (browser auth) | `gcloud auth login` (browser auth) | `oci session authenticate` (browser auth) |
+| **Additional CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
+| **Install** | [Install guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | [Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli) | [Install guide](https://docs.cloud.google.com/sdk/docs/install-sdk) | [Install guide](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
+| **Authentication** | `aws login` (browser auth, CLI v2.32+) | `az login` (interactive sign-in) | `gcloud auth login` (browser auth) | `oci session authenticate` (browser auth) |
 | **Output formats** | JSON, YAML, Table, Text | JSON, YAML, Table, TSV | JSON, YAML, Table, CSV | JSON, Table |
 
 ### Basic Usage Examples
@@ -64,7 +64,7 @@ gcloud compute instances list --project my-project
 oci compute instance list --compartment-id <compartment-ocid>
 ```
 
-Azure also provides **Azure PowerShell** in addition to the CLI. Organizations that primarily use PowerShell on Windows may find Azure PowerShell more familiar.
+AWS also provides **AWS Tools for PowerShell** in addition to the CLI. Azure also provides **Azure PowerShell** in addition to the CLI. Organizations that primarily use PowerShell on Windows may find the corresponding PowerShell tools more familiar.
 
 ## SDK (Software Development Kit)
 
@@ -77,7 +77,7 @@ Each vendor provides SDKs for major programming languages, letting you call clou
 | **Java** | AWS SDK for Java | azure-sdk-for-java | google-cloud-java | oci-java-sdk |
 | **Go** | AWS SDK for Go | azure-sdk-for-go | google-cloud-go | oci-go-sdk |
 | **.NET (C#)** | AWS SDK for .NET | Azure SDK for .NET | Google Cloud .NET | oci-dotnet-sdk |
-| **Install docs** | [AWS SDK guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) | [Azure SDK guide](https://learn.microsoft.com/azure/developer/) | [Cloud Client Libraries](https://cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK guide](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
+| **Install docs** | [AWS SDK guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) | [Azure SDK guide](https://learn.microsoft.com/azure/developer/) | [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK guide](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
 
 Unlike the CLI, an SDK integrates directly into application code, so you can implement error handling, retry logic, and asynchronous calls using the features of your programming language.
 
@@ -88,10 +88,10 @@ Every vendor provides a **Cloud Shell** that lets you use the CLI directly from 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Name** | AWS CloudShell | Azure Cloud Shell | Google Cloud Shell | OCI Cloud Shell |
-| **Preinstalled tools** | AWS CLI, Python, Node.js, Git, etc. | Azure CLI, PowerShell, Terraform, etc. | gcloud, kubectl, Terraform, Python, etc. | OCI CLI, Python, Terraform, etc. |
-| **Storage** | 1GB per region | 5GB (Azure Files) | 5GB (home directory) | 5GB (home directory) |
-| **Cost** | Free | Free (storage cost separate) | Free | Free |
-| **Editor** | Built-in editor | Monaco editor (VS Code based) | Theia editor (VS Code based) | Built-in editor |
+| **Preinstalled tools** | AWS CLI, Python, Node.js, Git, etc. | Azure CLI, PowerShell, Terraform, etc. | gcloud, Python, Git, etc. | OCI CLI, Python, Terraform, etc. |
+| **Storage** | 1GB per region | 5GB (Azure Files) | 5GB (home directory) | 5GB in the home region |
+| **Cost** | Free | Free (storage cost separate) | Free | Free within monthly tenancy limits |
+| **Editor** | Built-in editor | Monaco editor | Code OSS-based editor | Code Editor |
 
 ## Relationship to Infrastructure as Code (IaC)
 
@@ -112,13 +112,13 @@ For details on comparing IaC tools, Terraform state management, module design, a
 
 ## Common Mistakes
 
-- **"Creating it through the console is enough"** — Resources created via the console leave no history, making them impossible to reproduce or audit. Production should be managed with IaC.
+- **"Creating it through the console is enough"** — Resources created via the console have no code history, so they are hard to reproduce, and auditing depends on activity logs such as CloudTrail. Production should be managed with IaC.
 - **"CLI and SDK are the same thing"** — The CLI is a tool for running one-off commands in a terminal, while the SDK is a library integrated into application code. Their purposes differ.
-- **"Cloud Shell means no local installation is needed"** — Cloud Shell is a temporary environment, and its state may reset when the session ends. Ongoing operations require a local CLI installation.
+- **"Cloud Shell means no local installation is needed"** — The Cloud Shell runtime may be recycled when a session ends, but home-directory files may persist between sessions depending on the vendor. Ongoing operations require a local CLI installation.
 
 ## Checklist
 
-- [ ] Is CLI authentication set up with browser-based temporary credentials instead of long-lived credentials (access keys)?
+- [ ] Is CLI authentication set up with interactive temporary credentials instead of long-lived credentials (access keys)?
 - [ ] Have you established the principle that production changes go through an IaC pipeline rather than the console?
 - [ ] Have you installed the CLI for the vendor you'll use and run basic commands (resource listing)?
 
@@ -138,9 +138,9 @@ For details on comparing IaC tools, Terraform state management, module design, a
 
 ### Google Cloud
 
-- [Google Cloud CLI install guide](https://cloud.google.com/sdk/docs/install)
-- [Google Cloud Client Libraries (by language)](https://cloud.google.com/apis/docs/cloud-client-libraries)
-- [Google Cloud Shell documentation](https://cloud.google.com/shell/docs)
+- [Google Cloud CLI install guide](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [Google Cloud Client Libraries (by language)](https://docs.cloud.google.com/apis/docs/cloud-client-libraries)
+- [Google Cloud Shell documentation](https://docs.cloud.google.com/shell/docs)
 
 ### OCI
 

@@ -53,7 +53,7 @@ Direct (synchronous) calls between microservices increase coupling and propagate
 | **Message queue** | [SQS](https://docs.aws.amazon.com/sqs/) | [Service Bus Queue](https://learn.microsoft.com/azure/service-bus-messaging/) | [Cloud Tasks](https://cloud.google.com/tasks/docs) | [OCI Queue](https://docs.oracle.com/en-us/iaas/Content/queue/home.htm) |
 | **Pub/Sub** | [SNS](https://docs.aws.amazon.com/sns/) | [Service Bus Topic](https://learn.microsoft.com/azure/service-bus-messaging/) | [Pub/Sub](https://cloud.google.com/pubsub/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) |
 | **Event routing** | [EventBridge](https://docs.aws.amazon.com/eventbridge/) | [Event Grid](https://learn.microsoft.com/azure/event-grid/) | [Eventarc](https://cloud.google.com/eventarc/docs) | [OCI Events](https://docs.oracle.com/en-us/iaas/Content/Events/home.htm) |
-| **Streaming (Kafka-compatible)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/) (Kafka protocol compatible) | [Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) (Kafka compatible) |
+| **Streaming (Kafka-compatible)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/) (Kafka protocol compatible) | [Managed Service for Apache Kafka](https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview), [Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) (Kafka compatible), [Streaming with Apache Kafka](https://docs.oracle.com/en-us/iaas/Content/kafka/home.htm) |
 
 :::note
 The Azure Service Bus Premium tier supports [Geo-Replication](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication) of metadata and messages on partitioned namespaces as well (GA, Nov 2026; currently supports a single secondary region).
@@ -66,8 +66,8 @@ The Azure Service Bus Premium tier supports [Geo-Replication](https://learn.micr
 | Simple work queue (async processing, retries) | SQS, Service Bus Queue, Cloud Tasks, OCI Queue |
 | Event fan-out (1:N notification) | SNS, Service Bus Topic, Pub/Sub |
 | Event-driven architecture (routing, filtering) | EventBridge, Event Grid, Eventarc |
-| High-volume real-time streaming (logs, clickstream) | MSK/Kafka, Event Hubs, Pub/Sub, OCI Streaming |
-| Event sourcing (history replay needed) | Kafka (MSK), Event Hubs (Capture) |
+| High-volume real-time streaming (logs, clickstream) | MSK/Kafka, Event Hubs, Managed Service for Apache Kafka, Pub/Sub, OCI Streaming |
+| Event sourcing (history replay needed) | Kafka (MSK, Managed Service for Apache Kafka), Event Hubs (Capture) |
 | Vendor-neutral (multi-cloud) | Apache Kafka (self-managed or Confluent Cloud) |
 
 ## Common mistakes

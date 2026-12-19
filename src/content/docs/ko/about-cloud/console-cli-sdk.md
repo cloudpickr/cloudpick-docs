@@ -21,19 +21,19 @@ description: "콘솔, CLI, SDK, Cloud Shell의 역할과 IaC와의 관계를 벤
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **이름** | AWS Management Console | Azure Portal | Google Cloud Console | OCI Console |
+| **이름** | AWS Management Console | Azure Portal | Google Cloud Console | Oracle Cloud Console |
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
-| **콘솔 현지 언어** | 주요 언어 지원 | 주요 언어 지원 | 언어별 차이 있음 | 언어별 차이 있음 |
-| **모바일 앱** | AWS Console Mobile App | Azure Mobile App | Google Cloud App | OCI Mobile App |
-| **특징** | 서비스별 독립 콘솔, 리전 선택 필수 | 통합 대시보드, 리소스 그룹 중심 | 프로젝트 중심, 검색 강점 | Compartment 중심, 깔끔한 UI |
+| **콘솔 현지 언어** | 주요 언어 지원 | 주요 언어 지원 | 콘솔에서 언어 설정 확인 | 주요 언어 지원 |
+| **모바일 앱** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
+| **특징** | 서비스별 독립 콘솔, 리전 서비스는 리전 선택 | 통합 대시보드, 리소스 그룹 중심 | 프로젝트 중심, 검색 강점 | Compartment 중심 |
 
 ### 콘솔 사용 시 주의사항
 
-- **리전 확인** — AWS와 Google Cloud는 콘솔에서 리전을 명시적으로 선택해야 합니다. 잘못된 리전에서 리소스를 생성하는 실수가 흔합니다.
-- **프로덕션 변경 자제** — 콘솔에서의 수동 변경은 추적이 어렵고 재현이 불가능합니다. 프로덕션 환경은 CLI나 IaC로 관리하는 것을 권장합니다.
+- **리전 확인** — AWS와 Google Cloud의 리전 리소스는 콘솔에서 대상 리전을 확인해야 합니다. 잘못된 리전에서 리소스를 생성하는 실수가 흔합니다.
+- **프로덕션 변경 자제** — 콘솔 수동 변경은 CloudTrail 같은 감사 로그에 남을 수 있습니다. 코드 이력으로 재현하기는 어려우므로, 프로덕션 환경은 CLI나 IaC로 관리하는 것을 권장합니다.
 
 :::caution
-콘솔로 프로덕션 환경을 직접 변경하면 변경 이력이 남지 않고 재현이 불가능합니다. **IaC 파이프라인을 통한 변경**을 원칙으로 하고, 콘솔은 현황 조회와 긴급 대응에만 사용하세요.
+콘솔 수동 변경은 CloudTrail 같은 감사 로그에 남을 수 있어도, 코드 이력으로 재현하기는 어렵습니다. **IaC 파이프라인을 통한 변경**을 원칙으로 하고, 콘솔은 현황 조회와 긴급 대응에만 사용하세요.
 :::
 
 ## CLI (Command Line Interface)
@@ -43,9 +43,9 @@ description: "콘솔, CLI, SDK, Cloud Shell의 역할과 IaC와의 관계를 벤
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **CLI 이름** | AWS CLI (`aws`) | Azure CLI (`az`) | Google Cloud CLI (`gcloud`) | OCI CLI (`oci`) |
-| **추가 CLI** | — | Azure PowerShell | — | — |
-| **설치** | [설치 가이드](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [설치 가이드](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [설치 가이드](https://cloud.google.com/sdk/docs/install) | [설치 가이드](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
-| **인증** | `aws login` (브라우저 인증, CLI v2.32+) | `az login` (브라우저 인증) | `gcloud auth login` (브라우저 인증) | `oci session authenticate` (브라우저 인증) |
+| **추가 CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
+| **설치** | [설치 가이드](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [설치 가이드](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [설치 가이드](https://docs.cloud.google.com/sdk/docs/install-sdk) | [설치 가이드](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
+| **인증** | `aws login` (브라우저 인증, CLI v2.32+) | `az login` (대화형 로그인) | `gcloud auth login` (브라우저 인증) | `oci session authenticate` (브라우저 인증) |
 | **출력 형식** | JSON, YAML, Table, Text | JSON, YAML, Table, TSV | JSON, YAML, Table, CSV | JSON, Table |
 
 ### 기본 사용 예시
@@ -64,7 +64,7 @@ gcloud compute instances list --project my-project
 oci compute instance list --compartment-id <compartment-ocid>
 ```
 
-Azure는 CLI 외에 **Azure PowerShell**도 제공합니다. Windows 환경에서 PowerShell을 주로 사용하는 조직이라면 Azure PowerShell이 더 익숙할 수 있습니다.
+AWS는 CLI 외에 **AWS Tools for PowerShell**을 제공합니다. Azure는 CLI 외에 **Azure PowerShell**도 제공합니다. Windows 환경에서 PowerShell을 주로 사용하는 조직이라면 해당 PowerShell 도구가 더 익숙할 수 있습니다.
 
 ## SDK (Software Development Kit)
 
@@ -77,7 +77,7 @@ Azure는 CLI 외에 **Azure PowerShell**도 제공합니다. Windows 환경에�
 | **Java** | AWS SDK for Java | azure-sdk-for-java | google-cloud-java | oci-java-sdk |
 | **Go** | AWS SDK for Go | azure-sdk-for-go | google-cloud-go | oci-go-sdk |
 | **.NET (C#)** | AWS SDK for .NET | Azure SDK for .NET | Google Cloud .NET | oci-dotnet-sdk |
-| **설치 문서** | [AWS SDK 가이드](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html) | [Azure SDK 가이드](https://learn.microsoft.com/ko-kr/azure/developer/) | [Cloud Client Libraries](https://cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK 가이드](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
+| **설치 문서** | [AWS SDK 가이드](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html) | [Azure SDK 가이드](https://learn.microsoft.com/ko-kr/azure/developer/) | [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK 가이드](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
 
 SDK는 CLI와 달리 애플리케이션 코드에 직접 통합되므로, 에러 처리, 재시도 로직, 비동기 호출 등을 프로그래밍 언어의 기능을 활용하여 구현할 수 있습니다.
 
@@ -88,10 +88,10 @@ SDK는 CLI와 달리 애플리케이션 코드에 직접 통합되므로, 에러
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **이름** | AWS CloudShell | Azure Cloud Shell | Google Cloud Shell | OCI Cloud Shell |
-| **사전 설치 도구** | AWS CLI, Python, Node.js, Git 등 | Azure CLI, PowerShell, Terraform 등 | gcloud, kubectl, Terraform, Python 등 | OCI CLI, Python, Terraform 등 |
-| **스토리지** | 리전당 1GB | 5GB (Azure Files) | 5GB (홈 디렉토리) | 5GB (홈 디렉토리) |
-| **비용** | 무료 | 무료 (스토리지 비용 별도) | 무료 | 무료 |
-| **에디터** | 내장 에디터 | Monaco 에디터 (VS Code 기반) | Theia 에디터 (VS Code 기반) | 내장 에디터 |
+| **사전 설치 도구** | AWS CLI, Python, Node.js, Git 등 | Azure CLI, PowerShell, Terraform 등 | gcloud, Python, Git 등 | OCI CLI, Python, Terraform 등 |
+| **스토리지** | 리전당 1GB | 5GB (Azure Files) | 5GB (홈 디렉토리) | 홈 리전 5GB |
+| **비용** | 무료 | 무료 (스토리지 비용 별도) | 무료 | 월간 테넌시 한도 내 무료 |
+| **에디터** | 내장 에디터 | Monaco 에디터 | Code OSS 기반 에디터 | Code Editor |
 
 ## 코드로 관리하는 인프라 (IaC)와의 관계
 
@@ -112,13 +112,13 @@ IaC 도구 비교, Terraform 상태 관리, 모듈 설계, 드리프트 관리 �
 
 ## 자주 하는 실수
 
-- **"콘솔에서 만들면 끝이다"** — 콘솔로 생성한 리소스는 이력이 남지 않아 재현과 감사가 불가능합니다. 프로덕션은 IaC로 관리해야 합니다.
+- **"콘솔에서 만들면 끝이다"** — 콘솔로 생성한 리소스는 코드 이력이 없어 재현이 어렵고, 감사는 CloudTrail 같은 활동 로그에 의존합니다. 프로덕션은 IaC로 관리해야 합니다.
 - **"CLI와 SDK는 같은 것이다"** — CLI는 터미널에서 단발성 명령을 실행하는 도구이고, SDK는 애플리케이션 코드에 통합하는 라이브러리입니다. 용도가 다릅니다.
-- **"Cloud Shell이면 로컬 설치가 필요 없다"** — Cloud Shell은 임시 환경이며 세션 종료 시 상태가 초기화될 수 있습니다. 지속적인 운영에는 로컬 CLI 설치가 필요합니다.
+- **"Cloud Shell이면 로컬 설치가 필요 없다"** — Cloud Shell의 실행 환경은 세션이 끝나면 회수될 수 있지만, 홈 디렉터리 파일은 벤더에 따라 세션 사이에 유지될 수 있습니다. 지속적인 운영에는 로컬 CLI 설치가 필요합니다.
 
 ## 체크리스트
 
-- [ ] CLI 인증을 장기 자격 증명(Access Key) 대신 브라우저 기반 임시 인증으로 설정했는가?
+- [ ] CLI 인증을 장기 자격 증명(Access Key) 대신 대화형 임시 인증으로 설정했는가?
 - [ ] 프로덕션 환경 변경은 콘솔이 아닌 IaC 파이프라인을 통해 수행하는 원칙을 수립했는가?
 - [ ] 사용할 벤더의 CLI를 설치하고 기본 명령어(리소스 조회)를 실행해 보았는가?
 
@@ -138,9 +138,9 @@ IaC 도구 비교, Terraform 상태 관리, 모듈 설계, 드리프트 관리 �
 
 ### Google Cloud
 
-- [Google Cloud CLI 설치 가이드](https://cloud.google.com/sdk/docs/install)
-- [Google Cloud Client Libraries (언어별)](https://cloud.google.com/apis/docs/cloud-client-libraries)
-- [Google Cloud Shell 문서](https://cloud.google.com/shell/docs)
+- [Google Cloud CLI 설치 가이드](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [Google Cloud Client Libraries (언어별)](https://docs.cloud.google.com/apis/docs/cloud-client-libraries)
+- [Google Cloud Shell 문서](https://docs.cloud.google.com/shell/docs)
 
 ### OCI
 

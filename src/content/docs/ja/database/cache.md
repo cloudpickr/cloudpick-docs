@@ -7,7 +7,7 @@ description: "インメモリキャッシュの概念、キャッシュパター
 
 ## 概要
 
-データベース照会はディスクI/Oが発生するため数ミリ秒〜数十ミリ秒かかります。**インメモリキャッシュ**は頻繁に参照されるデータをメモリに保存し、応答時間をマイクロ秒単位に短縮します。
+データベース照会はディスクI/Oのため、メモリ照会より遅くなります。**インメモリキャッシュ**は頻繁に参照されるデータをメモリに置き、応答時間を短縮します。Redisのドキュメントはサーバー処理時間をサブマイクロ秒の範囲と説明しています。
 
 :::note
 キャッシュ運用時に注意すべきアンチパターン(永続ストレージのように使用、TTL未設定、キャッシュ依存アーキテクチャなど)は、[データベース運用 — キャッシュアンチパターン](../../database/operations/#キャッシュ運用時の注意事項)を参照してください。
@@ -26,36 +26,36 @@ description: "インメモリキャッシュの概念、キャッシュパター
 
 | ベンダー | サービス | エンジン | 特徴 |
 | --- | --- | --- | --- |
-| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/elasticache/) | Valkey(Redisフォーク) | **基本推奨**。Serverlessオプション。ベクトル検索サポート |
-| AWS | [ElastiCache for Redis](https://docs.aws.amazon.com/elasticache/) | Redis | 既存ワークロード互換用 |
-| AWS | [MemoryDB for Valkey](https://docs.aws.amazon.com/memorydb/) | Valkey | 耐久性保証(ディスク永続化)。プライマリDBとして使用可能 |
-| Azure | [Azure Cache for Redis](https://learn.microsoft.com/azure/azure-cache-for-redis/) | Redis | Enterpriseティア(Redis Enterpriseベース) |
-| Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | **基本推奨**。Clusterモード、自動フェイルオーバー |
+| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/elasticache/) | Valkey(Redisフォーク) | 新規クラスタの既定エンジン。Serverlessオプション。検索はノード型Valkey 8.2以降、Serverless Valkey 9.0または9.1 |
+| AWS | [ElastiCache for Redis](https://docs.aws.amazon.com/elasticache/) | Redis OSS | 既存ワークロード互換用 |
+| AWS | [MemoryDB for Valkey](https://docs.aws.amazon.com/memorydb/) | Valkey | 耐久性のあるインメモリDB。プライマリDBとして使用可能 |
+| Azure | [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) | Redis Enterprise | Azure Cache for Redisの後継。Enterpriseは2027-03-31、Basic・Standard・Premiumは2028-09-30に終了 |
+| Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | Cluster Mode Enabled/Disabled。レプリカと自動フェイルオーバー |
 | Google Cloud | [Memorystore for Redis](https://cloud.google.com/memorystore/docs) | Redis | 既存互換用 |
-| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm) | Redis互換 | マネージドRedisクラスタ |
+| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 8.1を推奨。Valkey 7.2、Redis 7.0 | マネージドキャッシュクラスタ |
 
 :::note
-**Valkeyとは?** Redisが2024年にライセンスを変更(BSD → SSPL/RSALv2)したことで、Linux Foundation傘下でオープンソースフォークとして誕生したプロジェクトです。既存のRedisクライアントと互換性があり、AWSとGoogle Cloudが基本エンジンとして採用しています。新規プロジェクトはValkeyベースを推奨します。
+**Valkeyとは?** Redisが2024年にライセンスを変更(BSD → RSALv2/SSPL)したことで、Linux Foundation傘下でBSDライセンスのオープンソースフォークとして登場したプロジェクトです。既存のRedisクライアントと互換性があります。AWSは新規ElastiCacheクラスタの既定エンジンをValkeyとし、OCI Cacheは新規デプロイにValkey 8.1を推奨します。
 :::
 
 ## Valkey/Redis vs Memcached
 
 | 項目 | Valkey/Redis | Memcached |
 | --- | --- | --- |
-| **データ構造** | String、Hash、List、Set、Sorted Set、Stream | Stringのみ(key-value) |
-| **永続性** | RDB/AOFスナップショット可能 | なし(純粋なキャッシュ) |
-| **レプリケーション/HA** | レプリカ + 自動フェイルオーバー | なし(クライアントシャーディング) |
+| **データ構造** | String、Hash、List、Set、Sorted Set、Stream | 単純なデータ型（文字列・オブジェクト） |
+| **永続性** | RDB/AOFスナップショット可能 | なし |
+| **レプリケーション/HA** | レプリカをサポート。自動フェイルオーバーはSentinelなどで構成 | レプリケーションなし、自動フェイルオーバーなし |
 | **Pub/Sub** | サポート | 非サポート |
-| **適した場合** | セッションストア、リーダーボード、リアルタイム分析、Pub/Sub | シンプルなキャッシュ、大容量オブジェクトキャッシング |
+| **適した場合** | セッションストア、リーダーボード、リアルタイム分析、Pub/Sub | シンプルなキャッシュ |
 
 ## いつ何を選ぶか
 
 | 要件 | 推奨 |
 | --- | --- |
-| DB読み取り負荷分散(一般的なキャッシュ) | ElastiCache/Memorystore Valkey (またはRedis) (Cache-Aside) |
+| DB読み取り負荷分散(一般的なキャッシュ) | ElastiCache・Memorystore Valkey、Azure Managed Redis、OCI Cache (Cache-Aside) |
 | セッションストア(TTL + 構造化データ) | Valkey / Redis(Hashタイプ) |
 | プライマリDBの代替(耐久性が必要) | MemoryDB for Valkey |
-| シンプルなkey-value、最大スループット | Memcached |
+| シンプルなkey-valueキャッシュ | Memcached |
 | リアルタイムリーダーボード/カウンター | Valkey / Redis(Sorted Set) |
 
 ## よくある間違い
@@ -84,7 +84,8 @@ description: "インメモリキャッシュの概念、キャッシュパター
 
 ### Azure
 
-- [Azure Cache for Redis ドキュメント](https://learn.microsoft.com/azure/azure-cache-for-redis/)
+- [Azure Managed Redis ドキュメント](https://learn.microsoft.com/en-us/azure/redis/overview)
+- [Azure Cache for Redis 終了FAQ](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq)
 
 ### Google Cloud
 
@@ -92,4 +93,4 @@ description: "インメモリキャッシュの概念、キャッシュパター
 
 ### OCI
 
-- [OCI Cache ドキュメント](https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm)
+- [OCI Cache ドキュメント](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm)

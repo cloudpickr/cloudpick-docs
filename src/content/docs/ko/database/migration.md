@@ -26,22 +26,22 @@ DB 종류 선택은 [관리형 RDB](../../database/managed-rdb/), [NoSQL](../../
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | DMS (Database Migration Service) | 동종/이종 마이그레이션. CDC(Change Data Capture)로 지속 복제 |
-| AWS | SCT (Schema Conversion Tool) | 이종 마이그레이션 시 스키마 자동 변환 |
-| Azure | Azure Database Migration Service | 온라인/오프라인 마이그레이션. Azure SQL로의 이동에 최적화 |
-| Azure | Azure Migrate | DB 포함 전체 워크로드 마이그레이션 평가/실행 |
-| Google Cloud | Database Migration Service | MySQL, PostgreSQL, SQL Server → Cloud SQL/AlloyDB |
+| AWS | DMS Schema Conversion / SCT | 이종 마이그레이션 시 스키마 자동 변환 (관리형·설치형) |
+| Azure | Azure Database Migration Service | 온라인/오프라인 마이그레이션. SQL Server → Azure SQL 현대화 지원 |
+| Azure | Azure Catalyst (구 Azure Migrate) | DB 포함 전체 워크로드 마이그레이션 평가/실행 |
+| Google Cloud | Database Migration Service | MySQL·PostgreSQL·SQL Server·Oracle → Cloud SQL/AlloyDB (이종 변환 포함) |
 | Google Cloud | Datastream | CDC 기반 실시간 복제. BigQuery로 스트리밍 가능 |
-| OCI | OCI Database Migration | Oracle/MySQL → OCI DB. 온라인 마이그레이션(Zero Downtime) 지원 |
+| OCI | OCI Database Migration | Oracle/MySQL 동종 이전 → OCI DB. GoldenGate 기반 온라인 마이그레이션(Oracle은 ZDM 엔진) 지원 |
 
 ## 핵심 차이점
 
-**AWS DMS** — 가장 많은 소스/타깃 엔진 조합을 지원합니다. Oracle, SQL Server, MongoDB, S3 등 다양한 소스에서 AWS DB로 마이그레이션할 수 있습니다. SCT와 함께 사용하면 이종 마이그레이션의 스키마 변환을 자동화합니다.
+**AWS DMS** — 다양한 소스/타깃 엔진 조합을 지원합니다. Oracle, SQL Server, MongoDB, S3 등 여러 소스에서 AWS DB로 마이그레이션할 수 있습니다. DMS Schema Conversion이나 SCT와 함께 사용하면 이종 마이그레이션의 스키마 변환을 자동화합니다.
 
-**Azure** — Azure SQL로의 마이그레이션에 특화되어 있으며, SQL Server 워크로드 이전이 가장 매끄럽습니다. Azure Migrate로 마이그레이션 전 평가(호환성, 비용 추정)를 수행할 수 있습니다.
+**Azure** — Azure Database Migration Service는 SQL Server 워크로드의 Azure SQL 현대화에 초점을 맞춥니다. Azure Catalyst(구 Azure Migrate)로 마이그레이션 전 평가(호환성, 비용 추정)를 수행할 수 있습니다.
 
 **Google Cloud Datastream** — CDC 기반 실시간 복제를 제공하며, BigQuery로 직접 스트리밍하여 분석 파이프라인을 구성할 수 있습니다.
 
-**OCI Database Migration** — Oracle/MySQL DB를 OCI로 온라인 마이그레이션(Zero Downtime)할 수 있으며, GoldenGate 기반의 실시간 복제를 지원합니다.
+**OCI Database Migration** — Oracle/MySQL DB를 OCI로 최소 다운타임 온라인 마이그레이션할 수 있으며, GoldenGate 기반 실시간 복제(Oracle은 Zero Downtime Migration 엔진)를 지원합니다.
 
 ## 마이그레이션 전략
 
@@ -142,13 +142,13 @@ DB 마이그레이션은 일회성 데이터 이동이 아니라 여러 단계�
 
 ### AWS
 
-- [AWS Database Migration Service (DMS) 문서](https://docs.aws.amazon.com/ko_kr/dms/)
-- [AWS Schema Conversion Tool (SCT) 문서](https://docs.aws.amazon.com/ko_kr/SchemaConversionTool/)
+- [AWS Database Migration Service (DMS) 문서](https://docs.aws.amazon.com/dms/)
+- [AWS Schema Conversion Tool (SCT) 문서](https://docs.aws.amazon.com/SchemaConversionTool/)
 
 ### Azure
 
-- [Azure Database Migration Service 문서](https://learn.microsoft.com/ko-kr/azure/dms/)
-- [Azure Migrate 문서](https://learn.microsoft.com/ko-kr/azure/migrate/)
+- [Azure Database Migration Service 문서](https://learn.microsoft.com/azure/dms/)
+- [Azure Catalyst(구 Azure Migrate) 문서](https://learn.microsoft.com/azure/migrate/)
 
 ### Google Cloud
 

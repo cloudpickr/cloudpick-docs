@@ -10,15 +10,15 @@ description: "Compares the characteristics, strengths, and multicloud interopera
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Operator** | Amazon | Microsoft | Google | Oracle |
-| **Launched** | 2006 | 2010 | 2008 | 2016 (Gen2) |
-| **Market share** | 28% | 20% | 15% | Not disclosed |
+| **Launched** | 2006 | 2010 | 2008 | 2016 |
+| **Market share** | 26% | 19% | 16% | Not disclosed |
 | **Service portfolio** | Very broad | Very broad | Broad | Focused on core areas |
-| **Number of regions** | [39](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [70+](https://azure.microsoft.com/explore/global-infrastructure/geographies) | [43](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
+| **Number of regions** | [40](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [80+](https://azure.microsoft.com/explore/global-infrastructure) | [43](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
 | **Strengths** | Broad service portfolio | Enterprise integration (M365, AD) | AI/ML and data analytics | Databases and price competitiveness |
 | **Console** | [Console](https://console.aws.amazon.com) | [Portal](https://portal.azure.com) | [Console](https://console.cloud.google.com) | [Console](https://cloud.oracle.com) |
 
 :::note
-Market share source: [Synergy Research Group — Q2 2026](https://www.srgresearch.com/articles/q2-cloud-market-passes-143-billion-highest-growth-rate-in-eight-years) (AWS 28%, Azure 20%, Google Cloud 15%). Region counts, service counts, and similar figures change quickly, so check each vendor's official page for the latest status. For local regions by country, see the [Korea](../../korea/), [United States](../../us/), [EU](../../eu/), [Japan](../../japan/), and [Singapore](../../singapore/) guides.
+Market share source: [Synergy Research Group — Q3 2026](https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion) (AWS 26%, Azure 19%, Google Cloud 16%). Region counts, service counts, and similar figures change quickly, so check each vendor's official page for the latest status. For local regions by country, see the [Korea](../../korea/), [United States](../../us/), [EU](../../eu/), [Japan](../../japan/), and [Singapore](../../singapore/) guides.
 :::
 
 ## Key Service Mapping
@@ -29,33 +29,33 @@ Use this reference if you're familiar with one vendor and want to find the equiv
 | --- | --- | --- | --- | --- |
 | **Virtual machines** | EC2 | Virtual Machines | Compute Engine | Compute |
 | **Managed K8s** | EKS | AKS | GKE | OKE |
-| **Serverless functions** | Lambda | Functions | Cloud Functions | OCI Functions |
+| **Serverless functions** | Lambda | Functions | Cloud Run functions | OCI Functions |
 | **Serverless containers** | Fargate | Container Apps | Cloud Run | Container Instances |
 | **Object storage** | S3 | Blob Storage | Cloud Storage | Object Storage |
-| **Block storage** | EBS | Managed Disks | Persistent Disk | Block Volume |
-| **Managed RDBMS** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous DB |
-| **NoSQL (document)** | DynamoDB | Cosmos DB | Firestore / Bigtable | NoSQL Database |
-| **Data warehouse** | Redshift | Synapse Analytics | BigQuery | Autonomous DW |
+| **Block storage** | EBS | Managed Disks | Persistent Disk / Hyperdisk | Block Volume |
+| **Managed RDBMS** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous AI Database |
+| **NoSQL (document)** | DynamoDB | Cosmos DB | Firestore | NoSQL Database |
+| **Data warehouse** | Redshift | Fabric Data Warehouse / Synapse | BigQuery | Autonomous AI Lakehouse |
 | **VPC** | VPC | VNet | VPC (global) | VCN |
 | **Load balancer (L7)** | ALB | Application Gateway | Cloud Load Balancing | Load Balancer |
 | **DNS** | Route 53 | Azure DNS | Cloud DNS | OCI DNS |
-| **CDN** | CloudFront | Front Door / CDN | Cloud CDN | — |
+| **CDN** | CloudFront | Front Door | Cloud CDN | — |
 | **IAM** | IAM + Identity Center | Entra ID | Cloud IAM | IAM with Identity Domains |
 | **Secrets management** | Secrets Manager | Key Vault | Secret Manager | Vault |
 | **Threat detection** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager / Deployment Manager | Resource Manager |
+| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager | Resource Manager |
 | **CI/CD** | CodePipeline / CodeBuild | Azure DevOps | Cloud Build | DevOps Service |
-| **Data transfer (bulk)** | Snowball / DataSync | Data Box / Data Factory | Transfer Appliance / Storage Transfer | OCI Data Transfer |
+| **Data transfer (bulk)** | DataSync / Data Transfer Terminal | Data Box / Data Factory | Transfer Appliance / Storage Transfer | Roving Edge Data Transfer Gateway |
 | **Database migration** | Database Migration Service (DMS) | Azure Database Migration Service | Database Migration Service | OCI Database Migration |
 | **Message queue** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **Event streaming** | MSK (Kafka) | Event Hubs | Pub/Sub | Streaming (Kafka-compatible) |
-| **Search** | OpenSearch Service | Azure AI Search | Vertex AI Search | OCI Search with OpenSearch |
-| **Data pipeline (ETL)** | Glue / MWAA | Data Factory / Synapse Pipelines | Dataflow / Cloud Composer | OCI Data Integration |
+| **Search** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
+| **Data pipeline (ETL)** | Glue / MWAA | Data Factory | Dataflow / Managed Service for Apache Airflow | OCI Data Integration |
 | **Monitoring** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
-| **AI/LLM platform** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
+| **AI/LLM platform** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
-Service names can change quickly. Google Cloud separately maintains a [comparison document](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) mapping AWS/Azure services against its own.
+Service names can change quickly. Google Cloud separately maintains a [comparison document](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) mapping AWS/Azure services against its own.
 :::
 
 ## Vendor Characteristics
@@ -65,15 +65,15 @@ Service names can change quickly. Google Cloud separately maintains a [compariso
 AWS, which grew out of Amazon's e-commerce infrastructure, has a mature service portfolio. It often launches new service categories early and has a broad global community and partner ecosystem.
 
 - **Core strength:** Service variety, number of global regions, abundant community/documentation
-- **Differentiators:** Amazon Bedrock (evolving into an AI OS), launch of the Nova 2 model, granular IAM
-- **Caveats:** With 200+ services, initial selection can take time. Check the egress cost structure in advance.
+- **Differentiators:** Amazon Bedrock, Nova 2 models, granular IAM
+- **Caveats:** With 240+ services, initial selection can take time. Check the egress cost structure in advance.
 
-### Azure — Strong Enterprise Integration
+### Azure — Enterprise Integration
 
 Azure integrates tightly with Microsoft's enterprise software ecosystem (Microsoft 365, Active Directory, Dynamics 365). Organizations already running a Microsoft environment tend to have a relatively clear adoption path.
 
-- **Core strength:** Microsoft 365/AD integration, hybrid (Azure Arc, Azure Stack), Enterprise Agreements (EA)
-- **Differentiators:** Microsoft Foundry (formerly Azure AI Foundry), in-country DR where a same-country region pair exists, GitHub/VS Code integration
+- **Core strength:** Microsoft 365/AD integration, hybrid (Azure Arc, Azure Local), Enterprise Agreements (EA)
+- **Differentiators:** Microsoft Foundry (formerly Azure AI Foundry), DR design where a region pair usually sits in the same geography, with some exceptions, GitHub/VS Code integration
 - **Caveats:** Service rebranding happens frequently, so verify current naming in official docs. Service availability can vary by region.
 
 ### Google Cloud — AI/ML and Data Analytics
@@ -81,15 +81,15 @@ Azure integrates tightly with Microsoft's enterprise software ecosystem (Microso
 Google Cloud, which evolved from Google's search and data-processing infrastructure, differentiates itself in AI/ML and large-scale data analytics. It has a distinctive design philosophy including a global VPC and SUD (automatic sustained-use discounts).
 
 - **Core strength:** AI/ML (Gemini Enterprise, TPU), data analytics (BigQuery), containers (GKE)
-- **Differentiators:** Gemini Enterprise Agent Platform (formerly Vertex AI), global VPC (not region-bound), Shared Fate security model
+- **Differentiators:** Gemini platform (formerly Vertex AI), global VPC (not region-bound), Shared Fate security model
 - **Caveats:** For enterprise adoption, check support plans and local-language resource availability in advance.
 
 ### OCI — Databases and Price Competitiveness
 
 OCI, which extends Oracle's database expertise into the cloud, has strengths for Oracle DB workloads. Its egress cost policy can be advantageous for multicloud configurations, and it offers dedicated bare-metal instances.
 
-- **Core strength:** Autonomous Database, Oracle DB optimization, free egress allowance (10TB/month)
-- **Differentiators:** OCI Enterprise AI (formerly OCI Generative AI), 10TB/month free egress, Dedicated Region (OCI installed at the customer's data center)
+- **Core strength:** Autonomous AI Database, Oracle DB optimization, free egress allowance (10TB/month)
+- **Differentiators:** OCI Enterprise AI (docs name: OCI Generative AI), 10TB/month free egress, Dedicated Region (OCI installed at the customer's data center)
 - **Caveats:** For workloads outside Oracle DB, check the service catalog and third-party ecosystem size in advance.
 
 ## Cross-Vendor Multicloud Interoperability Services
@@ -109,33 +109,32 @@ Services that let you manage resources in another cloud through your own managem
 | Service | Vendor | Description |
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | Unified management of AWS/Google Cloud/on-premises servers, Kubernetes, and DBs from the Azure Portal |
-| **[GKE Enterprise (formerly Anthos)](https://cloud.google.com/kubernetes-engine/enterprise/docs)** | Google Cloud | Unified management of Kubernetes across AWS/Azure/on-premises from Google Cloud |
-| **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Integrated solution for interoperability with Azure/AWS/Google Cloud |
+| **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Groups Kubernetes clusters inside and outside Google Cloud into a fleet for joint management |
+| **[Oracle Multicloud Hub](https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm)** | OCI | From the OCI Console, inspect Oracle resources and network mappings linked to AWS, Azure, and Google Cloud |
 
 ## Official Comparison Materials from Vendors
 
 ### Microsoft Azure
 
-Azure provides the most systematic migration guides for AWS and Google Cloud users.
+Azure provides migration guides for AWS and Google Cloud users.
 
 - [Azure for AWS Professionals](https://learn.microsoft.com/azure/architecture/aws-professional/)
-  - [AWS to Azure Services Comparison](https://learn.microsoft.com/azure/architecture/aws-professional/services)
 - [Azure for Google Cloud Professionals](https://learn.microsoft.com/azure/architecture/gcp-professional/)
 
 ### Google Cloud
 
-- [Comparing AWS and Azure Services to Google Cloud](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [Comparing AWS and Azure Services to Google Cloud](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
 
 ### Oracle Cloud
 
-- [OCI Migration Hub (from on-premises and other clouds to OCI)](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
+- [Migrate Oracle on-premises applications to OCI](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
 - [OCI Cloud Adoption Framework](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/home.htm)
 
 ### AWS
 
 AWS doesn't provide a direct service-comparison page like other vendors, but it does offer guides for users migrating from other vendors.
 
-- [Cloud Migration to AWS](https://aws.amazon.com/cloud-migration/)
+- [Cloud Migration to AWS](https://aws.amazon.com/migration-and-modernization/)
 - [AWS Service Overview (full service list)](https://aws.amazon.com/products/)
 
 ## Caveats When Comparing Performance
@@ -149,16 +148,15 @@ It's difficult to make a simple network performance comparison across vendors an
 
 ### Official Vendor Network Performance Resources
 
-- [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
+- [AWS — Network Synthetic Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — Network Round-Trip Latency Statistics](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
-- [Google Cloud — Performance Dashboard](https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
+- [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
 ### Reference Measurement Tools
 
 The tools below are for reference only; a measurement at a given point in time does not represent a vendor's overall performance.
 
-- [GCPing](https://gcping.com) — Latency measurement by Google Cloud region
-- [Azure Speed Test 2.0](https://azurespeedtest.azurewebsites.net) — Latency measurement by Azure region
+- [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Latency measurement by Azure region
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — Latency between multi-vendor regions
 - [Cloud Ping Test](https://cloudping.me) — Simultaneous multi-vendor comparison
 
@@ -179,6 +177,6 @@ The tools below are for reference only; a measurement at a given point in time d
 ### Community and Research
 
 - [Synergy Research Group](https://www.srgresearch.com/) — Quarterly cloud market share reports
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — Cloud vendor evaluation
-- [CNCF Cloud Native Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/) — Cloud adoption statistics
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — User reviews of cloud platform services
+- [CNCF Cloud Native Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/) — Cloud native adoption statistics
 - [Public Cloud Services Comparison](https://comparecloud.in) — Community-based service comparison

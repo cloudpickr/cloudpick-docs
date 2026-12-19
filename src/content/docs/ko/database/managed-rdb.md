@@ -41,7 +41,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | AWS | Aurora | **네이티브** | MySQL/PostgreSQL 호환. 자체 설계 분산 스토리지. Aurora PostgreSQL Limitless Database(자동 수평 샤딩, GA) 지원 |
 | AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07). 감사 로깅 GA (2026.11) |
 | Azure | Azure SQL Database / SQL Managed Instance | 관리형 | SQL Server 기반. Database Agents Preview (Fabric Database Hub, 수동 조치 필요) |
-| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | 관리형 | 오픈소스 엔진 관리형. PostgreSQL은 Elastic Clusters(Citus 기반 수평 샤딩) 및 Database Agents 제한 Preview (VS Code, 승인 필요) 지원 |
+| Azure | Azure Database for MySQL/PostgreSQL (Flexible Server) | 관리형 | 오픈소스 엔진 관리형. PostgreSQL은 Elastic Clusters(Citus 기반 수평 샤딩), Premium SSD v2 스토리지 비율 단위 autogrow(GA, 2026.12), PITR 백업 불변성(Preview, 2026.11; 활성화 후 해제 불가·Elastic Clusters 미지원), PostgreSQL 19 AI 확장 스택(azure_ai·pg_diskann·Apache AGE·pgvector; Preview, 2026.12, Flexible Server 한정), Database Agents 제한 Preview (VS Code, 승인 필요) 지원 |
 | Azure | Azure HorizonDB | **네이티브** | PostgreSQL 호환. 컴퓨팅·스토리지 분리 분산 스토리지. 벡터 인덱싱(pgvector·DiskANN) 내장. GA (2026.11) |
 | Google Cloud | Cloud SQL | 관리형 | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL 블루-그린 배포 GA (2026.11) |
 | Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.9.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환. AlloyDB Express(PostgreSQL 18, scale-to-zero·첫 12개월 월 무료 티어) Preview (2026.11) |
@@ -61,7 +61,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | **용량** | 초기 크기 지정, 제품별 자동 확장 지원 | 자동 확장 |
 
 :::note
-2026년 10월 발표에 따르면 RDS for Oracle과 SQL Server는 추가 스토리지 볼륨에도 최대 한도를 설정해 자동 확장을 적용할 수 있습니다. [AWS 공식 발표](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)를 참고하세요.
+2026년 10월 발표에 따르면 RDS for Oracle과 SQL Server는 추가 스토리지 볼륨에도 최대 한도를 설정해 자동 확장을 적용할 수 있으며([AWS 공식 발표](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-rds-oracle-sqlserver-autoscaling-additional-storage-volumes/)), 2026년 12월부터는 추가 스토리지 볼륨을 사용하는 DB 인스턴스에서도 교차 리전 자동 백업(cross-Region automated backups)을 정식 지원합니다.
 :::
 
 ### 글로벌 분산 DB
@@ -96,11 +96,11 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 
 ## 핵심 차이점
 
-**AWS Aurora** — MySQL/PostgreSQL 호환. 스토리지가 3개 AZ에 6개 복사본으로 자동 복제됩니다. Aurora Serverless로 유휴 시 컴퓨트 비용 0 가능(스토리지 별도 과금). Aurora PostgreSQL은 데이터베이스 브랜칭(Preview, 2026.12; PostgreSQL 17 이상, 브랜치 컴퓨트·변경 저장량 과금), Amazon S3 Tables 연속 복제 통합(Preview, 2026.12; PostgreSQL 16.4·17.4·18.3 이상), 공유 클러스터 내 멀티테넌트 격리를 위한 data groups(Preview, 2026.12; RDS Database Preview 환경의 PostgreSQL 19 beta 4 한정)를 제공합니다. Aurora MySQL은 복수 클러스터를 통합 관리·라우팅하는 database cluster groups(Preview, 2026.12; Aurora MySQL 8.4·일부 리전 한정)를 제공합니다.
+**AWS Aurora** — MySQL/PostgreSQL 호환. 스토리지가 3개 AZ에 6개 복사본으로 자동 복제됩니다. Aurora Serverless로 유휴 시 컴퓨트 비용 0 가능(스토리지 별도 과금). Aurora PostgreSQL은 데이터베이스 브랜칭(Preview, 2026.12; PostgreSQL 17 이상, 브랜치 컴퓨트·변경 저장량 과금), Amazon S3 Tables 연속 복제 통합(Preview, 2026.12; PostgreSQL 16.4·17.4·18.3 이상), 공유 클러스터 내 멀티테넌트 격리를 위한 data groups(Preview, 2026.12; RDS Database Preview 환경의 PostgreSQL 19 beta 4 한정)를 제공합니다. Aurora MySQL(Aurora MySQL 8.4·일부 리전 한정)과 Aurora PostgreSQL(RDS Database Preview 환경의 PostgreSQL 19.0 한정)은 복수 클러스터를 통합 관리·라우팅하는 database cluster groups(Preview, 2026.12)를 제공합니다.
 
 **Azure SQL Database** — SQL Server 기반. 기존 SQL Server 워크로드를 가장 쉽게 마이그레이션할 수 있습니다. Hyperscale 티어에서 단일 DB 128TB(엘라스틱 풀 100TB)까지 확장하며, 활성 지리 복제본(geo-replica)을 최대 4개까지 구성할 수 있습니다(GA, 2026.11). Azure SQL Managed Instance의 Next-gen General Purpose 티어는 영역 중복을 지원하며(GA, 2026.11), 제공 여부는 리전별 Azure Elastic SAN ZRS 지원에 따라 달라집니다. 지원되는 성능 이슈의 탐지·조사 가이드를 제공하는 Database Agents는 Fabric Database Hub에서 Preview로 제공되며, 모든 변경은 수동 조치가 필요합니다. Azure Database for PostgreSQL flexible server용 Database Agents는 Visual Studio Code에서 승인이 필요한 제한 Preview로 제공됩니다.
 
-**Azure HorizonDB** — PostgreSQL 호환 클라우드 네이티브 DB(GA, 2026.11). 컴퓨팅·스토리지 분리 아키텍처와 영역 복원력 스토리지를 기본 제공하며, pgvector·DiskANN 벡터 인덱싱과 Microsoft Foundry 연동을 지원합니다.
+**Azure HorizonDB** — PostgreSQL 호환 클라우드 네이티브 DB(GA, 2026.11). 컴퓨팅·스토리지 분리 아키텍처와 영역 복원력 스토리지를 기본 제공하며, pgvector·DiskANN 벡터 인덱싱, Microsoft Foundry 연동, Terraform(`azurerm` 프로바이더) 네이티브 프로비저닝(GA, 2026.12)을 지원합니다.
 
 **Google Cloud AlloyDB** — PostgreSQL 호환. 벡터 검색이 내장되어 AI 워크로드와의 통합이 강점이며, PostgreSQL 17 이상에서 `ai.analyze_sentiment` 등 SQL 내장 AI 함수와 스마트 배칭(smart batching) 가속을 지원합니다(GA, 2026.11). AlloyDB Omni를 통해 온프레미스, 멀티클라우드(GDC 포함) 환경에도 배포할 수 있으며, PostgreSQL 18 호환과 투명 데이터 암호화(TDE)를 지원합니다. 빠른 프로토타이핑과 에이전트 워크플로를 겨냥한 AlloyDB Express는 유휴 시 scale-to-zero와 첫 12개월 월 무료 티어를 제공합니다(Preview, 2026.11; PostgreSQL 18 한정).
 

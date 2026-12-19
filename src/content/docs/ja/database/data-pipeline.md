@@ -23,9 +23,9 @@ description: "データパイプライン(ETL/ELT)の概念、ベンダー別サ
 
 | ベンダー | バッチETL/ELT | ストリーミング | オーケストレーション |
 | --- | --- | --- | --- |
-| AWS | [Glue](https://docs.aws.amazon.com/glue/)(サーバーレスSpark)。Glue 6.1およびGlue Data Catalogのサードパーティ検出は一般提供（2026年11月）、AWS Contextは一般提供（2026年12月、オントロジーと一部のコネクタはプレビュー）。 | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/) | [Step Functions](https://docs.aws.amazon.com/step-functions/)、[MWAA](https://docs.aws.amazon.com/mwaa/)(Airflow) |
+| AWS | [Glue](https://docs.aws.amazon.com/glue/)(サーバーレスSpark)。Glue 6.1およびGlue Data Catalogのサードパーティ検出は一般提供（2026年11月）、AWS Contextは一般提供（2026年12月、オントロジーと一部のコネクタはプレビュー）。 | [Kinesis Data Streams](https://docs.aws.amazon.com/kinesis/)、[Managed Service for Apache Flink](https://docs.aws.amazon.com/managed-flink/) | [Step Functions](https://docs.aws.amazon.com/step-functions/)、[MWAA](https://docs.aws.amazon.com/mwaa/)(Airflow) |
 | Azure | [Data Factory](https://learn.microsoft.com/azure/data-factory/)。[Fabric Dataflow Gen2のMapping Data Flow変換](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new#generally-available-features)は一般提供され、Sparkベースの変換の実行や対象となるData Factory・Synapseパイプラインの移行に利用できます（2026年11月）。 | [Stream Analytics](https://learn.microsoft.com/azure/stream-analytics/) | Data Factoryパイプライン、[Synapse Pipelines](https://learn.microsoft.com/azure/synapse-analytics/) |
-| Google Cloud | [Dataflow](https://cloud.google.com/dataflow/docs)(Apache Beam) | Dataflow(統合) | [Cloud Composer](https://cloud.google.com/composer/docs)(Airflow)、[Workflows](https://cloud.google.com/workflows/docs) |
+| Google Cloud | [Dataflow](https://cloud.google.com/dataflow/docs)(Apache Beam) | Dataflow(統合) | [Managed Service for Apache Airflow](https://cloud.google.com/composer/docs)(旧Cloud Composer)、[Workflows](https://cloud.google.com/workflows/docs) |
 | OCI | [OCI Data Integration](https://docs.oracle.com/en-us/iaas/data-integration/home.htm) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) + [Data Flow](https://docs.oracle.com/en-us/iaas/data-flow/using/home.htm)(Spark) | OCI Data Integrationパイプライン |
 
 - **AWS** — [Glue 6.1](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/)は組み込みのデータリネージ、使用量追跡用のシステムテーブル、Apache Icebergのマテリアライズドビューの増分更新の改善を一般提供しています（2026年11月）。
@@ -57,17 +57,17 @@ description: "データパイプライン(ETL/ELT)の概念、ベンダー別サ
 
 | ベンダー | サービス | ソース → 対象 |
 | --- | --- | --- |
-| AWS | Aurora Zero-ETL to Redshift | Aurora MySQL/PostgreSQL → Redshift |
-| AWS | DynamoDB Zero-ETL to Redshift | DynamoDB → Redshift |
-| Azure | Fabric Mirroring | Azure SQL/Cosmos DB → Microsoft Fabric |
-| Google Cloud | BigQuery連続クエリ + Change Streams | Spanner/Bigtable → BigQuery |
-| OCI | GoldenGate + Autonomous DB | 運用DB → Autonomous DW |
+| AWS | Aurora Zero-ETL | Aurora MySQL/PostgreSQL → Redshift・SageMaker(S3 Tablesはプレビュー) |
+| AWS | AWS Glue Zero-ETL | DynamoDB・Oracle Database@AWS・Salesforce/SAP/Zendesk → Redshift・SageMaker |
+| Azure | Fabric Mirroring | Azure SQL・Cosmos DB・Google BigQuery・Snowflakeなど → Microsoft Fabric OneLake |
+| Google Cloud | Datastream / Change Streams | MySQL・PostgreSQL・Oracle・Spanner/Bigtable → BigQuery(BigQuery連続クエリは逆方向出力にも対応) |
+| OCI | GoldenGate + Autonomous DB | 運用DB → Autonomous Database |
 
 ### 依然として残る限界
 
 | 限界 | 説明 |
 | --- | --- |
-| **ベンダー依存** | 同一ベンダー内のソース→対象のみサポート。クロスベンダーZero-ETLは存在しない |
+| **ベンダー依存** | 分析対象プラットフォーム(Redshift・Fabric・BigQueryなど)に依存する。外部DB・他クラウド・SaaS連携は拡大しているがサポート範囲は限定的 |
 | **変換ロジックの不在** | データを「そのまま」レプリケーションするだけで、ビジネス変換(整形、集計、結合)は別途必要 |
 | **スキーマ変更への対応** | ソーススキーマが変わると同期が壊れたり手動介入が必要 |
 | **サポートソースの制限** | すべてのDBがサポートされるわけではない。特定のエンジン/バージョンのみ可能 |
@@ -80,12 +80,12 @@ Zero-ETLは**単純レプリケーション**に適しており、複雑な変�
 
 | 要件 | 推奨 |
 | --- | --- |
-| 単純レプリケーション(同一ベンダー、変換不要) | Zero-ETL |
-| サーバーレスバッチETL(Spark) | Glue 6.1（一般提供）、Dataflow、Data Flow |
+| 単純レプリケーション(対応ソース、変換不要) | Zero-ETL |
+| サーバーレスバッチETL(Spark) | Glue 6.1（一般提供）、Managed Service for Apache Spark(旧Dataproc)、OCI Data Flow |
 | コードレスETL(GUIベース) | Data Factory、OCI Data Integration |
 | バッチ+ストリーミング統合(Apache Beam) | Google Cloud Dataflow |
-| ワークフローオーケストレーション(DAG) | Airflow(MWAA、Cloud Composer)、Step Functions |
-| リアルタイムストリーミング分析 | Kinesis Analytics、Stream Analytics、Dataflow |
+| ワークフローオーケストレーション(DAG) | Airflow(MWAA、Managed Service for Apache Airflow)、Step Functions |
+| リアルタイムストリーミング分析 | Managed Service for Apache Flink(旧Kinesis Data Analytics)、Stream Analytics、Dataflow |
 
 ## よくある間違い
 
@@ -114,7 +114,7 @@ Zero-ETLは**単純レプリケーション**に適しており、複雑な変�
 ### Google Cloud
 
 - [Dataflow ドキュメント](https://cloud.google.com/dataflow/docs)
-- [Cloud Composer ドキュメント](https://cloud.google.com/composer/docs)
+- [Managed Service for Apache Airflow(旧Cloud Composer) ドキュメント](https://cloud.google.com/composer/docs)
 
 ### OCI
 

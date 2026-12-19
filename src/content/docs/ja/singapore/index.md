@@ -26,3 +26,7 @@ description: "シンガポール市場特化ガイド — MTCSクラウドセキ
 
 - [コンプライアンス](../governance/compliance/)
 - [データ保護とワークロードセキュリティ](../security/data-protection/)
+
+## 参考資料
+
+- 国際認証とベンダーハブについては、[コンプライアンス](../governance/compliance/)を参照してください。

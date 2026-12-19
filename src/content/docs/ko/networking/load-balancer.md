@@ -32,8 +32,8 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 | --- | --- | --- |
 | AWS | ALB (Application Load Balancer) | 경로/호스트 기반 라우팅, WebSocket, gRPC |
 | AWS | ELB for Envoy | 관리형 Envoy 프록시. 사용자 구성·제어 플레인 지원, 고객 VPC에서 실행 |
-| Azure | Application Gateway | WAF 통합 가능 |
-| Google Cloud | External HTTP(S) Load Balancer | 글로벌 (단일 IP로 전 세계 서빙) |
+| Azure | Application Gateway | v2(Standard_v2/WAF_v2; v1은 2026년 4월 은퇴). WAF 통합 가능 |
+| Google Cloud | Application Load Balancer (구 HTTP(S) LB) | 글로벌(단일 Anycast IP) 또는 리전 |
 | OCI | OCI Load Balancer | L7. 경로/호스트 기반 라우팅, SSL 종료 |
 
 ### L4 (TCP/UDP) 로드밸런서
@@ -41,8 +41,8 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | NLB (Network Load Balancer) | 초저지연, 고정 IP |
-| Azure | Azure Load Balancer | Standard/Basic 티어 |
-| Google Cloud | TCP/UDP Load Balancer | 리전 또는 글로벌 |
+| Azure | Azure Load Balancer | Standard/Gateway SKU (Basic은 2025년 9월 은퇴) |
+| Google Cloud | Network Load Balancer (Passthrough/Proxy) | 리전 또는 글로벌(Proxy) |
 | OCI | OCI Network Load Balancer | L4. 초저지연, IP 해시/5-tuple 해시 |
 
 ### 글로벌 로드밸런서 / 가속기
@@ -51,7 +51,7 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 | --- | --- | --- |
 | AWS | Global Accelerator | Anycast IP로 가장 가까운 엣지로 라우팅 |
 | Azure | Front Door | 글로벌 L7 + CDN + WAF 통합 |
-| Google Cloud | Cloud Load Balancing | 기본적으로 글로벌 (단일 Anycast IP) |
+| Google Cloud | Cloud Load Balancing | 글로벌(단일 Anycast IP) 및 리전 모드 지원 |
 | OCI | OCI DNS Traffic Management | DNS 기반 글로벌 트래픽 분배 |
 
 :::note
@@ -64,7 +64,7 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 
 ### L7 (HTTP/HTTPS)
 
-| 개념 | AWS ALB | Azure App Gateway | Google Cloud HTTP(S) LB | OCI Load Balancer |
+| 개념 | AWS ALB | Azure App Gateway | Google Cloud Application LB | OCI Load Balancer |
 | --- | --- | --- | --- | --- |
 | **라우팅 규칙** | Listener Rule (경로/호스트/헤더) | URL Path Map | URL Map | Routing Policy (경로/호스트) |
 | **대상 그룹** | Target Group | Backend Pool | Backend Service | Backend Set |
@@ -74,11 +74,11 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 
 ### L4 (TCP/UDP)
 
-| 개념 | AWS NLB | Azure LB | Google Cloud TCP/UDP LB | OCI Network LB |
+| 개념 | AWS NLB | Azure LB | Google Cloud Network LB | OCI Network LB |
 | --- | --- | --- | --- | --- |
 | **라우팅** | 포트 기반 | Frontend IP + Port | Forwarding Rule | Listener (포트 기반) |
 | **대상 그룹** | Target Group (IP/인스턴스) | Backend Pool | Backend Service | Backend Set |
-| **특징** | 고정 IP, 초저지연, TLS 패스스루 | Standard/Basic 티어 | 리전 또는 글로벌 | 초저지연, IP 해시 |
+| **특징** | 고정 IP, 초저지연, TLS 패스스루·종료 | Standard/Gateway SKU (Basic 은퇴) | 리전 또는 글로벌(Proxy) | 초저지연, 2/3/5-tuple 해시 |
 
 L4는 패킷 내용을 보지 않고 포트 단위로 분배하므로 지연이 매우 낮습니다. DB, gRPC, 게임 서버 등 HTTP가 아닌 프로토콜에 사용합니다.
 
@@ -94,14 +94,14 @@ L4는 패킷 내용을 보지 않고 포트 단위로 분배하므로 지연이 
 
 ### 인증서 관리
 
-| 벤더 | 무료 관리형 인증서 |
+| 벤더 | 인증서 관리 서비스 |
 | --- | --- |
 | AWS | AWS Certificate Manager (ACM) |
-| Azure | App Service Managed Certificate, Key Vault |
+| Azure | Front Door 관리형 인증서, Key Vault (App Gateway 연동) |
 | Google Cloud | Certificate Manager |
 | OCI | OCI Certificates |
 
-모두 자동 갱신을 지원하며, LB에 네이티브 연동됩니다.
+자동 갱신(또는 Key Vault 연동 자동 순환)을 지원하며, 각 LB에 네이티브 연동됩니다.
 
 ## 헬스 체크
 

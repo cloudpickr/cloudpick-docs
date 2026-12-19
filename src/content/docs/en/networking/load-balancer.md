@@ -32,8 +32,8 @@ DSR (Direct Server Return), which was used on-premises to avoid LB bandwidth bot
 | --- | --- | --- |
 | AWS | ALB (Application Load Balancer) | Path/host-based routing, WebSocket, gRPC |
 | AWS | ELB for Envoy | Managed Envoy proxies with customer configuration and control plane support, running in the customer VPC |
-| Azure | Application Gateway | WAF integration available |
-| Google Cloud | External HTTP(S) Load Balancer | Global (serves the whole world from a single IP) |
+| Azure | Application Gateway | v2 (Standard_v2/WAF_v2; v1 retired April 2026). WAF integration available |
+| Google Cloud | Application Load Balancer (formerly HTTP(S) LB) | Global (single Anycast IP) or regional |
 | OCI | OCI Load Balancer | L7. Path/host-based routing, SSL termination |
 
 ### L4 (TCP/UDP) Load Balancers
@@ -41,8 +41,8 @@ DSR (Direct Server Return), which was used on-premises to avoid LB bandwidth bot
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | NLB (Network Load Balancer) | Ultra-low latency, static IP |
-| Azure | Azure Load Balancer | Standard/Basic tiers |
-| Google Cloud | TCP/UDP Load Balancer | Regional or global |
+| Azure | Azure Load Balancer | Standard/Gateway SKUs (Basic retired September 2025) |
+| Google Cloud | Network Load Balancer (Passthrough/Proxy) | Regional or global (Proxy) |
 | OCI | OCI Network Load Balancer | L4. Ultra-low latency, IP hash/5-tuple hash |
 
 ### Global Load Balancer / Accelerator
@@ -51,7 +51,7 @@ DSR (Direct Server Return), which was used on-premises to avoid LB bandwidth bot
 | --- | --- | --- |
 | AWS | Global Accelerator | Routes to the nearest edge via Anycast IP |
 | Azure | Front Door | Unifies global L7 + CDN + WAF |
-| Google Cloud | Cloud Load Balancing | Global by default (single Anycast IP) |
+| Google Cloud | Cloud Load Balancing | Global (single Anycast IP) and regional modes supported |
 | OCI | OCI DNS Traffic Management | DNS-based global traffic distribution |
 
 :::note
@@ -64,7 +64,7 @@ A load balancer needs to configure where to send traffic (rules) and to whom (ta
 
 ### L7 (HTTP/HTTPS)
 
-| Concept | AWS ALB | Azure App Gateway | Google Cloud HTTP(S) LB | OCI Load Balancer |
+| Concept | AWS ALB | Azure App Gateway | Google Cloud Application LB | OCI Load Balancer |
 | --- | --- | --- | --- | --- |
 | **Routing rule** | Listener Rule (path/host/header) | URL Path Map | URL Map | Routing Policy (path/host) |
 | **Target group** | Target Group | Backend Pool | Backend Service | Backend Set |
@@ -74,11 +74,11 @@ You can distribute traffic in fine detail based on path (`/api/*`), host (`api.e
 
 ### L4 (TCP/UDP)
 
-| Concept | AWS NLB | Azure LB | Google Cloud TCP/UDP LB | OCI Network LB |
+| Concept | AWS NLB | Azure LB | Google Cloud Network LB | OCI Network LB |
 | --- | --- | --- | --- | --- |
 | **Routing** | Port-based | Frontend IP + Port | Forwarding Rule | Listener (port-based) |
 | **Target group** | Target Group (IP/instance) | Backend Pool | Backend Service | Backend Set |
-| **Characteristics** | Static IP, ultra-low latency, TLS passthrough | Standard/Basic tiers | Regional or global | Ultra-low latency, IP hash |
+| **Characteristics** | Static IP, ultra-low latency, TLS passthrough/termination | Standard/Gateway SKUs (Basic retired) | Regional or global (Proxy) | Ultra-low latency, 2/3/5-tuple hash |
 
 L4 doesn't inspect packet content and distributes by port, so latency is very low. Used for non-HTTP protocols such as DB, gRPC, and game servers.
 
@@ -94,14 +94,14 @@ A load balancer can choose how TLS encryption is terminated/passed through.
 
 ### Certificate Management
 
-| Vendor | Free managed certificate |
+| Vendor | Certificate management service |
 | --- | --- |
 | AWS | AWS Certificate Manager (ACM) |
-| Azure | App Service Managed Certificate, Key Vault |
+| Azure | Front Door managed certificates, Key Vault (with App Gateway) |
 | Google Cloud | Certificate Manager |
 | OCI | OCI Certificates |
 
-All support automatic renewal and integrate natively with the LB.
+Supports automatic renewal (or automatic rotation via Key Vault) and integrates natively with each LB.
 
 ## Health Checks
 

@@ -32,8 +32,8 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 | --- | --- | --- |
 | AWS | ALB（Application Load Balancer） | パス/ホストベースルーティング、WebSocket、gRPC |
 | AWS | ELB for Envoy | マネージドEnvoyプロキシ。利用者の設定とコントロールプレーンに対応し、利用者のVPC内で実行 |
-| Azure | Application Gateway | WAF統合可能 |
-| Google Cloud | External HTTP(S) Load Balancer | グローバル（単一IPで世界中にサービング） |
+| Azure | Application Gateway | v2（Standard_v2/WAF_v2、v1は2026年4月廃止）。WAF統合可能 |
+| Google Cloud | Application Load Balancer（旧HTTP(S) LB） | グローバル（単一Anycast IP）またはリージョン |
 | OCI | OCI Load Balancer | L7。パス/ホストベースルーティング、SSL終端 |
 
 ### L4（TCP/UDP）ロードバランサー
@@ -41,8 +41,8 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | NLB（Network Load Balancer） | 超低遅延、固定IP |
-| Azure | Azure Load Balancer | Standard/Basic層 |
-| Google Cloud | TCP/UDP Load Balancer | リージョンまたはグローバル |
+| Azure | Azure Load Balancer | Standard/Gateway SKU（Basicは2025年9月廃止） |
+| Google Cloud | Network Load Balancer（Passthrough/Proxy） | リージョンまたはグローバル（Proxy） |
 | OCI | OCI Network Load Balancer | L4。超低遅延、IPハッシュ/5-tupleハッシュ |
 
 ### グローバルロードバランサー / アクセラレーター
@@ -51,7 +51,7 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 | --- | --- | --- |
 | AWS | Global Accelerator | Anycast IPで最も近いエッジへルーティング |
 | Azure | Front Door | グローバルL7 + CDN + WAF統合 |
-| Google Cloud | Cloud Load Balancing | デフォルトでグローバル（単一Anycast IP） |
+| Google Cloud | Cloud Load Balancing | グローバル（単一Anycast IP）およびリージョンモード対応 |
 | OCI | OCI DNS Traffic Management | DNSベースのグローバルトラフィック分散 |
 
 :::note
@@ -64,7 +64,7 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 
 ### L7（HTTP/HTTPS）
 
-| 概念 | AWS ALB | Azure App Gateway | Google Cloud HTTP(S) LB | OCI Load Balancer |
+| 概念 | AWS ALB | Azure App Gateway | Google Cloud Application LB | OCI Load Balancer |
 | --- | --- | --- | --- | --- |
 | **ルーティングルール** | Listener Rule（パス/ホスト/ヘッダー） | URL Path Map | URL Map | Routing Policy（パス/ホスト） |
 | **ターゲットグループ** | Target Group | Backend Pool | Backend Service | Backend Set |
@@ -74,11 +74,11 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 
 ### L4（TCP/UDP）
 
-| 概念 | AWS NLB | Azure LB | Google Cloud TCP/UDP LB | OCI Network LB |
+| 概念 | AWS NLB | Azure LB | Google Cloud Network LB | OCI Network LB |
 | --- | --- | --- | --- | --- |
 | **ルーティング** | ポートベース | Frontend IP + Port | Forwarding Rule | Listener（ポートベース） |
 | **ターゲットグループ** | Target Group（IP/インスタンス） | Backend Pool | Backend Service | Backend Set |
-| **特徴** | 固定IP、超低遅延、TLSパススルー | Standard/Basic層 | リージョンまたはグローバル | 超低遅延、IPハッシュ |
+| **特徴** | 固定IP、超低遅延、TLSパススルー・終端 | Standard/Gateway SKU（Basic廃止） | リージョンまたはグローバル（Proxy） | 超低遅延、2/3/5-tupleハッシュ |
 
 L4はパケットの内容を見ずポート単位で分散するため、遅延が非常に低くなります。DB、gRPC、ゲームサーバーなどHTTP以外のプロトコルに使用します。
 
@@ -94,14 +94,14 @@ L4はパケットの内容を見ずポート単位で分散するため、遅延
 
 ### 証明書管理
 
-| ベンダー | 無料マネージド証明書 |
+| ベンダー | 証明書管理サービス |
 | --- | --- |
 | AWS | AWS Certificate Manager（ACM） |
-| Azure | App Service Managed Certificate、Key Vault |
+| Azure | Front Doorマネージド証明書、Key Vault（App Gateway連携） |
 | Google Cloud | Certificate Manager |
 | OCI | OCI Certificates |
 
-いずれも自動更新に対応しており、LBとネイティブに連携します。
+自動更新（またはKey Vault連携による自動ローテーション）に対応し、各LBとネイティブに連携します。
 
 ## ヘルスチェック
 

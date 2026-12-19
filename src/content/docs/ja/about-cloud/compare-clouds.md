@@ -52,7 +52,7 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | **検索** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
 | **データパイプライン（ETL）** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
 | **モニタリング** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
-| **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
+| **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
 サービス名は急速に変更される可能性があります。Google Cloudは自社基準でAWS/Azureサービスをマッピングした[比較文書](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)を別途管理しています。
@@ -65,15 +65,15 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 Amazonのeコマースインフラから出発したAWSは、成熟したサービスポートフォリオを保有しています。新しいサービスカテゴリを早期にリリースするケースが多く、グローバルなコミュニティとパートナーエコシステムが広範です。
 
 - **主な強み:** サービスの多様性、グローバルリージョン数、豊富なコミュニティ/ドキュメント
-- **差別化ポイント:** Amazon Bedrock（AI OSへ進化）、Nova 2モデルのリリース、きめ細かいIAM
-- **注意点:** サービス数が200以上と多く、初期選定に時間が必要。イグレスコスト構造を事前に確認すること
+- **差別化ポイント:** Amazon Bedrock、Nova 2モデル、きめ細かいIAM
+- **注意点:** サービス数が240以上と多く、初期選定に時間が必要。イグレスコスト構造を事前に確認すること
 
-### Azure — エンタープライズ統合の強者
+### Azure — エンタープライズ統合
 
 Microsoftのエンタープライズソフトウェアエコシステム（Microsoft 365、Active Directory、Dynamics 365）と緊密に統合されます。既存のMicrosoft環境を利用する企業にとって、導入経路が比較的明確です。
 
 - **主な強み:** Microsoft 365/AD統合、ハイブリッド（Azure Arc、Azure Stack）、エンタープライズ契約（EA）
-- **差別化ポイント:** Microsoft Foundry（旧Azure AI Foundry）、同一国内のリージョンペアで in-country DR が可能な場合、GitHub/VS Code統合
+- **差別化ポイント:** Microsoft Foundry（旧Azure AI Foundry）、同一地理内のリージョンペア（一部例外あり）で DR を設計できる場合、GitHub/VS Code統合
 - **注意点:** サービスのリブランディングが頻繁なため、最新名称を公式ドキュメントで確認すること。リージョンごとにサービス可用性が異なる場合がある
 
 ### Google Cloud — AI/MLとデータ分析
@@ -81,15 +81,15 @@ Microsoftのエンタープライズソフトウェアエコシステム（Micro
 Googleの検索・データ処理インフラから発展したGoogle Cloudは、AI/MLと大規模データ分析で差別化されています。グローバルVPC、SUD（自動割引）など独自の設計思想を持っています。
 
 - **主な強み:** AI/ML（Gemini Enterprise、TPU）、データ分析（BigQuery）、コンテナ（GKE）
-- **差別化ポイント:** Gemini Enterprise Agent Platform（旧Vertex AI）、グローバルVPC（リージョン非依存）、Shared Fateセキュリティモデル
+- **差別化ポイント:** Gemini platform（旧Vertex AI）、グローバルVPC（リージョン非依存）、Shared Fateセキュリティモデル
 - **注意点:** エンタープライズ導入時はサポートプランと現地語リソースの可用性を事前に確認すること
 
 ### OCI — データベースと価格競争力
 
 Oracleのデータベース技術力をクラウドに拡張したOCIは、Oracle DBワークロードに強みがあります。イグレスコストポリシーがマルチクラウド構成に有利な場合があり、専用ベアメタルインスタンスを提供します。
 
-- **主な強み:** Autonomous Database、Oracle DB最適化、イグレス無料枠（10TB/月）
-- **差別化ポイント:** OCI Enterprise AI（旧OCI Generative AI）、イグレス10TB/月無料、Dedicated Region（顧客DCへのOCI設置）
+- **主な強み:** Autonomous AI Database、Oracle DB最適化、イグレス無料枠（10TB/月）
+- **差別化ポイント:** OCI Enterprise AI（文書名 OCI Generative AI）、イグレス10TB/月無料、Dedicated Region（顧客DCへのOCI設置）
 - **注意点:** Oracle DB以外のワークロードはサービスカタログとサードパーティエコシステムの規模を事前に確認すること
 
 ## ベンダー間マルチクラウド連携サービス

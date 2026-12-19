@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31225",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "레벨링(leveling): 표현만 변경 — ai/physical-ai/data-and-training.md의 437자 엣지 가속기 주의 문단(:::caution)을 3개 문단(104자·213자·118자)으로 분할하고, 관리형 라벨링 주의와 디지털 트윈·시뮬레이션 참고의 복문 2개를 단문으로 분할함. 표현·배치 정리, 사실 변경 없음.",
+    "범위: ko/en/ja 3개 로케일의 ai/physical-ai/data-and-training.md만 대칭 수정(표 셀·헤딩·코드·링크·수치·날짜·상태어·고유명사 불변). 문서 기준 마커(ko: 2026년 10월, en: October 2026, ja: 2026年10月) 유지.",
+    "레벨링 PR로 새 사실 주장이 없어 claim_ledger는 비어 있음. scripts/leveling-guard.py를 ko/en/ja 전체에서 통과했고, scripts/lint-readability.py 대상 경고가 1건에서 0건으로 해소됨. 보류 항목 없음."
+  ],
+  "target_path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+  "changed_paths": [
+    "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+    "src/content/docs/en/ai/physical-ai/data-and-training.md",
+    "src/content/docs/ja/ai/physical-ai/data-and-training.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": []
+}

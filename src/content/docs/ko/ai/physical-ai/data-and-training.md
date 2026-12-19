@@ -39,7 +39,11 @@ description: "엣지 추론·IoT 하드웨어와 센서 데이터 파이프라�
 :::
 
 :::caution
-엣지 가속기는 **소프트웨어 생태계의 수명**이 하드웨어 수명만큼 중요합니다. 드라이버·런타임 업데이트가 멈춘 제품은 새 커널·새 모델 포맷을 지원하지 못해 조기에 교체 압력이 생깁니다. 위 계층 1 표의 [Google Edge TPU / Coral](https://developers.google.com/coral/guides/faq)이 그 예로, 공식 제품 EOL 공지가 없는 상태에서도 [레거시 API 저장소가 아카이브되어 '더 이상 유지보수되지 않는다'고 명시](https://github.com/google-coral/edgetpu)되어 있습니다. 이름이 비슷한 **Coral NPU는 실리콘 파트너용 오픈소스 NPU IP로 별개**이며 Edge TPU 모듈 제품군의 공식 후속이 아니므로, 같은 제품의 후속으로 읽지 마세요. 신규 설계에 넣기 전 **현행 지원 상태와 드라이버 업데이트 이력을 직접 확인**하세요. 가격도 고정값이 아니어서 세대 교체 시점에 조정되는 사례가 있으므로, 대량 배포 계획은 견적을 다시 받아 검증해야 합니다.
+엣지 가속기는 **소프트웨어 생태계의 수명**이 하드웨어 수명만큼 중요합니다. 드라이버·런타임 업데이트가 멈춘 제품은 새 커널·새 모델 포맷을 지원하지 못해 조기에 교체 압력이 생깁니다.
+
+위 계층 1 표의 [Google Edge TPU / Coral](https://developers.google.com/coral/guides/faq)이 그 예로, 공식 제품 EOL 공지가 없는 상태에서도 [레거시 API 저장소가 아카이브되어 '더 이상 유지보수되지 않는다'고 명시](https://github.com/google-coral/edgetpu)되어 있습니다. 이름이 비슷한 **Coral NPU는 실리콘 파트너용 오픈소스 NPU IP로 별개**이며 Edge TPU 모듈 제품군의 공식 후속이 아니므로, 같은 제품의 후속으로 읽지 마세요.
+
+신규 설계에 넣기 전 **현행 지원 상태와 드라이버 업데이트 이력을 직접 확인**하세요. 가격도 고정값이 아니어서 세대 교체 시점에 조정되는 사례가 있으므로, 대량 배포 계획은 견적을 다시 받아 검증해야 합니다.
 :::
 
 ### 센서 데이터 파이프라인 — 수집·저장·라벨링
@@ -54,7 +58,7 @@ description: "엣지 추론·IoT 하드웨어와 센서 데이터 파이프라�
 | 라벨링 | [SageMaker Ground Truth](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html) (신규 고객 접수 종료) | [Azure ML 데이터 라벨링](https://learn.microsoft.com/azure/machine-learning/how-to-label-data) | — (관리형 종료, 파트너·오픈소스) | [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/) |
 
 :::caution
-**관리형 라벨링 서비스는 오히려 줄어드는 추세입니다.** Google Cloud의 Vertex AI 데이터 라벨링은 [2024년 10월 3일 종료](https://cloud.google.com/vertex-ai/docs/deprecations)되었고, AWS SageMaker Ground Truth는 2026년 7월 30일부터 신규 고객을 받지 않습니다(기존 고객은 계속 사용, 신규 기능 추가 계획 없음). Ground Truth Plus는 2026년 6월 30일 지원이 종료되었습니다. 라벨링을 특정 클라우드의 관리형 서비스에 묶어 설계하지 말고, **오픈소스·파트너 도구로 대체 가능한 구조**를 기본값으로 두세요.
+**관리형 라벨링 서비스는 오히려 줄어드는 추세입니다.** Google Cloud의 Vertex AI 데이터 라벨링은 [2024년 10월 3일 종료](https://cloud.google.com/vertex-ai/docs/deprecations)되었습니다. AWS SageMaker Ground Truth는 2026년 7월 30일부터 신규 고객을 받지 않습니다(기존 고객은 계속 사용, 신규 기능 추가 계획 없음). Ground Truth Plus는 2026년 6월 30일 지원이 종료되었습니다. 라벨링을 특정 클라우드의 관리형 서비스에 묶어 설계하지 말고, **오픈소스·파트너 도구로 대체 가능한 구조**를 기본값으로 두세요.
 :::
 
 :::note
@@ -75,7 +79,7 @@ GPU 학습에서 병목은 연산이 아니라 **데이터 로딩과 체크포�
 :::
 
 :::note
-디지털 트윈·로봇 시뮬레이션 계층은 **NVIDIA Omniverse·Isaac 생태계가 널리 활용되고 있습니다.** 주요 클라우드 모두 이 스택을 GPU 인스턴스 위에서 실행하는 형태로 지원하며, 특정 클라우드의 전용 관리형 제품에 의존하기보다 **어느 클라우드에서도 옮겨 실행할 수 있는지(이식성)** 를 먼저 확인하는 것이 락인을 줄이는 길입니다.
+디지털 트윈·로봇 시뮬레이션 계층은 **NVIDIA Omniverse·Isaac 생태계가 널리 활용되고 있습니다.** 주요 클라우드 모두 이 스택을 GPU 인스턴스 위에서 실행하는 형태로 지원합니다. 특정 클라우드의 전용 관리형 제품에 의존하기보다 **어느 클라우드에서도 옮겨 실행할 수 있는지(이식성)** 를 먼저 확인하는 것이 락인을 줄이는 길입니다.
 :::
 
 ### 학습 데이터는 왜 부족한가

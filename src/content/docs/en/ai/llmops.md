@@ -105,20 +105,20 @@ AI agents have **multi-step trajectories** (plan → tool call → observe → r
 
 | Tool | Agent-Specific Features |
 | --- | --- |
-| [LangSmith](https://www.langchain.com/langsmith) | LangGraph trajectory replay, tool selection analysis, online evaluation |
-| [Datadog LLM Observability](https://docs.datadoghq.com/llm_observability/) | Agent decision graph, loop detection, APM correlation |
-| [Braintrust](https://www.braintrust.dev/) | Trace → eval dataset → CI gate automation, Topics clustering |
-| [Arize AX](https://arize.com/) | Continuous evaluation, trajectory accuracy, drift detection |
-| [Galileo](https://www.galileo.ai/) | Luna evaluators (low cost/latency), tool selection quality, failure clustering |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL auto-instrumentation, session/tool/memory metrics; [estimated cost visibility by session, trace, and span plus fleet-level cost view via AWS Agent Registry](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview; fleet view targets agents on AgentCore Runtime) |
-| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | Agent experiments (CI regression gates) and SLOs, agent cost visibility (Preview; estimates Amazon Bedrock model calls and evaluations), and proactive anomaly detection via [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) (Preview; analyzes telemetry without threshold rules) |
-| [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability) (Azure) | OTEL-based multi-agent tracing, continuous evaluation, Azure Monitor integration |
-| [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview) (Google) | Cloud Trace integration, ADK tracing, model + tool timeline |
+| [LangSmith](https://www.langchain.com/langsmith/observability) | Tool and agent trajectory monitoring, online evaluation |
+| [Datadog Agent Observability](https://docs.datadoghq.com/llm_observability/) | Traces, cost, latency, tokens, and quality evaluation |
+| [Braintrust](https://www.braintrust.dev/) | Traces, evaluation, blocking before release, pattern discovery |
+| [Arize AX](https://arize.com/) | Online evaluation, trace and session evaluation |
+| [Splunk Agent Observability](https://www.splunk.com/en_us/products/agent-observability.html) | Tracing, evaluation, guardrails. Eval-G1 evaluation model |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OpenTelemetry auto-instrumentation, sessions, traces, and spans; [estimated cost visibility by session, trace, and span plus fleet cost lookup via AWS Agent Registry](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview; fleet view targets AgentCore Runtime) |
+| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | Agent experiments (quality-regression check before release) and SLOs, agent cost visibility (Preview; estimates Bedrock model calls and evaluations), and proactive anomaly detection via [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) (Preview; analyzes telemetry without threshold rules) |
+| [Azure Foundry Monitoring](https://learn.microsoft.com/azure/foundry/concepts/observability) (Azure) | OTEL-based multi-agent tracing, continuous evaluation, Azure Monitor integration |
+| [Gemini platform tracing](https://docs.cloud.google.com/gemini/platform/scale/runtime/tracing) (Google) | Cloud Trace integration, ADK tracing, model + tool timeline |
 | [Langfuse](https://langfuse.com/) (Open-source) | Self-hosted, framework-agnostic tracing, cost tracking, prompt management |
-| [Phoenix](https://github.com/Arize-ai/phoenix) (Open-source) | OpenInference-based, self-hosted, trace + eval + drift |
+| [Phoenix](https://github.com/Arize-ai/phoenix) (Open-source) | Self-hosted, traces and evaluation |
 
 :::note
-**OTEL (OpenTelemetry) GenAI Semantic Conventions** are becoming the standard layer for agent observability. For framework/vendor-agnostic trace export, choose OTEL-based instrumentation.
+**OTEL (OpenTelemetry) GenAI semantic convention** documentation has moved to a separate repository. Gemini platform documentation says this trace format is experimental and not yet stable.
 :::
 
 ## Operational Patterns

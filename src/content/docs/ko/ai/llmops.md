@@ -105,20 +105,20 @@ AI 에이전트는 단일 LLM 호출과 달리 **멀티스텝 트라젝토리**(
 
 | 도구 | 에이전트 특화 기능 |
 | --- | --- |
-| [LangSmith](https://www.langchain.com/langsmith) | LangGraph 트라젝토리 리플레이, 도구 선택 분석, 온라인 평가 |
-| [Datadog LLM Observability](https://docs.datadoghq.com/llm_observability/) | 에이전트 결정 그래프, 루프 탐지, APM/인프라와 상관 분석 |
-| [Braintrust](https://www.braintrust.dev/) | 트레이스→평가 데이터셋→CI 게이트 자동화, Topics 클러스터링 |
-| [Arize AX](https://arize.com/) | 지속적 평가, 트라젝토리 정확도, 드리프트 탐지 |
-| [Galileo](https://www.galileo.ai/) | Luna 평가기(저비용/저지연), 도구 선택 품질, 실패 클러스터링 |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OTEL 자동 계측, 세션/도구/메모리 메트릭; [세션·트레이스·스팬별 추정 비용 가시성 및 AWS Agent Registry 기반 플릿 비용 조회](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)(Preview, 플릿 뷰는 AgentCore Runtime 대상) |
-| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | 에이전트 실험(CI 회귀 게이트)·SLO, 에이전트 비용 가시성(Preview, Bedrock 모델 호출·평가 추정), [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) 선제적 이상 탐지(Preview, 임계값 규칙 없이 텔레메트리 분석) |
-| [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability) (Azure) | OTEL 기반 멀티에이전트 트레이싱, 지속적 평가, Azure Monitor 연동 |
-| [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview) (Google) | Cloud Trace 연동, ADK 트레이싱, 모델+도구 타임라인 |
+| [LangSmith](https://www.langchain.com/langsmith/observability) | 도구·에이전트 궤적 모니터링, 온라인 평가 |
+| [Datadog Agent Observability](https://docs.datadoghq.com/llm_observability/) | 트레이스, 비용·지연·토큰, 품질 평가 |
+| [Braintrust](https://www.braintrust.dev/) | 트레이스, 평가, 배포 전 차단, 패턴 발견 |
+| [Arize AX](https://arize.com/) | 온라인 평가, 트레이스·세션 평가 |
+| [Splunk Agent Observability](https://www.splunk.com/en_us/products/agent-observability.html) | 트레이싱, 평가, 가드레일. Eval-G1 평가 모델 |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html) (AWS) | CloudWatch + OpenTelemetry 자동 계측, 세션·트레이스·스팬; [세션·트레이스·스팬별 추정 비용 가시성 및 AWS Agent Registry 기반 플릿 비용 조회](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)(Preview, 플릿 뷰는 AgentCore Runtime 대상) |
+| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/) (AWS) | 에이전트 실험(배포 전 품질 회귀 확인)·SLO, 에이전트 비용 가시성(Preview, Bedrock 모델 호출·평가 추정), [CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) 선제적 이상 탐지(Preview, 임계값 규칙 없이 텔레메트리 분석) |
+| [Azure Foundry Monitoring](https://learn.microsoft.com/azure/foundry/concepts/observability) (Azure) | OTEL 기반 멀티에이전트 트레이싱, 지속적 평가, Azure Monitor 연동 |
+| [Gemini platform tracing](https://docs.cloud.google.com/gemini/platform/scale/runtime/tracing) (Google) | Cloud Trace 연동, ADK 트레이싱, 모델+도구 타임라인 |
 | [Langfuse](https://langfuse.com/) (오픈소스) | 셀프호스팅, 프레임워크 비종속 트레이싱, 비용 추적, 프롬프트 관리 |
-| [Phoenix](https://github.com/Arize-ai/phoenix) (오픈소스) | OpenInference 기반, 셀프호스팅, 트레이스+평가+드리프트 |
+| [Phoenix](https://github.com/Arize-ai/phoenix) (오픈소스) | 셀프호스팅, 트레이스와 평가 |
 
 :::note
-**OTEL(OpenTelemetry) GenAI 시맨틱 컨벤션**이 에이전트 관측의 표준 계층으로 자리 잡고 있습니다. 프레임워크·벤더와 무관하게 트레이스를 내보내려면 OTEL 기반 계측(OpenLLMetry 등)을 선택하세요.
+**OTEL(OpenTelemetry) GenAI 시맨틱 컨벤션** 문서는 별도 저장소로 이동했습니다. Gemini platform 문서는 이 트레이스 형식이 실험적이며 아직 안정적이지 않다고 안내합니다.
 :::
 
 ## 운영 패턴

@@ -105,20 +105,20 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 
 | ツール | エージェント特化機能 |
 | --- | --- |
-| [LangSmith](https://www.langchain.com/langsmith) | LangGraphトラジェクトリのリプレイ、ツール選択分析、オンライン評価 |
-| [Datadog LLM Observability](https://docs.datadoghq.com/llm_observability/) | エージェント意思決定グラフ、ループ検出、APM/インフラとの相関分析 |
-| [Braintrust](https://www.braintrust.dev/) | トレース→評価データセット→CIゲート自動化、Topicsクラスタリング |
-| [Arize AX](https://arize.com/) | 継続的評価、トラジェクトリ精度、ドリフト検出 |
-| [Galileo](https://www.galileo.ai/) | Luna評価器(低コスト/低レイテンシ)、ツール選択品質、失敗クラスタリング |
-| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)(AWS) | CloudWatch + OTEL自動計装、セッション/ツール/メモリメトリクス、[セッション・トレース・スパン別の推定コスト可視化およびAWS Agent Registryベースのフリートコスト参照](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)（Preview、フリート表示はAgentCore Runtime上のエージェント対象） |
-| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)(AWS) | エージェント実験（CI回帰ゲート）・SLO、エージェントコスト可視化（Preview、Bedrockモデル呼び出し・評価を推定）、[CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/)による先制的な異常検知（Preview、閾値ルールなしでテレメトリを分析） |
-| [Azure Foundry Monitoring](https://learn.microsoft.com/azure/ai-foundry/concepts/observability)(Azure) | OTELベースのマルチエージェントトレーシング、継続的評価、Azure Monitor連携 |
-| [Vertex AI Tracing](https://cloud.google.com/vertex-ai/docs/model-monitoring/overview)(Google) | Cloud Trace連携、ADKトレーシング、モデル+ツールタイムライン |
+| [LangSmith](https://www.langchain.com/langsmith/observability) | ツール・エージェント軌跡のモニタリング、オンライン評価 |
+| [Datadog Agent Observability](https://docs.datadoghq.com/llm_observability/) | トレース、コスト・遅延・トークン、品質評価 |
+| [Braintrust](https://www.braintrust.dev/) | トレース、評価、リリース前の遮断、パターン発見 |
+| [Arize AX](https://arize.com/) | オンライン評価、トレース・セッション評価 |
+| [Splunk Agent Observability](https://www.splunk.com/en_us/products/agent-observability.html) | トレーシング、評価、ガードレール。Eval-G1評価モデル |
+| [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)(AWS) | CloudWatch + OpenTelemetry自動計装、セッション・トレース・スパン、[セッション・トレース・スパン別の推定コスト可視化およびAWS Agent Registryベースのフリートコスト参照](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)（Preview、フリート表示はAgentCore Runtime対象） |
+| [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/)(AWS) | エージェント実験（リリース前の品質回帰確認）・SLO、エージェントコスト可視化（Preview、Bedrockモデル呼び出し・評価を推定）、[CloudWatch Observations](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/)による先制的な異常検知（Preview、閾値ルールなしでテレメトリを分析） |
+| [Azure Foundry Monitoring](https://learn.microsoft.com/azure/foundry/concepts/observability)(Azure) | OTELベースのマルチエージェントトレーシング、継続的評価、Azure Monitor連携 |
+| [Gemini platform tracing](https://docs.cloud.google.com/gemini/platform/scale/runtime/tracing)(Google) | Cloud Trace連携、ADKトレーシング、モデル+ツールタイムライン |
 | [Langfuse](https://langfuse.com/)(オープンソース) | セルフホスティング、フレームワーク非依存トレーシング、コスト追跡、プロンプト管理 |
-| [Phoenix](https://github.com/Arize-ai/phoenix)(オープンソース) | OpenInferenceベース、セルフホスティング、トレース+評価+ドリフト |
+| [Phoenix](https://github.com/Arize-ai/phoenix)(オープンソース) | セルフホスティング、トレースと評価 |
 
 :::note
-**OTEL(OpenTelemetry) GenAIセマンティックコンベンション**が、エージェント観測の標準レイヤーとして定着しつつあります。フレームワーク・ベンダーに依存せずトレースを出力するには、OTELベースの計装(OpenLLMetryなど)を選択してください。
+**OTEL(OpenTelemetry) GenAIセマンティックコンベンション**の文書は別リポジトリへ移動しました。Gemini platformの文書は、このトレース形式が実験的でまだ安定していないと案内しています。
 :::
 
 ## 運用パターン

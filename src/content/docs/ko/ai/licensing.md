@@ -17,42 +17,40 @@ Seat(석 단위)과 API(토큰 단위)는 별개의 과금 체계입니다. 대�
 
 | 플랜 | 가격 | 대상 | Business와의 차이 |
 | --- | --- | --- | --- |
-| **Business** (구 Team) — Standard 석 | ~$25/석/월 (연납 $20) | 소규모 팀 (2석+) | — |
-| **Business** — Premium 석 | ~$125/석/월 (연납 $100) | 고사용량 사용자 | Standard 대비 5배 사용량, 5시간 사용 제한 없음. 한 워크스페이스에서 석 유형 혼합 가능 |
-| **Enterprise** | ~$45–75/석/월 (협상, 150석+) | 대규모 조직 | SSO/SCIM, RBAC, 감사 로그, EKM, 데이터 레지던시, 커스텀 SLA, HIPAA 구성 |
+| **Business** (구 Team) — Standard 석 | $25/석/월 (연납 $20) | 1–200석 | — |
+| **Business** — Premium 석 | $125/석/월 (연납 $100) | 고사용량 사용자 | Standard보다 많은 사용량, 5시간 사용 제한 없음. 한 워크스페이스에서 석 유형 혼합 가능 |
+| **Enterprise** | 맞춤 가격 (영업 문의) | 대규모 조직 | SCIM, RBAC, EKM, Compliance API, 데이터 레지던시, SLA |
 
 **Business → Enterprise 업그레이드 시점:**
-- 150석 이상 또는 보안/컴플라이언스 요건 (SSO 필수, 감사 로그, 데이터 레지던시)
-- HIPAA 대상 데이터 처리 필요
-- 조직 전체 거버넌스 (역할별 권한, 그룹별 크레딧 한도)
+- 200석 초과, 또는 SCIM·RBAC·EKM·데이터 레지던시가 필요할 때
+- HIPAA 대상 데이터 처리: ChatGPT for Enterprise with Regulated Workspace와 BAA가 필요하며, Business에는 BAA가 없습니다
+- 조직 전체 거버넌스 (역할 기반 접근 제어)
 
 ### OpenAI — API 티어
 
-API는 누적 지출액에 따라 자동 승급됩니다. ([공식 Rate Limits 문서](https://platform.openai.com/docs/guides/rate-limits))
+API 사용 티어는 누적 크레딧 구매액에 따라 자동 승급됩니다. ([공식 Rate Limits 문서](https://developers.openai.com/api/docs/guides/rate-limits))
 
 | 티어 | 조건 | 월 사용 상한 | RPM/TPM 수준 |
 | --- | --- | --- | --- |
 | Free | 허용 지역 | $100/월 | 낮음 |
-| Tier 1 | $5 지출 | $100/월 | 중간 |
-| Tier 2 | $50 지출 | $500/월 | 중간+ |
-| Tier 3 | $100 지출 | $1,000/월 | 높음 |
-| Tier 4 | $250 지출 | $5,000/월 | 높음+ |
-| Tier 5 | $1,000 지출 | $200,000/월 | 최대 |
+| Build | $5 크레딧 구매 | $500/월 | 중간 |
+| Launch | $100 크레딧 구매 | $5,000/월 | 높음 |
+| Grow | $500 크레딧 구매 | $200,000/월 | 최대 |
 
 :::note
-모델별 정확한 RPM/TPM 한도는 [Organization Limits 페이지](https://platform.openai.com/settings/organization/limits)에서 확인하세요.
+모델별 정확한 RPM/TPM 한도는 Rate Limits 문서가 안내하는 Settings > Organization > Limits에서 확인하세요.
 :::
 
 ### Anthropic — Seat 기반
 
 | 플랜 | 가격 | 대상 | Team과의 차이 |
 | --- | --- | --- | --- |
-| **Team Standard** | ~$25/석/월 ([공식 가격](https://claude.com/pricing)) | 소규모 팀 (2–150석) | — |
-| **Team Premium** | ~$125/석/월 ([공식 가격](https://claude.com/pricing)) | 고사용량 팀 | 더 높은 사용량 허용 |
-| **Enterprise** | 좌석 + API 사용량 등 계약형 ([공식 안내](https://claude.com/pricing)) | 대규모 조직 | SCIM, 감사 로그, Compliance API, CMEK, HIPAA/BAA, 조직별 지출 한도 |
+| **Team Standard** | $25/석/월, 연납 $20 ([공식 가격](https://claude.com/pricing)) | 소규모 팀 (2–150석) | — |
+| **Team Premium** | $125/석/월, 연납 $100 ([공식 가격](https://claude.com/pricing)) | 고사용량 팀 | Standard 대비 5배 사용량 |
+| **Enterprise** | $20/석/월 연납, 최소 20석, API 사용량 별도 ([공식 안내](https://claude.com/pricing)) | 대규모 조직 | SCIM, 감사 로그, Compliance API, 대상 조직의 CMEK, HIPAA-ready, 조직별 지출 한도 |
 
 **Team → Enterprise 업그레이드 시점:**
-- HIPAA/BAA 필요
+- HIPAA-ready 제품이 필요할 때
 - SCIM 기반 사용자 프로비저닝
 - 감사 로그 + Compliance API
 - 암호화 키 직접 관리(CMEK)
@@ -61,9 +59,9 @@ API는 누적 지출액에 따라 자동 승급됩니다. ([공식 Rate Limits �
 
 | 티어 | 수준 | 비고 |
 | --- | --- | --- |
-| **Start** | 입문 | 낮은 RPM/TPM |
-| **Build** | 개발/테스트 | 중간 |
-| **Scale** | 프로덕션 | 높은 RPM/TPM, Enterprise 계약으로 커스텀 가능 |
+| **Start** | 입문 | 월 지출 상한 $500 |
+| **Build** | 개발/테스트 | 월 지출 상한 $1,000 |
+| **Scale** | 프로덕션 | 월 지출 상한 $200,000. 초과는 영업 문의, Custom 티어는 월 상한 없음 |
 
 공식 Rate Limits: [platform.claude.com/docs/en/api/rate-limits](https://platform.claude.com/docs/en/api/rate-limits)
 

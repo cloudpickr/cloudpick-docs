@@ -36,7 +36,7 @@ description: "GPUワークロード（事前学習/ファインチューニン�
 
 クラウドを移すとき何が付いてきて何を学び直すかを先に整理すると、以降の内容が楽になります。
 
-- **そのまま移るもの（移植性の基準線）** — 学習・推論コードは大半が**CUDAとNCCL**という共通基盤の上で動きます。（CUDA = NVIDIA GPUで計算を回す標準ソフトウェア、NCCL = 複数GPUが計算結果をやり取りできるようにする通信ライブラリ。）この2つの上で書いたコードは、クラウドを変えても大体そのまま移ります。
+- **そのまま移るもの（移植性の基準線）** — NVIDIA GPUの学習・推論コードは大半が**CUDAとNCCL**という共通基盤の上で動きます。（CUDA = NVIDIA GPUで計算を回す標準ソフトウェア、NCCL = 複数GPUが計算結果をやり取りできるようにする通信ライブラリ。）AMD GPUクラスターは**RCCL**を使います。NVIDIA経路は、クラウドを変えても大体そのまま移ります。
 - **ベンダーごとに違うもの** — GPUを物理的に繋ぐ**高速通信網、サーバーを近くに配置する方法、丸ごと管理してくれるクラスター製品**はベンダーごとに名前も実装も異なり、互いに1対1で置き換えられません。
 
 :::caution
@@ -70,7 +70,7 @@ graph TB
     Node -->|"並列ファイルシステム / オブジェクトストレージ<br/>(データ・チェックポイント)"| Storage["ストレージ層"]
 ```
 
-- **ノード内（1台のサーバー内）** — 1台のサーバー内のGPU同士はNVLink/NVSwitchという超高速の専用線で繋がれます。3層の中で最も速く、ベンダーに関係なくNVIDIAハードウェアの特性で決まります。
+- **ノード内（1台のサーバー内）** — NVIDIA GPUはNVLink/NVSwitchで、AMD MI300XはInfinity Fabric（XGMI）で1台のサーバー内で繋がります。3層の中で最も速く、アクセラレータのハードウェア特性で決まります。
 - **ノード間（サーバーとサーバーの間）** — サーバー同士は**高速通信ファブリック**で繋ぎます。ここでファブリック（fabric）は「サーバー群を密に織り込む専用の高速ネットワーク」を指し、RDMA（Remote Direct Memory Access）は「CPUを介さずサーバーのメモリ同士で直接データをやり取りする」技術です。**この層はベンダーごとに実装が異なり、大規模学習の性能を左右します。**
 - **ストレージ（データ保管庫）** — 学習データを読み込み、途中の保存（チェックポイント）を書き、また読み戻す道です。この道が遅いと、GPUがデータを待って遊んでしまいます。
 
@@ -78,12 +78,12 @@ graph TB
 
 | 層 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **ノード間ファブリック** | [EFA (Elastic Fabric Adapter)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) | [InfiniBand](https://learn.microsoft.com/azure/virtual-machines/sizes/overview) (NDシリーズ) | [GPUDirect-TCPX / RDMA](https://cloud.google.com/compute/docs/gpus) | [RDMA Cluster Network](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm) |
-| **通信ライブラリ** | NCCL | NCCL | NCCL | NCCL |
+| **ノード間ファブリック** | [EFA (Elastic Fabric Adapter)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) | [InfiniBand](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series) (NDシリーズ) | [GPUDirect RDMA](https://docs.cloud.google.com/compute/docs/gpus/gpu-network-bandwidth) (A5X・A4X Max・A4X・A4・A3 Ultra) · GPUDirect-TCPXO (A3 Mega) · GPUDirect-TCPX (A3 High/Edge) | [RDMA Cluster Network](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm) |
+| **通信ライブラリ** | NCCL | NCCL (NVIDIA) · RCCL (MI300X) | NCCL | NCCL (NVIDIA) · RCCL (MI300X) |
 | **同一概念か** | 近似対応 — 名称・実装・性能特性が相違 | 近似対応 | 近似対応 | 近似対応 |
 
 :::caution
-上表の4つのファブリックは**同じ役割を果たす異なる技術**であり、1対1の等価ではありません。例えばInfiniBandとEFAはプロトコル・輻輳制御・対応インスタンスが異なります。「AベンダーのX = BベンダーのY」のように単純に置き換えず、NCCLの上で動作するアプリケーションの移植性を基準としつつ、ファブリック性能はベンダーごとに測定してください。
+上表の4つのファブリックは**同じ役割を果たす異なる技術**であり、1対1の等価ではありません。例えばInfiniBandとEFAはプロトコル・輻輳制御・対応インスタンスが異なります。「AベンダーのX = BベンダーのY」のように単純に置き換えず、NVIDIAはNCCL、AMDはRCCLの上で動作するアプリケーションの移植性を基準としつつ、ファブリック性能はベンダーごとに測定してください。
 :::
 
 ### 配置・トポロジ — 物理的近接性とNUMA

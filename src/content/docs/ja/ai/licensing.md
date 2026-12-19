@@ -17,42 +17,40 @@ Seat(座席単位)とAPI(トークン単位)は別個の課金体系です。ほ
 
 | プラン | 価格 | 対象 | Businessとの違い |
 | --- | --- | --- | --- |
-| **Business** (旧Team) — Standard席 | ~$25/席/月 (年払い $20) | 小規模チーム (2席+) | — |
-| **Business** — Premium席 | ~$125/席/月 (年払い $100) | 高使用量ユーザー | Standard比5倍の使用量、5時間の使用制限なし。1つのワークスペースで席タイプを混在可能 |
-| **Enterprise** | ~$45–75/席/月 (交渉制、150席+) | 大規模組織 | SSO/SCIM, RBAC, 監査ログ, EKM, データレジデンシー, カスタムSLA, HIPAA構成 |
+| **Business** (旧Team) — Standard席 | $25/席/月 (年払い $20) | 1–200席 | — |
+| **Business** — Premium席 | $125/席/月 (年払い $100) | 高使用量ユーザー | Standardより多い使用量、5時間の使用制限なし。1つのワークスペースで席タイプを混在可能 |
+| **Enterprise** | カスタム価格 (営業への問い合わせ) | 大規模組織 | SCIM, RBAC, EKM, Compliance API, データレジデンシー, SLA |
 
 **Business → Enterpriseへのアップグレード時期:**
-- 150席以上、またはセキュリティ/コンプライアンス要件(SSO必須、監査ログ、データレジデンシー)
-- HIPAA対象データの処理が必要
-- 組織全体のガバナンス(役割別権限、グループ別クレジット上限)
+- 200席超、またはSCIM・RBAC・EKM・データレジデンシーが必要なとき
+- HIPAA対象データの処理: ChatGPT for Enterprise with Regulated WorkspaceとBAAが必要で、BusinessにはBAAがありません
+- 組織全体のガバナンス(役割ベースのアクセス制御)
 
 ### OpenAI — APIティア
 
-APIは累積支出額に応じて自動的に昇格します。([公式Rate Limits文書](https://platform.openai.com/docs/guides/rate-limits))
+APIの利用ティアは、累積のクレジット購入額に応じて自動的に上がります。([公式Rate Limits文書](https://developers.openai.com/api/docs/guides/rate-limits))
 
 | ティア | 条件 | 月間利用上限 | RPM/TPM水準 |
 | --- | --- | --- | --- |
 | Free | 許可地域 | $100/月 | 低い |
-| Tier 1 | $5支出 | $100/月 | 中程度 |
-| Tier 2 | $50支出 | $500/月 | 中程度+ |
-| Tier 3 | $100支出 | $1,000/月 | 高い |
-| Tier 4 | $250支出 | $5,000/月 | 高い+ |
-| Tier 5 | $1,000支出 | $200,000/月 | 最大 |
+| Build | $5のクレジット購入 | $500/月 | 中程度 |
+| Launch | $100のクレジット購入 | $5,000/月 | 高い |
+| Grow | $500のクレジット購入 | $200,000/月 | 最大 |
 
 :::note
-モデル別の正確なRPM/TPM上限は[Organization Limitsページ](https://platform.openai.com/settings/organization/limits)で確認してください。
+モデル別の正確なRPM/TPM上限は、Rate Limits文書が案内する Settings > Organization > Limits で確認してください。
 :::
 
 ### Anthropic — Seatベース
 
 | プラン | 価格 | 対象 | Teamとの違い |
 | --- | --- | --- | --- |
-| **Team Standard** | ~$25/席/月 ([公式価格](https://claude.com/pricing)) | 小規模チーム (2～150席) | — |
-| **Team Premium** | ~$125/席/月 ([公式価格](https://claude.com/pricing)) | 高使用量チーム | より高い使用量を許可 |
-| **Enterprise** | 座席 + API使用量等の契約型 ([公式案内](https://claude.com/pricing)) | 大規模組織 | SCIM, 監査ログ, Compliance API, CMEK, HIPAA/BAA, 組織別支出上限 |
+| **Team Standard** | $25/席/月、年払い $20 ([公式価格](https://claude.com/pricing)) | 小規模チーム (2～150席) | — |
+| **Team Premium** | $125/席/月、年払い $100 ([公式価格](https://claude.com/pricing)) | 高使用量チーム | Standard比5倍の使用量 |
+| **Enterprise** | $20/席/月の年払い、最小20席、API使用量は別 ([公式案内](https://claude.com/pricing)) | 大規模組織 | SCIM, 監査ログ, Compliance API, 対象組織のCMEK, HIPAA-ready, 組織別支出上限 |
 
 **Team → Enterpriseへのアップグレード時期:**
-- HIPAA/BAAが必要
+- HIPAA-ready製品が必要なとき
 - SCIMベースのユーザープロビジョニング
 - 監査ログ + Compliance API
 - 暗号鍵の直接管理(CMEK)
@@ -61,9 +59,9 @@ APIは累積支出額に応じて自動的に昇格します。([公式Rate Limi
 
 | ティア | レベル | 備考 |
 | --- | --- | --- |
-| **Start** | 入門 | 低いRPM/TPM |
-| **Build** | 開発/テスト | 中程度 |
-| **Scale** | プロダクション | 高いRPM/TPM、Enterprise契約でカスタム可能 |
+| **Start** | 入門 | 月間支出上限 $500 |
+| **Build** | 開発/テスト | 月間支出上限 $1,000 |
+| **Scale** | プロダクション | 月間支出上限 $200,000。超過は営業に問い合わせ、Customティアは月間上限なし |
 
 公式Rate Limits: [platform.claude.com/docs/en/api/rate-limits](https://platform.claude.com/docs/en/api/rate-limits)
 

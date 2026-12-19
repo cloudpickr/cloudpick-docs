@@ -17,47 +17,51 @@ Seat (per-user) and API (per-token) are separate billing models. Most enterprise
 
 | Plan | Price | Audience | Difference from Business |
 | --- | --- | --- | --- |
-| **Business** (formerly Team) — Standard seat | ~$25/seat/mo ($20 billed annually) | Small teams (2+) | — |
-| **Business** — Premium seat | ~$125/seat/mo ($100 billed annually) | High-usage users | 5x the usage of Standard, no 5-hour usage limit; seat types can be mixed within one workspace |
-| **Enterprise** | ~$45–75/seat/mo (negotiated, 150+) | Large orgs | SSO/SCIM, RBAC, audit logs, EKM, data residency, custom SLA, HIPAA eligible |
+| **Business** (formerly Team) — Standard seat | $25/seat/mo ($20 billed annually) | 1–200 seats | — |
+| **Business** — Premium seat | $125/seat/mo ($100 billed annually) | High-usage users | More usage than Standard, no 5-hour usage limit; seat types can be mixed within one workspace |
+| **Enterprise** | Custom pricing (contact sales) | Large orgs | SCIM, RBAC, EKM, Compliance API, data residency, SLA |
 
 **When to upgrade Business → Enterprise:**
-- 150+ seats or security/compliance requirements (SSO mandatory, audit logs, data residency)
-- HIPAA-covered data processing
-- Org-wide governance (role-based permissions, group credit limits)
+- More than 200 seats, or when SCIM, RBAC, EKM, or data residency is required
+- HIPAA-covered data: ChatGPT for Enterprise with Regulated Workspace and a BAA are required, and Business has no BAA
+- Org-wide governance (role-based access control)
 
 ### OpenAI — API Tiers
 
-API tiers auto-upgrade based on cumulative spend. ([Official Rate Limits](https://platform.openai.com/docs/guides/rate-limits))
+API usage tiers auto-upgrade based on cumulative credit purchases. ([Official Rate Limits](https://developers.openai.com/api/docs/guides/rate-limits))
 
 | Tier | Condition | Monthly Limit | RPM/TPM Level |
 | --- | --- | --- | --- |
 | Free | Allowed region | $100/mo | Low |
-| Tier 1 | $5 spent | $100/mo | Medium |
-| Tier 2 | $50 spent | $500/mo | Medium+ |
-| Tier 3 | $100 spent | $1,000/mo | High |
-| Tier 4 | $250 spent | $5,000/mo | High+ |
-| Tier 5 | $1,000 spent | $200,000/mo | Maximum |
+| Build | $5 credit purchase | $500/mo | Medium |
+| Launch | $100 credit purchase | $5,000/mo | High |
+| Grow | $500 credit purchase | $200,000/mo | Maximum |
 
 :::note
-For exact per-model RPM/TPM limits, see the [Organization Limits page](https://platform.openai.com/settings/organization/limits).
+For exact per-model RPM/TPM limits, check Settings > Organization > Limits, as the Rate Limits document describes.
 :::
 
 ### Anthropic — Seat Plans
 
 | Plan | Price | Audience | Difference from Team |
 | --- | --- | --- | --- |
-| **Team Standard** | ~$25/seat/mo ([official pricing](https://claude.com/pricing)) | Small teams (2–150 seats) | — |
-| **Team Premium** | ~$125/seat/mo ([official pricing](https://claude.com/pricing)) | High-usage teams | Higher usage allowance |
-| **Enterprise** | Contract-based — seats + API usage, etc. ([official info](https://claude.com/pricing)) | Large orgs | SCIM, audit logs, Compliance API, CMEK, HIPAA/BAA, org-level spend caps |
+| **Team Standard** | $25/seat/mo, $20 billed annually ([official pricing](https://claude.com/pricing)) | Small teams (2–150 seats) | — |
+| **Team Premium** | $125/seat/mo, $100 billed annually ([official pricing](https://claude.com/pricing)) | High-usage teams | 5x the usage of Standard |
+| **Enterprise** | $20/seat/mo billed annually, 20-seat minimum, API usage separate ([official info](https://claude.com/pricing)) | Large orgs | SCIM, audit logs, Compliance API, CMEK for eligible organizations, HIPAA-ready, org-level spend limits |
+
+**When to upgrade Team → Enterprise:**
+- When a HIPAA-ready offering is required
+- SCIM-based user provisioning
+- Audit logs + Compliance API
+- Direct management of encryption keys (CMEK)
 
 ### Anthropic — API Tiers
 
 | Tier | Level | Notes |
 | --- | --- | --- |
-| **Start** | Entry | Low RPM/TPM |
-| **Build** | Dev/Test | Medium |
-| **Scale** | Production | High RPM/TPM, customizable via Enterprise contract |
+| **Start** | Entry | Monthly spend cap $500 |
+| **Build** | Dev/Test | Monthly spend cap $1,000 |
+| **Scale** | Production | Monthly spend cap $200,000. Above that, contact sales. The Custom tier has no monthly spend cap |
 
 Official Rate Limits: [platform.claude.com/docs/en/api/rate-limits](https://platform.claude.com/docs/en/api/rate-limits)
 

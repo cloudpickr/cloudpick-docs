@@ -113,17 +113,17 @@ SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツー
 | AWS | CloudWatch Dashboards | |
 | Azure | Azure Dashboards / Workbooks | Workbooksでインタラクティブなレポート |
 | Google Cloud | Cloud Monitoring Dashboards | |
-| OCI | OCI Monitoring Console | カスタムダッシュボード |
+| OCI | OCI Console Dashboards | カスタムダッシュボード |
 
 ## 主な違い
 
-**AWS CloudWatch** — AWSサービスメトリクスが自動的に収集され、アラート → SNS → Lambda連携で自動復旧パイプラインを構成できます。ただし、ログクエリ（Logs Insights）は他社と比べて機能が限定的です。Amazon CloudWatch Omniは2026年9月23日に一般提供を開始し、11月21日にAzureリソースログ、Azure Monitorのプラットフォームメトリクス、Application Insightsのトレースの収集に対応しました。CloudWatch Observationsは11月29日にプレビューが公開され、利用にはCloudWatch Omniの有効化が必要です。
+**AWS CloudWatch** — CloudWatch アラームから SNS と Lambda を経由して復旧処理を実行できます。X-Ray SDK とデーモンは2026年2月にメンテナンスモードに移行し、AWS は OpenTelemetry による計装を推奨しています。Amazon CloudWatch Omni は2026年9月23日に一般提供され、11月21日から Azure リソースログ、Azure Monitor のプラットフォームメトリクス、Application Insights のトレースの収集に対応しています。11月29日にプレビュー公開された CloudWatch Observations を利用するには、CloudWatch Omni の有効化が必要です。
 
-**Azure Monitor** — Application Insightsがアプリケーションパフォーマンスモニタリング（APM）を標準で提供します。KQLで強力なログ分析が可能で、Workbooksでインタラクティブなレポートを作成できます。
+**Azure Monitor** — Application Insights は APM を提供し、Workbooks で対話型レポートを構成できます。Azure Monitor pipeline は OTLP のログ、メトリクス、トレースのマネージド収集をパブリックプレビューで提供しています。 メトリクスの送信先は Azure Monitor ワークスペースです。
 
-**Google Cloud Cloud Operations** — OpenTelemetryとの統合が最も自然です。Cloud LoggingがすべてのGoogle Cloudサービスのログを自動収集し、BigQueryにエクスポートして長期分析が可能です。
+**Google Cloud Observability** — OpenTelemetry でアプリケーションを計装できます。Cloud Logging のシンクを構成すると、ログを BigQuery にルーティングして分析できます。
 
-**OCI Monitoring** — OCIサービスメトリクスを自動収集し、Logging Analyticsでログ分析と可視化を提供します。APM Tracingで分散トレーシングにも対応しています。
+**OCI のモニタリングサービス** — OCI Monitoring でサービスメトリクスとアラームを管理し、OCI Log Analytics でログを分析・可視化します。分散トレーシングは OCI Application Performance Monitoring が提供します。
 
 ### マルチクラウドモニタリング
 
@@ -161,12 +161,12 @@ SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツー
 
 ### Google Cloud
 
-- [Cloud Monitoringドキュメント](https://cloud.google.com/monitoring/docs)
-- [Cloud Loggingドキュメント](https://cloud.google.com/logging/docs)
-- [Cloud Traceドキュメント](https://cloud.google.com/trace/docs)
+- [Cloud Monitoring ドキュメント](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Logging ドキュメント](https://docs.cloud.google.com/logging/docs)
+- [Cloud Trace ドキュメント](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 
 - [OCI Monitoringドキュメント](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm)
 - [OCI Loggingドキュメント](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
-- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/index.html)
+- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm)

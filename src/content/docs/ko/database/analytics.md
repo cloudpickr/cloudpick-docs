@@ -67,11 +67,11 @@ Microsoft Fabric의 서버리스 PostgreSQL인 [Fabric HorizonDB](https://techco
 | 벤더 | 레이크하우스 접근 |
 | --- | --- |
 | AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg 지원). Redshift Iceberg 기능과 Glue의 Snowflake·Databricks 카탈로그 연동은 2026.11 발표. DuckDB 기반 Athena는 프리뷰(2026.12, 워크그룹 선택). EMR·Redshift DuckDB는 예정. |
-| Azure | ADLS Gen2 + Synapse + Delta Lake. 신규 레이크하우스는 Microsoft Fabric OneLake |
-| Google Cloud | GCS + BigQuery. 외부 테이블은 BigLake 테이블(제품명 BigLake는 Google Cloud Lakehouse로 변경) |
+| Azure | ADLS Gen2 + Synapse + Delta Lake. 신규 레이크하우스는 Microsoft Fabric OneLake. Azure Databricks [Private network gateway](https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway)(GA, Premium)는 서버리스 컴퓨팅을 고객 VNet 리소스에 연결 |
+| Google Cloud | GCS + BigQuery. 외부 테이블은 BigLake 테이블(제품명 BigLake는 Google Cloud Lakehouse로 변경). [Managed Service for Apache Spark](https://docs.cloud.google.com/managed-spark/docs/release-notes#December_10_2026) 서버리스 런타임 1.2.93·2.2.93의 BigQuery 커넥터에서 전체 쿼리 푸시다운 제거. 기존 `datacatalog`·`kinesis` 계보 전송 설정은 `gcplineage`로 이전 필요 |
 | OCI | Object Storage + Autonomous AI Lakehouse + OCI Data Flow (Spark) |
 
-- **AWS** — Redshift는 Iceberg 다중 문장 트랜잭션과 타임 트래블을 지원합니다(2026.11). Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog 연동을 발표했습니다(2026.11).
+- **AWS** — Redshift는 Iceberg 다중 문장 트랜잭션과 타임 트래블을 지원합니다(2026.11). Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog 연동을 발표했습니다(2026.11). Glue 6.1과 EMR 8.2는 SQL 파이프라인 단계에 [Iceberg 구체화 뷰](https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/)를 지원하며 프로젝션·필터·내부 조인을 증분 갱신할 수 있습니다.
 - **AWS** — [DuckDB 기반 Athena](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)는 워크그룹에서 선택할 수 있는 프리뷰입니다(2026.12). EMR·Redshift에 DuckDB를 도입하는 것은 [계획 단계](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)입니다.
 
 ## BI 시각화 도구

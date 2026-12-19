@@ -67,11 +67,11 @@ Lakehouse approach by vendor:
 | Vendor | Lakehouse approach |
 | --- | --- |
 | AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg support). Redshift Iceberg features and Glue integrations with Snowflake and Databricks catalogs were announced in Nov 2026. Athena powered by DuckDB is in preview (Dec 2026, workgroup option). DuckDB for EMR and Redshift is planned. |
-| Azure | ADLS Gen2 + Synapse + Delta Lake. New lakehouses use Microsoft Fabric OneLake |
-| Google Cloud | GCS + BigQuery. External tables are BigLake tables (the BigLake product name is now Google Cloud Lakehouse) |
+| Azure | ADLS Gen2 + Synapse + Delta Lake. New lakehouses use Microsoft Fabric OneLake. Azure Databricks [Private network gateway](https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway) (GA, Premium) connects serverless compute to resources in the customer VNet |
+| Google Cloud | GCS + BigQuery. External tables are BigLake tables (the BigLake product name is now Google Cloud Lakehouse). The BigQuery connector in [Managed Service for Apache Spark](https://docs.cloud.google.com/managed-spark/docs/release-notes#December_10_2026) serverless runtimes 1.2.93 and 2.2.93 removes full query pushdown. Workloads with explicit `datacatalog` or `kinesis` lineage transport settings must move to `gcplineage` |
 | OCI | Object Storage + Autonomous AI Lakehouse + OCI Data Flow (Spark) |
 
-- **AWS** — Redshift supports Iceberg multi-statement transactions and time travel (Nov 2026). Glue Data Catalog announced integrations with Snowflake Horizon Catalog and Databricks Unity Catalog (Nov 2026).
+- **AWS** — Redshift supports Iceberg multi-statement transactions and time travel (Nov 2026). Glue Data Catalog announced integrations with Snowflake Horizon Catalog and Databricks Unity Catalog (Nov 2026). Glue 6.1 and EMR 8.2 support [Iceberg materialized views](https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/) for SQL pipeline stages, with incremental refresh for projections, filters, and inner joins.
 - **AWS** — [Athena powered by DuckDB](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/) is in preview as a workgroup option (Dec 2026). DuckDB support for EMR and Redshift is [planned](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/).
 
 ## BI visualization tools

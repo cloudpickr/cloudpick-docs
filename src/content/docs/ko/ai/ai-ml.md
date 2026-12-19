@@ -60,7 +60,9 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 | --- | --- | --- | --- |
 | **Jev** | TypeSafe AI | 호스티드 | TypeSafe가 "System One"으로 이름 붙여 2026년 9월 중순 공개한 모델. 타입 질문(Noul·Choice·Score)에 확률·신뢰도 판정. 컨텍스트 32,000토큰, 입력 100만 토큰당 $0.042·출력 과금 없음, zero data retention. [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) 경유 제공 |
 | **GLiNER2.5-Decide** | Fastino Labs | 오픈웨이트(Apache 2.0) | 2026년 9월 말 공개. 모델 카드 기준 340M 파라미터로 **GPU 없이 CPU에서도 실행**. DeBERTa-v3 인코더 기반, 라우팅·감성·yes/no 게이트·순위 점수 등 운영 판정에 특화. 확률 분포·신뢰도·제약 충족 메타데이터 반환. 오픈소스 [GLiNER2](https://github.com/fastino-ai/GLiNER2) 계열의 의사결정 파생 |
-| **Strands Decider 2B** | Strands Labs | 오픈웨이트(Apache 2.0) | 2026년 10월 초 공개. Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 포인터 헤드(약 100만 파라미터)를 얹어 열거된 선택지 중 하나를 가리키는 방식. 로컬(CPU·CUDA·MPS·MLX) 실행, 선택지 분포 기반 신뢰도 제공. 배포물은 어댑터·헤드이며 Qwen 베이스 가중치는 별도로 받아야 함. 지연은 자체 측정 기준으로 과제·하드웨어에 따라 편차가 큼(예: RTX 3090 전체 중앙값 약 115ms). [블로그](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+| **Strands Decider 2B** | Strands Labs | 오픈웨이트(Apache 2.0) | 2026년 10월 초 공개. 로컬(CPU·CUDA·MPS·MLX) 실행, 선택지 분포 기반 신뢰도 제공. 배포물은 어댑터·헤드이며 Qwen 베이스 가중치는 별도 다운로드 필요. [블로그](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+
+Strands Decider 2B는 Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 포인터 헤드(약 100만 파라미터)를 얹어 열거된 선택지 중 하나를 가리키는 방식이며, 지연은 자체 측정 기준으로 과제·하드웨어에 따라 편차가 큽니다(예: RTX 3090 전체 중앙값 약 115ms).
 
 위 모델들은 비슷한 입출력 규약을 공유하면서도 **배포 형태**(호스티드 ↔ 오픈웨이트)와 **실행 환경**(관리형 API ↔ 로컬 CPU/GPU)이 갈립니다. 선택 축은 "어디서 돌릴 것인가(데이터 반출 제약·엣지 여부)"와 "요구 정확도·지연"입니다.
 

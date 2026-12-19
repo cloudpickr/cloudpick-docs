@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31221",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "범위: compute/virtual-machines.md ko/en/ja의 C4D *-lssd-metal·인스턴스당 NIC 최대 10개 Preview 서술을 2026-12-15 GA로 고치고, 핵심 제약으로 베어메탈 전용 호스트 서버 요구를 한 가지 적었다. Hyperdisk multi-writer는 이 문서에 없어 추가하지 않았다.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 부분 수정이므로 유지한다.",
+    "보류: 같은 문서의 C9gn·X9gdz Preview, Cobalt 200의 2026년 말 확대 계획, TPU 8t/8i 출시 예정은 공식 출처와 충돌이 확인되지 않아 유지했다. C9g 제품 페이지는 C9gn GA를 명시하지 않아 Preview 문구를 바꾸지 않았다."
+  ],
+  "target_path": "src/content/docs/ko/compute/virtual-machines.md",
+  "changed_paths": [
+    "src/content/docs/ko/compute/virtual-machines.md",
+    "src/content/docs/en/compute/virtual-machines.md",
+    "src/content/docs/ja/compute/virtual-machines.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "grok",
+    "provider": "xai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Google Cloud C4D 베어메탈 인스턴스는 인스턴스당 최대 10개 네트워크 인터페이스 생성을 정식 지원한다(GA, 2026-12-15).",
+      "source_url": "https://docs.cloud.google.com/compute/docs/release-notes",
+      "quote": "Generally available: C4D bare metal instances support the creation of up to 10 network interfaces",
+      "checked_at": "2026-12-18T23:52:19Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud C4D 로컬 SSD 베어메탈 머신 유형 c4d-standard-384-lssd-metal과 c4d-highmem-384-lssd-metal은 정식 제공된다(GA, 2026-12-15).",
+      "source_url": "https://docs.cloud.google.com/compute/docs/release-notes",
+      "quote": "Generally available: Two C4D bare metal machine types are also available.",
+      "checked_at": "2026-12-18T23:52:19Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud C4D 베어메탈 인스턴스는 전용 호스트 서버가 필요하다.",
+      "source_url": "https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances",
+      "quote": "Bare metal instances require a dedicated host server.",
+      "checked_at": "2026-12-18T23:52:19Z",
+      "volatile": false,
+      "status": "verified"
+    }
+  ]
+}

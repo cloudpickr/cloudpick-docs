@@ -1,6 +1,6 @@
 ---
 title: "Remote Access Management"
-description: "Compares managed services across vendors for securely accessing instances without SSH/RDP."
+description: "Compares managed services for accessing target instances without assigning them public IP addresses."
 ---
 
 > Last reviewed: September 2026
@@ -11,7 +11,7 @@ description: "Compares managed services across vendors for securely accessing in
 For network isolation and subnet design, see [VPC and Subnets](../../networking/vpc-subnet/); for identity and permission control, see [IAM](../../security/iam/) first. This document focuses on managed remote access that reaches instances without exposing public IPs.
 :::
 
-Traditionally, SSH (Linux) or RDP (Windows) is used to access servers. However, this comes with issues such as public IP exposure, SSH key management, and open security groups.
+SSH and RDP are common server administration protocols. Direct access over the internet requires care around management port exposure and SSH key handling.
 
 Cloud vendors provide **agent-based or proxy-based** managed access services, enabling secure access to instances in a private subnet without a public IP.
 
@@ -19,21 +19,21 @@ Cloud vendors provide **agent-based or proxy-based** managed access services, en
 
 | Item | Traditional (direct SSH/RDP) | Managed service |
 | --- | --- | --- |
-| **Public IP** | Required (or operate a separate Bastion Host) | Not required |
-| **Port exposure** | Inbound 22/3389 must be allowed | No inbound rule needed |
-| **Key management** | Manually distribute/rotate SSH keys | IAM-based authentication (no keys needed) |
-| **Audit logs** | Requires separate configuration | Session logs recorded automatically |
-| **Network path** | Internet → instance | Vendor internal channel (outbound only) |
+| **Target public IP** | Required for direct access over the internet | Not required |
+| **Port access** | Allow clients to reach the target SSH/RDP port | Agents connect outbound, proxies require scoped inbound access to the target port |
+| **Credential management** | Manage host credentials directly | IAM or equivalent controls service access. Host authentication depends on the connection method |
+| **Audit logs** | Configure host logs | Configure access auditing and session capture according to service capabilities |
+| **Network path** | Client → target | Service channel or managed proxy → target |
 
 ## Vendor Service Comparison
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Service name** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
+| **Service name** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
 | **Method** | Agent-based (SSM Agent) | Proxy-based (PaaS) | Proxy-based (TCP forwarding) | Proxy-based (managed Bastion) |
-| **Public IP required** | No | No | No | No |
-| **Inbound port** | None needed (outbound 443 only) | Not needed | Not needed | Not needed |
-| **Authentication** | IAM policy | Entra ID + RBAC | IAM + IAP policy | IAM policy |
+| **Target public IP required** | No | No | No | No |
+| **Target inbound ports** | None for Session Manager (outbound HTTPS to service endpoints) | Allow Bastion to reach the SSH/RDP port | Allow IAP to reach the target TCP port | Allow the Bastion private endpoint to reach the target port |
+| **Authentication and authorization** | IAM policies | Azure RBAC + VM sign-in credentials | IAM for tunnel access + VM sign-in credentials | IAM for session access + session SSH key |
 | **Session logs** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
 | **File transfer** | Supported (via S3 or port forwarding) | Native file upload | SCP over an IAP tunnel | Via SSH tunnel |
 | **Cost** | Free (SSM Agent included by default) | Billed hourly by SKU | Free (IAP itself) | Free (per session) |
@@ -44,9 +44,9 @@ Cloud vendors provide **agent-based or proxy-based** managed access services, en
 
 **Azure Bastion** — A PaaS service deployed into a VNet that lets you open SSH/RDP sessions directly from a browser (Azure Portal). No separate client installation is needed, but the Bastion host itself is billed hourly.
 
-**Google Cloud Identity-Aware Proxy (IAP)** — Part of Google's zero-trust access model. TCP forwarding lets you create a tunnel not just for SSH/RDP but for any arbitrary port. The same IAP is also used for web application access control.
+**Google Cloud Identity-Aware Proxy (IAP)** — TCP forwarding connects to allowed TCP ports on target VMs, including SSH and RDP. IAP can also control access to web applications.
 
-**OCI Bastion** — A managed Bastion service where you specify a TTL (up to 3 hours) when creating a session. It's automatically cleaned up after the session expires, leaving no long-lived access path.
+**OCI Bastion** — Set a time to live of up to three hours when creating a session. The session expires at the end of that period.
 
 :::note
 **Reducing VPN reliance:** With AWS Verified Access supporting TCP/SSH/RDP/DB protocols in addition to HTTP(S), VPN reliance can be greatly reduced for the supported protocols. For a comparison of each vendor's ZTNA service, see [Zero Trust](../../security/zero-trust/).
@@ -182,7 +182,7 @@ CloudTrail automatically records the "management actions" of session access:
 
 ### Google Cloud
 
-- [Google Cloud IAP TCP Forwarding Documentation](https://cloud.google.com/iap/docs/using-tcp-forwarding)
+- [Google Cloud IAP TCP Forwarding Documentation](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
 
 ### OCI
 

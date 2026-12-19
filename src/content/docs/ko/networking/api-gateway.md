@@ -9,7 +9,7 @@ description: "API Gateway의 역할, 인증 연동, 배포 전략을 벤더별�
 
 백엔드 서비스를 외부에 API로 노출할 때, 인증, 속도 제한, 요청 변환, 모니터링 등을 각 서비스마다 구현하면 중복이 발생합니다. **API Gateway**는 이러한 공통 관심사를 한 곳에서 처리하는 진입점(Front Door) 역할을 합니다.
 
-온프레미스에서 리버스 프록시(Nginx, HAProxy)에 인증/라우팅 로직을 넣던 것과 비슷하지만, 클라우드 API Gateway는 관리형으로 스케일링, 모니터링, 개발자 포털까지 통합 제공합니다.
+온프레미스 리버스 프록시(Nginx, HAProxy)와 유사하게 요청을 전달합니다. 관리형 게이트웨이는 모니터링을 제공하며, Azure API Management와 Apigee는 개발자 포털도 제공합니다.
 
 ### 주요 기능
 
@@ -22,7 +22,7 @@ description: "API Gateway의 역할, 인증 연동, 배포 전략을 벤더별�
 
 ### 인증/인가 연동
 
-API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비스와 연동합니다.
+API Gateway는 정책으로 JWT를 직접 검증하거나 외부 ID 공급자 또는 커스텀 인가 로직과 연동할 수 있습니다.
 
 | 벤더 | 인증 서비스 | 비고 |
 | --- | --- | --- |
@@ -38,18 +38,18 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 
 | 기능 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **사용량 계획/쿼터** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Rate Limiting | Rate Limiting Policy |
+| **사용량 계획/쿼터** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **요청 검증** | Request Validator (모델 스키마) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
-| **커스텀 도메인** | Custom Domain + ACM 인증서 | Custom Domain + Managed Certificate | Custom Domain + SSL | Custom Domain + SSL 인증서 |
-| **WebSocket** | WebSocket API | — (SignalR 별도) | — (Firebase Realtime 별도) | — |
-| **GraphQL** | AppSync | — (3rd party) | — (3rd party) | — |
+| **커스텀 도메인** | Custom Domain + ACM 인증서 | Custom Domain + 인증서 | Apigee 환경 그룹 호스트 이름 + TLS | Custom Domain + TLS 인증서 |
+| **WebSocket** | WebSocket API | WebSocket 패스스루 | Apigee WebSocket 패스스루 | — |
+| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL 정책 | — |
 
 ## 제품 비교
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Lambda와 네이티브 통합. 서버리스 API 구성에 최적 |
-| AWS | AppSync | GraphQL 전용. 실시간 구독 지원 |
+| AWS | AppSync | GraphQL 및 Pub/Sub API. 실시간 구독 지원 |
 | AWS | Amazon Bedrock Gateway | 선택 고객 대상 gated preview. 모델 접근과 지출 한도를 관리합니다. |
 | Azure | API Management (APIM) | 개발자 포털 내장. 멀티 클라우드/하이브리드 API 통합. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 관리합니다. |
 | Google Cloud | Apigee | 엔터프라이즈 API 관리 플랫폼. 분석/수익화 기능 |
@@ -58,7 +58,7 @@ API Gateway 자체는 인증 로직을 처리하지 않고, 외부 인증 서비
 
 ## 핵심 차이점
 
-**AWS API Gateway** — Lambda와의 통합이 가장 깊어, 서버리스 백엔드를 API로 노출하는 데 최적화되어 있습니다. 용도별로 3가지 타입(REST API / HTTP API / WebSocket API)이 분리되어 있으며, HTTP API는 REST API 대비 비용이 약 1/3 수준입니다. 대부분의 새 프로젝트는 HTTP API로 시작하고, 캐싱·WAF·Usage Plan이 필요한 경우에만 REST API를 선택합니다.
+**AWS API Gateway** — Lambda와 통합해 서버리스 백엔드를 API로 노출합니다. REST API, HTTP API, WebSocket API를 제공합니다. HTTP API는 비용을 줄일 수 있으며, REST API는 캐싱·AWS WAF·사용량 계획·요청 검증 등 추가 기능을 지원합니다.
 
 Amazon Bedrock Gateway와 smart routing은 2026년 12월 1일부터 선택 고객에게 gated preview로 제공됩니다. Bedrock Gateway는 Okta·Microsoft Entra ID 같은 IdP 또는 AWS IAM으로 요청을 인증하고, 사용자·그룹별 모델 접근과 일·주·월 단위 달러 지출 한도를 적용합니다. Bedrock 모델과 지원되는 외부 제공자 모델에 연결하고, 모델을 사용할 수 없을 때 호출할 폴백 모델을 설정할 수 있습니다.
 
@@ -72,7 +72,7 @@ Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft
 
 새 게이트웨이의 런타임 URL에 키로 연결할 때는 `Authorization: Bearer` 헤더를 사용합니다. 이전 리소스에 키로 연결할 때는 `api-key` 헤더를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — API를 제품으로 관리하는 엔터프라이즈 플랫폼입니다. 단일 서비스에서 모든 프로토콜을 처리하며, API 사용량 분석, 수익화(monetization), 파트너 관리 기능이 강점입니다. Gemini Code Assist 통합으로 자연어 기반 API 스펙 생성이 GA되었으며, API Hub를 통한 에이전트 등록·평가와 Git 기반 동기화를 지원합니다.
+**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. API Hub에서는 프리뷰로 에이전트 등록을 지원합니다. 에이전트 평가와 Git 기반 동기화도 지원합니다.
 
 **OCI API Gateway** — OCI Functions와 네이티브 연동되며, 단일 서비스에서 인증(JWT 검증), 속도 제한, 요청 변환을 정책 기반으로 설정할 수 있습니다.
 

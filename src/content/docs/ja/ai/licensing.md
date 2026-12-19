@@ -71,12 +71,12 @@ APIの利用ティアは、累積のクレジット購入額に応じて自動�
 
 | ベンダー | 方式 | 適した時期 |
 | --- | --- | --- |
-| **Azure PTU** (Provisioned Throughput Unit) | 固定の時間単位課金、スループット保証 | 月1.5–2億+トークン以上の安定トラフィック |
-| **Bedrock Provisioned Throughput** | モデルユニット予約 (1/6か月コミット) | 大量の安定ワークロード + レイテンシ保証 |
+| **Azure PTU** (Provisioned Throughput Unit) | 時間単位課金、または1か月・1年の予約、スループット保証 | 安定トラフィックとスループット保証が必要なとき |
+| **Bedrock Provisioned Throughput** | モデルユニット予約 (コミットなし、1か月、6か月) | 大量の安定ワークロードのスループット確保 |
 | **Bedrock On-demand** | トークン単位課金、予約なし | バースト/実験/不規則ワークロード |
 
 :::note
-予約キャパシティ(PTU、Provisioned)は使用しなくてもコストが発生します。正確な価格と損益分岐点はベンダーの公式ページを確認してください。
+予約キャパシティ(PTU、Provisioned)は使用しなくてもコストが発生します。Gemini platformのProvisioned Throughputは1週・1か月・3か月・1年の契約です。OCI Generative AIのdedicatedモードはDedicated AI Clusterを使います。正確な価格と損益分岐点はベンダーの公式ページを確認してください。
 :::
 
 ---
@@ -87,10 +87,10 @@ APIの利用ティアは、累積のクレジット購入額に応じて自動�
 
 | チャネル | コストトラッキング | 予算/アラート | チーム別割り当て |
 | --- | --- | --- | --- |
-| **OpenAI** | Platform Usage Dashboard | プロジェクト別の月間予算上限 | Projects + API Keys |
-| **Anthropic** | Console使用量ダッシュボード | ワークスペース別支出キャップ | Workspaces |
-| **Azure Foundry** | Microsoft Cost Management | Azure Budgets + アラート | リソースタグ (`project`, `team`) |
-| **Bedrock** | AWS Cost Explorer + CUR 2.0 | AWS Budgets + Cost Anomaly Detection | 推論プロファイル + コスト配分タグ |
+| **OpenAI** | Analytics Usage | 組織・プロジェクト・APIキー別の月間支出上限 | Projects + API Keys |
+| **Anthropic** | Claude Console Usage・Cost | ワークスペースの月間支出上限 | Workspaces |
+| **Azure Foundry** | Microsoft Cost Management | Azure Budgets + アラート | `project` タグ (Azureが販売するモデル、Preview) |
+| **Bedrock** | AWS Cost Explorer + CUR 2.0 | AWS Budgets + Cost Anomaly Detection | アプリケーション推論プロファイル(InvokeModel・Converse) + コスト配分タグ |
 
 ### エンタープライズコスト管理パターン
 
@@ -100,7 +100,7 @@ APIの利用ティアは、累積のクレジット購入額に応じて自動�
 | **Chargeback** | チーム予算から実際に控除。エージェントコストの暴走防止に効果的 |
 | **モデルルーティング** | 単純な作業は軽量モデル、複雑な作業のみフロンティアモデルに分岐 |
 | **トークン予算** | プロジェクト/チーム/ユーザー別の日次/月次トークン上限 |
-| **AIゲートウェイ** | LiteLLM、Portkey等で仮想キーを発行し、ハード予算、ルーティング制御 |
+| **AIゲートウェイ** | LiteLLMの仮想キーとPortkey Model Catalogで予算とモデルアクセスを制御 |
 
 :::note
 上記の表は組織レベルの**課金モデル・調達ガバナンス**(誰がいくら使い、どう配分・請求するか)に焦点を当てます。プロダクションランタイムでリクエスト単位に予算を強制し(Budget Guardrail)、モデル障害時に切り替える(Fallback)運用制御は[LLMOps](../../ai/llmops/)を、モデル別の推論単価削減(プロンプトキャッシュ・バッチ・モデルルーティング)は[AIプラットフォームとモデル比較 — 推論コスト最適化](../../ai/ai-ml/#推論コスト最適化)を参照してください。
@@ -123,7 +123,7 @@ Seat/API価格・最小座席数・ティア上限は随時変わります。以
 ### モデル提供社
 
 - [OpenAI Business/Enterprise価格](https://openai.com/business/pricing/)
-- [OpenAI API価格](https://openai.com/api/pricing/)
+- [OpenAI API価格](https://openai.com/business/pricing/#api)
 - [Anthropic (Claude) プラン](https://claude.com/pricing)
 - [Anthropic API価格](https://platform.claude.com/docs/en/about-claude/pricing)
 - [Upstage Console](https://console.upstage.ai/)
@@ -132,5 +132,5 @@ Seat/API価格・最小座席数・ティア上限は随時変わります。以
 
 - [Amazon Bedrock価格](https://aws.amazon.com/bedrock/pricing/)
 - [Azure OpenAI価格](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
-- [Google Cloud Vertex AI価格](https://cloud.google.com/vertex-ai/pricing)
-- [OCI Generative AI価格](https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing/)
+- [Gemini platform価格](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing)
+- [OCI Enterprise AIコスト見積もり](https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/)

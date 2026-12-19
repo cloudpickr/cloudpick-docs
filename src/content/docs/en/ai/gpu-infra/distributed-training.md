@@ -65,12 +65,12 @@ The more parallelism dimensions you add, the more sharply implementation and deb
 
 | Framework | Main parallelism | Characteristics |
 | --- | --- | --- |
-| [PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html) | DP (sharding) | PyTorch-native, distributes parameters/optimizer states |
+| [PyTorch FSDP / FSDP2](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html) | DP (sharding) | PyTorch-native, distributes parameters/optimizer states (FSDP2 `fully_shard` recommended for new code) |
 | [DeepSpeed](https://www.deepspeed.ai/) | DP(ZeRO) + PP + TP | ZeRO staged memory optimization, offloading support |
-| [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | TP + PP + DP | TP implementation optimized for large-scale Transformer pre-training |
+| [Megatron-LM / Megatron Core](https://github.com/NVIDIA/Megatron-LM) | TP + PP + DP (+ EP/CP) | Reference implementation (Megatron-LM) and composable library (Megatron Core) for large-scale Transformer pre-training |
 
 :::note
-Framework choice is vendor-neutral. However, each cloud's managed training platform (SageMaker, Vertex AI, Azure ML, etc.) provides distributed-training libraries/recipes with these frameworks pre-integrated; using them automates communication setup and topology optimization at the cost of lock-in to that platform.
+Framework choice is vendor-neutral. However, each cloud's managed training platform (SageMaker AI, Gemini platform (formerly Vertex AI), Azure ML, etc.) provides distributed-training libraries/recipes with these frameworks pre-integrated; using them automates communication setup and topology optimization at the cost of lock-in to that platform.
 :::
 
 ## Checkpoint Strategy
@@ -108,14 +108,14 @@ Large-scale training runs for hours to weeks, so checkpointing to withstand node
 
 ### Common (vendor-neutral)
 
-- [PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html)
+- [PyTorch FSDP / FSDP2](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html)
 - [DeepSpeed](https://www.deepspeed.ai/)
-- [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM)
+- [NVIDIA Megatron-LM / Megatron Core](https://github.com/NVIDIA/Megatron-LM)
 - [NVIDIA NCCL documentation](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
 
 ### Vendor-specific distributed training
 
-- [AWS — SageMaker distributed training](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)
+- [AWS — SageMaker AI distributed training](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)
 - [Azure — Azure ML distributed training](https://learn.microsoft.com/azure/machine-learning/concept-distributed-training)
-- [Google Cloud — Vertex AI distributed training](https://cloud.google.com/vertex-ai/docs/training/distributed-training)
+- [Google Cloud — Gemini platform (formerly Vertex AI) distributed training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training)
 - [OCI — Data Science distributed training](https://docs.oracle.com/en-us/iaas/Content/data-science/using/jobs-distributed-jobs.htm)

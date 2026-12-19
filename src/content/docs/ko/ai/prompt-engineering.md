@@ -13,7 +13,7 @@ LLM/프롬프트가 처음이라면 [AI 시작하기](../../ai/getting-started/)
 
 프롬프트 엔지니어링은 "**모델에게 어떻게 질문/지시해야 원하는 답을 얻는가**" 를 다룹니다. 같은 모델이라도 프롬프트에 따라 출력 품질이 크게 달라집니다.
 
-Anthropic 공식 문서에 따르면 프롬프트 엔지니어링은 *"경험적 과학(empirical science)"* 이며, 가장 중요한 것은 **평가 기준 정의 → 반복 테스트** 입니다. 단순히 "좋은 프롬프트"를 찾는 것이 아니라, 측정 가능한 지표로 개선하는 과정입니다 — [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/claude/docs/prompt-engineering)
+Anthropic 공식 문서는 프롬프트 개선 전에 **성공 기준 정의, 그 기준에 대한 경험적 테스트, 개선할 초안**을 먼저 갖추라고 합니다. 단순히 "좋은 프롬프트"를 찾는 것이 아니라, 측정 가능한 기준으로 개선하는 과정입니다 — [Anthropic Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 
 ## 기본 원칙
 
@@ -27,9 +27,11 @@ Microsoft, Google, Anthropic 공식 가이드가 공통으로 강조하는 원�
 - **반복 평가** — 대표 사례로 품질 측정 후 개선.
 
 출처:
-- [Microsoft — Prompt engineering techniques](https://learn.microsoft.com/azure/cognitive-services/openai/concepts/prompt-engineering)
-- [Google Cloud — Prompting strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies)
-- [Anthropic — Prompt engineering overview](https://docs.anthropic.com/claude/docs/prompt-engineering)
+- [Microsoft — Prompt engineering techniques](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering)
+- [Google Cloud — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+
+Microsoft 문서는 이 기법들을 gpt-5와 o-series 같은 reasoning 모델에는 권하지 않는다고 적습니다.
 
 ## 주요 패턴
 
@@ -61,12 +63,12 @@ Microsoft, Google, Anthropic 공식 가이드가 공통으로 강조하는 원�
 ```
 
 **출처:**
-- [Google Cloud — Give examples (few-shot prompting)](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples)
-- [Anthropic — Use examples (multishot prompting)](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting)
+- [Google Cloud — Give examples (few-shot prompting)](https://docs.cloud.google.com/gemini/platform/models/prompts/few-shot-examples)
+- [Anthropic — Use examples (multishot prompting)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Chain-of-Thought (CoT)
 
-모델이 단계별로 추론하도록 유도합니다. 수학, 논리 추론, 복잡한 분류 작업에서 정확도가 크게 올라갑니다.
+모델이 단계별로 추론하도록 유도합니다. Microsoft 가이드는 바로 답하려 할 때 추론 오류가 늘 수 있어, 단계와 각 단계의 결과를 함께 내도록 안내합니다.
 
 ```
 문제를 단계별로 풀어주세요.
@@ -77,11 +79,13 @@ Microsoft, Google, Anthropic 공식 가이드가 공통으로 강조하는 원�
 1.
 ```
 
-최신 프론티어 모델(Claude·GPT·Gemini 계열 등)은 내부적으로 CoT를 자동 수행하기도 하지만, "**단계별로 설명하세요(Think step by step)**" 같은 명시적 지시가 여전히 효과가 있습니다.
+Claude는 thinking이 꺼져 있을 때 chain-of-thought 프롬프트를 쓸 수 있다고 안내합니다. OpenAI reasoning 가이드는 GPT-5 reasoning 모델에 대해, 명확한 목표와 강한 제약, 명시적 출력 계약을 주고 중간 단계를 모두 지정하지 말라고 합니다. Google은 Thinking을 쓰는 경우 단계별 추론 지시 없이 시험해 보라고 합니다.
 
 **출처:**
 - [Microsoft — Chain of thought prompting](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/chain-of-thought-prompting)
-- [Anthropic — Let Claude think (CoT)](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought)
+- [Anthropic — Let Claude think (CoT)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI — Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
+- [Google Cloud — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
 - 논문: [Wei et al., 2022 — Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)
 
 ### 역할 부여 (System Prompt / Persona)

@@ -38,7 +38,7 @@
     },
     {
       "claim": "Microsoft Foundry Agent Service는 AI 에이전트를 구축·배포·확장하는 관리형 플랫폼이다.",
-      "source_url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview",
+      "source_url": "https://learn.microsoft.com/azure/foundry/agents/overview",
       "quote": "Foundry Agent Service is a managed platform for building, deploying, and scaling AI agents.",
       "checked_at": "2026-12-19T03:06:28Z",
       "volatile": false,

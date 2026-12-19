@@ -114,7 +114,7 @@ Each cloud platform hosting the models above provides distinct value-add capabil
 | Vendor | Agent Platform | RAG |
 | --- | --- | --- |
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB (Smart Parsing, Agentic Retriever), Web Search |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) | Azure AI Search |
+| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/foundry/agents/overview) | Azure AI Search |
 | Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | RAG Engine |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | OCI Search integration |
 

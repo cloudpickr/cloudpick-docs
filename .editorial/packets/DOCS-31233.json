@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31233",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "ko 기준 번역 복구: en/ai/ai-ml.md에 빠진 문단·운영 시사점·참고 링크를 ko 원문대로 번역했다. 사실 변경 없음.",
+    "문서 기준 마커 유지. 새 사실 주장 없음(claim_ledger 비어 있음)."
+  ],
+  "target_path": "src/content/docs/en/ai/ai-ml.md",
+  "changed_paths": [
+    "src/content/docs/en/ai/ai-ml.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": []
+}

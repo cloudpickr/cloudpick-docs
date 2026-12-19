@@ -41,8 +41,8 @@ Apache Lucene (검색 엔진 라이브러리)
 ```
 
 - **Solr**: 여전히 사용되지만 클라우드 관리형 서비스가 거의 없음. 온프레미스 레거시에 남아있는 경우 많음
-- **Elasticsearch**: Elastic사가 라이선스 변경 (SSPL). Elastic Cloud로 관리형 제공
-- **OpenSearch**: AWS가 포크. 클라우드 관리형의 주류. Valkey와 비슷한 맥락 (라이선스 이슈 → 오픈소스 포크)
+- **Elasticsearch**: Elastic사가 라이선스를 변경(ELv2/SSPL, 이후 AGPLv3 추가). Elastic Cloud로 관리형 제공
+- **OpenSearch**: AWS가 2021년 포크했으며 Linux Foundation 산하 프로젝트로 운영. Valkey와 비슷한 맥락 (라이선스 이슈 → 오픈소스 포크)
 
 ### 로그 분석이 왜 "검색"인가
 
@@ -64,10 +64,10 @@ Apache Lucene (검색 엔진 라이브러리)
 
 | 벤더 | 전문 검색 | AI 검색 (하이브리드) | 로그 분석 |
 | --- | --- | --- | --- |
-| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
-| Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/) | AI Search (벡터 + 키워드 + 시맨틱) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
-| Google Cloud | — (Firestore 전문 검색 제한적) | [Vertex AI Search](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
-| OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm) |
+| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (관리형·Serverless) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/) | Foundry IQ / AI Search (벡터 + 키워드 + 시맨틱) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
+| Google Cloud | — (전용 엔진 없음; Firestore Enterprise 텍스트 검색 지원) | [Agent Search (구 Vertex AI Search)](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
+| OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Log Analytics (구 Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) |
 
 ## 언제 무엇을 선택할 것인가
 
@@ -76,7 +76,7 @@ Apache Lucene (검색 엔진 라이브러리)
 | 제품 카탈로그 검색 (키워드 + 필터) | OpenSearch, Azure AI Search |
 | AI 기반 질의응답 (RAG) | [벡터 스토어](../../ai/vector-store/) + 하이브리드 검색 |
 | 대량 로그 검색 + 대시보드 | OpenSearch (Dashboards), Log Analytics, Cloud Logging |
-| 비용 최소화 로그 장기 보관 + 쿼리 | S3 + Athena, BigQuery, OCI Object Storage + Logging Analytics |
+| 비용 최소화 로그 장기 보관 + 쿼리 | S3 + Athena, BigQuery, OCI Object Storage + Log Analytics |
 | 다국어 및 CJK 형태소 분석 필요 | OpenSearch (nori, kuromoji 플러그인), Azure AI Search (언어별 분석기) |
 
 ## 흔한 실수
@@ -100,15 +100,15 @@ Apache Lucene (검색 엔진 라이브러리)
 
 ### Azure
 
-- [Azure AI Search 문서](https://learn.microsoft.com/azure/search/)
+- [Foundry IQ (Azure AI Search) 문서](https://learn.microsoft.com/azure/search/)
 - [Log Analytics 문서](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs)
 
 ### Google Cloud
 
-- [Vertex AI Search 문서](https://cloud.google.com/generative-ai-app-builder/docs)
+- [Agent Search (구 Vertex AI Search) 문서](https://cloud.google.com/generative-ai-app-builder/docs)
 - [Cloud Logging 문서](https://cloud.google.com/logging/docs)
 
 ### OCI
 
 - [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm)
-- [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm)
+- [OCI Log Analytics (구 Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm)

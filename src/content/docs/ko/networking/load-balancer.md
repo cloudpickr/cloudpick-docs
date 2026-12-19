@@ -40,7 +40,7 @@ description: "L4/L7/글로벌 로드밸런서, SSL/TLS 처리, 헬스 체크 설
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | NLB (Network Load Balancer) | 초저지연, 고정 IP |
+| AWS | NLB (Network Load Balancer) | 초저지연, 고정 IP, QUIC Connection ID 암호화(대상 그룹 생성 시에만 활성화) |
 | Azure | Azure Load Balancer | Standard/Gateway SKU (Basic은 2025년 9월 은퇴) |
 | Google Cloud | Network Load Balancer (Passthrough/Proxy) | 리전 또는 글로벌(Proxy) |
 | OCI | OCI Network Load Balancer | L4. 초저지연, IP 해시/5-tuple 해시 |

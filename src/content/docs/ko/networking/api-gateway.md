@@ -41,8 +41,8 @@ API Gateway는 정책으로 JWT를 직접 검증하거나 외부 ID 공급자 �
 | **사용량 계획/쿼터** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **요청 검증** | Request Validator (모델 스키마) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
 | **커스텀 도메인** | Custom Domain + ACM 인증서 | Custom Domain + 인증서 | Apigee 환경 그룹 호스트 이름 + TLS | Custom Domain + TLS 인증서 |
-| **WebSocket** | WebSocket API | WebSocket 패스스루(Consumption 제외) | Apigee WebSocket 패스스루 | — |
-| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL 정책 | — |
+| **WebSocket** | WebSocket API | WebSocket 패스스루(Consumption 제외) | Apigee WebSocket 패스스루 | OCI Load Balancer (별도 서비스) |
+| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL 정책 | GraphQL 백엔드로 라우팅 |
 
 ## 제품 비교
 
@@ -72,7 +72,7 @@ Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft
 
 새 게이트웨이의 런타임 URL에 키로 연결할 때는 `Authorization: Bearer` 헤더를 사용합니다. 이전 리소스에 키로 연결할 때는 `api-key` 헤더를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. 에이전트 평가와 Git 기반 동기화도 지원합니다.
+**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. API Hub는 플러그인을 통해 타사 게이트웨이의 API 메타데이터를 수집할 수 있습니다.
 
 **OCI API Gateway** — OCI Functions와 네이티브 연동되며, 인증(JWT 검증), 속도 제한, 요청 변환을 정책 기반으로 설정할 수 있습니다. OAuth 2.0 로그인 백엔드는 ID 공급자의 OpenID Connect 콜백을 처리합니다.
 
@@ -118,7 +118,7 @@ Amazon API Gateway의 REST API Canary는 새 API 배포로 트래픽 일부를 �
 | --- | --- | --- |
 | Postman | API 수동 테스트, 컬렉션 관리, 환경 변수 | Stage별 URL을 환경으로 관리, 인증 토큰 자동 갱신 |
 | Swagger UI | OpenAPI 스펙 기반 인터랙티브 문서 | API Gateway에서 export한 스펙으로 자동 생성 |
-| 벤더 콘솔 테스트 | AWS REST API 콘솔 Test 탭, APIM Test 탭 | 콘솔에서 요청을 보내 응답 확인 |
+| 벤더 콘솔 테스트 | AWS REST API 콘솔 Test 탭, Azure APIM 포털 Test 탭 | AWS REST API는 배포 전 메서드 테스트 가능. APIM은 게이트웨이로 요청을 보내며, 리비전 URL을 호출해 현재 리비전으로 전환하기 전에 테스트 가능 |
 | curl / httpie | CLI 기반 빠른 테스트 | CI/CD 파이프라인에서 스모크 테스트 |
 
 Postman 환경 변수로 dev/staging/prod URL을 전환하고 OAuth 토큰이나 IAM SigV4 서명 등 각 API의 인증 설정을 관리할 수 있습니다.

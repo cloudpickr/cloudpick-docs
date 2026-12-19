@@ -41,8 +41,8 @@ An API gateway can validate JWTs through a policy or integrate with an external 
 | **Usage plans/quotas** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **Request validation** | Request Validator (model schema) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
 | **Custom domain** | Custom Domain + ACM certificate | Custom Domain + certificate | Apigee environment group hostname + TLS | Custom Domain + TLS certificate |
-| **WebSocket** | WebSocket API | WebSocket passthrough (except Consumption) | Apigee WebSocket passthrough | — |
-| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL policy | — |
+| **WebSocket** | WebSocket API | WebSocket passthrough (except Consumption) | Apigee WebSocket passthrough | OCI Load Balancer (separate service) |
+| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL policy | Routing to a GraphQL backend |
 
 ## Product Comparison
 
@@ -72,7 +72,7 @@ The resource type cannot be changed in place. Create a new resource and update t
 
 When authenticating with a key at the new gateway runtime URL, use the `Authorization: Bearer` header. When authenticating with a key on the earlier resource, use the `api-key` header. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — An API management platform with usage analytics, monetization, and partner management. Natural-language API specification generation with Gemini Code Assist is generally available. Apigee X LLM API proxies (GA) apply security, quota, and analytics policies to model traffic. API Hub supports registration with A2A agent cards in public preview. API Hub also supports agent assessment and Git-based synchronization.
+**Google Cloud Apigee** — An API management platform with usage analytics, monetization, and partner management. Natural-language API specification generation with Gemini Code Assist is generally available. Apigee X LLM API proxies (GA) apply security, quota, and analytics policies to model traffic. API Hub supports registration with A2A agent cards in public preview. API Hub can collect API metadata from third-party gateways through plugins.
 
 **OCI API Gateway** — Integrates natively with OCI Functions and supports policies for authentication (JWT validation), rate limiting, and request transformation. The OAuth 2.0 login backend handles the identity provider's OpenID Connect callback.
 
@@ -118,7 +118,7 @@ Teams that defined API specs with Swagger on-premises can maintain the same work
 | --- | --- | --- |
 | Postman | Manual API testing, collection management, environment variables | Manage per-stage URLs as environments, auto-refresh auth tokens |
 | Swagger UI | Interactive documentation based on the OpenAPI spec | Auto-generated from the spec exported by API Gateway |
-| Vendor console testing | AWS REST API console Test tab, APIM Test tab | Send a request from the console and inspect the response |
+| Vendor console testing | AWS REST API console Test tab, Azure APIM portal Test tab | AWS REST API methods can be tested before deployment. APIM sends requests to the gateway. Call a revision URL to test it before making it current |
 | curl / httpie | Fast CLI-based testing | Smoke testing in a CI/CD pipeline |
 
 Use Postman environment variables to switch dev/staging/prod URLs and manage API authentication settings such as OAuth tokens or IAM SigV4 signatures.

@@ -41,8 +41,8 @@ API Gateway はポリシーで JWT を検証したり、外部の ID プロバ�
 | **使用量プラン／クォータ** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **リクエスト検証** | Request Validator(モデルスキーマ) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
 | **カスタムドメイン** | Custom Domain + ACM 証明書 | Custom Domain + 証明書 | Apigee 環境グループのホスト名 + TLS | Custom Domain + TLS 証明書 |
-| **WebSocket** | WebSocket API | WebSocket パススルー（Consumption を除く） | Apigee WebSocket パススルー | — |
-| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL ポリシー | — |
+| **WebSocket** | WebSocket API | WebSocket パススルー（Consumption を除く） | Apigee WebSocket パススルー | OCI Load Balancer（別サービス） |
+| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL ポリシー | GraphQL バックエンドへのルーティング |
 
 ## 製品比較
 
@@ -72,7 +72,7 @@ Microsoftは2026年10月14日からAI Gatewayをリソースタイプ `Microsoft
 
 新しいゲートウェイのランタイム URL にキーで接続する場合は、`Authorization: Bearer` ヘッダーを使用します。旧リソースにキーで接続する場合は、`api-key` ヘッダーを使用します。他のAPIM SKUには影響しません。 [Azure AI Gateway 移行ガイド](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 使用量分析、収益化、パートナー管理を備えた API 管理プラットフォームです。Gemini Code Assist による自然言語での API 仕様生成は GA です。Apigee X の LLM API プロキシ（GA）はモデルのトラフィックにセキュリティ・割り当て・分析ポリシーを適用します。API Hub は A2A エージェントカードによる登録をパブリックプレビューでサポートします。エージェント評価と Git ベースの同期にも対応します。
+**Google Cloud Apigee** — 使用量分析、収益化、パートナー管理を備えた API 管理プラットフォームです。Gemini Code Assist による自然言語での API 仕様生成は GA です。Apigee X の LLM API プロキシ（GA）はモデルのトラフィックにセキュリティ・割り当て・分析ポリシーを適用します。API Hub は A2A エージェントカードによる登録をパブリックプレビューでサポートします。API Hub はプラグインを通じてサードパーティのゲートウェイから API メタデータを収集できます。
 
 **OCI API Gateway** — OCI Functions とネイティブ連携し、認証（JWT 検証）、レート制限、リクエスト変換をポリシーで設定できます。OAuth 2.0 ログインバックエンドは ID プロバイダーからの OpenID Connect コールバックを処理します。
 
@@ -118,7 +118,7 @@ Amazon API Gateway の REST API カナリアは、新しい API デプロイに�
 | --- | --- | --- |
 | Postman | API手動テスト、コレクション管理、環境変数 | Stage別URLを環境として管理、認証トークンの自動更新 |
 | Swagger UI | OpenAPIスペックベースのインタラクティブドキュメント | API Gatewayからexportしたスペックで自動生成 |
-| ベンダーコンソールテスト | AWS REST API コンソールの Test タブ、APIM の Test タブ | コンソールからリクエストを送信してレスポンスを確認 |
+| ベンダーコンソールテスト | AWS REST API コンソールの Test タブ、Azure APIM ポータルの Test タブ | AWS REST API はデプロイ前にメソッドをテスト可能。APIM はゲートウェイにリクエストを送信し、リビジョン URL を呼び出せば現行リビジョンに切り替える前にテスト可能 |
 | curl / httpie | CLIベースの迅速なテスト | CI/CDパイプラインでのスモークテスト |
 
 Postman の環境変数で dev/staging/prod の URL を切り替え、OAuth トークンや IAM SigV4 署名など API ごとの認証設定を管理できます。

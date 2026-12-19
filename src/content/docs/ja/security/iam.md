@@ -91,7 +91,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 
 | ベンダー | クロスアカウント/テナント | 外部IdP連携 |
 | --- | --- | --- |
-| AWS | Cross-account IAM Role (信頼ポリシーに外部アカウントIDを指定) | OIDC/SAML Federation、IAM Identity Center、IAM Credential Broker（Public Preview、2026年11月29日。外部SaaS・他クラウドアクセス用） |
+| AWS | Cross-account IAM Role (信頼ポリシーに外部アカウントIDを指定). [IAM Cross Organization Delegation and Access (CODA)](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/) で顧客が承認した期間に限って組織間アクセスを委任。利用には AWS Support への申請が必要 | OIDC/SAML Federation、IAM Identity Center、IAM Credential Broker（Public Preview、2026年11月29日。外部SaaS・他クラウドアクセス用） |
 | Azure | B2B Collaboration (Entra IDゲスト)、Lighthouse (MSP用) | Entra External ID、Workload Identity Federation |
 | Google Cloud | Cross-project IAM binding、Workload Identity Pool | Workforce Identity Federation、Workload Identity Federation |
 | OCI | Cross-tenancy Policy (`define tenancy`)、Identity Domain Federation | SAML/OIDC Federation |
@@ -106,7 +106,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 
 | ベンダー | 製品 | 機能 |
 | --- | --- | --- |
-| AWS | IAM Access Analyzer | 未使用のロールと権限を検知。CloudTrail のアクティビティからレビュー用のポリシーを生成 |
+| AWS | IAM Access Analyzer | 未使用のロールと権限を検知。CloudTrail のアクティビティからレビュー用のポリシーを生成. [role manager を無効にしたアカウントに未使用アクセスアナライザーを120日間無償で提供（アカウントごとに1回）](https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/) |
 | AWS | CloudTrail | イベント履歴は管理イベントを表示。データイベントは別途ログ収集の設定が必要 |
 | Azure | Entra ID Governance (Access Reviews) | アクセス権の定期レビューの設定とレビュー結果の適用 |
 | Google Cloud | IAM Recommender | 未使用権限の検知＋縮小の推奨 |
@@ -125,7 +125,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 | アプローチ | 説明 | ツール |
 | --- | --- | --- |
 | **中央IdP + Federation** | 1つのIdPで認証後、各クラウドにSAML/OIDCで連携 | Microsoft Entra ID、Okta、Google Workspace |
-| **AWS Identity Center** | AWS専用SSO。外部IdP連携も可能 | AWS IAM Identity Center |
+| **AWS Identity Center** | AWS 専用 SSO。[インスタンスごとに外部 SAML 2.0 IdP を最大3つ接続](https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/)（SCIM プロビジョニングが必要） | AWS IAM Identity Center |
 | **クロスクラウドワークロードID** | サービス間の認証を長期キーなしで処理 | OIDC Federation、Workload Identity |
 | **外部SaaS・他クラウド認証情報の仲介** | アプリ・エージェントがSnowflake・Databricks・SalesforceおよびAzure・GCPサービスへアクセスする際、アプリごとにOAuth・認証情報処理を再実装せずに済むよう仲介（Public Preview、2026年11月29日） | AWS IAM Credential Broker（Public Preview） |
 

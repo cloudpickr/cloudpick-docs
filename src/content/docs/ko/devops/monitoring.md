@@ -11,7 +11,7 @@ description: "메트릭/로그/트레이스, APM, SLO 모니터링, 알림 운�
 
 ## 개요
 
-온프레미스에서는 Nagios, Zabbix 같은 도구를 설치하여 서버 상태를 모니터링합니다. 클라우드에서는 벤더가 관리형 모니터링 서비스를 제공하여, 에이전트 설치와 서버 운영 없이 메트릭, 로그, 트레이스를 수집하고 알림을 설정할 수 있습니다.
+온프레미스에서는 Nagios, Zabbix 같은 도구로 서버 상태를 모니터링할 수 있습니다. 관리형 클라우드 서비스는 수집된 메트릭, 로그, 트레이스의 저장·조회와 알림을 운영합니다. 수집 방식에 따라 에이전트 또는 애플리케이션 계측이 필요합니다.
 
 ### 왜 모니터링이 중요한가
 
@@ -23,7 +23,7 @@ description: "메트릭/로그/트레이스, APM, SLO 모니터링, 알림 운�
 ### 관찰가능성(Observability)의 세 기둥
 
 - **메트릭** (Metrics) — CPU, 메모리, 요청 수 등 수치 데이터. 대시보드와 알림에 사용.
-- **로그** (Logs) — 애플리케이션/시스템이 출력하는 텍스트 기록. 문제 원인 분석에 사용.
+- **로그** (Logs) — 애플리케이션이나 시스템이 기록하는 이벤트 데이터. 문제 원인 분석에 사용.
 - **트레이스** (Traces) — 분산 시스템에서 요청이 거치는 경로 추적. 병목 구간 식별에 사용.
 
 이 세 가지를 **상관관계** (Correlation)로 연결하는 것이 핵심입니다. "에러율이 올랐다"(메트릭) → "어떤 요청에서?"(트레이스) → "구체적으로 무슨 에러?"(로그)를 하나의 흐름으로 추적할 수 있어야 합니다.
@@ -34,10 +34,10 @@ description: "메트릭/로그/트레이스, APM, SLO 모니터링, 알림 운�
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | X-Ray + CloudWatch Application Signals | 서비스 맵 + SLO 모니터링 |
-| Azure | Application Insights | 자동 계측. 성능 이상 자동 탐지 |
+| AWS | CloudWatch Application Signals / X-Ray | 서비스 맵과 SLO 모니터링, 분산 추적 |
+| Azure | Azure Monitor Application Insights | 지원 환경 자동 계측, 성능 이상 탐지 |
 | Google Cloud | Cloud Trace + Cloud Profiler | 트레이싱 + 코드 레벨 프로파일링 |
-| OCI | OCI Application Performance Monitoring | 분산 트레이싱 + 합성 모니터링 |
+| OCI | OCI Application Performance Monitoring | 분산 트레이싱과 Availability Monitoring(합성 모니터링) |
 
 ### 왜 여럿이 함께 봐야 하는가
 
@@ -71,7 +71,7 @@ description: "메트릭/로그/트레이스, APM, SLO 모니터링, 알림 운�
 
 ## SLO 모니터링
 
-SLO 모니터링은 서비스 신뢰도를 정량적으로 추적하는 핵심 활동입니다. 각 벤더는 SLO 정의, 에러 버짓 추적, 번다운 차트를 제공하는 전용 도구를 갖추고 있습니다.
+SLO 모니터링은 서비스 신뢰도를 정량적으로 추적합니다. 선택한 도구에서 SLI 측정, 에러 버짓 계산, 소진율 알림을 어떻게 구성하는지 확인하세요.
 
 :::note
 SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SLO와 에러 버짓](../../devops/slo/)을 참고하세요.
@@ -83,10 +83,10 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | CloudWatch Metrics + Alarms | AWS 서비스 메트릭 자동 수집. 커스텀 메트릭 지원 |
+| AWS | CloudWatch Metrics + Alarms | 지원되는 AWS 서비스의 메트릭과 커스텀 메트릭 |
 | Azure | Azure Monitor Metrics + Alerts | Azure 서비스 통합. Action Groups로 알림 라우팅 |
-| Google Cloud | Cloud Monitoring | 자동 수집 + 커스텀 메트릭. PromQL 호환 |
-| OCI | OCI Monitoring | OCI 서비스 메트릭 자동 수집. 알람 + 알림 |
+| Google Cloud | Cloud Monitoring | Google Cloud 서비스 및 커스텀 메트릭. PromQL 쿼리 지원 |
+| OCI | OCI Monitoring | 지원되는 OCI 서비스의 메트릭과 알람. Notifications로 알림 전송 |
 
 ### 로그
 
@@ -94,16 +94,16 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 | --- | --- | --- |
 | AWS | CloudWatch Logs | 로그 그룹/스트림 구조. Logs Insights로 쿼리 |
 | Azure | Azure Monitor Logs (Log Analytics) | KQL(Kusto Query Language)로 분석 |
-| Google Cloud | Cloud Logging | 자동 수집. Log Analytics로 SQL 쿼리 |
-| OCI | OCI Logging | 서비스 로그 자동 수집. Logging Analytics로 분석 |
+| Google Cloud | Cloud Logging | 지원 로그 수집. Observability Analytics에서 SQL 쿼리 |
+| OCI | OCI Logging | 리소스의 서비스 로그를 활성화해 수집. OCI Log Analytics로 분석 |
 
 ### 분산 트레이싱
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | X-Ray | AWS 서비스 간 요청 추적. OpenTelemetry 호환 |
-| Azure | Application Insights | 자동 계측. 성능 이상 탐지 |
-| Google Cloud | Cloud Trace | 자동 수집. OpenTelemetry 호환 |
+| AWS | AWS X-Ray | 분산 추적 백엔드. OpenTelemetry로 계측·전송 |
+| Azure | Azure Monitor Application Insights | 분산 요청과 종속성 추적. OpenTelemetry 계측 지원 |
+| Google Cloud | Cloud Trace | 분산 추적. 계측한 OpenTelemetry 트레이스를 전송할 수 있음 |
 | OCI | OCI APM Tracing | 분산 트레이싱. OpenTelemetry 호환 |
 
 ### 통합 대시보드
@@ -113,17 +113,17 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 | AWS | CloudWatch Dashboards | |
 | Azure | Azure Dashboards / Workbooks | Workbooks로 인터랙티브 리포트 |
 | Google Cloud | Cloud Monitoring Dashboards | |
-| OCI | OCI Monitoring Console | 커스텀 대시보드 |
+| OCI | OCI Console Dashboards | 커스텀 대시보드 |
 
 ## 핵심 차이점
 
-**AWS CloudWatch** — AWS 서비스 메트릭이 자동으로 수집되며, 알림 → SNS → Lambda 연동으로 자동 복구 파이프라인을 구성할 수 있습니다. 다만 로그 쿼리(Logs Insights)는 타사 대비 기능이 제한적입니다. 2026년 9월 23일 정식 출시된 Amazon CloudWatch Omni는 11월 21일부터 Azure 리소스 로그, Azure Monitor 플랫폼 메트릭, Application Insights 트레이스 수집을 지원합니다. CloudWatch Observations는 11월 29일 공개된 프리뷰 기능으로, 사용하려면 CloudWatch Omni를 활성화해야 합니다.
+**AWS CloudWatch** — CloudWatch 알람에서 SNS와 Lambda를 연결해 복구 작업을 실행할 수 있습니다. X-Ray SDK와 Daemon은 2026년 2월부터 유지보수 모드이며, AWS는 OpenTelemetry 계측을 권장합니다. 2026년 9월 23일 정식 출시된 Amazon CloudWatch Omni는 11월 21일부터 Azure 리소스 로그, Azure Monitor 플랫폼 메트릭, Application Insights 트레이스 수집을 지원합니다. CloudWatch Observations는 11월 29일 공개된 프리뷰 기능으로, 사용하려면 CloudWatch Omni를 활성화해야 합니다.
 
-**Azure Monitor** — Application Insights가 애플리케이션 성능 모니터링(APM)을 기본 제공합니다. KQL로 강력한 로그 분석이 가능하며, Workbooks로 인터랙티브 리포트를 만들 수 있습니다.
+**Azure Monitor** — Application Insights는 APM을 제공하고, Workbooks는 대화형 보고서를 구성합니다. Azure Monitor pipeline은 OTLP 로그·메트릭·트레이스의 관리형 수집을 공개 프리뷰로 제공합니다. 메트릭의 대상은 Azure Monitor 작업 영역입니다.
 
-**Google Cloud Cloud Operations** — OpenTelemetry와의 통합이 가장 자연스럽습니다. Cloud Logging이 모든 Google Cloud 서비스 로그를 자동 수집하며, BigQuery로 내보내 장기 분석이 가능합니다.
+**Google Cloud Observability** — OpenTelemetry로 애플리케이션을 계측할 수 있습니다. Cloud Logging에서 싱크를 구성하면 로그를 BigQuery로 라우팅해 분석할 수 있습니다.
 
-**OCI Monitoring** — OCI 서비스 메트릭을 자동 수집하며, Logging Analytics로 로그 분석과 시각화를 제공합니다. APM Tracing으로 분산 트레이싱도 지원합니다.
+**OCI의 모니터링 서비스** — OCI Monitoring으로 서비스 메트릭과 알람을 관리하고, OCI Log Analytics로 로그를 분석·시각화합니다. 분산 트레이싱은 OCI Application Performance Monitoring에서 제공합니다.
 
 ### 멀티클라우드 모니터링
 
@@ -161,12 +161,12 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 
 ### Google Cloud
 
-- [Cloud Monitoring 문서](https://cloud.google.com/monitoring/docs)
-- [Cloud Logging 문서](https://cloud.google.com/logging/docs)
-- [Cloud Trace 문서](https://cloud.google.com/trace/docs)
+- [Cloud Monitoring 문서](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Logging 문서](https://docs.cloud.google.com/logging/docs)
+- [Cloud Trace 문서](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 
 - [OCI Monitoring 문서](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm)
 - [OCI Logging 문서](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
-- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/index.html)
+- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm)

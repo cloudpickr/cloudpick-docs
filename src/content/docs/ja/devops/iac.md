@@ -7,20 +7,20 @@ description: "IaCの概念、ベンダーネイティブ/マルチクラウド�
 
 ## 概要
 
-コンソールでクリックしてインフラを作成すれば速いですが、再現ができず、変更履歴も追跡できません。CLIスクリプトで自動化しても、「現在の状態がどうなっているか」をコードが把握していません。担当者が変わると、「このサーバーがなぜこのように設定されているのか」誰も分からない状況になります。
+コンソールで直接変更すると、同じ環境の再現や変更意図の追跡が難しくなります。CLIスクリプトを安全に再実行するには、現在の状態の確認と繰り返し実行への対応を設計します。
 
 **IaC**（Infrastructure as Code）は、インフラの望ましい状態をコードとして定義し、バージョン管理、コードレビュー、自動デプロイ、変更追跡を可能にします。オンプレミスでサーバー設定を文書で管理していたものを、実行可能なコードに置き換えるということです。
 
 | 方式 | 問題 | IaCで解決 |
 | --- | --- | --- |
-| コンソールクリック | 再現不可、履歴なし、ミスの追跡が困難 | コード＝ドキュメント＝実行可能な設計図 |
-| CLIスクリプト | 現在の状態が不明、冪等性なし | 宣言的: 現在の状態と比較して差分のみ適用 |
-| 手動ドキュメント化 | ドキュメントと実態の不一致 | コードがそのまま最新の状態（Single Source of Truth） |
+| コンソール操作 | 手順の再現と変更意図の追跡が難しい | 実行可能な構成をバージョン管理 |
+| CLIスクリプト | 状態確認と冪等性を別途実装する必要がある | 宣言型ツールが現在の構成と目標構成の差分から変更を計画 |
+| 手動ドキュメント | 文書と実際のリソースが乖離することがある | 目標状態をコードで定義 |
 
 ### 命令型 vs 宣言型
 
 - **命令型**（Imperative） — 「これを作れ、あれを削除しろ」と順序どおりに実行。CLIスクリプト。
-- **宣言型**（Declarative） — 「最終状態はこれだ」を定義。ツールが現在の状態と比較して差分のみ適用。IaCの主流。
+- **宣言型** （Declarative）— 目標状態を定義します。ツールが実際の状態と比較し、必要な変更を計画します。
 
 ## 製品比較
 
@@ -29,9 +29,9 @@ description: "IaCの概念、ベンダーネイティブ/マルチクラウド�
 | ベンダー | 製品 | 言語/形式 | 備考 |
 | --- | --- | --- | --- |
 | AWS | CloudFormation | YAML、JSON | AWS専用。スタック単位で管理 |
-| AWS | CDK（Cloud Development Kit） | TypeScript、Python、Java、Go、C# | プログラミング言語でCloudFormationを生成 |
+| AWS | AWS CDK（Cloud Development Kit） | TypeScript、JavaScript、Python、Java、Go、C# | コードから CloudFormation テンプレートを生成 |
 | Azure | Bicep | Bicep DSL | ARM Templateの簡潔な代替 |
-| Azure | ARM Templates | JSON | Azureネイティブ。複雑だが完全な機能 |
+| Azure | ARM Templates | JSON | Azure Resource Manager の宣言型テンプレート |
 | Google Cloud | Infrastructure Manager / Config Connector | HCL（Terraform） / K8s YAML | マネージドTerraform（サポート終了したDeployment Managerの後継）およびK8sベース管理 |
 | OCI | OCI Resource Manager | HCL（Terraform） | Terraformベース。OCIネイティブの管理型サービス |
 
@@ -39,42 +39,42 @@ description: "IaCの概念、ベンダーネイティブ/マルチクラウド�
 
 | 製品 | 言語 | 備考 |
 | --- | --- | --- |
-| Terraform / OpenTofu | HCL（HashiCorp Configuration Language） | 最も広く使用。全ベンダー対応。Terraform 1.16 / OpenTofu 1.12（2026年基準） |
-| Pulumi | TypeScript、Python、Go、C#、Java | 一般的なプログラミング言語を使用。テストが容易。Pulumi Neo（エージェントインフラ）リリース |
-| Crossplane | Kubernetes YAML | K8sクラスタからクラウドリソースを管理 |
+| Terraform / OpenTofu | HCL（HashiCorp Configuration Language） | プロバイダーで複数のクラウドを管理。安定版系列は Terraform 1.17 / OpenTofu 1.13 |
+| Pulumi | TypeScript、JavaScript、Python、Go、.NET、Java、YAML | 汎用言語と YAML に対応。Pulumi Agents に組み込みエージェント Neo を提供 |
+| Crossplane | Kubernetes YAML | Kubernetes API を拡張し、クラウドリソースと合成 API を管理 |
 
 ### 統合リソース管理API
 
-IaCツールがリソースを管理するには、各サービス別のAPIを呼び出す必要があります。AWSはこれを単一APIとして標準化しました。
+IaC ツールはベンダーの管理 API を使ってリソースを参照・変更します。対応するリソース型には共通インターフェースを利用できます。
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | Cloud Control API | すべてのAWS＋サードパーティリソースをCRUD-L単一APIで管理。TerraformなどIaCツールのバックエンドとして使用 |
-| Azure | Azure Resource Manager（ARM）REST API | すべてのAzureリソースを単一の管理レイヤーで制御。AzAPI Terraformプロバイダーで直接呼び出し可能 |
-| Google Cloud | Infrastructure Manager API / 個別API | マネージドTerraform実行APIおよびConfig Connector（K8s API） |
+| AWS | Cloud Control API | 対応する AWS・サードパーティーのリソース型に共通 CRUD-L を提供。Terraform AWSCC プロバイダーが使用 |
+| Azure | Azure Resource Manager（ARM）REST API | Azure のリソース管理レイヤー。AzAPI Terraform プロバイダーから直接呼び出し |
+| Google Cloud | Infrastructure Manager API / Kubernetes API | マネージド Terraform の実行、または Config Connector による Kubernetes リソースの調整 |
 | OCI | OCI Resource Manager API | Terraform State管理＋リソースプロビジョニングAPI |
 
-AWS Cloud Control APIは、Terraformが新しいAWSリソースをサポートする際に、個別サービスAPIの代わりにCloud Control APIをバックエンドとして使用できるため、新サービスリリース時のIaCサポートが速くなります。
+Terraform で AWSCC プロバイダーを使う場合は、そのリソース型が Cloud Control API に対応しているか確認してください。
 
 ## 主な違い
 
-**AWS CloudFormation / CDK** — AWSサービスと最も速く連携します。新サービスリリース時、CloudFormationのサポートが最初に登場します。CDKはプログラミング言語の条件文、ループ、抽象化を活用できるため、大規模インフラ管理に有利です。CDK Mixins GA（2026.03）により再利用可能なインフラパターンの合成がより容易になりました。CDKはv2が現役で、Construct LibraryとCLIが別パッケージに分離されました。
+**AWS CloudFormation / CDK** — CDK は条件分岐、反復、抽象化などの言語機能を用いて CloudFormation テンプレートを生成します。2026年3月に一般提供された CDK Mixins で再利用可能な構成を合成できます。CDK v2 の Construct Library と CLI は別パッケージです。
 
 **Azure Bicep** — ARM Templateの複雑なJSONを簡潔なDSLに置き換えます。VS Code拡張機能によりオートコンプリートと検証を提供します。
 
-**Terraform** — マルチクラウド環境で事実上の標準です。一つの言語（HCL）でAWS、Azure、Google Cloudをすべて管理できます。状態ファイル（State）の管理が必要です。最新安定版は1.16系で、動的モジュールソース（変数でsource/versionを指定）、variable/outputのdeprecation機構、インラインの型変換関数などが提供されます。
+**Terraform** — プロバイダーを使用し、HCL で AWS、Azure、Google Cloud などのリソースを管理します。構成と実リソースの対応関係を状態に保存します。
 
-**OpenTofu** — TerraformのMPL-2.0オープンソースフォークで、CNCF Sandboxプロジェクト（2025.04加入）です。最新安定版は1.12で、状態ファイル暗号化、早期変数評価（early variable evaluation）、エフェメラル値（ephemeral values）などTerraformと差別化される機能を独自に開発しています。Terraform HCLとの高い互換性を維持しています。
+**OpenTofu** — Terraform の MPL-2.0 オープンソースフォークで、CNCF Sandbox プロジェクトです。状態の暗号化と変数の早期評価に対応します。移行前にモジュールとプロバイダーの互換性を確認してください。
 
 **OCI Resource Manager** — Terraformベースの管理型IaCサービスで、状態ファイル管理とリソースプロビジョニングをOCIコンソールで統合運用できます。
 
 ## Terraformの状態管理
 
-Terraformは現在のインフラ状態を`terraform.tfstate`ファイルに保存します。このファイルは次の役割を果たします。
+Terraform は構成したバックエンドに状態を保存します。既定のローカルバックエンドのファイル名は `terraform.tfstate` です。状態には以下の役割があります。
 
 - **リソースマッピング** — コードのリソースと実際のクラウドリソースIDを紐付け
-- **依存関係の追跡** — 変更時にどのリソースを先に/後で処理するかを決定
-- **パフォーマンス最適化** — 毎回すべてのリソースを照会せず、キャッシュされた状態を使用
+- **依存関係のメタデータ** — 構成からリソースを削除した後も、削除順序の判断に使用
+- **属性キャッシュ** — 取得したリソース属性を状態に保存。既定の `plan` は実リソースから属性を再取得
 
 ### ローカル vs リモートバックエンド
 
@@ -84,18 +84,18 @@ Terraformは現在のインフラ状態を`terraform.tfstate`ファイルに保�
 
 | 方式 | 長所 | 短所 |
 | --- | --- | --- |
-| **ローカル状態** | 設定が簡単 | チーム協業不可、ファイル紛失リスク、シークレットがplaintextで保存 |
-| **リモートバックエンド** | チーム協業、ロック（locking）、暗号化、バージョン管理 | 初期設定が必要 |
+| **ローカル状態** | 設定が簡単 | 共有と復旧は別途管理。シークレットが平文で保存される場合がある |
+| **リモートバックエンド** | 状態の共有。ロック、暗号化、バージョン管理はバックエンドと設定による | 初期設定が必要 |
 
 ### リモートバックエンドのオプション
 
 | バックエンド | ユースケース |
 | --- | --- |
-| **S3 + DynamoDB** | AWS環境。S3は状態保存、DynamoDBは同時実行ロック |
+| **Amazon S3** | 状態を保存し、`use_lockfile` でロック。DynamoDB ベースのロックは非推奨 |
 | **Azure Storage** | Azure環境。Blob Storage + Leaseベースのロック |
 | **GCS** | Google Cloud環境。オブジェクトバージョン管理で履歴追跡 |
-| **OCI Resource Manager** | OCI管理型バックエンド。状態と実行をOCIで統合管理 |
-| **Terraform Cloud / HCP Terraform** | マルチクラウド。UI、ポリシー、チーム管理を統合 |
+| **OCI Resource Manager** | OCI で Terraform の状態とジョブ実行を管理するサービス |
+| **HCP Terraform** | マルチクラウド。UI、ポリシー、チーム管理を統合 |
 
 ## モジュール設計のベストプラクティス
 

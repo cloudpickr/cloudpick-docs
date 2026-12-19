@@ -11,7 +11,7 @@ description: "メトリクス/ログ/トレース、APM、SLOモニタリング�
 
 ## 概要
 
-オンプレミスでは、Nagios、Zabbixのようなツールをインストールしてサーバー状態を監視します。クラウドではベンダーが管理型モニタリングサービスを提供しており、エージェントのインストールやサーバー運用なしにメトリクス、ログ、トレースを収集し、アラートを設定できます。
+オンプレミスでは Nagios や Zabbix などでサーバーを監視できます。クラウドのマネージドサービスは、収集したメトリクス、ログ、トレースの保存・検索とアラートを管理します。収集方式によってはエージェントやアプリケーションの計装が必要です。
 
 ### なぜモニタリングが重要か
 
@@ -23,7 +23,7 @@ description: "メトリクス/ログ/トレース、APM、SLOモニタリング�
 ### 観測可能性（Observability）の3本柱
 
 - **メトリクス**（Metrics） — CPU、メモリ、リクエスト数などの数値データ。ダッシュボードとアラートに使用。
-- **ログ**（Logs） — アプリケーション/システムが出力するテキスト記録。問題の原因分析に使用。
+- **ログ** （Logs）— アプリケーションやシステムが記録するイベントデータ。原因調査に使用。
 - **トレース**（Traces） — 分散システムでリクエストが経由する経路の追跡。ボトルネック箇所の特定に使用。
 
 この3つを**相関関係**（Correlation）として結び付けることが重要です。「エラー率が上昇した」（メトリクス）→「どのリクエストで?」（トレース）→「具体的に何のエラー?」（ログ）を一つの流れとして追跡できる必要があります。
@@ -34,10 +34,10 @@ description: "メトリクス/ログ/トレース、APM、SLOモニタリング�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | X-Ray + CloudWatch Application Signals | サービスマップ + SLOモニタリング |
-| Azure | Application Insights | 自動計装。パフォーマンス異常の自動検知 |
+| AWS | CloudWatch Application Signals / X-Ray | サービスマップ、SLO 監視、分散トレーシング |
+| Azure | Azure Monitor Application Insights | 対応環境での自動計装、パフォーマンス異常検知 |
 | Google Cloud | Cloud Trace + Cloud Profiler | トレーシング + コードレベルのプロファイリング |
-| OCI | OCI Application Performance Monitoring | 分散トレーシング + 合成モニタリング |
+| OCI | OCI Application Performance Monitoring | 分散トレーシングと Availability Monitoring（合成監視） |
 
 ### なぜ複数の関係者が一緒に見る必要があるのか
 
@@ -71,7 +71,7 @@ description: "メトリクス/ログ/トレース、APM、SLOモニタリング�
 
 ## SLOモニタリング
 
-SLOモニタリングは、サービスの信頼性を定量的に追跡する重要な活動です。各ベンダーは、SLO定義、エラーバジェットの追跡、バーンダウンチャートを提供する専用ツールを備えています。
+SLO 監視ではサービスの信頼性を定量的に追跡します。使用するツールで SLI の計測、エラーバジェットの計算、消費率アラートをどう設定するか確認してください。
 
 :::note
 SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツールの比較は[SLI/SLOとエラーバジェット](../../devops/slo/)を参照してください。
@@ -83,10 +83,10 @@ SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツー
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | CloudWatch Metrics + Alarms | AWSサービスメトリクスを自動収集。カスタムメトリクス対応 |
+| AWS | CloudWatch Metrics + Alarms | 対応する AWS サービスのメトリクスとカスタムメトリクス |
 | Azure | Azure Monitor Metrics + Alerts | Azureサービス統合。Action Groupsでアラートをルーティング |
-| Google Cloud | Cloud Monitoring | 自動収集 + カスタムメトリクス。PromQL互換 |
-| OCI | OCI Monitoring | OCIサービスメトリクスを自動収集。アラーム + 通知 |
+| Google Cloud | Cloud Monitoring | Google Cloud サービスとカスタムメトリクス。PromQL クエリに対応 |
+| OCI | OCI Monitoring | 対応する OCI サービスのメトリクスとアラーム。Notifications で通知を配信 |
 
 ### ログ
 
@@ -94,16 +94,16 @@ SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツー
 | --- | --- | --- |
 | AWS | CloudWatch Logs | ロググループ/ストリーム構造。Logs Insightsでクエリ |
 | Azure | Azure Monitor Logs（Log Analytics） | KQL（Kusto Query Language）で分析 |
-| Google Cloud | Cloud Logging | 自動収集。Log AnalyticsでSQLクエリ |
-| OCI | OCI Logging | サービスログを自動収集。Logging Analyticsで分析 |
+| Google Cloud | Cloud Logging | 対応するログを収集。Observability Analytics で SQL クエリを実行 |
+| OCI | OCI Logging | リソースのサービスログを有効化して収集。OCI Log Analytics で分析 |
 
 ### 分散トレーシング
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | X-Ray | AWSサービス間のリクエスト追跡。OpenTelemetry互換 |
-| Azure | Application Insights | 自動計装。パフォーマンス異常検知 |
-| Google Cloud | Cloud Trace | 自動収集。OpenTelemetry互換 |
+| AWS | AWS X-Ray | 分散トレースのバックエンド。OpenTelemetry で計装・送信 |
+| Azure | Azure Monitor Application Insights | 分散リクエストと依存関係を追跡。OpenTelemetry 計装に対応 |
+| Google Cloud | Cloud Trace | 分散トレーシング。OpenTelemetry で計装したトレースを送信可能 |
 | OCI | OCI APM Tracing | 分散トレーシング。OpenTelemetry互換 |
 
 ### 統合ダッシュボード
@@ -113,17 +113,17 @@ SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツー
 | AWS | CloudWatch Dashboards | |
 | Azure | Azure Dashboards / Workbooks | Workbooksでインタラクティブなレポート |
 | Google Cloud | Cloud Monitoring Dashboards | |
-| OCI | OCI Monitoring Console | カスタムダッシュボード |
+| OCI | OCI Console Dashboards | カスタムダッシュボード |
 
 ## 主な違い
 
-**AWS CloudWatch** — AWSサービスメトリクスが自動的に収集され、アラート → SNS → Lambda連携で自動復旧パイプラインを構成できます。ただし、ログクエリ（Logs Insights）は他社と比べて機能が限定的です。Amazon CloudWatch Omniは2026年9月23日に一般提供を開始し、11月21日にAzureリソースログ、Azure Monitorのプラットフォームメトリクス、Application Insightsのトレースの収集に対応しました。CloudWatch Observationsは11月29日にプレビューが公開され、利用にはCloudWatch Omniの有効化が必要です。
+**AWS CloudWatch** — CloudWatch アラームから SNS と Lambda を経由して復旧処理を実行できます。X-Ray SDK とデーモンは2026年2月にメンテナンスモードに移行し、AWS は OpenTelemetry による計装を推奨しています。Amazon CloudWatch Omni は2026年9月23日に一般提供され、11月21日から Azure リソースログ、Azure Monitor のプラットフォームメトリクス、Application Insights のトレースの収集に対応しています。11月29日にプレビュー公開された CloudWatch Observations を利用するには、CloudWatch Omni の有効化が必要です。
 
-**Azure Monitor** — Application Insightsがアプリケーションパフォーマンスモニタリング（APM）を標準で提供します。KQLで強力なログ分析が可能で、Workbooksでインタラクティブなレポートを作成できます。
+**Azure Monitor** — Application Insights は APM を提供し、Workbooks で対話型レポートを構成できます。Azure Monitor pipeline は OTLP のログ、メトリクス、トレースのマネージド収集をパブリックプレビューで提供しています。 メトリクスの送信先は Azure Monitor ワークスペースです。
 
-**Google Cloud Cloud Operations** — OpenTelemetryとの統合が最も自然です。Cloud LoggingがすべてのGoogle Cloudサービスのログを自動収集し、BigQueryにエクスポートして長期分析が可能です。
+**Google Cloud Observability** — OpenTelemetry でアプリケーションを計装できます。Cloud Logging のシンクを構成すると、ログを BigQuery にルーティングして分析できます。
 
-**OCI Monitoring** — OCIサービスメトリクスを自動収集し、Logging Analyticsでログ分析と可視化を提供します。APM Tracingで分散トレーシングにも対応しています。
+**OCI のモニタリングサービス** — OCI Monitoring でサービスメトリクスとアラームを管理し、OCI Log Analytics でログを分析・可視化します。分散トレーシングは OCI Application Performance Monitoring が提供します。
 
 ### マルチクラウドモニタリング
 
@@ -161,12 +161,12 @@ SLI/SLO/SLAの概念、エラーバジェット運用、ベンダー別SLOツー
 
 ### Google Cloud
 
-- [Cloud Monitoringドキュメント](https://cloud.google.com/monitoring/docs)
-- [Cloud Loggingドキュメント](https://cloud.google.com/logging/docs)
-- [Cloud Traceドキュメント](https://cloud.google.com/trace/docs)
+- [Cloud Monitoring ドキュメント](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Logging ドキュメント](https://docs.cloud.google.com/logging/docs)
+- [Cloud Trace ドキュメント](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 
 - [OCI Monitoringドキュメント](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm)
 - [OCI Loggingドキュメント](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
-- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/index.html)
+- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm)

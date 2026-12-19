@@ -64,7 +64,7 @@ Amazon Bedrock Gateway와 smart routing은 2026년 12월 1일부터 선택 고�
 
 호출은 Amazon S3에 기록되며, Amazon CloudWatch와 OpenTelemetry로 관측하고 AWS CloudTrail로 지출 한도 변경을 감사할 수 있습니다. Smart routing은 요청에 맞는 모델을 선택하며, 전환 전에 섀도 모드로 선택 결과를 확인할 수 있습니다. Bedrock Gateway는 모델 추론 요청의 접근·한도·감사를 관리하며, AgentCore Gateway는 에이전트가 도구·MCP 도구·다른 에이전트를 호출하는 진입점을 제공합니다.
 
-**Azure API Management** — 개발자 포털, API 버전 관리, 정책 엔진이 내장된 풀 기능 플랫폼입니다. 단일 서비스에서 REST, WebSocket, GraphQL을 모두 처리합니다. 온프레미스 API와 클라우드 API를 하나의 게이트웨이로 통합할 수 있습니다. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 위한 게시·보안·거버넌스 기능을 제공합니다. v2 티어(Basic v2, Standard v2, Premium v2)가 모두 GA되어 유연한 가격/성능 선택이 가능합니다.
+**Azure API Management** — 개발자 포털, API 버전 관리, 정책 엔진이 내장된 풀 기능 플랫폼입니다. 단일 서비스에서 REST, WebSocket, GraphQL을 모두 처리합니다. 온프레미스 API와 클라우드 API를 하나의 게이트웨이로 통합할 수 있습니다. 별도 Azure AI Gateway(GA)는 AI 모델과 MCP 도구를 위한 게시·보안·거버넌스 기능을 제공합니다. v2 티어(Basic v2, Standard v2, Premium v2)가 모두 GA되어 유연한 가격/성능 선택이 가능합니다. Azure AI Gateway의 [무료 한도](https://azure.microsoft.com/updates?id=580080)는 구독당 월 10,000건의 게이트웨이 요청입니다.
 
 Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft.ApiManagement/aigateways`로 전환하고 있습니다. 기존 `AIGateway` SKU 리소스는 2027년 1월 15일 전에 마이그레이션해야 합니다.
 
@@ -72,7 +72,7 @@ Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft
 
 새 게이트웨이의 런타임 URL에 키로 연결할 때는 `Authorization: Bearer` 헤더를 사용합니다. 이전 리소스에 키로 연결할 때는 `api-key` 헤더를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. API Hub는 플러그인을 통해 타사 게이트웨이의 API 메타데이터를 수집할 수 있습니다.
+**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. API Hub는 플러그인을 통해 타사 게이트웨이의 API 메타데이터를 수집할 수 있습니다. Google Cloud는 리전 외부 또는 리전 내부 Application Load Balancer를 [Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway)로 쓰는 구성을 Preview로 제공합니다. 핵심 게이트웨이 리소스는 동일한 프로젝트와 지원 리전에 배치해야 합니다.
 
 **OCI API Gateway** — OCI Functions와 네이티브 연동되며, 인증(JWT 검증), 속도 제한, 요청 변환을 정책 기반으로 설정할 수 있습니다. OAuth 2.0 로그인 백엔드는 ID 공급자의 OpenID Connect 콜백을 처리합니다.
 

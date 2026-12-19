@@ -109,7 +109,7 @@ The rules that determine where outbound traffic from a subnet gets forwarded.
 | --- | --- | --- | --- | --- |
 | **Routing unit** | Per subnet | Per subnet (UDR) | VPC-wide (implicit) + custom | Per subnet |
 | **Default internet route** | Must be added explicitly | System routes exist; post-2026-03-31 APIs use private subnets that need explicit outbound | Provided by default (controlled via firewall) | Must be added explicitly |
-| **NAT** | Public NAT is in a public subnet; regional NAT can span AZs | NAT Gateway on subnets | Cloud NAT via Cloud Router | NAT Gateway per VCN |
+| **NAT** | Zonal public NAT Gateway is in a public subnet; regional NAT Gateway is a VPC-level resource that needs no public subnet and spans AZs | NAT Gateway on subnets | Cloud NAT via Cloud Router | NAT Gateway per VCN |
 | **Distinctive point** | Fine-grained per-subnet control | System Routes auto-generated | Automatic across regions since the VPC is global | Security List is separate |
 
 ### Anti-patterns

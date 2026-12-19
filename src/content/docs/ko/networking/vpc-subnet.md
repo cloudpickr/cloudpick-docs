@@ -109,7 +109,7 @@ CIDR 설계는 나중에 바꾸기 가장 어려운 아키텍처 결정입니다
 | --- | --- | --- | --- | --- |
 | **라우팅 단위** | 서브넷별 | 서브넷별 (UDR) | VPC 전체 (암묵적) + 커스텀 | 서브넷별 |
 | **기본 인터넷 경로** | 명시적 추가 필요 | 시스템 기본 경로는 있으나, 2026-03-31 이후 API의 새 VNet은 서브넷이 기본 프라이빗이라 명시적 아웃바운드가 필요 | 기본 제공 (방화벽으로 제어) | 명시적 추가 필요 |
-| **NAT** | 퍼블릭 NAT Gateway는 퍼블릭 서브넷에 둠. 리전 NAT Gateway로 다중 AZ 확장 가능 | NAT Gateway (서브넷에 연결) | Cloud NAT (리전·VPC·Cloud Router 단위) | NAT Gateway (VCN별) |
+| **NAT** | 영역(zonal) 퍼블릭 NAT Gateway는 퍼블릭 서브넷에 둠. 리전 NAT Gateway는 VPC 단위 리소스로 퍼블릭 서브넷이 필요 없고 다중 AZ로 확장됨 | NAT Gateway (서브넷에 연결) | Cloud NAT (리전·VPC·Cloud Router 단위) | NAT Gateway (VCN별) |
 | **특이점** | 서브넷별 세밀한 제어 | System Routes 자동 생성 | 글로벌 VPC라 리전 간 자동 | Security List가 별도 |
 
 ### 안티패턴

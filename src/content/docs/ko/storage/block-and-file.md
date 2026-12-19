@@ -7,7 +7,7 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ## 개요
 
-객체 스토리지는 HTTP API로 접근하는 비정형 데이터에 적합하지만, 데이터베이스처럼 빠른 I/O가 필요하거나, 여러 서버가 동시에 같은 파일에 접근해야 하는 경우에는 다른 스토리지가 필요합니다.
+객체 스토리지는 HTTP API로 비정형 데이터를 다루는 데 적합합니다. 애플리케이션에 블록 디바이스나 공유 파일 시스템이 필요하면 각각 블록 또는 파일 스토리지를 검토합니다.
 
 | 유형 | 접근 방식 | 온프레미스 비유 | 대표 용도 |
 | --- | --- | --- | --- |
@@ -17,45 +17,45 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ### 왜 블록/파일 스토리지가 필요한가
 
-객체 스토리지는 HTTP API로 접근하므로 저렴하고 확장성이 좋지만, **OS 부팅, DB 엔진, 여러 서버의 동시 쓰기**처럼 파일 시스템이 필요한 워크로드에는 사용할 수 없습니다.
+스토리지 유형은 워크로드가 요구하는 접근 방식에 맞춰 선택합니다. 관리형 VM의 부팅 디스크, DB 데이터 파일, 공유 파일은 서로 다른 인터페이스를 요구할 수 있습니다.
 
 | 용도 | 왜 블록/파일인가 | 객체로 대체 불가한 이유 |
 | --- | --- | --- |
-| OS 부팅 디스크 | 블록 디바이스로 마운트 필수 | OS는 HTTP API로 부팅 불가 |
-| DB 데이터 파일 | 저지연 랜덤 I/O, POSIX 파일 시스템 필요 | DB 엔진이 블록 디바이스 요구 |
-| 컨테이너 Persistent Volume | StatefulSet에 블록/파일 마운트 | 상태 유지 워크로드 |
-| 공유 설정/미디어 (다수 서버 동시 접근) | NFS/SMB 마운트로 동시 R/W | 객체는 동시 쓰기 불가 |
-| HPC 스크래치 (대규모 병렬 I/O) | Lustre 등 병렬 파일 시스템 | 처리량 수십 GB/s 필요 |
+| OS 부팅 디스크 | VM에 부팅용 블록 디스크 연결 | 객체 API는 VM 부팅 디스크 인터페이스를 제공하지 않음 |
+| DB 데이터 파일 | 엔진이 요구하는 지연 시간과 디스크·파일 인터페이스 제공 | 객체 API는 일반적인 블록 단위 갱신이나 파일 시스템 동작과 다름 |
+| 컨테이너 Persistent Volume | 워크로드에 필요한 블록·파일 액세스 모드 제공 | 객체 API만으로 블록 디바이스나 파일 시스템의 동작을 제공하지 않음 |
+| 공유 설정/미디어 (다수 서버 동시 접근) | NFS/SMB로 공유 파일에 접근 | 객체 API의 동시 갱신 방식은 공유 파일 잠금과 다름 |
+| HPC 스크래치 (대규모 병렬 I/O) | Lustre 등 병렬 파일 시스템 | 공유 파일 접근과 병렬 I/O에 필요한 파일 시스템 동작을 고려 |
 
 :::note
-온프레미스에서는 SAN/DAS에 FC/iSCSI로 연결하고 RAID를 직접 구성했습니다. 클라우드에서는 API로 볼륨을 생성/연결하며, 복제와 내구성은 벤더가 보장합니다. NAS(NetApp, Isilon)에 해당하는 파일 스토리지도 관리형으로 제공되어 용량 계획 없이 자동 확장됩니다. 단, 클라우드 블록 스토리지는 네트워크 연결이므로 온프레미스 DAS보다 지연이 약간 높을 수 있습니다.
+온프레미스에서는 SAN을 FC/iSCSI로 연결하거나 서버에 직접 디스크를 장착합니다. 클라우드에서는 API로 볼륨을 생성하고 연결합니다. 관리형 파일 스토리지는 제품에 따라 용량을 자동 확장하거나 크기를 직접 지정합니다.
 :::
 
 ## 블록 스토리지
 
-온프레미스에서 서버에 SSD를 장착하듯, 클라우드에서는 VM에 가상 디스크를 연결합니다. 하나의 볼륨은 기본적으로 하나의 인스턴스에 연결되며, 가장 빠른 I/O 성능을 제공합니다.
+클라우드에서는 VM에 가상 디스크를 연결합니다. 여러 인스턴스에서 동일 볼륨을 사용하려면 볼륨 유형의 공유 모드와 파일 시스템의 동시 접근 지원을 확인해야 합니다.
 
 :::caution
-클라우드 블록 스토리지는 네트워크를 통해 연결되므로, 인스턴스의 네트워크 대역폭을 스토리지 I/O와 앱 트래픽이 공유합니다. 인스턴스 타입별로 스토리지 전용 대역폭 상한이 있으며, 이를 초과하면 I/O가 스로틀링됩니다. 고성능 DB 워크로드에서는 인스턴스 타입 선택 시 스토리지 대역폭 스펙을 반드시 확인하세요.
+스토리지 I/O와 앱 트래픽이 네트워크 대역폭을 공유하는지는 인스턴스 유형에 따라 다릅니다. 고성능 DB에서는 볼륨과 인스턴스 양쪽의 IOPS·처리량 한도를 확인하세요.
 :::
 
 ### 제품 비교
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | EBS (Elastic Block Store) | 볼륨 타입이 가장 세분화 |
+| AWS | Amazon EBS (Elastic Block Store) | 범용·프로비저닝 IOPS SSD, Adaptive Volumes, HDD |
 | Azure | Managed Disks | Premium SSD v2, Ultra Disk |
-| Google Cloud | Persistent Disk / Hyperdisk | 프로비저닝 후에도 IOPS/처리량 동적 변경 가능 |
-| OCI | OCI Block Volumes | Balanced/Higher Performance/Ultra High Performance. 온라인 크기 변경 |
+| Google Cloud | Persistent Disk / Hyperdisk | Hyperdisk는 유형별로 프로비저닝 성능 조정 가능 |
+| OCI | OCI Block Volume | Lower Cost / Balanced / Higher Performance / Ultra High Performance |
 
 ### 볼륨 타입별 사용 사례
 
 | 용도 | AWS EBS | Azure Managed Disks | Google Cloud |
 | --- | --- | --- | --- |
-| 범용 (웹 서버, 개발) | gp3 | Premium SSD v2 | pd-balanced |
-| 고성능 DB (저지연 필수) | io2 Block Express | Ultra Disk | Hyperdisk Extreme |
-| 빅데이터, 로그 (순차 I/O) | st1 | Standard HDD | pd-standard |
-| 아카이브 (드문 접근) | sc1 | — | — |
+| 범용 (웹 서버, 개발) | gp3 / gp3a | Premium SSD | Hyperdisk Balanced 또는 pd-balanced |
+| 고성능 DB (저지연 필수) | io2 Block Express / io2a | Premium SSD v2 / Ultra Disk | Hyperdisk Extreme |
+| 빅데이터, 로그 (순차 I/O) | st1 | Standard HDD | Hyperdisk Throughput 또는 pd-standard |
+| 드물게 접근하는 블록 데이터 | sc1 | — | — |
 
 스냅샷을 통한 백업과 복구에 대해서는 [백업과 복구](../../storage/backup/)에서 다룹니다.
 

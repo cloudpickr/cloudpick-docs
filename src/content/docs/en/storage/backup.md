@@ -88,13 +88,13 @@ Example of applying 3-2-1 to a cloud workload:
 
 ## Ransomware Preparedness
 
-Backups themselves can become a ransomware target. Immutable backups are essential.
+Backups can also be targeted by ransomware. Consider immutable copies and separate administrative privileges.
 
 | Feature | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Immutable backup** | Backup Vault Lock (WORM) | Recovery Services Vault Immutability | Backup Vault Immutability | Immutable Backup |
-| **MFA delete protection** | Backup Vault Lock | Soft Delete + MFA | Bucket Lock | Resource Lock |
-| **Cross-account isolation** | Separate Backup Account + Vault replication | Cross-tenant Backup | Cross-Project Backup | Cross-Tenancy Backup |
+| **Immutable backup** | AWS Backup Vault Lock (compliance), logically air-gapped vault | Locked immutable vault | Backup vault with enforced retention | Block Volume Retention Lock (Compliance) |
+| **Protection for critical operations** | Multi-party approval for restore access to a logically air-gapped vault | Multiuser authorization through Resource Guard | PAM multi-party approval to remove the project deletion lien | Block Volume deletion prevention (Governance) |
+| **Isolation and recovery boundary** | Copy to a separate backup account | Cross-subscription VM backup (same tenant), cross-tenant restore (Preview, vaulted recovery points only) | Protect service projects from a central backup project | Autonomous Recovery Service in an Oracle-managed tenancy |
 
 ## Relationship to DR
 
@@ -104,8 +104,8 @@ Backup is the **material** for DR (disaster recovery), not DR **itself**.
 
 | Limitation | Description |
 | --- | --- |
-| **RPO gap** | Snapshots are periodic (hourly/daily). Changes since the last snapshot are lost |
-| **RTO delay** | Restoring a volume from a snapshot, attaching the instance, and starting the service can take tens of minutes to hours |
+| **RPO gap** | A snapshot cannot recover changes made after it was taken |
+| **RTO delay** | Account for the time to restore volumes, attach them to instances, and start services |
 | **Infrastructure not included** | Snapshots cover disk data only. The entire infrastructure — network, LB, DNS, IAM, etc. — must be restored for the service to come up |
 | **Dependency consistency** | Taking snapshots of DB + app + cache at different points in time can cause data inconsistency |
 | **Lack of testing** | Even with snapshots, recovery may fail during an actual incident if the recovery procedure is never tested |
@@ -114,12 +114,12 @@ Backup is the **material** for DR (disaster recovery), not DR **itself**.
 
 | Aspect | Backup (Snapshot) | DR (Disaster Recovery) |
 | --- | --- | --- |
-| Purpose | Prevent data loss | Ensure service continuity |
+| Purpose | Recover data from a point-in-time copy | Restore service and maintain continuity after a disruption |
 | Recovery target | Individual files/volumes/DB | Entire service (infrastructure + data + configuration) |
-| RPO | Hours to days | Seconds to minutes (real-time replication) |
-| RTO | Tens of minutes to hours | Seconds to minutes (automatic failover) |
-| Method | Snapshot + cross-region copy | Pilot Light / Warm Standby / Active-Active |
-| Cost | Low (storage cost only) | Incurs standby infrastructure cost |
+| RPO | Depends on the latest usable snapshot | Depends on the strategy, including backup frequency or replication lag |
+| RTO | Depends on how long data recovery takes | Includes time for infrastructure startup, failover, and validation |
+| Method | Snapshots with cross-region copies as needed | Backup and restore / Pilot Light / Warm Standby / Active-Active |
+| Cost | Backup management, storage, and restore charges | May add replication and standby infrastructure costs, depending on the strategy |
 
 :::note
 See [Disaster Recovery](../../governance/dr/) for actual DR strategies and implementation methods.
@@ -132,13 +132,13 @@ See [Disaster Recovery](../../governance/dr/) for actual DR strategies and imple
 
 ## Common Mistakes
 
-- **Keeping snapshots only in the same account/region** — Backups are lost together with the account/region in the event of account compromise or a regional outage. Replicate to a separate account/region per the 3-2-1 rule
+- **Keeping snapshots only in the same account and region** — Maintain an offsite copy with separate permissions to prepare for account compromise and regional outages.
 - **Creating backups without recovery testing** — Discovering too late, during an actual incident, that the recovery procedure doesn't work or that data is corrupted
-- **Not configuring immutable backups** — Ransomware can encrypt or delete backups too, making recovery impossible
+- **Skipping immutable backups** — Ransomware can delete or encrypt backups. Configure immutable copies that meet retention requirements.
 
 ## Checklist
 
-- [ ] Does the 3-2-1 rule apply, keeping at least one backup in a separate account or different region?
+- [ ] Do you keep a backup copy offsite, such as in another region, in line with the 3-2-1 rule?
 - [ ] Is an actual recovery test performed at least once per quarter, with results documented?
 - [ ] Is Backup Vault Lock / Immutability configured to prevent backup deletion?
 
@@ -156,8 +156,8 @@ See [Disaster Recovery](../../governance/dr/) for actual DR strategies and imple
 
 ### Google Cloud
 
-- [Backup and DR Service documentation](https://cloud.google.com/backup-disaster-recovery/docs)
-- [Persistent Disk snapshots](https://cloud.google.com/compute/docs/disks/create-snapshots)
+- [Backup and DR Service documentation](https://docs.cloud.google.com/backup-disaster-recovery/docs)
+- [Persistent Disk snapshots](https://docs.cloud.google.com/compute/docs/disks/create-snapshots)
 
 ### OCI
 

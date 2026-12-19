@@ -7,7 +7,7 @@ description: "Compares block/file storage differences, volume types, AZ dependen
 
 ## Overview
 
-Object storage, accessed via HTTP API, is well suited for unstructured data, but other storage types are needed when fast I/O like that of a database is required, or when multiple servers must access the same file simultaneously.
+Object storage fits unstructured data accessed through HTTP APIs. Consider block or file storage when the application needs a block device or a shared file system, respectively.
 
 | Type | Access method | On-premises analogy | Typical use |
 | --- | --- | --- | --- |
@@ -17,45 +17,45 @@ Object storage, accessed via HTTP API, is well suited for unstructured data, but
 
 ### Why Block/File Storage Is Needed
 
-Object storage is accessed via HTTP API, so it is cheap and highly scalable, but it cannot be used for workloads that require a file system, such as **OS booting, DB engines, and concurrent writes from multiple servers**.
+Choose storage based on the access interface the workload needs. Managed VM boot disks, database files, and shared files can have different requirements.
 
 | Use case | Why block/file | Why object storage cannot replace it |
 | --- | --- | --- |
-| OS boot disk | Must be mounted as a block device | An OS cannot boot from an HTTP API |
-| DB data files | Requires low-latency random I/O and a POSIX file system | DB engines require a block device |
-| Container Persistent Volume | Block/file mounted for StatefulSets | Stateful workloads |
-| Shared config/media (concurrent multi-server access) | Concurrent R/W via NFS/SMB mount | Object storage doesn't support concurrent writes |
-| HPC scratch (large-scale parallel I/O) | Parallel file systems like Lustre | Requires tens of GB/s of throughput |
+| OS boot disk | Attach a bootable block disk to the VM | The object API does not expose a VM boot disk interface |
+| DB data files | Provide the latency and disk or file interface the engine expects | Object APIs differ from conventional block updates and file system operations |
+| Container Persistent Volume | Provide the block or file access mode the workload needs | An object API alone does not provide block device or file system semantics |
+| Shared config/media (concurrent multi-server access) | Access shared files through NFS or SMB | Concurrent writes through object APIs differ from shared file locking |
+| HPC scratch (large-scale parallel I/O) | Parallel file systems like Lustre | Consider file system semantics for shared access and parallel I/O |
 
 :::note
-On-premises, you connected to SAN/DAS via FC/iSCSI and configured RAID yourself. In the cloud, you create/attach volumes via API, and the vendor guarantees replication and durability. File storage equivalent to NAS (NetApp, Isilon) is also offered as a managed service that scales automatically without capacity planning. Note, however, that cloud block storage is network-attached, so latency can be slightly higher than on-premises DAS.
+On-premises, you can connect a SAN over FC or iSCSI or attach disks directly. In the cloud, you create and attach volumes through APIs. Managed file services either scale storage automatically or let you set the capacity, depending on the product.
 :::
 
 ## Block Storage
 
-Just as you would attach an SSD to an on-premises server, in the cloud you attach a virtual disk to a VM. A volume is normally attached to a single instance and provides the fastest I/O performance.
+Attach virtual disks to VMs. To use the same volume from multiple instances, check the volume type’s shared access modes and the file system’s support for concurrent access.
 
 :::caution
-Cloud block storage is attached over the network, so storage I/O and application traffic share the instance's network bandwidth. Each instance type has a dedicated storage bandwidth cap, and exceeding it throttles I/O. For high-performance DB workloads, be sure to check the storage bandwidth specification when choosing an instance type.
+Whether storage I/O shares network bandwidth with application traffic depends on the instance type. For high-performance databases, check the IOPS and throughput limits for both the volume and the instance.
 :::
 
 ### Product Comparison
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | EBS (Elastic Block Store) | The most granular set of volume types |
+| AWS | Amazon EBS (Elastic Block Store) | General-purpose and provisioned IOPS SSDs, Adaptive Volumes, HDDs |
 | Azure | Managed Disks | Premium SSD v2, Ultra Disk |
-| Google Cloud | Persistent Disk / Hyperdisk | IOPS/throughput can be changed dynamically after provisioning |
-| OCI | OCI Block Volumes | Balanced/Higher Performance/Ultra High Performance. Online resizing |
+| Google Cloud | Persistent Disk / Hyperdisk | Provisioned Hyperdisk performance can be adjusted by volume type |
+| OCI | OCI Block Volume | Lower Cost / Balanced / Higher Performance / Ultra High Performance |
 
 ### Volume Types by Use Case
 
 | Use case | AWS EBS | Azure Managed Disks | Google Cloud |
 | --- | --- | --- | --- |
-| General purpose (web server, dev) | gp3 | Premium SSD v2 | pd-balanced |
-| High-performance DB (low latency required) | io2 Block Express | Ultra Disk | Hyperdisk Extreme |
-| Big data, logs (sequential I/O) | st1 | Standard HDD | pd-standard |
-| Archive (infrequent access) | sc1 | — | — |
+| General purpose (web servers, dev) | gp3 / gp3a | Premium SSD | Hyperdisk Balanced or pd-balanced |
+| High-performance DB (low latency) | io2 Block Express / io2a | Premium SSD v2 / Ultra Disk | Hyperdisk Extreme |
+| Big data, logs (sequential I/O) | st1 | Standard HDD | Hyperdisk Throughput or pd-standard |
+| Infrequently accessed block data | sc1 | — | — |
 
 Snapshot-based backup and recovery are covered in [Backup and Recovery](../../storage/backup/).
 

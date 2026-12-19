@@ -35,20 +35,20 @@ graph LR
 
 | 状況 | 対応 | ベンダー別の方法 |
 | --- | --- | --- |
-| **APIキー/認証情報の漏洩** | キーの即時無効化＋アクティブセッションの無効化 | AWS: Access Keyの無効化＋セッション取り消し、Azure: Entra IDセッションの取り消し、Google Cloud: Service Accountキーの削除 |
-| **ロール/権限の奪取** | 該当ロールにDenyポリシーを追加、またはセッション期限切れを強制 | AWS: SCP Deny、Azure: Conditional Accessでの遮断、Google Cloud: Organization Policy |
-| **アカウント全体の侵害** | アカウント/サブスクリプション/プロジェクトを組織から隔離 | AWS: SCP全体Deny、Azure: Subscriptionの無効化、Google Cloud: Projectの停止 |
+| **API キー・認証情報の漏洩** | キーを無効化し、発行済みのセッションとトークンを別途失効させる | AWS: アクセスキーを無効化し、関連するロールセッションを取り消す。Azure: Microsoft Entra ID ユーザーのセッションを取り消す。Google Cloud: 漏洩したサービス アカウント キーを無効化し、発行済みの短期認証情報も失効させる必要がある場合はサービス アカウントを無効化 |
+| **ロール・権限の侵害** | 侵害されたプリンシパルの権限を制限し、発行済みのセッションが遮断されたか確認 | AWS: ロールセッションを取り消すとともに、ロールの信頼ポリシーの修正または SCP・アクセス許可の境界で Deny を維持する(セッションの取り消しは取り消し時点より前の認証情報のみを遮断)。Azure: ユーザーのアクセスをブロックし、セッションを取り消す。Google Cloud: 侵害されたプリンシパルに付与した IAM ロールを確認し、取り消す |
+| **アカウント全体の侵害** | アカウント・サブスクリプション・プロジェクト単位でアクセスを制限し、証拠収集と復旧の経路を確保 | 組織の管理アカウントとベンダーサポートを通じて対応。制限を適用する前に影響範囲と復旧権限を確認 |
 
 ### ネットワークベースの隔離
 
 | 対応 | 方法 |
 | --- | --- |
-| **インスタンス隔離** | ファイアウォールルールを「すべてのインバウンド/アウトバウンドを遮断」に置き換える (削除してはいけない — 証拠保全のため) |
-| **サブネット隔離** | サブネットレベルのACLで該当サブネットのトラフィックを全面遮断 |
+| **インスタンス隔離** | インバウンド・アウトバウンド通信を制限し、既存の接続が遮断されたか確認。Amazon EC2 でセキュリティグループを交換するだけでは、追跡済みの接続が維持される場合がある |
+| **サブネット隔離** | ネットワーク ACL でサブネット境界を通る通信を制限し、実際に遮断された範囲を確認 |
 | **DNSシンクホール** | 悪性ドメインを内部DNSでシンクホールにリダイレクト |
 
 :::caution
-**隔離時にインスタンスを終了(terminate)しないでください。** メモリ、ディスク、ネットワーク接続情報が失われます。隔離後、まずスナップショットを確保してください。
+**インスタンスを終了する前に揮発性の証拠を収集します。** メモリとアクティブな接続情報を収集し、ディスクのスナップショットは別途取得します。収集順序と隔離範囲は、インシデントが拡大するリスクに合わせて決めます。
 :::
 
 ## 証拠保全
@@ -56,7 +56,7 @@ graph LR
 | 証拠の種類 | 収集方法 | 保存場所 |
 | --- | --- | --- |
 | **ディスク** | EBS/Managed Diskスナップショット | フォレンジック専用アカウントの暗号化されたストレージ |
-| **メモリ** | SSM Run Commandによるメモリダンプ (LiMEなど) | S3/Blob (暗号化) |
+| **メモリ** | 事前検証したツールで稼働中のインスタンスから収集 (例: AWS Systems Manager Run Command で収集ツールを実行) | S3/Blob (暗号化) |
 | **ログ** | CloudTrail/Activity Log/Audit Logの保存期間延長 | 別のログアーカイブアカウント (改ざん防止) |
 | **ネットワーク** | VPC Flow Logs、DNSクエリログ | 長期保存ストレージ |
 | **タイムライン** | イベントの時系列整理 | インシデント対応ドキュメント |
@@ -104,8 +104,8 @@ graph LR
 
 ### AWS
 
-- [AWS Security Incident Response Guide](https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.html)
-- [AWS Security Incident Response Service](https://aws.amazon.com/security-incident-response/) — 自動検知・トリアージ、AI駆動の調査、封じ込め機能、24/7 Security Incident Responseエンジニアへのアクセスを統合したマネージドサービス
+- [AWS Security Incident Response ユーザーガイド](https://docs.aws.amazon.com/security-ir/latest/userguide/)
+- [AWS Security Incident Response サービス](https://aws.amazon.com/security-incident-response/) — 検出結果の自動モニタリングとトリアージ、AI を活用した調査、封じ込め支援、24 時間の対応エンジニア支援を提供するマネージドサービス
 
 ### Azure
 

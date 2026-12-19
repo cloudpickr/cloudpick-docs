@@ -65,12 +65,12 @@ description: "データ・テンソル・パイプライン並列化（DP/TP/PP�
 
 | フレームワーク | 主な並列化 | 特徴 |
 | --- | --- | --- |
-| [PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html) | DP (sharding) | PyTorchネイティブ、パラメータ/オプティマイザ状態を分散 |
+| [PyTorch FSDP / FSDP2](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html) | DP (sharding) | PyTorchネイティブ、パラメータ/オプティマイザ状態を分散（新規コードはFSDP2 `fully_shard` 推奨） |
 | [DeepSpeed](https://www.deepspeed.ai/) | DP(ZeRO) + PP + TP | ZeRO段階別メモリ最適化、オフローディング対応 |
-| [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | TP + PP + DP | 大規模Transformer事前学習に最適化されたTP実装 |
+| [Megatron-LM / Megatron Core](https://github.com/NVIDIA/Megatron-LM) | TP + PP + DP (+ EP/CP) | 大規模Transformer事前学習向けリファレンス（Megatron-LM）および構成可能ライブラリ（Megatron Core） |
 
 :::note
-フレームワークの選択はベンダー中立です。ただし各クラウドのマネージド学習プラットフォーム（SageMaker、Vertex AI、Azure MLなど）はこれらのフレームワークを事前統合した分散学習ライブラリ・レシピを提供しており、これを使うと通信設定・トポロジ最適化が自動化される代わりに、当該プラットフォームに依存します。
+フレームワークの選択はベンダー中立です。ただし各クラウドのマネージド学習プラットフォーム（SageMaker AI、Gemini platform（旧Vertex AI）、Azure MLなど）はこれらのフレームワークを事前統合した分散学習ライブラリ・レシピを提供しており、これを使うと通信設定・トポロジ最適化が自動化される代わりに、当該プラットフォームに依存します。
 :::
 
 ## チェックポイント戦略
@@ -108,14 +108,14 @@ description: "データ・テンソル・パイプライン並列化（DP/TP/PP�
 
 ### 共通（ベンダー中立）
 
-- [PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html)
+- [PyTorch FSDP / FSDP2](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html)
 - [DeepSpeed](https://www.deepspeed.ai/)
-- [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM)
+- [NVIDIA Megatron-LM / Megatron Core](https://github.com/NVIDIA/Megatron-LM)
 - [NVIDIA NCCL ドキュメント](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
 
 ### ベンダー別の分散学習
 
-- [AWS — SageMaker 分散学習](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)
+- [AWS — SageMaker AI 分散学習](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)
 - [Azure — Azure ML 分散学習](https://learn.microsoft.com/azure/machine-learning/concept-distributed-training)
-- [Google Cloud — Vertex AI 分散学習](https://cloud.google.com/vertex-ai/docs/training/distributed-training)
+- [Google Cloud — Gemini platform（旧Vertex AI）分散学習](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training)
 - [OCI — Data Science 分散学習](https://docs.oracle.com/en-us/iaas/Content/data-science/using/jobs-distributed-jobs.htm)

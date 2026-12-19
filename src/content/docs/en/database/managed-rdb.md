@@ -37,14 +37,14 @@ For operations after choosing a DB — scaling patterns, query performance, cach
 
 | Vendor | Product | Type | Supported engines |
 | --- | --- | --- | --- |
-| AWS | RDS | Managed | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
+| AWS | RDS | Managed | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2 |
 | AWS | Aurora | **Native** | MySQL/PostgreSQL compatible. In-house designed distributed storage |
 | AWS | Aurora DSQL | **Native** | PostgreSQL-compatible distributed SQL. Serverless. Designed for 99.99% single-Region / 99.999% multi-Region availability. GA (May 2025). CDC support GA (Jul 2026). Audit logging GA (Nov 2026) |
 | Azure | Azure SQL Database | Managed | Based on SQL Server. Database Agents in Preview (Fabric Database Hub; manual response required) |
 | Azure | Azure Database for MySQL/PostgreSQL | Managed | Managed open-source engines. Database Agents for PostgreSQL flexible server in limited preview (VS Code; approval required) |
 | Azure | Azure HorizonDB | **Native** | PostgreSQL compatible. Disaggregated compute and distributed storage. Built-in vector indexing (pgvector, DiskANN). GA (Nov 2026) |
 | Google Cloud | Cloud SQL | Managed | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL blue-green deployments GA (Nov 2026) |
-| Google Cloud | AlloyDB | **Native** | PostgreSQL compatible. In-house design. Built-in vector search. AlloyDB Omni (K8s Operator 1.7.0 GA) for on-premises/multicloud. PostgreSQL 18 compatible. AlloyDB Express (PostgreSQL 18, scale-to-zero and monthly free tier for the first 12 months) Preview (Nov 2026) |
+| Google Cloud | AlloyDB | **Native** | PostgreSQL compatible. In-house design. Built-in vector search. AlloyDB Omni (K8s Operator 1.9.0 GA) for on-premises/multicloud. PostgreSQL 18 compatible. AlloyDB Express (PostgreSQL 18, scale-to-zero and monthly free tier for the first 12 months) Preview (Nov 2026) |
 | OCI | Autonomous Database | **Native** | Based on Oracle DB. Automatic tuning/patching/scaling |
 | OCI | MySQL HeatWave | Managed | MySQL compatible. Unified OLTP + OLAP processing |
 
@@ -74,7 +74,7 @@ A DB that distributes data worldwide across regions and allows reads/writes in e
 | **RDB** | AWS | Aurora DSQL | Supported (active-active multi-region) | Strong consistency (distributed transactions) |
 | **RDB** | Google Cloud | Spanner | Supported | Strong consistency (global transactions) |
 | **NoSQL** | Azure | Cosmos DB | Supported | 5 selectable consistency levels |
-| **NoSQL** | AWS | DynamoDB Global Tables | Supported | Eventual consistency (across regions) |
+| **NoSQL** | AWS | DynamoDB Global Tables | Supported | Eventual consistency (MREC) or strong consistency (MRSC) |
 | **RDB** | OCI | Autonomous Data Guard | — (cross-region replication) | Strong consistency (primary) |
 
 ### Why global DBs are hard
@@ -83,8 +83,8 @@ Synchronizing data across regions is constrained by physics (the speed of light)
 
 | Trade-off | Description |
 | --- | --- |
-| **Strong consistency + multi-region writes** | Supported by Spanner and Aurora DSQL. Consider cross-region write latency and cost |
-| **Eventual consistency + multi-region writes** | DynamoDB Global Tables, Cosmos DB. Requires a conflict-resolution strategy |
+| **Strong consistency + multi-region writes** | Supported by Spanner, Aurora DSQL, and DynamoDB Global Tables (MRSC). Consider cross-region write latency and cost |
+| **Eventual consistency + multi-region writes** | DynamoDB Global Tables (MREC), Cosmos DB. Requires a conflict-resolution strategy |
 | **Strong consistency + single-region writes** | Aurora Global DB. Only reads are distributed. Simplest but has write latency |
 
 :::caution
@@ -96,9 +96,9 @@ Global DBs are expensive and complex to design. For most workloads, review in th
 
 ## Key differences
 
-**AWS Aurora** — MySQL/PostgreSQL compatible. Storage is automatically replicated as 6 copies across 3 AZs. Aurora Serverless can bring cost to zero while idle. Aurora PostgreSQL offers database branching (Preview, Dec 2026; PostgreSQL 17 and higher, billed for branch serverless compute and changed data), continuous replication integration with Amazon S3 Tables (Preview, Dec 2026; PostgreSQL 16.4, 17.4, and 18.3 and higher), and data groups for multi-tenant isolation in a shared cluster (Preview, Dec 2026; limited to PostgreSQL 19 beta 4 in the Amazon RDS Database Preview environment). Aurora MySQL offers database cluster groups for managing and routing across multiple clusters (Preview, Dec 2026; limited to Aurora MySQL 8.4 in select regions).
+**AWS Aurora** — MySQL/PostgreSQL compatible. Storage is automatically replicated as 6 copies across 3 AZs. Aurora Serverless can bring compute cost to zero while idle (storage is still billed). Aurora PostgreSQL offers database branching (Preview, Dec 2026; PostgreSQL 17 and higher, billed for branch serverless compute and changed data), continuous replication integration with Amazon S3 Tables (Preview, Dec 2026; PostgreSQL 16.4, 17.4, and 18.3 and higher), and data groups for multi-tenant isolation in a shared cluster (Preview, Dec 2026; limited to PostgreSQL 19 beta 4 in the Amazon RDS Database Preview environment). Aurora MySQL offers database cluster groups for managing and routing across multiple clusters (Preview, Dec 2026; limited to Aurora MySQL 8.4 in select regions).
 
-**Azure SQL Database** — Based on SQL Server. Provides the smoothest migration path for existing SQL Server workloads. Scales up to 100TB in the Hyperscale tier and supports up to four active geo-replicas (GA, Nov 2026). The Azure SQL Managed Instance Next-gen General Purpose tier supports zone redundancy (GA, Nov 2026), subject to regional support for Azure Elastic SAN ZRS. Database Agents, which detects and investigates supported performance issues and provides guidance, is in Preview in Fabric Database Hub and requires manual response for all changes. Database Agents for Azure Database for PostgreSQL flexible server is available as a limited preview in Visual Studio Code and requires approval.
+**Azure SQL Database** — Based on SQL Server. Provides the smoothest migration path for existing SQL Server workloads. Scales up to 128TB for a single database (100TB for an elastic pool) in the Hyperscale tier and supports up to four active geo-replicas (GA, Nov 2026). The Azure SQL Managed Instance Next-gen General Purpose tier supports zone redundancy (GA, Nov 2026), subject to regional support for Azure Elastic SAN ZRS. Database Agents, which detects and investigates supported performance issues and provides guidance, is in Preview in Fabric Database Hub and requires manual response for all changes. Database Agents for Azure Database for PostgreSQL flexible server is available as a limited preview in Visual Studio Code and requires approval.
 
 **Azure HorizonDB** — PostgreSQL-compatible cloud-native DB (GA, Nov 2026). Provides a disaggregated compute-and-storage architecture with zone-resilient storage by default, along with pgvector and DiskANN vector indexing and Microsoft Foundry integration.
 
@@ -126,7 +126,7 @@ With the app and DB in the same data center, this minimizes latency, eliminates 
 | Migrating an existing SQL Server workload | Azure SQL Database |
 | PostgreSQL + integrated AI/vector search | Google Cloud AlloyDB, Azure HorizonDB |
 | Oracle DB + automatic tuning/patching | OCI Autonomous Database |
-| Zero cost while idle (dev/test) | Aurora Serverless, Azure SQL Serverless |
+| Zero compute cost while idle (dev/test) | Aurora Serverless, Azure SQL Serverless |
 | Unified OLTP + OLAP MySQL | OCI MySQL HeatWave |
 
 ## Common mistakes

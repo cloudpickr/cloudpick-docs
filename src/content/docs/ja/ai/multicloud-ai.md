@@ -32,12 +32,12 @@ AI学習および推論に不可欠なGPUインスタンスを主要CSP別に比
 
 | 項目 | H100(Hopper) | H200(Hopper) | B200(Blackwell) | GB200(Blackwell) |
 | --- | --- | --- | --- | --- |
-| **メモリ** | 80GB HBM3 | 141GB HBM3e | 192GB HBM3e | 384GB(2×192GB) |
-| **帯域幅** | 3.35 TB/s | 4.8 TB/s | 8.0 TB/s | 16 TB/s(Superchip) |
+| **メモリ** | 80GB HBM3 | 141GB HBM3e | 180GB HBM3e | 372GB(Superchip) |
+| **帯域幅** | 3.35 TB/s | 4.8 TB/s | 最大 8 TB/s | 16 TB/s(Superchip) |
 | **NVLink** | 900 GB/s | 900 GB/s | 1.8 TB/s | NVL72ドメイン |
 | **TDP** | 700W | 700W | 1000W | 1200W(Superchip) |
 | **適したワークロード** | 学習/推論汎用 | 大規模推論、長いコンテキスト | 次世代学習 | 兆単位パラメータのフロンティアモデル |
-| **メモリ(H100比)** | 1× | ~1.8× | ~2.4× | ~4.8×(2×B200合算) |
+| **メモリ(H100比)** | 1× | ~1.8× | ~2.3× | ~4.7×(Superchip) |
 
 :::note
 推論スループット(トークン/秒など)はモデル・精度・バッチ・フレームワーク・システム構成によって大きく変わります。「H100比n倍」のようなベンチマーク倍率はベンダー発表資料の特定条件に紐づいているため、導入前に[NVIDIAデータシート](https://www.nvidia.com/en-us/data-center/)と各CSPのインスタンスドキュメントを確認してください。
@@ -46,7 +46,7 @@ AI学習および推論に不可欠なGPUインスタンスを主要CSP別に比
 **選択ガイド:**
 
 - **H100/H200** — リージョン可用性が比較的広い。中規模学習、Fine-tuning、一般的な推論に適する。H200はH100と同一のアーキテクチャ系統で、メモリ・帯域幅が大きく長いコンテキストの推論に有利
-- **B200 / B300（Blackwell・Blackwell Ultra）** — 2026年にクラウドで実際に提供される主力世代。B300（Blackwell Ultra）はAWS EC2 P6-B300などでGAされリージョンが拡大中で、B200比でメモリ（288GB級）・量子化推論の効率が高い。ネイティブFP4などにより推論効率が高い傾向だが、実際のスループットはワークロードごとに測定
+- **B200 / B300（Blackwell・Blackwell Ultra）** — 2026年にクラウドで実際に提供される主力世代。B300（Blackwell Ultra）はAWS EC2 P6-B300などでGAされリージョンが拡大中で、B200比でGPUメモリと量子化推論の効率が高い。GPUあたりのメモリはベンダードキュメントにより263–288GBと表記が異なる。ネイティブFP4などにより推論効率が高い傾向だが、実際のスループットはワークロードごとに測定
 - **NVIDIA Rubin** — AWS EC2 P7-VeraRubin UltraServers（us-east-1）とP7-Rubin（us-west-2）は2026年12月1日に一般提供開始。EC2 Capacity Blocks for MLとAWS AI Factories経由で提供。他ベンダーのRubin系の提供状況は各公式文書で確認
 - **GB200 NVL72** — Grace CPU + B200 GPUをSuperchipとして結合。多数のGPUを単一のNVLinkドメインにまとめて超大型モデルの学習に使用。利用可能なリージョン・コミットメントの確保が限定的な場合がある
 
@@ -58,9 +58,9 @@ AI学習および推論に不可欠なGPUインスタンスを主要CSP別に比
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/)（GA） | 公式文書で確認 | 公式文書で確認 | 公式文書で確認 |
-| **B200 (Blackwell)** | [P6-B200](https://aws.amazon.com/ec2/instance-types/p6/) (8×B200 180GB) | [ND GB200-v6](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series) | [A4](https://cloud.google.com/blog/products/compute/introducing-a4-vms-powered-by-nvidia-b200-gpu-aka-blackwell/) (8×B200) | BM.GPU.B200.8 (8×B200) |
-| **GB200 (NVLink)** | [P6e-GB200 UltraServer](https://aws.amazon.com/ec2/instance-types/p6/) (最大72 GPU) | ND GB200-v6(NVLinkドメイン) | [A4X](https://cloud.google.com/blog/products/compute/new-a4x-vms-powered-by-nvidia-gb200-gpus) (GB200 NVL72) | — |
+| NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/)（GA） | 機密 NVL72 技術ショーケース | [A5X](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines)（SLA 非適用） | 公式文書で確認 |
+| **B200 (Blackwell)** | [P6-B200](https://aws.amazon.com/ec2/instance-types/p6/) (8×B200 180GB) | 単独のB200シリーズなし | [A4](https://cloud.google.com/blog/products/compute/introducing-a4-vms-powered-by-nvidia-b200-gpu-aka-blackwell/) (8×B200) | BM.GPU.B200.8 (8×B200) |
+| **GB200 (NVLink)** | [P6e-GB200 UltraServer](https://aws.amazon.com/ec2/instance-types/p6/) (最大72 GPU) | ND GB200-v6(NVLinkドメイン) | [A4X](https://cloud.google.com/blog/products/compute/new-a4x-vms-powered-by-nvidia-gb200-gpus) (GB200 NVL72) | BM.GPU.GB200.4 |
 | H100インスタンス | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
 | A100インスタンス | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 40GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 40GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100) |
 | RTX PRO / 推論特化 | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
@@ -86,7 +86,7 @@ RAG(Retrieval-Augmented Generation)パイプラインは、Vector DB、Embedding
 
 - **AWS** — OpenSearch Serverless + Titan Embeddings + Bedrock Knowledge Bases
 - **Azure** — AI Search + Microsoft Foundry
-- **Google Cloud** — Vertex AI Vector Search + Gemini Embedding + RAG Engine
+- **Google Cloud** — Vector search in Gemini + Gemini Embedding + RAG Engine
 - **OCI** — OCI Search/Oracle 23ai + Cohere Embed + Enterprise AI Agents
 
 :::note

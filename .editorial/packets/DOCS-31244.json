@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31244",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1: ko/ai/multicloud-ai.md GPU 스펙·인스턴스 셀·RAG 제품명을 2026-12-19 공식 문서와 대조해 틀린 수치와 낡은 이름을 고쳤다.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 유지한다. 전 줄 확인이 아니므로 12월 승격 대상이 아니다.",
+    "보류: TDP 1200W Superchip, Trainium3SR 제한 프리뷰, Trainium4 2027 하반기, Maia 고객 VM, 예약·스팟 명칭, A3 Confidential VM, OCI 23ai, 이동한 참고 링크. 공식 출처로 단정하지 못해 본문은 유지했다."
+  ],
+  "target_path": "src/content/docs/ko/ai/multicloud-ai.md",
+  "changed_paths": [
+    "src/content/docs/ko/ai/multicloud-ai.md",
+    "src/content/docs/en/ai/multicloud-ai.md",
+    "src/content/docs/ja/ai/multicloud-ai.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "grok",
+    "provider": "xai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "NVIDIA HGX 기준 B200 GPU 메모리는 GPU당 180GB HBM3e이다.",
+      "source_url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components",
+      "quote": "Memory per GPU 80GB HBM3 141GB HBM3e 180GB HBM3e",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "GB200 Grace Blackwell Superchip의 GPU 메모리는 372GB HBM3E이다.",
+      "source_url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "quote": "372 GB HBM3E | 16 TB/s",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "NVIDIA HGX 기준 B200 GPU 대역폭은 최대 8TB/s이다.",
+      "source_url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components",
+      "quote": "GPU Bandwidth 3.35TB/s 4.8TB/s Up to 8TB/s",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI B300 GPU 메모리는 GPU당 263GB로 표기된다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm",
+      "quote": "GPU: 8x NVIDIA B300 Tensor Core GPUs 263 GB",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure ND GB300-v6의 Blackwell Ultra GPU 메모리는 GPU당 288GB이다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series",
+      "quote": "Accelerators 4 GPUs Nvidia Blackwell Ultra GPU (288GB)",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud A4X Max의 B300 GPU 메모리는 GPU당 대략 279GB이다.",
+      "source_url": "https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines",
+      "quote": "which provides roughly 279 GB per GPU.",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure GPU VM 목록의 ND 제품군에는 ND GB200-v6와 ND GB300-v6가 있고 단독 B200 시리즈는 없다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview",
+      "quote": "ND GB300-v6-series ND GB200-v6-series ND_MI300X_v5-series ND-H200-v5-series ND-H100-v5-series",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure confidential computing에서 NVIDIA Vera Rubin NVL72 confidential bare metal은 기술 쇼케이스이며 일반 제공 서비스가 아니다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview-azure-products",
+      "quote": "NVIDIA Vera Rubin NVL72 confidential bare metal (tech showcase)",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud A5X 머신 시리즈에는 Compute Engine SLA가 적용되지 않는다.",
+      "source_url": "https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines",
+      "quote": "The Compute Engine Service Level Agreement (SLA) doesn't apply to the A5X machine series.",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI는 GB200 계열 bare metal shape BM.GPU.GB200.4를 제공한다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm",
+      "quote": "BM.GPU.GB200.4 (GPU: 4xB200)",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Gemini platform에서 이전 Vertex AI Vector Search의 현재 이름은 Vector search in Gemini이다.",
+      "source_url": "https://docs.cloud.google.com/gemini/platform/name-changes",
+      "quote": "Vertex AI Vector Search Vector Search on Gemini Enterprise Agent Platform Vector search in Gemini",
+      "checked_at": "2026-12-19T03:06:28Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

@@ -85,9 +85,9 @@ FDEとSI（System Integrator）はいずれも顧客現場でコードを書き�
 
 | 課題 | 説明 | 関連ドキュメント |
 | --- | --- | --- |
-| 他人のアカウントで作業する | 顧客のAWS/Azure/GCPアカウントで最小権限で作業 | [アカウントと組織構造](../../about-cloud/accounts-and-organizations/) |
+| 他人のアカウントで作業する | 顧客のAWS/Azure/Google Cloud/OCIアカウントで最小権限で作業 | [アカウントと組織構造](../../about-cloud/accounts-and-organizations/) |
 | 交渉されたIAM | 顧客セキュリティチームと調整した制限付きアクセス権限 | [IAM概要](../../about-cloud/iam-overview/) |
-| 網分離環境 | エアギャップ、プロキシ専用、制限されたインターネットアクセス | [網分離とネットワーク隔離](../../security/network-isolation/) |
+| エアギャップ環境 | エアギャップ、プロキシ専用、制限されたインターネットアクセス | [網分離とネットワーク隔離](../../security/network-isolation/) |
 | リモートアクセス制約 | 顧客ごとのVPN、踏み台ホスト、ゼロトラストアクセス | [リモートアクセス管理](../../devops/remote-access/) |
 | コンプライアンス | 顧客の業界別規制（金融：PCI-DSS、医療：HIPAA、公共：FedRAMP） | [コンプライアンス](../../governance/compliance/) |
 
@@ -102,7 +102,7 @@ FDEは顧客環境に応じて、どのクラウドでも扱えなければな�
 
 ### セキュリティとガバナンス
 
-顧客のセキュリティチームは、FDEにとって最も対応が難しいステークホルダーです。
+顧客のセキュリティチームは、FDEが調整すべき主要なステークホルダーです。
 
 - [IAM実践](../../security/iam/) — クロスアカウント、一時的な認証情報
 - [シークレット管理](../../security/secrets/) — 顧客環境でのシークレットアクセス
@@ -149,7 +149,7 @@ FDEがプロダクションコードを所有するなら、運用について�
 | バックエンド | FastAPI, NestJS, Spring Boot |
 | フロントエンド | React, Next.js（運用ダッシュボード、顧客ポータル） |
 | データ | PostgreSQL, Spark, dbt, Airflow, Kafka |
-| クラウド | AWS, Azure, GCP（EC2, K8s, Lambda, S3など） |
+| クラウド | AWS, Azure, Google Cloud, OCI |
 | コンテナ | Docker, Kubernetes, Helm |
 | IaC | Terraform, Pulumi, CloudFormation |
 | CI/CD | GitHub Actions, GitLab CI, Argo CD |
@@ -181,8 +181,10 @@ AWSは2026年6月30日、AWS FDEがエージェントのデプロイ技術とAI-
 
 ## 参考資料
 
-- [Palantir Forward Deployed Engineeringモデル](https://fde.academy/blog/how-palantir-invented-the-forward-deployed-engineer-model)
-- [Pragmatic Engineer: Forward Deployed Engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
-- [FDE vs Solutions Architect (2026)](https://fde.academy/blog/forward-deployed-engineer-vs-solutions-architect)
-- [Forbes: AI Giants Bet Billions On FDE (2026)](https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/)
+- [Palantir採用: Deltaの役割](https://www.palantir.com/careers/)
+- [Palantir: Software EngineerとForward Deployed Software Engineer](https://www.palantir.com/careers/students-and-early-talent/)
+- [OpenAI Deployment Company発表](https://openai.com/index/openai-launches-the-deployment-company/)
+- [AnthropicエンタープライズAIサービス会社の発表](https://www.anthropic.com/news/enterprise-ai-services-company)
+- [Ode with Anthropic公式発表](https://www.ode.com/press/anthropic-blackstone-and-hellman-friedman-introduce-ode-with-anthropic-an-enterprise-ai-services-firm)
 - [AWS Forward Deployed Engineering発表](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [AWS AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)

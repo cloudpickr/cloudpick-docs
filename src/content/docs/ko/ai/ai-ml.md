@@ -170,15 +170,15 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 
 ## 멀티클라우드 모델 접근의 변화 (2025-2026)
 
-2025–2026년 사이, 모델 제공사와 클라우드 벤더 간 관계가 변화하고 있습니다. 가장 큰 변화는 OpenAI-Microsoft 독점의 종료이며, 그 외 제공사들도 채널을 확대하고 있습니다.
+2025–2026년에는 모델 제공사가 클라우드 배포 채널을 확대했습니다. OpenAI와 Microsoft도 계약을 개정해 OpenAI가 여러 클라우드를 통해 제품을 제공할 수 있게 했습니다.
 
 | 시기 | 이벤트 | 영향 |
 | --- | --- | --- |
-| 2026.04 | **OpenAI-Microsoft 독점 종료** | OpenAI 모델을 Azure 외 플랫폼에서도 제공 가능 |
-| 2026.04 | **OpenAI 모델 → Bedrock 제공 시작** | 독점 종료 직후 GPT-5.x가 Bedrock에 등장 |
-| 2025-2026 | **SpaceXAI(구 xAI) Grok 멀티클라우드 확산** | Azure AI Foundry(2025.09), Vertex AI, OCI, Bedrock(Grok 4.7, GovCloud 2026.10 포함) |
+| 2026.04 | **OpenAI–Microsoft 계약 개정** | Microsoft의 라이선스가 비독점으로 전환됐으며, Azure 우선 출시 원칙은 유지 |
+| 2026.04–06 | **OpenAI 모델의 Bedrock 제공** | 4월 제한 프리뷰를 시작했으며, 6월 GPT-5.5와 GPT-5.4를 정식 제공 |
+| 2025–2026 | **Grok 멀티클라우드 제공** | Azure AI Foundry에서 Grok 4(2025.09), Google Cloud·OCI·Bedrock에서 Grok 4.7 제공(Bedrock의 AWS GovCloud(US)는 2026.10 추가) |
 | 2025-2026 | **Anthropic Claude 채널 강화** | Bedrock/Vertex에 더해 Microsoft Foundry에서도 제공 |
-| 2026.09 | **플래그십 세대 교체 물결** | OpenAI GPT-6 계열(Astra/Sol/Luna), Anthropic Opus 5.5가 API·Bedrock·Vertex·Foundry로 확산 |
+| 2026.09 | **GPT-6 계열과 Claude Opus 5.5 출시** | GPT-6 Astra·Sol·Luna는 OpenAI API, Claude Opus 5.5는 Claude API·Bedrock·Google Cloud·Foundry에서 제공 |
 | 2026.11 | **Gemini 4·Claude Fable 5.2 출시** | Gemini 4(Hydrogen·Carbon·Neon)가 Gemini Enterprise Agent Platform에서 GA, Fable 5.2가 API·Bedrock·Vertex·Foundry에서 제공 |
 | 2026.12 | **Amazon Ergo-1.0 Bedrock GA** | AWS 자체 오픈웨이트 모델을 Bedrock에서 제공하며 가중치는 Hugging Face에서도 받을 수 있음 |
 
@@ -194,11 +194,11 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 
 | 전략 | 설명 | 벤더 지원 |
 | --- | --- | --- |
-| **Flex/배치 추론** | 지연 시간에 민감하지 않은 워크로드를 저우선순위로 처리하여 비용 절감 | Bedrock Flex Inference, Azure Batch API, Vertex Batch Predictions |
-| **모델 라우팅** | 간단한 질의는 경량 모델(Flash/Haiku/mini), 복잡한 질의만 고성능 모델로 분기 | Bedrock IntelligentPromptRouter, Bedrock smart routing(gated Preview), 자체 구축 |
-| **프롬프트 캐싱** | 동일한 시스템 프롬프트/컨텍스트를 캐싱하여 반복 토큰 비용 절감 | Anthropic Prompt Caching, OpenAI Cached Tokens, Gemini Context Caching |
+| **Flex/배치 추론** | 응답 지연을 허용하는 작업에 Flex 요금 계층 또는 비동기 배치로 비용 절감 | Amazon Bedrock Flex, Azure OpenAI Batch API, Gemini 배치 추론 |
+| **모델 라우팅** | 요청의 복잡도에 따라 경량 모델과 고성능 모델로 분기 | Bedrock intelligent prompt routing, Bedrock smart routing(선정 고객 대상 프리뷰), 자체 구축 |
+| **프롬프트 캐싱** | 반복되는 프롬프트 접두부나 컨텍스트를 재사용해 캐시 적중 시 입력 비용 절감 | Anthropic Prompt Caching, OpenAI Prompt Caching, Gemini Context Caching |
 | **장기 컨텍스트 vs RAG** | 모델 컨텍스트 윈도우 확장(1M+ 토큰)으로 RAG 없이도 충분한 경우 발생 | Gemini 4 계열, Claude Opus 계열 |
-| **GPU 가격 경쟁** | 하이퍼스케일러 간 GPU 인스턴스 가격 인하 추세 | AWS, Azure, GCP 경쟁적 인하 |
+| **GPU 인스턴스 비용 비교** | 필요한 GPU와 처리량을 기준으로 인스턴스 비용 비교 | 각 벤더의 공식 가격 페이지 확인 |
 
 :::note
 추론 비용은 모델별, 벤더별로 수시로 변경됩니다. 정확한 현재 가격은 각 벤더의 공식 가격 페이지를 확인하세요. 비용 추적과 예산 관리는 [LLMOps](../../ai/llmops/)에서 상세히 다룹니다.
@@ -226,16 +226,16 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 
 ### Azure
 
-- [Microsoft Foundry(구 Azure OpenAI) Service 문서](https://learn.microsoft.com/ko-kr/azure/ai-services/openai/)
+- [Microsoft Foundry 문서](https://learn.microsoft.com/ko-kr/azure/foundry/)
 - [Azure Machine Learning 문서](https://learn.microsoft.com/ko-kr/azure/machine-learning/)
 
 ### Google Cloud
 
-- [Vertex AI 문서](https://cloud.google.com/vertex-ai/docs)
-- [Gemini API 문서](https://cloud.google.com/vertex-ai/generative-ai/docs)
+- [Google Cloud Gemini 플랫폼 문서](https://docs.cloud.google.com/gemini/platform)
+- [Gemini API 문서](https://aistudio.google.com/docs)
 
 ### OCI
 
 - [OCI AI Services 문서](https://www.oracle.com/artificial-intelligence/ai-services/)
-- [OCI Data Science 문서](https://docs.oracle.com/en-us/iaas/data-science/using/data-science.htm)
+- [OCI Data Science 문서](https://docs.oracle.com/en-us/iaas/Content/data-science/using/home.htm)
 - [OCI Enterprise AI(구 OCI Generative AI) 문서](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)

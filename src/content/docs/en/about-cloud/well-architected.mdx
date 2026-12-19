@@ -21,14 +21,14 @@ Every vendor offers a Well-Architected Framework, but the composition and emphas
 
 | Pillar area | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Operational excellence** | Operational Excellence | Operational Excellence | Operational Excellence | — |
-| **Security** | Security | Security | Security, Privacy, Compliance | Security |
-| **Reliability** | Reliability | Reliability | Reliability | Reliability |
-| **Performance efficiency** | Performance Efficiency | Performance Efficiency | Performance Optimization | Performance |
-| **Cost optimization** | Cost Optimization | Cost Optimization | Cost Optimization | Cost Optimization |
-| **Sustainability** | Sustainability | — | — | — |
-| **Framework name** | Well-Architected | Well-Architected | Architecture Framework | Best Practices Framework |
-| **Number of Pillars** | **6** | **5** | **5** | **4** |
+| **Operational excellence** | Operational Excellence | Operational Excellence | Operational Excellence | Operational Efficiency |
+| **Security** | Security | Security | Security, Privacy, and Compliance | Security and Compliance |
+| **Reliability** | Reliability | Reliability | Reliability | Reliability and Resilience |
+| **Performance efficiency** | Performance Efficiency | Performance Efficiency | Performance Optimization | Performance and Cost Optimization (combined) |
+| **Cost optimization** | Cost Optimization | Cost Optimization | Cost Optimization | Performance and Cost Optimization (combined) |
+| **Sustainability** | Sustainability | — | Sustainability | — |
+| **Framework name** | Well-Architected | Well-Architected | Well-Architected Framework | Well-Architected Framework |
+| **Number of Pillars** | **6** | **5** | **6** | **5** (includes Distributed Cloud) |
 
 <Tabs>
 <TabItem label="AWS — 6 Pillars">
@@ -41,7 +41,7 @@ AWS was the first to publish a Well-Architected Framework, in 2012, and it now c
 5. **Cost Optimization** — Eliminate unnecessary cost
 6. **Sustainability** — Minimize environmental impact
 
-AWS's unique feature is the **Sustainability Pillar**. Added in 2021, it covers principles for choosing energy-efficient resources and optimizing usage.
+AWS added the **Sustainability Pillar** in 2021, covering principles for choosing energy-efficient resources and optimizing usage.
 
 **Framework name:** Well-Architected Framework
 </TabItem>
@@ -55,36 +55,38 @@ Azure's Well-Architected Framework consists of 5 Pillars.
 4. **Operational Excellence** — Operational processes, monitoring, deployment
 5. **Performance Efficiency** — Scalability, performance optimization
 
-It reflects Microsoft's enterprise experience, including guidance that considers hybrid environments and integration with Microsoft 365 and Active Directory.
+It reflects Microsoft's enterprise experience, including guidance that considers hybrid environments and integration with Microsoft 365 and Microsoft Entra ID.
 
 **Framework name:** Well-Architected Framework
 </TabItem>
 
-<TabItem label="Google Cloud — 5 Pillars">
-Google Cloud offers its framework under the name **Architecture Framework**, and a distinctive feature is that it addresses **system design principles** separately, in addition to the 5 Pillars.
+<TabItem label="Google Cloud — 6 Pillars">
+Google Cloud structures its **Well-Architected Framework** (formerly Architecture Framework) into 6 Pillars alongside cross-pillar perspectives (such as AI and ML, and financial services).
 
 1. **Operational Excellence** — Efficient operations, automation, monitoring
 2. **Security, Privacy, and Compliance** — Combines security and regulatory compliance into a single Pillar
 3. **Reliability** — Availability, resilience, disaster recovery
 4. **Cost Optimization** — Cost management, resource optimization
 5. **Performance Optimization** — Scalability, latency optimization
+6. **Sustainability** — Designing and operating energy-efficient, environmentally sustainable workloads
 
-A distinctive feature is combining security and compliance into a single Pillar, aligned with Google Cloud's Shared Fate model.
+Combining security and compliance into a single Pillar aligns with Google Cloud's Shared Fate model.
 
-**Framework name:** Architecture Framework
+**Framework name:** Well-Architected Framework
 </TabItem>
 
-<TabItem label="OCI — 4 Pillars">
-OCI provides its architecture guidance under the name **Best Practices Framework**.
+<TabItem label="OCI — 5 Pillars">
+OCI organizes its **Well-Architected Framework** into 5 Pillars of architectural best practices.
 
-1. **Security** — Automated security using Cloud Guard and Security Zones
-2. **Reliability** — Availability design based on Fault Domains and ADs
-3. **Performance** — High-performance computing with bare metal, RDMA networking, etc.
-4. **Cost Optimization** — Leveraging Universal Credits and free egress policies
+1. **Security and Compliance** — IAM, data protection, Cloud Guard, and Security Zones
+2. **Reliability and Resilience** — Availability and disaster recovery design based on Fault Domains and ADs
+3. **Performance and Cost Optimization** — Compute, storage, and network optimization alongside cost management (including 10 TB/month free outbound data transfer)
+4. **Operational Efficiency** — IaC deployment, workload monitoring, and OS management
+5. **Distributed Cloud** — Deployment design spanning public cloud, dedicated regions, hybrid (Oracle Cloud@Customer), edge, and multicloud
 
-A distinctive feature is the ability to enforce security policy through **Security Zones**. In a compartment where a Security Zone is applied, creation of resources that violate security best practices is automatically blocked.
+Enforcing security policies through **Security Zones** and addressing distributed cloud as a dedicated Pillar are distinctive features.
 
-**Framework name:** Best Practices Framework
+**Framework name:** Well-Architected Framework for OCI
 </TabItem>
 </Tabs>
 

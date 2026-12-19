@@ -21,14 +21,14 @@ Well-Architected Framework은 이러한 문제를 사전에 방지하기 위한 
 
 | 원칙 영역 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **운영 우수성** | Operational Excellence | Operational Excellence | Operational Excellence | — |
-| **보안** | Security | Security | Security, Privacy, Compliance | Security |
-| **안정성** | Reliability | Reliability | Reliability | Reliability |
-| **성능 효율성** | Performance Efficiency | Performance Efficiency | Performance Optimization | Performance |
-| **비용 최적화** | Cost Optimization | Cost Optimization | Cost Optimization | Cost Optimization |
-| **지속 가능성** | Sustainability | — | — | — |
-| **프레임워크 이름** | Well-Architected | Well-Architected | Architecture Framework | Best Practices Framework |
-| **Pillar 수** | **6개** | **5개** | **5개** | **4개** |
+| **운영 우수성** | Operational Excellence | Operational Excellence | Operational Excellence | Operational Efficiency |
+| **보안** | Security | Security | Security, Privacy, and Compliance | Security and Compliance |
+| **안정성** | Reliability | Reliability | Reliability | Reliability and Resilience |
+| **성능 효율성** | Performance Efficiency | Performance Efficiency | Performance Optimization | Performance and Cost Optimization (통합) |
+| **비용 최적화** | Cost Optimization | Cost Optimization | Cost Optimization | Performance and Cost Optimization (통합) |
+| **지속 가능성** | Sustainability | — | Sustainability | — |
+| **프레임워크 이름** | Well-Architected | Well-Architected | Well-Architected Framework | Well-Architected Framework |
+| **Pillar 수** | **6개** | **5개** | **6개** | **5개** (Distributed Cloud 포함) |
 
 <Tabs>
 <TabItem label="AWS — 6개 Pillar">
@@ -41,7 +41,7 @@ AWS는 2012년에 가장 먼저 Well-Architected Framework을 발표했으며, �
 5. **비용 최적화 (Cost Optimization)** — 불필요한 비용 제거
 6. **지속 가능성 (Sustainability)** — 환경에 미치는 영향 최소화
 
-AWS만의 특징은 **지속 가능성 Pillar**입니다. 2021년에 추가되었으며, 에너지 효율적인 리소스 선택과 사용량 최적화 원칙을 다룹니다.
+2021년에 **지속 가능성(Sustainability) Pillar** 를 추가해 에너지 효율적인 리소스 선택과 사용량 최적화 원칙을 다룹니다.
 
 **프레임워크 이름:** Well-Architected Framework
 </TabItem>
@@ -55,36 +55,38 @@ Azure의 Well-Architected Framework은 5개의 Pillar로 구성됩니다.
 4. **운영 우수성 (Operational Excellence)** — 운영 프로세스, 모니터링, 배포
 5. **성능 효율성 (Performance Efficiency)** — 확장성, 성능 최적화
 
-Microsoft의 엔터프라이즈 경험이 반영되어 하이브리드 환경과 Microsoft 365, Active Directory와의 통합을 고려한 가이드가 포함되어 있습니다.
+Microsoft의 엔터프라이즈 경험이 반영되어 하이브리드 환경과 Microsoft 365, Microsoft Entra ID와의 통합을 고려한 가이드가 포함되어 있습니다.
 
 **프레임워크 이름:** Well-Architected Framework
 </TabItem>
 
-<TabItem label="Google Cloud — 5개 Pillar">
-Google Cloud는 **Architecture Framework**라는 이름으로 제공하며, 5개 Pillar 외에 **시스템 설계 원칙**을 별도로 다루는 것이 특징입니다.
+<TabItem label="Google Cloud — 6개 Pillar">
+Google Cloud는 **Well-Architected Framework**(구 Architecture Framework)를 6개 Pillar와 교차 관점(Cross-pillar perspectives: AI/ML, 금융 서비스 등)으로 구성합니다.
 
 1. **운영 우수성 (Operational Excellence)** — 효율적인 운영, 자동화, 모니터링
 2. **보안, 개인정보, 규정 준수** — 보안과 규제 준수를 하나의 Pillar로 통합
 3. **안정성 (Reliability)** — 가용성, 복원력, 재해복구
 4. **비용 최적화 (Cost Optimization)** — 비용 관리, 리소스 최적화
 5. **성능 최적화 (Performance Optimization)** — 확장성, 지연 시간 최적화
+6. **지속 가능성 (Sustainability)** — 에너지 효율적이고 친환경적인 워크로드 설계·운영
 
-보안과 규정 준수를 하나의 Pillar로 통합한 것이 특징입니다. Google Cloud의 Shared Fate 모델과 같은 방향입니다.
+보안과 규정 준수를 하나의 Pillar로 통합한 것이 특징이며, Google Cloud의 Shared Fate 모델과 같은 방향입니다.
 
-**프레임워크 이름:** Architecture Framework
+**프레임워크 이름:** Well-Architected Framework
 </TabItem>
 
-<TabItem label="OCI — 4개 Pillar">
-OCI는 **Best Practices Framework**라는 이름으로 아키텍처 가이드를 제공합니다.
+<TabItem label="OCI — 5개 Pillar">
+OCI는 **Well-Architected Framework**를 5개 Pillar로 구성해 아키텍처 모범 사례를 제공합니다.
 
-1. **보안 (Security)** — Cloud Guard, Security Zones를 활용한 자동화된 보안
-2. **안정성 (Reliability)** — Fault Domain, AD 기반 가용성 설계
-3. **성능 (Performance)** — 베어메탈, RDMA 네트워크 등 고성능 컴퓨팅
-4. **비용 최적화 (Cost Optimization)** — Universal Credits, 이그레스 무료 정책 활용
+1. **보안 및 규정 준수 (Security and Compliance)** — IAM, 데이터 보호, Cloud Guard, Security Zones 기반 보안
+2. **안정성 및 복원력 (Reliability and Resilience)** — Fault Domain, AD 기반 가용성 및 재해복구 설계
+3. **성능 및 비용 최적화 (Performance and Cost Optimization)** — 컴퓨트·스토리지·네트워크 최적화와 비용 관리(월 10 TB 무료 아웃바운드 데이터 전송 등)
+4. **운영 효율성 (Operational Efficiency)** — IaC 기반 배포, 워크로드 모니터링, OS 관리
+5. **분산 클라우드 (Distributed Cloud)** — 퍼블릭·전용 리전·하이브리드(Oracle Cloud@Customer)·엣지·멀티클라우드 배포 설계
 
-**Security Zones**로 보안 정책을 강제할 수 있는 것이 특징입니다. Security Zone이 적용된 Compartment에서는 보안 모범 사례 위반 리소스 생성이 자동으로 차단됩니다.
+**Security Zones**로 보안 정책을 강제하고, 분산 클라우드를 별도 Pillar로 다루는 것이 특징입니다.
 
-**프레임워크 이름:** Best Practices Framework
+**프레임워크 이름:** Well-Architected Framework for OCI
 </TabItem>
 </Tabs>
 

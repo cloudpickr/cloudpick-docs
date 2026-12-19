@@ -26,22 +26,22 @@ For database type selection, see [Managed RDB](../../database/managed-rdb/) and 
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | DMS (Database Migration Service) | Homogeneous/heterogeneous migration. Continuous replication via CDC (Change Data Capture) |
-| AWS | SCT (Schema Conversion Tool) | Automatic schema conversion for heterogeneous migration |
-| Azure | Azure Database Migration Service | Online/offline migration. Optimized for moving to Azure SQL |
-| Azure | Azure Migrate | Assessment/execution for full workload migration, including DBs |
-| Google Cloud | Database Migration Service | MySQL, PostgreSQL, SQL Server → Cloud SQL/AlloyDB |
+| AWS | DMS Schema Conversion / SCT | Automatic schema conversion for heterogeneous migration (managed and desktop) |
+| Azure | Azure Database Migration Service | Online/offline migration. Supports SQL Server modernization to Azure SQL |
+| Azure | Azure Catalyst (formerly Azure Migrate) | Assessment/execution for full workload migration, including DBs |
+| Google Cloud | Database Migration Service | MySQL, PostgreSQL, SQL Server, Oracle → Cloud SQL/AlloyDB (including heterogeneous conversion) |
 | Google Cloud | Datastream | CDC-based real-time replication. Can stream to BigQuery |
-| OCI | OCI Database Migration | Oracle/MySQL → OCI DB. Supports online migration (zero downtime) |
+| OCI | OCI Database Migration | Homogeneous Oracle/MySQL → OCI DB. GoldenGate-based online migration (ZDM engine for Oracle) |
 
 ## Key differences
 
-**AWS DMS** — Supports the widest range of source/target engine combinations. You can migrate from diverse sources like Oracle, SQL Server, MongoDB, and S3 to an AWS DB. Combined with SCT, it automates schema conversion for heterogeneous migration.
+**AWS DMS** — Supports a wide range of source/target engine combinations. You can migrate from diverse sources like Oracle, SQL Server, MongoDB, and S3 to an AWS DB. Combined with DMS Schema Conversion or SCT, it automates schema conversion for heterogeneous migration.
 
-**Azure** — Specialized for migration to Azure SQL, making SQL Server workload transitions the smoothest. Azure Migrate lets you perform a pre-migration assessment (compatibility, cost estimate).
+**Azure** — Azure Database Migration Service focuses on modernizing SQL Server workloads to Azure SQL. Azure Catalyst (formerly Azure Migrate) lets you perform a pre-migration assessment (compatibility, cost estimate).
 
 **Google Cloud Datastream** — Provides CDC-based real-time replication, and can stream directly into BigQuery to build an analytics pipeline.
 
-**OCI Database Migration** — Can perform online migration (zero downtime) of Oracle/MySQL DBs into OCI, and supports GoldenGate-based real-time replication.
+**OCI Database Migration** — Performs minimal-downtime online migration of Oracle/MySQL DBs into OCI, supporting GoldenGate-based real-time replication (powered by the Zero Downtime Migration engine for Oracle).
 
 ## Migration strategies
 
@@ -142,13 +142,13 @@ Key techniques for reducing downtime in large-scale DB migrations.
 
 ### AWS
 
-- [AWS Database Migration Service (DMS) documentation](https://docs.aws.amazon.com/ko_kr/dms/)
-- [AWS Schema Conversion Tool (SCT) documentation](https://docs.aws.amazon.com/ko_kr/SchemaConversionTool/)
+- [AWS Database Migration Service (DMS) documentation](https://docs.aws.amazon.com/dms/)
+- [AWS Schema Conversion Tool (SCT) documentation](https://docs.aws.amazon.com/SchemaConversionTool/)
 
 ### Azure
 
-- [Azure Database Migration Service documentation](https://learn.microsoft.com/ko-kr/azure/dms/)
-- [Azure Migrate documentation](https://learn.microsoft.com/ko-kr/azure/migrate/)
+- [Azure Database Migration Service documentation](https://learn.microsoft.com/azure/dms/)
+- [Azure Catalyst (formerly Azure Migrate) documentation](https://learn.microsoft.com/azure/migrate/)
 
 ### Google Cloud
 

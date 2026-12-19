@@ -35,14 +35,14 @@ description: "対象インスタンスにパブリックIPを割り当てずに�
 | **対象のインバウンドポート** | Session Manager用は不要(サービスエンドポイントへアウトバウンドHTTPS) | Bastionから対象のSSH/RDPポートを許可 | IAPから対象のTCPポートを許可 | Bastionのプライベートエンドポイントから対象ポートを許可 |
 | **認証・権限** | IAMポリシー | Azure RBAC + VMのログイン認証情報 | IAMでトンネルへのアクセスを制御 + VMのログイン認証情報 | IAMでセッションを制御 + セッションのSSHキー |
 | **セッションログ** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
-| **ファイル転送** | 対応(S3経由またはポートフォワーディング) | ネイティブファイルアップロード | SCP over IAPトンネル | SSHトンネル経由 |
-| **コスト** | 無料(SSM Agentが標準搭載) | SKU別の時間課金 | 無料(IAP自体) | 無料(セッション単位) |
+| **ファイル転送** | SSHセッション経由のSCP | StandardまたはPremiumでネイティブクライアントを使用 | IAPトンネル経由のSCP | SSHトンネル経由 |
+| **コスト** | EC2セッションに追加サービス料金なし | Developerは無料、専用SKUは時間とデータ転送で課金 | Google Cloudリソース向けの基本機能は無料 | Bastion自体は無料 |
 
 ## 主な違い
 
-**AWS Systems Manager Session Manager** — EC2に標準インストールされたSSM Agentを通じて動作します。別途インフラをデプロイすることなくIAM権限のみで即座に利用でき、追加コストもありません。ポートフォワーディングでRDSなど他のリソースへのトンネリングも可能です。
+**AWS Systems Manager Session Manager** — マネージドノードにSSM Agent、必要なIAM権限、サービスエンドポイントへの接続を設定します。ポートフォワーディングで、RDSなどマネージドノードから到達できるリソースにもアクセスできます。従来のSession Managerコンソールページは2026年12月31日に廃止予定です。セッションの開始、履歴の表示、設定の管理はSystems Managerの統合コンソールで行えます。
 
-**Azure Bastion** — VNetにデプロイするPaaSサービスで、ブラウザ(Azure Portal)から直接SSH/RDPセッションを開けます。別途クライアントのインストールは不要ですが、Bastionホスト自体に時間課金が発生します。
+**Azure Bastion** — Azure PortalからブラウザーでSSH/RDPセッションを開けます。Premium SKUではBastion自体にもパブリックIPを割り当てないプライベート専用デプロイに対応します。
 
 **Google Cloud Identity-Aware Proxy (IAP)** — TCPフォワーディングで、SSH/RDPなど対象VMで許可されたTCPポートに接続します。Webアプリケーションへのアクセス制御にもIAPを使用できます。
 
@@ -94,10 +94,10 @@ description: "対象インスタンスにパブリックIPを割り当てずに�
 
 **JITアクセス実装例:**
 
-- **AWS** — IAM Identity Center + Permission Set(時間制限)またはSSM Session Manager + 承認ワークフロー
-- **Azure** — Privileged Identity Management (PIM) — ロール有効化時に承認 + TTL
+- **AWS** — Systems Manager Just-in-time node accessでノードへのアクセス申請と承認ポリシーを構成
+- **Azure** — Privileged Identity Management (PIM)でロールの有効化期間を制限し、必要に応じて承認を要求
 - **Google Cloud** — PAM (Privileged Access Manager) — Just-In-Timeのアクセスリクエスト/承認
-- **OCI** — OCI BastionセッションのTTL(最大3時間) + IAM動的グループ
+- **OCI** — IAMポリシーでBastionセッションを作成できるユーザーを制限し、セッションTTL(最大3時間)を指定
 
 ### アクセス方式の選定基準
 
@@ -105,7 +105,7 @@ description: "対象インスタンスにパブリックIPを割り当てずに�
 | --- | --- |
 | 日常的な運用(ログ確認、設定変更) | マネージドサービスを使用 |
 | 緊急障害対応 | マネージドサービス + 事前権限設定(break-glass) |
-| 大量サーバーへのコマンド実行 | AWS Run Command / Azure Run Command / Google Cloud OS Config |
+| 大量サーバーへのコマンド実行 | AWS Run Command / Azure Run Command |
 | 開発/テスト環境への一時アクセス | IAPトンネルまたはSession Managerポートフォワーディング |
 | 規定上SSHキーの使用が必須 | OCI Bastion(SSHキーベースのセッション) |
 
@@ -158,7 +158,7 @@ CloudTrailはセッションアクセスの「管理行為」を自動的に記�
 
 ## よくある間違い
 
-- **SSHの22番ポートを0.0.0.0/0に開放** — ボットによる総当たり攻撃に即座に晒されます。マネージドアクセスサービスを使用すればインバウンドポートの開放は不要です。
+- **SSHの22番ポートを0.0.0.0/0に開放** — 管理ポートをインターネットに公開しないでください。プロキシ方式では、ベンダーが指定する接続元に対象ポートへのアクセスを制限します。
 - **共用SSHキーを複数のチームメンバーで共有** — 誰が接続したかの識別が不可能になります。IAMベースの認証で個人ごとのアクセスを追跡しましょう。
 - **セッションロギングを有効化していない** — インシデント発生時に「誰が何をしたか」の証拠がありません。AWS Session Managerは既定で無効のため明示的に有効化する必要があります。
 
@@ -173,7 +173,7 @@ CloudTrailはセッションアクセスの「管理行為」を自動的に記�
 ### AWS
 
 - [AWS Systems Manager Session Managerドキュメント](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
-- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/execute-remote-commands.html)
+- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html)
 
 ### Azure
 
@@ -187,4 +187,4 @@ CloudTrailはセッションアクセスの「管理行為」を自動的に記�
 ### OCI
 
 - [OCI Bastionドキュメント](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm)
-- [OCI IAM動的グループとポリシー](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingdynamicgroups.htm)
+- [OCI BastionのIAMポリシー](https://docs.oracle.com/en-us/iaas/Content/Bastion/Reference/bastionpolicyreference.htm)

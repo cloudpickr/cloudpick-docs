@@ -35,14 +35,14 @@ Cloud vendors provide **agent-based or proxy-based** managed access services, en
 | **Target inbound ports** | None for Session Manager (outbound HTTPS to service endpoints) | Allow Bastion to reach the SSH/RDP port | Allow IAP to reach the target TCP port | Allow the Bastion private endpoint to reach the target port |
 | **Authentication and authorization** | IAM policies | Azure RBAC + VM sign-in credentials | IAM for tunnel access + VM sign-in credentials | IAM for session access + session SSH key |
 | **Session logs** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
-| **File transfer** | Supported (via S3 or port forwarding) | Native file upload | SCP over an IAP tunnel | Via SSH tunnel |
-| **Cost** | Free (SSM Agent included by default) | Billed hourly by SKU | Free (IAP itself) | Free (per session) |
+| **File transfer** | SCP over SSH sessions | Native client with Standard or Premium | SCP over an IAP tunnel | Via an SSH tunnel |
+| **Cost** | No additional service charge for EC2 sessions | Developer is free, dedicated SKUs incur hourly and data transfer charges | Basic IAP for Google Cloud resources has no additional charge | No charge for Bastion itself |
 
 ## Key Differences
 
-**AWS Systems Manager Session Manager** — Works through the SSM Agent that's preinstalled on EC2. It's usable immediately with just IAM permissions, no separate infrastructure deployment, and no extra cost. Port forwarding lets you tunnel to other resources like RDS as well.
+**AWS Systems Manager Session Manager** — Configure SSM Agent, the required IAM permissions, and service endpoint connectivity for managed nodes. Port forwarding can reach other resources accessible from the managed node, such as RDS. The legacy Session Manager console page is scheduled for deprecation on December 31, 2026. You can start sessions, view history, and manage preferences in the unified Systems Manager console.
 
-**Azure Bastion** — A PaaS service deployed into a VNet that lets you open SSH/RDP sessions directly from a browser (Azure Portal). No separate client installation is needed, but the Bastion host itself is billed hourly.
+**Azure Bastion** — Open SSH or RDP sessions in a browser through the Azure portal. The Premium SKU supports private-only deployment, which requires no public IP on the bastion itself.
 
 **Google Cloud Identity-Aware Proxy (IAP)** — TCP forwarding connects to allowed TCP ports on target VMs, including SSH and RDP. IAP can also control access to web applications.
 
@@ -94,10 +94,10 @@ Since shell access can't be eliminated entirely, design a policy for **who can a
 
 **Examples of JIT access implementation:**
 
-- **AWS** — IAM Identity Center + Permission Set (time-limited), or SSM Session Manager + Approval Workflow
-- **Azure** — Privileged Identity Management (PIM) — approval + TTL when activating a role
+- **AWS** — Configure node access requests and approval policies with Systems Manager Just-in-time node access
+- **Azure** — Limit role activation duration in Privileged Identity Management (PIM) and require approval when needed
 - **Google Cloud** — PAM (Privileged Access Manager) — Just-In-Time access request/approval
-- **OCI** — OCI Bastion session TTL (up to 3 hours) + IAM dynamic groups
+- **OCI** — Use IAM policies to restrict who can create Bastion sessions and set the session TTL (up to three hours)
 
 ### Access Method Selection Criteria
 
@@ -105,7 +105,7 @@ Since shell access can't be eliminated entirely, design a policy for **who can a
 | --- | --- |
 | Routine operations (log checks, config changes) | Use a managed service |
 | Emergency incident response | Managed service + pre-configured permissions (break-glass) |
-| Bulk command execution across servers | AWS Run Command / Azure Run Command / Google Cloud OS Config |
+| Bulk command execution across servers | AWS Run Command / Azure Run Command |
 | Temporary access to dev/test environments | IAP tunnel or Session Manager port forwarding |
 | SSH keys required by regulation | OCI Bastion (SSH key-based session) |
 
@@ -158,7 +158,7 @@ CloudTrail automatically records the "management actions" of session access:
 
 ## Common Mistakes
 
-- **Opening SSH port 22 to 0.0.0.0/0** — This immediately exposes the instance to bot brute-force attacks. Using a managed access service removes the need to open an inbound port.
+- **Opening SSH port 22 to 0.0.0.0/0** — Keep management ports off the public internet. For proxy-based access, restrict the target port to the connection sources documented by the vendor.
 - **Sharing a common SSH key across multiple team members** — You can't identify who connected. Use IAM-based authentication to track access per individual.
 - **Not enabling session logging** — There's no evidence of "who did what" when an incident occurs. AWS Session Manager is disabled by default, so it must be explicitly turned on.
 
@@ -173,7 +173,7 @@ CloudTrail automatically records the "management actions" of session access:
 ### AWS
 
 - [AWS Systems Manager Session Manager Documentation](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
-- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/execute-remote-commands.html)
+- [AWS Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html)
 
 ### Azure
 
@@ -187,4 +187,4 @@ CloudTrail automatically records the "management actions" of session access:
 ### OCI
 
 - [OCI Bastion Documentation](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm)
-- [OCI IAM Dynamic Groups and Policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingdynamicgroups.htm)
+- [OCI Bastion IAM policies](https://docs.oracle.com/en-us/iaas/Content/Bastion/Reference/bastionpolicyreference.htm)

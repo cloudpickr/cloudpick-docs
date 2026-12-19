@@ -68,3 +68,7 @@ Azure（ソウル-釜山）とOCI（ソウル-春川）は国内に2つのリー
 
 - [データ保護とワークロードセキュリティ](../security/data-protection/)
 - [ソブリンランディングゾーン](../governance/landing-zone/)
+
+## 参考資料
+
+- 国際認証とベンダーハブについては、[コンプライアンス](../governance/compliance/)を参照してください。

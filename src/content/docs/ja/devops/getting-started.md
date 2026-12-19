@@ -95,17 +95,17 @@ AIシステムの7段階ライフサイクル、導入形態別の責任境界�
 
 - [ ] コードコミットからプロダクションデプロイまで自動化されたパイプラインが存在するか？
 - [ ] 開発者がプロダクションのメトリクスとログを直接確認できるか？
-- [ ] デプロイ頻度、リードタイム、変更失敗率、復旧時間（DORA 4 Metrics）を測定しているか？
+- [ ] デプロイ頻度、変更のリードタイム、失敗デプロイからの復旧時間、変更失敗率、デプロイ再作業率（DORA 5大指標）を測定しているか？
 
 ## 参考資料
 
 ### AWS
 
-- [AWS DevOpsガイド](https://docs.aws.amazon.com/ko_kr/whitepapers/latest/introduction-devops-aws/introduction-devops-aws.html)
+- [AWS DevOpsガイド](https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/)
 
 ### Azure
 
-- [Azure DevOps紹介](https://learn.microsoft.com/ko-kr/devops/what-is-devops)
+- [Azure DevOps紹介](https://learn.microsoft.com/devops/what-is-devops)
 
 ### Google Cloud
 

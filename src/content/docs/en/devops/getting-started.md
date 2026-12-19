@@ -95,17 +95,17 @@ For the 7-stage AI system lifecycle, responsibility boundaries across deployment
 
 - [ ] Does an automated pipeline exist from code commit through production deployment?
 - [ ] Can developers view production metrics and logs directly?
-- [ ] Are deployment frequency, lead time, change failure rate, and recovery time (the DORA 4 Metrics) being measured?
+- [ ] Are deployment frequency, change lead time, failed deployment recovery time, change fail rate, and deployment rework rate (the 5 DORA metrics) being measured?
 
 ## References
 
 ### AWS
 
-- [AWS DevOps Guide](https://docs.aws.amazon.com/ko_kr/whitepapers/latest/introduction-devops-aws/introduction-devops-aws.html)
+- [AWS DevOps Guide](https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/)
 
 ### Azure
 
-- [Introduction to Azure DevOps](https://learn.microsoft.com/ko-kr/devops/what-is-devops)
+- [Introduction to Azure DevOps](https://learn.microsoft.com/devops/what-is-devops)
 
 ### Google Cloud
 

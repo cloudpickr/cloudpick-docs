@@ -134,10 +134,13 @@ Organizations may add tags such as `business-unit`, `customer`, or `cost-allocat
 
 | Vendor | Tag enforcement/audit | Notes |
 | --- | --- | --- |
-| AWS | [AWS Tag Policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [Resource Groups Tagging API](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) | Define tag policies at the Organization level, detect violations with Config Rules |
+| AWS | AWS Tag Policies, Resource Groups Tagging API, Cost Allocation Tags | Define tag policies at the Organization level, detect violations with Config Rules |
 | Azure | [Azure Policy tag enforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies), [Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Apply tag policies at the Management Group level, with inheritance policies |
 | Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource Tags are used for IAM and policy, Labels for cost analysis (separate purposes) |
-| OCI | [Tag Namespaces](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm), [Tag Defaults](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm), [Cost Tracking Tags](https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm) | Manage keys via Tag Namespace, auto-tag at the Compartment level via Tag Defaults |
+| OCI | Tag Namespaces, Tag Defaults, Cost Tracking Tags | Manage keys via Tag Namespace, auto-tag at the Compartment level via Tag Defaults |
+
+- **AWS** — enforcement and audit tool links: [policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [resource group tagging](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [cost allocation](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html).
+- **OCI** — enforcement and audit tool links: [namespaces](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm), [defaults](https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm), [cost tracking](https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm).
 
 ### Enforcement in the Deployment Pipeline
 

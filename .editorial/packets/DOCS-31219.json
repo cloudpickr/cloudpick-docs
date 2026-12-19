@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31219",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "AWS–Azure GA 및 Google Cloud 연결 상태의 부분 수정이며 문서 기준 마커는 유지한다.",
+    "보류: AWS Partner 연결을 프리뷰 및 1 Gbps로 기재하는 제보는 공식 GA 자료와 상충하므로 반영하지 않는다."
+  ],
+  "target_path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+  "changed_paths": [
+    "src/content/docs/ko/networking/multicloud-connectivity.md",
+    "src/content/docs/en/networking/multicloud-connectivity.md",
+    "src/content/docs/ja/networking/multicloud-connectivity.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "AWS Interconnect – multicloud의 Microsoft Azure 연결은 2026년 11월 정식 출시되었다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/",
+      "quote": "AWS announces the general availability of AWS Interconnect - multicloud with Microsoft Azure.",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS의 Azure 연결은 us-east-1, ap-southeast-2, eu-central-1 리전에서 제공된다.",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/",
+      "quote": "Interconnect - multicloud is available with Microsoft Azure in the us-east-1 (N. Virginia), ap-southeast-2 (Sydney),",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Multicloud Interconnect의 AWS 연결은 GA이며 Google Cloud 연결은 공개 프리뷰이다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/multicloud-interconnect/availability-limits",
+      "quote": "Azure Multicloud Interconnect is generally available with Amazon Web Services (AWS) and in public preview",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Multicloud Interconnect의 Google Cloud 프리뷰는 대역폭이 1 Gbps로 제한된다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/multicloud-interconnect/availability-limits",
+      "quote": "Bandwidth is limited to 1 Gbps.",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud의 AWS Partner Cross-Cloud Interconnect는 GA이다.",
+      "source_url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/release-notes/",
+      "quote": "Partner Cross-Cloud Interconnect for Amazon Web Services (AWS) with VPC Network Peering is Generally Available.",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud의 Azure Partner Cross-Cloud Interconnect는 공개 프리뷰이다.",
+      "source_url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-cci-for-csp-overview",
+      "quote": "Although partner Cross-Cloud Interconnect for Azure is in Preview, only 1 Gbps is available free of charge.",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud의 전용 Cross-Cloud Interconnect는 GA이며 Azure를 지원한다.",
+      "source_url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/release-notes/",
+      "quote": "Cross-Cloud Interconnect is now generally available.",
+      "checked_at": "2026-12-18T23:51:10Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

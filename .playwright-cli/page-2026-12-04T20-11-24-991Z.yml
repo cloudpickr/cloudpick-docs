@@ -1,0 +1,767 @@
+- generic [ref=f4e4]:
+  - banner [ref=f4e6]:
+    - link "Skip to main content" [ref=f4e7] [cursor=pointer]:
+      - /url: "#skip-link"
+    - generic [ref=f4e11]:
+      - 'link "Language Selector. Currently set to: English" [ref=f4e15] [cursor=pointer]':
+        - /url: "#"
+        - generic [ref=f4e16]: English
+      - link "preferences" [ref=f4e21]:
+        - /url: "#"
+        - generic [ref=f4e22]: Preferences
+      - link "Contact Us" [ref=f4e26]:
+        - /url: https://aws.amazon.com/contact-us/?cmpid=docs_headercta_contactus
+      - link "Feedback" [ref=f4e29]:
+        - /url: https://docs.aws.amazon.com/feedback/doc-feedback.html?hidden_service_name=Bedrock&topic_url=https%3A%2F%2Fdocs.aws.amazon.com%2Fbedrock%2Flatest%2Fuserguide%2Fmodel-lifecycle-legacy.html
+    - generic [ref=f4e31]:
+      - link "AWS Documentation" [ref=f4e34] [cursor=pointer]:
+        - /url: https://docs.aws.amazon.com
+      - navigation "Documentation" [ref=f4e35]:
+        - generic [ref=f4e36]:
+          - button "Scroll left" [disabled] [ref=f4e38]
+          - generic [ref=f4e39]:
+            - link "Get started" [ref=f4e43] [cursor=pointer]:
+              - /url: "#"
+            - link "Service guides" [ref=f4e49] [cursor=pointer]:
+              - /url: "#"
+            - link "Developer tools" [ref=f4e55] [cursor=pointer]:
+              - /url: "#"
+            - link "AI resources" [ref=f4e61] [cursor=pointer]:
+              - /url: "#"
+          - button "Scroll right" [disabled] [ref=f4e65]
+      - generic [ref=f4e66]:
+        - button "Search in this guide" [ref=f4e69]
+        - link "Create an AWS Account" [ref=f4e73] [cursor=pointer]:
+          - /url: https://signin.aws.amazon.com/signup?request_type=builderId
+  - main [ref=f4e75]:
+    - navigation "Side navigation" [ref=f4e78]:
+      - generic [ref=f4e79]:
+        - button "Close side navigation" [ref=f4e81] [cursor=pointer]
+        - generic [ref=f4e84]:
+          - heading "Amazon Bedrock" [level=2] [ref=f4e85]
+          - heading "User Guide" [level=3] [ref=f4e86]
+    - generic [ref=f4e90]:
+      - navigation "Breadcrumbs" [ref=f4e94]:
+        - list [ref=f4e95]:
+          - listitem [ref=f4e96]:
+            - link "Documentation" [ref=f4e98] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/index.html
+          - listitem [ref=f4e102]:
+            - link "Amazon Bedrock" [ref=f4e104] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/index.html
+          - listitem [ref=f4e108]:
+            - link "User Guide" [disabled] [ref=f4e110]
+        - list [aria-hidden] [ref=f4e112]:
+          - listitem [ref=f4e113]:
+            - link [ref=f4e115] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/index.html
+              - generic [ref=f4e116]: Documentation
+          - listitem [ref=f4e119]:
+            - link [ref=f4e121] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/index.html
+              - generic [ref=f4e122]: Amazon Bedrock
+          - listitem [ref=f4e125]:
+            - generic [ref=f4e126]: User Guide
+      - generic [ref=f4e130]:
+        - generic:
+          - heading "Model lifecycle (Legacy)" [level=1] [ref=f4e132]
+          - generic [ref=f4e135]:
+            - link "Download PDF" [ref=f4e137] [cursor=pointer]:
+              - /url: /pdfs/bedrock/latest/userguide/bedrock-ug.pdf#model-lifecycle-legacy
+              - generic [ref=f4e138]: PDF
+            - link "Subscribe to RSS" [ref=f4e141] [cursor=pointer]:
+              - /url: bedrock-ug.rss
+              - generic [ref=f4e142]: RSS
+            - link "Download Markdown" [ref=f4e145] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.md
+              - generic [ref=f4e146]: Markdown
+            - button "Agent Setup" [ref=f4e150] [cursor=pointer]
+            - generic [ref=f4e158]:
+              - switch "Focus mode" [ref=f4e161]
+              - generic [ref=f4e162]: Focus mode
+      - generic [ref=f4e169]:
+        - generic [ref=f4e176]:
+          - generic [ref=f4e177]:
+            - generic [ref=f4e178]: Important
+            - paragraph [ref=f4e183]:
+              - text: This page applies to all models launched on Amazon Bedrock before September 7, 2026. For models launched on or after September 7, 2026, see
+              - link "Model lifecycle" [ref=f4e184] [cursor=pointer]:
+                - /url: ./model-lifecycle.html
+              - text: .
+          - paragraph [ref=f4e185]: Amazon Bedrock is continuously working to bring the latest versions of foundation models that have better capabilities, accuracy, and safety. As we launch new model versions, you can test them with the Amazon Bedrock console or API, and migrate your applications to benefit from the latest model versions.
+          - paragraph [ref=f4e186]:
+            - text: "A model offered on Amazon Bedrock can be in one of these states: Active, Legacy, or End-of-Life (EOL). You can see the status of offered models in the console and in the tables below. Additionally, when you make a"
+            - link "GetFoundationModel" [ref=f4e187] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModel.html
+            - text: or
+            - link "ListFoundationModels" [ref=f4e188] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html
+            - text: call, the state of the model will be shown in the
+            - code [ref=f4e189]: modelLifecycle
+            - text: field in the response. Once a model launches on Amazon Bedrock, it will remain on Amazon Bedrock for at least 12 months before the EOL date.
+          - generic [ref=f4e190]:
+            - generic [ref=f4e191]: Note
+            - paragraph [ref=f4e196]: Model lifecycle dates on this page are specific to Amazon Bedrock and may differ from dates published by model providers (such as Anthropic or Cohere). For Amazon Bedrock usage, only the dates on this page apply.
+          - generic [ref=f4e197]:
+            - heading "Active versions" [level=2] [ref=f4e198]
+            - 'button "Copy link to the section: Active versions" [ref=f4e206] [cursor=pointer]'
+          - paragraph [ref=f4e208]:
+            - text: Active — The model provider is actively working on this version. In most cases, model providers sunset a model after newer versions become available. For a list of currently active models and their supported regions, see
+            - link "Regional availability" [ref=f4e209] [cursor=pointer]:
+              - /url: ./models-region-compatibility.html
+            - text: . For model specific details, see
+            - link "Model cards" [ref=f4e210] [cursor=pointer]:
+              - /url: ./model-cards.html
+            - text: .
+          - generic [ref=f4e211]:
+            - heading "Legacy and end-of-life (EOL) models" [level=2] [ref=f4e212]
+            - 'button "Copy link to the section: Legacy and end-of-life (EOL) models" [ref=f4e220] [cursor=pointer]'
+          - paragraph [ref=f4e222]: Legacy — We will notify you when a model provider moves a model to the Legacy state. A model will be in the Legacy state for at least 6 months before the EOL date. While you can continue to use a Legacy model during this period, you should plan to transition to an Active model before the EOL date. New customers can't use Legacy models and existing customers may lose access to Legacy models after 15 days of inactivity.
+          - paragraph [ref=f4e223]: "For models with EOL dates after February 1, 2026: After a minimum of 3 months in the Legacy state, a model will enter the public extended access portion of the Legacy period. During this public extended access period, active users of a Legacy model can continue to use it until the EOL date (for a minimum of 3 months), but you should expect higher pricing, which will be set by the model provider. When the model first enters the Legacy state, we will notify you of the provider's chosen date to transition a model to public extended access (which will be at least 3 months from notification) and pricing changes (if any). We will also notify you before any further pricing changes during the public extended access period."
+          - paragraph [ref=f4e224]:
+            - text: You can't create a new
+            - link "Provisioned Throughput" [ref=f4e225] [cursor=pointer]:
+              - /url: ./prov-throughput.html
+            - text: for models in the Legacy state.
+          - paragraph [ref=f4e226]: EOL — After the EOL date, a model will be marked EOL in the console and in the following table. On, or soon after the EOL date, the model is no longer available for use in all AWS Regions and requests made to this version will fail, unless there is a private arrangement between you and the provider for continued access. You will need to migrate to the latest model by updating your application code before the EOL date. Migration will not happen automatically.
+          - paragraph [ref=f4e227]:
+            - text: Model lifecycle state can differ by AWS Region. The Regions column in the following tables lists only the Regions covered by a model's announced EOL date. A model can remain Active in other Regions, and the absence of a Region from a row doesn't mean the model will stay available there indefinitely. To check the current state for the Region you use, call
+            - link "ListFoundationModels" [ref=f4e228] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html
+            - text: or
+            - link "GetFoundationModel" [ref=f4e229] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModel.html
+            - text: in that Region and read the
+            - code [ref=f4e230]: modelLifecycle
+            - text: field.
+          - paragraph [ref=f4e231]: Models with a scheduled EOL date
+          - paragraph [ref=f4e232]: The following models are in the Legacy state with an announced EOL date. Migrate to an Active model before the EOL date.
+          - table [ref=f4e235]:
+            - rowgroup [ref=f4e236]:
+              - row [ref=f4e237]:
+                - columnheader "Model provider" [ref=f4e238]
+                - columnheader "Model name" [ref=f4e239]
+                - columnheader "Model ID" [ref=f4e240]
+                - columnheader "Regions" [ref=f4e241]
+                - columnheader "Legacy date" [ref=f4e242]
+                - columnheader "EOL date" [ref=f4e243]
+                - columnheader "Public extended access start date" [ref=f4e244]
+            - rowgroup [ref=f4e245]:
+              - row [ref=f4e246]:
+                - cell "AI21 Labs" [ref=f4e247]
+                - cell "Jamba 1.5 Large" [ref=f4e248]
+                - cell "ai21.jamba-1-5-large-v1:0" [ref=f4e249]
+                - cell "us-east-1" [ref=f4e250]
+                - cell "May 26, 2026" [ref=f4e251]
+                - cell "November 26, 2026" [ref=f4e252]
+                - cell "August 26, 2026" [ref=f4e253]
+              - row [ref=f4e254]:
+                - cell "AI21 Labs" [ref=f4e255]
+                - cell "Jamba 1.5 Mini" [ref=f4e256]
+                - cell "ai21.jamba-1-5-mini-v1:0" [ref=f4e257]
+                - cell "us-east-1" [ref=f4e258]
+                - cell "May 26, 2026" [ref=f4e259]
+                - cell "November 26, 2026" [ref=f4e260]
+                - cell "August 26, 2026" [ref=f4e261]
+              - row [ref=f4e262]:
+                - cell "Anthropic" [ref=f4e263]
+                - cell "Claude 3 Haiku" [ref=f4e264]
+                - cell "anthropic.claude-3-haiku-20240307-v1:0" [ref=f4e265]
+                - cell "ap-northeast-2, ap-south-1, ap-southeast-1" [ref=f4e266]
+                - cell "October 10, 2026" [ref=f4e267]
+                - cell "November 13, 2026" [ref=f4e268]
+                - cell "October 10, 2026" [ref=f4e269]
+              - row [ref=f4e270]:
+                - cell "eu-central-2, sa-east-1" [ref=f4e271]
+                - cell "October 13, 2026" [ref=f4e272]
+                - cell "November 13, 2026" [ref=f4e273]
+                - cell "October 13, 2026" [ref=f4e274]
+              - row [ref=f4e275]:
+                - cell "ca-central-1" [ref=f4e276]
+                - cell "October 15, 2026" [ref=f4e277]
+                - cell "November 27, 2026" [ref=f4e278]
+                - cell "October 15, 2026" [ref=f4e279]
+              - row [ref=f4e280]:
+                - cell "Anthropic" [ref=f4e281]
+                - cell "Claude 3 Sonnet" [ref=f4e282]
+                - cell "anthropic.claude-3-sonnet-20240229-v1:0" [ref=f4e283]
+                - cell "ap-south-1, ap-southeast-1, eu-west-2" [ref=f4e284]
+                - cell "October 10, 2026" [ref=f4e285]
+                - cell "November 13, 2026" [ref=f4e286]
+                - cell "October 10, 2026" [ref=f4e287]
+              - row [ref=f4e288]:
+                - cell "sa-east-1" [ref=f4e289]
+                - cell "October 13, 2026" [ref=f4e290]
+                - cell "November 13, 2026" [ref=f4e291]
+                - cell "October 13, 2026" [ref=f4e292]
+              - row [ref=f4e293]:
+                - cell "ca-central-1" [ref=f4e294]
+                - cell "October 15, 2026" [ref=f4e295]
+                - cell "November 27, 2026" [ref=f4e296]
+                - cell "October 15, 2026" [ref=f4e297]
+              - row [ref=f4e298]:
+                - cell "Anthropic" [ref=f4e299]
+                - cell "Claude 3.5 Sonnet" [ref=f4e300]
+                - cell "anthropic.claude-3-5-sonnet-20240620-v1:0" [ref=f4e301]
+                - cell "ap-northeast-2, ap-south-1, ap-southeast-1" [ref=f4e302]
+                - cell "October 10, 2026" [ref=f4e303]
+                - cell "November 13, 2026" [ref=f4e304]
+                - cell "October 10, 2026" [ref=f4e305]
+              - row [ref=f4e306]:
+                - cell "Anthropic" [ref=f4e307]
+                - cell "Claude 3.5 Sonnet v2" [ref=f4e308]
+                - cell "anthropic.claude-3-5-sonnet-20241022-v2:0" [ref=f4e309]
+                - cell "ap-northeast-2, ap-south-1, ap-southeast-1" [ref=f4e310]
+                - cell "October 10, 2026" [ref=f4e311]
+                - cell "November 13, 2026" [ref=f4e312]
+                - cell "October 10, 2026" [ref=f4e313]
+              - row [ref=f4e314]:
+                - cell "Anthropic" [ref=f4e315]
+                - cell "Claude 3.7 Sonnet" [ref=f4e316]
+                - cell "anthropic.claude-3-7-sonnet-20250219-v1:0" [ref=f4e317]
+                - cell "ap-south-1, eu-west-2" [ref=f4e318]
+                - cell "October 10, 2026" [ref=f4e319]
+                - cell "November 13, 2026" [ref=f4e320]
+                - cell "October 10, 2026" [ref=f4e321]
+              - row [ref=f4e322]:
+                - cell "Anthropic" [ref=f4e323]
+                - cell "Claude Sonnet 4.5" [ref=f4e324]
+                - cell "anthropic.claude-sonnet-4-5-20250929-v1:0" [ref=f4e325]
+                - cell "af-south-1, ap-east-2, ap-northeast-1, ap-northeast-2, ap-northeast-3, ap-south-1, ap-south-2, ap-southeast-1, ap-southeast-2, ap-southeast-3, ap-southeast-4, ap-southeast-5, ap-southeast-6, ap-southeast-7, ca-central-1, ca-west-1, eu-central-1, eu-central-2, eu-north-1, eu-south-1, eu-south-2, eu-west-1, eu-west-2, eu-west-3, il-central-1, mx-central-1, sa-east-1, us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e326]
+                - cell "October 8, 2026" [ref=f4e327]
+                - cell "April 8, 2027" [ref=f4e328]
+                - cell "January 8, 2027" [ref=f4e329]
+              - row [ref=f4e330]:
+                - cell "us-gov-east-1, us-gov-west-1" [ref=f4e331]
+                - cell "October 27, 2026" [ref=f4e332]
+                - cell "April 27, 2027" [ref=f4e333]
+                - cell "January 27, 2027" [ref=f4e334]
+              - row [ref=f4e335]:
+                - cell "Anthropic" [ref=f4e336]
+                - cell "Claude Opus 4.1" [ref=f4e337]
+                - cell "anthropic.claude-opus-4-1-20250805-v1:0" [ref=f4e338]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e339]
+                - cell "July 8, 2026" [ref=f4e340]
+                - cell "January 8, 2027" [ref=f4e341]
+                - cell "October 8, 2026" [ref=f4e342]
+              - row [ref=f4e343]:
+                - cell "Anthropic" [ref=f4e344]
+                - cell "Claude Opus 4.5" [ref=f4e345]
+                - cell "anthropic.claude-opus-4-5-20251101-v1:0" [ref=f4e346]
+                - cell "af-south-1, ap-east-2, ap-northeast-1, ap-northeast-2, ap-northeast-3, ap-south-1, ap-south-2, ap-southeast-1, ap-southeast-2, ap-southeast-3, ap-southeast-4, ap-southeast-5, ap-southeast-6, ap-southeast-7, ca-central-1, ca-west-1, eu-central-1, eu-central-2, eu-north-1, eu-south-1, eu-south-2, eu-west-1, eu-west-2, eu-west-3, il-central-1, me-central-1, me-south-1, mx-central-1, sa-east-1, us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e347]
+                - cell "November 23, 2026" [ref=f4e348]
+                - cell "May 23, 2027" [ref=f4e349]
+                - cell "February 23, 2027" [ref=f4e350]
+              - row [ref=f4e351]:
+                - cell "DeepSeek" [ref=f4e352]
+                - cell "DeepSeek-R1" [ref=f4e353]
+                - cell "deepseek.r1-v1:0" [ref=f4e354]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e355]
+                - cell "September 30, 2026" [ref=f4e356]
+                - cell "March 30, 2027" [ref=f4e357]
+                - cell "To be announced" [ref=f4e358]
+              - row [ref=f4e359]:
+                - cell "DeepSeek" [ref=f4e360]
+                - cell "DeepSeek-V3.1" [ref=f4e361]
+                - cell "deepseek.v3-v1:0 (bedrock-runtime), deepseek.v3.1 (bedrock-mantle)" [ref=f4e362]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-north-1, eu-west-2, us-east-2, us-west-2" [ref=f4e363]
+                - cell "September 30, 2026" [ref=f4e364]
+                - cell "March 30, 2027" [ref=f4e365]
+                - cell "To be announced" [ref=f4e366]
+              - row [ref=f4e367]:
+                - cell "Google" [ref=f4e368]
+                - cell "Gemma 3 12B IT" [ref=f4e369]
+                - cell "google.gemma-3-12b-it" [ref=f4e370]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e371]
+                - cell "September 30, 2026" [ref=f4e372]
+                - cell "March 30, 2027" [ref=f4e373]
+                - cell "To be announced" [ref=f4e374]
+              - row [ref=f4e375]:
+                - cell "Google" [ref=f4e376]
+                - cell "Gemma 3 27B PT" [ref=f4e377]
+                - cell "google.gemma-3-27b-it" [ref=f4e378]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e379]
+                - cell "September 30, 2026" [ref=f4e380]
+                - cell "March 30, 2027" [ref=f4e381]
+                - cell "To be announced" [ref=f4e382]
+              - row [ref=f4e383]:
+                - cell "Google" [ref=f4e384]
+                - cell "Gemma 3 4B IT" [ref=f4e385]
+                - cell "google.gemma-3-4b-it" [ref=f4e386]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e387]
+                - cell "September 30, 2026" [ref=f4e388]
+                - cell "March 30, 2027" [ref=f4e389]
+                - cell "To be announced" [ref=f4e390]
+              - row [ref=f4e391]:
+                - cell "Meta" [ref=f4e392]
+                - cell "Llama 3 70B Instruct" [ref=f4e393]
+                - cell "meta.llama3-70b-instruct-v1:0" [ref=f4e394]
+                - cell "ap-south-1, ca-central-1, eu-west-2, us-east-1, us-west-2" [ref=f4e395]
+                - cell "September 30, 2026" [ref=f4e396]
+                - cell "March 30, 2027" [ref=f4e397]
+                - cell "To be announced" [ref=f4e398]
+              - row [ref=f4e399]:
+                - cell "us-gov-west-1" [ref=f4e400]
+                - cell "November 9, 2026" [ref=f4e401]
+                - cell "May 9, 2027" [ref=f4e402]
+                - cell "To be announced" [ref=f4e403]
+              - row [ref=f4e404]:
+                - cell "Meta" [ref=f4e405]
+                - cell "Llama 3 8B Instruct" [ref=f4e406]
+                - cell "meta.llama3-8b-instruct-v1:0" [ref=f4e407]
+                - cell "ap-south-1, ca-central-1, eu-west-2, us-east-1, us-west-2" [ref=f4e408]
+                - cell "September 30, 2026" [ref=f4e409]
+                - cell "March 30, 2027" [ref=f4e410]
+                - cell "To be announced" [ref=f4e411]
+              - row [ref=f4e412]:
+                - cell "us-gov-west-1" [ref=f4e413]
+                - cell "November 9, 2026" [ref=f4e414]
+                - cell "May 9, 2027" [ref=f4e415]
+                - cell "To be announced" [ref=f4e416]
+              - row [ref=f4e417]:
+                - cell "Meta" [ref=f4e418]
+                - cell "Llama 3.1 70B Instruct" [ref=f4e419]
+                - cell "meta.llama3-1-70b-instruct-v1:0" [ref=f4e420]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e421]
+                - cell "September 30, 2026" [ref=f4e422]
+                - cell "March 30, 2027" [ref=f4e423]
+                - cell "To be announced" [ref=f4e424]
+              - row [ref=f4e425]:
+                - cell "Meta" [ref=f4e426]
+                - cell "Llama 3.1 8B Instruct" [ref=f4e427]
+                - cell "meta.llama3-1-8b-instruct-v1:0" [ref=f4e428]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e429]
+                - cell "September 30, 2026" [ref=f4e430]
+                - cell "March 30, 2027" [ref=f4e431]
+                - cell "To be announced" [ref=f4e432]
+              - row [ref=f4e433]:
+                - cell "Meta" [ref=f4e434]
+                - cell "Llama 3.3 70B Instruct" [ref=f4e435]
+                - cell "meta.llama3-3-70b-instruct-v1:0" [ref=f4e436]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e437]
+                - cell "September 30, 2026" [ref=f4e438]
+                - cell "March 30, 2027" [ref=f4e439]
+                - cell "To be announced" [ref=f4e440]
+              - row [ref=f4e441]:
+                - cell "Meta" [ref=f4e442]
+                - cell "Llama 4 Maverick 17B Instruct" [ref=f4e443]
+                - cell "meta.llama4-maverick-17b-instruct-v1:0" [ref=f4e444]
+                - cell "us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e445]
+                - cell "September 30, 2026" [ref=f4e446]
+                - cell "March 30, 2027" [ref=f4e447]
+                - cell "To be announced" [ref=f4e448]
+              - row [ref=f4e449]:
+                - cell "Meta" [ref=f4e450]
+                - cell "Llama 4 Scout 17B Instruct" [ref=f4e451]
+                - cell "meta.llama4-scout-17b-instruct-v1:0" [ref=f4e452]
+                - cell "us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e453]
+                - cell "September 30, 2026" [ref=f4e454]
+                - cell "March 30, 2027" [ref=f4e455]
+                - cell "To be announced" [ref=f4e456]
+              - row [ref=f4e457]:
+                - cell "MiniMax" [ref=f4e458]
+                - cell "MiniMax M2" [ref=f4e459]
+                - cell "minimax.minimax-m2" [ref=f4e460]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e461]
+                - cell "September 30, 2026" [ref=f4e462]
+                - cell "March 30, 2027" [ref=f4e463]
+                - cell "To be announced" [ref=f4e464]
+              - row [ref=f4e465]:
+                - cell "MiniMax" [ref=f4e466]
+                - cell "MiniMax M2.1" [ref=f4e467]
+                - cell "minimax.minimax-m2.1" [ref=f4e468]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-central-1, eu-north-1, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e469]
+                - cell "September 30, 2026" [ref=f4e470]
+                - cell "March 30, 2027" [ref=f4e471]
+                - cell "To be announced" [ref=f4e472]
+              - row [ref=f4e473]:
+                - cell "Mistral AI" [ref=f4e474]
+                - cell "Devstral 2 123B" [ref=f4e475]
+                - cell "mistral.devstral-2-123b" [ref=f4e476]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-central-1, eu-north-1, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e477]
+                - cell "September 30, 2026" [ref=f4e478]
+                - cell "March 30, 2027" [ref=f4e479]
+                - cell "To be announced" [ref=f4e480]
+              - row [ref=f4e481]:
+                - cell "Mistral AI" [ref=f4e482]
+                - cell "Mistral 7B Instruct" [ref=f4e483]
+                - cell "mistral.mistral-7b-instruct-v0:2" [ref=f4e484]
+                - cell "ap-south-1, ap-southeast-2, ca-central-1, eu-west-1, eu-west-2, eu-west-3, sa-east-1, us-east-1, us-west-2" [ref=f4e485]
+                - cell "September 30, 2026" [ref=f4e486]
+                - cell "March 30, 2027" [ref=f4e487]
+                - cell "To be announced" [ref=f4e488]
+              - row [ref=f4e489]:
+                - cell "Mistral AI" [ref=f4e490]
+                - cell "Mixtral 8x7B Instruct" [ref=f4e491]
+                - cell "mistral.mixtral-8x7b-instruct-v0:1" [ref=f4e492]
+                - cell "ap-south-1, ap-southeast-2, ca-central-1, eu-west-1, eu-west-2, eu-west-3, sa-east-1, us-east-1, us-west-2" [ref=f4e493]
+                - cell "September 30, 2026" [ref=f4e494]
+                - cell "March 30, 2027" [ref=f4e495]
+                - cell "To be announced" [ref=f4e496]
+              - row [ref=f4e497]:
+                - cell "Mistral AI" [ref=f4e498]
+                - cell "Voxtral Mini 3B 2507" [ref=f4e499]
+                - cell "mistral.voxtral-mini-3b-2507" [ref=f4e500]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e501]
+                - cell "September 30, 2026" [ref=f4e502]
+                - cell "March 30, 2027" [ref=f4e503]
+                - cell "To be announced" [ref=f4e504]
+              - row [ref=f4e505]:
+                - cell "Mistral AI" [ref=f4e506]
+                - cell "Voxtral Small 24B 2507" [ref=f4e507]
+                - cell "mistral.voxtral-small-24b-2507" [ref=f4e508]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e509]
+                - cell "September 30, 2026" [ref=f4e510]
+                - cell "March 30, 2027" [ref=f4e511]
+                - cell "To be announced" [ref=f4e512]
+              - row [ref=f4e513]:
+                - cell "Moonshot AI" [ref=f4e514]
+                - cell "Kimi K2 Thinking" [ref=f4e515]
+                - cell "moonshot.kimi-k2-thinking (bedrock-runtime), moonshotai.kimi-k2-thinking (bedrock-mantle)" [ref=f4e516]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e517]
+                - cell "September 30, 2026" [ref=f4e518]
+                - cell "March 30, 2027" [ref=f4e519]
+                - cell "To be announced" [ref=f4e520]
+              - row [ref=f4e521]:
+                - cell "NVIDIA" [ref=f4e522]
+                - cell "NVIDIA Nemotron Nano 12B v2 VL BF16" [ref=f4e523]
+                - cell "nvidia.nemotron-nano-12b-v2" [ref=f4e524]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e525]
+                - cell "September 30, 2026" [ref=f4e526]
+                - cell "March 30, 2027" [ref=f4e527]
+                - cell "To be announced" [ref=f4e528]
+              - row [ref=f4e529]:
+                - cell "NVIDIA" [ref=f4e530]
+                - cell "NVIDIA Nemotron Nano 9B v2" [ref=f4e531]
+                - cell "nvidia.nemotron-nano-9b-v2" [ref=f4e532]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e533]
+                - cell "September 30, 2026" [ref=f4e534]
+                - cell "March 30, 2027" [ref=f4e535]
+                - cell "To be announced" [ref=f4e536]
+              - row [ref=f4e537]:
+                - cell "Qwen" [ref=f4e538]
+                - cell "Qwen3-Coder-30B-A3B-Instruct" [ref=f4e539]
+                - cell "qwen.qwen3-coder-30b-a3b-v1:0 (bedrock-runtime), qwen.qwen3-coder-30b-a3b-instruct (bedrock-mantle)" [ref=f4e540]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-central-1, eu-north-1, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e541]
+                - cell "September 30, 2026" [ref=f4e542]
+                - cell "March 30, 2027" [ref=f4e543]
+                - cell "To be announced" [ref=f4e544]
+              - row [ref=f4e545]:
+                - cell "Qwen" [ref=f4e546]
+                - cell "Qwen3 Coder 480B A35B Instruct" [ref=f4e547]
+                - cell "qwen.qwen3-coder-480b-a35b-v1:0 (bedrock-runtime), qwen.qwen3-coder-480b-a35b-instruct (bedrock-mantle)" [ref=f4e548]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-north-1, eu-west-2, us-east-2, us-west-2" [ref=f4e549]
+                - cell "September 30, 2026" [ref=f4e550]
+                - cell "March 30, 2027" [ref=f4e551]
+                - cell "To be announced" [ref=f4e552]
+              - row [ref=f4e553]:
+                - cell "TwelveLabs" [ref=f4e554]
+                - cell "Marengo Embed v2.7" [ref=f4e555]
+                - cell "twelvelabs.marengo-embed-2-7-v1:0" [ref=f4e556]
+                - cell "ap-northeast-2, eu-west-1, us-east-1" [ref=f4e557]
+                - cell "May 29, 2026" [ref=f4e558]
+                - cell "November 30, 2026" [ref=f4e559]
+                - cell "August 29, 2026" [ref=f4e560]
+              - row [ref=f4e561]:
+                - cell "TwelveLabs" [ref=f4e562]
+                - cell "Marengo Embed 3.0" [ref=f4e563]
+                - cell "twelvelabs.marengo-embed-3-0-v1:0" [ref=f4e564]
+                - cell "ap-northeast-2" [ref=f4e565]
+                - cell "September 22, 2026" [ref=f4e566]
+                - cell "March 22, 2027" [ref=f4e567]
+                - cell "—" [ref=f4e568]
+              - row [ref=f4e569]:
+                - cell "TwelveLabs" [ref=f4e570]
+                - cell "Pegasus v1.2" [ref=f4e571]
+                - cell "twelvelabs.pegasus-1-2-v1:0" [ref=f4e572]
+                - cell "af-south-1, ap-east-2, ap-northeast-1, ap-northeast-2, ap-northeast-3, ap-south-1, ap-south-2, ap-southeast-1, ap-southeast-2, ap-southeast-3, ap-southeast-4, ap-southeast-5, ap-southeast-7, ca-central-1, ca-west-1, eu-central-1, eu-central-2, eu-north-1, eu-south-1, eu-south-2, eu-west-1, eu-west-2, eu-west-3, il-central-1, mx-central-1, sa-east-1, us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e573]
+                - cell "September 22, 2026" [ref=f4e574]
+                - cell "March 22, 2027" [ref=f4e575]
+                - cell "—" [ref=f4e576]
+              - row [ref=f4e577]:
+                - cell "Writer" [ref=f4e578]
+                - cell "Palmyra X4" [ref=f4e579]
+                - cell "writer.palmyra-x4-v1:0" [ref=f4e580]
+                - cell "us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e581]
+                - cell "September 9, 2026" [ref=f4e582]
+                - cell "March 9, 2027" [ref=f4e583]
+                - cell "—" [ref=f4e584]
+              - row [ref=f4e585]:
+                - cell "Writer" [ref=f4e586]
+                - cell "Palmyra X5" [ref=f4e587]
+                - cell "writer.palmyra-x5-v1:0" [ref=f4e588]
+                - cell "us-east-1, us-east-2, us-west-1, us-west-2" [ref=f4e589]
+                - cell "September 21, 2026" [ref=f4e590]
+                - cell "March 21, 2027" [ref=f4e591]
+                - cell "—" [ref=f4e592]
+              - row [ref=f4e593]:
+                - cell "Z.AI" [ref=f4e594]
+                - cell "GLM 4.7" [ref=f4e595]
+                - cell "zai.glm-4.7" [ref=f4e596]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-north-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e597]
+                - cell "September 30, 2026" [ref=f4e598]
+                - cell "March 30, 2027" [ref=f4e599]
+                - cell "To be announced" [ref=f4e600]
+              - row [ref=f4e601]:
+                - cell "Z.AI" [ref=f4e602]
+                - cell "GLM 4.7 Flash" [ref=f4e603]
+                - cell "zai.glm-4.7-flash" [ref=f4e604]
+                - cell "ap-northeast-1, ap-south-1, ap-southeast-2, ap-southeast-3, eu-central-1, eu-north-1, eu-south-1, eu-west-1, eu-west-2, sa-east-1, us-east-1, us-east-2, us-west-2" [ref=f4e605]
+                - cell "September 30, 2026" [ref=f4e606]
+                - cell "March 30, 2027" [ref=f4e607]
+                - cell "To be announced" [ref=f4e608]
+          - paragraph [ref=f4e609]: Models that have reached EOL
+          - paragraph [ref=f4e610]: The following models have passed their EOL date. They have been removed from the Regions listed, and requests to them fail. These entries are retained for reference, so that you can identify a model ID that no longer works and see when it reached EOL.
+          - table [ref=f4e613]:
+            - rowgroup [ref=f4e614]:
+              - row [ref=f4e615]:
+                - columnheader "Model provider" [ref=f4e616]
+                - columnheader "Model name" [ref=f4e617]
+                - columnheader "Model ID" [ref=f4e618]
+                - columnheader "Regions" [ref=f4e619]
+                - columnheader "Legacy date" [ref=f4e620]
+                - columnheader "EOL date" [ref=f4e621]
+                - columnheader "Public extended access start date" [ref=f4e622]
+            - rowgroup [ref=f4e623]:
+              - row [ref=f4e624]:
+                - cell "Amazon" [ref=f4e625]
+                - cell "Nova Canvas" [ref=f4e626]
+                - cell "amazon.nova-canvas-v1:0" [ref=f4e627]
+                - cell "ap-northeast-1, eu-west-1, us-east-1" [ref=f4e628]
+                - cell "March 30, 2026" [ref=f4e629]
+                - cell "September 30, 2026" [ref=f4e630]
+                - cell "—" [ref=f4e631]
+              - row [ref=f4e632]:
+                - cell "Amazon" [ref=f4e633]
+                - cell "Nova Reel" [ref=f4e634]
+                - cell "amazon.nova-reel-v1:0" [ref=f4e635]
+                - cell "ap-northeast-1, eu-west-1, us-east-1" [ref=f4e636]
+                - cell "March 30, 2026" [ref=f4e637]
+                - cell "September 30, 2026" [ref=f4e638]
+                - cell "—" [ref=f4e639]
+              - row [ref=f4e640]:
+                - cell "Amazon" [ref=f4e641]
+                - cell "Nova Reel" [ref=f4e642]
+                - cell "amazon.nova-reel-v1:1" [ref=f4e643]
+                - cell "us-east-1" [ref=f4e644]
+                - cell "March 30, 2026" [ref=f4e645]
+                - cell "September 30, 2026" [ref=f4e646]
+                - cell "—" [ref=f4e647]
+              - row [ref=f4e648]:
+                - cell "Amazon" [ref=f4e649]
+                - cell "Nova Sonic" [ref=f4e650]
+                - cell "amazon.nova-sonic-v1:0" [ref=f4e651]
+                - cell "ap-northeast-1, eu-north-1, us-east-1" [ref=f4e652]
+                - cell "March 13, 2026" [ref=f4e653]
+                - cell "September 14, 2026" [ref=f4e654]
+                - cell "—" [ref=f4e655]
+              - row [ref=f4e656]:
+                - cell "Anthropic" [ref=f4e657]
+                - cell "Claude 3 Haiku" [ref=f4e658]
+                - cell "anthropic.claude-3-haiku-20240307-v1:0" [ref=f4e659]
+                - cell "ap-northeast-1, ap-southeast-2, eu-central-1, eu-west-1, eu-west-2, eu-west-3, us-east-1, us-east-2, us-west-2" [ref=f4e660]
+                - cell "March 10, 2026" [ref=f4e661]
+                - cell "September 10, 2026" [ref=f4e662]
+                - cell "June 10, 2026" [ref=f4e663]
+              - row [ref=f4e664]:
+                - cell "us-gov-east-1, us-gov-west-1" [ref=f4e665]
+                - cell "March 10, 2026" [ref=f4e666]
+                - cell "September 10, 2026" [ref=f4e667]
+                - cell "June 10, 2026" [ref=f4e668]
+              - row [ref=f4e669]:
+                - cell "Anthropic" [ref=f4e670]
+                - cell "Claude Sonnet 4" [ref=f4e671]
+                - cell "anthropic.claude-sonnet-4-20250514-v1:0" [ref=f4e672]
+                - cell "ap-northeast-1, eu-central-1, eu-north-1, eu-south-1, eu-south-2, eu-west-1, eu-west-3, us-east-1, us-east-2, us-west-1, us-west-2, ap-east-2, ap-northeast-2, ap-northeast-3, ap-south-1, ap-south-2, ap-southeast-1, ap-southeast-2, ap-southeast-3, ap-southeast-4, ap-southeast-5, ap-southeast-7, il-central-1" [ref=f4e673]
+                - cell "April 14, 2026" [ref=f4e674]
+                - cell "October 14, 2026" [ref=f4e675]
+                - cell "July 14, 2026" [ref=f4e676]
+              - row [ref=f4e677]:
+                - cell "Cohere" [ref=f4e678]
+                - cell "Command R" [ref=f4e679]
+                - cell "cohere.command-r-v1:0" [ref=f4e680]
+                - cell "us-east-1, us-west-2" [ref=f4e681]
+                - cell "February 19, 2026" [ref=f4e682]
+                - cell "August 19, 2026" [ref=f4e683]
+                - cell "May 19, 2026" [ref=f4e684]
+              - row [ref=f4e685]:
+                - cell "Cohere" [ref=f4e686]
+                - cell "Command R+" [ref=f4e687]
+                - cell "cohere.command-r-plus-v1:0" [ref=f4e688]
+                - cell "us-east-1, us-west-2" [ref=f4e689]
+                - cell "February 19, 2026" [ref=f4e690]
+                - cell "August 19, 2026" [ref=f4e691]
+                - cell "May 19, 2026" [ref=f4e692]
+              - row [ref=f4e693]:
+                - cell "Meta" [ref=f4e694]
+                - cell "Llama 3.1 405B Instruct" [ref=f4e695]
+                - cell "meta.llama3-1-405b-instruct-v1:0" [ref=f4e696]
+                - cell "us-east-2, us-west-2" [ref=f4e697]
+                - cell "January 7, 2026" [ref=f4e698]
+                - cell "July 7, 2026" [ref=f4e699]
+                - cell "April 7, 2026" [ref=f4e700]
+              - row [ref=f4e701]:
+                - cell "Meta" [ref=f4e702]
+                - cell "Llama 3.2 11B Instruct" [ref=f4e703]
+                - cell "meta.llama3-2-11b-instruct-v1:0" [ref=f4e704]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e705]
+                - cell "January 7, 2026" [ref=f4e706]
+                - cell "July 7, 2026" [ref=f4e707]
+                - cell "April 7, 2026" [ref=f4e708]
+              - row [ref=f4e709]:
+                - cell "Meta" [ref=f4e710]
+                - cell "Llama 3.2 1B Instruct" [ref=f4e711]
+                - cell "meta.llama3-2-1b-instruct-v1:0" [ref=f4e712]
+                - cell "eu-central-1, eu-west-1, eu-west-3, us-east-1, us-east-2, us-west-2" [ref=f4e713]
+                - cell "January 7, 2026" [ref=f4e714]
+                - cell "July 7, 2026" [ref=f4e715]
+                - cell "April 7, 2026" [ref=f4e716]
+              - row [ref=f4e717]:
+                - cell "Meta" [ref=f4e718]
+                - cell "Llama 3.2 3B Instruct" [ref=f4e719]
+                - cell "meta.llama3-2-3b-instruct-v1:0" [ref=f4e720]
+                - cell "eu-central-1, eu-west-1, eu-west-3, us-east-1, us-east-2, us-west-2" [ref=f4e721]
+                - cell "January 7, 2026" [ref=f4e722]
+                - cell "July 7, 2026" [ref=f4e723]
+                - cell "April 7, 2026" [ref=f4e724]
+              - row [ref=f4e725]:
+                - cell "Meta" [ref=f4e726]
+                - cell "Llama 3.2 90B Instruct" [ref=f4e727]
+                - cell "meta.llama3-2-90b-instruct-v1:0" [ref=f4e728]
+                - cell "us-east-1, us-east-2, us-west-2" [ref=f4e729]
+                - cell "January 7, 2026" [ref=f4e730]
+                - cell "July 7, 2026" [ref=f4e731]
+                - cell "April 7, 2026" [ref=f4e732]
+          - paragraph [ref=f4e733]: The public extended access date indicates when a Legacy model enters the public extended access portion of the Legacy period. During this phase, pricing may increase as set by the model provider. The model remains available until its EOL date.
+          - paragraph [ref=f4e734]: Customized Models and Lifecycle Behavior
+          - paragraph [ref=f4e735]: "When a foundation model transitions to the Legacy state, customization capabilities become restricted. If you previously fine-tuned or customized the model before it entered the Legacy state, you may:"
+          - list [ref=f4e737]:
+            - listitem [ref=f4e738]:
+              - paragraph [ref=f4e739]: Create a new custom model deployment for on-demand inference.
+            - listitem [ref=f4e740]:
+              - paragraph [ref=f4e741]: Continue using any existing on-demand deployments or any existing Provisioned Throughput (PT) endpoints, provided they were created before the model entered Legacy state.
+          - paragraph [ref=f4e742]: However, after the model is in Legacy state, you cannot create new fine-tuning jobs on that model. You cannot create new Provisioned Throughput (PT) endpoints. New customers cannot start using the legacy model and existing customers may lose access after 15 days of inactivity.
+          - paragraph [ref=f4e743]: Because Legacy models are scheduled for retirement, customers are strongly encouraged to begin transitioning workloads and customized deployments to an Active model as soon as the Legacy announcement is made, and complete migration before the model's End-of-Life (EOL) date.
+        - generic [ref=f4e744]:
+          - button "Close page navigation and information panel" [ref=f4e746] [cursor=pointer]
+          - list [ref=f4e748]:
+            - listitem [ref=f4e749]:
+              - generic [ref=f4e751]:
+                - generic [ref=f4e752]: On this page
+                - navigation "On this page" [ref=f4e753]:
+                  - list [ref=f4e754]:
+                    - listitem [ref=f4e755]:
+                      - link "Active versions" [ref=f4e756] [cursor=pointer]:
+                        - /url: "#active-versions-legacy"
+                    - listitem [ref=f4e758]:
+                      - link "Legacy and end-of-life (EOL) models" [ref=f4e759] [cursor=pointer]:
+                        - /url: "#versions-for-legacy-and-eol-legacy"
+            - listitem [ref=f4e761]:
+              - complementary "Related resources" [ref=f4e763]:
+                - generic [ref=f4e764]:
+                  - generic [ref=f4e765]: Related resources
+                  - link "Amazon Bedrock API Reference" [ref=f4e769]:
+                    - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/index.html
+                  - link "AWS CLI commands for Amazon Bedrock" [ref=f4e772]:
+                    - /url: https://docs.aws.amazon.com/cli/latest/reference/bedrock/
+                  - link [ref=f4e775]:
+                    - /url: https://aws.amazon.com/tools/
+                    - text: SDKs & Tools
+                    - img "Opens in a new tab" [ref=f4e777]
+            - listitem [ref=f4e779]:
+              - generic [ref=f4e782]:
+                - generic [ref=f4e784]:
+                  - generic [ref=f4e785]: Did this page help you?
+                  - generic [ref=f4e789]:
+                    - button "Yes-This page is helpful." [ref=f4e791] [cursor=pointer]: "Yes"
+                    - button "No-This page is not helpful." [ref=f4e794] [cursor=pointer]: "No"
+                    - generic:
+                      - status
+                - link "Provide feedback" [ref=f4e799]:
+                  - /url: https://docs.aws.amazon.com/feedback/doc-feedback.html?hidden_service_name=Bedrock&topic_url=https%3A%2F%2Fdocs.aws.amazon.com%2Fbedrock%2Flatest%2Fuserguide%2Fmodel-lifecycle-legacy.html
+        - generic [ref=f4e802]:
+          - generic [ref=f4e803]:
+            - strong [ref=f4e804]: "Next topic:"
+            - link "Request access to models" [ref=f4e806]:
+              - /url: ./model-access.html
+          - generic [ref=f4e807]:
+            - strong [ref=f4e808]: "Previous topic:"
+            - link "Model lifecycle" [ref=f4e810]:
+              - /url: ./model-lifecycle.html
+  - contentinfo [ref=f4e811]:
+    - generic [ref=f4e813]:
+      - generic [ref=f4e814]:
+        - generic [ref=f4e815]:
+          - generic:
+            - generic [ref=f4e817]:
+              - heading "Get Started" [level=2] [ref=f4e818]
+              - generic [ref=f4e820]:
+                - link [ref=f4e823]:
+                  - /url: https://aws.amazon.com/getting-started/hands-on/
+                  - text: AWS Hands-On Tutorials
+                  - img "Opens in a new tab" [ref=f4e825]
+                - link [ref=f4e829]:
+                  - /url: https://aws.amazon.com/solutions/
+                  - text: AWS Solutions Library
+                  - img "Opens in a new tab" [ref=f4e831]
+                - link "AWS Decision Guides" [ref=f4e835]:
+                  - /url: https://docs.aws.amazon.com/decision-guides/
+            - generic [ref=f4e837]:
+              - heading "Service Guides" [level=2] [ref=f4e838]
+              - generic [ref=f4e840]:
+                - link "Choosing a generative AI service" [ref=f4e843]:
+                  - /url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html
+                - link "AWS service guides" [ref=f4e846]:
+                  - /url: https://docs.aws.amazon.com/#products
+                - link [ref=f4e849]:
+                  - /url: https://github.com/aws-samples/sample-developer-tutorials
+                  - text: AWS CLI Tutorials on GitHub
+                  - img "Opens in a new tab" [ref=f4e851]
+            - generic [ref=f4e854]:
+              - heading "Developer Tools" [level=2] [ref=f4e855]
+              - generic [ref=f4e857]:
+                - link "AWS Code Example Library" [ref=f4e860]:
+                  - /url: https://docs.aws.amazon.com/code-library/latest/ug/what-is-code-library.html
+                - link "AWS CLI" [ref=f4e863]:
+                  - /url: https://docs.aws.amazon.com/cli/
+                - link [ref=f4e866]:
+                  - /url: https://builder.aws.com/
+                  - text: AWS Builder Center
+                  - img "Opens in a new tab" [ref=f4e868]
+                - link [ref=f4e872]:
+                  - /url: https://aws.amazon.com/blogs/developer/
+                  - text: AWS Developer Tools Blog
+                  - img "Opens in a new tab" [ref=f4e874]
+            - generic [ref=f4e877]:
+              - heading "Helpful Links" [level=2] [ref=f4e878]
+              - generic [ref=f4e880]:
+                - link [ref=f4e883]:
+                  - /url: https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server
+                  - text: Download the AWS Docs MCP Server
+                  - img "Opens in a new tab" [ref=f4e885]
+                - link [ref=f4e889]:
+                  - /url: https://console.aws.amazon.com/
+                  - text: Sign into the AWS Console
+                  - img "Opens in a new tab" [ref=f4e891]
+                - link [ref=f4e895]:
+                  - /url: https://repost.aws/
+                  - text: AWS re:Post
+                  - img "Opens in a new tab" [ref=f4e897]
+        - generic [ref=f4e899]:
+          - generic [ref=f4e900]:
+            - generic [ref=f4e901]:
+              - link "Privacy" [ref=f4e903]:
+                - /url: https://aws.amazon.com/privacy
+              - text: "|"
+            - generic [ref=f4e904]:
+              - link "Site terms" [ref=f4e906]:
+                - /url: https://aws.amazon.com/terms
+              - text: "|"
+            - generic [ref=f4e907]:
+              - link "Cookie preferences" [ref=f4e909]:
+                - /url: "#"
+              - text: "|"
+            - text: © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.
+          - button "Language English" [ref=f4e914]:
+            - generic "English" [ref=f4e915]
+      - button "Top" [ref=f4e922] [cursor=pointer]

@@ -1,0 +1,454 @@
+- generic [ref=f1e4]:
+  - banner [ref=f1e6]:
+    - link "Skip to main content" [ref=f1e7] [cursor=pointer]:
+      - /url: "#skip-link"
+    - generic [ref=f1e11]:
+      - 'link "Language Selector. Currently set to: English" [ref=f1e15] [cursor=pointer]':
+        - /url: "#"
+        - generic [ref=f1e16]: English
+      - link "preferences" [ref=f1e21]:
+        - /url: "#"
+        - generic [ref=f1e22]: Preferences
+      - link "Contact Us" [ref=f1e26]:
+        - /url: https://aws.amazon.com/contact-us/?cmpid=docs_headercta_contactus
+      - link "Feedback" [ref=f1e29]:
+        - /url: https://docs.aws.amazon.com/feedback/doc-feedback.html?hidden_service_name=Bedrock&topic_url=https%3A%2F%2Fdocs.aws.amazon.com%2Fbedrock%2Flatest%2Fuserguide%2Fwhat-is-bedrock.html
+    - generic [ref=f1e31]:
+      - link "AWS Documentation" [ref=f1e34] [cursor=pointer]:
+        - /url: https://docs.aws.amazon.com
+      - navigation "Documentation" [ref=f1e35]:
+        - generic [ref=f1e36]:
+          - button "Scroll left" [disabled] [ref=f1e38]
+          - generic [ref=f1e39]:
+            - link "Get started" [ref=f1e43] [cursor=pointer]:
+              - /url: "#"
+            - link "Service guides" [ref=f1e49] [cursor=pointer]:
+              - /url: "#"
+            - link "Developer tools" [ref=f1e55] [cursor=pointer]:
+              - /url: "#"
+            - link "AI resources" [ref=f1e61] [cursor=pointer]:
+              - /url: "#"
+          - button "Scroll right" [disabled] [ref=f1e65]
+      - generic [ref=f1e66]:
+        - button "Search in this guide" [ref=f1e69]
+        - link "Create an AWS Account" [ref=f1e73] [cursor=pointer]:
+          - /url: https://signin.aws.amazon.com/signup?request_type=builderId
+  - main [ref=f1e75]:
+    - navigation "Side navigation" [ref=f1e78]:
+      - generic [ref=f1e79]:
+        - button "Close side navigation" [ref=f1e81] [cursor=pointer]
+        - generic [ref=f1e83]:
+          - generic [ref=f1e84]:
+            - heading "Amazon Bedrock" [level=2] [ref=f1e85]
+            - heading "User Guide" [level=3] [ref=f1e86]
+          - list [ref=f1e89]:
+            - listitem [ref=f1e90]:
+              - link "Overview" [ref=f1e91] [cursor=pointer]:
+                - /url: what-is-bedrock.html
+            - listitem [ref=f1e94]:
+              - link "Quickstart" [ref=f1e95] [cursor=pointer]:
+                - /url: getting-started.html
+            - listitem [ref=f1e98]:
+              - generic [ref=f1e100]:
+                - button "Models at a glance" [ref=f1e101] [cursor=pointer]
+                - link "Models at a glance" [ref=f1e104] [cursor=pointer]:
+                  - /url: model-cards.html
+            - listitem [ref=f1e107]:
+              - generic [ref=f1e109]:
+                - button "Model availability & compatibility" [ref=f1e110] [cursor=pointer]
+                - link "Model availability & compatibility" [ref=f1e113] [cursor=pointer]:
+                  - /url: models.html
+            - listitem [ref=f1e116]:
+              - generic [ref=f1e118]:
+                - button "Build" [ref=f1e119] [cursor=pointer]
+                - link "Build" [ref=f1e122] [cursor=pointer]:
+                  - /url: build.html
+            - listitem [ref=f1e125]:
+              - generic [ref=f1e127]:
+                - button "Model customization" [ref=f1e128] [cursor=pointer]
+                - link "Model customization" [ref=f1e131] [cursor=pointer]:
+                  - /url: custom-models.html
+            - listitem [ref=f1e134]:
+              - generic [ref=f1e136]:
+                - button "Security, Guardrails, and Observability" [ref=f1e137] [cursor=pointer]
+                - link "Security, Guardrails, and Observability" [ref=f1e140] [cursor=pointer]:
+                  - /url: security.html
+            - listitem [ref=f1e143]:
+              - generic [ref=f1e145]:
+                - button "Capacity and Performance" [ref=f1e146] [cursor=pointer]
+                - link "Capacity and Performance" [ref=f1e149] [cursor=pointer]:
+                  - /url: capacity-limits-cost-optimization.html
+            - listitem [ref=f1e152]:
+              - generic [ref=f1e154]:
+                - button "Track usage and costs" [ref=f1e155] [cursor=pointer]
+                - link "Track usage and costs" [ref=f1e158] [cursor=pointer]:
+                  - /url: cost-management.html
+            - listitem [ref=f1e161]:
+              - generic [ref=f1e163]:
+                - button "Additional capabilities" [ref=f1e164] [cursor=pointer]
+                - link "Additional capabilities" [ref=f1e167] [cursor=pointer]:
+                  - /url: additional-capabilities.html
+            - listitem [ref=f1e170]:
+              - generic [ref=f1e172]:
+                - button "Claude Managed Agents" [ref=f1e173] [cursor=pointer]
+                - link "Claude Managed Agents" [ref=f1e176] [cursor=pointer]:
+                  - /url: claude-managed-agents-bedrock.html
+            - listitem [ref=f1e179]:
+              - generic [ref=f1e181]:
+                - button "Managed agents by OpenAI" [ref=f1e182] [cursor=pointer]
+                - link "Managed agents by OpenAI" [ref=f1e185] [cursor=pointer]:
+                  - /url: bedrock-managed-agents-openai.html
+            - listitem [ref=f1e188]:
+              - generic [ref=f1e190]:
+                - button "Code examples" [ref=f1e191] [cursor=pointer]
+                - link "Code examples" [ref=f1e194] [cursor=pointer]:
+                  - /url: service_code_examples.html
+            - listitem [ref=f1e197]:
+              - generic [ref=f1e199]:
+                - button "References/Advanced" [ref=f1e200] [cursor=pointer]
+                - link "References/Advanced" [ref=f1e203] [cursor=pointer]:
+                  - /url: references.html
+            - listitem [ref=f1e206]:
+              - link "AWS Glossary" [ref=f1e207] [cursor=pointer]:
+                - /url: glossary.html
+            - listitem [ref=f1e210]:
+              - link "Document history" [ref=f1e211] [cursor=pointer]:
+                - /url: bedrock-ug-doc-history.html
+    - generic [ref=f1e216]:
+      - navigation "Breadcrumbs" [ref=f1e220]:
+        - list [ref=f1e221]:
+          - listitem [ref=f1e222]:
+            - link "Documentation" [ref=f1e224] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/index.html
+          - listitem [ref=f1e228]:
+            - link "Amazon Bedrock" [ref=f1e230] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/index.html
+          - listitem [ref=f1e234]:
+            - link "User Guide" [disabled] [ref=f1e236]
+        - list [aria-hidden] [ref=f1e238]:
+          - listitem [ref=f1e239]:
+            - link [ref=f1e241] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/index.html
+              - generic [ref=f1e242]: Documentation
+          - listitem [ref=f1e245]:
+            - link [ref=f1e247] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/index.html
+              - generic [ref=f1e248]: Amazon Bedrock
+          - listitem [ref=f1e251]:
+            - generic [ref=f1e252]: User Guide
+      - generic [ref=f1e256]:
+        - generic:
+          - heading "Overview" [level=1] [ref=f1e258]
+          - generic [ref=f1e261]:
+            - link "Download PDF" [ref=f1e263] [cursor=pointer]:
+              - /url: /pdfs/bedrock/latest/userguide/bedrock-ug.pdf#what-is-bedrock
+              - generic [ref=f1e264]: PDF
+            - link "Subscribe to RSS" [ref=f1e267] [cursor=pointer]:
+              - /url: bedrock-ug.rss
+              - generic [ref=f1e268]: RSS
+            - link "Download Markdown" [ref=f1e271] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.md
+              - generic [ref=f1e272]: Markdown
+            - button "Agent Setup" [ref=f1e276] [cursor=pointer]
+            - generic [ref=f1e284]:
+              - switch "Focus mode" [ref=f1e287]
+              - generic [ref=f1e288]: Focus mode
+      - generic [ref=f1e295]:
+        - generic [ref=f1e302]:
+          - paragraph [ref=f1e303]:
+            - text: Amazon Bedrock is a fully managed service that provides secure, enterprise-grade access to
+            - link "high-performing foundation models" [ref=f1e304] [cursor=pointer]:
+              - /url: ./models.html
+            - text: from leading AI companies, enabling you to build and scale generative AI applications.
+          - generic [ref=f1e305]:
+            - heading "Quickstart" [level=2] [ref=f1e306]
+            - 'button "Copy link to the section: Quickstart" [ref=f1e314] [cursor=pointer]'
+          - paragraph [ref=f1e316]:
+            - text: Read the
+            - link "Quickstart" [ref=f1e317] [cursor=pointer]:
+              - /url: ./getting-started.html
+            - text: to write your first API call using Amazon Bedrock in under five minutes. For new applications, we recommend the
+            - link "bedrock-runtime" [ref=f1e318] [cursor=pointer]:
+              - /url: ./endpoints.html
+            - text: endpoint.
+          - generic [ref=f1e321]:
+            - generic [ref=f1e324]:
+              - button "Scroll left" [disabled] [ref=f1e326]
+              - tablist [ref=f1e328]:
+                - tab "Messages API" [selected] [ref=f1e330] [cursor=pointer]
+                - tab "Responses API" [ref=f1e334] [cursor=pointer]
+                - tab "Chat Completions API" [ref=f1e338] [cursor=pointer]
+                - tab "Converse API" [ref=f1e342] [cursor=pointer]
+                - tab "Invoke API" [ref=f1e346] [cursor=pointer]
+              - button "Scroll right" [ref=f1e350] [cursor=pointer]
+            - tabpanel "Messages API" [ref=f1e355]:
+              - generic [ref=f1e358]:
+                - generic [ref=f1e359]:
+                  - generic "Copy"
+                  - 'button "Copy from anthropic import Anthropic from aws_bedrock_token_generator import provide_token token = provide_token(region=\"us-east-1\") client = Anthropic( base_url=\"https://bedrock-runtime.us-east-1.amazonaws.com/anthropic\", api_key=token, ) response = client.messages.create( model=\"global.anthropic.claude-opus-4-7\", max_tokens=1024, messages=[{\"role\": \"user\", \"content\": \"Can you explain the features of Amazon Bedrock?\"}] ) print(response)" [ref=f1e360] [cursor=pointer]'
+                - code [ref=f1e362]: "from anthropic import Anthropic from aws_bedrock_token_generator import provide_token token = provide_token(region=\"us-east-1\") client = Anthropic( base_url=\"https://bedrock-runtime.us-east-1.amazonaws.com/anthropic\", api_key=token, ) response = client.messages.create( model=\"global.anthropic.claude-opus-4-7\", max_tokens=1024, messages=[{\"role\": \"user\", \"content\": \"Can you explain the features of Amazon Bedrock?\"}] ) print(response)"
+          - generic [ref=f1e363]:
+            - heading "Supported models" [level=2] [ref=f1e364]
+            - 'button "Copy link to the section: Supported models" [ref=f1e372] [cursor=pointer]'
+          - paragraph [ref=f1e374]:
+            - text: Amazon Bedrock supports
+            - link "100+ foundation models" [ref=f1e375] [cursor=pointer]:
+              - /url: ./models.html
+            - text: from industry-leading providers, including Amazon, Anthropic, DeepSeek, Moonshot AI, MiniMax, OpenAI, and xAI.
+          - table [ref=f1e378]:
+            - rowgroup [ref=f1e379]:
+              - row [ref=f1e380]:
+                - cell [ref=f1e381]:
+                  - img "Amazon logo." [ref=f1e383]
+                  - paragraph [ref=f1e384]: Amazon Nova
+                - cell [ref=f1e385]:
+                  - img "Anthropic logo." [ref=f1e387]
+                  - paragraph [ref=f1e388]: Claude
+                - cell [ref=f1e389]:
+                  - img "DeepSeek logo." [ref=f1e391]
+                  - paragraph [ref=f1e392]: DeepSeek
+                - cell [ref=f1e393]:
+                  - img "Moonshot AI logo." [ref=f1e395]
+                  - paragraph [ref=f1e396]: Kimi
+                - cell [ref=f1e397]:
+                  - img "MiniMax logo." [ref=f1e399]
+                  - paragraph [ref=f1e400]: MiniMax
+                - cell [ref=f1e401]:
+                  - img "OpenAI logo." [ref=f1e403]
+                  - paragraph [ref=f1e404]: OpenAI
+                - cell [ref=f1e405]:
+                  - img "xAI logo." [ref=f1e407]
+                  - paragraph [ref=f1e408]: xAI
+          - generic [ref=f1e409]:
+            - heading "What's new?" [level=2] [ref=f1e410]
+            - 'button "Copy link to the section: What''s new?" [ref=f1e418] [cursor=pointer]'
+          - list [ref=f1e421]:
+            - listitem [ref=f1e422]:
+              - paragraph [ref=f1e423]:
+                - link [ref=f1e424] [cursor=pointer]:
+                  - /url: https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/
+                  - text: OpenAI GPT-6 Astra is now generally available on Amazon Bedrock
+                  - img "Opens in a new tab" [ref=f1e426]
+                - text: ": GPT-6 Astra is OpenAI's newest and most capable model. It can reason through hard choices in business tasks. It can write and design polished content. It can also use computers and web browsers. The model has a 1,050,000-token context window shared between input and output, with up to 128,000 output tokens. See the"
+                - link "GPT-6 Astra" [ref=f1e427] [cursor=pointer]:
+                  - /url: ./model-card-openai-gpt-6-astra.html
+                - text: model card for details.
+            - listitem [ref=f1e428]:
+              - paragraph [ref=f1e429]:
+                - link [ref=f1e430] [cursor=pointer]:
+                  - /url: https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-grok-4-6/
+                  - text: Grok 4.6 from xAI now available in Amazon Bedrock
+                  - img "Opens in a new tab" [ref=f1e432]
+                - text: ": xAI's latest flagship model, built for long-running agents, coding, and knowledge work, with a 500K context window and configurable reasoning efforts (low, medium, high, xhigh). Available in all AWS Regions where Amazon Bedrock is offered. See the"
+                - link "Grok 4.6" [ref=f1e433] [cursor=pointer]:
+                  - /url: ./model-card-xai-grok-4-6.html
+                - text: model card for details.
+            - listitem [ref=f1e434]:
+              - paragraph [ref=f1e435]:
+                - link [ref=f1e436] [cursor=pointer]:
+                  - /url: https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-cross-region-openai-v2/
+                  - text: Amazon Bedrock expands API support and adds cross-Region inference for OpenAI models
+                  - img "Opens in a new tab" [ref=f1e438]
+                - text: ": OpenAI GPT-5.6 Sol, Terra, and Luna are now available on the"
+                - link "bedrock-runtime" [ref=f1e439] [cursor=pointer]:
+                  - /url: ./endpoints.html
+                - text: endpoint through the Responses, Converse, and Chat Completions APIs, and now support Global and Geo cross-Region inference for higher throughput and lower per-token cost (including new US Geo CRIS). See
+                - link "Cross-Region inference" [ref=f1e440] [cursor=pointer]:
+                  - /url: ./cross-region-inference.html
+                - text: for details.
+            - listitem [ref=f1e441]:
+              - paragraph [ref=f1e442]:
+                - link [ref=f1e443] [cursor=pointer]:
+                  - /url: https://aws.amazon.com/about-aws/whats-new/2026/08/openai-daybreak-red-and-blue-on-amazon-bedrock/
+                  - text: Daybreak Red and Daybreak Blue from OpenAI now available in Amazon Bedrock (limited availability)
+                  - img "Opens in a new tab" [ref=f1e445]
+                - text: ": Specialized cybersecurity models from OpenAI's Daybreak initiative, available to eligible customers. Daybreak Red (GPT-5.6 Cyber) is purpose-trained for vulnerability research, exploit reproduction, and mitigation development. Daybreak Blue (GPT-5.6 Sol) has safeguards calibrated for defensive cybersecurity work. See the"
+                - 'link "Daybreak Red: GPT-5.6 Cyber" [ref=f1e446] [cursor=pointer]':
+                  - /url: ./model-card-openai-gpt-56-cyber.html
+                - text: and
+                - 'link "Daybreak Blue: GPT-5.6 Sol" [ref=f1e447] [cursor=pointer]':
+                  - /url: ./model-card-openai-gpt-daybreak-blue-56-sol.html
+                - text: model cards for details.
+            - listitem [ref=f1e448]:
+              - paragraph [ref=f1e449]:
+                - link [ref=f1e450] [cursor=pointer]:
+                  - /url: https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-web/
+                  - text: Web Search now available in Amazon Bedrock
+                  - img "Opens in a new tab" [ref=f1e452]
+                - text: ": A built-in server-side tool that grounds OpenAI GPT models on Amazon Bedrock in current web knowledge through a single tool-use parameter in the Responses API, with no third-party search vendor to onboard. Search uses an AWS-hosted web index, and Fetch can optionally retrieve from the external web under explicit IAM control. Available in US East (N. Virginia), US East (Ohio), and US West (Oregon). See"
+                - link "Web Search" [ref=f1e453] [cursor=pointer]:
+                  - /url: ./web-search.html
+                - text: for details.
+            - listitem [ref=f1e454]:
+              - paragraph [ref=f1e455]:
+                - link [ref=f1e456] [cursor=pointer]:
+                  - /url: https://aws.amazon.com/about-aws/whats-new/2026/07/openai-gpt-sol-terra/
+                  - text: OpenAI GPT-5.6 Sol, Terra, and Luna now available in Amazon Bedrock
+                  - img "Opens in a new tab" [ref=f1e458]
+                - text: ": A family of models from OpenAI that ranges from advanced reasoning to fast, cost-effective inference, now generally available through the Responses API on Amazon Bedrock. See the"
+                - link "GPT-5.6 Sol" [ref=f1e459] [cursor=pointer]:
+                  - /url: ./model-card-openai-gpt-56-sol.html
+                - text: ","
+                - link "GPT-5.6 Terra" [ref=f1e460] [cursor=pointer]:
+                  - /url: ./model-card-openai-gpt-56-terra.html
+                - text: ", and"
+                - link "GPT-5.6 Luna" [ref=f1e461] [cursor=pointer]:
+                  - /url: ./model-card-openai-gpt-56-luna.html
+                - text: model cards for details.
+          - generic [ref=f1e462]:
+            - heading "Start building" [level=2] [ref=f1e463]
+            - 'button "Copy link to the section: Start building" [ref=f1e471] [cursor=pointer]'
+          - table [ref=f1e475]:
+            - rowgroup [ref=f1e476]:
+              - row [ref=f1e477]:
+                - cell [ref=f1e478]:
+                  - img "Cloud icon with bidirectional arrows indicating sync or data transfer." [ref=f1e480]
+                - cell [ref=f1e481]:
+                  - paragraph [ref=f1e482]:
+                    - text: Explore the
+                    - link "APIs" [ref=f1e483] [cursor=pointer]:
+                      - /url: ./apis.html
+                    - text: and
+                    - link "Endpoints" [ref=f1e484] [cursor=pointer]:
+                      - /url: ./endpoints.html
+                    - text: supported by Amazon Bedrock.
+              - row [ref=f1e485]:
+                - cell [ref=f1e486]:
+                  - img "Wrench and screwdriver icon on purple background." [ref=f1e488]
+                - cell [ref=f1e489]:
+                  - paragraph [ref=f1e490]:
+                    - text: Build using the
+                    - link "Making inference requests" [ref=f1e491] [cursor=pointer]:
+                      - /url: ./inference.html
+                    - text: operations provided by Amazon Bedrock.
+              - row [ref=f1e492]:
+                - cell [ref=f1e493]:
+                  - img "Amazon Bedrock model customization options including fine-tuning, continued pre-training, and distillation." [ref=f1e495]
+                - cell [ref=f1e496]:
+                  - paragraph [ref=f1e497]:
+                    - link "Customize your model to improve its performance for your use case" [ref=f1e498] [cursor=pointer]:
+                      - /url: ./custom-models.html
+        - generic [ref=f1e499]:
+          - button "Close page navigation and information panel" [ref=f1e501] [cursor=pointer]
+          - list [ref=f1e503]:
+            - listitem [ref=f1e504]:
+              - generic [ref=f1e506]:
+                - generic [ref=f1e507]: On this page
+                - navigation "On this page" [ref=f1e508]:
+                  - list [ref=f1e509]:
+                    - listitem [ref=f1e510]:
+                      - link "Quickstart" [ref=f1e511] [cursor=pointer]:
+                        - /url: "#quickstart"
+                    - listitem [ref=f1e513]:
+                      - link "Supported models" [ref=f1e514] [cursor=pointer]:
+                        - /url: "#featured-models"
+                    - listitem [ref=f1e516]:
+                      - link "What's new?" [ref=f1e517] [cursor=pointer]:
+                        - /url: "#whats-new"
+                    - listitem [ref=f1e519]:
+                      - link "Start building" [ref=f1e520] [cursor=pointer]:
+                        - /url: "#start-building"
+            - listitem [ref=f1e522]:
+              - complementary "Related resources" [ref=f1e524]:
+                - generic [ref=f1e525]:
+                  - generic [ref=f1e526]: Related resources
+                  - link "Amazon Bedrock API Reference" [ref=f1e530]:
+                    - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/index.html
+                  - link "AWS CLI commands for Amazon Bedrock" [ref=f1e533]:
+                    - /url: https://docs.aws.amazon.com/cli/latest/reference/bedrock/
+                  - link [ref=f1e536]:
+                    - /url: https://aws.amazon.com/tools/
+                    - text: SDKs & Tools
+                    - img "Opens in a new tab" [ref=f1e538]
+            - listitem [ref=f1e540]:
+              - generic [ref=f1e543]:
+                - generic [ref=f1e545]:
+                  - generic [ref=f1e546]: Did this page help you?
+                  - generic [ref=f1e550]:
+                    - button "Yes-This page is helpful." [ref=f1e552] [cursor=pointer]: "Yes"
+                    - button "No-This page is not helpful." [ref=f1e555] [cursor=pointer]: "No"
+                    - generic:
+                      - status
+                - link "Provide feedback" [ref=f1e560]:
+                  - /url: https://docs.aws.amazon.com/feedback/doc-feedback.html?hidden_service_name=Bedrock&topic_url=https%3A%2F%2Fdocs.aws.amazon.com%2Fbedrock%2Flatest%2Fuserguide%2Fwhat-is-bedrock.html
+        - generic [ref=f1e564]:
+          - strong [ref=f1e565]: "Next topic:"
+          - link "Quickstart" [ref=f1e567]:
+            - /url: ./getting-started.html
+  - contentinfo [ref=f1e568]:
+    - generic [ref=f1e570]:
+      - generic [ref=f1e571]:
+        - generic [ref=f1e572]:
+          - generic:
+            - generic [ref=f1e574]:
+              - heading "Get Started" [level=2] [ref=f1e575]
+              - generic [ref=f1e577]:
+                - link [ref=f1e580]:
+                  - /url: https://aws.amazon.com/getting-started/hands-on/
+                  - text: AWS Hands-On Tutorials
+                  - img "Opens in a new tab" [ref=f1e582]
+                - link [ref=f1e586]:
+                  - /url: https://aws.amazon.com/solutions/
+                  - text: AWS Solutions Library
+                  - img "Opens in a new tab" [ref=f1e588]
+                - link "AWS Decision Guides" [ref=f1e592]:
+                  - /url: https://docs.aws.amazon.com/decision-guides/
+            - generic [ref=f1e594]:
+              - heading "Service Guides" [level=2] [ref=f1e595]
+              - generic [ref=f1e597]:
+                - link "Choosing a generative AI service" [ref=f1e600]:
+                  - /url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html
+                - link "AWS service guides" [ref=f1e603]:
+                  - /url: https://docs.aws.amazon.com/#products
+                - link [ref=f1e606]:
+                  - /url: https://github.com/aws-samples/sample-developer-tutorials
+                  - text: AWS CLI Tutorials on GitHub
+                  - img "Opens in a new tab" [ref=f1e608]
+            - generic [ref=f1e611]:
+              - heading "Developer Tools" [level=2] [ref=f1e612]
+              - generic [ref=f1e614]:
+                - link "AWS Code Example Library" [ref=f1e617]:
+                  - /url: https://docs.aws.amazon.com/code-library/latest/ug/what-is-code-library.html
+                - link "AWS CLI" [ref=f1e620]:
+                  - /url: https://docs.aws.amazon.com/cli/
+                - link [ref=f1e623]:
+                  - /url: https://builder.aws.com/
+                  - text: AWS Builder Center
+                  - img "Opens in a new tab" [ref=f1e625]
+                - link [ref=f1e629]:
+                  - /url: https://aws.amazon.com/blogs/developer/
+                  - text: AWS Developer Tools Blog
+                  - img "Opens in a new tab" [ref=f1e631]
+            - generic [ref=f1e634]:
+              - heading "Helpful Links" [level=2] [ref=f1e635]
+              - generic [ref=f1e637]:
+                - link [ref=f1e640]:
+                  - /url: https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server
+                  - text: Download the AWS Docs MCP Server
+                  - img "Opens in a new tab" [ref=f1e642]
+                - link [ref=f1e646]:
+                  - /url: https://console.aws.amazon.com/
+                  - text: Sign into the AWS Console
+                  - img "Opens in a new tab" [ref=f1e648]
+                - link [ref=f1e652]:
+                  - /url: https://repost.aws/
+                  - text: AWS re:Post
+                  - img "Opens in a new tab" [ref=f1e654]
+        - generic [ref=f1e656]:
+          - generic [ref=f1e657]:
+            - generic [ref=f1e658]:
+              - link "Privacy" [ref=f1e660]:
+                - /url: https://aws.amazon.com/privacy
+              - text: "|"
+            - generic [ref=f1e661]:
+              - link "Site terms" [ref=f1e663]:
+                - /url: https://aws.amazon.com/terms
+              - text: "|"
+            - generic [ref=f1e664]:
+              - link "Cookie preferences" [ref=f1e666]:
+                - /url: "#"
+              - text: "|"
+            - text: © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.
+          - button "Language English" [ref=f1e671]:
+            - generic "English" [ref=f1e672]
+      - button "Top" [ref=f1e679] [cursor=pointer]

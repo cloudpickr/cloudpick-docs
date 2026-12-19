@@ -1,0 +1,971 @@
+- generic [ref=f3e4]:
+  - banner [ref=f3e6]:
+    - link "Skip to main content" [ref=f3e7] [cursor=pointer]:
+      - /url: "#skip-link"
+    - generic [ref=f3e11]:
+      - 'link "Language Selector. Currently set to: English" [ref=f3e15] [cursor=pointer]':
+        - /url: "#"
+        - generic [ref=f3e16]: English
+      - link "preferences" [ref=f3e21]:
+        - /url: "#"
+        - generic [ref=f3e22]: Preferences
+      - link "Contact Us" [ref=f3e26]:
+        - /url: https://aws.amazon.com/contact-us/?cmpid=docs_headercta_contactus
+      - link "Feedback" [ref=f3e29]:
+        - /url: https://docs.aws.amazon.com/feedback/doc-feedback.html?hidden_service_name=Bedrock&topic_url=https%3A%2F%2Fdocs.aws.amazon.com%2Fbedrock%2Flatest%2Fuserguide%2Fmodel-cards.html
+    - generic [ref=f3e31]:
+      - link "AWS Documentation" [ref=f3e34] [cursor=pointer]:
+        - /url: https://docs.aws.amazon.com
+      - navigation "Documentation" [ref=f3e35]:
+        - generic [ref=f3e36]:
+          - button "Scroll left" [disabled] [ref=f3e38]
+          - generic [ref=f3e39]:
+            - link "Get started" [ref=f3e43] [cursor=pointer]:
+              - /url: "#"
+            - link "Service guides" [ref=f3e49] [cursor=pointer]:
+              - /url: "#"
+            - link "Developer tools" [ref=f3e55] [cursor=pointer]:
+              - /url: "#"
+            - link "AI resources" [ref=f3e61] [cursor=pointer]:
+              - /url: "#"
+          - button "Scroll right" [disabled] [ref=f3e65]
+      - generic [ref=f3e66]:
+        - button "Search in this guide" [ref=f3e69]
+        - link "Create an AWS Account" [ref=f3e73] [cursor=pointer]:
+          - /url: https://signin.aws.amazon.com/signup?request_type=builderId
+  - main [ref=f3e75]:
+    - navigation "Side navigation" [ref=f3e78]:
+      - generic [ref=f3e79]:
+        - button "Close side navigation" [ref=f3e81] [cursor=pointer]
+        - generic [ref=f3e83]:
+          - generic [ref=f3e84]:
+            - heading "Amazon Bedrock" [level=2] [ref=f3e85]
+            - heading "User Guide" [level=3] [ref=f3e86]
+          - list [ref=f3e89]:
+            - listitem [ref=f3e90]:
+              - link "Overview" [ref=f3e91] [cursor=pointer]:
+                - /url: what-is-bedrock.html
+            - listitem [ref=f3e94]:
+              - link "Quickstart" [ref=f3e95] [cursor=pointer]:
+                - /url: getting-started.html
+            - listitem [ref=f3e98]:
+              - generic [ref=f3e99]:
+                - generic [ref=f3e100]:
+                  - button "Models at a glance" [expanded] [ref=f3e101] [cursor=pointer]
+                  - link "Models at a glance" [ref=f3e104] [cursor=pointer]:
+                    - /url: model-cards.html
+                - group "Models at a glance" [ref=f3e107]:
+                  - list [ref=f3e110]:
+                    - listitem [ref=f3e111]:
+                      - generic [ref=f3e113]:
+                        - button "AI21 Labs" [ref=f3e114] [cursor=pointer]
+                        - link "AI21 Labs" [ref=f3e117] [cursor=pointer]:
+                          - /url: model-cards-ai21-labs.html
+                    - listitem [ref=f3e120]:
+                      - generic [ref=f3e122]:
+                        - button "Amazon" [ref=f3e123] [cursor=pointer]
+                        - link "Amazon" [ref=f3e126] [cursor=pointer]:
+                          - /url: model-cards-amazon.html
+                    - listitem [ref=f3e129]:
+                      - generic [ref=f3e131]:
+                        - button "Anthropic" [ref=f3e132] [cursor=pointer]
+                        - link "Anthropic" [ref=f3e135] [cursor=pointer]:
+                          - /url: model-cards-anthropic.html
+                    - listitem [ref=f3e138]:
+                      - generic [ref=f3e140]:
+                        - button "Cohere" [ref=f3e141] [cursor=pointer]
+                        - link "Cohere" [ref=f3e144] [cursor=pointer]:
+                          - /url: model-cards-cohere.html
+                    - listitem [ref=f3e147]:
+                      - generic [ref=f3e149]:
+                        - button "DeepSeek" [ref=f3e150] [cursor=pointer]
+                        - link "DeepSeek" [ref=f3e153] [cursor=pointer]:
+                          - /url: model-cards-deepseek.html
+                    - listitem [ref=f3e156]:
+                      - generic [ref=f3e158]:
+                        - button "Google" [ref=f3e159] [cursor=pointer]
+                        - link "Google" [ref=f3e162] [cursor=pointer]:
+                          - /url: model-cards-google.html
+                    - listitem [ref=f3e165]:
+                      - generic [ref=f3e167]:
+                        - button "Luma AI" [ref=f3e168] [cursor=pointer]
+                        - link "Luma AI" [ref=f3e171] [cursor=pointer]:
+                          - /url: model-cards-luma-ai.html
+                    - listitem [ref=f3e174]:
+                      - generic [ref=f3e176]:
+                        - button "Meta" [ref=f3e177] [cursor=pointer]
+                        - link "Meta" [ref=f3e180] [cursor=pointer]:
+                          - /url: model-cards-meta.html
+                    - listitem [ref=f3e183]:
+                      - generic [ref=f3e185]:
+                        - button "MiniMax" [ref=f3e186] [cursor=pointer]
+                        - link "MiniMax" [ref=f3e189] [cursor=pointer]:
+                          - /url: model-cards-minimax.html
+                    - listitem [ref=f3e192]:
+                      - generic [ref=f3e194]:
+                        - button "Mistral AI" [ref=f3e195] [cursor=pointer]
+                        - link "Mistral AI" [ref=f3e198] [cursor=pointer]:
+                          - /url: model-cards-mistral-ai.html
+                    - listitem [ref=f3e201]:
+                      - generic [ref=f3e203]:
+                        - button "Moonshot AI" [ref=f3e204] [cursor=pointer]
+                        - link "Moonshot AI" [ref=f3e207] [cursor=pointer]:
+                          - /url: model-cards-moonshot-ai.html
+                    - listitem [ref=f3e210]:
+                      - generic [ref=f3e212]:
+                        - button "NVIDIA" [ref=f3e213] [cursor=pointer]
+                        - link "NVIDIA" [ref=f3e216] [cursor=pointer]:
+                          - /url: model-cards-nvidia.html
+                    - listitem [ref=f3e219]:
+                      - generic [ref=f3e221]:
+                        - button "OpenAI" [ref=f3e222] [cursor=pointer]
+                        - link "OpenAI" [ref=f3e225] [cursor=pointer]:
+                          - /url: model-cards-openai.html
+                    - listitem [ref=f3e228]:
+                      - generic [ref=f3e230]:
+                        - button "Qwen" [ref=f3e231] [cursor=pointer]
+                        - link "Qwen" [ref=f3e234] [cursor=pointer]:
+                          - /url: model-cards-qwen.html
+                    - listitem [ref=f3e237]:
+                      - generic [ref=f3e239]:
+                        - button "Stability AI" [ref=f3e240] [cursor=pointer]
+                        - link "Stability AI" [ref=f3e243] [cursor=pointer]:
+                          - /url: model-cards-stability-ai.html
+                    - listitem [ref=f3e246]:
+                      - generic [ref=f3e248]:
+                        - button "TwelveLabs" [ref=f3e249] [cursor=pointer]
+                        - link "TwelveLabs" [ref=f3e252] [cursor=pointer]:
+                          - /url: model-cards-twelvelabs.html
+                    - listitem [ref=f3e255]:
+                      - generic [ref=f3e257]:
+                        - button "Writer" [ref=f3e258] [cursor=pointer]
+                        - link "Writer" [ref=f3e261] [cursor=pointer]:
+                          - /url: model-cards-writer.html
+                    - listitem [ref=f3e264]:
+                      - generic [ref=f3e266]:
+                        - button "xAI" [ref=f3e267] [cursor=pointer]
+                        - link "xAI" [ref=f3e270] [cursor=pointer]:
+                          - /url: model-cards-xai.html
+                    - listitem [ref=f3e273]:
+                      - generic [ref=f3e275]:
+                        - button "Z.AI" [ref=f3e276] [cursor=pointer]
+                        - link "Z.AI" [ref=f3e279] [cursor=pointer]:
+                          - /url: model-cards-zai.html
+            - listitem [ref=f3e282]:
+              - generic [ref=f3e284]:
+                - button "Model availability & compatibility" [ref=f3e285] [cursor=pointer]
+                - link "Model availability & compatibility" [ref=f3e288] [cursor=pointer]:
+                  - /url: models.html
+            - listitem [ref=f3e291]:
+              - generic [ref=f3e293]:
+                - button "Build" [ref=f3e294] [cursor=pointer]
+                - link "Build" [ref=f3e297] [cursor=pointer]:
+                  - /url: build.html
+            - listitem [ref=f3e300]:
+              - generic [ref=f3e302]:
+                - button "Model customization" [ref=f3e303] [cursor=pointer]
+                - link "Model customization" [ref=f3e306] [cursor=pointer]:
+                  - /url: custom-models.html
+            - listitem [ref=f3e309]:
+              - generic [ref=f3e311]:
+                - button "Security, Guardrails, and Observability" [ref=f3e312] [cursor=pointer]
+                - link "Security, Guardrails, and Observability" [ref=f3e315] [cursor=pointer]:
+                  - /url: security.html
+            - listitem [ref=f3e318]:
+              - generic [ref=f3e320]:
+                - button "Capacity and Performance" [ref=f3e321] [cursor=pointer]
+                - link "Capacity and Performance" [ref=f3e324] [cursor=pointer]:
+                  - /url: capacity-limits-cost-optimization.html
+            - listitem [ref=f3e327]:
+              - generic [ref=f3e329]:
+                - button "Track usage and costs" [ref=f3e330] [cursor=pointer]
+                - link "Track usage and costs" [ref=f3e333] [cursor=pointer]:
+                  - /url: cost-management.html
+            - listitem [ref=f3e336]:
+              - generic [ref=f3e338]:
+                - button "Additional capabilities" [ref=f3e339] [cursor=pointer]
+                - link "Additional capabilities" [ref=f3e342] [cursor=pointer]:
+                  - /url: additional-capabilities.html
+            - listitem [ref=f3e345]:
+              - generic [ref=f3e347]:
+                - button "Claude Managed Agents" [ref=f3e348] [cursor=pointer]
+                - link "Claude Managed Agents" [ref=f3e351] [cursor=pointer]:
+                  - /url: claude-managed-agents-bedrock.html
+            - listitem [ref=f3e354]:
+              - generic [ref=f3e356]:
+                - button "Managed agents by OpenAI" [ref=f3e357] [cursor=pointer]
+                - link "Managed agents by OpenAI" [ref=f3e360] [cursor=pointer]:
+                  - /url: bedrock-managed-agents-openai.html
+            - listitem [ref=f3e363]:
+              - generic [ref=f3e365]:
+                - button "Code examples" [ref=f3e366] [cursor=pointer]
+                - link "Code examples" [ref=f3e369] [cursor=pointer]:
+                  - /url: service_code_examples.html
+            - listitem [ref=f3e372]:
+              - generic [ref=f3e374]:
+                - button "References/Advanced" [ref=f3e375] [cursor=pointer]
+                - link "References/Advanced" [ref=f3e378] [cursor=pointer]:
+                  - /url: references.html
+            - listitem [ref=f3e381]:
+              - link "AWS Glossary" [ref=f3e382] [cursor=pointer]:
+                - /url: glossary.html
+            - listitem [ref=f3e385]:
+              - link "Document history" [ref=f3e386] [cursor=pointer]:
+                - /url: bedrock-ug-doc-history.html
+    - generic [ref=f3e391]:
+      - navigation "Breadcrumbs" [ref=f3e395]:
+        - list [ref=f3e396]:
+          - listitem [ref=f3e397]:
+            - link "Documentation" [ref=f3e399] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/index.html
+          - listitem [ref=f3e403]:
+            - link "Amazon Bedrock" [ref=f3e405] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/index.html
+          - listitem [ref=f3e409]:
+            - link "User Guide" [disabled] [ref=f3e411]
+        - list [aria-hidden] [ref=f3e413]:
+          - listitem [ref=f3e414]:
+            - link [ref=f3e416] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/index.html
+              - generic [ref=f3e417]: Documentation
+          - listitem [ref=f3e420]:
+            - link [ref=f3e422] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/index.html
+              - generic [ref=f3e423]: Amazon Bedrock
+          - listitem [ref=f3e426]:
+            - generic [ref=f3e427]: User Guide
+      - generic [ref=f3e431]:
+        - generic:
+          - heading "Models at a glance" [level=1] [ref=f3e433]
+          - generic [ref=f3e436]:
+            - link "Download PDF" [ref=f3e438] [cursor=pointer]:
+              - /url: /pdfs/bedrock/latest/userguide/bedrock-ug.pdf#model-cards
+              - generic [ref=f3e439]: PDF
+            - link "Subscribe to RSS" [ref=f3e442] [cursor=pointer]:
+              - /url: bedrock-ug.rss
+              - generic [ref=f3e443]: RSS
+            - link "Download Markdown" [ref=f3e446] [cursor=pointer]:
+              - /url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md
+              - generic [ref=f3e447]: Markdown
+            - button "Agent Setup" [ref=f3e451] [cursor=pointer]
+            - generic [ref=f3e459]:
+              - switch "Focus mode" [ref=f3e462]
+              - generic [ref=f3e463]: Focus mode
+      - generic [ref=f3e470]:
+        - generic [ref=f3e477]:
+          - paragraph [ref=f3e478]: With access to hundreds of top foundation models (FMs) to power your applications and the ability to swap them in and out without rewriting code, Amazon Bedrock gives you the flexibility to build and innovate as your needs evolve.
+          - generic [ref=f3e479]:
+            - heading "Models supported" [level=2] [ref=f3e480]
+            - 'button "Copy link to the section: Models supported" [ref=f3e488] [cursor=pointer]'
+          - table [ref=f3e492]:
+            - rowgroup [ref=f3e493]:
+              - row [ref=f3e494]:
+                - columnheader "Logo" [ref=f3e495]
+                - columnheader "Provider" [ref=f3e496]
+                - columnheader "Supported models" [ref=f3e497]
+            - rowgroup [ref=f3e498]:
+              - row [ref=f3e499]:
+                - cell [ref=f3e500]:
+                  - img "AI21 Labs logo." [ref=f3e502]
+                - cell [ref=f3e503]:
+                  - link "AI21 Labs" [ref=f3e504] [cursor=pointer]:
+                    - /url: ./model-cards-ai21-labs.html
+                - cell [ref=f3e505]:
+                  - paragraph [ref=f3e506]:
+                    - link "Jamba 1.5 Large" [ref=f3e507] [cursor=pointer]:
+                      - /url: ./model-card-ai21-labs-jamba-1-5-large.html
+                    - text: ","
+                    - link "Jamba 1.5 Mini" [ref=f3e508] [cursor=pointer]:
+                      - /url: ./model-card-ai21-labs-jamba-1-5-mini.html
+              - row [ref=f3e509]:
+                - cell [ref=f3e510]:
+                  - img "Amazon logo." [ref=f3e512]
+                - cell [ref=f3e513]:
+                  - link "Amazon" [ref=f3e514] [cursor=pointer]:
+                    - /url: ./model-cards-amazon.html
+                - cell [ref=f3e515]:
+                  - paragraph [ref=f3e516]:
+                    - text: "Ergo:"
+                    - link "Amazon Ergo-1.0" [ref=f3e517] [cursor=pointer]:
+                      - /url: ./model-card-amazon-ergo-1-0.html
+                  - paragraph [ref=f3e518]:
+                    - text: "Nova:"
+                    - link "Amazon Nova Multimodal Embeddings" [ref=f3e519] [cursor=pointer]:
+                      - /url: ./model-card-amazon-amazon-nova-multimodal-embeddings.html
+                    - text: ","
+                    - link "Nova 2 Lite" [ref=f3e520] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-2-lite.html
+                    - text: ","
+                    - link "Nova 2.5 Sonic" [ref=f3e521] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-2-5-sonic.html
+                    - text: ","
+                    - link "Nova 2 Sonic" [ref=f3e522] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-2-sonic.html
+                    - text: ","
+                    - link "Nova Canvas" [ref=f3e523] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-canvas.html
+                    - text: ","
+                    - link "Nova Lite" [ref=f3e524] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-lite.html
+                    - text: ","
+                    - link "Nova Micro" [ref=f3e525] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-micro.html
+                    - text: ","
+                    - link "Nova Pro" [ref=f3e526] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-pro.html
+                    - text: ","
+                    - link "Nova Reel" [ref=f3e527] [cursor=pointer]:
+                      - /url: ./model-card-amazon-nova-reel.html
+                  - paragraph [ref=f3e528]:
+                    - text: "Titan:"
+                    - link "Titan Embeddings G1 - Text" [ref=f3e529] [cursor=pointer]:
+                      - /url: ./model-card-amazon-titan-embeddings-g1---text.html
+                    - text: ","
+                    - link "Titan Multimodal Embeddings G1" [ref=f3e530] [cursor=pointer]:
+                      - /url: ./model-card-amazon-titan-multimodal-embeddings-g1.html
+                    - text: ","
+                    - link "Titan Text Embeddings V2" [ref=f3e531] [cursor=pointer]:
+                      - /url: ./model-card-amazon-titan-text-embeddings-v2.html
+                    - text: ","
+                    - link "Titan Embeddings G1 - Text v2" [ref=f3e532] [cursor=pointer]:
+                      - /url: ./model-card-amazon-titan-text-embeddings-v2-2.html
+              - row [ref=f3e533]:
+                - cell [ref=f3e534]:
+                  - img "Anthropic logo." [ref=f3e536]
+                - cell [ref=f3e537]:
+                  - link "Anthropic" [ref=f3e538] [cursor=pointer]:
+                    - /url: ./model-cards-anthropic.html
+                - cell [ref=f3e539]:
+                  - paragraph [ref=f3e540]:
+                    - text: "Claude 5.x:"
+                    - link "Claude Fable 5.2" [ref=f3e541] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-fable-5-2.html
+                    - text: ","
+                    - link "Claude Mythos 5.2" [ref=f3e542] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-mythos-5-2.html
+                    - text: ","
+                    - link "Claude Haiku 5.5" [ref=f3e543] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-haiku-5-5.html
+                    - text: ","
+                    - link "Claude Sonnet 5.5" [ref=f3e544] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-sonnet-5-5.html
+                    - text: ","
+                    - link "Claude Opus 5.5" [ref=f3e545] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-5-5.html
+                    - text: ","
+                    - link "Claude Fable 5.1" [ref=f3e546] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-fable-5-1.html
+                    - text: ","
+                    - link "Claude Mythos 5.1" [ref=f3e547] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-mythos-5-1.html
+                    - text: ","
+                    - link "Claude Opus 5" [ref=f3e548] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-5.html
+                    - text: ","
+                    - link "Claude Sonnet 5" [ref=f3e549] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-sonnet-5.html
+                    - text: ","
+                    - link "Claude Mythos 5" [ref=f3e550] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-mythos-5.html
+                    - text: ","
+                    - link "Claude Fable 5" [ref=f3e551] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-fable-5.html
+                  - paragraph [ref=f3e552]:
+                    - text: "Claude 4.x:"
+                    - link "Claude Opus 4.8" [ref=f3e553] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-4-8.html
+                    - text: ","
+                    - link "Claude Opus 4.7" [ref=f3e554] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-4-7.html
+                    - text: ","
+                    - link "Claude Opus 4.6" [ref=f3e555] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-4-6.html
+                    - text: ","
+                    - link "Claude Sonnet 4.6" [ref=f3e556] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-sonnet-4-6.html
+                    - text: ","
+                    - link "Claude Haiku 4.5" [ref=f3e557] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-haiku-4-5.html
+                    - text: ","
+                    - link "Claude Opus 4.5" [ref=f3e558] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-4-5.html
+                    - text: ","
+                    - link "Claude Sonnet 4.5" [ref=f3e559] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-sonnet-4-5.html
+                    - text: ","
+                    - link "Claude Sonnet 4" [ref=f3e560] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-sonnet-4.html
+                    - text: ","
+                    - link "Claude Opus 4.1" [ref=f3e561] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-opus-4-1.html
+                  - paragraph [ref=f3e562]:
+                    - text: "Claude 3.x:"
+                    - link "Claude 3 Haiku" [ref=f3e563] [cursor=pointer]:
+                      - /url: ./model-card-anthropic-claude-3-haiku.html
+              - row [ref=f3e564]:
+                - cell [ref=f3e565]:
+                  - img "Cohere logo." [ref=f3e567]
+                - cell [ref=f3e568]:
+                  - link "Cohere" [ref=f3e569] [cursor=pointer]:
+                    - /url: ./model-cards-cohere.html
+                - cell [ref=f3e570]:
+                  - paragraph [ref=f3e571]:
+                    - link "Rerank 3.5" [ref=f3e572] [cursor=pointer]:
+                      - /url: ./model-card-cohere-rerank-3-5.html
+                    - text: ","
+                    - link "Command R" [ref=f3e573] [cursor=pointer]:
+                      - /url: ./model-card-cohere-command-r.html
+                    - text: ","
+                    - link "Command R+" [ref=f3e574] [cursor=pointer]:
+                      - /url: ./model-card-cohere-command-r-plus.html
+                    - text: ","
+                    - link "Embed English" [ref=f3e575] [cursor=pointer]:
+                      - /url: ./model-card-cohere-embed-english.html
+                    - text: ","
+                    - link "Embed Multilingual" [ref=f3e576] [cursor=pointer]:
+                      - /url: ./model-card-cohere-embed-multilingual.html
+                    - text: ","
+                    - link "Embed v4" [ref=f3e577] [cursor=pointer]:
+                      - /url: ./model-card-cohere-embed-v4.html
+              - row [ref=f3e578]:
+                - cell [ref=f3e579]:
+                  - img "DeepSeek logo." [ref=f3e581]
+                - cell [ref=f3e582]:
+                  - link "DeepSeek" [ref=f3e583] [cursor=pointer]:
+                    - /url: ./model-cards-deepseek.html
+                - cell [ref=f3e584]:
+                  - paragraph [ref=f3e585]:
+                    - link "DeepSeek V3.2" [ref=f3e586] [cursor=pointer]:
+                      - /url: ./model-card-deepseek-deepseek-v3-2.html
+                    - text: ","
+                    - link "DeepSeek-V3.1" [ref=f3e587] [cursor=pointer]:
+                      - /url: ./model-card-deepseek-deepseek-v3-1.html
+                    - text: ","
+                    - link "DeepSeek-R1" [ref=f3e588] [cursor=pointer]:
+                      - /url: ./model-card-deepseek-deepseek-r1.html
+              - row [ref=f3e589]:
+                - cell [ref=f3e590]:
+                  - img "Google logo." [ref=f3e592]
+                - cell [ref=f3e593]:
+                  - link "Google" [ref=f3e594] [cursor=pointer]:
+                    - /url: ./model-cards-google.html
+                - cell [ref=f3e595]:
+                  - paragraph [ref=f3e596]:
+                    - text: "Gemma 4:"
+                    - link "Gemma 4 31B" [ref=f3e597] [cursor=pointer]:
+                      - /url: ./model-card-google-gemma-4-31b.html
+                    - text: ","
+                    - link "Gemma 4 26B-A4B" [ref=f3e598] [cursor=pointer]:
+                      - /url: ./model-card-google-gemma-4-26b-a4b.html
+                    - text: ","
+                    - link "Gemma 4 E2B" [ref=f3e599] [cursor=pointer]:
+                      - /url: ./model-card-google-gemma-4-e2b.html
+                    - text: "; Gemma 3:"
+                    - link "Gemma 3 12B IT" [ref=f3e600] [cursor=pointer]:
+                      - /url: ./model-card-google-gemma-3-12b-it.html
+                    - text: ","
+                    - link "Gemma 3 27B PT" [ref=f3e601] [cursor=pointer]:
+                      - /url: ./model-card-google-gemma-3-27b-pt.html
+                    - text: ","
+                    - link "Gemma 3 4B IT" [ref=f3e602] [cursor=pointer]:
+                      - /url: ./model-card-google-gemma-3-4b-it.html
+              - row [ref=f3e603]:
+                - cell [ref=f3e604]:
+                  - img "Luma AI logo." [ref=f3e606]
+                - cell [ref=f3e607]:
+                  - link "Luma AI" [ref=f3e608] [cursor=pointer]:
+                    - /url: ./model-cards-luma-ai.html
+                - cell [ref=f3e609]:
+                  - paragraph [ref=f3e610]:
+                    - link "Ray2" [ref=f3e611] [cursor=pointer]:
+                      - /url: ./model-card-luma-ai-ray2.html
+              - row [ref=f3e612]:
+                - cell [ref=f3e613]:
+                  - img "Meta logo." [ref=f3e615]
+                - cell [ref=f3e616]:
+                  - link "Meta" [ref=f3e617] [cursor=pointer]:
+                    - /url: ./model-cards-meta.html
+                - cell [ref=f3e618]:
+                  - paragraph [ref=f3e619]:
+                    - text: "Meta 3.x:"
+                    - link "Llama 3.3 70B Instruct" [ref=f3e620] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-3-70b-instruct.html
+                    - text: ","
+                    - link "Llama 3.2 11B Instruct" [ref=f3e621] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-2-11b-instruct.html
+                    - text: ","
+                    - link "Llama 3.2 1B Instruct" [ref=f3e622] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-2-1b-instruct.html
+                    - text: ","
+                    - link "Llama 3.2 3B Instruct" [ref=f3e623] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-2-3b-instruct.html
+                    - text: ","
+                    - link "Llama 3.2 90B Instruct" [ref=f3e624] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-2-90b-instruct.html
+                    - text: ","
+                    - link "Llama 3.1 405B Instruct" [ref=f3e625] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-1-405b-instruct.html
+                    - text: ","
+                    - link "Llama 3.1 70B Instruct" [ref=f3e626] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-1-70b-instruct.html
+                    - text: ","
+                    - link "Llama 3.1 8B Instruct" [ref=f3e627] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-1-8b-instruct.html
+                    - text: ;
+                    - link "Llama 3 70B Instruct" [ref=f3e628] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-70b-instruct.html
+                    - text: ","
+                    - link "Llama 3 8B Instruct" [ref=f3e629] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-3-8b-instruct.html
+                    - text: ","
+                    - link "Llama 4 Maverick 17B Instruct" [ref=f3e630] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-4-maverick-17b-instruct.html
+                    - text: ","
+                    - link "Llama 4 Scout 17B Instruct" [ref=f3e631] [cursor=pointer]:
+                      - /url: ./model-card-meta-llama-4-scout-17b-instruct.html
+              - row [ref=f3e632]:
+                - cell [ref=f3e633]:
+                  - img "MiniMax logo." [ref=f3e635]
+                - cell [ref=f3e636]:
+                  - link "MiniMax" [ref=f3e637] [cursor=pointer]:
+                    - /url: ./model-cards-minimax.html
+                - cell [ref=f3e638]:
+                  - paragraph [ref=f3e639]:
+                    - link "MiniMax M2.5" [ref=f3e640] [cursor=pointer]:
+                      - /url: ./model-card-minimax-minimax-m2-5.html
+                    - text: ","
+                    - link "MiniMax M2.1" [ref=f3e641] [cursor=pointer]:
+                      - /url: ./model-card-minimax-minimax-m2-1.html
+                    - text: ","
+                    - link "MiniMax M2" [ref=f3e642] [cursor=pointer]:
+                      - /url: ./model-card-minimax-minimax-m2.html
+              - row [ref=f3e643]:
+                - cell [ref=f3e644]:
+                  - img "Mistral AI logo." [ref=f3e646]
+                - cell [ref=f3e647]:
+                  - link "Mistral AI" [ref=f3e648] [cursor=pointer]:
+                    - /url: ./model-cards-mistral-ai.html
+                - cell [ref=f3e649]:
+                  - paragraph [ref=f3e650]:
+                    - link "Ministral 14B 3.0" [ref=f3e651] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-ministral-14b-3-0.html
+                    - text: ","
+                    - link "Devstral 2 123B" [ref=f3e652] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-devstral-2-123b.html
+                    - text: ","
+                    - link "Magistral Small 2509" [ref=f3e653] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-magistral-small-2509.html
+                    - text: ","
+                    - link "Ministral 3 8B" [ref=f3e654] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-ministral-3-8b.html
+                    - text: ","
+                    - link "Ministral 3B" [ref=f3e655] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-ministral-3b.html
+                    - text: ","
+                    - link "Mistral 7B Instruct" [ref=f3e656] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-mistral-7b-instruct.html
+                    - text: ","
+                    - link "Mistral Large" [ref=f3e657] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-mistral-large.html
+                    - text: ","
+                    - link "Mistral Large 3" [ref=f3e658] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-mistral-large-3.html
+                    - text: ","
+                    - link "Mistral Small" [ref=f3e659] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-mistral-small.html
+                    - text: ","
+                    - link "Mixtral 8x7B Instruct" [ref=f3e660] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-mixtral-8x7b-instruct.html
+                    - text: ","
+                    - link "Pixtral Large" [ref=f3e661] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-pixtral-large.html
+                    - text: ","
+                    - link "Voxtral Mini 3B 2507" [ref=f3e662] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-voxtral-mini-3b-2507.html
+                    - text: ","
+                    - link "Voxtral Small 24B 2507" [ref=f3e663] [cursor=pointer]:
+                      - /url: ./model-card-mistral-ai-voxtral-small-24b-2507.html
+              - row [ref=f3e664]:
+                - cell [ref=f3e665]:
+                  - img "Moonshot AI Kimi logo." [ref=f3e667]
+                - cell [ref=f3e668]:
+                  - link "Moonshot AI" [ref=f3e669] [cursor=pointer]:
+                    - /url: ./model-cards-moonshot-ai.html
+                - cell [ref=f3e670]:
+                  - paragraph [ref=f3e671]:
+                    - link "Kimi K3.1 Pro - Highspeed" [ref=f3e672] [cursor=pointer]:
+                      - /url: ./model-card-moonshot-ai-kimi-k3-1-highspeed.html
+                    - text: ","
+                    - link "Kimi K3" [ref=f3e673] [cursor=pointer]:
+                      - /url: ./model-card-moonshot-ai-kimi-k3.html
+                    - text: ","
+                    - link "Kimi K2.5" [ref=f3e674] [cursor=pointer]:
+                      - /url: ./model-card-moonshot-ai-kimi-k2-5.html
+                    - text: ","
+                    - link "Kimi K2 Thinking" [ref=f3e675] [cursor=pointer]:
+                      - /url: ./model-card-moonshot-ai-kimi-k2-thinking.html
+              - row [ref=f3e676]:
+                - cell [ref=f3e677]:
+                  - img "NVIDIA logo." [ref=f3e679]
+                - cell [ref=f3e680]:
+                  - link "NVIDIA" [ref=f3e681] [cursor=pointer]:
+                    - /url: ./model-cards-nvidia.html
+                - cell [ref=f3e682]:
+                  - paragraph [ref=f3e683]:
+                    - link "NVIDIA Nemotron Nano 12B v2 VL BF16" [ref=f3e684] [cursor=pointer]:
+                      - /url: ./model-card-nvidia-nvidia-nemotron-nano-12b-v2-vl-bf16.html
+                    - text: ","
+                    - link "NVIDIA Nemotron Nano 9B v2" [ref=f3e685] [cursor=pointer]:
+                      - /url: ./model-card-nvidia-nvidia-nemotron-nano-9b-v2.html
+                    - text: ","
+                    - link "Nemotron Nano 3 30B" [ref=f3e686] [cursor=pointer]:
+                      - /url: ./model-card-nvidia-nemotron-nano-3-30b.html
+                    - text: ","
+                    - link "NVIDIA Nemotron 3 Super 120B" [ref=f3e687] [cursor=pointer]:
+                      - /url: ./model-card-nvidia-nemotron-super-3-120b.html
+              - row [ref=f3e688]:
+                - cell [ref=f3e689]:
+                  - img "OpenAI logo." [ref=f3e691]
+                - cell [ref=f3e692]:
+                  - link "OpenAI" [ref=f3e693] [cursor=pointer]:
+                    - /url: ./model-cards-openai.html
+                - cell [ref=f3e694]:
+                  - paragraph [ref=f3e695]:
+                    - text: "GPT-6:"
+                    - link "GPT-6.2 Astra" [ref=f3e696] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-2-astra.html
+                    - text: ","
+                    - link "GPT-6.2 Sol" [ref=f3e697] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-2-sol.html
+                    - text: ","
+                    - link "GPT-6 Astra" [ref=f3e698] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-astra.html
+                    - text: ","
+                    - link "GPT-6.1 Sol" [ref=f3e699] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-1-sol.html
+                    - text: ","
+                    - link "GPT-6.1 Terra" [ref=f3e700] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-1-terra.html
+                    - text: ","
+                    - link "GPT-6 Sol" [ref=f3e701] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-sol.html
+                    - text: ","
+                    - link "GPT-6 Luna" [ref=f3e702] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-6-luna.html
+                    - text: ","
+                    - 'link "Daybreak Red: GPT-6 Cyber" [ref=f3e703] [cursor=pointer]':
+                      - /url: ./model-card-openai-gpt-6-cyber.html
+                    - text: ","
+                    - 'link "Daybreak Blue: GPT-6 Sol" [ref=f3e704] [cursor=pointer]':
+                      - /url: ./model-card-openai-gpt-daybreak-blue-6-sol.html
+                    - text: ","
+                    - 'link "Daybreak Blue: GPT-6 Luna" [ref=f3e705] [cursor=pointer]':
+                      - /url: ./model-card-openai-gpt-daybreak-blue-6-luna.html
+                  - paragraph [ref=f3e706]:
+                    - text: "GPT-5.x:"
+                    - link "GPT-5.6 Sol" [ref=f3e707] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-56-sol.html
+                    - text: ","
+                    - link "GPT-5.6 Terra" [ref=f3e708] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-56-terra.html
+                    - text: ","
+                    - link "GPT-5.6 Luna" [ref=f3e709] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-56-luna.html
+                    - text: ","
+                    - 'link "Daybreak Red: GPT-5.6 Cyber" [ref=f3e710] [cursor=pointer]':
+                      - /url: ./model-card-openai-gpt-56-cyber.html
+                    - text: ","
+                    - 'link "Daybreak Blue: GPT-5.6 Sol" [ref=f3e711] [cursor=pointer]':
+                      - /url: ./model-card-openai-gpt-daybreak-blue-56-sol.html
+                    - text: ","
+                    - link "GPT-5.5" [ref=f3e712] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-55.html
+                    - text: ","
+                    - link "GPT-5.4" [ref=f3e713] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-54.html
+                  - paragraph [ref=f3e714]:
+                    - text: "GPT OSS:"
+                    - link "GPT OSS Safeguard 120B" [ref=f3e715] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-oss-safeguard-120b.html
+                    - text: ","
+                    - link "GPT OSS Safeguard 20B" [ref=f3e716] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-oss-safeguard-20b.html
+                    - text: ","
+                    - link "gpt-oss-120b" [ref=f3e717] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-oss-120b.html
+                    - text: ","
+                    - link "gpt-oss-20b" [ref=f3e718] [cursor=pointer]:
+                      - /url: ./model-card-openai-gpt-oss-20b.html
+              - row [ref=f3e719]:
+                - cell [ref=f3e720]:
+                  - img "Qwen logo." [ref=f3e722]
+                - cell [ref=f3e723]:
+                  - link "Qwen" [ref=f3e724] [cursor=pointer]:
+                    - /url: ./model-cards-qwen.html
+                - cell [ref=f3e725]:
+                  - paragraph [ref=f3e726]:
+                    - link "Qwen3 235B A22B 2507" [ref=f3e727] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-235b-a22b-2507.html
+                    - text: ","
+                    - link "Qwen3 32B" [ref=f3e728] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-32b.html
+                    - text: ","
+                    - link "Qwen3 Coder 480B A35B Instruct" [ref=f3e729] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-coder-480b-a35b-instruct.html
+                    - text: ","
+                    - link "Qwen3 Coder Next" [ref=f3e730] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-coder-next.html
+                    - text: ","
+                    - link "Qwen3 Next 80B A3B" [ref=f3e731] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-next-80b-a3b.html
+                    - text: ","
+                    - link "Qwen3 VL 235B A22B" [ref=f3e732] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-vl-235b-a22b.html
+                    - text: ","
+                    - link "Qwen3-Coder-30B-A3B-Instruct" [ref=f3e733] [cursor=pointer]:
+                      - /url: ./model-card-qwen-qwen3-coder-30b-a3b-instruct.html
+              - row [ref=f3e734]:
+                - cell [ref=f3e735]:
+                  - img "Stability AI logo." [ref=f3e737]
+                - cell [ref=f3e738]:
+                  - link "Stability AI" [ref=f3e739] [cursor=pointer]:
+                    - /url: ./model-cards-stability-ai.html
+                - cell [ref=f3e740]:
+                  - paragraph [ref=f3e741]:
+                    - link "Stable Image Ultra 1.0" [ref=f3e742] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-ultra-1-0.html
+                    - text: ","
+                    - link "Stable Image Core 1.0" [ref=f3e743] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-core-1-0.html
+                    - text: ","
+                    - link "Stable Diffusion 3.5 Large" [ref=f3e744] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-diffusion-3-5-large.html
+                    - text: ","
+                    - link "Stable Image Conservative Upscale" [ref=f3e745] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-conservative-upscale.html
+                    - text: ","
+                    - link "Stable Image Control Sketch" [ref=f3e746] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-control-sketch.html
+                    - text: ","
+                    - link "Stable Image Control Structure" [ref=f3e747] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-control-structure.html
+                    - text: ","
+                    - link "Stable Image Creative Upscale" [ref=f3e748] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-creative-upscale.html
+                    - text: ","
+                    - link "Stable Image Erase Object" [ref=f3e749] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-erase-object.html
+                    - text: ","
+                    - link "Stable Image Fast Upscale" [ref=f3e750] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-fast-upscale.html
+                    - text: ","
+                    - link "Stable Image Inpaint" [ref=f3e751] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-inpaint.html
+                    - text: ","
+                    - link "Stable Image Outpaint" [ref=f3e752] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-outpaint.html
+                    - text: ","
+                    - link "Stable Image Remove Background" [ref=f3e753] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-remove-background.html
+                    - text: ","
+                    - link "Stable Image Search and Recolor" [ref=f3e754] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-search-and-recolor.html
+                    - text: ","
+                    - link "Stable Image Search and Replace" [ref=f3e755] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-search-and-replace.html
+                    - text: ","
+                    - link "Stable Image Style Guide" [ref=f3e756] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-style-guide.html
+                    - text: ","
+                    - link "Stable Image Style Transfer" [ref=f3e757] [cursor=pointer]:
+                      - /url: ./model-card-stability-ai-stable-image-style-transfer.html
+              - row [ref=f3e758]:
+                - cell [ref=f3e759]:
+                  - img "Twelve Labs logo." [ref=f3e761]
+                - cell [ref=f3e762]:
+                  - link "TwelveLabs" [ref=f3e763] [cursor=pointer]:
+                    - /url: ./model-cards-twelvelabs.html
+                - cell [ref=f3e764]:
+                  - paragraph [ref=f3e765]:
+                    - link "Pegasus v1.2" [ref=f3e766] [cursor=pointer]:
+                      - /url: ./model-card-twelvelabs-pegasus-v1-2.html
+                    - text: ","
+                    - link "Pegasus v1.5" [ref=f3e767] [cursor=pointer]:
+                      - /url: ./model-card-twelvelabs-pegasus-v1-5.html
+                    - text: ","
+                    - link "Marengo Embed v2.7" [ref=f3e768] [cursor=pointer]:
+                      - /url: ./model-card-twelvelabs-marengo-embed-v2-7.html
+                    - text: ","
+                    - link "Marengo Embed 3.0" [ref=f3e769] [cursor=pointer]:
+                      - /url: ./model-card-twelvelabs-marengo-embed-3-0.html
+              - row [ref=f3e770]:
+                - cell [ref=f3e771]:
+                  - img "Writer logo." [ref=f3e773]
+                - cell [ref=f3e774]:
+                  - link "Writer" [ref=f3e775] [cursor=pointer]:
+                    - /url: ./model-cards-writer.html
+                - cell [ref=f3e776]:
+                  - paragraph [ref=f3e777]:
+                    - link "Palmyra X4" [ref=f3e778] [cursor=pointer]:
+                      - /url: ./model-card-writer-palmyra-x4.html
+                    - text: ","
+                    - link "Palmyra X5" [ref=f3e779] [cursor=pointer]:
+                      - /url: ./model-card-writer-palmyra-x5.html
+                    - text: ","
+                    - link "Palmyra Vision 7B" [ref=f3e780] [cursor=pointer]:
+                      - /url: ./model-card-writer-palmyra-vision-7b.html
+              - row [ref=f3e781]:
+                - cell [ref=f3e782]:
+                  - img "xAI logo." [ref=f3e784]
+                - cell [ref=f3e785]:
+                  - link "xAI" [ref=f3e786] [cursor=pointer]:
+                    - /url: ./model-cards-xai.html
+                - cell [ref=f3e787]:
+                  - paragraph [ref=f3e788]:
+                    - link "Grok 4.7" [ref=f3e789] [cursor=pointer]:
+                      - /url: ./model-card-xai-grok-4-7.html
+                  - paragraph [ref=f3e790]:
+                    - link "Grok 4.6" [ref=f3e791] [cursor=pointer]:
+                      - /url: ./model-card-xai-grok-4-6.html
+                  - paragraph [ref=f3e792]:
+                    - link "Grok 4.3" [ref=f3e793] [cursor=pointer]:
+                      - /url: ./model-card-xai-grok-4-3.html
+              - row [ref=f3e794]:
+                - cell [ref=f3e795]:
+                  - img "Z.ai logo." [ref=f3e797]
+                - cell [ref=f3e798]:
+                  - link "Z.AI" [ref=f3e799] [cursor=pointer]:
+                    - /url: ./model-cards-zai.html
+                - cell [ref=f3e800]:
+                  - paragraph [ref=f3e801]:
+                    - link "GLM 4.7" [ref=f3e802] [cursor=pointer]:
+                      - /url: ./model-card-zai-glm-4-7.html
+                    - text: ","
+                    - link "GLM 4.7 Flash" [ref=f3e803] [cursor=pointer]:
+                      - /url: ./model-card-zai-glm-4-7-flash.html
+                    - text: ","
+                    - link "GLM 5" [ref=f3e804] [cursor=pointer]:
+                      - /url: ./model-card-zai-glm-5.html
+                    - text: ","
+                    - link "GLM 5.3" [ref=f3e805] [cursor=pointer]:
+                      - /url: ./model-card-zai-glm-5-3.html
+        - generic [ref=f3e806]:
+          - button "Close page navigation and information panel" [ref=f3e808] [cursor=pointer]
+          - list [ref=f3e810]:
+            - listitem [ref=f3e811]:
+              - generic [ref=f3e813]:
+                - generic [ref=f3e814]: On this page
+                - navigation "On this page" [ref=f3e815]:
+                  - list [ref=f3e816]:
+                    - listitem [ref=f3e817]:
+                      - link "Models supported" [ref=f3e818] [cursor=pointer]:
+                        - /url: "#models-supported-overview"
+            - listitem [ref=f3e820]:
+              - complementary "Related resources" [ref=f3e822]:
+                - generic [ref=f3e823]:
+                  - generic [ref=f3e824]: Related resources
+                  - link "Amazon Bedrock API Reference" [ref=f3e828]:
+                    - /url: https://docs.aws.amazon.com/bedrock/latest/APIReference/index.html
+                  - link "AWS CLI commands for Amazon Bedrock" [ref=f3e831]:
+                    - /url: https://docs.aws.amazon.com/cli/latest/reference/bedrock/
+                  - link [ref=f3e834]:
+                    - /url: https://aws.amazon.com/tools/
+                    - text: SDKs & Tools
+                    - img "Opens in a new tab" [ref=f3e836]
+            - listitem [ref=f3e838]:
+              - generic [ref=f3e841]:
+                - generic [ref=f3e843]:
+                  - generic [ref=f3e844]: Did this page help you?
+                  - generic [ref=f3e848]:
+                    - button "Yes-This page is helpful." [ref=f3e850] [cursor=pointer]: "Yes"
+                    - button "No-This page is not helpful." [ref=f3e853] [cursor=pointer]: "No"
+                    - generic:
+                      - status
+                - link "Provide feedback" [ref=f3e858]:
+                  - /url: https://docs.aws.amazon.com/feedback/doc-feedback.html?hidden_service_name=Bedrock&topic_url=https%3A%2F%2Fdocs.aws.amazon.com%2Fbedrock%2Flatest%2Fuserguide%2Fmodel-cards.html
+        - generic [ref=f3e861]:
+          - generic [ref=f3e862]:
+            - strong [ref=f3e863]: "Next topic:"
+            - link "AI21 Labs" [ref=f3e865]:
+              - /url: ./model-cards-ai21-labs.html
+          - generic [ref=f3e866]:
+            - strong [ref=f3e867]: "Previous topic:"
+            - link "Quickstart" [ref=f3e869]:
+              - /url: ./getting-started.html
+  - contentinfo [ref=f3e870]:
+    - generic [ref=f3e872]:
+      - generic [ref=f3e873]:
+        - generic [ref=f3e874]:
+          - generic:
+            - generic [ref=f3e876]:
+              - heading "Get Started" [level=2] [ref=f3e877]
+              - generic [ref=f3e879]:
+                - link [ref=f3e882]:
+                  - /url: https://aws.amazon.com/getting-started/hands-on/
+                  - text: AWS Hands-On Tutorials
+                  - img "Opens in a new tab" [ref=f3e884]
+                - link [ref=f3e888]:
+                  - /url: https://aws.amazon.com/solutions/
+                  - text: AWS Solutions Library
+                  - img "Opens in a new tab" [ref=f3e890]
+                - link "AWS Decision Guides" [ref=f3e894]:
+                  - /url: https://docs.aws.amazon.com/decision-guides/
+            - generic [ref=f3e896]:
+              - heading "Service Guides" [level=2] [ref=f3e897]
+              - generic [ref=f3e899]:
+                - link "Choosing a generative AI service" [ref=f3e902]:
+                  - /url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html
+                - link "AWS service guides" [ref=f3e905]:
+                  - /url: https://docs.aws.amazon.com/#products
+                - link [ref=f3e908]:
+                  - /url: https://github.com/aws-samples/sample-developer-tutorials
+                  - text: AWS CLI Tutorials on GitHub
+                  - img "Opens in a new tab" [ref=f3e910]
+            - generic [ref=f3e913]:
+              - heading "Developer Tools" [level=2] [ref=f3e914]
+              - generic [ref=f3e916]:
+                - link "AWS Code Example Library" [ref=f3e919]:
+                  - /url: https://docs.aws.amazon.com/code-library/latest/ug/what-is-code-library.html
+                - link "AWS CLI" [ref=f3e922]:
+                  - /url: https://docs.aws.amazon.com/cli/
+                - link [ref=f3e925]:
+                  - /url: https://builder.aws.com/
+                  - text: AWS Builder Center
+                  - img "Opens in a new tab" [ref=f3e927]
+                - link [ref=f3e931]:
+                  - /url: https://aws.amazon.com/blogs/developer/
+                  - text: AWS Developer Tools Blog
+                  - img "Opens in a new tab" [ref=f3e933]
+            - generic [ref=f3e936]:
+              - heading "Helpful Links" [level=2] [ref=f3e937]
+              - generic [ref=f3e939]:
+                - link [ref=f3e942]:
+                  - /url: https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server
+                  - text: Download the AWS Docs MCP Server
+                  - img "Opens in a new tab" [ref=f3e944]
+                - link [ref=f3e948]:
+                  - /url: https://console.aws.amazon.com/
+                  - text: Sign into the AWS Console
+                  - img "Opens in a new tab" [ref=f3e950]
+                - link [ref=f3e954]:
+                  - /url: https://repost.aws/
+                  - text: AWS re:Post
+                  - img "Opens in a new tab" [ref=f3e956]
+        - generic [ref=f3e958]:
+          - generic [ref=f3e959]:
+            - generic [ref=f3e960]:
+              - link "Privacy" [ref=f3e962]:
+                - /url: https://aws.amazon.com/privacy
+              - text: "|"
+            - generic [ref=f3e963]:
+              - link "Site terms" [ref=f3e965]:
+                - /url: https://aws.amazon.com/terms
+              - text: "|"
+            - generic [ref=f3e966]:
+              - link "Cookie preferences" [ref=f3e968]:
+                - /url: "#"
+              - text: "|"
+            - text: © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.
+          - button "Language English" [ref=f3e973]:
+            - generic "English" [ref=f3e974]
+      - button "Top" [ref=f3e981] [cursor=pointer]

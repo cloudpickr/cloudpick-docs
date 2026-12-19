@@ -9,7 +9,7 @@ description: "객체 스토리지 서비스, 스토리지 클래스, 레이크�
 
 자체 전산센터에서 파일을 저장하려면 NAS나 SAN을 구매하고, 용량이 부족해지면 디스크를 추가해야 합니다. 용량 계획을 잘못하면 공간이 부족하거나 과잉 투자가 됩니다.
 
-**객체 스토리지**는 용량 제한 없이 파일을 저장할 수 있는 클라우드 스토리지입니다. 용량을 미리 정할 필요 없이, 저장한 만큼만 비용을 지불합니다. 이미지, 동영상, 백업, 로그, 데이터 레이크 등 거의 모든 비정형 데이터를 저장하는 데 사용됩니다.
+**객체 스토리지**는 데이터를 객체로 저장하는 클라우드 스토리지입니다. 저장 용량을 미리 프로비저닝할 필요가 없으며 이미지, 동영상, 백업, 로그, 데이터 레이크 등에 사용합니다.
 
 :::note
 AWS S3에 상응하는 서비스: Azure는 Blob Storage, Google Cloud는 Cloud Storage, OCI는 Object Storage입니다.
@@ -17,34 +17,34 @@ AWS S3에 상응하는 서비스: Azure는 Blob Storage, Google Cloud는 Cloud S
 
 ### 왜 객체 스토리지인가
 
-- **매우 저렴** — GB당 월 $0.02–0.03 수준으로, 블록 스토리지(GB당 $0.08–0.10)나 파일 스토리지보다 훨씬 저렴합니다. 아카이브 클래스를 사용하면 GB당 $0.001 이하까지 낮출 수 있습니다. 단, 아카이브 클래스는 데이터 복구(retrieval) 시 별도 비용과 대기 시간이 발생합니다.
-- **무제한 용량** — 저장 용량에 상한이 없습니다. 1KB부터 수 PB까지 동일한 방식으로 저장합니다.
-- **내구성** (Durability) — 각 벤더 모두 **99.999999999% (11 nines)** 내구성을 제공합니다. 이는 1,000만 개의 객체를 저장하면 1만 년에 1개를 잃을 확률입니다. 여러 AZ에 자동 복제되어 데이터 유실 가능성이 사실상 없습니다.
-- **HTTP API 접근** — 파일 시스템(폴더/경로)이 아닌 키-값(Key-Value) 구조로, REST API를 통해 어디서든 접근합니다.
-- **S3 호환 API** — AWS S3가 사실상 표준 API가 되어, 대부분의 벤더와 도구가 S3 호환 API를 지원합니다.
+- **접근 빈도에 따른 비용 관리** — 아카이브 클래스는 보관 비용을 낮출 수 있습니다. 조회·복구·요청 요금과 최소 보관 기간도 함께 비교하세요.
+- **용량 확장** — 객체 크기와 버킷 또는 계정 단위 한도를 확인하세요.
+- **내구성** (Durability) — 내구성 목표와 영역·리전 장애에 대한 보호 범위는 스토리지 클래스 및 복제 구성에 따라 확인하세요.
+- **HTTP API 접근** — 객체를 키로 식별하고 REST API로 액세스합니다.
+- **S3 호환 API** — S3 호환 도구를 재사용하려면 필요한 API 작업과 동작이 지원되는지 확인하세요.
 
 ## 제품 비교
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | S3 (Simple Storage Service) | 사실상 업계 표준. 스토리지 클래스 다양 (Standard, IA, Glacier 등) |
+| AWS | S3 (Simple Storage Service) | Standard, Standard-IA, Glacier 등 |
 | Azure | Blob Storage | Hot/Cool/Cold/Archive 티어. Turbo 티어(Public Preview, SSD 기반 블록 Blob, 적격 계정 신청 필요). Data Lake Storage Gen2 통합 |
-| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive. Multi-region/Dual-region 자동 복제 |
+| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive. Multi-region/Dual-region 자동 복제. 영역 단위 Rapid Bucket (GA) |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archive 티어. S3 호환 API 지원 |
 
 ### 스토리지 클래스 (접근 빈도별 비용 최적화)
 
-데이터는 시간이 지나면 접근 빈도가 줄어듭니다. 각 벤더 모두 접근 빈도에 따라 저장 비용을 낮출 수 있는 스토리지 클래스를 제공합니다. 저장 비용은 낮아지지만 조회 비용은 높아지므로, 접근 패턴에 맞는 클래스를 선택해야 합니다.
+접근 패턴에 맞는 클래스를 선택하고 저장, 조회, 요청 요금을 함께 비교하세요.
 
 | 접근 빈도 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | 자주 접근 | S3 Standard | Hot | Standard | Standard |
 | 가끔 접근 | S3 Standard-IA | Cool | Nearline (30일) | Infrequent Access |
-| 드물게 접근 | S3 Glacier Instant | Cold | Coldline (90일) | — |
+| 드물게 접근 | S3 Glacier Instant Retrieval | Cold | Coldline (90일) | — |
 | 아카이브 | S3 Glacier Deep Archive | Archive | Archive (365일) | Archive |
-| **자동 전환** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
+| **자동 전환** | S3 Intelligent-Tiering | Smart tier | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-Tiering과 Google Cloud Autoclass, OCI Auto-Tiering은 접근 패턴을 자동으로 분석하여 최적의 클래스로 이동시켜 줍니다. 수동으로 수명 주기 정책을 설정할 필요가 없어 운영 부담이 줄어듭니다. S3는 일반 목적 버킷별로 Intelligent-Tiering을 기본 스토리지 클래스로 **옵트인** 지정할 수 있습니다(설정하지 않으면 기본은 S3 Standard이며, 요청에서 클래스를 명시하면 그것이 우선). 이 버킷 기본 클래스 설정 자체에는 추가 요금이 없습니다.
+AWS S3 Intelligent-Tiering, Azure Blob Storage Smart tier, Google Cloud Autoclass, OCI Auto-Tiering은 접근 패턴에 따라 자동으로 계층을 전환합니다. S3는 일반 목적 버킷별로 Intelligent-Tiering을 기본 스토리지 클래스로 지정할 수 있습니다. 설정하지 않으면 S3 Standard가 기본이며, 업로드 요청에서 클래스를 명시하면 해당 클래스가 우선합니다. 이 버킷 기본 클래스 설정 자체에는 추가 요금이 없습니다.
 
 :::note
 확실하지 않으면 표준 클래스로 시작하고, 접근 패턴 분석 후 수명 주기 정책(Lifecycle Policy)으로 자동 전환하세요. 자동 전환 서비스를 사용하면 수동 정책 설정이 불필요합니다.

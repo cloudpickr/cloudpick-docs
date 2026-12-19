@@ -9,7 +9,7 @@ description: "Compares object storage services, storage classes, and the evoluti
 
 To store files in your own data center, you must purchase NAS or SAN and add disks as capacity runs short. Poor capacity planning leads to either running out of space or overinvesting.
 
-**Object storage** is cloud storage that lets you store files without a capacity limit. You don't need to decide capacity in advance — you pay only for what you store. It's used to store nearly all types of unstructured data, including images, videos, backups, logs, and data lakes.
+**Object storage** is cloud storage that stores data as objects. It requires no advance provisioning of storage capacity and is used for images, videos, backups, logs, and data lakes.
 
 :::note
 Services equivalent to AWS S3: Azure's Blob Storage, Google Cloud's Cloud Storage, and OCI's Object Storage.
@@ -17,34 +17,34 @@ Services equivalent to AWS S3: Azure's Blob Storage, Google Cloud's Cloud Storag
 
 ### Why Object Storage
 
-- **Very inexpensive** — At around $0.02–0.03 per GB per month, it's far cheaper than block storage ($0.08–0.10 per GB) or file storage. Using an archive class can bring this down to below $0.001 per GB, though archive classes incur separate retrieval costs and wait times.
-- **Unlimited capacity** — There's no upper bound on storage capacity. From 1KB to several PB, storage works the same way.
-- **Durability** — Every vendor offers **99.999999999% (11 nines)** durability. This means, if you store 10 million objects, you would expect to lose one roughly every 10,000 years. Data is automatically replicated across multiple AZs, making data loss practically nonexistent.
-- **HTTP API access** — Instead of a file system (folders/paths), it uses a key-value structure, accessible from anywhere via REST API.
-- **S3-compatible API** — AWS S3 has become the de facto standard API, and most vendors and tools support an S3-compatible API.
+- **Cost management by access frequency** — Archive classes can lower storage costs. Compare retrieval, restore, and request charges as well as minimum storage durations.
+- **Scalable capacity** — Check object size limits and quotas at the bucket or account level.
+- **Durability** — Check the durability target and protection against zone and region failures for the storage class and replication configuration you choose.
+- **HTTP API access** — Identify objects by key and access them through a REST API.
+- **S3-compatible API** — Before reusing S3-compatible tools, check that the operations and behavior you need are supported.
 
 ## Product Comparison
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | S3 (Simple Storage Service) | The de facto industry standard. A wide range of storage classes (Standard, IA, Glacier, etc.) |
+| AWS | S3 (Simple Storage Service) | Standard, Standard-IA, Glacier, and others |
 | Azure | Blob Storage | Hot/Cool/Cold/Archive tiers. Turbo tier (Public Preview; SSD-backed block blobs; eligible accounts must apply). Integrated with Data Lake Storage Gen2 |
-| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive. Automatic replication with Multi-region/Dual-region |
+| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive. Automatic replication with multi-region/dual-region. Zonal Rapid Bucket (GA) |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archive tiers. Supports an S3-compatible API |
 
 ### Storage Classes (Cost Optimization by Access Frequency)
 
-Access frequency for data tends to decrease over time. Every vendor offers storage classes that lower storage costs based on access frequency. Storage cost decreases but retrieval cost increases, so choose a class that matches your access pattern.
+Choose a class that matches your access pattern and compare storage, retrieval, and request charges.
 
 | Access frequency | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | Frequent access | S3 Standard | Hot | Standard | Standard |
 | Occasional access | S3 Standard-IA | Cool | Nearline (30 days) | Infrequent Access |
-| Rare access | S3 Glacier Instant | Cold | Coldline (90 days) | — |
+| Rare access | S3 Glacier Instant Retrieval | Cold | Coldline (90 days) | — |
 | Archive | S3 Glacier Deep Archive | Archive | Archive (365 days) | Archive |
-| **Automatic tiering** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
+| **Automatic tiering** | S3 Intelligent-Tiering | Smart tier | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-Tiering, Google Cloud Autoclass, and OCI Auto-Tiering automatically analyze access patterns and move data to the optimal class, reducing operational burden since manual lifecycle policies aren't required. For S3, you can **opt in** per general purpose bucket to set Intelligent-Tiering as the default storage class (without that setting the default remains S3 Standard, and an explicitly requested class in the upload takes precedence). There is no additional charge for the bucket default-class setting itself.
+AWS S3 Intelligent-Tiering, Azure Blob Storage Smart tier, Google Cloud Autoclass, and OCI Auto-Tiering automatically switch tiers based on access patterns. General purpose S3 buckets can use Intelligent-Tiering as the default storage class. Without this setting the default is S3 Standard, and a class specified in the upload request takes precedence. There is no additional charge for the bucket default-class setting itself.
 
 :::note
 If you're unsure, start with the standard class, then set up automatic transitions via a lifecycle policy after analyzing access patterns. Using an automatic tiering service removes the need for manual policy configuration.

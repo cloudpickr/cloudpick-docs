@@ -60,7 +60,9 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 | --- | --- | --- | --- |
 | **Jev** | TypeSafe AI | ホステッド | TypeSafeが「System One」と名付けて2026年9月中旬に公開したモデル。タイプ質問（Noul・Choice・Score）に確率・信頼度の判定を返す。コンテキスト32,000トークン、入力100万トークンあたり$0.042・出力課金なし、zero data retention。[Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/)経由で提供 |
 | **GLiNER2.5-Decide** | Fastino Labs | オープンウェイト（Apache 2.0） | 2026年9月下旬公開。モデルカード基準で340Mパラメータ、**GPUなしのCPUでも実行**。DeBERTa-v3エンコーダベースで、ルーティング・感情・yes/noゲート・順位スコアなどの運用判定に特化。確率分布・信頼度・制約充足メタデータを返す。オープンソース[GLiNER2](https://github.com/fastino-ai/GLiNER2)系列の意思決定派生 |
-| **Strands Decider 2B** | Strands Labs | オープンウェイト（Apache 2.0） | 2026年10月初旬公開。Qwen3.5-2Bデコーダから生成ヘッドを除去し、ポインタヘッド（約100万パラメータ）を載せて列挙された選択肢の一つを指す方式。ローカル（CPU・CUDA・MPS・MLX）実行、選択肢分布に基づく信頼度を提供。配布物はアダプタ・ヘッドで、Qwenベース重みは別途ダウンロードが必要。遅延は自社測定基準でタスク・ハードウェアにより大きく変動（例：RTX 3090で全体中央値約115ms）。[ブログ](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+| **Strands Decider 2B** | Strands Labs | オープンウェイト（Apache 2.0） | 2026年10月初旬公開。ローカル（CPU・CUDA・MPS・MLX）実行、選択肢分布に基づく信頼度を提供。配布物はアダプタ・ヘッドで、Qwenベース重みは別途ダウンロードが必要。[ブログ](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+
+Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、ポインタヘッド（約100万パラメータ）を載せて列挙された選択肢の一つを指す方式であり、遅延は自社測定基準でタスク・ハードウェアにより大きく変動します（例：RTX 3090で全体中央値約115ms）。
 
 上記のモデルは似た入出力規約を共有しつつ、**デプロイ形態**（ホステッド ↔ オープンウェイト）と**実行環境**（マネージドAPI ↔ ローカルCPU/GPU）で分かれます。選択軸は「どこで動かすか（データ移転制約・エッジの有無）」と「要求精度・遅延」です。
 
@@ -76,15 +78,15 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 
 | モデル提供社 | 主要モデル | 1P (直接) | 3P (クラウド提供) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6系(Astraフラッグシップ / Sol中級 / Luna低コスト)、GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **OpenAI** | GPT-6系(GPT-6.3 Astraフラッグシップ / GPT-6.2 Sol汎用 / GPT-6.1 Terra視覚・コンピュータ操作 / GPT-6 Luna低コスト)、GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
 | **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 4世代(Carbon/Neon/Hydrogen)とGemini 3.x Flash系 (世代・バリアント・Preview/GAは[公式文書](https://ai.google.dev/)で確認)、Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (ネイティブ) |
+| **Google** | Gemini 4系(Carbon/Neon/Hydrogen/Argon)・Gemini HeliumとGemini 3.x Flash系 (世代・バリアント・Preview/GAは[公式文書](https://ai.google.dev/)で確認)、Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (ネイティブ) |
 | **SpaceXAI (旧xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
 | **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(オープンウェイト)、マルチモーダル | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(インポート), セルフホスティング |
 | **Meta** | Llama 4 (オープンウェイト)、Muse系 | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (ホスティング) |
 | **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic等) + **Nova 2**(Lite GA、Pro Preview、Nova 2.5 Sonicは音声GA)、**Amazon Ergo-1.0**(オープンウェイトMoE、2026年12月GA) | — (Bedrock専用) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry専用) | Azure Foundry |
-| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Mistral** | Mistral 5 Flash, Mistral 5 Nano(オープンウェイトMoE)、Large 4, Small 4 (Codestral 25.08は2026-12-31終了) | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
 | **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | 直接契約 | Marketplace、セルフホスティング |
 
@@ -141,9 +143,9 @@ GPUインスタンスを選んだら、それらをどうクラスターにま�
 
 **Amazon Bedrock** — 自社開発の**Amazon Nova**モデル(第1世代Premier/Pro/Lite/Micro/Sonic等と**Nova 2** Lite/Pro等 — [公式モデル一覧](https://aws.amazon.com/nova/models/)で世代・提供状況を確認)、オープンウェイトモデル**Amazon Ergo-1.0**(2026年12月GA)と、Anthropic Claude、OpenAI GPTシリーズなど多様な提供社のモデルに単一APIでアクセスできます。モデル選択の幅が広く、AIエージェント構築のためのAgentCoreなどの運用体系が強みです。
 
-**Microsoft Foundry** — 旧Azure AI Foundryがブランドを統合した上位プラットフォームです。OpenAIモデル(GPT-6系、GPT-5.6系列)をエンタープライズ環境で利用できる主要な経路であり、Anthropic、Metaなど他社モデルも幅広く提供します。自社の**MAIモデル群**(MAI-Image-2.6 GA・2.7 Preview、Voice、Transcribe — 状態は[Foundryモデル文書](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image)で確認)と**Foundry Local**(ローカル/閉域網実行)が追加されました。Microsoft 365、GitHub、Power Platformなど既存のMicrosoftエコシステムとの深い統合が最大の強みです。
+**Microsoft Foundry** — 旧Azure AI Foundryがブランドを統合した上位プラットフォームです。OpenAIモデル(GPT-6系 — GPT-6.3 Astra・GPT-6.2 Sol・GPT-6.1 Terra・GPT-6 Luna等、GPT-5.6系列)をエンタープライズ環境で利用できる主要な経路であり、Anthropic、Metaなど他社モデルも幅広く提供します。自社の**MAIモデル群**(MAI-Image-2.6 GA・2.7 Preview、Voice、Transcribe — 状態は[Foundryモデル文書](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image)で確認)と**Foundry Local**(ローカル/閉域網実行)が追加されました。Microsoft 365、GitHub、Power Platformなど既存のMicrosoftエコシステムとの深い統合が最大の強みです。
 
-**Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 4世代**(Carbon/Neon/Hydrogen)とGemini 3.x Flash系(各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。Gemini 4 Neonは検証済みのエンタープライズ顧客と一部のリージョンに限定して提供されます。
+**Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 4系**(Carbon/Neon/Hydrogen/Argon)と**Gemini Helium**、Gemini 3.x Flash系(各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。Gemini Helium(2026-12-18 GA)・Neon・Carbonは検証済みのエンタープライズ顧客と一部のリージョンに限定して提供され、Gemini 4 ArgonはGemini API(1P)では2026-12-15に廃止され既存プロジェクトのリクエストはCarbonへ自動ルーティングされますが、Agent PlatformではGAとして提供されます。
 
 **OCI Enterprise AI** — 旧OCI Generative AIが拡張されたプラットフォームです。Cohere、Meta Llama、SpaceXAI Grok、Google GeminiなどのモデルをOCIインフラでホスティングし、専用AIクラスター(Dedicated AI Cluster)とRDMAベースのBare Metal GPUで高性能ワークロードを支援します。**AI Guardrails**(コンテンツモデレーション、PII検出、プロンプトインジェクション防御)と**Enterprise AI Agents**(GA)が追加されました。OpenAIとのパートナーシップにより、OpenAIモデル(API)およびCodexをOCI MarketplaceでOracle Universal Creditsとして利用でき、Oracle Database/アプリケーションとのネイティブ統合が強みです。
 

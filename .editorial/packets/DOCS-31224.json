@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31224",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "객체 스토리지 문서의 긴 AWS S3 문단을 세 로케일에서 동일하게 분할: 레벨링(leveling): 표현만 변경, 사실 변경 없음.",
+    "문서 기준 마커 유지. 표 셀 변경 없음. 보류 항목 없음."
+  ],
+  "target_path": "src/content/docs/ko/storage/object-storage.md",
+  "changed_paths": [
+    "src/content/docs/ko/storage/object-storage.md",
+    "src/content/docs/en/storage/object-storage.md",
+    "src/content/docs/ja/storage/object-storage.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "claim_ledger": []
+}

@@ -17,14 +17,14 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## 클러스터 업그레이드
 
-Kubernetes는 연 3회 마이너 버전을 릴리스하며, 각 벤더는 일정 기간 후 이전 버전 지원을 종료합니다.
+Kubernetes는 대략 4개월마다 마이너 버전을 릴리스합니다. 관리형 서비스마다 지원 기간과 업그레이드 정책이 다릅니다.
 
-| 벤더 | 서비스 | 지원 버전 수 | 업그레이드 방식 |
+| 벤더 | 서비스 | 버전 지원 | 업그레이드 방식 |
 | --- | --- | --- | --- |
-| AWS | EKS | 최근 4개 (+ Extended Support 유료) | 컨트롤 플레인 → 노드 그룹 순차 |
-| Azure | AKS | 최근 3개 | 컨트롤 플레인 → 노드 풀 순차. Auto-upgrade 옵션 |
-| Google Cloud | GKE | 최근 3개 (Rapid/Regular/Stable 채널) | Release Channel 기반 자동 업그레이드 |
-| OCI | OKE | 최근 3개 | 컨트롤 플레인 → 노드 풀 순차 |
+| AWS | EKS | 표준 지원 14개월, 이후 유료 연장 지원 12개월 | 컨트롤 플레인 → 노드 그룹 순차 |
+| Azure | AKS | 최신 GA와 이전 2개 마이너 버전(N−2), Premium에서 LTS 선택 가능 | 컨트롤 플레인 → 노드 풀 순차. 자동 업그레이드 옵션 |
+| Google Cloud | GKE | Rapid·Regular·Stable 채널별 가용 버전, Extended 채널에서 지원 연장 | Release Channel 기반 자동 업그레이드 |
+| OCI | OKE | 신규 클러스터에 마이너 버전 3개 지원 | 컨트롤 플레인 → 노드 풀 순차 |
 
 **업그레이드 전략:**
 - **Blue-Green 노드 풀** — 새 버전 노드 풀 생성 → 워크로드 이동 → 구 노드 풀 삭제
@@ -47,29 +47,29 @@ graph LR
 
 | 영역 | 도구 | 역할 |
 | --- | --- | --- |
-| **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/), [Kyverno](https://kyverno.io/) | Pod 생성 시 정책 강제 (이미지 소스 제한, 리소스 제한 등) |
-| **Network Policy** | Calico, Cilium, 벤더 네이티브 | Pod 간 통신 제어 (기본: 모두 허용 → 명시적 허용만) |
+| **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/), [Kyverno](https://kyverno.io/) | 리소스의 생성·변경 요청에 정책 적용 (이미지 소스 제한 등) |
+| **Network Policy** | Calico, Cilium, 벤더 네이티브 | 정책에 선택된 Pod의 인바운드·아웃바운드 통신을 방향별로 제어 |
 | **Image Policy** | 서명 검증 (Cosign, Notation) | 승인된 레지스트리/서명된 이미지만 배포 허용 |
-| **Workload Identity** | IRSA / EKS Pod Identity (AWS; IAM for agents Preview 포함), Workload Identity (Google Cloud/Azure) | Pod에 클라우드 IAM 역할 매핑 (Service Account Key 불필요). EKS는 Pod Identity를 통해 에이전트·워크로드별 SPIFFE 호환 검증 가능 ID 부여도 지원 (Preview) |
+| **Workload Identity** | AWS IRSA / EKS Pod Identity, Workload Identity Federation for GKE, Microsoft Entra Workload ID, OKE workload identity | Kubernetes 서비스 계정에 클라우드 권한을 부여해 장기 키 저장을 피함 |
 
 ## 플랫폼 운영
 
 | 컴포넌트 | 역할 | 대표 도구 |
 | --- | --- | --- |
-| **Ingress** | 외부 트래픽 → 클러스터 내 서비스 라우팅 | NGINX Ingress, AWS ALB Controller, GKE Gateway |
-| **cert-manager** | TLS 인증서 자동 발급/갱신 | Let's Encrypt, ACM PCA 연동 |
+| **Ingress / Gateway API** | 외부 트래픽을 클러스터 서비스로 라우팅 | AWS Load Balancer Controller, GKE Gateway. 커뮤니티 Ingress NGINX는 유지보수 종료 |
+| **cert-manager** | TLS 인증서 자동 발급·갱신 | Let’s Encrypt, AWS Private CA(외부 발급자) |
 | **external-dns** | 서비스 생성 시 DNS 레코드 자동 등록 | Route 53, Cloud DNS, Azure DNS 연동 |
-| **시크릿 전달** | 외부 시크릿 → Pod 주입 | External Secrets Operator, CSI Secret Store Driver |
-| **백업** | etcd + PV 백업 | Velero |
+| **시크릿 전달** | 외부 시크릿을 Kubernetes Secret으로 동기화하거나 볼륨으로 마운트 | External Secrets Operator, Secrets Store CSI Driver |
+| **백업** | Kubernetes API 리소스와 영구 볼륨 백업 | Velero |
 
 ## 관측가능성
 
 | 계층 | 수집 대상 | 도구 |
 | --- | --- | --- |
-| **클러스터** | 노드 CPU/메모리, Pod 상태, 스케줄링 | Prometheus + Grafana, 벤더 네이티브 (Container Insights, GKE Monitoring) |
+| **클러스터** | 노드 CPU/메모리, Pod 상태, 스케줄링 | Prometheus + Grafana, 벤더 네이티브 (Container Insights, GKE용 Cloud Monitoring) |
 | **애플리케이션** | 요청 지연, 에러율, 트레이스 | OpenTelemetry, Jaeger, X-Ray |
-| **컨트롤 플레인** | API Server 지연, etcd 상태, 스케줄러 | 벤더 관리형은 제한적 노출. 감사 로그로 보완 |
-| **이벤트** | Pod 재시작, OOM Kill, 스케줄 실패 | Kubernetes Events → 로그 수집 |
+| **컨트롤 플레인** | API 서버, etcd, 스케줄러 | 관리형 서비스가 노출하는 메트릭과 로그 사용. 감사 로그는 API 요청 추적에 사용 |
+| **이벤트** | 스케줄링 실패, 이미지 가져오기 실패 등 | Kubernetes Events를 별도로 수집 |
 
 ## VPC 네트워킹
 

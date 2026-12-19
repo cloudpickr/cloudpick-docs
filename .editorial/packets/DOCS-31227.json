@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31227",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "표현·배치 정리, 사실 변경 없음: database/data-pipeline.md 26행 AWS 배치 ETL/ELT 표 셀과 database/analytics.md 65행 AWS 레이크하우스 표 셀은 셀에 상태·날짜·핵심 제약만 남기고 상세를 표 바로 아래 불릿으로 이동했으며, database/analytics.md의 Redshift·Synapse 장문 문단(각 405자)은 두 문단으로 분할(ko/en/ja 대칭 반영).",
+    "범위: ko/en/ja database/data-pipeline.md 및 database/analytics.md 6개 파일만 변경. 새 헤딩·문서·사이드바 변경 없음.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 표현·배치 정리이므로 유지.",
+    "보류 항목: 없음(대상 표 셀·문단 전체 반영, 표 셀 변경 포함으로 일반 재구성 경로 처리)."
+  ],
+  "target_path": "src/content/docs/ko/database/data-pipeline.md",
+  "changed_paths": [
+    "src/content/docs/ko/database/data-pipeline.md",
+    "src/content/docs/en/database/data-pipeline.md",
+    "src/content/docs/ja/database/data-pipeline.md",
+    "src/content/docs/ko/database/analytics.md",
+    "src/content/docs/en/database/analytics.md",
+    "src/content/docs/ja/database/analytics.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": []
+}

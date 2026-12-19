@@ -34,9 +34,9 @@ Running large aggregation queries against an operational DB causes:
 | Vendor | Data warehouse | Characteristics | Billing model |
 | --- | --- | --- | --- |
 | AWS | [Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html) | Cluster-based + Serverless option. Query S3 data directly (Spectrum) | Node-hours or RPU (Serverless) |
-| Azure | [Azure Synapse Analytics](https://learn.microsoft.com/azure/synapse-analytics/) | Unified analytics platform (SQL + Spark + Data Explorer). Serverless SQL pool | DWU (dedicated) or query data processed (serverless) |
+| Azure | [Azure Synapse Analytics](https://learn.microsoft.com/azure/synapse-analytics/) · [Microsoft Fabric](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview) | Synapse SQL/Spark. Fabric OneLake. Data Explorer ended 2025-10-07 | DWU or data processed; Fabric capacity |
 | Google Cloud | [BigQuery](https://cloud.google.com/bigquery/docs) | Fully serverless. No infrastructure management. Built-in ML (BQML) | Query data scanned, or slots (reserved capacity) |
-| OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) + [Autonomous Data Warehouse](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html) | Auto-tuning based on Oracle DB. Integrated BI visualization | OCPU-hours |
+| OCI | [Autonomous AI Lakehouse](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html) | ADW successor. Iceberg. Auto-tune | ECPU |
 
 ### Key differences
 
@@ -44,15 +44,15 @@ Running large aggregation queries against an operational DB causes:
 
 BigQuery Storage API `v1beta1` shuts down on August 31, 2027. Migrate clients using it to `v1`. Since November 20, 2026, access has been limited to projects with recorded usage from March 1 through August 31, 2026. [Official reference](https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026)
 
-**Redshift (AWS)** — Offers both cluster-based and Serverless options. Data in S3 can be queried directly via Redshift Spectrum, making integration with a data lake straightforward. AI-driven scaling is now the default for new Serverless workgroups (Apr 2026). Three-year Serverless Reservations are available for cost savings.
+**Redshift (AWS)** — Cluster and Serverless. Spectrum queries S3. AI scaling defaults for new Serverless workgroups (Apr 2026). 3-year reservations available.
 
-Snapshot restores now automatically preserve zero-ETL and S3 event integrations (Jul 2026). [Serverless express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/) is generally available in commercial Regions that support Redshift Serverless (Dec 2026). There are no charges while the endpoint is idle. Redshift now supports [multi-statement transactions, automatic write-conflict resolution, and time travel](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/) for Apache Iceberg tables (Nov 2026).
+Same-namespace Serverless restore keeps zero-ETL and S3 events (Jul 2026). Not other namespaces or provisioned clusters. [Express configuration](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/) is in commercial Serverless Regions (Dec 2026). Idle endpoints are not charged. Iceberg [transactions, conflict resolution, time travel](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement/) (Nov 2026).
 
-**Synapse (Azure)** — Provides SQL analytics, Apache Spark, and Data Explorer on a single platform. The serverless SQL pool can query a data lake directly, and it integrates natively with Power BI. Integration into Microsoft Fabric is ongoing. Fabric continues to add features including enhanced VS Code integration, improved notebook resiliency, expanded ML and governance capabilities, and new real-time data processing features.
+**Synapse and Fabric (Azure)** — Synapse SQL and Spark. Serverless SQL queries a lake and Power BI. Data Explorer ended 2025-10-07; migrate to Eventhouse. Fabric warehouse splits compute and storage; Delta.
 
-[Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498), serverless PostgreSQL in Microsoft Fabric, is in public preview. [Fabric apps](https://news.microsoft.com/events/ignite/2026/book-of-news) is generally available for building apps with governed data. Its [Microsoft Copilot app creation integration](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/) is in Frontier public preview (Nov 2026).
+[Fabric HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) is public preview. [Fabric Apps](https://learn.microsoft.com/en-us/fabric/apps/overview) uses Rayfin SDK. Sources conflict: Nov 2026 Azure blog says GA; [What's New](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new) marks Rayfin backend preview. [Copilot apps](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/) are Frontier public preview (Nov 2026).
 
-**Autonomous DW (OCI)** — Based on Oracle Database, it offers auto-tuning and auto-scaling. Highly compatible with existing Oracle workloads. Oracle announced plans to offer [Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/) as a first-party service on OCI (Oct 2026).
+**Autonomous AI Lakehouse (OCI)** — ADW successor; auto-tuning, Iceberg. New instances use ECPU. [Snowflake AI Data Cloud](https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/) will be first-party on OCI (Oct 2026).
 
 ## Data lake vs. data warehouse vs. lakehouse
 

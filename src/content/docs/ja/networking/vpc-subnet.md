@@ -27,7 +27,7 @@ description: "VPC/VNet/VCNの概念、サブネット設計、セキュリティ
 | OCI | VCN | リージョン | リージョンまたはAD | Security ListsとNSGの組み合わせ |
 
 :::caution
-**Azure VNetの変更（2026年3月~）:** APIバージョン`2025-07-01`以降に新規作成する仮想ネットワークのサブネットが**デフォルトでプライベート**に変更されました（適用時点: 2026年3月31日）。従来はサブネット内のVMにパブリックIPが割り当てられることがありましたが、今後は明示的にNAT Gatewayまたはパブリック IPを設定しない限り、アウトバウンドインターネットアクセスはできません。既存のVNetには影響なく、新規作成時のみ適用されます。[公式案内](https://techcommunity.microsoft.com/blog/azurenetworkingblog/private-subnets-by-default-in-azure-virtual-networks-what-changed-and-how-to-use/4513778)
+**Azure VNetの変更（2026年3月～）:** 2026年3月31日より後に公開されたAPIで新規作成する仮想ネットワークのサブネットは、**デフォルトでプライベート**です。明示的なアウトバウンド手段がないVMには、Microsoft所有のデフォルト送信IPが付く場合がありましたが、プライベートサブネットのVMがパブリックエンドポイントへ出るには、NAT Gateway、パブリックIP、Standard Load Balancerの送信規則などの明示的な手段が必要です。既存のVNetは変更されず、以前のAPIを使うデプロイは以前の既定値を維持します。[公式案内](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access)
 :::
 
 ## サブネット設計
@@ -59,7 +59,7 @@ VPCのサイズは単一のCIDRブロックを一律に処方することはで�
 | 考慮事項 | サイジング原則と推奨 | 説明 |
 | --- | --- | --- |
 | **一般ワークロードサブネット** | `/24`（256 IP）から開始 | Web/App層の標準サイズ。コンテナ密度が高い場合はセカンダリCIDRの併用を検討します。 |
-| **専用インフラサブネット** | 用途別の最小割り当て（`/26`～`/28`） | • **AWS TGWアタッチメント**: `/28`（AZあたり1つのENI消費に抑えIP浪費を防止）<br/>• **PrivateLink / エンドポイント**: 予想エンドポイント数に応じて`/27`～`/28`<br/>• **ベンダー固有要件**: Azure `GatewaySubnet`（最低`/27`）、`AzureFirewallSubnet`（最低`/26`）、GCP Proxy-onlyサブネット（`/24`）など各社必須サイズを遵守 |
+| **専用インフラサブネット** | 用途別の最小割り当て（`/26`～`/28`） | • **AWS TGWアタッチメント**: 小さなCIDRを推奨（例: `/28`）<br/>• **PrivateLink / エンドポイント**: 予想エンドポイント数に応じて`/27`～`/28`<br/>• **ベンダー固有要件**: Azure `GatewaySubnet`（Basic以外は`/27`以上、Basicは`/29`まで可）、`AzureFirewallSubnet`（最低`/26`）、GCP Proxy-onlyサブネット（最低`/26`、推奨`/23`）など各社必須サイズを遵守 |
 | **ベンダー予約IP** | 各社3～5個を予約 | AWSとAzureはサブネットあたり5個、GCPは4個（最初2個と最後2個）、OCIは3個を予約。`/28`（16 IP）割り当て時の実質利用可能ホスト数は11個（AWS）となるため注意が必要です。 |
 | **AZ分散** | 最低2つ、推奨3つのAZに対称配置 | サブネットを複数AZに対称分散させ、アベイラビリティゾーンの障害ドメイン（Fault Domain）を確実に分離します。 |
 
@@ -85,8 +85,8 @@ CIDR設計は、後から変更するのが最も難しいアーキテクチャ�
 | --- | --- | --- | --- | --- | --- |
 | **インスタンス** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | インバウンド/アウトバウンドルール |
 | **サブネット** | Network ACL | NSG（サブネット接続） | — | Security Lists | サブネット境界のフィルタリング |
-| **VPC（L7）** | Network Firewall | Azure Firewall | Cloud Firewall | OCI Network Firewall | IDS/IPS、ドメインフィルタリング |
-| **DDoS** | Shield | DDoS Protection. Custom Policy（GA）で、対応するパブリック IP エンドポイントにプロトコル別の固定検出しきい値を設定できます。 | Cloud Armor | OCI WAF | L3/L4自動緩和 |
+| **VPC（L7）** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall | IDS/IPS、ドメインフィルタリング |
+| **DDoS** | Shield | DDoS Protection. Custom Policy（GA）で、対応するパブリック IP エンドポイントにプロトコル別の固定検出しきい値を設定できます。 | Cloud Armor | OCI標準のL3/L4緩和 | L3/L4自動緩和 |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | L7攻撃のブロック |
 
 ### リモートアクセス
@@ -108,8 +108,8 @@ CIDR設計は、後から変更するのが最も難しいアーキテクチャ�
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **ルーティング単位** | サブネットごと | サブネットごと（UDR） | VPC全体（暗黙的） + カスタム | サブネットごと |
-| **デフォルトインターネット経路** | 明示的な追加が必要 | 標準提供（NSGで制御） | 標準提供（ファイアウォールで制御） | 明示的な追加が必要 |
-| **NAT** | NAT Gateway（AZ別） | NAT Gateway（サブネット別） | Cloud NAT（リージョン別） | NAT Gateway（VCN別） |
+| **デフォルトインターネット経路** | 明示的な追加が必要 | システム既定ルートはあるが、2026-03-31より後のAPIで作る新しいVNetはサブネットが既定でプライベートのため、明示的なアウトバウンドが必要 | 標準提供（ファイアウォールで制御） | 明示的な追加が必要 |
+| **NAT** | ゾーナルのパブリックNAT Gatewayはパブリックサブネットに置く。リージョンNAT GatewayはVPCレベルのリソースでパブリックサブネットは不要、複数AZへ拡張される | NAT Gateway（サブネットに関連付け） | Cloud NAT（リージョン、VPC、Cloud Router単位） | NAT Gateway（VCN別） |
 | **特異点** | サブネットごとのきめ細かな制御 | System Routesの自動生成 | グローバルVPCのためリージョン間が自動 | Security Listが別途存在 |
 
 ### アンチパターン
@@ -148,7 +148,7 @@ flowchart TD
 | AWS | VPC Peering | Transit Gateway |
 | Azure | VNet Peering（グローバル） | Virtual WAN |
 | Google Cloud | VPC Peering / Shared VPC | グローバルVPCのためほとんど不要 |
-| OCI | Local/Remote Peering Gateway | DRG v2 |
+| OCI | Local/Remote Peering Gateway | DRG |
 
 ## プライベートサービス接続
 
@@ -170,7 +170,7 @@ flowchart TD
 | 区分 | 専用線 | VPN（IPSec） |
 | --- | --- | --- |
 | **経路** | ベンダーのPoPまでの物理回線 | インターネット経由の暗号化トンネル |
-| **帯域幅** | 1～100 Gbps | 一般的に1～5 Gbps |
+| **帯域幅** | 接続種別とベンダーにより異なる（AWS専用ポートは1、10、100、400 Gbps） | トンネル上限はベンダーにより異なる（AWS標準トンネルは最大1.25 Gbps、大容量トンネルは最大5 Gbps） |
 | **遅延/安定性** | 低く一定 | インターネットの状態により変動 |
 | **コスト** | 回線費 + ポート費（月額固定） | 時間課金（相対的に安価） |
 | **構築期間** | 数週間～数か月 | 数分～数時間 |

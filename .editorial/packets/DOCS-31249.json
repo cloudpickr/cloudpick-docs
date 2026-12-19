@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31249",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "축1 기존 문서 전체 공식 출처 대조 및 확인된 세 로케일 동시 정정. (2/2)",
+    "문서 기준 마커는 유지한다.",
+    "미확인 보류: OCI WebSocket·GraphQL 제한 명시, API Hub 에이전트 평가·Git 동기화, 벤더 콘솔 배포 전 테스트 범위. #352 API 키 줄은 별도 수정본에서 확인."
+  ],
+  "target_path": "src/content/docs/en/networking/api-gateway.md",
+  "changed_paths": [
+    "src/content/docs/en/networking/api-gateway.md",
+    "src/content/docs/ja/networking/api-gateway.md",
+    "src/content/docs/ko/networking/api-gateway.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Azure API Management는 환경마다 별도 인스턴스를 두는 배포 구성을 지원한다.",
+      "source_url": "https://learn.microsoft.com/azure/architecture/example-scenario/devops/automated-api-deployments-apiops",
+      "quote": "each development, test, staging, and production instance",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS REST API Canary는 구성한 비율로 API 배포 간 트래픽을 나눈다.",
+      "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html",
+      "quote": "into a production release and a canary release with a pre-configured ratio",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure API Management의 백엔드 풀은 상대 가중치에 따라 요청을 분산한다.",
+      "source_url": "https://learn.microsoft.com/azure/api-management/backends",
+      "quote": "distribute requests based on the relative weight of each backend",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Apigee TargetServer는 비례 가중치를 지원한다.",
+      "source_url": "https://docs.cloud.google.com/apigee/docs/api-platform/deploy/load-balancing-across-backend-servers",
+      "quote": "The weighted load balancing algorithm enables you to configure proportional traffic loads",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI API Gateway는 원본 요청 요소를 기준으로 백엔드를 선택할 수 있다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/APIGateway/Tasks/apigatewaydynamicroutingbasedonrequest_topic.htm",
+      "quote": "based on an element in the original request",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI API Gateway는 Deployment별 경로 접두사를 지정한다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/APIGateway/Tasks/apigatewaycreatingdeployment.htm",
+      "quote": "A path on which to deploy all routes contained in the API deployment specification.",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Apigee는 프록시의 base path로 경로를 분리할 수 있다.",
+      "source_url": "https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview",
+      "quote": "Basepaths and API resources are defined on the API proxy.",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Apigee는 이전 프록시 리비전을 다시 배포할 수 있다.",
+      "source_url": "https://docs.cloud.google.com/apigee/docs/api-platform/deploy/ui-deploy-new",
+      "quote": "Deploy an API proxy revision",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI API Gateway는 이전 JSON 명세를 적용해 배포를 갱신할 수 있다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/APIGateway/Tasks/apigatewayupdating-deployments.htm",
+      "quote": "replace the original API deployment specification",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon API Gateway의 Stage는 교체 가능한 API 배포를 참조한다.",
+      "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html",
+      "quote": "A stage is a named reference to a deployment",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure API Management 백엔드 풀을 이용해 Blue/Green 전환을 구성할 수 있다.",
+      "source_url": "https://learn.microsoft.com/azure/api-management/backends",
+      "quote": "Useful for scenarios such as blue-green deployments.",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "게이트웨이 변경과 독립적으로 Lambda 별칭의 라우팅 가중치를 조정할 수 있다.",
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html",
+      "quote": "alias routing configuration",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Postman은 AWS Signature 요청 인증 구성을 지원한다.",
+      "source_url": "https://learning.postman.com/docs/sending-requests/authorization/aws-signature/",
+      "quote": "select AWS Signature from the Auth Type dropdown list",
+      "checked_at": "2026-12-19T03:04:36Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

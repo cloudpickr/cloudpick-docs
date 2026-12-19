@@ -1,6 +1,6 @@
 ---
 title: "リモートアクセス管理"
-description: "SSH/RDPを使わずに安全にインスタンスへアクセスするマネージドサービスをベンダー別に比較します。"
+description: "対象インスタンスにパブリックIPを割り当てずにアクセスできるマネージドサービスをベンダー別に比較します。"
 ---
 
 > 文書基準: 2026年9月
@@ -11,7 +11,7 @@ description: "SSH/RDPを使わずに安全にインスタンスへアクセス�
 ネットワーク分離・サブネット設計は[VPCとサブネット](../../networking/vpc-subnet/)、ID・権限制御は[IAM](../../security/iam/)を先に参照してください。本ドキュメントは、パブリックIPを露出せずにインスタンスへアクセスするマネージドリモートアクセスに焦点を当てます。
 :::
 
-サーバーにアクセスする際、伝統的にSSH(Linux)やRDP(Windows)を使用します。しかし、パブリックIPの露出、SSHキー管理、セキュリティグループの開放といった問題があります。
+サーバー管理にはSSHやRDPが使われます。インターネットから直接接続する場合は、管理ポートの公開とSSHキーの管理に注意が必要です。
 
 クラウドベンダーは**エージェントベースまたはプロキシベース**のマネージドアクセスサービスを提供し、パブリックIPなしでもプライベートサブネットのインスタンスに安全にアクセスできるようにしています。
 
@@ -19,21 +19,21 @@ description: "SSH/RDPを使わずに安全にインスタンスへアクセス�
 
 | 項目 | 伝統的(SSH/RDP直接) | マネージドサービス |
 | --- | --- | --- |
-| **パブリックIP** | 必要(またはBastion Hostを別途運用) | 不要 |
-| **ポート開放** | 22/3389のインバウンド許可が必要 | インバウンドルール不要 |
-| **キー管理** | SSHキーの配布/交換を直接管理 | IAMベースの認証(キー不要) |
-| **監査ログ** | 別途構成が必要 | セッションログの自動記録 |
-| **ネットワーク経路** | インターネット → インスタンス | ベンダー内部チャネル(アウトバウンドのみ) |
+| **対象のパブリックIP** | インターネットから直接接続する場合に必要 | 不要 |
+| **ポート開放** | クライアントから対象のSSH/RDPポートへのアクセスを許可 | エージェントはアウトバウンドで接続、プロキシは対象ポートへの限定的なインバウンド許可が必要 |
+| **認証情報の管理** | ホストの認証情報を直接管理 | IAMなどでサービスへのアクセスを制御。ホストの認証は接続方式によって異なる |
+| **監査ログ** | ホストのログを構成 | サービスの機能に応じてアクセス監査とセッションの記録を構成 |
+| **ネットワーク経路** | クライアント → 対象 | サービスチャネルまたはマネージドプロキシ → 対象 |
 
 ## ベンダー別サービス比較
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **サービス名** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
+| **サービス名** | [Systems Manager Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) | [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) | [Identity-Aware Proxy (IAP)](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding) | [OCI Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm) |
 | **方式** | エージェントベース(SSM Agent) | プロキシベース(PaaS) | プロキシベース(TCPフォワーディング) | プロキシベース(マネージドBastion) |
-| **パブリックIP必要** | 不要 | 不要 | 不要 | 不要 |
-| **インバウンドポート** | 不要(アウトバウンド443のみ) | 不要 | 不要 | 不要 |
-| **認証** | IAMポリシー | Entra ID + RBAC | IAM + IAPポリシー | IAMポリシー |
+| **対象のパブリックIP** | 不要 | 不要 | 不要 | 不要 |
+| **対象のインバウンドポート** | Session Manager用は不要(サービスエンドポイントへアウトバウンドHTTPS) | Bastionから対象のSSH/RDPポートを許可 | IAPから対象のTCPポートを許可 | Bastionのプライベートエンドポイントから対象ポートを許可 |
+| **認証・権限** | IAMポリシー | Azure RBAC + VMのログイン認証情報 | IAMでトンネルへのアクセスを制御 + VMのログイン認証情報 | IAMでセッションを制御 + セッションのSSHキー |
 | **セッションログ** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
 | **ファイル転送** | 対応(S3経由またはポートフォワーディング) | ネイティブファイルアップロード | SCP over IAPトンネル | SSHトンネル経由 |
 | **コスト** | 無料(SSM Agentが標準搭載) | SKU別の時間課金 | 無料(IAP自体) | 無料(セッション単位) |
@@ -44,9 +44,9 @@ description: "SSH/RDPを使わずに安全にインスタンスへアクセス�
 
 **Azure Bastion** — VNetにデプロイするPaaSサービスで、ブラウザ(Azure Portal)から直接SSH/RDPセッションを開けます。別途クライアントのインストールは不要ですが、Bastionホスト自体に時間課金が発生します。
 
-**Google Cloud Identity-Aware Proxy (IAP)** — Googleのゼロトラストアクセスモデルの一部です。TCPフォワーディングを通じてSSH/RDPだけでなく、任意のポートへのトンネルを作成できます。Webアプリケーションのアクセス制御にも同じIAPを使用します。
+**Google Cloud Identity-Aware Proxy (IAP)** — TCPフォワーディングで、SSH/RDPなど対象VMで許可されたTCPポートに接続します。Webアプリケーションへのアクセス制御にもIAPを使用できます。
 
-**OCI Bastion** — マネージドBastionサービスで、セッション作成時にTTL(最大3時間)を指定します。セッション満了後は自動的にクリーンアップされ、長期的なアクセス経路が残りません。
+**OCI Bastion** — セッション作成時にTTL(最大3時間)を指定します。その期間が過ぎるとセッションは失効します。
 
 :::note
 **VPN依存度の低減:** AWS Verified AccessがHTTP(S)に加えてTCP/SSH/RDP/DBプロトコルまで対応したことで、対応プロトコルについてはVPN依存度を大幅に減らせます。各ベンダーのZTNAサービス比較は[ゼロトラスト](../../security/zero-trust/)を参照してください。
@@ -182,7 +182,7 @@ CloudTrailはセッションアクセスの「管理行為」を自動的に記�
 
 ### Google Cloud
 
-- [Google Cloud IAP TCPフォワーディングドキュメント](https://cloud.google.com/iap/docs/using-tcp-forwarding)
+- [Google Cloud IAP TCPフォワーディングドキュメント](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
 
 ### OCI
 

@@ -15,8 +15,8 @@ description: "멀티클라우드 AI 아키텍처 패턴, RAG 파이프라인, GP
 
 - **AWS** — Amazon Bedrock/SageMaker AI. 최대 규모 모델 카탈로그 + 자체 AI 칩(Trainium/Inferentia)
 - **Azure** — Microsoft Foundry. OpenAI GPT 시리즈 주력 + Microsoft 생태계 통합
-- **Google Cloud** — Gemini Enterprise Agent Platform. 자체 Gemini 멀티모달 + TPU 인프라
-- **OCI** — OCI Enterprise AI. Dedicated AI Cluster(RDMA 전용 GPU) + 이그레스 10TB 무료
+- **Google Cloud** — Gemini platform. 자체 Gemini 멀티모달 + TPU 인프라
+- **OCI** — OCI Enterprise AI. Dedicated AI Cluster(전용 GPU 용량) + 이그레스 월 10TB 무료
 
 :::note
 각 벤더의 AI 플랫폼 상세 비교, 모델 카탈로그, Fine-tuning 옵션은 [AI 플랫폼과 모델 비교](../../ai/ai-ml/)를 참고하세요.
@@ -35,7 +35,7 @@ AI 학습 및 추론에 필수적인 GPU 인스턴스를 주요 CSP별로 비교
 | **메모리** | 80GB HBM3 | 141GB HBM3e | 180GB HBM3e | 372GB (Superchip) |
 | **대역폭** | 3.35 TB/s | 4.8 TB/s | 최대 8 TB/s | 16 TB/s (Superchip) |
 | **NVLink** | 900 GB/s | 900 GB/s | 1.8 TB/s | NVL72 도메인 |
-| **TDP** | 700W | 700W | 1000W | 1200W (Superchip) |
+| **TDP** | 700W | 700W | 1000W | 1200W (GPU) |
 | **적합 워크로드** | 학습/추론 범용 | 대규모 추론, 긴 컨텍스트 | 차세대 학습 | 조 단위 파라미터 프론티어 모델 |
 | **메모리 (H100 대비)** | 1× | ~1.8× | ~2.3× | ~4.7× (Superchip) |
 
@@ -64,8 +64,8 @@ AI 학습 및 추론에 필수적인 GPU 인스턴스를 주요 CSP별로 비교
 | H100 인스턴스 | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
 | A100 인스턴스 | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 40GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 40GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100) |
 | RTX PRO / 추론 특화 | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
-| 자체 AI 칩 | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR(제한 프리뷰)은 Trainium3로 프리필, SRAM 기반 칩으로 디코드 처리. Trainium4는 2027년 하반기 출시 계획 | Maia 200(Microsoft 서비스의 프로덕션 추론), Maia 300(2027년 배치 계획). 고객용 VM 시리즈 공개 발표 없음 | Ironwood(TPU7x, 7세대 GA), Trillium(v6e), 8세대(TPU 8t/8i 계열) 출시 예정 | — |
-| 예약 옵션 | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservation |
+| 자체 AI 칩 | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR(제한 프리뷰)은 Trainium3로 프리필, SRAM 기반 칩으로 디코드 처리. Trainium4는 2027년 하반기 출시 계획 | Maia 200(Microsoft 서비스의 프로덕션 추론), Maia 300(2027년 프로덕션 배치 예정). Azure VM 크기 문서에는 Maia 기반 고객용 시리즈가 없음 | Ironwood(TPU7x, 7세대 GA), Trillium(v6e), 8세대(TPU 8t/8i 계열) 출시 예정 | — |
+| 예약 옵션 | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservations |
 | 스팟/선점형 | Spot Instances | Spot VMs | Spot VMs (Preemptible) | Preemptible Instances |
 
 :::caution
@@ -73,7 +73,7 @@ GPU 인스턴스 가격은 리전, 약정 기간, 가용성에 따라 크게 달
 :::
 
 :::note
-**기밀 AI 추론:** 모델 IP나 민감 입력 데이터를 처리 중에도 보호해야 한다면 **기밀 컴퓨팅 GPU**(Azure NCC H100 v5, GCP A3 Confidential VM)를 사용할 수 있습니다. 벤더별 기밀 컴퓨팅 비교는 [데이터 보호 — 기밀 컴퓨팅](../../security/data-protection/#기밀-컴퓨팅-confidential-computing)을 참고하세요.
+**기밀 AI 추론:** 모델 IP나 민감 입력 데이터를 처리 중에도 보호해야 한다면 **기밀 컴퓨팅 GPU**(Azure NCCads H100 v5, GCP A3 High Confidential VM)를 사용할 수 있습니다. 벤더별 기밀 컴퓨팅 비교는 [데이터 보호 — 기밀 컴퓨팅](../../security/data-protection/#기밀-컴퓨팅-confidential-computing)을 참고하세요.
 :::
 
 :::note
@@ -84,10 +84,10 @@ GPU 인스턴스 가격은 리전, 약정 기간, 가용성에 따라 크게 달
 
 RAG(Retrieval-Augmented Generation) 파이프라인은 Vector DB, Embedding 모델, LLM, 오케스트레이션의 조합으로 구성됩니다. 각 벤더별 주요 서비스:
 
-- **AWS** — OpenSearch Serverless + Titan Embeddings + Bedrock Knowledge Bases
-- **Azure** — AI Search + Microsoft Foundry
+- **AWS** — OpenSearch Serverless + Titan Text Embeddings + Bedrock Knowledge Bases
+- **Azure** — Foundry IQ (Azure AI Search) + Microsoft Foundry
 - **Google Cloud** — Vector search in Gemini + Gemini Embedding + RAG Engine
-- **OCI** — OCI Search/Oracle 23ai + Cohere Embed + Enterprise AI Agents
+- **OCI** — Search with OpenSearch/Oracle AI Database 26ai + Cohere Embed 4 + Enterprise AI Agents
 
 :::note
 RAG 파이프라인 구현 패턴(하이브리드 검색, 청킹 전략, 리랭킹, 오케스트레이션)의 상세는 [RAG 고급 패턴](../../ai/rag-patterns/)을 참고하세요.
@@ -135,13 +135,13 @@ RAG 파이프라인 구현 패턴(하이브리드 검색, 청킹 전략, 리랭�
 
 ### Azure
 
-- [Azure AI Services 문서](https://learn.microsoft.com/en-us/azure/ai-services/)
-- [Microsoft Foundry(구 Azure OpenAI) Service 문서](https://learn.microsoft.com/en-us/azure/ai-services/openai/)
+- [Microsoft Foundry 문서](https://learn.microsoft.com/en-us/azure/foundry/)
+- [Foundry Models(구 Azure OpenAI) 문서](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure)
 
 ### Google Cloud
 
-- [Vertex AI 문서](https://cloud.google.com/vertex-ai/docs)
-- [Gemini API 문서](https://cloud.google.com/gemini/docs)
+- [Gemini platform 문서](https://docs.cloud.google.com/gemini/platform)
+- [Gemini API 문서](https://ai.google.dev/gemini-api/docs)
 
 ### OCI
 

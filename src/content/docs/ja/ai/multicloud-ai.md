@@ -15,8 +15,8 @@ description: "マルチクラウドAIのアーキテクチャパターン、RAG�
 
 - **AWS** — Amazon Bedrock/SageMaker AI。最大規模のモデルカタログ + 自社AIチップ(Trainium/Inferentia)
 - **Azure** — Microsoft Foundry。OpenAI GPTシリーズを主力に + Microsoftエコシステムとの統合
-- **Google Cloud** — Gemini Enterprise Agent Platform。自社Geminiマルチモーダル + TPUインフラ
-- **OCI** — OCI Enterprise AI。Dedicated AI Cluster(RDMA専用GPU) + イグレス10TB無料
+- **Google Cloud** — Gemini platform。自社Geminiマルチモーダル + TPUインフラ
+- **OCI** — OCI Enterprise AI。Dedicated AI Cluster(専用GPU容量) + イグレス月10TB無料
 
 :::note
 各ベンダーのAIプラットフォームの詳細比較、モデルカタログ、Fine-tuningオプションは[AIプラットフォームとモデルの比較](../../ai/ai-ml/)を参照してください。
@@ -35,7 +35,7 @@ AI学習および推論に不可欠なGPUインスタンスを主要CSP別に比
 | **メモリ** | 80GB HBM3 | 141GB HBM3e | 180GB HBM3e | 372GB(Superchip) |
 | **帯域幅** | 3.35 TB/s | 4.8 TB/s | 最大 8 TB/s | 16 TB/s(Superchip) |
 | **NVLink** | 900 GB/s | 900 GB/s | 1.8 TB/s | NVL72ドメイン |
-| **TDP** | 700W | 700W | 1000W | 1200W(Superchip) |
+| **TDP** | 700W | 700W | 1000W | 1200W(GPU) |
 | **適したワークロード** | 学習/推論汎用 | 大規模推論、長いコンテキスト | 次世代学習 | 兆単位パラメータのフロンティアモデル |
 | **メモリ(H100比)** | 1× | ~1.8× | ~2.3× | ~4.7×(Superchip) |
 
@@ -64,8 +64,8 @@ AI学習および推論に不可欠なGPUインスタンスを主要CSP別に比
 | H100インスタンス | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
 | A100インスタンス | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 40GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 40GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100) |
 | RTX PRO / 推論特化 | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
-| 自社AIチップ | Trainium3（EC2 Trn3 UltraServers、GA）、Trainium2（Trn2）、Inferentia2（Inf2）。Trainium3SR（限定プレビュー）はTrainium3でプリフィル、SRAMベースのチップでデコードを処理。Trainium4は2027年下半期に提供予定 | Maia 200（Microsoftサービスの本番推論）、Maia 300（2027年に導入予定）。顧客向けVMシリーズの公開発表はなし | Ironwood（TPU7x、第7世代、GA）、Trillium（v6e）、第8世代（TPU 8t/8i系）は提供予定 | — |
-| 予約オプション | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservation |
+| 自社AIチップ | Trainium3（EC2 Trn3 UltraServers、GA）、Trainium2（Trn2）、Inferentia2（Inf2）。Trainium3SR（限定プレビュー）はTrainium3でプリフィル、SRAMベースのチップでデコードを処理。Trainium4は2027年下半期に提供予定 | Maia 200（Microsoftサービスの本番推論）、Maia 300（2027年に本番導入予定）。Azure VMサイズ文書にはMaiaベースの顧客向けシリーズがない | Ironwood（TPU7x、第7世代、GA）、Trillium（v6e）、第8世代（TPU 8t/8i系）は提供予定 | — |
+| 予約オプション | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservations |
 | スポット/プリエンプティブル | Spot Instances | Spot VMs | Spot VMs (Preemptible) | Preemptible Instances |
 
 :::caution
@@ -73,7 +73,7 @@ GPUインスタンスの価格はリージョン、コミット期間、可用�
 :::
 
 :::note
-**機密AI推論:** モデルIPや機密性の高い入力データを処理中も保護する必要がある場合は、**機密コンピューティングGPU**(Azure NCC H100 v5, GCP A3 Confidential VM)を使用できます。ベンダー別の機密コンピューティング比較は[データ保護 — 機密コンピューティング](../../security/data-protection/#機密コンピューティング-confidential-computing)を参照してください。
+**機密AI推論:** モデルIPや機密性の高い入力データを処理中も保護する必要がある場合は、**機密コンピューティングGPU**(Azure NCCads H100 v5, GCP A3 High Confidential VM)を使用できます。ベンダー別の機密コンピューティング比較は[データ保護 — 機密コンピューティング](../../security/data-protection/#機密コンピューティング-confidential-computing)を参照してください。
 :::
 
 :::note
@@ -84,10 +84,10 @@ GPUインスタンスの価格はリージョン、コミット期間、可用�
 
 RAG(Retrieval-Augmented Generation)パイプラインは、Vector DB、Embeddingモデル、LLM、オーケストレーションの組み合わせで構成されます。各ベンダーの主要サービス:
 
-- **AWS** — OpenSearch Serverless + Titan Embeddings + Bedrock Knowledge Bases
-- **Azure** — AI Search + Microsoft Foundry
+- **AWS** — OpenSearch Serverless + Titan Text Embeddings + Bedrock Knowledge Bases
+- **Azure** — Foundry IQ (Azure AI Search) + Microsoft Foundry
 - **Google Cloud** — Vector search in Gemini + Gemini Embedding + RAG Engine
-- **OCI** — OCI Search/Oracle 23ai + Cohere Embed + Enterprise AI Agents
+- **OCI** — Search with OpenSearch/Oracle AI Database 26ai + Cohere Embed 4 + Enterprise AI Agents
 
 :::note
 RAGパイプラインの実装パターン(ハイブリッド検索、チャンキング戦略、リランキング、オーケストレーション)の詳細は[RAG高度パターン](../../ai/rag-patterns/)を参照してください。
@@ -135,13 +135,13 @@ RAGパイプラインの実装パターン(ハイブリッド検索、チャン�
 
 ### Azure
 
-- [Azure AI Servicesドキュメント](https://learn.microsoft.com/en-us/azure/ai-services/)
-- [Microsoft Foundry(旧Azure OpenAI) Serviceドキュメント](https://learn.microsoft.com/en-us/azure/ai-services/openai/)
+- [Microsoft Foundryドキュメント](https://learn.microsoft.com/en-us/azure/foundry/)
+- [Foundry Models(旧Azure OpenAI)ドキュメント](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure)
 
 ### Google Cloud
 
-- [Vertex AIドキュメント](https://cloud.google.com/vertex-ai/docs)
-- [Gemini APIドキュメント](https://cloud.google.com/gemini/docs)
+- [Gemini platformドキュメント](https://docs.cloud.google.com/gemini/platform)
+- [Gemini APIドキュメント](https://ai.google.dev/gemini-api/docs)
 
 ### OCI
 

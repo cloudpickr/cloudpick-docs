@@ -53,7 +53,7 @@ description: "メッセージキューとイベントストリーミングの概
 | **メッセージキュー** | [SQS](https://docs.aws.amazon.com/sqs/) | [Service Bus Queue](https://learn.microsoft.com/azure/service-bus-messaging/) | [Cloud Tasks](https://cloud.google.com/tasks/docs) | [OCI Queue](https://docs.oracle.com/en-us/iaas/Content/queue/home.htm) |
 | **Pub/Sub** | [SNS](https://docs.aws.amazon.com/sns/) | [Service Bus Topic](https://learn.microsoft.com/azure/service-bus-messaging/) | [Pub/Sub](https://cloud.google.com/pubsub/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm) |
 | **イベントルーティング** | [EventBridge](https://docs.aws.amazon.com/eventbridge/) | [Event Grid](https://learn.microsoft.com/azure/event-grid/) | [Eventarc](https://cloud.google.com/eventarc/docs) | [OCI Events](https://docs.oracle.com/en-us/iaas/Content/Events/home.htm) |
-| **ストリーミング(Kafka互換)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/)(Kafkaプロトコル互換) | [Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm)(Kafka互換) |
+| **ストリーミング(Kafka互換)** | [MSK](https://docs.aws.amazon.com/msk/) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/)(Kafkaプロトコル互換) | [Managed Service for Apache Kafka](https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview)、[Pub/Sub](https://cloud.google.com/pubsub/docs) + [Dataflow](https://cloud.google.com/dataflow/docs) | [OCI Streaming](https://docs.oracle.com/en-us/iaas/Content/Streaming/home.htm)(Kafka互換)、[Streaming with Apache Kafka](https://docs.oracle.com/en-us/iaas/Content/kafka/home.htm) |
 
 :::note
 Azure Service Bus Premiumティアは、パーティション分割（partitioned）名前空間でもメタデータとメッセージを複製する[Geo-Replication](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication)を正式サポートしています（GA、2026.11；現時点ではセカンダリリージョン1か所に対応）。
@@ -66,8 +66,8 @@ Azure Service Bus Premiumティアは、パーティション分割（partitione
 | シンプルな作業キュー(非同期処理、リトライ) | SQS、Service Bus Queue、Cloud Tasks、OCI Queue |
 | イベントファンアウト(1:N通知) | SNS、Service Bus Topic、Pub/Sub |
 | イベント駆動アーキテクチャ(ルーティング、フィルタリング) | EventBridge、Event Grid、Eventarc |
-| 大容量リアルタイムストリーミング(ログ、クリックストリーム) | MSK/Kafka、Event Hubs、Pub/Sub、OCI Streaming |
-| イベントソーシング(履歴再生が必要) | Kafka(MSK)、Event Hubs(Capture) |
+| 大容量リアルタイムストリーミング(ログ、クリックストリーム) | MSK/Kafka、Event Hubs、Managed Service for Apache Kafka、Pub/Sub、OCI Streaming |
+| イベントソーシング(履歴再生が必要) | Kafka(MSK、Managed Service for Apache Kafka)、Event Hubs(Capture) |
 | ベンダー中立(マルチクラウド) | Apache Kafka(自前運用またはConfluent Cloud) |
 
 ## よくある間違い

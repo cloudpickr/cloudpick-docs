@@ -36,7 +36,7 @@ In this document, a **node** means one server with several GPUs installed, and a
 
 Sorting out what carries over versus what you must relearn when switching clouds makes the rest easier.
 
-- **What carries over (portability baseline)** — Training/inference code mostly runs on the common foundation of **CUDA and NCCL**. (CUDA = NVIDIA's standard software for running computation on GPUs; NCCL = the library that lets multiple GPUs exchange results.) Code written on top of these two generally ports across clouds.
+- **What carries over (portability baseline)** — NVIDIA GPU training and inference code mostly runs on the common foundation of **CUDA and NCCL**. (CUDA = NVIDIA's standard software for running computation on GPUs; NCCL = the library that lets multiple GPUs exchange results.) AMD GPU clusters use **RCCL**. The NVIDIA path generally ports across clouds.
 - **What differs per vendor** — The **high-speed network physically connecting the GPUs, the way servers are placed close together, and the fully managed cluster products** differ in name and implementation by vendor, and cannot be swapped one-to-one.
 
 :::caution
@@ -70,7 +70,7 @@ graph TB
     Node -->|"Parallel filesystem / object storage<br/>(data & checkpoints)"| Storage["Storage tier"]
 ```
 
-- **Intra-node (within one server)** — GPUs inside one server are joined by ultra-fast dedicated links called NVLink/NVSwitch. This is the fastest of the three tiers and is determined by NVIDIA hardware characteristics regardless of vendor.
+- **Intra-node (within one server)** — NVIDIA GPUs are joined by NVLink/NVSwitch, and AMD MI300X GPUs by Infinity Fabric (XGMI), inside one server. This is the fastest of the three tiers and is determined by accelerator hardware.
 - **Inter-node (server to server)** — Servers are connected by a **high-speed fabric**. Here, a fabric means "a dedicated high-speed network that tightly weaves servers together," and RDMA (Remote Direct Memory Access) is the technology that "exchanges data directly between server memories without going through the CPU." **This tier is implemented differently by each vendor and governs large-scale training performance.**
 - **Storage (data store)** — The path for reading training data and writing/reloading intermediate saves (checkpoints). If this path is slow, GPUs sit idle waiting for data.
 
@@ -78,12 +78,12 @@ graph TB
 
 | Tier | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Inter-node fabric** | [EFA (Elastic Fabric Adapter)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) | [InfiniBand](https://learn.microsoft.com/azure/virtual-machines/sizes/overview) (ND series) | [GPUDirect-TCPX / RDMA](https://cloud.google.com/compute/docs/gpus) | [RDMA Cluster Network](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm) |
-| **Communication library** | NCCL | NCCL | NCCL | NCCL |
+| **Inter-node fabric** | [EFA (Elastic Fabric Adapter)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) | [InfiniBand](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series) (ND series) | [GPUDirect RDMA](https://docs.cloud.google.com/compute/docs/gpus/gpu-network-bandwidth) (A5X, A4X Max, A4X, A4, A3 Ultra) · GPUDirect-TCPXO (A3 Mega) · GPUDirect-TCPX (A3 High/Edge) | [RDMA Cluster Network](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm) |
+| **Communication library** | NCCL | NCCL (NVIDIA) · RCCL (MI300X) | NCCL | NCCL (NVIDIA) · RCCL (MI300X) |
 | **Same concept?** | Approximate — name, implementation, and performance characteristics differ | Approximate | Approximate | Approximate |
 
 :::caution
-The four fabrics above are **different technologies that play the same role**; they are not one-to-one equivalents. For example, InfiniBand and EFA differ in protocol, congestion control, and supported instances. Do not simply substitute "vendor A's X = vendor B's Y"; use application portability on top of NCCL as your baseline, but measure fabric performance per vendor.
+The four fabrics above are **different technologies that play the same role**; they are not one-to-one equivalents. For example, InfiniBand and EFA differ in protocol, congestion control, and supported instances. Do not simply substitute "vendor A's X = vendor B's Y"; use application portability on top of NCCL for NVIDIA and RCCL for AMD as your baseline, but measure fabric performance per vendor.
 :::
 
 ### Placement & Topology — Physical Proximity and NUMA

@@ -36,7 +36,7 @@ description: "GPU 워크로드(사전학습/파인튜닝/추론)의 특성과 �
 
 클라우드를 옮길 때 무엇이 따라오고 무엇이 새로 배워야 하는지 먼저 정리하면 이후 내용이 쉽습니다.
 
-- **그대로 가는 것(이식성 기준선)** — 학습·추론 코드는 대부분 **CUDA와 NCCL**이라는 공통 기반 위에서 돕니다. (CUDA = NVIDIA GPU에서 계산을 돌리는 표준 소프트웨어, NCCL = 여러 GPU가 계산 결과를 주고받게 해주는 통신 라이브러리.) 이 둘 위에서 짠 코드는 클라우드를 바꿔도 대체로 그대로 옮겨집니다.
+- **그대로 가는 것(이식성 기준선)** — NVIDIA GPU 학습·추론 코드는 대부분 **CUDA와 NCCL**이라는 공통 기반 위에서 돕니다. (CUDA = NVIDIA GPU에서 계산을 돌리는 표준 소프트웨어, NCCL = 여러 GPU가 계산 결과를 주고받게 해주는 통신 라이브러리.) AMD GPU 클러스터는 **RCCL**을 씁니다. NVIDIA 경로는 클라우드를 바꿔도 대체로 그대로 옮겨집니다.
 - **벤더마다 다른 것** — GPU들을 물리적으로 잇는 **고속 통신망, 서버를 가까이 배치하는 방법, 통째로 관리해주는 클러스터 제품**은 벤더마다 이름도 구현도 다르고, 서로 1:1로 딱 맞바꿀 수 없습니다.
 
 :::caution
@@ -50,7 +50,7 @@ description: "GPU 워크로드(사전학습/파인튜닝/추론)의 특성과 �
 | 워크로드 | 지배적 병목 | 통신 요구 | 스토리지 요구 | 대표 인프라 특성 |
 | --- | --- | --- | --- | --- |
 | **사전학습 (Pre-training)** | 연산 + 노드 간 통신 | 매우 높음 (전 노드가 함께 통신) | 높음 (대용량 데이터셋 스트리밍) | 다수 노드, 고속 통신망 필수, 체크포인트 대역폭 중요 |
-| **파인튜닝 (Fine-tuning)** | 연산 + 메모리 | 중간 (수 노드 이내가 많음) | 중간 | 소~중규모 클러스터, 단일 노드로 가능한 경우 많음 |
+| **파인튜닝 (Fine-tuning)** | 연산 + 메모리 | 중간 (수 노드 이내가 많음) | 중간 | 소–중규모 클러스터, 단일 노드로 가능한 경우 많음 |
 | **추론 (Inference)** | 메모리 대역폭 + 지연 | 낮음 (모델 병렬 시에만) | 낮음 (가중치 로드 후 상주) | 지연·처리량 균형, 오토스케일 중심 |
 
 :::note
@@ -70,7 +70,7 @@ graph TB
     Node -->|"병렬 파일시스템 / 객체 스토리지<br/>(데이터·체크포인트)"| Storage["스토리지 계층"]
 ```
 
-- **노드 내 (한 서버 안)** — 한 서버 안의 GPU끼리는 NVLink/NVSwitch라는 초고속 전용선으로 이어집니다. 세 계층 중 가장 빠르고, 벤더와 무관하게 NVIDIA 하드웨어 특성으로 정해집니다.
+- **노드 내 (한 서버 안)** — NVIDIA GPU는 NVLink/NVSwitch로, AMD MI300X는 Infinity Fabric(XGMI)으로 한 서버 안에서 이어집니다. 세 계층 중 가장 빠르고, 가속기 하드웨어 특성으로 정해집니다.
 - **노드 간 (서버와 서버 사이)** — 서버끼리는 **고속 통신 패브릭**으로 잇습니다. 여기서 패브릭(fabric)은 "서버들을 촘촘히 엮는 전용 고속 네트워크"를 뜻하고, RDMA(Remote Direct Memory Access)는 "CPU를 거치지 않고 서버 메모리끼리 직접 데이터를 주고받는" 기술입니다. **이 계층은 벤더마다 구현이 다르며, 대규모 학습 성능을 좌우합니다.**
 - **스토리지 (데이터 보관소)** — 학습 데이터를 읽어 오고, 중간 저장본(체크포인트)을 쓰고 다시 불러오는 길입니다. 이 길이 느리면 GPU가 데이터를 기다리며 놀게 됩니다.
 
@@ -78,12 +78,12 @@ graph TB
 
 | 계층 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **노드 간 패브릭** | [EFA (Elastic Fabric Adapter)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) | [InfiniBand](https://learn.microsoft.com/azure/virtual-machines/sizes/overview) (ND 시리즈) | [GPUDirect-TCPX / RDMA](https://cloud.google.com/compute/docs/gpus) | [RDMA Cluster Network](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm) |
-| **통신 라이브러리** | NCCL | NCCL | NCCL | NCCL |
+| **노드 간 패브릭** | [EFA (Elastic Fabric Adapter)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) | [InfiniBand](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series) (ND 시리즈) | [GPUDirect RDMA](https://docs.cloud.google.com/compute/docs/gpus/gpu-network-bandwidth) (A5X·A4X Max·A4X·A4·A3 Ultra) · GPUDirect-TCPXO (A3 Mega) · GPUDirect-TCPX (A3 High/Edge) | [RDMA Cluster Network](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm) |
+| **통신 라이브러리** | NCCL | NCCL (NVIDIA) · RCCL (MI300X) | NCCL | NCCL (NVIDIA) · RCCL (MI300X) |
 | **동일 개념 여부** | 근사 대응 — 이름·구현·성능 특성이 상이 | 근사 대응 | 근사 대응 | 근사 대응 |
 
 :::caution
-위 표의 4개 패브릭은 **같은 역할을 하는 서로 다른 기술**이며 1:1 등가가 아닙니다. 예를 들어 InfiniBand와 EFA는 프로토콜·혼잡 제어·지원 인스턴스가 다릅니다. "A 벤더의 X = B 벤더의 Y" 식으로 단순 치환하지 말고, NCCL 위에서 동작하는 애플리케이션 이식성을 기준으로 삼되 패브릭 성능은 벤더별로 측정하세요.
+위 표의 4개 패브릭은 **같은 역할을 하는 서로 다른 기술**이며 1:1 등가가 아닙니다. 예를 들어 InfiniBand와 EFA는 프로토콜·혼잡 제어·지원 인스턴스가 다릅니다. "A 벤더의 X = B 벤더의 Y" 식으로 단순 치환하지 말고, NVIDIA는 NCCL, AMD는 RCCL 위에서 동작하는 애플리케이션 이식성을 기준으로 삼되 패브릭 성능은 벤더별로 측정하세요.
 :::
 
 ### 배치·토폴로지 — 물리적 근접성과 NUMA

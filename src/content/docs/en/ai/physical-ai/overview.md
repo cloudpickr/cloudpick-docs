@@ -63,6 +63,9 @@ These five are intertwined. For example, evaluation must be honest before you ca
 
 ### Cross-vendor
 
-- [NVIDIA Isaac GR00T (developer page)](https://developer.nvidia.com/isaac/gr00t)
+- [NVIDIA Isaac GR00T](https://www.nvidia.com/en-us/industries/robotics/isaac-groot/)
 - [NVIDIA Omniverse](https://www.nvidia.com/en-us/omniverse/)
 - [NVIDIA Jetson module lineup](https://developer.nvidia.com/embedded/jetson-modules)
+- [AWS — Guidance for Physical AI for Robotics on AWS](https://aws.amazon.com/solutions/physical-ai-for-robotics-on-aws/)
+- [Azure Local small form factor deployments (Preview, validated devices only)](https://learn.microsoft.com/azure/azure-local/small-form-factor/small-form-factor-overview)
+- [Gemini Robotics ER 2 (Preview, Gemini Developer API)](https://aistudio.google.com/docs/robotics-overview)

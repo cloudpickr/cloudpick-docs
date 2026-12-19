@@ -69,9 +69,9 @@ VMとコンテナはサーバーの生成とデプロイを自動化しました
 
 ## 主な違い
 
-- **AWS Lambda** — AWSサービスとのイベントソース連携が豊富です。API Gateway、S3、DynamoDB Streamsなど多様なトリガーをネイティブにサポートします。また、2026年10月に提供開始された**Lambda Web Functions**(GA)により、コードがHTTPリクエストを直接処理し、アクティブCPU時間と保持メモリ基準で課金される実行モデルも提供します(Node.js・Pythonランタイム対応。既存のイベント駆動関数はLambda Event Functionsに名称変更されました)。 Lambda Managed InstancesではEC2 GシリーズによるGPUアクセラレーション対応Event Functionsも利用でき、両方が提供される商用リージョンで利用可能です。[AWS発表](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) アイドル状態のバージョンをゼロまでスケールするには、`MinExecutionEnvironments` を0に設定します。 [GPUアクセラレーション対応 Lambda 関数のベストプラクティス](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
+- **AWS Lambda** — AWSサービスとのイベントソース連携が豊富です。API Gateway、S3、DynamoDB Streamsなど多様なトリガーをネイティブにサポートします。 Lambda Event Functionsは、作成や更新などのユーザー操作による関数バージョンの [状態変更イベント](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-function-state-events/) をEventBridgeへ自動送信します。また、2026年10月に提供開始された**Lambda Web Functions**(GA)により、コードがHTTPリクエストを直接処理し、アクティブCPU時間と保持メモリ基準で課金される実行モデルも提供します(Node.js・Pythonランタイム対応。既存のイベント駆動関数はLambda Event Functionsに名称変更されました)。 Lambda Managed InstancesではEC2 GシリーズによるGPUアクセラレーション対応Event Functionsも利用でき、両方が提供される商用リージョンで利用可能です。[AWS発表](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) アイドル状態のバージョンをゼロまでスケールするには、`MinExecutionEnvironments` を0に設定します。 [GPUアクセラレーション対応 Lambda 関数のベストプラクティス](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — 既存のコンテナイメージを修正なしにそのままデプロイできるため、移行経路がシンプルです。
-- **Azure Functions** — Durable Functionsにより長時間の状態保持ワークフローまでサーバーレスで処理できます。
+- **Azure Functions** — Durable Functionsにより長時間の状態保持ワークフローまでサーバーレスで処理できます。 Azure App ServiceとApp ServiceインフラストラクチャでホストされるAzure Functionsは、対応するTLS 1.3クライアントと [ハイブリッド耐量子鍵交換](https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html) を自動ネゴシエーションします（GA、Azure Container Appsでのホスティングは対象外）。
 - **OCI Functions** — Fn Project(オープンソース)ベースでDockerコンテナをそのまま関数として実行できるため、ベンダーロックインが低いです。
 
 ## サーバーレス vs コンテナ vs VM

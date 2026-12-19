@@ -132,24 +132,24 @@ IaCの外部でリソースが手動変更されると、コードと実際の�
 
 | ベンダー | ドリフト検知ツール |
 | --- | --- |
-| AWS | CloudFormation Drift Detection、Config Rules |
-| Azure | Policy、Blueprints Compliance |
-| Google Cloud | Config Connector（K8sモデルでドリフトを自動修正） |
+| AWS | CloudFormation Drift Detection とドリフト対応変更セット、AWS Config Rules |
+| Azure | Azure Policy によるコンプライアンス評価 |
+| Google Cloud | Config Connector（対応リソースの状態を宣言と調整） |
 | OCI | Resource Manager Drift Detection |
 | Terraform | `terraform plan`（現在の状態とコードを比較） |
 
-ドリフトを根本的に防ぐには、**SCP/Azure Policy/Organization Policy**でコンソールでの手動変更を制限し、すべての変更をIaCパイプラインを通じてのみ実行するよう強制します。IaCコード自体のセキュリティ検証（Checkov、tfsecなど）は[DevSecOps](../../devops/devsecops/)を参照してください。
+IaC パイプラインを標準の変更経路とし、IAM 権限と組織ポリシーで直接変更できる範囲を制限します。IaC コード自体のセキュリティ検証（Checkov、tfsec など）は [DevSecOps](../../devops/devsecops/) を参照してください。
 
 ## よくある間違い
 
 - **コンソールを直接修正してdriftを放置** — コンソールでリソースを手動変更すると、コードと実際の状態が不一致（drift）になります。これを放置すると、次の`apply`時に予期しない変更が発生します。
-- **状態ファイルのローカル保存** — `terraform.tfstate`をローカルに保存すると、チーム協業が不可能になり、ファイル紛失時にインフラ管理が不可能になります。
+- **状態ファイルのローカル保存** — チームで作業する場合は、状態の共有と復旧のためにリモートバックエンドを使用します。
 - **モジュール化せずコピー＆ペースト** — 同一のコードを複数の環境にコピーすると、変更のたびにすべての箇所を手動で修正する必要があり、不整合が発生します。
-- **Azureでユーザーアカウントを使ってIaCを実行** — 2025.10からAzure CLI/PowerShell/ARM APIにMFAが強制されます。CI/CDパイプラインが`az login --identity`（Managed Identity）またはサービスプリンシパル＋Federated Credentialを使用しない場合、中断されます。詳細は[IAM — Azure MFA義務化](../../security/iam/)を参照してください。
+- **Azure でユーザーアカウントを使って IaC を実行** — ユーザー ID には Azure CLI などの管理ツールで MFA 要件が適用されます。無人の CI/CD には、マネージド ID またはワークロード ID フェデレーションを構成したサービスプリンシパルを使用してください。詳細は [IAM — Azure MFA 義務化](../../security/iam/) を参照してください。
 
 ## チェックリスト
 
-- [ ] リモート状態ストア（S3+DynamoDB、Azure Storage、GCSなど）を使用しているか
+- [ ] リモート状態ストア（Amazon S3、Azure Storage、GCS など）を使用しているか
 - [ ] drift検知を定期的に実施しているか（`terraform plan`、Config Rulesなど）
 - [ ] 共通インフラをモジュールとして分離し再利用しているか
 - [ ] `plan`の結果をコードレビューで確認するプロセスがあるか
@@ -173,7 +173,7 @@ IaCの外部でリソースが手動変更されると、コードと実際の�
 
 ### Google Cloud
 
-- [Config Connectorドキュメント](https://cloud.google.com/config-connector/docs)
+- [Config Connectorドキュメント](https://docs.cloud.google.com/config-connector/docs)
 
 ### OCI
 

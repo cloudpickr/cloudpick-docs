@@ -132,24 +132,24 @@ If a resource is changed manually outside of IaC, the code and the actual state 
 
 | Vendor | Drift detection tool |
 | --- | --- |
-| AWS | CloudFormation Drift Detection, Config Rules |
-| Azure | Policy, Blueprints Compliance |
-| Google Cloud | Config Connector (auto-corrects drift using the K8s model) |
+| AWS | CloudFormation Drift Detection and drift-aware change sets, AWS Config Rules |
+| Azure | Compliance evaluation with Azure Policy |
+| Google Cloud | Config Connector (reconciles supported resources with their declarations) |
 | OCI | Resource Manager Drift Detection |
 | Terraform | `terraform plan` (compares current state against code) |
 
-To fundamentally prevent drift, restrict manual changes from the console using **SCP/Azure Policy/Organization Policy**, and enforce that all changes go through the IaC pipeline only. For security validation of the IaC code itself (Checkov, tfsec, etc.), see [DevSecOps](../../devops/devsecops/).
+Make the IaC pipeline the default change path and use IAM permissions and organization policies to limit direct changes. For security checks on IaC code itself (Checkov, tfsec, and similar tools), see [DevSecOps](../../devops/devsecops/).
 
 ## Common Mistakes
 
 - **Modifying directly in the console and leaving drift unaddressed** — Manually changing a resource in the console causes the code and actual state to diverge (drift). Leaving this unaddressed causes unexpected changes at the next `apply`.
-- **Storing the state file locally** — Storing `terraform.tfstate` locally makes team collaboration impossible, and losing the file makes infrastructure management impossible.
+- **Storing state locally** — Use a remote backend to share and recover state when working as a team.
 - **Copy-pasting instead of modularizing** — Copying the same code across multiple environments means every location must be manually updated on a change, causing inconsistency.
-- **Running IaC under a user account on Azure** — Starting October 2025, MFA is enforced for the Azure CLI/PowerShell/ARM API. If the CI/CD pipeline doesn't use `az login --identity` (Managed Identity) or a service principal + Federated Credential, it will break. See [IAM — Azure MFA Enforcement](../../security/iam/) for details.
+- **Running Azure IaC with a user account** — User identities are subject to MFA requirements in management tools such as Azure CLI. For unattended CI/CD, use a managed identity or a service principal configured for workload identity federation. See [IAM — Azure MFA enforcement](../../security/iam/).
 
 ## Checklist
 
-- [ ] Are you using a remote state store (S3+DynamoDB, Azure Storage, GCS, etc.)?
+- [ ] Do you use a remote state store such as Amazon S3, Azure Storage, or GCS?
 - [ ] Do you perform drift detection regularly (`terraform plan`, Config Rules, etc.)?
 - [ ] Is common infrastructure separated into reusable modules?
 - [ ] Is there a process to review `plan` results during code review?
@@ -173,7 +173,7 @@ To fundamentally prevent drift, restrict manual changes from the console using *
 
 ### Google Cloud
 
-- [Config Connector Documentation](https://cloud.google.com/config-connector/docs)
+- [Config Connector Documentation](https://docs.cloud.google.com/config-connector/docs)
 
 ### OCI
 

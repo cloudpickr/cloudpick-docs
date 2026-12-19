@@ -132,24 +132,24 @@ IaC 외부에서 리소스가 수동으로 변경되면 코드와 실제 상태�
 
 | 벤더 | 드리프트 탐지 도구 |
 | --- | --- |
-| AWS | CloudFormation Drift Detection, Config Rules |
-| Azure | Policy, Blueprints Compliance |
-| Google Cloud | Config Connector (K8s 모델로 드리프트 자동 수정) |
+| AWS | CloudFormation Drift Detection과 드리프트 인식 변경 세트, AWS Config Rules |
+| Azure | Azure Policy로 규정 준수 평가 |
+| Google Cloud | Config Connector (지원하는 리소스의 상태를 선언과 조정) |
 | OCI | Resource Manager Drift Detection |
 | Terraform | `terraform plan` (현재 상태와 코드 비교) |
 
-드리프트를 근본적으로 막으려면 **SCP/Azure Policy/Organization Policy**로 콘솔에서의 수동 변경을 제한하고, 모든 변경을 IaC 파이프라인을 통해서만 수행하도록 강제합니다. IaC 코드 자체의 보안 검증(Checkov, tfsec 등)은 [DevSecOps](../../devops/devsecops/)를 참고하세요.
+수동 변경을 줄이려면 IaC 파이프라인을 기본 변경 경로로 지정하고, IAM 권한과 조직 정책으로 직접 변경 범위를 제한하세요. IaC 코드 자체의 보안 검증(Checkov, tfsec 등)은 [DevSecOps](../../devops/devsecops/)를 참고하세요.
 
 ## 자주 하는 실수
 
 - **콘솔 직접 수정 후 drift 방치** — 콘솔에서 리소스를 수동 변경하면 코드와 실제 상태가 불일치(drift)합니다. 이를 방치하면 다음 `apply` 시 예상치 못한 변경이 발생합니다.
-- **상태 파일 로컬 저장** — `terraform.tfstate`를 로컬에 저장하면 팀 협업이 어렵고, 파일 유실 시 인프라 형상 추적 및 관리가 극히 어려워집니다. 원격 백엔드를 사용하세요.
+- **상태 파일 로컬 저장** — 팀에서는 상태 공유와 복구를 위해 원격 백엔드를 사용하세요.
 - **모듈화 없이 복사-붙여넣기** — 동일한 코드를 여러 환경에 복사하면 변경 시 모든 곳을 수동으로 수정해야 하며, 불일치가 발생합니다.
-- **Azure에서 사용자 계정으로 IaC 실행** — 2025.10부터 Azure CLI/PowerShell/ARM API에 MFA가 강제됩니다. CI/CD 파이프라인이 `az login --identity`(Managed Identity) 또는 서비스 프린시펄 + Federated Credential을 사용하지 않으면 중단됩니다. 상세는 [IAM — Azure MFA 의무화](../../security/iam/)를 참고하세요.
+- **Azure에서 사용자 계정으로 IaC 실행** — 사용자 ID에는 Azure CLI 등 관리 도구에서 MFA 요구 사항이 적용됩니다. 무인 CI/CD에서는 관리 ID 또는 워크로드 ID 페더레이션을 구성한 서비스 주체를 사용하세요. 상세는 [IAM — Azure MFA 의무화](../../security/iam/)를 참고하세요.
 
 ## 체크리스트
 
-- [ ] 원격 상태 저장소(S3+DynamoDB, Azure Storage, GCS 등)를 사용하고 있는가
+- [ ] 원격 상태 저장소(Amazon S3, Azure Storage, GCS 등)를 사용하고 있는가
 - [ ] drift 탐지를 정기적으로 수행하고 있는가 (`terraform plan`, Config Rules 등)
 - [ ] 공통 인프라를 모듈로 분리하여 재사용하고 있는가
 - [ ] `plan` 결과를 코드 리뷰에서 확인하는 프로세스가 있는가
@@ -173,7 +173,7 @@ IaC 외부에서 리소스가 수동으로 변경되면 코드와 실제 상태�
 
 ### Google Cloud
 
-- [Config Connector 문서](https://cloud.google.com/config-connector/docs)
+- [Config Connector 문서](https://docs.cloud.google.com/config-connector/docs)
 
 ### OCI
 

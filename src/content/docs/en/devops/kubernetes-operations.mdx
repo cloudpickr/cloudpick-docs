@@ -17,14 +17,14 @@ For a guide to choosing managed Kubernetes, see [Container Services](../../compu
 
 ## Cluster Upgrades
 
-Kubernetes releases three minor versions a year, and each vendor ends support for older versions after a set period.
+Kubernetes releases a minor version roughly every four months. Managed services have their own support windows and upgrade policies.
 
-| Vendor | Service | Supported versions | Upgrade method |
+| Vendor | Service | Version support | Upgrade approach |
 | --- | --- | --- | --- |
-| AWS | EKS | Latest 4 (+ paid Extended Support) | Control plane → node group, sequentially |
-| Azure | AKS | Latest 3 | Control plane → node pool, sequentially. Auto-upgrade option |
-| Google Cloud | GKE | Latest 3 (Rapid/Regular/Stable channels) | Automatic upgrade based on Release Channel |
-| OCI | OKE | Latest 3 | Control plane → node pool, sequentially |
+| AWS | EKS | 14 months of standard support followed by 12 months of paid extended support | Control plane, then node groups |
+| Azure | AKS | Latest GA minor and the previous two (N−2), with optional LTS on Premium | Control plane, then node pools. Automatic upgrade option |
+| Google Cloud | GKE | Version availability varies across Rapid, Regular, and Stable. The Extended channel extends support | Automatic upgrades based on the release channel |
+| OCI | OKE | Three minor versions for new clusters | Control plane, then node pools |
 
 **Upgrade strategies:**
 - **Blue-Green node pool** — Create a new-version node pool → migrate workloads → delete the old node pool
@@ -47,29 +47,29 @@ graph LR
 
 | Area | Tool | Role |
 | --- | --- | --- |
-| **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/), [Kyverno](https://kyverno.io/) | Enforces policy on pod creation (image source restrictions, resource limits, etc.) |
-| **Network Policy** | Calico, Cilium, vendor-native | Controls pod-to-pod communication (default: allow all → allow explicitly only) |
+| **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/), [Kyverno](https://kyverno.io/) | Applies policies to resource creation and update requests, such as restrictions on image sources |
+| **Network Policy** | Calico, Cilium, vendor-native implementations | Controls inbound and outbound traffic for selected Pods independently |
 | **Image Policy** | Signature verification (Cosign, Notation) | Allows deployment only from approved registries/signed images |
-| **Workload Identity** | IRSA / EKS Pod Identity (AWS; including IAM for agents Preview), Workload Identity (Google Cloud/Azure) | Maps a cloud IAM role to a pod (no Service Account Key needed). EKS also supports assigning SPIFFE-compliant verifiable identities per agent or workload via EKS Pod Identity (Preview) |
+| **Workload Identity** | AWS IRSA / EKS Pod Identity, Workload Identity Federation for GKE, Microsoft Entra Workload ID, OKE workload identity | Grants cloud permissions to Kubernetes service accounts without storing long-lived keys |
 
 ## Platform Operations
 
 | Component | Role | Representative tools |
 | --- | --- | --- |
-| **Ingress** | Routes external traffic → in-cluster services | NGINX Ingress, AWS ALB Controller, GKE Gateway |
-| **cert-manager** | Automatic TLS certificate issuance/renewal | Let's Encrypt, ACM PCA integration |
+| **Ingress / Gateway API** | Routes external traffic to cluster services | AWS Load Balancer Controller, GKE Gateway. The community Ingress NGINX controller is retired |
+| **cert-manager** | Automates TLS certificate issuance and renewal | Let’s Encrypt, AWS Private CA (external issuer) |
 | **external-dns** | Automatically registers DNS records on service creation | Route 53, Cloud DNS, Azure DNS integration |
-| **Secret delivery** | Injects external secrets → pods | External Secrets Operator, CSI Secret Store Driver |
-| **Backup** | etcd + PV backup | Velero |
+| **Secret delivery** | Synchronizes external secrets to Kubernetes Secrets or mounts them as volumes | External Secrets Operator, Secrets Store CSI Driver |
+| **Backup** | Backs up Kubernetes API resources and persistent volumes | Velero |
 
 ## Observability
 
 | Layer | Collection target | Tools |
 | --- | --- | --- |
-| **Cluster** | Node CPU/memory, pod status, scheduling | Prometheus + Grafana, vendor-native (Container Insights, GKE Monitoring) |
+| **Cluster** | Node CPU and memory, Pod status, scheduling | Prometheus + Grafana and vendor-native tools (Container Insights, Cloud Monitoring for GKE) |
 | **Application** | Request latency, error rate, traces | OpenTelemetry, Jaeger, X-Ray |
-| **Control plane** | API Server latency, etcd status, scheduler | Managed offerings expose limited visibility. Supplement with audit logs |
-| **Events** | Pod restarts, OOM kills, scheduling failures | Kubernetes Events → log collection |
+| **Control plane** | API server, etcd, scheduler | Use metrics and logs exposed by the managed service. Audit logs track API requests |
+| **Events** | Scheduling failures, image pull failures, and similar events | Collect Kubernetes Events separately |
 
 ## VPC Networking
 

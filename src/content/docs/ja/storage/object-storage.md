@@ -47,26 +47,26 @@ AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud S
 AWS S3 Intelligent-Tiering、Azure Blob Storage Smart tier、Google Cloud Autoclass、OCI Auto-Tieringはアクセスパターンに応じて階層を自動で切り替えます。S3の汎用バケットではIntelligent-Tieringを既定のストレージクラスに指定できます。未設定の場合はS3 Standardが既定で、アップロードリクエストの指定が優先されます。このバケット設定自体に追加料金はありません。
 
 :::note
-確信が持てない場合は標準クラスから始め、アクセスパターンを分析した後にライフサイクルポリシー(Lifecycle Policy)で自動切り替えしてください。自動切り替えサービスを使用すれば、手動でのポリシー設定は不要です。
+判断が難しい場合は標準クラスから始めてください。アクセスパターンを分析した後、自動切り替えやライフサイクルポリシーを検討してください。
 :::
 
 :::caution
-**アーカイブクラスの注意点:** 保存コストは非常に安価ですが、復元時に別途料金と待機時間(数時間～12時間)が発生します。また、最低保管期間(90～365日)があり、早期削除時には手数料が課されます。頻繁にアクセスする可能性のあるデータはアーカイブに入れないでください。
+**アーカイブクラスの注意点** — 復元時間、取得料金、最低保存期間はクラスによって異なります。Google Cloud Archiveは別途復元せずに読み取れます。復旧時間の目標と早期削除の費用を確認してからクラスを選んでください。
 :::
 
 ## 主な違い
 
-**AWS S3** — 2006年にリリースされたパブリッククラウド初期のオブジェクトストレージサービスで、S3 APIが業界互換の標準として広く採用されました。ほとんどのサードパーティツール、他のクラウドベンダー、オンプレミスストレージがS3互換APIをサポートしています。
+**AWS S3** — S3 APIを使うツールやアプリケーションと連携できます。
 
 S3 Tables、S3 Metadata、S3 Vectors、**S3 Annotations**など、ストレージ自体に分析・AI機能を内蔵する方向へ進化しています。S3 TablesはPutRows APIでIcebergテーブルへ行を直接ストリーミング取り込みでき、汎用バケットではGetPartでマルチパートアップロードの個々のパートをアップロード完了前にも読み取れます。
 
-S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブジェクト超過分の月次維持料金が撤廃されました。S3 Annotationsはオブジェクトに最大1GBのクエリ可能なコンテキスト(メタデータ)を直接付与でき、AIエージェントが別途のメタデータシステムなしにデータを発見・理解・処理できます。
+S3 Metadataでは、10億オブジェクトを超えるバケットに適用されていたlive inventoryの月次維持料金が廃止されました。S3 Annotationsはオブジェクトのバージョンにカスタムメタデータを付与します。S3 Metadataのannotationテーブルを有効にすると、Athenaなどからクエリできます。
 
 **Azure Blob Storage** — Blob StorageとData Lake Storage Gen2が同一のストレージアカウントで統合されます。階層的な名前空間(フォルダ構造)をサポートし、ビッグデータワークロードでのファイル管理が容易です。Microsoft Fabricとの統合により、分析パイプラインの構成が簡単になります。
 
-**Google Cloud Cloud Storage** — Multi-regionとDual-regionオプションにより、別途の複製設定なしに複数のリージョンへ自動複製されます。Autoclassでストレージクラスの自動切り替えをサポートし、BigLakeを通じてBigQueryから直接クエリできます。
+**Google Cloud Cloud Storage** — Multi-regionとDual-regionでは複数のリージョンに自動で複製されます。Autoclassでストレージクラスを自動切り替えでき、Google Cloud Lakehouse（旧BigLake）のテーブルをBigQueryからクエリできます。
 
-**OCI Object Storage** — S3互換APIをサポートし、Auto-Tieringによりアクセスパターンに応じてStandard/Infrequent Access間を自動的に切り替えます。イグレス10TB/月無料のポリシーにより、大量データ転送時のコスト面で大きなメリットがあります。
+**OCI Object Storage** — S3互換APIに対応し、Auto-Tieringでアクセスパターンに応じてStandardとInfrequent Accessを自動で切り替えます。OCIのパブリックインターネットへのデータ送信は、月間最初の10 TBが無料です。
 
 ## 何を選ぶべきか
 
@@ -75,16 +75,14 @@ S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブ�
 | S3互換APIのエコシステムを最大限活用したいとき | AWS S3 |
 | ビッグデータ + 階層的な名前空間(フォルダ構造)が必要なとき | Azure Data Lake Storage Gen2 |
 | 別途の設定なしにマルチリージョン自動複製を望むとき | Google Cloud Cloud Storage(Multi-region) |
-| ストレージクラスの自動切り替えを望むとき | AWS S3 Intelligent-Tiering(バケット既定クラスとしてオプトイン指定可能)、Google Cloud Autoclass、OCI Auto-Tiering |
-| 大量のイグレスコストを削減したいとき | OCI Object Storage(10TB/月無料) |
+| ストレージクラスの自動切り替えを望むとき | AWS S3 Intelligent-Tiering、Azure Blob Storage Smart tier、Google Cloud Autoclass、OCI Auto-Tiering |
+| 大量のインターネット向けデータ送信のコストを比較するとき | OCI Object Storageなどの無料枠と超過料金を確認 |
 | オブジェクトストレージから直接SQL分析をしたいとき | AWS Athena + S3またはGoogle Cloud BigQuery External Tables |
 
 :::caution
-**イグレスコストを必ず確認してください。** オブジェクトストレージにデータを入れるのは無料ですが、取り出す(イグレス)ときに料金が発生します。大量データを外部へ転送するワークロードでは、ベンダー選定における中核的なTCO要素です。
-- AWS/Azure/Google Cloud: イグレス$0.08～0.12/GB(リージョンにより異なる)
-- OCI: **10TB/月無料**、以降$0.0085/GB
+**転送とリクエストの料金を確認してください。** アップロードにも書き込みリクエスト料金がかかる場合があります。インターネットへの送信費用は、転送経路、送信元リージョン、月間使用量から見積もってください。
 
-上記の数値は文書作成時点のものであり、変動する可能性があります。最新価格は各ベンダーの公式価格表を確認してください。
+最新の料金は各ベンダーの公式価格表を確認してください。
 :::
 
 ## 活用パターン

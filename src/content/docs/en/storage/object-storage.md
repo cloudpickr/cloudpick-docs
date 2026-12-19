@@ -47,26 +47,26 @@ Choose a class that matches your access pattern and compare storage, retrieval, 
 AWS S3 Intelligent-Tiering, Azure Blob Storage Smart tier, Google Cloud Autoclass, and OCI Auto-Tiering automatically switch tiers based on access patterns. General purpose S3 buckets can use Intelligent-Tiering as the default storage class. Without this setting the default is S3 Standard, and a class specified in the upload request takes precedence. There is no additional charge for the bucket default-class setting itself.
 
 :::note
-If you're unsure, start with the standard class, then set up automatic transitions via a lifecycle policy after analyzing access patterns. Using an automatic tiering service removes the need for manual policy configuration.
+If you're unsure, start with the standard class. After analyzing access patterns, consider automatic tiering or a lifecycle policy.
 :::
 
 :::caution
-**Archive class caution:** While storage cost is very low, retrieval incurs separate costs and wait times (several hours to 12 hours). There's also a minimum retention period (90–365 days), and early deletion incurs a fee. Don't place data that might be accessed frequently into an archive class.
+**Archive class caution** — Restore times, retrieval charges, and minimum storage durations vary by class. Google Cloud Archive can be read without a separate restore step. Check your recovery time objective and early deletion costs before choosing a class.
 :::
 
 ## Key Differences
 
-**AWS S3** — Launched in 2006 as one of the first object storage services in the public cloud, the S3 API has been widely adopted as an industry-compatible standard. Most third-party tools, other cloud vendors, and on-premises storage support an S3-compatible API.
+**AWS S3** — Integrates with tools and applications that use the S3 API.
 
 AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Tables support direct streaming ingestion via the PutRows API into Iceberg tables, and general purpose buckets can use GetPart to read individual parts of a multipart upload even before the upload completes.
 
-As of December 1, 2026, S3 Metadata live inventory tables no longer charge a monthly maintenance fee for buckets with more than 1 billion objects. S3 Annotations lets you attach up to 1GB of queryable context (metadata) directly to an object, allowing AI agents to discover, understand, and process data without a separate metadata system.
+S3 Metadata removed the monthly live inventory maintenance fee that previously applied to buckets with more than one billion objects. S3 Annotations attaches custom metadata to object versions. Enable annotation tables in S3 Metadata to query annotations from Athena and similar tools.
 
 **Azure Blob Storage** — Blob Storage and Data Lake Storage Gen2 are unified within the same storage account. Hierarchical namespace (folder structure) support makes file management convenient for big data workloads. Integration with Microsoft Fabric simplifies building analytics pipelines.
 
-**Google Cloud Cloud Storage** — Multi-region and Dual-region options automatically replicate data across multiple regions without separate replication configuration. Autoclass supports automatic storage class transitions, and BigLake enables direct querying from BigQuery.
+**Google Cloud Cloud Storage** — Multi-region and dual-region locations replicate data across regions automatically. Autoclass can switch storage classes automatically, and BigQuery can query Google Cloud Lakehouse (formerly BigLake) tables.
 
-**OCI Object Storage** — Supports an S3-compatible API, with Auto-Tiering automatically switching between Standard and Infrequent Access based on access patterns. A free egress policy of 10TB/month provides a significant cost advantage for large data transfers.
+**OCI Object Storage** — Supports an S3-compatible API and uses Auto-Tiering to switch between Standard and Infrequent Access based on access patterns. OCI includes the first 10 TB of public internet egress each month at no charge.
 
 ## When to Choose What
 
@@ -75,16 +75,14 @@ As of December 1, 2026, S3 Metadata live inventory tables no longer charge a mon
 | You want to make full use of the S3-compatible API ecosystem | AWS S3 |
 | You need big data + hierarchical namespace (folder structure) | Azure Data Lake Storage Gen2 |
 | You want automatic multi-region replication with no extra setup | Google Cloud Cloud Storage (Multi-region) |
-| You want automatic storage class transitions | AWS S3 Intelligent-Tiering (can be set as the bucket default class via opt-in), Google Cloud Autoclass, OCI Auto-Tiering |
-| You want to reduce large-scale egress costs | OCI Object Storage (10TB/month free) |
+| You want automatic storage class transitions | AWS S3 Intelligent-Tiering, Azure Blob Storage Smart tier, Google Cloud Autoclass, OCI Auto-Tiering |
+| You are comparing the cost of large internet egress volumes | Compare free allowances and overage rates, including OCI Object Storage |
 | You want to run SQL analytics directly on object storage | AWS Athena + S3, or Google Cloud BigQuery External Tables |
 
 :::caution
-**Be sure to check egress cost.** Putting data into object storage is free, but taking it out (egress) incurs a cost. For workloads that transfer large volumes of data externally, this is a key TCO factor in vendor selection.
-- AWS/Azure/Google Cloud: egress $0.08–0.12/GB (varies by region)
-- OCI: **10TB/month free**, then $0.0085/GB
+**Check transfer and request charges.** Uploads may incur write request charges. Estimate internet egress costs based on the transfer route, source region, and monthly volume.
 
-The figures above are current as of this document's writing and may change. Check each vendor's official pricing page for current rates.
+Check each vendor's official pricing page for current rates.
 :::
 
 ## Usage Patterns

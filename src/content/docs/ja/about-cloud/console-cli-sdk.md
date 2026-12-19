@@ -21,11 +21,11 @@ description: "コンソール、CLI、SDK、Cloud Shellの役割とIaCとの関�
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **名称** | AWS Management Console | Azure Portal | Google Cloud Console | OCI Console |
+| **名称** | AWS Management Console | Azure Portal | Google Cloud Console | Oracle Cloud Console |
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
-| **コンソール現地言語** | 主要言語に対応 | 主要言語に対応 | 言語により差あり | 言語により差あり |
-| **モバイルアプリ** | AWS Console Mobile App | Azure Mobile App | Google Cloud App | OCI Mobile App |
-| **特徴** | サービス別独立コンソール、リージョン選択必須 | 統合ダッシュボード、リソースグループ中心 | プロジェクト中心、検索機能が強力 | Compartment中心、シンプルなUI |
+| **コンソール現地言語** | 主要言語に対応 | 主要言語に対応 | コンソールで言語設定を確認 | 主要言語に対応 |
+| **モバイルアプリ** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
+| **特徴** | サービス別独立コンソール、リージョン選択必須 | 統合ダッシュボード、リソースグループ中心 | プロジェクト中心、検索機能が強力 | Compartment中心 |
 
 ### コンソール使用時の注意点
 
@@ -43,9 +43,9 @@ description: "コンソール、CLI、SDK、Cloud Shellの役割とIaCとの関�
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **CLI名称** | AWS CLI（`aws`） | Azure CLI（`az`） | Google Cloud CLI（`gcloud`） | OCI CLI（`oci`） |
-| **追加CLI** | — | Azure PowerShell | — | — |
+| **追加CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
 | **インストール** | [インストールガイド](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [インストールガイド](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [インストールガイド](https://cloud.google.com/sdk/docs/install) | [インストールガイド](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
-| **認証** | `aws login`（ブラウザ認証、CLI v2.32+） | `az login`（ブラウザ認証） | `gcloud auth login`（ブラウザ認証） | `oci session authenticate`（ブラウザ認証） |
+| **認証** | `aws login`（ブラウザ認証、CLI v2.32+） | `az login`（対話型ログイン） | `gcloud auth login`（ブラウザ認証） | `oci session authenticate`（ブラウザ認証） |
 | **出力形式** | JSON、YAML、Table、Text | JSON、YAML、Table、TSV | JSON、YAML、Table、CSV | JSON、Table |
 
 ### 基本使用例
@@ -64,7 +64,7 @@ gcloud compute instances list --project my-project
 oci compute instance list --compartment-id <compartment-ocid>
 ```
 
-AzureはCLIのほかに**Azure PowerShell**も提供しています。Windows環境で主にPowerShellを使用している組織であれば、Azure PowerShellの方が馴染みやすいかもしれません。
+AWSはCLIのほかに **AWS Tools for PowerShell** を提供しています。AzureはCLIのほかに **Azure PowerShell** も提供しています。Windows環境で主にPowerShellを使用している組織であれば、該当するPowerShellツールの方が馴染みやすいかもしれません。
 
 ## SDK（Software Development Kit）
 
@@ -88,10 +88,10 @@ SDKはCLIと異なりアプリケーションコードに直接統合される�
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **名称** | AWS CloudShell | Azure Cloud Shell | Google Cloud Shell | OCI Cloud Shell |
-| **事前インストールツール** | AWS CLI、Python、Node.js、Gitなど | Azure CLI、PowerShell、Terraformなど | gcloud、kubectl、Terraform、Pythonなど | OCI CLI、Python、Terraformなど |
-| **ストレージ** | リージョンごとに1GB | 5GB（Azure Files） | 5GB（ホームディレクトリ） | 5GB（ホームディレクトリ） |
-| **料金** | 無料 | 無料（ストレージ費用は別途） | 無料 | 無料 |
-| **エディタ** | 内蔵エディタ | Monacoエディタ（VS Codeベース） | Theiaエディタ（VS Codeベース） | 内蔵エディタ |
+| **事前インストールツール** | AWS CLI、Python、Node.js、Gitなど | Azure CLI、PowerShell、Terraformなど | gcloud、Python、Gitなど | OCI CLI、Python、Terraformなど |
+| **ストレージ** | リージョンごとに1GB | 5GB（Azure Files） | 5GB（ホームディレクトリ） | ホームリージョンで5GB |
+| **料金** | 無料 | 無料（ストレージ費用は別途） | 無料 | 月間テナンシー上限内で無料 |
+| **エディタ** | 内蔵エディタ | Monacoエディタ | Code OSSベースのエディタ | Code Editor |
 
 ## コードで管理するインフラ（IaC）との関係
 
@@ -118,7 +118,7 @@ IaCツールの比較、Terraformの状態管理、モジュール設計、ド�
 
 ## チェックリスト
 
-- [ ] CLI認証を、長期的な認証情報（アクセスキー）ではなくブラウザベースの一時認証に設定したか？
+- [ ] CLI認証を、長期的な認証情報（アクセスキー）ではなく対話型の一時認証に設定したか？
 - [ ] 本番環境の変更をコンソールではなくIaCパイプラインを通じて行う原則を確立したか？
 - [ ] 使用するベンダーのCLIをインストールし、基本コマンド（リソース照会）を実行してみたか？
 

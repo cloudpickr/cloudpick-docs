@@ -15,8 +15,8 @@ Each cloud vendor has distinct AI/ML strengths. Combining services matched to wo
 
 - **AWS** — Bedrock/SageMaker AI. Largest model catalog + custom AI chips (Trainium/Inferentia)
 - **Azure** — Microsoft Foundry. OpenAI GPT series primary + Microsoft ecosystem integration
-- **Google Cloud** — Gemini Enterprise Agent Platform. Native Gemini multimodal + TPU infrastructure
-- **OCI** — OCI Enterprise AI. Dedicated AI Clusters (RDMA GPU) + 10TB egress free
+- **Google Cloud** — Gemini platform. Native Gemini multimodal + TPU infrastructure
+- **OCI** — OCI Enterprise AI. Dedicated AI Clusters (dedicated GPU) + 10 TB egress free monthly
 
 :::note
 For a detailed comparison of each vendor's AI platform, model catalog, and fine-tuning options, see [AI Platforms](../../ai/ai-ml/).
@@ -33,7 +33,7 @@ GPU instances essential for AI training and inference are compared across major 
 | **Memory** | 80GB HBM3 | 141GB HBM3e | 180GB HBM3e | 372GB (Superchip) |
 | **Bandwidth** | 3.35 TB/s | 4.8 TB/s | Up to 8 TB/s | 16 TB/s (Superchip) |
 | **NVLink** | 900 GB/s | 900 GB/s | 1.8 TB/s | NVL72 domain |
-| **TDP** | 700W | 700W | 1000W | 1200W (Superchip) |
+| **TDP** | 700W | 700W | 1000W | 1200W (GPU) |
 | **Best for** | General training/inference | Large inference, long context | Next-gen training | Trillion-parameter frontier models |
 | **Memory (vs H100)** | 1× | ~1.8× | ~2.3× | ~4.7× (Superchip) |
 
@@ -61,8 +61,8 @@ Most enterprise AI workloads (RAG inference, fine-tuning, mid-scale training) ar
 | H100 instances | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
 | A100 instances | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 40GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 40GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100) |
 | RTX PRO / Inference-Optimized | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
-| **Custom AI Chips** | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR (limited preview) uses Trainium3 for prefill and an SRAM-based chip for decode. Trainium4 is planned for the second half of 2027. | Maia 200 (production inference for Microsoft services), Maia 300 (deployment planned for 2027). No customer VM series has been publicly announced. | Ironwood (TPU7x, 7th generation, GA), Trillium (v6e), and upcoming 8th-generation TPU 8t/8i families | — |
-| **Reserved Options** | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservation |
+| **Custom AI Chips** | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR (limited preview) uses Trainium3 for prefill and an SRAM-based chip for decode. Trainium4 is planned for the second half of 2027. | Maia 200 (Microsoft production inference), Maia 300 (production in 2027). No Maia customer VM series in Azure VM sizes. | Ironwood (TPU7x, 7th generation, GA), Trillium (v6e), and upcoming 8th-generation TPU 8t/8i families | — |
+| **Reserved Options** | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservations |
 | **Spot/Preemptible** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
 
 :::caution
@@ -70,7 +70,7 @@ GPU instance pricing varies significantly by region, commitment term, and availa
 :::
 
 :::note
-**Confidential AI inference:** If model IP or sensitive input data must be protected even while being processed, **confidential computing GPUs** (Azure NCC H100 v5, GCP A3 Confidential VM) are an option. For a vendor comparison of confidential computing, see [Data Protection — Confidential Computing](../../security/data-protection/#confidential-computing).
+**Confidential AI inference:** If model IP or sensitive input data must be protected even while being processed, **confidential computing GPUs** (Azure NCCads H100 v5, GCP A3 High Confidential VM) are an option. For a vendor comparison of confidential computing, see [Data Protection — Confidential Computing](../../security/data-protection/#confidential-computing).
 :::
 
 :::note
@@ -81,10 +81,10 @@ This section is a catalog/comparison of "which GPUs exist." Designing and operat
 
 A RAG (Retrieval-Augmented Generation) pipeline combines a vector database, embedding model, LLM, and orchestration. Key services by vendor:
 
-- **AWS** — OpenSearch Serverless + Titan Embeddings + Bedrock Knowledge Bases
-- **Azure** — AI Search + Microsoft Foundry
+- **AWS** — OpenSearch Serverless + Titan Text Embeddings + Bedrock Knowledge Bases
+- **Azure** — Foundry IQ (Azure AI Search) + Microsoft Foundry
 - **Google Cloud** — Vector search in Gemini + Gemini Embedding + RAG Engine
-- **OCI** — OCI Search/Oracle 23ai + Cohere Embed + Enterprise AI Agents
+- **OCI** — Search with OpenSearch/Oracle AI Database 26ai + Cohere Embed 4 + Enterprise AI Agents
 
 :::note
 For RAG implementation patterns (hybrid search, chunking, re-ranking, orchestration), see [Advanced RAG Patterns](../../ai/rag-patterns/).
@@ -130,12 +130,12 @@ Multicloud AI is not about using every vendor simultaneously. The goal is select
 - [Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/)
 
 ### Azure
-- [Azure AI Services](https://learn.microsoft.com/en-us/azure/ai-services/)
-- [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-services/openai/)
+- [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/)
+- [Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure)
 
 ### Google Cloud
-- [Vertex AI](https://cloud.google.com/vertex-ai/docs)
-- [Gemini API](https://cloud.google.com/gemini/docs)
+- [Gemini platform](https://docs.cloud.google.com/gemini/platform)
+- [Gemini API](https://ai.google.dev/gemini-api/docs)
 
 ### OCI
 - [OCI AI Services](https://www.oracle.com/artificial-intelligence/ai-services/)

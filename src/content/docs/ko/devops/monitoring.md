@@ -113,17 +113,17 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 | AWS | CloudWatch Dashboards | |
 | Azure | Azure Dashboards / Workbooks | Workbooks로 인터랙티브 리포트 |
 | Google Cloud | Cloud Monitoring Dashboards | |
-| OCI | OCI Monitoring Console | 커스텀 대시보드 |
+| OCI | OCI Console Dashboards | 커스텀 대시보드 |
 
 ## 핵심 차이점
 
-**AWS CloudWatch** — AWS 서비스 메트릭이 자동으로 수집되며, 알림 → SNS → Lambda 연동으로 자동 복구 파이프라인을 구성할 수 있습니다. 다만 로그 쿼리(Logs Insights)는 타사 대비 기능이 제한적입니다. 2026년 9월 23일 정식 출시된 Amazon CloudWatch Omni는 11월 21일부터 Azure 리소스 로그, Azure Monitor 플랫폼 메트릭, Application Insights 트레이스 수집을 지원합니다. CloudWatch Observations는 11월 29일 공개된 프리뷰 기능으로, 사용하려면 CloudWatch Omni를 활성화해야 합니다.
+**AWS CloudWatch** — CloudWatch 알람에서 SNS와 Lambda를 연결해 복구 작업을 실행할 수 있습니다. X-Ray SDK와 Daemon은 2026년 2월부터 유지보수 모드이며, AWS는 OpenTelemetry 계측을 권장합니다. 2026년 9월 23일 정식 출시된 Amazon CloudWatch Omni는 11월 21일부터 Azure 리소스 로그, Azure Monitor 플랫폼 메트릭, Application Insights 트레이스 수집을 지원합니다. CloudWatch Observations는 11월 29일 공개된 프리뷰 기능으로, 사용하려면 CloudWatch Omni를 활성화해야 합니다.
 
-**Azure Monitor** — Application Insights가 애플리케이션 성능 모니터링(APM)을 기본 제공합니다. KQL로 강력한 로그 분석이 가능하며, Workbooks로 인터랙티브 리포트를 만들 수 있습니다.
+**Azure Monitor** — Application Insights는 APM을 제공하고, Workbooks는 대화형 보고서를 구성합니다. Azure Monitor pipeline은 OTLP 로그·메트릭·트레이스의 관리형 수집을 공개 프리뷰로 제공합니다. 메트릭의 대상은 Azure Monitor 작업 영역입니다.
 
-**Google Cloud Cloud Operations** — OpenTelemetry와의 통합이 가장 자연스럽습니다. Cloud Logging이 모든 Google Cloud 서비스 로그를 자동 수집하며, BigQuery로 내보내 장기 분석이 가능합니다.
+**Google Cloud Observability** — OpenTelemetry로 애플리케이션을 계측할 수 있습니다. Cloud Logging에서 싱크를 구성하면 로그를 BigQuery로 라우팅해 분석할 수 있습니다.
 
-**OCI Monitoring** — OCI 서비스 메트릭을 자동 수집하며, Logging Analytics로 로그 분석과 시각화를 제공합니다. APM Tracing으로 분산 트레이싱도 지원합니다.
+**OCI의 모니터링 서비스** — OCI Monitoring으로 서비스 메트릭과 알람을 관리하고, OCI Log Analytics로 로그를 분석·시각화합니다. 분산 트레이싱은 OCI Application Performance Monitoring에서 제공합니다.
 
 ### 멀티클라우드 모니터링
 
@@ -161,12 +161,12 @@ SLI/SLO/SLA 개념, 에러 버짓 운영, 벤더별 SLO 도구 비교는 [SLI/SL
 
 ### Google Cloud
 
-- [Cloud Monitoring 문서](https://cloud.google.com/monitoring/docs)
-- [Cloud Logging 문서](https://cloud.google.com/logging/docs)
-- [Cloud Trace 문서](https://cloud.google.com/trace/docs)
+- [Cloud Monitoring 문서](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Logging 문서](https://docs.cloud.google.com/logging/docs)
+- [Cloud Trace 문서](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 
 - [OCI Monitoring 문서](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm)
 - [OCI Logging 문서](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
-- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/index.html)
+- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm)

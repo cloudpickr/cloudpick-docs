@@ -91,7 +91,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 
 | 벤더 | 크로스 계정/테넌트 | 외부 IdP 연동 |
 | --- | --- | --- |
-| AWS | Cross-account IAM Role (신뢰 정책에 외부 계정 ID 지정) | OIDC/SAML Federation, IAM Identity Center, IAM Credential Broker (Public Preview, 2026-11-29; 외부 SaaS·타 클라우드 접근용) |
+| AWS | Cross-account IAM Role (신뢰 정책에 외부 계정 ID 지정). [IAM Cross Organization Delegation and Access (CODA)](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/)로 고객이 승인한 기간 동안 조직 간 접근 위임. 사용하려면 AWS Support를 통해 신청 | OIDC/SAML Federation, IAM Identity Center, IAM Credential Broker (Public Preview, 2026-11-29; 외부 SaaS·타 클라우드 접근용) |
 | Azure | B2B Collaboration (Entra ID 게스트), Lighthouse (MSP용) | Entra External ID, Workload Identity Federation |
 | Google Cloud | Cross-project IAM binding, Workload Identity Pool | Workforce Identity Federation, Workload Identity Federation |
 | OCI | Cross-tenancy Policy (`define tenancy`), Identity Domain Federation | SAML/OIDC Federation |
@@ -106,7 +106,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 
 | 벤더 | 제품 | 기능 |
 | --- | --- | --- |
-| AWS | IAM Access Analyzer | 미사용 역할·권한 탐지. CloudTrail 활동에서 검토용 정책 생성 |
+| AWS | IAM Access Analyzer | 미사용 역할·권한 탐지. CloudTrail 활동에서 검토용 정책 생성. [role manager를 비활성화한 계정에 120일간 미사용 액세스 분석기를 무료로 제공(계정당 1회)](https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/) |
 | AWS | CloudTrail | 기본 이벤트 기록은 관리 이벤트를 표시. 데이터 이벤트는 별도 수집 설정 필요 |
 | Azure | Entra ID Governance (Access Reviews) | 접근 권한 검토를 정기적으로 실행하고 검토 결과를 적용 |
 | Google Cloud | IAM Recommender | 미사용 권한 탐지 + 축소 권장 |
@@ -125,7 +125,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 | 접근 방식 | 설명 | 도구 |
 | --- | --- | --- |
 | **중앙 IdP + Federation** | 하나의 IdP에서 인증 후 각 클라우드에 SAML/OIDC로 연동 | Microsoft Entra ID, Okta, Google Workspace |
-| **AWS Identity Center** | AWS 전용 SSO. 외부 IdP 연동 가능 | AWS IAM Identity Center |
+| **AWS Identity Center** | AWS 전용 SSO. [인스턴스당 외부 SAML 2.0 IdP 최대 3개 연동](https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/)에는 SCIM 프로비저닝 필요 | AWS IAM Identity Center |
 | **크로스 클라우드 워크로드 ID** | 서비스 간 인증을 장기 키 없이 처리 | OIDC Federation, Workload Identity |
 | **외부 SaaS·타 클라우드 자격 증명 중개** | 앱·에이전트가 Snowflake·Databricks·Salesforce 및 Azure·GCP 서비스에 접근할 때 앱마다 OAuth·자격 증명 처리를 다시 만들지 않도록 중개 (Public Preview, 2026-11-29) | AWS IAM Credential Broker (Public Preview) |
 

@@ -113,17 +113,17 @@ For SLI/SLO/SLA concepts, error budget operations, and a comparison of vendor SL
 | AWS | CloudWatch Dashboards | |
 | Azure | Azure Dashboards / Workbooks | Interactive reports via Workbooks |
 | Google Cloud | Cloud Monitoring Dashboards | |
-| OCI | OCI Monitoring Console | Custom dashboards |
+| OCI | OCI Console Dashboards | Custom dashboards |
 
 ## Key Differences
 
-**AWS CloudWatch** — AWS service metrics are collected automatically, and alert → SNS → Lambda integration lets you build an auto-remediation pipeline. However, log query capability (Logs Insights) is more limited than competitors. Amazon CloudWatch Omni became generally available on September 23, 2026, and added support for collecting Azure resource logs, Azure Monitor platform metrics, and Application Insights traces on November 21. CloudWatch Observations entered preview on November 29 and requires CloudWatch Omni to be enabled.
+**AWS CloudWatch** — CloudWatch alarms can trigger recovery actions through SNS and Lambda. The X-Ray SDKs and daemon entered maintenance mode in February 2026, and AWS recommends OpenTelemetry instrumentation. Amazon CloudWatch Omni became generally available on September 23, 2026 and added support for Azure resource logs, Azure Monitor platform metrics, and Application Insights traces on November 21. CloudWatch Observations entered preview on November 29 and requires CloudWatch Omni to be enabled.
 
-**Azure Monitor** — Application Insights provides application performance monitoring (APM) out of the box. KQL enables powerful log analysis, and Workbooks let you build interactive reports.
+**Azure Monitor** — Application Insights provides APM, and Workbooks supports interactive reports. Azure Monitor pipeline offers managed collection of OTLP logs, metrics, and traces in public preview. Metrics go to an Azure Monitor workspace.
 
-**Google Cloud Cloud Operations** — The most natural integration with OpenTelemetry. Cloud Logging automatically collects logs from every Google Cloud service, and you can export to BigQuery for long-term analysis.
+**Google Cloud Observability** — Supports OpenTelemetry application instrumentation. Configure a Cloud Logging sink to route logs to BigQuery for analysis.
 
-**OCI Monitoring** — Automatically collects OCI service metrics and provides log analysis and visualization via Logging Analytics. Distributed tracing is also supported via APM Tracing.
+**OCI monitoring services** — Use OCI Monitoring for service metrics and alarms, and OCI Log Analytics for log analysis and visualization. OCI Application Performance Monitoring provides distributed tracing.
 
 ### Multicloud Monitoring
 
@@ -161,12 +161,12 @@ Unified monitoring (Grafana, Datadog, OpenTelemetry, etc.) for environments usin
 
 ### Google Cloud
 
-- [Cloud Monitoring Documentation](https://cloud.google.com/monitoring/docs)
-- [Cloud Logging Documentation](https://cloud.google.com/logging/docs)
-- [Cloud Trace Documentation](https://cloud.google.com/trace/docs)
+- [Cloud Monitoring documentation](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Logging documentation](https://docs.cloud.google.com/logging/docs)
+- [Cloud Trace documentation](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 
 - [OCI Monitoring Documentation](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm)
 - [OCI Logging Documentation](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
-- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/index.html)
+- [OCI Application Performance Monitoring](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm)

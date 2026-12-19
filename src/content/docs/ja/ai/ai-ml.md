@@ -141,13 +141,13 @@ GPUインスタンスを選んだら、それらをどうクラスターにま�
 
 ## 主な違い
 
-**Amazon Bedrock** — 自社開発の**Amazon Nova**モデル(第1世代Premier/Pro/Lite/Micro/Sonic等と**Nova 2** Lite/Pro等 — [公式モデル一覧](https://aws.amazon.com/nova/models/)で世代・提供状況を確認)、オープンウェイトモデル**Amazon Ergo-1.0**(2026年12月GA)と、Anthropic Claude、OpenAI GPTシリーズなど多様な提供社のモデルに単一APIでアクセスできます。モデル選択の幅が広く、AIエージェント構築のためのAgentCoreなどの運用体系が強みです。
+**Amazon Bedrock** — Nova 2 LiteやNova 2.5 SonicなどのAmazon Nova、オープンウェイトのAmazon Ergo-1.0（2026年12月GA）、Anthropic Claude、OpenAI GPTシリーズなどにBedrock APIでアクセスできます。Novaの世代と提供状況は[公式モデル一覧](https://aws.amazon.com/nova/models/)を参照してください。AIエージェントの運用にはAgentCoreを利用できます。
 
 **Microsoft Foundry** — 旧Azure AI Foundryがブランドを統合した上位プラットフォームです。OpenAIモデル(GPT-6系 — GPT-6.3 Astra・GPT-6.2 Sol・GPT-6.1 Terra・GPT-6 Luna等、GPT-5.6系列)をエンタープライズ環境で利用できる主要な経路であり、Anthropic、Metaなど他社モデルも幅広く提供します。自社の**MAIモデル群**(MAI-Image-2.6 GA・2.7 Preview、Voice、Transcribe — 状態は[Foundryモデル文書](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image)で確認)と**Foundry Local**(ローカル/閉域網実行)が追加されました。Microsoft 365、GitHub、Power Platformなど既存のMicrosoftエコシステムとの深い統合が最大の強みです。
 
 **Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 4系**(Carbon/Neon/Hydrogen/Argon)と**Gemini Helium**、Gemini 3.x Flash系(各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。Gemini Helium(2026-12-18 GA)・Neon・Carbonは検証済みのエンタープライズ顧客と一部のリージョンに限定して提供され、Gemini 4 ArgonはGemini API(1P)では2026-12-15に廃止され既存プロジェクトのリクエストはCarbonへ自動ルーティングされますが、Agent PlatformではGAとして提供されます。
 
-**OCI Enterprise AI** — 旧OCI Generative AIが拡張されたプラットフォームです。Cohere、Meta Llama、SpaceXAI Grok、Google GeminiなどのモデルをOCIインフラでホスティングし、専用AIクラスター(Dedicated AI Cluster)とRDMAベースのBare Metal GPUで高性能ワークロードを支援します。**AI Guardrails**(コンテンツモデレーション、PII検出、プロンプトインジェクション防御)と**Enterprise AI Agents**(GA)が追加されました。OpenAIとのパートナーシップにより、OpenAIモデル(API)およびCodexをOCI MarketplaceでOracle Universal Creditsとして利用でき、Oracle Database/アプリケーションとのネイティブ統合が強みです。
+**OCI Enterprise AI** — Cohere、Meta Llama、Grokなどのモデルと専用AIクラスター（Dedicated AI Cluster）を提供します。OCIはRDMAネットワーキングに対応するベアメタルGPUインスタンスも提供します。AI Guardrailsはコンテンツモデレーション、PII検出、プロンプトインジェクション検出に対応します。Enterprise AI Agentsでは、OCI Responses APIまたはマネージドホスティングを通じてエージェントを実行できます。米国の顧客は、OCI MarketplaceでOpenAI APIとCodexの利用権を購入する際に、条件を満たすOracle Universal Creditsを適用できます。
 
 :::tip[AIシステムライフサイクルとエンタープライズ導入マトリクス]
 AIシステムの7段階エンドツーエンドライフサイクル(AI System Life Cycle)、対象ペルソナおよび責任境界別4-Tier導入マトリクス、技術タスク別選択ガイド、そしてMLOps vs LLMOpsの運用体系は、[AIシステムライフサイクルとエンジニアリング](../../ai/lifecycle/)で独立して詳しく解説しています。
@@ -159,10 +159,10 @@ AIシステムの7段階エンドツーエンドライフサイクル(AI System 
 
 | 領域 | ベンダーサービス | トレンド (2025-2026) |
 | --- | --- | --- |
-| コンタクトセンター | Amazon Connect, Azure Contact Center, Google CCAI | コパイロット → 自律エージェントへの転換 |
-| 文書処理 | Textract, Document Intelligence, Document AI | LLM/マルチモーダル推論の結合 |
-| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | エージェンティック分析、ダッシュボードエージェント |
-| ヘルスケア | Amazon Connect Health, Azure Health Bot | HIPAAエージェント |
+| コンタクトセンター | Amazon Connect Customer, Dynamics 365 Contact Center, Google Cloud CCAI Platform | オペレーター支援と顧客対応の自動化 |
+| 文書処理 | Amazon Textract, Azure Document Intelligence, Google Cloud Document AI | OCRと構造化データの抽出 |
+| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | 自然言語による問い合わせとデータ分析 |
+| ヘルスケア | Amazon Connect Health, Microsoft Healthcare agent service | 患者対応と医療従事者の業務支援 |
 
 ### Physical AI (物理世界との接続)
 

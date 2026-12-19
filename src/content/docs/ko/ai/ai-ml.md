@@ -141,13 +141,13 @@ GPU 인스턴스를 골랐다면, 이를 어떻게 클러스터로 묶어 학습
 
 ## 핵심 차이점
 
-**Amazon Bedrock** — 자체 개발 **Amazon Nova** 모델(1세대 Premier/Pro/Lite/Micro/Sonic 등과 **Nova 2** Lite/Pro 등 — [공식 모델 목록](https://aws.amazon.com/nova/models/)에서 세대·가용 상태 확인), 오픈웨이트 모델 **Amazon Ergo-1.0**(2026년 12월 GA)과 Anthropic Claude, OpenAI GPT 시리즈 등 다양한 제공사 모델을 하나의 API로 접근할 수 있습니다. 모델 선택 폭이 넓으며, AI 에이전트 구축을 위한 AgentCore 등 운영 체계가 강점입니다.
+**Amazon Bedrock** — Amazon Nova(예: Nova 2 Lite, Nova 2.5 Sonic), 오픈웨이트 모델 Amazon Ergo-1.0(2026년 12월 GA), Anthropic Claude, OpenAI GPT 시리즈 등을 Bedrock API로 이용할 수 있습니다. Nova의 세대와 제공 상태는 [공식 모델 목록](https://aws.amazon.com/nova/models/)에서 확인하세요. AI 에이전트 운영에는 AgentCore를 사용할 수 있습니다.
 
 **Microsoft Foundry** — 구 Azure AI Foundry가 브랜드를 통합한 상위 플랫폼입니다. OpenAI 모델(GPT-6 계열 — GPT-6.3 Astra·GPT-6.2 Sol·GPT-6.1 Terra·GPT-6 Luna 등, GPT-5.6 계열)을 엔터프라이즈 환경에서 쓸 수 있는 주요 경로이며, Anthropic, Meta 등 타사 모델도 폭넓게 제공합니다. 자체 **MAI 모델군**(MAI-Image-2.6 GA·2.7 Preview, Voice, Transcribe — 상태는 [Foundry 모델 문서](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) 확인)과 **Foundry Local**(로컬/단절망 실행)이 추가되었습니다. Microsoft 365, GitHub, Power Platform 등 기존 Microsoft 생태계와의 깊은 통합이 최대 강점입니다.
 
 **Gemini Enterprise Agent Platform** — 구 Vertex AI가 에이전트 중심으로 전면 개편된 플랫폼입니다. Google 자체 **Gemini 4 계열**(Carbon/Neon/Hydrogen/Argon)과 **Gemini Helium**, Gemini 3.x Flash 계열(각 변형의 세대·Preview/GA·한도는 [공식 문서](https://cloud.google.com/vertex-ai/generative-ai/docs) 확인)의 네이티브 멀티모달 능력과 TPU 인프라가 강점입니다. 장문 컨텍스트·추론 모드·**Gemini Omni**(멀티모달)와 Agent Studio를 통한 로우코드 에이전트 개발, Google Search/BigQuery와의 결합이 차별점입니다. Gemini Helium(2026-12-18 GA)·Neon·Carbon은 검증된 엔터프라이즈 고객과 일부 리전에 한정해 제공되며, Gemini 4 Argon은 Gemini API(1P)에서는 2026-12-15 폐기되어 기존 프로젝트 요청이 Carbon으로 자동 라우팅되지만 Agent Platform에서는 GA로 제공됩니다.
 
-**OCI Enterprise AI** — 구 OCI Generative AI가 확장된 플랫폼입니다. Cohere, Meta Llama, SpaceXAI Grok, Google Gemini 등의 모델을 OCI 인프라에서 호스팅하며, 전용 AI 클러스터(Dedicated AI Cluster)와 RDMA 기반 Bare Metal GPU로 고성능 워크로드를 지원합니다. **AI Guardrails**(콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어)와 **Enterprise AI Agents**(GA)가 추가되었습니다. OpenAI와의 파트너십으로 OpenAI 모델(API)과 Codex를 OCI Marketplace에서 Oracle Universal Credits로 이용할 수 있으며, Oracle Database/애플리케이션과의 네이티브 통합이 강점입니다.
+**OCI Enterprise AI** — Cohere, Meta Llama, Grok 등의 모델과 전용 AI 클러스터(Dedicated AI Cluster)를 제공합니다. OCI는 RDMA 네트워킹을 지원하는 베어 메탈 GPU 인스턴스도 제공합니다. AI Guardrails는 콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 탐지를 지원합니다. Enterprise AI Agents에서는 OCI Responses API 또는 관리형 호스팅으로 에이전트를 실행할 수 있습니다. 미국 고객은 OCI Marketplace에서 OpenAI API와 Codex 이용권을 구매할 때 자격을 충족하는 Oracle Universal Credits를 적용할 수 있습니다.
 
 :::tip[AI 시스템 수명주기와 엔터프라이즈 도입 전략]
 AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소나 및 책임 경계별 4-Tier 도입 매트릭스, 기술 태스크별 선택 가이드, 그리고 MLOps vs LLMOps 운영 체계 위계는 **[AI 시스템 수명주기와 엔지니어링](../../ai/lifecycle/)** 문서에서 독립적으로 상세히 다룹니다.
@@ -159,10 +159,10 @@ AI 시스템의 7단계 전 수명주기(AI System Life Cycle), 대상 페르소
 
 | 영역 | 벤더 서비스 | 트렌드 (2025-2026) |
 | --- | --- | --- |
-| 컨택센터 | Amazon Connect, Azure Contact Center, Google CCAI | 코파일럿 → 자율 에이전트 전환 |
-| 문서 처리 | Textract, Document Intelligence, Document AI | LLM/멀티모달 추론 결합 |
-| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | 에이전틱 분석, 대시보드 에이전트 |
-| 헬스케어 | Amazon Connect Health, Azure Health Bot | HIPAA 에이전트 |
+| 컨택센터 | Amazon Connect Customer, Dynamics 365 Contact Center, Google Cloud CCAI Platform | 상담원 지원 및 고객 응대 자동화 |
+| 문서 처리 | Amazon Textract, Azure Document Intelligence, Google Cloud Document AI | OCR 및 구조화된 데이터 추출 |
+| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | 자연어 질의 및 데이터 분석 |
+| 헬스케어 | Amazon Connect Health, Microsoft Healthcare agent service | 환자 응대와 의료진 업무 지원 |
 
 ### Physical AI (물리 세계 연결)
 

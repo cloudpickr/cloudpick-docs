@@ -20,20 +20,20 @@ description: "大容量データをクラウドへ移行するオンライン/�
 
 ## 転送方法の選定基準
 
-データサイズとネットワーク速度によって転送時間が決まります。
+理論上の転送時間は、10進単位のデータサイズをリンク速度で割って求めます。
 
 | データサイズ | 1Gbpsネットワーク | 10Gbpsネットワーク | 推奨方法 |
 | --- | --- | --- | --- |
-| 100GB | 約15分 | 約2分 | オンライン(一般転送) |
-| 1TB | 約2.5時間 | 約15分 | オンライン(DataSync、Storage Transfer Service) |
-| 10TB | 約25時間 | 約2.5時間 | オンライン + 専用接続(Direct Connect、ExpressRoute) |
-| 100TB | 約10日 | 約25時間 | オフライン(Snowball、Data Box) |
-| 1PB | 約100日 | 約10日 | オフライン(Data Box Heavy、Transfer Appliance) |
+| 100GB | 約13分 | 約1.3分 | オンライン（通常転送） |
+| 1TB | 約2.2時間 | 約13分 | オンライン（DataSync、Storage Transfer Service） |
+| 10TB | 約22時間 | 約2.2時間 | オンライン + 専用接続（Direct Connect、ExpressRoute） |
+| 100TB | 約9.3日 | 約22時間 | オンライン転送とデバイス輸送（例: Data Box）を比較 |
+| 1PB | 約93日 | 約9.3日 | 複数デバイスの輸送または高速専用接続を検討 |
 
-> 上記の数値は例であり、リージョン/時期によって異なります。最新価格は各ベンダーの公式価格表を確認してください。
+> 上記はリンクの最大速度を維持できる場合の計算値です。
 
 :::caution
-実際の転送時間は、ネットワーク効率、再試行、検証時間を含めると上記の計算の1.5～2倍が一般的です。
+実測したスループットで転送時間を見積もり、再試行と検証の時間を別途加えてください。
 :::
 
 ## コストに関する考慮事項
@@ -42,17 +42,17 @@ description: "大容量データをクラウドへ移行するオンライン/�
 
 | 項目 | オンライン転送 | オフライン転送 |
 | --- | --- | --- |
-| **イグレスコスト(搬出時)** | GBあたり$0.05～$0.126 | デバイス固定料金 |
-| **取り込みコスト** | 無料(ほとんどの場合) | 無料 |
-| **保存コスト** | 同一 | 同一 |
-| **機器レンタル費** | なし | $50～$15,000(サイズ別) |
-| **転送時間** | ネットワーク速度に依存 | 2～3週間固定 |
+| **イグレスコスト（搬出時）** | 転送元の転送料を確認 | 搬出サービス料金と配送費を確認 |
+| **取り込みコスト** | 転送サービスと書き込みリクエストの料金を確認 | インポートサービスと書き込みリクエストの料金を確認 |
+| **保存コスト** | 転送先のストレージ料金を確認 | 転送先のストレージ料金を確認 |
+| **機器のレンタル料** | 転送エージェントと専用回線の費用を確認 | 機器レンタル料と延長利用料を確認 |
+| **転送時間** | 実測ネットワークスループットから算出 | 配送・返送・データ取り込み時間を含める |
 | **人件費** | 自動化可能 | 機器の受け取り/返送対応が必要 |
 
-> 上記の数値は例であり、リージョン/時期によって異なります。最新価格は各ベンダーの公式価格表を確認してください。
+> 最新の料金は各ベンダーの公式価格表を確認してください。
 
 :::note
-**ヒント:** 10TB以上の一回限りの移行であれば、オフライン転送が一般的により安価で高速です。継続的な同期や小規模な移行にはオンライン方式が有利です。
+一度限りの移行では、実測スループットに基づくオンライン転送時間とデバイスの輸送日程を比較してください。継続的な同期にはオンライン転送を検討してください。
 :::
 
 ## オンライン転送サービス
@@ -66,21 +66,21 @@ description: "大容量データをクラウドへ移行するオンライン/�
 | Azure | [AzCopy](https://learn.microsoft.com/azure/storage/common/storage-use-azcopy-v10) | CLIベースの高性能Blob転送 |
 | Azure | [Azure File Sync](https://learn.microsoft.com/azure/storage/file-sync/) | オンプレミスのWindowsファイルサーバーとAzure Filesの同期 |
 | Google Cloud | [Storage Transfer Service](https://cloud.google.com/storage-transfer-service) | S3/Azure Blob/HTTPからCloud Storageへの転送 |
-| Google Cloud | [gsutil / gcloud storage](https://cloud.google.com/storage/docs/gsutil) | CLIベースの並列転送 |
-| OCI | [OCI Data Transfer](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm) | CLIとオフライン方式の両方に対応 |
-| OCI | [rclone / OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) | 多目的同期ツール |
+| Google Cloud | [gcloud storage](https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud) | Cloud Storageの転送に推奨されるCLI |
+| OCI | [OCI CLI Object Storage sync](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/os/object/sync.html) | ローカルファイルシステムとObject Storageを同期 |
+| OCI | [rclone](https://docs.oracle.com/en-us/iaas/Content/Object/data-migration.htm) | Object Storageへのデータ移行 |
 
 ### オブジェクトストレージ間の複製
 
-あるオブジェクトストレージから別のオブジェクトストレージへ継続的に複製します。マルチクラウド環境やDR目的で使用します。
+災害復旧には、同一クラウド内のバケット間複製やマルチリージョンバケットの自動冗長化を利用できます。
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | S3 Cross-Region Replication (CRR) | 同一アカウント/異なるアカウントの両方に対応 |
-| AWS | S3 Replication Time Control (RTC) | 15分以内に99.99%複製するSLA |
+| AWS | S3 Replication Time Control (RTC) | リージョンペアごとに月間99.9%を15分以内に複製するSLA |
 | Azure | Blob Object Replication | アカウント間の非同期複製 |
-| Google Cloud | Cloud Storage Cross-Region / Multi-Region | ストレージクラス選択時に自動複製 |
-| OCI | Object Storage Replication | リージョン間/ネームスペース間の複製 |
+| Google Cloud | Cloud Storage Dual-region / Multi-region | バケットのロケーションタイプに基づき複数リージョンに自動複製 |
+| OCI | Object Storage Replication | ポリシーで転送先リージョンとバケットを指定する非同期複製 |
 
 ## オフライン転送サービス
 

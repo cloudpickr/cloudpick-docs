@@ -9,7 +9,7 @@ description: "オブジェクトストレージサービス、ストレージク
 
 自社の情報センターでファイルを保存するには、NASやSANを購入し、容量が不足すればディスクを追加する必要があります。容量計画を誤ると、容量不足や過剰投資につながります。
 
-**オブジェクトストレージ**は容量制限なくファイルを保存できるクラウドストレージです。あらかじめ容量を決める必要はなく、保存した分だけ料金を支払います。画像、動画、バックアップ、ログ、データレイクなど、ほぼすべての非構造化データを保存するために使用されます。
+**オブジェクトストレージ** はデータをオブジェクトとして保存するクラウドストレージです。容量を事前にプロビジョニングする必要がなく、画像、動画、バックアップ、ログ、データレイクなどに使います。
 
 :::note
 AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud Storage、OCIはObject Storageです。
@@ -17,34 +17,34 @@ AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud S
 
 ### なぜオブジェクトストレージなのか
 
-- **非常に安価** — GBあたり月$0.02–0.03程度で、ブロックストレージ(GBあたり$0.08–0.10)やファイルストレージよりもはるかに安価です。アーカイブクラスを使用すればGBあたり$0.001以下まで下げられます。ただし、アーカイブクラスはデータ復元(retrieval)時に別途料金と待機時間が発生します。
-- **無制限の容量** — 保存容量に上限がありません。1KBから数PBまで同じ方式で保存します。
-- **耐久性**(Durability) — どのベンダーも**99.999999999%(イレブンナイン)** の耐久性を提供します。これは1,000万個のオブジェクトを保存した場合、1万年に1個を失う確率です。複数のAZに自動複製され、データ損失の可能性は事実上ありません。
-- **HTTP APIアクセス** — ファイルシステム(フォルダ/パス)ではなくキーバリュー(Key-Value)構造で、REST APIを通じてどこからでもアクセスします。
-- **S3互換API** — AWS S3が事実上の標準APIとなり、ほとんどのベンダーとツールがS3互換APIをサポートしています。
+- **アクセス頻度に応じたコスト管理** — アーカイブクラスで保存コストを抑えられます。取得・復元・リクエスト料金と最低保存期間も比較してください。
+- **容量の拡張** — オブジェクトサイズやバケット・アカウント単位の上限を確認してください。
+- **耐久性** (Durability) — ストレージクラスと複製構成ごとに、耐久性の目標とゾーン・リージョン障害への保護範囲を確認してください。
+- **HTTP APIアクセス** — キーでオブジェクトを識別し、REST APIでアクセスします。
+- **S3互換API** — S3互換ツールを再利用する場合は、必要なAPI操作や動作に対応しているか確認してください。
 
 ## 製品比較
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | S3(Simple Storage Service) | 事実上の業界標準。多様なストレージクラス(Standard、IA、Glacierなど) |
+| AWS | S3 (Simple Storage Service) | Standard、Standard-IA、Glacierなど |
 | Azure | Blob Storage | Hot/Cool/Cold/Archiveティア。Turboティア(Public Preview、SSDベースのブロックBlob、適格アカウントの申請が必要)。Data Lake Storage Gen2統合 |
-| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive。Multi-region/Dual-region自動複製 |
+| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive。Multi-region/Dual-region自動複製。ゾーン単位のRapid Bucket (GA) |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archiveティア。S3互換APIに対応 |
 
 ### ストレージクラス(アクセス頻度別のコスト最適化)
 
-データは時間が経つにつれてアクセス頻度が下がります。どのベンダーもアクセス頻度に応じて保存コストを下げられるストレージクラスを提供しています。保存コストは下がりますが取得コストは上がるため、アクセスパターンに合ったクラスを選択する必要があります。
+アクセスパターンに合うクラスを選び、保存・取得・リクエストの料金を比較してください。
 
 | アクセス頻度 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | 頻繁にアクセス | S3 Standard | Hot | Standard | Standard |
 | たまにアクセス | S3 Standard-IA | Cool | Nearline(30日) | Infrequent Access |
-| まれにアクセス | S3 Glacier Instant | Cold | Coldline(90日) | — |
+| まれにアクセス | S3 Glacier Instant Retrieval | Cold | Coldline (90日) | — |
 | アーカイブ | S3 Glacier Deep Archive | Archive | Archive(365日) | Archive |
-| **自動切り替え** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
+| **自動切り替え** | S3 Intelligent-Tiering | Smart tier | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、アクセスパターンを自動的に分析し、最適なクラスへ移動させます。手動でライフサイクルポリシーを設定する必要がなく、運用負担が軽減されます。S3では汎用バケットごとにIntelligent-Tieringをデフォルトのストレージクラスとして**オプトイン**指定できます(設定しない場合のデフォルトはS3 Standardで、リクエストでクラスを明示した場合はそちらが優先されます)。このバケット既定クラス設定自体に追加料金はありません。
+AWS S3 Intelligent-Tiering、Azure Blob Storage Smart tier、Google Cloud Autoclass、OCI Auto-Tieringはアクセスパターンに応じて階層を自動で切り替えます。S3の汎用バケットではIntelligent-Tieringを既定のストレージクラスに指定できます。未設定の場合はS3 Standardが既定で、アップロードリクエストの指定が優先されます。このバケット設定自体に追加料金はありません。
 
 :::note
 確信が持てない場合は標準クラスから始め、アクセスパターンを分析した後にライフサイクルポリシー(Lifecycle Policy)で自動切り替えしてください。自動切り替えサービスを使用すれば、手動でのポリシー設定は不要です。

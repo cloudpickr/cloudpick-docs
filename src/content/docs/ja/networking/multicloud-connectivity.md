@@ -82,25 +82,25 @@ flowchart TD
 
 ## Egressコスト比較
 
-クラウド間のデータ移動における最大のコスト要素はEgress（アウトバウンド）料金です。
+クラウド間の移動コストは、エグレス（アウトバウンド）とポート・回線料金を合わせて見積もります。
 
-| 区間 | 単価（代表リージョンの例。リージョンごとに異なる） | 備考 |
+| 区間 | 料金体系または例 | 備考 |
 | --- | --- | --- |
-| AWS → インターネット | $0.126/GB（最初の10TB） | 以降は逓減 |
-| Azure → インターネット | $0.12/GB | 最初の100GB/月は無料（[Bandwidth料金](https://azure.microsoft.com/pricing/details/bandwidth/)） |
-| Google Cloud → インターネット | $0.12/GB | 最初の200GB/月は無料 |
-| OCI → インターネット | 10TB/月無料、以降 ～$0.0085/GB | 他社と比べて非常に安価 |
-| AWS → Direct Connect | ~$0.04/GB | 回線費別途 |
+| AWS → インターネット | リージョンと使用量段階別の課金 | 月 100 GB 無料（中国・GovCloud を除き、サービスとリージョンを合算） |
+| Azure → インターネット | $0.087/GB（北米・欧州、Premium Global Network、無料枠に続く 10 TB） | 最初の月 100 GB は無料（[Bandwidth の料金](https://azure.microsoft.com/pricing/details/bandwidth/)） |
+| Google Cloud → インターネット | Standard Tier の例は $0.085/GiB（無料枠を超え 10,240 GiB まで） | Standard Tier はアカウントあたり最初の月 200 GiB が無料 |
+| OCI → インターネット | 最初の月 10 TB は無料 | 超過分は送信元の地域別に課金 |
+| AWS → Direct Connect | 送信元リージョンと Direct Connect 拠点別の課金 | ポート時間料金は別途 |
 | Azure → ExpressRoute | 含む（Unlimitedプラン） | 回線費に含まれる |
 | Google Cloud → Interconnect | ~$0.05/GB | 回線費別途 |
 | OCI → FastConnect | データ転送量に応じた料金なし（プライベートピアリング） | ポート料金と回線費は別途 |
 
-> 上記の数値は文書作成時点のものであり、変更される可能性があります。最新の価格は各ベンダーの公式価格表をご確認ください。
+> Google Cloud Interconnect の転送料金は、接続拠点と VLAN アタッチメントのリージョンによって異なります。表はインドネシア国内の $0.0484/GiB を丸めた例です。回線または VLAN アタッチメントの料金は別途かかります。最新料金は各ベンダーの公式料金表を確認してください。
 
 ### コスト最適化のヒント
 
 - **データローカリティ:** 頻繁に通信するワークロードは同一クラウドに配置
-- **専用接続:** 月1TB以上の移動時はVPNより専用接続が経済的
+- **専用接続:** 転送量に応じた料金と固定回線費用を VPN の費用と比較
 - **圧縮/キャッシング:** クラウド境界を越えるデータは圧縮してから転送
 - **非同期バッチ:** リアルタイム性が不要なデータは夜間バッチで移動
 
@@ -112,7 +112,7 @@ flowchart TD
 
 | ベンダー | サービス | 特徴 |
 | --- | --- | --- |
-| AWS | Route 53 Private Hosted Zone | VPC接続、条件付きフォワーディング |
+| AWS | Route 53 Private Hosted Zone | VPC に関連付け。条件付きフォワーディングには Resolver ルールを使用 |
 | Azure | Azure Private DNS Zone | VNetリンク |
 | Google Cloud | Cloud DNS Private Zone | VPCバインディング |
 | OCI | OCI DNS Private View | VCN接続 |
@@ -125,7 +125,7 @@ flowchart TD
 | --- | --- |
 | `*.aws.internal` | Route 53 Inbound Endpoint |
 | `*.azure.internal` | Azure DNS Private Resolver |
-| `*.gcp.internal` | Cloud DNS Inbound Policy |
+| `*.gcp.internal` | Cloud DNS のインバウンドサーバーポリシーが作成したエントリポイント |
 | `*.oci.internal` | OCI DNS Inbound Endpoint |
 | `*.corp.internal` | オンプレミスDNS |
 
@@ -177,5 +177,5 @@ flowchart TD
 
 - [Megaport](https://www.megaport.com/) — グローバル Cloud Exchange
 - [Equinix Fabric](https://www.equinix.com/interconnection-services/equinix-fabric) — グローバル Cloud Exchange。国別のIXは各国ガイドを参照
-- [NIST Multi-Cloud Security Public Working Group](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture)
+- [NIST Multi-Cloud Security Public Working Group](https://csrc.nist.gov/projects/mcspwg)
 - [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)

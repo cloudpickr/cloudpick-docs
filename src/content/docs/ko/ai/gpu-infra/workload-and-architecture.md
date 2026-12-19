@@ -92,11 +92,11 @@ graph TB
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **근접 배치** | Placement Group (Cluster) | Proximity Placement Group + VMSS | Compact Placement Policy | Cluster Network (근접 프로비저닝 내장) |
-| **NUMA·GPU-NIC 정렬** | 인스턴스 토폴로지 노출, NCCL 토폴로지 인식 | 토폴로지 노출 | gVNIC + 토폴로지 인식 | Bare Metal 토폴로지 고정 |
+| **근접 배치** | Placement Group (Cluster) | Proximity Placement Group + VMSS | 단독은 compact placement. MIG는 workload policy이며 A4X Max·A4X는 테스트용 단일 인스턴스 외 필수 | Cluster Network (Bare Metal 근접 배치) |
+| **NUMA·GPU-NIC 정렬** | DescribeInstanceTopology는 인스턴스 간 네트워크 근접성 | GPU별 InfiniBand NIC (ND) | A4·A3 Ultra는 GPU와 CX-7 NIC 정렬 | Bare Metal. MI300X는 GPU당 RDMA NIC |
 
 - **근접 배치** — 학습 노드를 저지연으로 묶으려면 근접 배치를 명시적으로 요청해야 합니다. 배치 그룹 없이 흩어진 노드는 collective 통신 지연이 커져 학습 처리량이 떨어집니다.
-- **NUMA·GPU-NIC affinity** — GPU와 그 GPU가 사용하는 NIC이 다른 NUMA 노드에 있으면 데이터가 CPU 소켓 간 링크를 거쳐 지연·대역폭 손실이 발생합니다. NCCL 토폴로지 인식과 프로세스 바인딩으로 정렬합니다.
+- **NUMA·GPU-NIC affinity** — GPU와 그 GPU가 사용하는 NIC이 다른 NUMA 노드에 있으면 데이터가 CPU 소켓 간 링크를 거쳐 지연·대역폭 손실이 발생합니다. GPU와 NIC을 같은 NUMA 구역에 두고 프로세스를 바인딩합니다.
 
 ## 매니지드 GPU 클러스터
 
@@ -104,13 +104,13 @@ graph TB
 
 | 벤더 | 매니지드 클러스터 제품 | 특징 |
 | --- | --- | --- |
-| AWS | [SageMaker HyperPod](https://aws.amazon.com/sagemaker/hyperpod/) | 노드 헬스체크·자동 교체, 체크포인트 기반 재개 내장 |
-| Azure | [CycleCloud](https://learn.microsoft.com/azure/cyclecloud/) + ND 시리즈 | HPC/AI 클러스터 오케스트레이션, 스케줄러 통합 (노드 자동 교체는 미내장 — 스케줄러·스크립트로 구성) |
-| Google Cloud | [AI Hypercomputer / Cluster Director](https://cloud.google.com/ai-hypercomputer) | 통합 인프라 스택, 토폴로지 인식 프로비저닝 |
+| AWS | [SageMaker HyperPod](https://aws.amazon.com/sagemaker/ai/hyperpod/) | 노드 헬스체크·자동 교체. Slurm에서는 16노드 초과 클러스터의 체크포인트 재개 |
+| Azure | [CycleCloud](https://learn.microsoft.com/azure/cyclecloud/) + ND 시리즈 | HPC/AI 클러스터 오케스트레이션. Node Health Checks는 비정상 VM 합류를 막고, HealthCheck는 비정상 VM을 종료하며, 과다 프로비저닝이면 교체 |
+| Google Cloud | [AI Hypercomputer / Cluster Director](https://docs.cloud.google.com/ai-hypercomputer/docs) | 통합 인프라 스택, 토폴로지 인식 프로비저닝 |
 | OCI | [Supercluster](https://www.oracle.com/cloud/compute/gpu/) | RDMA 클러스터 네트워크, 대규모 GPU 초저지연 연결 (Bare Metal) |
 
 :::note
-OCI의 **Dedicated AI Cluster**는 위 학습 인프라와 다른 계층입니다. 이는 OCI Enterprise AI 서비스 안에서 사전학습된 파운데이션 모델을 파인튜닝·호스팅하는 관리형(PaaS) 자원으로, 직접 클러스터를 조립하는 학습 인프라가 아닙니다. 대규모 학습 인프라에 해당하는 것은 Supercluster입니다.
+OCI의 **Dedicated AI Cluster**는 위 학습 인프라와 다른 계층입니다. 이는 OCI Generative AI 안에서 사전학습 모델을 파인튜닝·호스팅하는 전용 자원으로, 직접 클러스터를 조립하는 학습 인프라가 아닙니다. 대규모 학습 인프라에 해당하는 것은 Supercluster입니다.
 :::
 
 :::note

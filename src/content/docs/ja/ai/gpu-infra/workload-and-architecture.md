@@ -92,11 +92,11 @@ graph TB
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **近接配置** | Placement Group (Cluster) | Proximity Placement Group + VMSS | Compact Placement Policy | Cluster Network（近接プロビジョニング内蔵） |
-| **NUMA・GPU-NIC整列** | インスタンストポロジ公開、NCCLトポロジ認識 | トポロジ公開 | gVNIC + トポロジ認識 | Bare Metalトポロジ固定 |
+| **近接配置** | Placement Group (Cluster) | Proximity Placement Group + VMSS | 単独はcompact placement。MIGはworkload policyで、A4X Max・A4Xはテスト用の単一インスタンスを除き必須 | Cluster Network（Bare Metalの近接配置） |
+| **NUMA・GPU-NIC整列** | DescribeInstanceTopologyはインスタンス間のネットワーク近接性 | GPUごとのInfiniBand NIC（ND） | A4・A3 UltraはGPUとCX-7 NICを整列 | Bare Metal。MI300XはGPUごとにRDMA NIC |
 
 - **近接配置** — 学習ノードを低遅延で束ねるには、近接配置を明示的に要求する必要があります。配置グループなしで散らばったノードはcollective通信の遅延が大きくなり、学習スループットが低下します。
-- **NUMA・GPU-NIC affinity** — GPUとそのGPUが使用するNICが異なるNUMAノードにあると、データがCPUソケット間のリンクを経由し、遅延・帯域の損失が発生します。NCCLトポロジ認識とプロセスバインディングで整列します。
+- **NUMA・GPU-NIC affinity** — GPUとそのGPUが使用するNICが異なるNUMAノードにあると、データがCPUソケット間のリンクを経由し、遅延・帯域の損失が発生します。GPUとNICを同じNUMA区画に置き、プロセスをバインドします。
 
 ## マネージドGPUクラスター
 
@@ -104,13 +104,13 @@ graph TB
 
 | ベンダー | マネージドクラスター製品 | 特徴 |
 | --- | --- | --- |
-| AWS | [SageMaker HyperPod](https://aws.amazon.com/sagemaker/hyperpod/) | ノードヘルスチェック・自動交換、チェックポイントベースの再開を内蔵 |
-| Azure | [CycleCloud](https://learn.microsoft.com/azure/cyclecloud/) + NDシリーズ | HPC/AIクラスターのオーケストレーション、スケジューラ統合（ノード自動交換は非内蔵 — スケジューラ・スクリプトで構成） |
-| Google Cloud | [AI Hypercomputer / Cluster Director](https://cloud.google.com/ai-hypercomputer) | 統合インフラスタック、トポロジ認識プロビジョニング |
+| AWS | [SageMaker HyperPod](https://aws.amazon.com/sagemaker/ai/hyperpod/) | ノードヘルスチェック・自動交換。Slurmでは16ノード超のクラスターでチェックポイント再開 |
+| Azure | [CycleCloud](https://learn.microsoft.com/azure/cyclecloud/) + NDシリーズ | HPC/AIクラスターのオーケストレーション。Node Health Checksは異常なVMの参加を止め、HealthCheckは異常なVMを終了し、過剰プロビジョニングなら交換 |
+| Google Cloud | [AI Hypercomputer / Cluster Director](https://docs.cloud.google.com/ai-hypercomputer/docs) | 統合インフラスタック、トポロジ認識プロビジョニング |
 | OCI | [Supercluster](https://www.oracle.com/cloud/compute/gpu/) | RDMAクラスターネットワーク、大規模GPUの超低遅延接続（Bare Metal） |
 
 :::note
-OCIの**Dedicated AI Cluster**は上記の学習インフラとは異なる層です。これはOCI Enterprise AIサービス内で、事前学習済みのファウンデーションモデルをファインチューニング・ホスティングするマネージド（PaaS）リソースであり、自ら組み立てる学習インフラではありません。大規模学習インフラに相当するのはSuperclusterです。
+OCIの**Dedicated AI Cluster**は上記の学習インフラとは異なる層です。これはOCI Generative AI内で事前学習モデルをファインチューニング・ホスティングする専用リソースであり、自ら組み立てる学習インフラではありません。大規模学習インフラに相当するのはSuperclusterです。
 :::
 
 :::note

@@ -15,20 +15,20 @@ The title "FDE" varies across organizations (Deployment Engineer, Field Engineer
 
 ---
 
-## Origin and Spread of the Role
+## The Role and Its Spread
 
-Palantir created this role in the mid-2000s while deploying Gotham to U.S. intelligence agencies. Classified data, undocumented schemas, and failures of conventional deployment approaches led to a model in which engineers are dispatched directly to the customer site to solve problems.
+Palantir describes the focus of a Forward Deployed Software Engineer (Delta) as "one customer, many capabilities." A Delta's work includes building the solution that fits the partner mission, designing AI systems that work in practice, and expanding the core platform as new problems are discovered.
 
-Since 2024, AI products have faced the same problem, causing the role to spread explosively. For a powerful but general-purpose product (LLMs, agents) to create real value in a customer's complex legacy environment, someone needs to write code on-site.
+In 2026, OpenAI and AWS officially announced organizations that embed FDEs inside customer organizations to deploy production AI systems.
 
-### Major Events, 2025–2026
+### Major Events in 2026
 
 | Time | Event | Scale |
 | --- | --- | --- |
-| May 2026 | OpenAI Deployment Company founded (TPG-led investment) | ~$4B |
-| May 2026 | Anthropic enterprise services JV "Ode" (Blackstone, Goldman Sachs) | ~$1.5B |
-| June 2026 | AWS Forward Deployed Engineering organization established | ~$1B |
-| 2025–2026 | FDE job postings up 800%–1,000%+ year over year | 39+ companies, 220+ open positions |
+| May 4, 2026 | Anthropic announced an AI services company with Blackstone, Hellman & Friedman, and Goldman Sachs. The official name Ode with Anthropic was published on July 15 | No investment amount in the official announcement |
+| May 11, 2026 | OpenAI Deployment Company launched. The partnership is led by TPG | More than $4 billion of initial investment |
+| June 30, 2026 | AWS announced the Forward Deployed Engineering organization | $1 billion investment |
+| November 17, 2026 | AWS FDE expanded to 15 countries | Commercial and public sector customers |
 
 ---
 

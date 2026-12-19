@@ -7,14 +7,14 @@ description: "Compares on-demand, reserved, and spot pricing models, plus hidden
 
 ## On-Premises vs. Cloud Cost Structure
 
-Running your own data center incurs costs before you even purchase a server. Server purchase costs, rack space rental, power and cooling costs, network equipment, and even the personnel costs to manage all of it — hundreds of thousands to millions of dollars in upfront capital investment is required before you even launch a service. This is called **capital expenditure** (CapEx). It is similar to buying a house — you pay a large sum upfront, then continue to bear maintenance costs afterward.
+Running your own data center incurs costs before you even purchase a server. Server purchase costs, rack space rental, power and cooling costs, network equipment, and the personnel costs to manage all of it arise before you launch a service. This is called **capital expenditure** (CapEx). It is similar to buying a house — you pay a large sum upfront, then continue to bear maintenance costs afterward.
 
-Cloud shifts this structure to **OpEx** (Operational Expenditure). With no upfront investment, you pay only for what you use. It is similar to living in a rental — you move in when you need to, and move out when you don't.
+Cloud shifts this structure to **OpEx** (Operational Expenditure). You pay for what you use without buying the hardware yourself. If you prepay a commitment, the committed cost accrues whether or not you use the capacity. It is similar to living in a rental — you move in when you need to, and move out when you don't.
 
 | Item | On-Premises (CapEx) | Cloud (OpEx) |
 | --- | --- | --- |
-| **Upfront investment** | Purchasing servers and network equipment (hundreds of thousands of dollars) | None |
-| **Billing method** | Depreciation after purchase (3–5 years) | Usage-based pay-as-you-go |
+| **Upfront investment** | Purchasing servers and network equipment | Can start without buying hardware |
+| **Billing method** | Depreciation after purchase | Usage-based pay-as-you-go |
 | **Scaling up** | Purchasing additional equipment (weeks to months) | Instant scaling |
 | **Scaling down** | Difficult to dispose of equipment | Instant scale-down, cost savings |
 | **Maintenance** | Requires your own staff | Managed by the vendor |
@@ -26,7 +26,7 @@ That said, cloud isn't always cheaper. Workloads that run at a constant load 24/
 | Model | Discount Rate | Commitment | Interruption Risk | Suitable Workloads |
 | --- | --- | --- | --- | --- |
 | **On-Demand** | None (base price) | — | None | Dev/test, services with unpredictable traffic |
-| **Reserved/Committed** | 30-72% | 1 or 3 years | None (contract-guaranteed) | Stable production, 24/7 operations |
+| **Reserved/Committed** | Varies by vendor and commitment type | Typically 1 or 3 years | None (contract-guaranteed) | Stable production, 24/7 operations |
 | **Spot/Preemptible** | 60-90% | — | **Yes** (vendor can reclaim) | Batch, CI/CD, data analytics |
 | **Free Tier** | 100% (within free limits) | — | Billed or stopped once free limits are exceeded | Learning, PoCs, small-scale experiments |
 
@@ -36,7 +36,7 @@ The most basic pricing method. You pay only for what you use, with no commitment
 
 ### Reserved/Committed Discounts
 
-Committing to 1 or 3 years of usage earns you a 30-72% discount compared to on-demand. However, costs accrue during the commitment period regardless of actual usage. It suits stably operated production workloads, and can actually be a loss for workloads with uncertain usage. For commitment strategy and detailed comparisons, see [FinOps](../../governance/finops/).
+Committing usage can earn a lower rate than on-demand. AWS Standard Reserved Instances use 1-year or 3-year terms and discount up to 72% compared with On-Demand. Compute Savings Plans save up to 66%, and EC2 Instance Savings Plans save up to 72%. Azure Reserved VM Instances reduce cost up to 72% compared with pay-as-you-go, and Azure savings plan for compute saves up to 65%. Google Cloud resource-based CUDs use a 1-year or 3-year plan, with up to 70% for memory-optimized machine series and up to 55% for other machine series. OCI Universal Credits have a minimum term of 12 months and apply to eligible IaaS and PaaS usage. Costs accrue during the commitment period regardless of actual usage. It suits stably operated production workloads, and can actually be a loss for workloads with uncertain usage. For commitment strategy and detailed comparisons, see [FinOps](../../governance/finops/).
 
 ### Spot/Preemptible Instances
 

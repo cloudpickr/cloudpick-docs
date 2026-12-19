@@ -15,20 +15,20 @@ description: "현장 배포 엔지니어(FDE)의 역할, 필요 역량, 그리�
 
 ---
 
-## 역할의 기원과 확산
+## 역할과 확산
 
-Palantir가 2000년대 중반, 미국 정보기관에 Gotham을 배포하면서 만든 역할입니다. 기밀 데이터, 미문서화된 스키마, 기존 배포 방식의 실패 → 엔지니어를 고객 현장에 직접 파견하여 문제를 해결하는 모델이 탄생했습니다.
+Palantir는 Forward Deployed Software Engineer(Delta)의 초점을 "한 고객, 여러 역량"으로 설명합니다. Delta의 업무에는 파트너 미션에 맞는 솔루션 구축, 실제로 동작하는 AI 시스템 설계, 새로 발견한 문제를 핵심 플랫폼에 반영하는 일이 포함됩니다.
 
-2024년 이후 AI 제품이 같은 문제에 직면하면서 폭발적으로 확산되었습니다. 강력하지만 범용적인 제품(LLM, 에이전트)이 고객의 복잡한 레거시 환경에서 실제 가치를 만들려면, 현장에서 코드를 쓰는 사람이 필요하기 때문입니다.
+2026년 OpenAI와 AWS는 고객 조직 안에 FDE를 임베드해 프로덕션 AI 시스템을 배포하는 조직을 공식 발표했습니다.
 
-### 2025-2026 주요 이벤트
+### 2026년 주요 이벤트
 
 | 시기 | 이벤트 | 규모 |
 | --- | --- | --- |
-| 2026년 5월 | OpenAI Deployment Company 설립 (TPG 주도 투자) | ~$4B |
-| 2026년 5월 | Anthropic 엔터프라이즈 서비스 JV "Ode" (Blackstone, Goldman Sachs) | ~$1.5B |
-| 2026년 6월 | AWS Forward Deployed Engineering 조직 신설 | ~$1B |
-| 2025-2026 | FDE 채용 공고 전년 대비 800%–1,000%+ 증가 | 39+ 기업, 220+ 오픈 포지션 |
+| 2026년 5월 4일 | Anthropic이 Blackstone, Hellman & Friedman, Goldman Sachs와 AI 서비스 회사 설립을 발표. 7월 15일 공식 명칭은 Ode with Anthropic | 공식 발표에 투자 규모 없음 |
+| 2026년 5월 11일 | OpenAI Deployment Company 출범. 파트너십은 TPG가 주도 | 초기 투자 40억 달러 초과 |
+| 2026년 6월 30일 | AWS Forward Deployed Engineering 조직 발표 | 10억 달러 투자 |
+| 2026년 11월 17일 | AWS FDE가 15개국으로 확대 | 상용·공공 부문 고객 |
 
 ---
 

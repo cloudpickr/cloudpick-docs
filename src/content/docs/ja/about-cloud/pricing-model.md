@@ -57,7 +57,7 @@ description: "オンデマンド、予約、スポット課金モデルと、イ
 | 課金モデル | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **オンデマンド** | On-Demand | Pay-As-You-Go | On-Demand | Pay-As-You-Go |
-| **コミットメント割引（インスタンス）** | Reserved Instances | Reserved VM Instances | リソースベースCUD | — |
+| **コミットメント割引（インスタンス）** | Reserved Instances | Reserved VM Instances | リソースベースCUD | Continuous Consumption Discounts（2026-10-19からセルフサービス） |
 | **コミットメント割引（柔軟）** | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits |
 | **スポット** | Spot Instances | Spot Virtual Machines | Spot VMs | Preemptible Instances |
 | **自動割引** | — | — | SUD (Sustained Use) | — |

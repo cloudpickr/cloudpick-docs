@@ -57,7 +57,7 @@ description: "온디맨드, 예약, 스팟 과금 모델과 이그레스 등 숨
 | 과금 모델 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **온디맨드** | On-Demand | Pay-As-You-Go | On-Demand | Pay-As-You-Go |
-| **약정 할인 (인스턴스)** | Reserved Instances | Reserved VM Instances | 리소스 기반 CUD | — |
+| **약정 할인 (인스턴스)** | Reserved Instances | Reserved VM Instances | 리소스 기반 CUD | Continuous Consumption Discounts(2026-10-19 셀프서비스) |
 | **약정 할인 (유연)** | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits |
 | **스팟** | Spot Instances | Spot Virtual Machines | Spot VMs | Preemptible Instances |
 | **자동 할인** | — | — | SUD (Sustained Use) | — |

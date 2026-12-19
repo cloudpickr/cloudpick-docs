@@ -57,7 +57,7 @@ Every vendor offers a free usage allowance for new users. It's a structure desig
 | Pricing Model | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **On-demand** | On-Demand | Pay-As-You-Go | On-Demand | Pay-As-You-Go |
-| **Committed discount (instance)** | Reserved Instances | Reserved VM Instances | Resource-based CUD | — |
+| **Committed discount (instance)** | Reserved Instances | Reserved VM Instances | Resource-based CUD | Continuous Consumption Discounts (self-service from 2026-10-19) |
 | **Committed discount (flexible)** | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits |
 | **Spot** | Spot Instances | Spot Virtual Machines | Spot VMs | Preemptible Instances |
 | **Automatic discount** | — | — | SUD (Sustained Use) | — |

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31250",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "기존 트랜짓·직접 연결·이그레스·DNS 비교표에서 제품, 가용 상태, 과금 단위와 엔드포인트 이름을 공식 자료와 대조해 보강했다.",
+    "ko/en/ja의 기존 표와 절 구조 및 2026년 9월 기준 마커를 유지했다.",
+    "보류: 허브 위치·압축·야간 전송의 일률적 비용 효과와 DNS 포워딩 구성의 일반적 필수성은 출처에서 확인되지 않아 제품 완결성 수정과 구분해 보고했다."
+  ],
+  "target_path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+  "changed_paths": [
+    "src/content/docs/ko/networking/multicloud-connectivity.md",
+    "src/content/docs/en/networking/multicloud-connectivity.md",
+    "src/content/docs/ja/networking/multicloud-connectivity.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "AWS Interconnect는 AWS Transit Gateway와 AWS Cloud WAN을 지원한다.",
+      "source_url": "https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html",
+      "quote": "Virtual private gateways, Transit Gateways, and Cloud WAN.",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Multicloud Interconnect는 AWS 연결이 GA이며 Google Cloud 연결이 공개 프리뷰다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/multicloud-interconnect/availability-limits",
+      "quote": "AWS) and in public preview with Google Cloud.",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure와 OCI의 직접 연결 제품은 Oracle Interconnect for Azure다.",
+      "source_url": "https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm",
+      "quote": "Oracle Interconnect for Azure lets you create a cross-cloud connection",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud의 관리형 파트너 연결 제품 이름은 Partner Cross-Cloud Interconnect다.",
+      "source_url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-cci-for-csp-overview",
+      "quote": "Partner Cross-Cloud Interconnect for managed cloud partners overview",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS용 Partner Cross-Cloud Interconnect의 Network Connectivity Center 지원은 GA다.",
+      "source_url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/release-notes/",
+      "quote": "Cross-Cloud Interconnect for Amazon Web Services (AWS) is Generally Available.",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure용 Partner Cross-Cloud Interconnect는 공개 프리뷰다.",
+      "source_url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/release-notes/",
+      "quote": "Partner Cross-Cloud Interconnect for Microsoft Azure is available in public preview.",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure ExpressRoute Metered Data 플랜은 아웃바운드 전송량과 고정 포트 요금을 과금한다.",
+      "source_url": "https://azure.microsoft.com/pricing/details/expressroute/",
+      "quote": "all outbound data transfer is charged based on a pre-determined rate (listed below).",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure ExpressRoute Unlimited Data 플랜은 고정 포트 요금에 데이터 전송이 포함된다.",
+      "source_url": "https://azure.microsoft.com/pricing/details/expressroute/",
+      "quote": "Users are charged a single fixed monthly port fee",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud Interconnect의 인도네시아 내 전송 요금 예시는 GiB당 약 0.05달러다.",
+      "source_url": "https://cloud.google.com/network-connectivity/docs/interconnect/pricing",
+      "quote": "$0.0484 / 1 gibibyte",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS의 프라이빗 DNS 조건부 포워딩에 사용하는 현행 제품명은 Route 53 VPC Resolver다.",
+      "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
+      "quote": "Route 53 VPC Resolver was previously called Route 53 Resolver",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure DNS Private Resolver의 인바운드 엔드포인트는 외부 프라이빗 네트워크의 DNS 쿼리를 받는다.",
+      "source_url": "https://learn.microsoft.com/azure/dns/dns-private-resolver-overview",
+      "quote": "An inbound endpoint enables name resolution from on-premises or other private locations",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Private DNS Resolver는 수신 엔드포인트에서 다른 네트워크의 질의를 받는다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/dns-topic-resolver_endpoints.htm",
+      "quote": "A listening resolver endpoint receives queries from these sources",
+      "checked_at": "2026-12-19T04:22:07Z",
+      "volatile": false,
+      "status": "verified"
+    }
+  ]
+}

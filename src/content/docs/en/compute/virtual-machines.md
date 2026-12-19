@@ -19,9 +19,9 @@ However, with VMs users must still manage OS patching, security configuration, a
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | EC2 (Elastic Compute Cloud) | 400+ instance types. Categorized into general purpose, compute, memory, GPU, etc. |
-| Azure | Virtual Machines | Strength in Windows workloads (Hybrid Benefit) |
-| Google Cloud | Compute Engine | Freely combine CPU/memory with Custom Machine Types |
+| AWS | EC2 (M/C/R instances) | Widest variety of instance types. Per-second billing |
+| Azure | Virtual Machines (D/F/E series) | Strength in Windows workloads (license savings with Azure Hybrid Benefit) |
+| Google Cloud | Compute Engine (N/C/E/M machine series) | Custom Machine Type (freely configure CPU/memory ratio) |
 | OCI | OCI Compute | Flexible Shape allows freely combining CPU/memory. Ampere A1 free tier |
 
 ### Arm-based VM
@@ -30,14 +30,14 @@ However, with VMs users must still manage OS patching, security configuration, a
 | --- | --- | --- |
 | AWS | EC2 Graviton (latest m9g/c9g/r9g, m8g, t9g (burstable, GA), t4g, etc.) | In-house designed Arm processors (latest Graviton5; earlier Graviton4/3/2 still offered). Better price-performance than x86. Graviton5 I9g/I9ge/X9g/X9gd are GA. C9gn (based on Nitro v7) and X9gdz are in preview. |
 | Azure | Cobalt 200 VMs (GA) / Cobalt 100 (Dpsv6, etc.) / Dpsv5 series | Based on in-house Cobalt 200/100 and Ampere Altra. Cobalt 200 is available in select regions, with expansion planned by the end of 2026. |
-| Google Cloud | Axion (C4A) / Tau T2A | In-house designed Axion and Arm-based general purpose |
+| Google Cloud | Axion (C4A, N4A) / Tau T2A | In-house designed Axion and Arm-based general purpose |
 | OCI | Ampere A1 Compute | Based on Ampere Altra. Free tier available |
 
 ### GPU / AI accelerators
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | P7 (GA, through EC2 Capacity Blocks for ML), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + in-house chips (Inferentia, Trainium). G7 is the first major cloud offering of RTX PRO Blackwell |
+| AWS | P7 (GA, through EC2 Capacity Blocks for ML), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + in-house chips (Inferentia, Trainium). G7 is the first major cloud offering of RTX PRO 4500 Blackwell |
 | Azure | NC, ND, NV series | NVIDIA A100, H100 |
 | Google Cloud | A3, A2, G2 series + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + in-house TPU (7th-generation Ironwood/TPU7x is GA, with 8th-generation TPU 8t/8i families coming soon) |
 | OCI | GPU Instances (A10, A100, H100) | NVIDIA GPU. Bare Metal option available |
@@ -51,7 +51,7 @@ To combine multiple GPU instances into one cluster for large-scale training/infe
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | AMI (Amazon Machine Image) | 3rd-party images available on Marketplace |
-| Azure | VM Image / Shared Image Gallery | |
+| Azure | VM Image / Azure Compute Gallery | |
 | Google Cloud | Image / Image Family | |
 | OCI | Custom Image / Platform Image | 3rd-party images available on Marketplace |
 
@@ -72,7 +72,7 @@ VMs are the **compute service with the greatest management burden**. You have to
 | --- | --- |
 | Windows workload + leveraging an existing license | Azure VM (Hybrid Benefit) |
 | You need the widest selection of instance types | AWS EC2 |
-| You want to freely combine CPU/memory in 1-vCPU increments | Google Cloud Compute Engine (Custom Machine Type) or OCI (Flexible Shape) |
+| You want to flexibly combine CPU and memory | Google Cloud Compute Engine (Custom Machine Type) or OCI (Flexible Shape) |
 | Your goal is Arm-based cost savings | AWS EC2 Graviton |
 | You want to use an Arm VM on the free tier | OCI Ampere A1 |
 | You need GPU/AI accelerators + in-house chips (Inferentia, Trainium) | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
@@ -86,7 +86,7 @@ For the same VM, price can vary greatly depending on the commitment model.
 | --- | --- | --- | --- |
 | **On-Demand (Pay-As-You-Go)** | Billed by the second/hour based on usage | 0% (baseline) | None |
 | **Reserved** | 1- or 3-year commitment | Up to 72% | Charged even if unused |
-| **Savings Plans / Savings Plan / CUD** | Commit to a spending amount per hour | Up to 72% | Flexible, but requires a usage commitment |
+| **Savings Plans / Savings Plan / CUD** | Commit to a spending amount per hour | Up to 72% (Azure up to 65%) | Flexible, but requires a usage commitment |
 | **Spot / Preemptible** | Use spare capacity at a low price | Up to 90% | Can be reclaimed at any time |
 | **Reserved Capacity** | Reserve capacity in a specific AZ/zone | — | Guarantees capacity availability |
 
@@ -125,7 +125,7 @@ You can physically control VM placement to meet high-performance/compliance requ
 
 - [ ] Have you chosen an instance family that fits the workload's characteristics (CPU/memory/GPU)?
 - [ ] Have you applied Reserved Instances or Savings Plans to stable, steady-state workloads?
-- [ ] Is OS patching and security update automation (SSM, Update Management, etc.) configured?
+- [ ] Is OS patching and security update automation (SSM, Azure Update Manager, etc.) configured?
 
 ## References
 

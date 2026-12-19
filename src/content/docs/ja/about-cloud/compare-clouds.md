@@ -55,7 +55,7 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
-サービス名は急速に変更される可能性があります。Google Cloudは自社基準でAWS/Azureサービスをマッピングした[比較文書](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)を別途管理しています。
+サービス名は急速に変更される可能性があります。Google Cloudは自社基準でAWS/Azureサービスをマッピングした[比較文書](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)を別途管理しています。
 :::
 
 ## ベンダー別の特徴
@@ -109,22 +109,21 @@ Oracleのデータベース技術力をクラウドに拡張したOCIは、Oracl
 | サービス | ベンダー | 説明 |
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | AWS/Google Cloud/オンプレミスのサーバー、Kubernetes、DBをAzure Portalで統合管理 |
-| **[GKE Enterprise（旧Anthos）](https://cloud.google.com/kubernetes-engine/enterprise/docs)** | Google Cloud | AWS/Azure/オンプレミスのKubernetesをGoogle Cloudで統合管理 |
+| **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Google Cloud内外のKubernetesクラスターをfleetとしてまとめて管理 |
 | **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Azure/AWS/Google Cloudとの連携のための統合ソリューション |
 
 ## ベンダーが提供する公式比較資料
 
 ### Microsoft Azure
 
-Azureは、AWSおよびGoogle Cloudユーザー向けの移行ガイドを最も体系的に提供しています。
+Azureは、AWSおよびGoogle Cloudユーザー向けの移行ガイドを提供しています。
 
-- [AWSエキスパート向けAzure](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/)
-  - [AWSとAzureのサービス比較](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/services)
-- [Google Cloudエキスパート向けAzure](https://learn.microsoft.com/ko-kr/azure/architecture/gcp-professional/)
+- [AWSエキスパート向けAzure](https://learn.microsoft.com/ja-jp/azure/architecture/aws-professional/)
+- [Google Cloudエキスパート向けAzure](https://learn.microsoft.com/ja-jp/azure/architecture/gcp-professional/)
 
 ### Google Cloud
 
-- [AWSおよびAzureサービスをGoogle Cloudと比較](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [AWSおよびAzureサービスをGoogle Cloudと比較](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
 
 ### Oracle Cloud
 
@@ -135,8 +134,8 @@ Azureは、AWSおよびGoogle Cloudユーザー向けの移行ガイドを最も
 
 AWSは他社と異なり直接的なサービス比較ページを提供していませんが、他ベンダーから移行するユーザー向けのガイドを提供しています。
 
-- [AWSへのクラウド移行](https://aws.amazon.com/ko/cloud-migration/)
-- [AWSサービス概要（全サービス一覧）](https://aws.amazon.com/ko/products/)
+- [AWSへのクラウド移行](https://aws.amazon.com/jp/migration-and-modernization/)
+- [AWSサービス概要（全サービス一覧）](https://aws.amazon.com/jp/products/)
 
 ## 性能比較の際の注意点
 
@@ -151,14 +150,14 @@ AWSは他社と異なり直接的なサービス比較ページを提供して�
 
 - [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — ネットワーク往復遅延時間統計](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
-- [Google Cloud — Performance Dashboard](https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
+- [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
 ### 参考用測定ツール
 
 以下のツールは参考用であり、特定時点の測定結果がベンダーの全般的な性能を代表するものではありません。
 
 - [GCPing](https://gcping.com) — Google Cloudリージョン別レイテンシ測定
-- [Azure Speed Test 2.0](https://azurespeedtest.azurewebsites.net) — Azureリージョン別レイテンシ測定
+- [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Azureリージョン別レイテンシ測定
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — マルチベンダーリージョン間レイテンシ
 - [Cloud Ping Test](https://cloudping.me) — マルチベンダー同時比較
 
@@ -179,6 +178,6 @@ AWSは他社と異なり直接的なサービス比較ページを提供して�
 ### コミュニティおよびリサーチ
 
 - [Synergy Research Group](https://www.srgresearch.com/) — クラウド市場シェアの四半期レポート
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — クラウドベンダー評価
-- [CNCF Cloud Native Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/) — クラウド採用状況統計
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — クラウドプラットフォームサービスのユーザー評価
+- [CNCF Cloud Native Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/) — クラウドネイティブ採用状況統計
 - [Public Cloud Services Comparison](https://comparecloud.in) — コミュニティベースのサービス比較

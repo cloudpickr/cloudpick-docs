@@ -55,7 +55,7 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 | **AI/LLM 플랫폼** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
-서비스명은 빠르게 변경될 수 있습니다. Google Cloud는 자사 기준으로 AWS/Azure 서비스를 매핑한 [비교 문서](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)를 별도로 관리하고 있습니다.
+서비스명은 빠르게 변경될 수 있습니다. Google Cloud는 자사 기준으로 AWS/Azure 서비스를 매핑한 [비교 문서](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)를 별도로 관리하고 있습니다.
 :::
 
 ## 벤더별 특징
@@ -109,22 +109,21 @@ Oracle의 데이터베이스 기술력을 클라우드로 확장한 OCI는 Oracl
 | 서비스 | 벤더 | 설명 |
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | AWS/Google Cloud/온프레미스의 서버, Kubernetes, DB를 Azure Portal에서 통합 관리 |
-| **[GKE Enterprise (구 Anthos)](https://cloud.google.com/kubernetes-engine/enterprise/docs)** | Google Cloud | AWS/Azure/온프레미스의 Kubernetes를 Google Cloud에서 통합 관리 |
+| **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Google Cloud 안팎의 Kubernetes 클러스터를 fleet으로 묶어 관리 |
 | **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Azure/AWS/Google Cloud와의 연동을 위한 통합 솔루션 |
 
 ## 벤더가 제공하는 공식 비교 자료
 
 ### Microsoft Azure
 
-Azure는 AWS와 Google Cloud 사용자를 위한 전환 가이드를 가장 체계적으로 제공합니다.
+Azure는 AWS와 Google Cloud 사용자를 위한 전환 가이드를 제공합니다.
 
 - [AWS 전문가를 위한 Azure](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/)
-  - [AWS와 Azure 서비스 비교](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/services)
 - [Google Cloud 전문가를 위한 Azure](https://learn.microsoft.com/ko-kr/azure/architecture/gcp-professional/)
 
 ### Google Cloud
 
-- [AWS와 Azure 서비스를 Google Cloud와 비교](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [AWS와 Azure 서비스를 Google Cloud와 비교](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
 
 ### Oracle Cloud
 
@@ -135,7 +134,7 @@ Azure는 AWS와 Google Cloud 사용자를 위한 전환 가이드를 가장 체�
 
 AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않지만, 타 벤더에서 전환하는 사용자를 위한 가이드를 제공합니다.
 
-- [AWS로의 클라우드 마이그레이션](https://aws.amazon.com/ko/cloud-migration/)
+- [AWS로의 클라우드 마이그레이션](https://aws.amazon.com/ko/migration-and-modernization/)
 - [AWS 서비스 개요 (전체 서비스 목록)](https://aws.amazon.com/ko/products/)
 
 ## 성능 비교 시 주의사항
@@ -151,14 +150,14 @@ AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않
 
 - [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — 네트워크 왕복 지연 시간 통계](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
-- [Google Cloud — Performance Dashboard](https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
+- [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
 ### 참고용 측정 도구
 
 아래 도구는 참고용이며, 특정 시점의 측정 결과가 벤더의 전반적 성능을 대표하지 않습니다.
 
 - [GCPing](https://gcping.com) — Google Cloud 리전별 지연 시간 측정
-- [Azure Speed Test 2.0](https://azurespeedtest.azurewebsites.net) — Azure 리전별 지연 시간 측정
+- [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Azure 리전별 지연 시간 측정
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — 멀티 벤더 리전 간 지연 시간
 - [Cloud Ping Test](https://cloudping.me) — 멀티 벤더 동시 비교
 
@@ -179,6 +178,6 @@ AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않
 ### 커뮤니티 및 리서치
 
 - [Synergy Research Group](https://www.srgresearch.com/) — 클라우드 시장 점유율 분기별 보고
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — 클라우드 벤더 평가
-- [CNCF Cloud Native Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/) — 클라우드 채택 현황 통계
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — 클라우드 플랫폼 서비스 사용자 평가
+- [CNCF Cloud Native Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/) — 클라우드 네이티브 채택 현황 통계
 - [Public Cloud Services Comparison](https://comparecloud.in) — 커뮤니티 기반 서비스 비교

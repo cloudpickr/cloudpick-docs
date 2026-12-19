@@ -170,15 +170,15 @@ Physical AI — connecting AI to the physical world of sensors, robots, and equi
 
 ## Multicloud Model Access (2025–2026)
 
-Between 2025 and 2026, relationships between model providers and cloud vendors have been changing. The biggest shift is the end of OpenAI-Microsoft exclusivity, and other providers are also expanding their distribution channels.
+In 2025–2026, model providers expanded their cloud distribution channels. OpenAI and Microsoft also amended their agreement to allow OpenAI to offer its products through multiple clouds.
 
 | Event | Impact |
 | --- | --- |
-| **OpenAI-Microsoft exclusivity ended (2026.04)** | OpenAI models available on non-Azure platforms |
-| **OpenAI → Bedrock (2026.04)** | GPT-5.x available on Bedrock post-exclusivity |
-| **SpaceXAI (formerly xAI) Grok multicloud expansion** | Available on Azure, Vertex AI, OCI, Bedrock (Grok 4.7, including GovCloud in 2026.10) |
+| **OpenAI–Microsoft agreement amended (2026.04)** | Microsoft’s license became non-exclusive, and Azure remains the default first-release platform |
+| **OpenAI models on Bedrock (2026.04–06)** | Limited preview began in April, followed by GA for GPT-5.5 and GPT-5.4 in June |
+| **Grok multicloud availability (2025–2026)** | Grok 4 on Azure AI Foundry (2025.09). Grok 4.7 on Google Cloud, OCI, and Bedrock, with AWS GovCloud (US) added in 2026.10 |
 | **Anthropic Claude channel expansion** | Available on Microsoft Foundry in addition to Bedrock/Vertex |
-| **Flagship generation refresh (2026.09)** | OpenAI GPT-6 family (Astra/Sol/Luna) and Anthropic Opus 5.5 rolling out across API, Bedrock, Vertex, and Foundry |
+| **GPT-6 family and Claude Opus 5.5 launch (2026.09)** | GPT-6 Astra, Sol, and Luna on the OpenAI API. Claude Opus 5.5 on the Claude API, Bedrock, Google Cloud, and Foundry |
 | **Gemini 4 and Claude Fable 5.2 release (2026.11)** | Gemini 4 (Hydrogen, Carbon, Neon) GA on the Gemini Enterprise Agent Platform; Fable 5.2 available through the API, Bedrock, Vertex, and Foundry |
 | **Amazon Ergo-1.0 GA on Bedrock (2026.12)** | AWS's own open-weight model is served on Bedrock, and the weights can also be downloaded from Hugging Face |
 
@@ -194,11 +194,11 @@ The primary cost of generative AI comes from **inference**. Below are cost-reduc
 
 | Strategy | Description | Vendor Support |
 | --- | --- | --- |
-| **Flex/Batch Inference** | Process latency-tolerant workloads at lower priority | Bedrock Flex, Azure Batch API, Vertex Batch Predictions |
-| **Model Routing** | Route simple queries to lightweight models, complex ones to frontier models | Bedrock IntelligentPromptRouter, Bedrock smart routing (gated Preview), custom |
-| **Prompt Caching** | Cache repeated system prompts/context to reduce token costs | Anthropic Prompt Caching, OpenAI Cached Tokens, Gemini Context Caching |
+| **Flex/Batch Inference** | Use a Flex tier or asynchronous batch processing to cut costs for latency-tolerant tasks | Amazon Bedrock Flex, Azure OpenAI Batch API, Gemini batch inference |
+| **Model Routing** | Route requests to smaller or more capable models based on complexity | Bedrock intelligent prompt routing, Bedrock smart routing (preview for select customers), custom routing |
+| **Prompt Caching** | Reuse prompt prefixes or context to reduce input costs on cache hits | Anthropic Prompt Caching, OpenAI Prompt Caching, Gemini Context Caching |
 | **Long Context vs RAG** | Extended context windows (1M+ tokens) may eliminate RAG need | Gemini 4 class, Claude Opus |
-| **GPU Price Competition** | Hyperscaler GPU instance pricing trending downward | AWS, Azure, GCP competitive pricing |
+| **GPU Instance Cost Comparison** | Compare instance costs for the required GPU and throughput | Consult vendor pricing pages |
 
 :::note
 Inference pricing changes frequently. Check each vendor's official pricing page for current rates. Cost tracking and budget management are detailed in [LLMOps](../../ai/llmops/).
@@ -224,14 +224,14 @@ Inference pricing changes frequently. Check each vendor's official pricing page 
 - [Kiro](https://kiro.dev/)
 
 ### Azure
-- [Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)
 - [Azure Machine Learning](https://learn.microsoft.com/azure/machine-learning/)
 
 ### Google Cloud
-- [Vertex AI](https://cloud.google.com/vertex-ai/docs)
-- [Gemini API](https://cloud.google.com/vertex-ai/generative-ai/docs)
+- [Google Cloud Gemini platform](https://docs.cloud.google.com/gemini/platform)
+- [Gemini API](https://aistudio.google.com/docs)
 
 ### OCI
 - [OCI AI Services](https://www.oracle.com/artificial-intelligence/ai-services/)
-- [OCI Data Science](https://docs.oracle.com/en-us/iaas/data-science/using/data-science.htm)
+- [OCI Data Science](https://docs.oracle.com/en-us/iaas/Content/data-science/using/home.htm)
 - [OCI Enterprise AI](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)

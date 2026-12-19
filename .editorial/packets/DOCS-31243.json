@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31243",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "범위: compute/virtual-machines.md(ko/en/ja) 전체 줄 대조 감사에서 확인된 7건을 수정했다. (1) en 범용 VM 표(21~23행)를 ko SOT에 동기화 및 낡은 '400+ instance types' 제거, (2) Google Cloud Axion에 N4A 추가, (3) AWS G7의 RTX PRO 4500 Blackwell 범위 정정.",
+    "추가 수정: (4) Azure Shared Image Gallery→Azure Compute Gallery 명칭 갱신, (5) Custom Machine Type·Flexible Shape '1 vCPU 단위'→'유연하게 조합' 정정, (6) 약정 사용 할인율 Azure 최대 65% 병기, (7) 은퇴한 Update Management→Azure Update Manager 교체.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 지시서에 따라 유지했다.",
+    "보류: Azure Cobalt 200의 '2026년 말까지 확대 계획'(2026-12-19 현재 시점 유효), AWS C9gn·X9gdz Preview, Google Cloud TPU 8t/8i 출시 예정은 공식 출처와 일치하므로 유지했다."
+  ],
+  "target_path": "src/content/docs/ko/compute/virtual-machines.md",
+  "changed_paths": [
+    "src/content/docs/ko/compute/virtual-machines.md",
+    "src/content/docs/en/compute/virtual-machines.md",
+    "src/content/docs/ja/compute/virtual-machines.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Amazon EC2 온디맨드 인스턴스는 초 단위 과금(최소 60초)을 지원한다.",
+      "source_url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "quote": "pay for compute capacity by the hour or second (minimum of 60 seconds)",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud N4A 머신 시리즈는 Arm Neoverse N3 기반 자체 설계 Axion 프로세서를 사용한다.",
+      "source_url": "https://docs.cloud.google.com/compute/docs/general-purpose-machines",
+      "quote": "N4A is powered by Google's Axion processor built on the Arm Neoverse N3 compute core.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS는 주요 클라우드 최초로 NVIDIA RTX PRO 4500 Blackwell Server Edition GPU 기반 EC2 G7 인스턴스를 정식 출시했다.",
+      "source_url": "https://aws.amazon.com/blogs/aws/announcing-amazon-ec2-g7-instances-accelerated-by-nvidia-rtx-pro-4500-blackwell-server-edition-gpus/",
+      "quote": "AWS is the first major cloud provider to support NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure의 VM 이미지 공유 갤러리 서비스 공식 명칭은 Azure Compute Gallery(구 Shared Image Gallery)다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery",
+      "quote": "Azure Compute Gallery helps you build structure and organization around your Azure resources",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Google Cloud Custom Machine Type은 vCPU와 메모리 조합을 유연하게 지정하며 x86 다수 시리즈는 2/4 배수 단위를 사용한다.",
+      "source_url": "https://docs.cloud.google.com/compute/docs/instances/creating-instance-with-custom-machine-type",
+      "quote": "create a VM instance with a custom number of vCPUs and amount of memory",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "OCI Flexible Shape은 OCPU 단위로 프로비저닝되며 x86 컴퓨트에서 1 OCPU는 2 vCPU에 해당한다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm",
+      "quote": "one OCPU is the equal of two vCPUs for x86-based compute.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "AWS Savings Plans는 온디맨드 대비 최대 72% 할인을 제공한다.",
+      "source_url": "https://aws.amazon.com/savingsplans/",
+      "quote": "Benefit from significant cost savings of up to 72% compared to On-Demand prices.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Savings Plan for Compute는 종량제 대비 최대 65% 할인을 제공한다.",
+      "source_url": "https://azure.microsoft.com/en-us/pricing/offers/savings-plans/",
+      "quote": "With Azure savings plan for compute, save up to 65%",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure의 서버 OS 업데이트 관리 통합 서비스는 Azure Update Manager다(구 Automation Update Management는 은퇴).",
+      "source_url": "https://learn.microsoft.com/en-us/azure/update-manager/overview",
+      "quote": "Azure Update Manager is a unified service to help manage and govern updates for all your machines",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    }
+  ]
+}

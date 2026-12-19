@@ -90,10 +90,10 @@ IAM設計の詳細は[IAM概要](../../about-cloud/iam-overview/) → [IAM実務
 
 | ベンダー | 権限境界 | コスト境界 | 関係 |
 | --- | --- | --- | --- |
-| **AWS** | Account | Account | **同一** — アカウントを分けるとコストも自動的に分離される |
+| **AWS** | Account | 管理アカウント（一括請求） | メンバーアカウント別に使用量とコストを確認し、請求を統合 |
 | **Azure** | Subscription | Billing Account / Profile | **分離** — 複数のSubscriptionを一つの請求にまとめることが可能 |
-| **Google Cloud** | Project | Billing Account | **分離** — Projectを別のBilling Accountに移動可能 |
-| **OCI** | Compartment | Tenancy | **分離** — Compartmentで分離し、コストはTenancyで統合 |
+| **Google Cloud** | Project | Cloud Billingアカウント | 一つの請求先アカウントに複数のプロジェクトをリンク |
+| **OCI** | Tenancy / Compartment | マッピングされたサブスクリプション | 複数のテナンシーでサブスクリプションを共有し、親テナンシーでコストを確認 |
 
 ### 組織規模別の設計例
 
@@ -101,31 +101,31 @@ IAM設計の詳細は[IAM概要](../../about-cloud/iam-overview/) → [IAM実務
 | --- | --- | --- | --- | --- |
 | **スタートアップ** | 3 Account（dev/stg/prod） | 1 Subscription + 3 Resource Group | 3 Project + 1 Billing Account | 3 Compartment |
 | **中堅企業** | チーム別Account + 共有サービスAccount | チーム別Subscription + Management Group | チーム別Folder + サービス別Project | チーム別Compartmentの入れ子 |
-| **大企業/公共機関** | 法人別Orgまたは Billing Transfer | 法人別Billing Profile + 中央MG | 法人別Billing Account + 中央Org | 法人別Tenancy |
+| **大企業/公共機関** | 法人別Organizationと必要に応じた請求移管 | 法人別Billing Profile + 中央Management Group | 法人別Billing Account + 中央Organization | 法人別Tenancy + Organization Management |
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **コスト配分** | タグベース | Resource Group + タグ | ラベル + Project | Compartment + タグ |
+| **コスト配分** | メンバーアカウント + コスト配分タグ | Resource Group + タグ | ラベル + Project | Compartment + タグ |
 | **予算アラート** | AWS Budgets | Azure Budgets | Budget Alerts | OCI Budgets |
-| **請求移管** | Billing Transfer（2025） | Subscription Transfer | Billing Accountの変更 | Cross-Tenancy |
+| **請求移管** | Billing Transfer（一括請求管理を外部アカウントに移管） | Subscription Transfer | リンクされたCloud Billingアカウントの変更 | Subscription Mapping |
 
 :::note
-パートナー（MSP/リセラー）を通じて統合請求を利用している場合、請求移管時にパートナーとの事前協議が必要です。
+パートナー（MSPやリセラー）経由で一括請求を利用している場合は、移管前に契約と手順を確認してください。
 :::
 
 ## サービスクォータ（割り当て量）
 
-アカウントごとにリソースの上限があります（リージョンごとのVPC数、インスタンス数、API呼び出し/秒など）。アカウントを分離すると、クォータも独立します。
+サービスによってクォータの適用範囲は異なります。分離の効果を判断するには、アカウント・プロジェクト・リージョンなどの適用範囲を確認してください。
 
 | ベンダー | クォータ確認 | 増加リクエスト |
 | --- | --- | --- |
 | AWS | [Service Quotas](https://docs.aws.amazon.com/servicequotas/) | コンソールまたはSupportチケット |
 | Azure | サブスクリプション → 使用状況+クォータ | Portalでリクエスト |
-| Google Cloud | IAM → クォータ | コンソールでリクエスト |
-| OCI | ガバナンス → サービス制限 | Supportリクエスト |
+| Google Cloud | IAMと管理 → クォータとシステム上限 | コンソールから調整可能なクォータの変更を申請 |
+| OCI | テナンシー管理 → Limits, Quotas and Usage | コンソールのヘルプ → Request a limit increase |
 
 :::caution
-本番稼働前にクォータを確認してください。開発環境では問題なくても、本番スケールで上限に達するケースがよくあります。GPU、大型インスタンスは承認に時間がかかるため、余裕を持ってリクエストしてください。
+本番稼働前に必要なクォータを確認し、引き上げ申請の時間をリリース計画に含めてください。
 :::
 
 ## クロスアカウントリソース共有
@@ -134,10 +134,10 @@ IAM設計の詳細は[IAM概要](../../about-cloud/iam-overview/) → [IAM実務
 
 | ベンダー | サービス | 共有対象の例 |
 | --- | --- | --- |
-| AWS | [RAM (Resource Access Manager)](https://docs.aws.amazon.com/ram/) | サブネット、Transit Gateway、AMI |
-| Azure | VNet Peering + RBAC | VNet、DNS Zone、Image Gallery |
+| AWS | [RAM (Resource Access Manager)](https://docs.aws.amazon.com/ram/) | サブネット、Transit Gateway |
+| Azure | VNet Peering / Azure RBAC | VNet間の接続 / DNSゾーンとAzure Compute Galleryへのアクセス権 |
 | Google Cloud | [Shared VPC](https://cloud.google.com/vpc/docs/shared-vpc) | ホストプロジェクトのサブネット → サービスプロジェクト |
-| OCI | Cross-Tenancy Policy + DRG | VCN、Object Storageバケット |
+| OCI | クロステナンシーIAMポリシー / DRGピアリング | Object Storageバケットへのアクセス / VCN間の接続 |
 
 ## よくある間違い
 
@@ -175,4 +175,4 @@ IAM設計の詳細は[IAM概要](../../about-cloud/iam-overview/) → [IAM実務
 
 - [OCI Compartments](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcompartments.htm)
 - [OCI IAM](https://docs.oracle.com/en-us/iaas/Content/Identity/home.htm)
-- [組織管理と請求](https://docs.oracle.com/en-us/iaas/Content/GSG/Concepts/settinguptenancy.htm)
+- [OCI Organization Managementの概要](https://docs.oracle.com/en-us/iaas/Content/General/organization/organization_management_overview.htm)

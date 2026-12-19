@@ -27,7 +27,7 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 | 대상 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **블록 디스크** | EBS 스냅샷 | Managed Disk 스냅샷 | Persistent Disk 스냅샷 | Block Volume 백업 |
-| **VM 복구** | AMI | VM Restore Point | Machine Image | 부트 볼륨 백업, 데이터 볼륨은 별도 보호 |
+| **VM 복구** | AMI | VM Restore Point. [Instant Access](https://learn.microsoft.com/azure/virtual-machines/virtual-machines-create-restore-points#instant-access)(GA)로 애플리케이션 일관성 복원 지점에서 Premium SSD v2·Ultra Disk 데이터 디스크의 복원을 백그라운드 복사 완료 전에 시작 가능 | Machine Image | 부트 볼륨 백업, 데이터 볼륨은 별도 보호 |
 | **관리형 DB** | RDS 자동 백업 + 스냅샷 | Azure SQL Database 자동 백업 | Cloud SQL 자동 백업 | Base Database Service 자동 백업 |
 | **객체 스토리지** | S3 버전 관리 + Replication | Blob 버전 관리 + Replication | Object Versioning | 원본 버전 관리, 복제는 이전 버전 미포함 |
 

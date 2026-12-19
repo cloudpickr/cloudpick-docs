@@ -7,39 +7,39 @@ description: "Compares integrated backup services, RPO/RTO trade-offs, the 3-2-1
 
 ## Overview
 
-On-premises, you install backup software and back up data to a tape library or separate storage. Each backup target (VM, DB, file) requires a different tool, and retention policy management is manual.
+On-premises teams can use backup software with tape libraries or separate storage to run backups and enforce retention policies.
 
-In the cloud, an **integrated backup service** lets you manage backups for multiple services (VMs, block storage, files, databases, etc.) under a single policy. You configure schedules, retention periods, and cross-region replication centrally, and perform recovery from the console.
+An **integrated backup service** centrally manages backup schedules and retention for supported VMs, block storage, file systems, and databases. Restore locations and cross-region backup copy support vary by workload.
 
 ## Product Comparison
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | AWS Backup | Integrates EBS, EFS, RDS, DynamoDB, S3, and more. Supports cross-region/cross-account backup. On-premises and self-managed workloads (Cohesity-based, usage-based pricing) |
-| Azure | Azure Backup | Integrates VMs, Disks, Files, SQL, Blob, and more. Managed via Recovery Services Vault |
-| Google Cloud | Backup and DR Service | Integrates Compute Engine, GKE, Cloud SQL, and more |
-| OCI | OCI Backup | Backs up Block Volume, Boot Volume, and DB systems. Policy-based automatic backup |
+| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3, and more. Cross-region and cross-account copies vary by resource. Hybrid backup uses Cohesity technology |
+| Azure | Azure Backup | Recovery Services vault (VMs, Files, SQL Server on VMs), Backup vault (Disks, Blob, AKS, and others) |
+| Google Cloud | Backup and DR Service | Compute Engine, Cloud SQL, AlloyDB, Filestore, and more. GKE uses the separate Backup for GKE service |
+| OCI | Block Volume backups / Autonomous Recovery Service | Policy-based volume backups through Block Volume. Oracle databases use Recovery Service |
 
 ### Individual Service Backups
 
-Beyond integrated services, each storage/DB service also has built-in backup capabilities.
+Beyond integrated services, individual services offer options such as snapshots, images, and automated backups. Object versioning and replication can support a backup design.
 
 | Target | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Block disk** | EBS snapshot | Managed Disk snapshot | Persistent Disk snapshot | Block Volume backup |
-| **Entire VM** | AMI | VM Image / Restore Point | Machine Image | Custom Image |
-| **Managed DB** | RDS automated backup + snapshot | Azure SQL automated backup | Cloud SQL automated backup | DB System automated backup |
-| **Object storage** | S3 versioning + Replication | Blob versioning + Replication | Object Versioning | Object Storage versioning + Replication |
+| **VM recovery** | AMI | VM Restore Point | Machine Image | Boot volume backup, with data volumes protected separately |
+| **Managed DB** | RDS automated backup + snapshot | Azure SQL Database automated backup | Cloud SQL automated backup | Base Database Service automated backup |
+| **Object storage** | S3 versioning + Replication | Blob versioning + Replication | Object Versioning | Source versioning, replication excludes older versions |
 
 ## Key Differences
 
-**AWS Backup** — Supports the widest range of AWS services and allows cross-account backup to isolate backups in a dedicated security account. Backup Vault Lock also provides WORM (Write Once Read Many) functionality to prevent backup deletion. Using Cohesity data protection technology, it can also centrally protect on-premises resources and self-managed workloads, with usage-based pricing.
+**AWS Backup** — Copy recovery points for supported resources to a separate account. After the grace period, compliance-mode Vault Lock prevents deletion during retention. A Cohesity-based appliance protects supported on-premises and self-managed resources. Vault Lock applies to recovery points copied to a cloud vault.
 
-**Azure Backup** — A single Recovery Services Vault manages VMs, disks, files, and SQL in an integrated way. Combined with Azure Site Recovery, you can operate backup and DR under one system. Azure VMs can also be backed up to a Recovery Services vault in another subscription within the same tenant and region (GA). Confidential VMs are excluded from cross-subscription backup. [Support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) Existing backup data cannot be moved between vaults. [Azure Backup support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix)
+**Azure Backup** — Use a Recovery Services vault or Backup vault depending on the workload. Azure Site Recovery separately handles replication and failover. Azure VMs can also be backed up to a Recovery Services vault in another subscription within the same tenant and region (GA). Confidential VMs are excluded from cross-subscription backup. [Support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) Existing backup data cannot be moved between vaults. [Azure Backup support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 
-**Google Cloud Backup and DR** — Define backup plans in the management console and restore to the original or a different location during recovery.
+**Google Cloud Backup and DR** — Backup plans manage supported workloads. A backup plan in a central administration project can protect resources across service projects.
 
-**OCI Backup** — Supports policy-based automatic backup for Block Volume, Boot Volume, and DB systems, and DR can be configured through cross-region replication.
+**OCI** — Block Volume offers policy-based block and boot volume backups and cross-region backup copies. Base Database Service can use Autonomous Recovery Service for managed automated backups.
 
 ## Backup Frequency and Cost
 

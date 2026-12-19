@@ -11,7 +11,7 @@ For multicloud unified observability, see [Unified Observability Architecture](.
 
 ## Overview
 
-On-premises, tools like Nagios and Zabbix are installed to monitor server health. In the cloud, vendors provide managed monitoring services, letting you collect metrics, logs, and traces and configure alerts without installing agents or operating servers.
+Tools such as Nagios and Zabbix can monitor on-premises servers. Managed cloud services handle storage, queries, and alerting for collected metrics, logs, and traces. Some collection methods require an agent or application instrumentation.
 
 ### Why Monitoring Matters
 
@@ -23,7 +23,7 @@ On-premises, tools like Nagios and Zabbix are installed to monitor server health
 ### The Three Pillars of Observability
 
 - **Metrics** — Numeric data such as CPU, memory, and request counts. Used for dashboards and alerting.
-- **Logs** — Text records output by applications/systems. Used for root cause analysis.
+- **Logs** — Records of events from an application or system. Used to investigate issues.
 - **Traces** — Track the path a request takes through a distributed system. Used to identify bottlenecks.
 
 The key is connecting these three through **correlation**. You need to be able to trace "the error rate went up" (metric) → "in which request?" (trace) → "what exactly was the error?" (log) as a single flow.
@@ -34,10 +34,10 @@ Infrastructure metrics (CPU, memory) alone don't tell you "why it's slow." **APM
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | X-Ray + CloudWatch Application Signals | Service map + SLO monitoring |
-| Azure | Application Insights | Automatic instrumentation. Automatic detection of performance anomalies |
+| AWS | CloudWatch Application Signals / X-Ray | Service maps, SLO monitoring, and distributed tracing |
+| Azure | Azure Monitor Application Insights | Autoinstrumentation in supported environments, performance anomaly detection |
 | Google Cloud | Cloud Trace + Cloud Profiler | Tracing + code-level profiling |
-| OCI | OCI Application Performance Monitoring | Distributed tracing + synthetic monitoring |
+| OCI | OCI Application Performance Monitoring | Distributed tracing and Availability Monitoring (synthetic monitoring) |
 
 ### Why Multiple Stakeholders Should Look Together
 
@@ -71,7 +71,7 @@ Principles for sustainable alert operations:
 
 ## SLO Monitoring
 
-SLO monitoring is a core activity for quantitatively tracking service reliability. Each vendor has dedicated tools for defining SLOs, tracking error budgets, and providing burndown charts.
+SLO monitoring tracks service reliability quantitatively. Check how your tools measure SLIs, calculate error budgets, and alert on error-budget burn rates.
 
 :::note
 For SLI/SLO/SLA concepts, error budget operations, and a comparison of vendor SLO tools, see [SLI/SLO and Error Budgets](../../devops/slo/).
@@ -83,10 +83,10 @@ For SLI/SLO/SLA concepts, error budget operations, and a comparison of vendor SL
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | CloudWatch Metrics + Alarms | Automatically collects AWS service metrics. Supports custom metrics |
+| AWS | CloudWatch Metrics + Alarms | Metrics from supported AWS services and custom metrics |
 | Azure | Azure Monitor Metrics + Alerts | Integrated with Azure services. Routes alerts via Action Groups |
-| Google Cloud | Cloud Monitoring | Automatic collection + custom metrics. PromQL-compatible |
-| OCI | OCI Monitoring | Automatically collects OCI service metrics. Alarms + notifications |
+| Google Cloud | Cloud Monitoring | Google Cloud service and custom metrics. Supports PromQL queries |
+| OCI | OCI Monitoring | Metrics and alarms for supported OCI services. Delivers alerts through Notifications |
 
 ### Logs
 
@@ -94,16 +94,16 @@ For SLI/SLO/SLA concepts, error budget operations, and a comparison of vendor SL
 | --- | --- | --- |
 | AWS | CloudWatch Logs | Log group/stream structure. Query with Logs Insights |
 | Azure | Azure Monitor Logs (Log Analytics) | Analyze with KQL (Kusto Query Language) |
-| Google Cloud | Cloud Logging | Automatic collection. SQL queries via Log Analytics |
-| OCI | OCI Logging | Automatically collects service logs. Analyzed with Logging Analytics |
+| Google Cloud | Cloud Logging | Collects supported logs. Use SQL to query them in Observability Analytics |
+| OCI | OCI Logging | Enable service logs on resources. Analyze them with OCI Log Analytics |
 
 ### Distributed Tracing
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | X-Ray | Traces requests across AWS services. OpenTelemetry-compatible |
-| Azure | Application Insights | Automatic instrumentation. Detects performance anomalies |
-| Google Cloud | Cloud Trace | Automatic collection. OpenTelemetry-compatible |
+| AWS | AWS X-Ray | Distributed tracing backend. Instrument and export with OpenTelemetry |
+| Azure | Azure Monitor Application Insights | Traces distributed requests and dependencies. Supports OpenTelemetry instrumentation |
+| Google Cloud | Cloud Trace | Distributed tracing. Accepts instrumented OpenTelemetry traces |
 | OCI | OCI APM Tracing | Distributed tracing. OpenTelemetry-compatible |
 
 ### Unified Dashboards

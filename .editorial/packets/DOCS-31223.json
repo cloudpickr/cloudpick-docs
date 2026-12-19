@@ -15,7 +15,13 @@
     "src/content/docs/en/ai/1p-vs-3p.md",
     "src/content/docs/en/ai/multicloud-ai.md",
     "src/content/docs/en/database/messaging.md",
-    "src/content/docs/ja/ai/gpu-infra/distributed-training.md"
+    "src/content/docs/en/korea/index.md",
+    "src/content/docs/en/singapore/index.md",
+    "src/content/docs/ja/ai/gpu-infra/distributed-training.md",
+    "src/content/docs/ja/ai/multicloud-ai.md",
+    "src/content/docs/ja/korea/index.md",
+    "src/content/docs/ja/singapore/index.md",
+    "src/content/docs/ko/ai/multicloud-ai.md"
   ],
   "generated_by_llm": true,
   "writer": {

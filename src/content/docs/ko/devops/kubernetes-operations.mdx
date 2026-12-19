@@ -73,14 +73,14 @@ graph LR
 
 ## VPC 네트워킹
 
-Kubernetes 클러스터는 VPC 서브넷 위에서 동작하며, Pod 네트워킹 방식에 따라 IP 소비량과 성능이 달라집니다.
+관리형 Kubernetes에서 Pod에 IP를 배정하는 방식에 따라 VPC·VNet·VCN 서브넷의 주소 소비량이 달라집니다.
 
 ### Pod CIDR과 서브넷 관계
 
 | 방식 | 설명 | 벤더 |
 | --- | --- | --- |
-| **VPC 네이티브 (Pod에 VPC IP 할당)** | Pod가 VPC IP를 직접 사용. VPC 내 다른 리소스와 직접 통신 가능 | AWS VPC CNI, Azure CNI, Google Cloud Alias IP |
-| **오버레이 네트워크** | Pod에 별도 CIDR 할당. VPC IP를 소비하지 않지만 캡슐화 오버헤드 | Azure kubenet, Calico VXLAN, Flannel |
+| **VPC 네이티브 (Pod에 VPC IP 할당)** | Pod에 가상 네트워크의 주소 공간에서 IP를 할당 | Amazon VPC CNI, Azure CNI Pod Subnet, GKE Alias IP |
+| **오버레이 네트워크** | Pod에 별도 주소 공간을 할당해 VPC 서브넷의 IP를 절약 | Azure CNI Overlay, Calico VXLAN, Flannel VXLAN |
 
 ### 서브넷 IP 소진 문제
 
@@ -88,28 +88,28 @@ VPC 네이티브 방식에서는 노드 + Pod가 모두 VPC IP를 소비하여 �
 
 | 벤더 | 대응 방법 |
 | --- | --- |
-| AWS | Prefix Delegation (노드당 /28 블록 할당), Secondary CIDR 추가 |
-| Azure | Azure CNI Overlay (Pod에 오버레이 IP 사용), Azure CNI + Dynamic IP Allocation |
-| Google Cloud | Alias IP ranges, /14 기본 Pod CIDR (충분히 넓음) |
+| AWS | VPC CNI Prefix Delegation (ENI에 IPv4 /28 프리픽스 할당), 보조 CIDR 추가 |
+| Azure | Azure CNI Overlay 또는 Azure CNI Pod Subnet의 동적 IP 할당 |
+| Google Cloud | VPC 네이티브 클러스터의 Pod용 보조 IP 범위를 최대 노드 수와 노드당 최대 Pod 수에 맞게 설계 |
 
 ### 서비스 노출 패턴
 
 | 단계 | 방식 | VPC 리소스 |
 | --- | --- | --- |
 | ClusterIP | 클러스터 내부에서만 접근 | 없음 |
-| NodePort | 노드 IP + 포트로 외부 노출 | Security Group 규칙 추가 |
-| LoadBalancer | 클라우드 LB 자동 생성 | LB + Target Group + Security Group |
-| Ingress/Gateway | L7 라우팅 (경로/호스트 기반) | ALB/App Gateway/Cloud LB 자동 생성 |
+| NodePort | 노드 IP와 포트에 수신 경로 제공 | 외부 접근에는 경로와 방화벽 규칙 필요 |
+| LoadBalancer | 지원되는 환경에서 외부 로드 밸런서로 Service 노출 | 로드 밸런서와 백엔드·방화벽 구성은 구현에 따라 다름 |
+| Ingress/Gateway | 호스트·경로 등으로 HTTP 트래픽 라우팅 | 컨트롤러가 설정에 따라 클라우드 로드 밸런서를 구성 |
 
 ### 네트워크 정책
 
-Pod 간 트래픽을 제어하는 Kubernetes 네이티브 기능입니다. VPC Security Group과는 역할이 다릅니다.
+NetworkPolicy는 네트워크 플러그인이 지원할 때 선택된 Pod의 트래픽을 제어합니다. 방화벽 규칙은 벤더의 가상 네트워크 계층에서 적용됩니다.
 
 | 구분 | Network Policy (Pod 레벨) | Security Group (VPC 레벨) |
 | --- | --- | --- |
-| 적용 대상 | Pod ↔ Pod | 인스턴스/ENI ↔ 외부 |
+| 적용 대상 | 선택된 Pod의 인바운드·아웃바운드 | 연결된 인터페이스·리소스의 트래픽 |
 | 구현 | Calico, Cilium, 벤더 네이티브 | 벤더 VPC 기능 |
-| 기본 동작 | 모두 허용 (정책 없으면) | 모두 거부 (인바운드) |
+| 기본 동작 | 해당 방향으로 격리하는 정책이 없으면 허용 | 벤더와 초기 규칙에 따라 다름 |
 
 :::note
 VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit Gateway)는 [VPC와 서브넷](../../networking/vpc-subnet/)을, 관리형 Kubernetes 선택과 노드 전략은 [컨테이너 서비스](../../compute/containers/)를 참고하세요.
@@ -119,7 +119,7 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 
 - [AWS EKS — VPC and Subnet Best Practices](https://docs.aws.amazon.com/eks/latest/best-practices/subnets.html)
 - [Azure AKS — IP Address Planning](https://learn.microsoft.com/azure/aks/concepts-network-ip-address-planning)
-- [Google Cloud GKE — VPC-native Cluster Networking](https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
+- [Google Cloud GKE — VPC-native Cluster Networking](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
 - [OCI OKE — Network Configuration](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengnetworkconfig.htm)
 
 ## 벤더별 차이점

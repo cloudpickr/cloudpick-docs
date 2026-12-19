@@ -21,11 +21,11 @@ Each vendor provides a console for managing cloud resources from a web browser.
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Name** | AWS Management Console | Azure Portal | Google Cloud Console | OCI Console |
+| **Name** | AWS Management Console | Azure Portal | Google Cloud Console | Oracle Cloud Console |
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
-| **Console local-language support** | Major languages supported | Major languages supported | Varies by language | Varies by language |
-| **Mobile app** | AWS Console Mobile App | Azure Mobile App | Google Cloud App | OCI Mobile App |
-| **Characteristics** | Separate console per service, region selection required | Unified dashboard, resource-group centric | Project-centric, strong search | Compartment-centric, clean UI |
+| **Console local-language support** | Major languages supported | Major languages supported | Check language settings in the console | Major languages supported |
+| **Mobile app** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
+| **Characteristics** | Separate console per service, region selection required | Unified dashboard, resource-group centric | Project-centric, strong search | Compartment-centric |
 
 ### Caveats When Using the Console
 
@@ -43,9 +43,9 @@ Each vendor provides a CLI tool for managing cloud resources from a terminal.
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **CLI name** | AWS CLI (`aws`) | Azure CLI (`az`) | Google Cloud CLI (`gcloud`) | OCI CLI (`oci`) |
-| **Additional CLI** | — | Azure PowerShell | — | — |
+| **Additional CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
 | **Install** | [Install guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | [Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli) | [Install guide](https://cloud.google.com/sdk/docs/install) | [Install guide](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
-| **Authentication** | `aws login` (browser auth, CLI v2.32+) | `az login` (browser auth) | `gcloud auth login` (browser auth) | `oci session authenticate` (browser auth) |
+| **Authentication** | `aws login` (browser auth, CLI v2.32+) | `az login` (interactive sign-in) | `gcloud auth login` (browser auth) | `oci session authenticate` (browser auth) |
 | **Output formats** | JSON, YAML, Table, Text | JSON, YAML, Table, TSV | JSON, YAML, Table, CSV | JSON, Table |
 
 ### Basic Usage Examples
@@ -64,7 +64,7 @@ gcloud compute instances list --project my-project
 oci compute instance list --compartment-id <compartment-ocid>
 ```
 
-Azure also provides **Azure PowerShell** in addition to the CLI. Organizations that primarily use PowerShell on Windows may find Azure PowerShell more familiar.
+AWS also provides **AWS Tools for PowerShell** in addition to the CLI. Azure also provides **Azure PowerShell** in addition to the CLI. Organizations that primarily use PowerShell on Windows may find the corresponding PowerShell tools more familiar.
 
 ## SDK (Software Development Kit)
 
@@ -88,10 +88,10 @@ Every vendor provides a **Cloud Shell** that lets you use the CLI directly from 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Name** | AWS CloudShell | Azure Cloud Shell | Google Cloud Shell | OCI Cloud Shell |
-| **Preinstalled tools** | AWS CLI, Python, Node.js, Git, etc. | Azure CLI, PowerShell, Terraform, etc. | gcloud, kubectl, Terraform, Python, etc. | OCI CLI, Python, Terraform, etc. |
-| **Storage** | 1GB per region | 5GB (Azure Files) | 5GB (home directory) | 5GB (home directory) |
-| **Cost** | Free | Free (storage cost separate) | Free | Free |
-| **Editor** | Built-in editor | Monaco editor (VS Code based) | Theia editor (VS Code based) | Built-in editor |
+| **Preinstalled tools** | AWS CLI, Python, Node.js, Git, etc. | Azure CLI, PowerShell, Terraform, etc. | gcloud, Python, Git, etc. | OCI CLI, Python, Terraform, etc. |
+| **Storage** | 1GB per region | 5GB (Azure Files) | 5GB (home directory) | 5GB in the home region |
+| **Cost** | Free | Free (storage cost separate) | Free | Free within monthly tenancy limits |
+| **Editor** | Built-in editor | Monaco editor | Code OSS-based editor | Code Editor |
 
 ## Relationship to Infrastructure as Code (IaC)
 
@@ -118,7 +118,7 @@ For details on comparing IaC tools, Terraform state management, module design, a
 
 ## Checklist
 
-- [ ] Is CLI authentication set up with browser-based temporary credentials instead of long-lived credentials (access keys)?
+- [ ] Is CLI authentication set up with interactive temporary credentials instead of long-lived credentials (access keys)?
 - [ ] Have you established the principle that production changes go through an IaC pipeline rather than the console?
 - [ ] Have you installed the CLI for the vendor you'll use and run basic commands (resource listing)?
 

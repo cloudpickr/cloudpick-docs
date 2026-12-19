@@ -10,15 +10,15 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **運営会社** | Amazon | Microsoft | Google | Oracle |
-| **リリース** | 2006年 | 2010年 | 2008年 | 2016年（Gen2） |
-| **市場シェア** | 28% | 20% | 15% | 非公開 |
+| **リリース** | 2006年 | 2010年 | 2008年 | 2016年 |
+| **市場シェア** | 26% | 19% | 16% | 非公開 |
 | **サービスポートフォリオ** | 非常に広い | 非常に広い | 広い | コア領域に集中 |
-| **リージョン数** | [39](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [70+](https://azure.microsoft.com/explore/global-infrastructure/geographies) | [43](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
+| **リージョン数** | [40](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [80+](https://azure.microsoft.com/explore/global-infrastructure) | [43](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
 | **強み** | 広いサービスポートフォリオ | エンタープライズ統合（M365、AD） | AI/MLとデータ分析 | データベースと価格競争力 |
 | **コンソール** | [Console](https://console.aws.amazon.com) | [Portal](https://portal.azure.com) | [Console](https://console.cloud.google.com) | [Console](https://cloud.oracle.com) |
 
 :::note
-市場シェアの出典: [Synergy Research Group — Q2 2026](https://www.srgresearch.com/articles/q2-cloud-market-passes-143-billion-highest-growth-rate-in-eight-years)（AWS 28%、Azure 20%、Google Cloud 15%）。リージョン数、サービス数などは急速に変化するため、各ベンダーの公式ページで最新状況を確認してください。国別のローカルリージョンは[韓国](../../korea/)、[米国](../../us/)、[EU](../../eu/)、[日本](../../japan/)、[シンガポール](../../singapore/)ガイドを参照してください。
+市場シェアの出典: [Synergy Research Group — Q3 2026](https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion)（AWS 26%、Azure 19%、Google Cloud 16%）。リージョン数、サービス数などは急速に変化するため、各ベンダーの公式ページで最新状況を確認してください。国別のローカルリージョンは[韓国](../../korea/)、[米国](../../us/)、[EU](../../eu/)、[日本](../../japan/)、[シンガポール](../../singapore/)ガイドを参照してください。
 :::
 
 ## 主要サービスマッピング
@@ -29,28 +29,28 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | --- | --- | --- | --- | --- |
 | **仮想マシン** | EC2 | Virtual Machines | Compute Engine | Compute |
 | **マネージドK8s** | EKS | AKS | GKE | OKE |
-| **サーバーレス関数** | Lambda | Functions | Cloud Functions | OCI Functions |
+| **サーバーレス関数** | Lambda | Functions | Cloud Run functions | OCI Functions |
 | **サーバーレスコンテナ** | Fargate | Container Apps | Cloud Run | Container Instances |
 | **オブジェクトストレージ** | S3 | Blob Storage | Cloud Storage | Object Storage |
-| **ブロックストレージ** | EBS | Managed Disks | Persistent Disk | Block Volume |
-| **マネージドRDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous DB |
-| **NoSQL（ドキュメント）** | DynamoDB | Cosmos DB | Firestore / Bigtable | NoSQL Database |
-| **データウェアハウス** | Redshift | Synapse Analytics | BigQuery | Autonomous DW |
+| **ブロックストレージ** | EBS | Managed Disks | Persistent Disk / Hyperdisk | Block Volume |
+| **マネージドRDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous AI Database |
+| **NoSQL（ドキュメント）** | DynamoDB | Cosmos DB | Firestore | NoSQL Database |
+| **データウェアハウス** | Redshift | Fabric Data Warehouse / Synapse | BigQuery | Autonomous AI Lakehouse |
 | **VPC** | VPC | VNet | VPC（グローバル） | VCN |
 | **ロードバランサー（L7）** | ALB | Application Gateway | Cloud Load Balancing | Load Balancer |
 | **DNS** | Route 53 | Azure DNS | Cloud DNS | OCI DNS |
-| **CDN** | CloudFront | Front Door / CDN | Cloud CDN | — |
+| **CDN** | CloudFront | Front Door | Cloud CDN | — |
 | **IAM** | IAM + Identity Center | Entra ID | Cloud IAM | IAM with Identity Domains |
 | **シークレット管理** | Secrets Manager | Key Vault | Secret Manager | Vault |
 | **脅威検知** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager / Deployment Manager | Resource Manager |
+| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager | Resource Manager |
 | **CI/CD** | CodePipeline / CodeBuild | Azure DevOps | Cloud Build | DevOps Service |
-| **データ移行（大容量）** | Snowball / DataSync | Data Box / Data Factory | Transfer Appliance / Storage Transfer | OCI Data Transfer |
+| **データ移行（大容量）** | DataSync / Data Transfer Terminal | Data Box / Data Factory | Transfer Appliance / Storage Transfer | Roving Edge Data Transfer Gateway |
 | **DBマイグレーション** | Database Migration Service (DMS) | Azure Database Migration Service | Database Migration Service | OCI Database Migration |
 | **メッセージキュー** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **イベントストリーミング** | MSK（Kafka） | Event Hubs | Pub/Sub | Streaming（Kafka互換） |
-| **検索** | OpenSearch Service | Azure AI Search | Vertex AI Search | OCI Search with OpenSearch |
-| **データパイプライン（ETL）** | Glue / MWAA | Data Factory / Synapse Pipelines | Dataflow / Cloud Composer | OCI Data Integration |
+| **検索** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
+| **データパイプライン（ETL）** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
 | **モニタリング** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
 | **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
 

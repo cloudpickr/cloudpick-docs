@@ -10,15 +10,15 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **운영사** | Amazon | Microsoft | Google | Oracle |
-| **출시** | 2006년 | 2010년 | 2008년 | 2016년 (Gen2) |
-| **시장 점유율** | 28% | 20% | 15% | 비공개 |
+| **출시** | 2006년 | 2010년 | 2008년 | 2016년 |
+| **시장 점유율** | 26% | 19% | 16% | 비공개 |
 | **서비스 포트폴리오** | 매우 넓음 | 매우 넓음 | 넓음 | 핵심 집중 |
-| **리전 수** | [39개](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [70+](https://azure.microsoft.com/explore/global-infrastructure/geographies) | [43개](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
+| **리전 수** | [40개](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [80+](https://azure.microsoft.com/explore/global-infrastructure) | [43개](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
 | **강점** | 넓은 서비스 포트폴리오 | 엔터프라이즈 통합 (M365, AD) | AI/ML과 데이터 분석 | 데이터베이스와 가격 경쟁력 |
 | **콘솔** | [Console](https://console.aws.amazon.com) | [Portal](https://portal.azure.com) | [Console](https://console.cloud.google.com) | [Console](https://cloud.oracle.com) |
 
 :::note
-시장 점유율 출처: [Synergy Research Group — Q2 2026](https://www.srgresearch.com/articles/q2-cloud-market-passes-143-billion-highest-growth-rate-in-eight-years) (AWS 28%, Azure 20%, Google Cloud 15%). 리전 수, 서비스 수 등은 빠르게 변하므로 각 벤더 공식 페이지에서 최신 현황을 확인하세요. 국가별 로컬 리전은 [한국](../../korea/), [미국](../../us/), [EU](../../eu/), [일본](../../japan/), [싱가포르](../../singapore/) 가이드를 참고하세요.
+시장 점유율 출처: [Synergy Research Group — Q3 2026](https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion) (AWS 26%, Azure 19%, Google Cloud 16%). 리전 수, 서비스 수 등은 빠르게 변하므로 각 벤더 공식 페이지에서 최신 현황을 확인하세요. 국가별 로컬 리전은 [한국](../../korea/), [미국](../../us/), [EU](../../eu/), [일본](../../japan/), [싱가포르](../../singapore/) 가이드를 참고하세요.
 :::
 
 ## 주요 서비스 매핑
@@ -29,28 +29,28 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 | --- | --- | --- | --- | --- |
 | **가상머신** | EC2 | Virtual Machines | Compute Engine | Compute |
 | **관리형 K8s** | EKS | AKS | GKE | OKE |
-| **서버리스 함수** | Lambda | Functions | Cloud Functions | OCI Functions |
+| **서버리스 함수** | Lambda | Functions | Cloud Run functions | OCI Functions |
 | **서버리스 컨테이너** | Fargate | Container Apps | Cloud Run | Container Instances |
 | **객체 스토리지** | S3 | Blob Storage | Cloud Storage | Object Storage |
-| **블록 스토리지** | EBS | Managed Disks | Persistent Disk | Block Volume |
-| **관리형 RDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous DB |
-| **NoSQL (문서)** | DynamoDB | Cosmos DB | Firestore / Bigtable | NoSQL Database |
-| **데이터 웨어하우스** | Redshift | Synapse Analytics | BigQuery | Autonomous DW |
+| **블록 스토리지** | EBS | Managed Disks | Persistent Disk / Hyperdisk | Block Volume |
+| **관리형 RDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous AI Database |
+| **NoSQL (문서)** | DynamoDB | Cosmos DB | Firestore | NoSQL Database |
+| **데이터 웨어하우스** | Redshift | Fabric Data Warehouse / Synapse | BigQuery | Autonomous AI Lakehouse |
 | **VPC** | VPC | VNet | VPC (글로벌) | VCN |
 | **로드밸런서 (L7)** | ALB | Application Gateway | Cloud Load Balancing | Load Balancer |
 | **DNS** | Route 53 | Azure DNS | Cloud DNS | OCI DNS |
-| **CDN** | CloudFront | Front Door / CDN | Cloud CDN | — |
+| **CDN** | CloudFront | Front Door | Cloud CDN | — |
 | **IAM** | IAM + Identity Center | Entra ID | Cloud IAM | IAM with Identity Domains |
 | **시크릿 관리** | Secrets Manager | Key Vault | Secret Manager | Vault |
 | **위협 탐지** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager / Deployment Manager | Resource Manager |
+| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager | Resource Manager |
 | **CI/CD** | CodePipeline / CodeBuild | Azure DevOps | Cloud Build | DevOps Service |
-| **데이터 이전 (대용량)** | Snowball / DataSync | Data Box / Data Factory | Transfer Appliance / Storage Transfer | OCI Data Transfer |
+| **데이터 이전 (대용량)** | DataSync / Data Transfer Terminal | Data Box / Data Factory | Transfer Appliance / Storage Transfer | Roving Edge Data Transfer Gateway |
 | **DB 마이그레이션** | Database Migration Service (DMS) | Azure Database Migration Service | Database Migration Service | OCI Database Migration |
 | **메시지 큐** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **이벤트 스트리밍** | MSK (Kafka) | Event Hubs | Pub/Sub | Streaming (Kafka 호환) |
-| **검색** | OpenSearch Service | Azure AI Search | Vertex AI Search | OCI Search with OpenSearch |
-| **데이터 파이프라인 (ETL)** | Glue / MWAA | Data Factory / Synapse Pipelines | Dataflow / Cloud Composer | OCI Data Integration |
+| **검색** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
+| **데이터 파이프라인 (ETL)** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
 | **모니터링** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
 | **AI/LLM 플랫폼** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
 

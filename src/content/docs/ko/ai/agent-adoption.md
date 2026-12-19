@@ -52,7 +52,7 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 | 기존 생태계 | Desktop Agent | Coding Agent | 자율 운영 에이전트 |
 | --- | --- | --- | --- |
 | **Microsoft 365 중심** | Microsoft 365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS 중심** | AWS Quick | Kiro, Claude Code, Codex | AWS Ops Agent, AWS Security Agent, AWS Ops Agent for FinOps |
+| **AWS 중심** | AWS Quick | Kiro, Claude Code, Codex | AWS Ops Agent, AWS Security Agent, AWS Ops Agent for FinOps (Preview) |
 | **멀티클라우드/중립** | Claude Desktop 또는 ChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | 벤더 조합 |
 | **Google Workspace 중심** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 
@@ -70,7 +70,7 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 | **데이터 보호** | 커넥터 허용 목록, 모델 학습 비활성화, 민감 데이터 분류 후 접근 제어, DLP 연동 |
 | **행동 경계** | 접근 수준별 승인 정책 (읽기도 민감도에 따라 제한 가능, 쓰기/발송/결제는 승인 필요). 모든 프롬프트·도구 호출 감사 로그 (보존 정책과 PII 2차 저장 리스크를 함께 검토) |
 | **비용 관리** | Seat + 사용량 과금 모니터링, 역할별 모델 티어 제한, 팀별 예산 상한 |
-| **에이전트 ID** | 에이전트를 비인간 ID로 관리 — 최소 권한 원칙, 행동 기반 접근 제어(Policy-Based Access Control). Azure에서는 [Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview)로 에이전트에 디렉터리 1급 ID를 부여하고, 조건부 액세스·수명주기 관리를 사람 ID와 동일하게 적용 |
+| **에이전트 ID** | 에이전트를 비인간 ID로 관리 — 최소 권한 원칙, 행동 기반 접근 제어(Policy-Based Access Control). Azure에서는 [Entra Agent ID](https://learn.microsoft.com/entra/agent-id/what-are-agent-identities)로 에이전트에 디렉터리 1급 ID를 부여하고, 조건부 액세스·수명주기 관리를 사람 ID와 동일하게 적용 |
 
 ### 거버넌스 도구 매핑
 
@@ -78,8 +78,8 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 | --- | --- |
 | **AWS** | Bedrock AgentCore (정책/관측), IAM, CloudTrail, Quick 어드민 |
 | **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (중앙 에이전트 관리), Copilot Studio, Entra + Purview |
-| **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
-| **OCI** | — (IAM, Logging, Cloud Guard 조합으로 대응. 전용 에이전트 거버넌스 제품은 공식 문서 확인) |
+| **Google Cloud** | Gemini platform (구 Gemini Enterprise Agent Platform: Agent Registry, Agent Gateway, Model Armor, Security Dashboard) |
+| **OCI** | OCI Enterprise AI (가드레일·접근 제어·관측), IAM, Logging, Cloud Guard |
 
 - Azure: Microsoft 에이전트의 기본 사용·활동 인사이트와 Microsoft 365 Copilot·Copilot Cowork의 플러그인·스킬 거버넌스는 GA입니다.
 - Azure: Azure AI Gateway·LiteLLM을 통한 MCP 서버 거버넌스와 로컬·섀도 에이전트 거버넌스는 Preview입니다.
@@ -130,21 +130,21 @@ AI 에이전트를 기업에 도입할 때, "어떤 도구를 쓸지"보다 "어
 
 ### AWS
 
-- [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html)
+- [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
 - [AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
 
 ### Azure
 
-- [Microsoft Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview)
+- [Microsoft Entra Agent ID](https://learn.microsoft.com/entra/agent-id/what-are-agent-identities)
 - [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/)
 - [Microsoft Purview](https://learn.microsoft.com/purview/)
 
 ### Google Cloud
 
-- [Vertex AI / Gemini Enterprise Agent Platform](https://cloud.google.com/vertex-ai/docs)
-- [Google Cloud IAM](https://cloud.google.com/iam/docs)
+- [Gemini platform (구 Vertex AI / Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini/platform)
+- [Google Cloud IAM](https://docs.cloud.google.com/iam/docs)
 
 ### OCI
 
 - [Oracle Cloud Infrastructure IAM](https://docs.oracle.com/en-us/iaas/Content/Identity/home.htm)
-- [Oracle Cloud Guard](https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm)
+- [Oracle Cloud Guard](https://docs.oracle.com/en-us/iaas/Content/cloud-guard/home.htm)

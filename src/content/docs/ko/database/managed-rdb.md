@@ -37,14 +37,14 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 
 | 벤더 | 제품 | 유형 | 지원 엔진 |
 | --- | --- | --- | --- |
-| AWS | RDS | 관리형 | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
+| AWS | RDS | 관리형 | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2 |
 | AWS | Aurora | **네이티브** | MySQL/PostgreSQL 호환. 자체 설계 분산 스토리지 |
 | AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07). 감사 로깅 GA (2026.11) |
 | Azure | Azure SQL Database | 관리형 | SQL Server 기반. Database Agents Preview (Fabric Database Hub, 수동 조치 필요) |
 | Azure | Azure Database for MySQL/PostgreSQL | 관리형 | 오픈소스 엔진 관리형. PostgreSQL flexible server용 Database Agents 제한 Preview (VS Code, 승인 필요) |
 | Azure | Azure HorizonDB | **네이티브** | PostgreSQL 호환. 컴퓨팅·스토리지 분리 분산 스토리지. 벡터 인덱싱(pgvector·DiskANN) 내장. GA (2026.11) |
 | Google Cloud | Cloud SQL | 관리형 | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL 블루-그린 배포 GA (2026.11) |
-| Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.7.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환. AlloyDB Express(PostgreSQL 18, scale-to-zero·첫 12개월 월 무료 티어) Preview (2026.11) |
+| Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.9.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환. AlloyDB Express(PostgreSQL 18, scale-to-zero·첫 12개월 월 무료 티어) Preview (2026.11) |
 | OCI | Autonomous Database | **네이티브** | Oracle DB 기반. 자동 튜닝/패치/스케일링 |
 | OCI | MySQL HeatWave | 관리형 | MySQL 호환. OLTP + OLAP 통합 처리 |
 
@@ -74,7 +74,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | **RDB** | AWS | Aurora DSQL | 지원 (액티브-액티브 멀티 리전) | 강한 일관성 (분산 트랜잭션) |
 | **RDB** | Google Cloud | Spanner | 지원 | 강한 일관성 (글로벌 트랜잭션) |
 | **NoSQL** | Azure | Cosmos DB | 지원 | 5가지 수준 선택 가능 |
-| **NoSQL** | AWS | DynamoDB Global Tables | 지원 | 최종 일관성 (리전 간) |
+| **NoSQL** | AWS | DynamoDB Global Tables | 지원 | 최종 일관성(MREC) 또는 강한 일관성(MRSC) |
 | **RDB** | OCI | Autonomous Data Guard | — (크로스 리전 복제) | 강한 일관성 (프라이머리) |
 
 ### 글로벌 DB가 어려운 이유
@@ -83,8 +83,8 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 
 | 트레이드오프 | 설명 |
 | --- | --- |
-| **강한 일관성 + 멀티 리전 쓰기** | Spanner와 Aurora DSQL이 지원. 리전 간 쓰기 지연과 비용을 고려 |
-| **최종 일관성 + 멀티 리전 쓰기** | DynamoDB Global Tables, Cosmos DB. 충돌 해결 전략 필요 |
+| **강한 일관성 + 멀티 리전 쓰기** | Spanner, Aurora DSQL, DynamoDB Global Tables(MRSC)가 지원. 리전 간 쓰기 지연과 비용을 고려 |
+| **최종 일관성 + 멀티 리전 쓰기** | DynamoDB Global Tables(MREC), Cosmos DB. 충돌 해결 전략 필요 |
 | **강한 일관성 + 단일 리전 쓰기** | Aurora Global DB. 읽기만 분산. 가장 단순하지만 쓰기 지연 존재 |
 
 :::caution
@@ -96,9 +96,9 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 
 ## 핵심 차이점
 
-**AWS Aurora** — MySQL/PostgreSQL 호환. 스토리지가 3개 AZ에 6개 복사본으로 자동 복제됩니다. Aurora Serverless로 유휴 시 비용 0 가능. Aurora PostgreSQL은 데이터베이스 브랜칭(Preview, 2026.12; PostgreSQL 17 이상, 브랜치 컴퓨트·변경 저장량 과금), Amazon S3 Tables 연속 복제 통합(Preview, 2026.12; PostgreSQL 16.4·17.4·18.3 이상), 공유 클러스터 내 멀티테넌트 격리를 위한 data groups(Preview, 2026.12; RDS Database Preview 환경의 PostgreSQL 19 beta 4 한정)를 제공합니다. Aurora MySQL은 복수 클러스터를 통합 관리·라우팅하는 database cluster groups(Preview, 2026.12; Aurora MySQL 8.4·일부 리전 한정)를 제공합니다.
+**AWS Aurora** — MySQL/PostgreSQL 호환. 스토리지가 3개 AZ에 6개 복사본으로 자동 복제됩니다. Aurora Serverless로 유휴 시 컴퓨트 비용 0 가능(스토리지 별도 과금). Aurora PostgreSQL은 데이터베이스 브랜칭(Preview, 2026.12; PostgreSQL 17 이상, 브랜치 컴퓨트·변경 저장량 과금), Amazon S3 Tables 연속 복제 통합(Preview, 2026.12; PostgreSQL 16.4·17.4·18.3 이상), 공유 클러스터 내 멀티테넌트 격리를 위한 data groups(Preview, 2026.12; RDS Database Preview 환경의 PostgreSQL 19 beta 4 한정)를 제공합니다. Aurora MySQL은 복수 클러스터를 통합 관리·라우팅하는 database cluster groups(Preview, 2026.12; Aurora MySQL 8.4·일부 리전 한정)를 제공합니다.
 
-**Azure SQL Database** — SQL Server 기반. 기존 SQL Server 워크로드를 가장 쉽게 마이그레이션할 수 있습니다. Hyperscale 티어에서 100TB까지 확장하며, 활성 지리 복제본(geo-replica)을 최대 4개까지 구성할 수 있습니다(GA, 2026.11). Azure SQL Managed Instance의 Next-gen General Purpose 티어는 영역 중복을 지원하며(GA, 2026.11), 제공 여부는 리전별 Azure Elastic SAN ZRS 지원에 따라 달라집니다. 지원되는 성능 이슈의 탐지·조사 가이드를 제공하는 Database Agents는 Fabric Database Hub에서 Preview로 제공되며, 모든 변경은 수동 조치가 필요합니다. Azure Database for PostgreSQL flexible server용 Database Agents는 Visual Studio Code에서 승인이 필요한 제한 Preview로 제공됩니다.
+**Azure SQL Database** — SQL Server 기반. 기존 SQL Server 워크로드를 가장 쉽게 마이그레이션할 수 있습니다. Hyperscale 티어에서 단일 DB 128TB(엘라스틱 풀 100TB)까지 확장하며, 활성 지리 복제본(geo-replica)을 최대 4개까지 구성할 수 있습니다(GA, 2026.11). Azure SQL Managed Instance의 Next-gen General Purpose 티어는 영역 중복을 지원하며(GA, 2026.11), 제공 여부는 리전별 Azure Elastic SAN ZRS 지원에 따라 달라집니다. 지원되는 성능 이슈의 탐지·조사 가이드를 제공하는 Database Agents는 Fabric Database Hub에서 Preview로 제공되며, 모든 변경은 수동 조치가 필요합니다. Azure Database for PostgreSQL flexible server용 Database Agents는 Visual Studio Code에서 승인이 필요한 제한 Preview로 제공됩니다.
 
 **Azure HorizonDB** — PostgreSQL 호환 클라우드 네이티브 DB(GA, 2026.11). 컴퓨팅·스토리지 분리 아키텍처와 영역 복원력 스토리지를 기본 제공하며, pgvector·DiskANN 벡터 인덱싱과 Microsoft Foundry 연동을 지원합니다.
 
@@ -126,7 +126,7 @@ Oracle은 자사 데이터베이스를 경쟁사 데이터센터 안에 직접 �
 | 기존 SQL Server 워크로드 마이그레이션 | Azure SQL Database |
 | PostgreSQL + AI/벡터 검색 통합 | Google Cloud AlloyDB, Azure HorizonDB |
 | Oracle DB + 자동 튜닝/패치 | OCI Autonomous Database |
-| 유휴 시 비용 0 (개발/테스트) | Aurora Serverless, Azure SQL Serverless |
+| 유휴 시 컴퓨트 비용 0 (개발/테스트) | Aurora Serverless, Azure SQL Serverless |
 | OLTP + OLAP 통합 MySQL | OCI MySQL HeatWave |
 
 ## 자주 하는 실수

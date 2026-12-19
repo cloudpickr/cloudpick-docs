@@ -30,14 +30,14 @@ description: "범용, Arm, GPU 가상머신 제품과 이미지(OS 템플릿)를
 | --- | --- | --- |
 | AWS | EC2 Graviton (최신 m9g/c9g/r9g, m8g, t9g(버스터블, GA), t4g 등) | 자체 설계 Arm 프로세서(최신 Graviton5, 이전 세대 Graviton4/3/2 병행). x86 대비 높은 가격 대비 성능. Graviton5의 I9g/I9ge/X9g/X9gd는 GA, C9gn(Nitro v7 기반)과 X9gdz는 프리뷰. |
 | Azure | Cobalt 200 VM(GA) / Cobalt 100 (Dpsv6 등) / Dpsv5 시리즈 | 자체 설계 Cobalt 200/100 및 Ampere Altra 기반. Cobalt 200은 일부 리전에서 제공하며 2026년 말까지 확대 계획 |
-| Google Cloud | Axion (C4A) / Tau T2A | 자체 설계 Axion 및 Arm 기반 범용 |
+| Google Cloud | Axion (C4A, N4A) / Tau T2A | 자체 설계 Axion 및 Arm 기반 범용 |
 | OCI | Ampere A1 Compute | Ampere Altra 기반. 무료 티어 제공 |
 
 ### GPU / AI 가속기
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | P7(GA, EC2 Capacity Blocks for ML 경유), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + 자체 칩(Inferentia, Trainium). G7은 최초 주요 클라우드 RTX PRO Blackwell 제공 |
+| AWS | P7(GA, EC2 Capacity Blocks for ML 경유), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + 자체 칩(Inferentia, Trainium). G7은 주요 클라우드 최초로 RTX PRO 4500 Blackwell 제공 |
 | Azure | NC, ND, NV 시리즈 | NVIDIA A100, H100 |
 | Google Cloud | A3, A2, G2 시리즈 + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 자체 TPU (7세대 Ironwood/TPU7x GA, 8세대 TPU 8t/8i 계열 출시 예정) |
 | OCI | GPU Instances (A10, A100, H100) | NVIDIA GPU. Bare Metal 옵션 제공 |
@@ -51,7 +51,7 @@ description: "범용, Arm, GPU 가상머신 제품과 이미지(OS 템플릿)를
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | AMI (Amazon Machine Image) | Marketplace에서 3rd party 이미지 제공 |
-| Azure | VM Image / Shared Image Gallery | |
+| Azure | VM Image / Azure Compute Gallery | |
 | Google Cloud | Image / Image Family | |
 | OCI | Custom Image / Platform Image | Marketplace에서 3rd party 이미지 제공 |
 
@@ -72,7 +72,7 @@ VM은 **관리 부담이 가장 큰 컴퓨팅 서비스**입니다. OS 패치, �
 | --- | --- |
 | Windows 워크로드 + 기존 라이선스 활용 | Azure VM (Hybrid Benefit) |
 | 인스턴스 유형 선택지가 가장 많아야 할 때 | AWS EC2 |
-| CPU/메모리를 1 vCPU 단위로 자유 조합하고 싶을 때 | Google Cloud Compute Engine (Custom Machine Type) 또는 OCI (Flexible Shape) |
+| CPU/메모리를 유연하게 조합하고 싶을 때 | Google Cloud Compute Engine (Custom Machine Type) 또는 OCI (Flexible Shape) |
 | Arm 기반 비용 절감이 목표일 때 | AWS EC2 Graviton |
 | 무료 티어로 Arm VM을 사용하고 싶을 때 | OCI Ampere A1 |
 | GPU/AI 가속기 + 자체 칩(Inferentia, Trainium)이 필요할 때 | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
@@ -86,7 +86,7 @@ VM은 **관리 부담이 가장 큰 컴퓨팅 서비스**입니다. OS 패치, �
 | --- | --- | --- | --- |
 | **온디맨드 (On-Demand / Pay-As-You-Go)** | 사용한 만큼 초/시간 단위 과금 | 0% (기준가) | 없음 |
 | **예약 (Reserved)** | 1년 또는 3년 약정 | 최대 72% | 사용 안 해도 요금 발생 |
-| **약정 사용 할인 (Savings Plans / Savings Plan / CUD)** | 시간당 사용 금액 약정 | 최대 72% | 유연하지만 사용량 약정 |
+| **약정 사용 할인 (Savings Plans / Savings Plan / CUD)** | 시간당 사용 금액 약정 | 최대 72% (Azure 최대 65%) | 유연하지만 사용량 약정 |
 | **Spot / Preemptible** | 남는 용량을 저렴하게 이용 | 최대 90% | 언제든 회수될 수 있음 |
 | **Reserved Capacity** | 특정 AZ/존에 용량 예약 | — | 용량 확보 보장 |
 
@@ -125,7 +125,7 @@ VM은 **관리 부담이 가장 큰 컴퓨팅 서비스**입니다. OS 패치, �
 
 - [ ] 워크로드 특성(CPU/메모리/GPU)에 맞는 인스턴스 패밀리를 선택했는가
 - [ ] 안정적 사용 워크로드에 대해 예약 인스턴스 또는 Savings Plans를 적용했는가
-- [ ] OS 패치, 보안 업데이트 자동화(SSM, Update Management 등)가 구성되어 있는가
+- [ ] OS 패치, 보안 업데이트 자동화(SSM, Azure Update Manager 등)가 구성되어 있는가
 
 ## 참고하기
 

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31242",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "범위: database/managed-rdb.md(ko/en/ja) 전체 줄 대조 감사에서 확인된 5건의 사실 오류·현행화 누락을 수정했다. (1) AWS RDS 지원 엔진에 IBM Db2 추가, (2) AlloyDB Omni K8s Operator 1.7.0→1.9.0 GA 현행화, (3) DynamoDB Global Tables 일관성 모드 MREC/MRSC 반영 및 트레이드오프 표 정합, (4) Aurora Serverless·Azure SQL Serverless 유휴 시 컴퓨트 비용 0(스토리지 별도) 명확화, (5) Azure SQL Database Hyperscale 최대 용량 단일 DB 128TB(엘라스틱 풀 100TB) 정정.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 지시서에 따라 유지했다.",
+    "보류: (1) Aurora PostgreSQL database cluster groups(Preview, 2026-12-17)·Oracle AI Database@Google Cloud 리브랜딩 문구는 기존 서술이 오류는 아니며 파일당 패치 예산(8,000자) 준수를 위해 생략했다. (2) AlloyDB·Cloud SQL PostgreSQL 19 Preview 등 신규 마이너 발표도 표 구조 유지를 위해 생략했다."
+  ],
+  "target_path": "src/content/docs/ko/database/managed-rdb.md",
+  "changed_paths": [
+    "src/content/docs/ko/database/managed-rdb.md",
+    "src/content/docs/en/database/managed-rdb.md",
+    "src/content/docs/ja/database/managed-rdb.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Amazon RDS는 MySQL, PostgreSQL, MariaDB, Oracle, SQL Server 외에 IBM Db2 엔진도 지원한다.",
+      "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "quote": "IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, and PostgreSQL.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "AlloyDB Omni Kubernetes Operator는 1.9.0 버전이 정식 출시(GA)되어 최신 상태다.",
+      "source_url": "https://docs.cloud.google.com/alloydb/omni/docs/release-notes",
+      "quote": "The AlloyDB Omni Kubernetes operator version 1.9.0 is generally available",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon DynamoDB Global Tables는 리전 간 최종 일관성(MREC)과 멀티 리전 강한 일관성(MRSC) 두 가지 일관성 모드를 지원한다.",
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+      "quote": "multi-Region eventual consistency (MREC) and multi-Region strong consistency (MRSC).",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Amazon Aurora Serverless 자동 일시 중지 시 유휴 인스턴스 컴퓨트 용량은 과금되지 않는다.",
+      "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+      "quote": "You aren't charged for instance capacity while an instance is in the paused state.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL Database Serverless는 비활성 기간에 자동 일시 중지되며 스토리지 비용만 과금된다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview?view=azuresql",
+      "quote": "automatically pauses databases during inactive periods when only storage is billed",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": false,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL Database Hyperscale 티어는 자동 확장 스토리지로 단일 데이터베이스 최대 128TB, 엘라스틱 풀 최대 100TB를 지원한다.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale?view=azuresql",
+      "quote": "Autoscaling storage with support for up to 128 TB of database or 100 TB elastic pool size.",
+      "checked_at": "2026-12-19T03:04:00Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

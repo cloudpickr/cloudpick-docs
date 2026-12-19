@@ -44,7 +44,7 @@ description: "콘솔, CLI, SDK, Cloud Shell의 역할과 IaC와의 관계를 벤
 | --- | --- | --- | --- | --- |
 | **CLI 이름** | AWS CLI (`aws`) | Azure CLI (`az`) | Google Cloud CLI (`gcloud`) | OCI CLI (`oci`) |
 | **추가 CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
-| **설치** | [설치 가이드](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [설치 가이드](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [설치 가이드](https://cloud.google.com/sdk/docs/install) | [설치 가이드](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
+| **설치** | [설치 가이드](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [설치 가이드](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [설치 가이드](https://docs.cloud.google.com/sdk/docs/install-sdk) | [설치 가이드](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
 | **인증** | `aws login` (브라우저 인증, CLI v2.32+) | `az login` (대화형 로그인) | `gcloud auth login` (브라우저 인증) | `oci session authenticate` (브라우저 인증) |
 | **출력 형식** | JSON, YAML, Table, Text | JSON, YAML, Table, TSV | JSON, YAML, Table, CSV | JSON, Table |
 
@@ -77,7 +77,7 @@ AWS는 CLI 외에 **AWS Tools for PowerShell**을 제공합니다. Azure는 CLI 
 | **Java** | AWS SDK for Java | azure-sdk-for-java | google-cloud-java | oci-java-sdk |
 | **Go** | AWS SDK for Go | azure-sdk-for-go | google-cloud-go | oci-go-sdk |
 | **.NET (C#)** | AWS SDK for .NET | Azure SDK for .NET | Google Cloud .NET | oci-dotnet-sdk |
-| **설치 문서** | [AWS SDK 가이드](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html) | [Azure SDK 가이드](https://learn.microsoft.com/ko-kr/azure/developer/) | [Cloud Client Libraries](https://cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK 가이드](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
+| **설치 문서** | [AWS SDK 가이드](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html) | [Azure SDK 가이드](https://learn.microsoft.com/ko-kr/azure/developer/) | [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK 가이드](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
 
 SDK는 CLI와 달리 애플리케이션 코드에 직접 통합되므로, 에러 처리, 재시도 로직, 비동기 호출 등을 프로그래밍 언어의 기능을 활용하여 구현할 수 있습니다.
 
@@ -138,9 +138,9 @@ IaC 도구 비교, Terraform 상태 관리, 모듈 설계, 드리프트 관리 �
 
 ### Google Cloud
 
-- [Google Cloud CLI 설치 가이드](https://cloud.google.com/sdk/docs/install)
-- [Google Cloud Client Libraries (언어별)](https://cloud.google.com/apis/docs/cloud-client-libraries)
-- [Google Cloud Shell 문서](https://cloud.google.com/shell/docs)
+- [Google Cloud CLI 설치 가이드](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [Google Cloud Client Libraries (언어별)](https://docs.cloud.google.com/apis/docs/cloud-client-libraries)
+- [Google Cloud Shell 문서](https://docs.cloud.google.com/shell/docs)
 
 ### OCI
 

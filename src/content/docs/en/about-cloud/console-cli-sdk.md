@@ -44,7 +44,7 @@ Each vendor provides a CLI tool for managing cloud resources from a terminal.
 | --- | --- | --- | --- | --- |
 | **CLI name** | AWS CLI (`aws`) | Azure CLI (`az`) | Google Cloud CLI (`gcloud`) | OCI CLI (`oci`) |
 | **Additional CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
-| **Install** | [Install guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | [Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli) | [Install guide](https://cloud.google.com/sdk/docs/install) | [Install guide](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
+| **Install** | [Install guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | [Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli) | [Install guide](https://docs.cloud.google.com/sdk/docs/install-sdk) | [Install guide](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
 | **Authentication** | `aws login` (browser auth, CLI v2.32+) | `az login` (interactive sign-in) | `gcloud auth login` (browser auth) | `oci session authenticate` (browser auth) |
 | **Output formats** | JSON, YAML, Table, Text | JSON, YAML, Table, TSV | JSON, YAML, Table, CSV | JSON, Table |
 
@@ -77,7 +77,7 @@ Each vendor provides SDKs for major programming languages, letting you call clou
 | **Java** | AWS SDK for Java | azure-sdk-for-java | google-cloud-java | oci-java-sdk |
 | **Go** | AWS SDK for Go | azure-sdk-for-go | google-cloud-go | oci-go-sdk |
 | **.NET (C#)** | AWS SDK for .NET | Azure SDK for .NET | Google Cloud .NET | oci-dotnet-sdk |
-| **Install docs** | [AWS SDK guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) | [Azure SDK guide](https://learn.microsoft.com/azure/developer/) | [Cloud Client Libraries](https://cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK guide](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
+| **Install docs** | [AWS SDK guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) | [Azure SDK guide](https://learn.microsoft.com/azure/developer/) | [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDK guide](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
 
 Unlike the CLI, an SDK integrates directly into application code, so you can implement error handling, retry logic, and asynchronous calls using the features of your programming language.
 
@@ -138,9 +138,9 @@ For details on comparing IaC tools, Terraform state management, module design, a
 
 ### Google Cloud
 
-- [Google Cloud CLI install guide](https://cloud.google.com/sdk/docs/install)
-- [Google Cloud Client Libraries (by language)](https://cloud.google.com/apis/docs/cloud-client-libraries)
-- [Google Cloud Shell documentation](https://cloud.google.com/shell/docs)
+- [Google Cloud CLI install guide](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [Google Cloud Client Libraries (by language)](https://docs.cloud.google.com/apis/docs/cloud-client-libraries)
+- [Google Cloud Shell documentation](https://docs.cloud.google.com/shell/docs)
 
 ### OCI
 

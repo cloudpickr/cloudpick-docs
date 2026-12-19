@@ -52,7 +52,7 @@ Use this reference if you're familiar with one vendor and want to find the equiv
 | **Search** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
 | **Data pipeline (ETL)** | Glue / MWAA | Data Factory | Dataflow / Cloud Composer | OCI Data Integration |
 | **Monitoring** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
-| **AI/LLM platform** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
+| **AI/LLM platform** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
 Service names can change quickly. Google Cloud separately maintains a [comparison document](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) mapping AWS/Azure services against its own.
@@ -65,15 +65,15 @@ Service names can change quickly. Google Cloud separately maintains a [compariso
 AWS, which grew out of Amazon's e-commerce infrastructure, has a mature service portfolio. It often launches new service categories early and has a broad global community and partner ecosystem.
 
 - **Core strength:** Service variety, number of global regions, abundant community/documentation
-- **Differentiators:** Amazon Bedrock (evolving into an AI OS), launch of the Nova 2 model, granular IAM
-- **Caveats:** With 200+ services, initial selection can take time. Check the egress cost structure in advance.
+- **Differentiators:** Amazon Bedrock, Nova 2 models, granular IAM
+- **Caveats:** With 240+ services, initial selection can take time. Check the egress cost structure in advance.
 
-### Azure — Strong Enterprise Integration
+### Azure — Enterprise Integration
 
 Azure integrates tightly with Microsoft's enterprise software ecosystem (Microsoft 365, Active Directory, Dynamics 365). Organizations already running a Microsoft environment tend to have a relatively clear adoption path.
 
 - **Core strength:** Microsoft 365/AD integration, hybrid (Azure Arc, Azure Stack), Enterprise Agreements (EA)
-- **Differentiators:** Microsoft Foundry (formerly Azure AI Foundry), in-country DR where a same-country region pair exists, GitHub/VS Code integration
+- **Differentiators:** Microsoft Foundry (formerly Azure AI Foundry), DR design where a region pair usually sits in the same geography, with some exceptions, GitHub/VS Code integration
 - **Caveats:** Service rebranding happens frequently, so verify current naming in official docs. Service availability can vary by region.
 
 ### Google Cloud — AI/ML and Data Analytics
@@ -81,15 +81,15 @@ Azure integrates tightly with Microsoft's enterprise software ecosystem (Microso
 Google Cloud, which evolved from Google's search and data-processing infrastructure, differentiates itself in AI/ML and large-scale data analytics. It has a distinctive design philosophy including a global VPC and SUD (automatic sustained-use discounts).
 
 - **Core strength:** AI/ML (Gemini Enterprise, TPU), data analytics (BigQuery), containers (GKE)
-- **Differentiators:** Gemini Enterprise Agent Platform (formerly Vertex AI), global VPC (not region-bound), Shared Fate security model
+- **Differentiators:** Gemini platform (formerly Vertex AI), global VPC (not region-bound), Shared Fate security model
 - **Caveats:** For enterprise adoption, check support plans and local-language resource availability in advance.
 
 ### OCI — Databases and Price Competitiveness
 
 OCI, which extends Oracle's database expertise into the cloud, has strengths for Oracle DB workloads. Its egress cost policy can be advantageous for multicloud configurations, and it offers dedicated bare-metal instances.
 
-- **Core strength:** Autonomous Database, Oracle DB optimization, free egress allowance (10TB/month)
-- **Differentiators:** OCI Enterprise AI (formerly OCI Generative AI), 10TB/month free egress, Dedicated Region (OCI installed at the customer's data center)
+- **Core strength:** Autonomous AI Database, Oracle DB optimization, free egress allowance (10TB/month)
+- **Differentiators:** OCI Enterprise AI (docs name: OCI Generative AI), 10TB/month free egress, Dedicated Region (OCI installed at the customer's data center)
 - **Caveats:** For workloads outside Oracle DB, check the service catalog and third-party ecosystem size in advance.
 
 ## Cross-Vendor Multicloud Interoperability Services

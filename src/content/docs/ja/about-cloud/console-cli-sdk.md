@@ -44,7 +44,7 @@ description: "コンソール、CLI、SDK、Cloud Shellの役割とIaCとの関�
 | --- | --- | --- | --- | --- |
 | **CLI名称** | AWS CLI（`aws`） | Azure CLI（`az`） | Google Cloud CLI（`gcloud`） | OCI CLI（`oci`） |
 | **追加CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
-| **インストール** | [インストールガイド](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [インストールガイド](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [インストールガイド](https://cloud.google.com/sdk/docs/install) | [インストールガイド](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
+| **インストール** | [インストールガイド](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html) | [インストールガイド](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli) | [インストールガイド](https://docs.cloud.google.com/sdk/docs/install-sdk) | [インストールガイド](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
 | **認証** | `aws login`（ブラウザ認証、CLI v2.32+） | `az login`（対話型ログイン） | `gcloud auth login`（ブラウザ認証） | `oci session authenticate`（ブラウザ認証） |
 | **出力形式** | JSON、YAML、Table、Text | JSON、YAML、Table、TSV | JSON、YAML、Table、CSV | JSON、Table |
 
@@ -77,7 +77,7 @@ AWSはCLIのほかに **AWS Tools for PowerShell** を提供しています。Az
 | **Java** | AWS SDK for Java | azure-sdk-for-java | google-cloud-java | oci-java-sdk |
 | **Go** | AWS SDK for Go | azure-sdk-for-go | google-cloud-go | oci-go-sdk |
 | **.NET (C#)** | AWS SDK for .NET | Azure SDK for .NET | Google Cloud .NET | oci-dotnet-sdk |
-| **インストールドキュメント** | [AWS SDKガイド](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html) | [Azure SDKガイド](https://learn.microsoft.com/ko-kr/azure/developer/) | [Cloud Client Libraries](https://cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDKガイド](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
+| **インストールドキュメント** | [AWS SDKガイド](https://docs.aws.amazon.com/ja_jp/sdkref/latest/guide/overview.html) | [Azure SDKガイド](https://learn.microsoft.com/ja-jp/azure/developer/) | [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDKガイド](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
 
 SDKはCLIと異なりアプリケーションコードに直接統合されるため、エラー処理、リトライロジック、非同期呼び出しなどをプログラミング言語の機能を活用して実装できます。
 
@@ -126,21 +126,21 @@ IaCツールの比較、Terraformの状態管理、モジュール設計、ド�
 
 ### AWS
 
-- [AWS CLIインストールガイド](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html)
-- [AWS SDKインストール（言語別）](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html)
-- [AWS CloudShellドキュメント](https://docs.aws.amazon.com/ko_kr/cloudshell/latest/userguide/)
+- [AWS CLIインストールガイド](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)
+- [AWS SDKインストール（言語別）](https://docs.aws.amazon.com/ja_jp/sdkref/latest/guide/overview.html)
+- [AWS CloudShellドキュメント](https://docs.aws.amazon.com/ja_jp/cloudshell/latest/userguide/)
 
 ### Azure
 
-- [Azure CLIインストールガイド](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli)
-- [Azure SDKインストール（言語別）](https://learn.microsoft.com/ko-kr/azure/developer/)
-- [Azure Cloud Shellドキュメント](https://learn.microsoft.com/ko-kr/azure/cloud-shell/overview)
+- [Azure CLIインストールガイド](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli)
+- [Azure SDKインストール（言語別）](https://learn.microsoft.com/ja-jp/azure/developer/)
+- [Azure Cloud Shellドキュメント](https://learn.microsoft.com/ja-jp/azure/cloud-shell/overview)
 
 ### Google Cloud
 
-- [Google Cloud CLIインストールガイド](https://cloud.google.com/sdk/docs/install)
-- [Google Cloud Client Libraries（言語別）](https://cloud.google.com/apis/docs/cloud-client-libraries)
-- [Google Cloud Shellドキュメント](https://cloud.google.com/shell/docs)
+- [Google Cloud CLIインストールガイド](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [Google Cloud Client Libraries（言語別）](https://docs.cloud.google.com/apis/docs/cloud-client-libraries)
+- [Google Cloud Shellドキュメント](https://docs.cloud.google.com/shell/docs)
 
 ### OCI
 

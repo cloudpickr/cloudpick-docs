@@ -40,9 +40,9 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | AWS | RDS | 관리형 | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
 | AWS | Aurora | **네이티브** | MySQL/PostgreSQL 호환. 자체 설계 분산 스토리지 |
 | AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07). 감사 로깅 GA (2026.11) |
-| Azure | Azure SQL Database | 관리형 | SQL Server 기반 |
-| Azure | Azure Database for MySQL/PostgreSQL | 관리형 | 오픈소스 엔진 관리형 |
-| Azure | Azure HorizonDB | **네이티브** | PostgreSQL 호환. 컴퓨팅·스토리지 분리 분산 스토리지. 벡터 인덱싱(pgvector·DiskANN) 내장. GA (2026.11). SQL·PostgreSQL Database Agent는 Preview |
+| Azure | Azure SQL Database | 관리형 | SQL Server 기반. Database Agents Preview (Fabric Database Hub, 수동 조치 필요) |
+| Azure | Azure Database for MySQL/PostgreSQL | 관리형 | 오픈소스 엔진 관리형. PostgreSQL flexible server용 Database Agents 제한 Preview (VS Code, 승인 필요) |
+| Azure | Azure HorizonDB | **네이티브** | PostgreSQL 호환. 컴퓨팅·스토리지 분리 분산 스토리지. 벡터 인덱싱(pgvector·DiskANN) 내장. GA (2026.11) |
 | Google Cloud | Cloud SQL | 관리형 | MySQL, PostgreSQL, SQL Server. Cloud SQL for MySQL 블루-그린 배포 GA (2026.11) |
 | Google Cloud | AlloyDB | **네이티브** | PostgreSQL 호환. 자체 설계. 벡터 검색 내장. AlloyDB Omni(K8s Operator 1.7.0 GA)로 온프레미스/멀티클라우드 배포 지원. PostgreSQL 18 호환. AlloyDB Express(PostgreSQL 18, scale-to-zero·첫 12개월 월 무료 티어) Preview (2026.11) |
 | OCI | Autonomous Database | **네이티브** | Oracle DB 기반. 자동 튜닝/패치/스케일링 |
@@ -98,9 +98,9 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 
 **AWS Aurora** — MySQL/PostgreSQL 호환. 스토리지가 3개 AZ에 6개 복사본으로 자동 복제됩니다. Aurora Serverless로 유휴 시 비용 0 가능. Aurora PostgreSQL은 데이터베이스 브랜칭(Preview, 2026.12; PostgreSQL 17 이상, 브랜치 컴퓨트·변경 저장량 과금), Amazon S3 Tables 연속 복제 통합(Preview, 2026.12; PostgreSQL 16.4·17.4·18.3 이상), 공유 클러스터 내 멀티테넌트 격리를 위한 data groups(Preview, 2026.12; RDS Database Preview 환경의 PostgreSQL 19 beta 4 한정)를 제공합니다. Aurora MySQL은 복수 클러스터를 통합 관리·라우팅하는 database cluster groups(Preview, 2026.12; Aurora MySQL 8.4·일부 리전 한정)를 제공합니다.
 
-**Azure SQL Database** — SQL Server 기반. 기존 SQL Server 워크로드를 가장 쉽게 마이그레이션할 수 있습니다. Hyperscale 티어에서 100TB까지 확장하며, 활성 지리 복제본(geo-replica)을 최대 4개까지 구성할 수 있습니다(GA, 2026.11). Azure SQL Managed Instance의 Next-gen General Purpose 티어는 영역 중복을 지원하며(GA, 2026.11), 제공 여부는 리전별 Azure Elastic SAN ZRS 지원에 따라 달라집니다.
+**Azure SQL Database** — SQL Server 기반. 기존 SQL Server 워크로드를 가장 쉽게 마이그레이션할 수 있습니다. Hyperscale 티어에서 100TB까지 확장하며, 활성 지리 복제본(geo-replica)을 최대 4개까지 구성할 수 있습니다(GA, 2026.11). Azure SQL Managed Instance의 Next-gen General Purpose 티어는 영역 중복을 지원하며(GA, 2026.11), 제공 여부는 리전별 Azure Elastic SAN ZRS 지원에 따라 달라집니다. 지원되는 성능 이슈의 탐지·조사 가이드를 제공하는 Database Agents는 Fabric Database Hub에서 Preview로 제공되며, 모든 변경은 수동 조치가 필요합니다. Azure Database for PostgreSQL flexible server용 Database Agents는 Visual Studio Code에서 승인이 필요한 제한 Preview로 제공됩니다.
 
-**Azure HorizonDB** — PostgreSQL 호환 클라우드 네이티브 DB(GA, 2026.11). 컴퓨팅·스토리지 분리 아키텍처와 영역 복원력 스토리지를 기본 제공하며, pgvector·DiskANN 벡터 인덱싱과 Microsoft Foundry 연동을 지원합니다. AI 기반 운영 보조 기능인 SQL·PostgreSQL Database Agent는 Preview(2026.11; Fabric Database Hub·VS Code PostgreSQL 확장 제공) 상태입니다.
+**Azure HorizonDB** — PostgreSQL 호환 클라우드 네이티브 DB(GA, 2026.11). 컴퓨팅·스토리지 분리 아키텍처와 영역 복원력 스토리지를 기본 제공하며, pgvector·DiskANN 벡터 인덱싱과 Microsoft Foundry 연동을 지원합니다.
 
 **Google Cloud AlloyDB** — PostgreSQL 호환. 벡터 검색이 내장되어 AI 워크로드와의 통합이 강점이며, PostgreSQL 17 이상에서 `ai.analyze_sentiment` 등 SQL 내장 AI 함수와 스마트 배칭(smart batching) 가속을 지원합니다(GA, 2026.11). AlloyDB Omni를 통해 온프레미스, 멀티클라우드(GDC 포함) 환경에도 배포할 수 있으며, PostgreSQL 18 호환과 투명 데이터 암호화(TDE)를 지원합니다. 빠른 프로토타이핑과 에이전트 워크플로를 겨냥한 AlloyDB Express는 유휴 시 scale-to-zero와 첫 12개월 월 무료 티어를 제공합니다(Preview, 2026.11; PostgreSQL 18 한정).
 
@@ -113,7 +113,7 @@ Oracle은 자사 데이터베이스를 경쟁사 데이터센터 안에 직접 �
 | 서비스 | 배치 위치 | 특징 |
 | --- | --- | --- |
 | [Oracle Database@Azure](https://www.oracle.com/cloud/azure/) | Azure DC | Azure Portal에서 네이티브 프로비저닝. Oracle AI Database@Azure로 제공되며, 단일 OCI 테넌시에 동일 Azure 테넌트의 복수 프라이빗 오퍼·Azure 구독 연결 지원 (GA, 2026.10; 구독당 프라이빗 오퍼 1개) |
-| [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | AWS 콘솔에서 직접 프로비저닝. Oracle AI Database@AWS로 리브랜딩. 22개 리전 확대(2026.08). 싱가포르·밀라노 추가 |
+| [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | AWS 콘솔에서 직접 프로비저닝. Oracle AI Database@AWS로 리브랜딩. 지원 리전과 서비스별 가용 물리 존이 지속 확대 중이며, 최신 목록은 [공식 리전 가용성 문서](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm) 참고 |
 | [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Google Cloud 콘솔에서 직접 사용 |
 
 앱과 DB가 같은 데이터센터에 있어 레이턴시 최소화, 이그레스 비용 없음, 데이터 주권 충족이 가능합니다.

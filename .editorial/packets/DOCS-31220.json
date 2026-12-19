@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31220",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "범위: database/managed-rdb.md(ko/en/ja)의 두 가지 P1 사실 오류만 수정했다. (1) Azure HorizonDB에 잘못 귀속되어 있던 Database Agents(Preview) 서술을 제거하고 Azure SQL Database(Fabric Database Hub, 수동 조치 필요)와 Azure Database for PostgreSQL flexible server(VS Code 제한 Preview, 승인 필요) 항목으로 교정, (2) Oracle Database@AWS의 낡은 '22개 리전 확대(2026.08). 싱가포르·밀라노 추가' 스냅샷을 제거하고 공식 리전 가용성 문서 링크 중심 서술로 교체했다.",
+    "문서 기준 마커(ko: 2026년 9월, en: September 2026, ja: 2026年9月)는 부분 수정이므로 유지했다.",
+    "보류: (1) Oracle AI Database@AWS의 단일 통합 리전 수 합계는 공식 리전 가용성 문서(oaaws-regions.htm)가 권역별 4개 표(APAC 8·EMEA 8·LATAM 1·NA 5)로 나뉘어 있고 단일 합계 문장이나 기준일을 명시하지 않으며 서비스·물리 존별 가용성이 상이하므로 숫자를 제거하고 공식 문서 링크로 대체했다. (2) What's New의 12월 10일 구독 공유(200 AWS 계정)·S3 장기 보관(LTR) 백업 등 비리전 기능과 Azure HorizonDB Terraform 지원 등 범위 외 항목은 요청 범위에 따라 건드리지 않았다."
+  ],
+  "target_path": "src/content/docs/ko/database/managed-rdb.md",
+  "changed_paths": [
+    "src/content/docs/ko/database/managed-rdb.md",
+    "src/content/docs/en/database/managed-rdb.md",
+    "src/content/docs/ja/database/managed-rdb.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": [
+    {
+      "claim": "Database Agents는 Preview 상태이며 지원되는 성능 이슈를 탐지·조사하고 대응 가이드를 제공하되 이슈에서 변경을 직접 적용할 수 없어 수동 조치가 필요하다.",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/database/hub/database-agents",
+      "quote": "Database Agents is in preview. It investigates supported issues and provides guidance.",
+      "checked_at": "2026-12-18T23:53:29Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure SQL Database 대상 Database Agents는 현재 Fabric Database Hub에서 제공되며 Visual Studio Code 지원은 예정 상태다.",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/database/hub/database-agents",
+      "quote": "Azure SQL Database is currently supported in Fabric Database Hub; Visual Studio Code support is coming soon.",
+      "checked_at": "2026-12-18T23:53:29Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Database Agents의 Azure HorizonDB 지원은 아직 제공되지 않고 예정(coming soon) 상태다.",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/database/hub/database-agents",
+      "quote": "Support for Azure HorizonDB is coming soon.",
+      "checked_at": "2026-12-18T23:53:29Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Azure Database for PostgreSQL flexible server용 Database Agents는 Visual Studio Code에서 승인이 필요한 제한 Preview로 제공된다.",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/database/hub/database-agents-vs-code",
+      "quote": "Available now as a limited preview in Visual Studio Code.",
+      "checked_at": "2026-12-18T23:53:29Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Oracle AI Database@AWS는 2026년 12월에도 여러 리전의 물리 존으로 Oracle Autonomous AI Database Serverless 등 서비스 지원을 계속 확대하고 있다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-whats-new.htm",
+      "quote": "Oracle AI Database@AWS now supports Oracle Autonomous AI Database Serverless in select physical zones",
+      "checked_at": "2026-12-18T23:53:29Z",
+      "volatile": true,
+      "status": "verified"
+    },
+    {
+      "claim": "Oracle AI Database@AWS 공식 리전 가용성 문서는 지원되는 AWS·OCI 리전과 서비스별 물리 존 가용성 목록을 제공한다.",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm",
+      "quote": "Learn what AWS and OCI regions support Oracle AI Database@AWS.",
+      "checked_at": "2026-12-18T23:53:29Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

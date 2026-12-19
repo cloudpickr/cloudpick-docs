@@ -72,7 +72,7 @@ Amazon의 이커머스 인프라에서 출발한 AWS는 성숙한 서비스 포�
 
 Microsoft의 엔터프라이즈 소프트웨어 생태계(Microsoft 365, Active Directory, Dynamics 365)와 긴밀하게 통합됩니다. 기존 Microsoft 환경을 사용하는 기업에서 도입 경로가 비교적 명확합니다.
 
-- **핵심 강점:** Microsoft 365/AD 통합, 하이브리드(Azure Arc, Azure Stack), 엔터프라이즈 계약(EA)
+- **핵심 강점:** Microsoft 365/AD 통합, 하이브리드(Azure Arc, Azure Local), 엔터프라이즈 계약(EA)
 - **차별점:** Microsoft Foundry(구 Azure AI Foundry), 동일 지리 내 리전 쌍(일부 예외)으로 DR를 설계할 수 있는 경우, GitHub/VS Code 통합
 - **주의사항:** 서비스 리브랜딩이 빈번하므로 최신 명칭을 공식 문서에서 확인할 것. 리전별 서비스 가용성이 다를 수 있음
 
@@ -110,7 +110,7 @@ Oracle의 데이터베이스 기술력을 클라우드로 확장한 OCI는 Oracl
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | AWS/Google Cloud/온프레미스의 서버, Kubernetes, DB를 Azure Portal에서 통합 관리 |
 | **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Google Cloud 안팎의 Kubernetes 클러스터를 fleet으로 묶어 관리 |
-| **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Azure/AWS/Google Cloud와의 연동을 위한 통합 솔루션 |
+| **[Oracle Multicloud Hub](https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm)** | OCI | OCI 콘솔에서 AWS, Azure, Google Cloud에 연결된 Oracle 리소스와 네트워크 매핑을 확인 |
 
 ## 벤더가 제공하는 공식 비교 자료
 

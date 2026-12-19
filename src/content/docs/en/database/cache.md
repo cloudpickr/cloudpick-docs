@@ -7,7 +7,7 @@ description: "Compares the concept of in-memory caching, cache patterns, and ven
 
 ## Overview
 
-Database lookups incur disk I/O, taking several to tens of milliseconds. An **in-memory cache** stores frequently accessed data in memory, cutting response time down to microseconds.
+Database lookups are slower than memory access because of disk I/O. An **in-memory cache** keeps frequently accessed data in memory and reduces response time. Redis documentation describes server processing time as being in the sub-microsecond range.
 
 :::note
 For anti-patterns to watch for when operating a cache (using it as permanent storage, not setting TTLs, cache-dependent architecture, etc.), see [Database Operations — Cache Anti-Patterns](../../database/operations/#cache-operations-considerations).
@@ -26,36 +26,36 @@ For anti-patterns to watch for when operating a cache (using it as permanent sto
 
 | Vendor | Service | Engine | Characteristics |
 | --- | --- | --- | --- |
-| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/elasticache/) | Valkey (Redis fork) | **Default recommendation**. Serverless option. Vector search support |
-| AWS | [ElastiCache for Redis](https://docs.aws.amazon.com/elasticache/) | Redis | For compatibility with existing workloads |
-| AWS | [MemoryDB for Valkey](https://docs.aws.amazon.com/memorydb/) | Valkey | Durability guaranteed (disk persistence). Usable as a primary DB |
-| Azure | [Azure Cache for Redis](https://learn.microsoft.com/azure/azure-cache-for-redis/) | Redis | Enterprise tier (based on Redis Enterprise) |
-| Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | **Default recommendation**. Cluster mode, automatic failover |
+| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/elasticache/) | Valkey (Redis fork) | Default engine for new clusters. Serverless option. Search requires node-based Valkey 8.2 or later, and Serverless Valkey 9.0 or 9.1 |
+| AWS | [ElastiCache for Redis](https://docs.aws.amazon.com/elasticache/) | Redis OSS | For compatibility with existing workloads |
+| AWS | [MemoryDB for Valkey](https://docs.aws.amazon.com/memorydb/) | Valkey | Durable in-memory database. Usable as a primary DB |
+| Azure | [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) | Redis Enterprise | Successor to Azure Cache for Redis. Enterprise retires on 2027-03-31; Basic, Standard, and Premium retire on 2028-09-30 |
+| Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | Cluster Mode Enabled/Disabled. Replicas and automatic failover |
 | Google Cloud | [Memorystore for Redis](https://cloud.google.com/memorystore/docs) | Redis | For existing compatibility |
-| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm) | Redis-compatible | Managed Redis cluster |
+| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 8.1 recommended. Valkey 7.2, Redis 7.0 | Managed cache cluster |
 
 :::note
-**What is Valkey?** When Redis changed its license in 2024 (BSD → SSPL/RSALv2), Valkey emerged as an open-source fork under the Linux Foundation. It's compatible with existing Redis clients, and AWS and Google Cloud have switched to it as their default engine. New projects are recommended to use Valkey.
+**What is Valkey?** When Redis changed its license in 2024 (BSD → RSALv2/SSPL), Valkey emerged as a BSD-licensed open-source fork under the Linux Foundation. It is compatible with existing Redis clients. AWS uses Valkey as the default engine for new ElastiCache clusters, and OCI Cache recommends Valkey 8.1 for new deployments.
 :::
 
 ## Valkey/Redis vs. Memcached
 
 | Item | Valkey/Redis | Memcached |
 | --- | --- | --- |
-| **Data structures** | String, Hash, List, Set, Sorted Set, Stream | String only (key-value) |
-| **Persistence** | RDB/AOF snapshots possible | None (pure cache) |
-| **Replication/HA** | Replicas + automatic failover | None (client-side sharding) |
+| **Data structures** | String, Hash, List, Set, Sorted Set, Stream | Simple types (strings and objects) |
+| **Persistence** | RDB/AOF snapshots possible | None |
+| **Replication/HA** | Replicas supported. Automatic failover is configured with Sentinel or equivalent | No replication, no automatic failover |
 | **Pub/Sub** | Supported | Not supported |
-| **Suitable for** | Session store, leaderboards, real-time analytics, Pub/Sub | Simple caching, large-object caching |
+| **Suitable for** | Session store, leaderboards, real-time analytics, Pub/Sub | Simple caching |
 
 ## What to choose when
 
 | Requirement | Recommendation |
 | --- | --- |
-| DB read load distribution (general cache) | ElastiCache/Memorystore Valkey (or Redis) (Cache-Aside) |
+| DB read load distribution (general cache) | ElastiCache and Memorystore Valkey, Azure Managed Redis, OCI Cache (Cache-Aside) |
 | Session store (TTL + structured data) | Valkey / Redis (Hash type) |
 | Primary DB replacement (durability required) | MemoryDB for Valkey |
-| Simple key-value, maximum throughput | Memcached |
+| Simple key-value cache | Memcached |
 | Real-time leaderboard/counters | Valkey / Redis (Sorted Set) |
 
 ## Common mistakes
@@ -84,7 +84,8 @@ For anti-patterns to watch for when operating a cache (using it as permanent sto
 
 ### Azure
 
-- [Azure Cache for Redis documentation](https://learn.microsoft.com/azure/azure-cache-for-redis/)
+- [Azure Managed Redis documentation](https://learn.microsoft.com/en-us/azure/redis/overview)
+- [Azure Cache for Redis retirement FAQ](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq)
 
 ### Google Cloud
 
@@ -92,4 +93,4 @@ For anti-patterns to watch for when operating a cache (using it as permanent sto
 
 ### OCI
 
-- [OCI Cache documentation](https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm)
+- [OCI Cache documentation](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm)

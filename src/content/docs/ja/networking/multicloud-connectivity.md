@@ -93,7 +93,7 @@ flowchart TD
 | AWS → Direct Connect | ~$0.04/GB | 回線費別途 |
 | Azure → ExpressRoute | 含む（Unlimitedプラン） | 回線費に含まれる |
 | Google Cloud → Interconnect | ~$0.05/GB | 回線費別途 |
-| OCI → FastConnect | 10TB/月無料に含まれる | 回線費別途 |
+| OCI → FastConnect | データ転送量に応じた料金なし（プライベートピアリング） | ポート料金と回線費は別途 |
 
 > 上記の数値は文書作成時点のものであり、変更される可能性があります。最新の価格は各ベンダーの公式価格表をご確認ください。
 

@@ -93,7 +93,7 @@ flowchart TD
 | AWS → Direct Connect | ~$0.04/GB | 회선비 별도 |
 | Azure → ExpressRoute | 포함 (Unlimited 플랜) | 회선비에 포함 |
 | Google Cloud → Interconnect | ~$0.05/GB | 회선비 별도 |
-| OCI → FastConnect | 10TB/월 무료에 포함 | 회선비 별도 |
+| OCI → FastConnect | 데이터 전송량에 따른 요금 없음 (프라이빗 피어링) | 포트 및 회선비 별도 |
 
 > 위 수치는 문서 작성 시점 기준이며 변동될 수 있습니다. 최신 가격은 각 벤더 공식 가격표를 확인하세요.
 

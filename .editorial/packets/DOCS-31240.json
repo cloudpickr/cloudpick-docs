@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31240",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "기존 문서의 확인된 오류를 수정하며 문서 기준 마커는 유지한다.",
+    "전체 감사가 미완료이므로 나머지 항목과 링크는 공식 출처 확인 전 보류하며 기준월 승격을 권고하지 않는다."
+  ],
+  "target_path": "src/content/docs/ko/networking/multicloud-connectivity.md",
+  "changed_paths": [
+    "src/content/docs/ko/networking/multicloud-connectivity.md",
+    "src/content/docs/en/networking/multicloud-connectivity.md",
+    "src/content/docs/ja/networking/multicloud-connectivity.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "claim_ledger": [
+    {
+      "claim": "FastConnect 프라이빗 피어링은 전송량 기준 요금 없이 포트 시간 요금이 부과된다.",
+      "source_url": "https://www.oracle.com/cloud/networking/fastconnect/cost-estimator/",
+      "quote": "FastConnect with private peering has no fee based on the amount of data transferred, in either direction.",
+      "checked_at": "2026-12-19T02:52:21Z",
+      "volatile": true,
+      "status": "verified"
+    }
+  ]
+}

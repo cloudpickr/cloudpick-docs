@@ -89,11 +89,11 @@ S3 Metadata는 이전에 10억 객체 초과 버킷에 적용되던 live invento
 
 | 사용 사례 | 설명 | 왜 객체 스토리지인가 |
 | --- | --- | --- |
-| 정적 웹 호스팅 | SPA, 정적 사이트 서빙 | CDN 연동, 서버리스, 무한 확장 |
+| 정적 웹 호스팅 | SPA, 정적 사이트 서빙 | CDN 오리진으로 사용 |
 | 데이터 레이크 | 원본 데이터 저장소 | 스키마 불필요, 저비용 대용량, 다양한 포맷 |
-| 로그/이벤트 아카이브 | 감사 로그, 이벤트 스트림 저장 | append-only, 수명주기 정책으로 자동 아카이빙 |
+| 로그/이벤트 아카이브 | 감사 로그, 이벤트 스트림 저장 | 수명주기 정책으로 자동 아카이빙 |
 | ML 학습 데이터 | 이미지, 텍스트, 피처 스토어 | 대용량 비정형 데이터, 병렬 읽기 |
-| 백업/DR | DB 스냅샷, 시스템 이미지 | 내구성 99.999999999%, 크로스 리전 복제 |
+| 백업/DR | DB 스냅샷, 시스템 이미지 | 복제 옵션으로 별도 리전 사본 유지 |
 | 미디어 저장/스트리밍 | 동영상, 이미지 원본 | 대용량, CDN 오리진, 트랜스코딩 파이프라인 입력 |
 
 :::note
@@ -102,7 +102,7 @@ S3 Metadata는 이전에 10억 객체 초과 버킷에 적용되던 live invento
 
 ## 객체 스토리지의 진화
 
-객체 스토리지는 단순 파일 저장소를 넘어 **데이터 레이크의 기본 저장소**로 자리잡았습니다. 과거에는 데이터 분석을 위해 별도의 데이터 웨어하우스에 데이터를 복사해야 했지만, 이제는 객체 스토리지에 데이터를 그대로 두고 직접 분석하는 **레이크하우스** (Lakehouse) 아키텍처가 표준이 되고 있습니다.
+레이크하우스는 객체 스토리지의 테이블을 분석합니다.
 
 ### 레이크하우스 패턴
 
@@ -120,30 +120,30 @@ S3 Metadata는 이전에 10억 객체 초과 버킷에 적용되던 live invento
 
 | 벤더 | 트리거 | 처리 |
 | --- | --- | --- |
-| AWS | S3 Event Notification | Lambda, Step Functions, EventBridge |
-| Azure | Blob Trigger | Functions, Data Factory |
-| Google Cloud | Cloud Storage Trigger | Cloud Functions, Dataflow |
-| OCI | OCI Events | OCI Functions, Data Flow |
+| AWS | S3 Event Notifications | Lambda, EventBridge를 통한 Step Functions |
+| Azure | Blob Storage 이벤트 (Event Grid) | Functions, Data Factory |
+| Google Cloud | Cloud Storage 이벤트 (Eventarc) | Cloud Run functions |
+| OCI | OCI Events | OCI Functions |
 
 ### 벤더별 데이터 플랫폼 서비스
 
 | 기능 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **데이터 레이크** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **테이블 저장 (Iceberg)** | S3 Tables (PutRows 직접 스트리밍 적재) | Data Lake Storage + Synapse | BigLake (Iceberg 네이티브) | — |
-| **메타데이터 자동 관리** | S3 Metadata (live inventory 10억 초과 월 유지 요금 제거, 2026-12-01부터) | Blob Index Tags | — | — |
-| **벡터 저장/검색** | S3 Vectors (GA) | AI Search + Blob 연동 | BigQuery Vector Index | AI Vector Search (Autonomous DB) |
-| **SQL 직접 쿼리** | S3 Select, Athena | Query Acceleration, Synapse | BigQuery External Tables | OCI Data Flow (Spark) |
+| **데이터 레이크** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + Google Cloud Lakehouse | OCI Object Storage + Oracle AI Data Platform |
+| **테이블 저장 (Iceberg)** | S3 Tables (PutRows 직접 스트리밍 적재) | Fabric OneLake (Iceberg 테이블 바로 가기) | Google Cloud Lakehouse (Iceberg) | Oracle AI Data Platform (OCI Object Storage 기반) |
+| **메타데이터 관리** | S3 Metadata (live inventory) | Blob Index Tags (사용자 지정) | Storage Insights 인벤토리 보고서 | — |
+| **벡터 저장/검색** | S3 Vectors (GA) | AI Search + Blob 연동 | BigQuery Vector Index | Autonomous AI Vector Database |
+| **SQL 직접 쿼리** | Athena | Synapse, Query Acceleration | BigQuery External Tables | OCI Data Flow (Spark) |
 
 :::note
-각 벤더 모두 "스토리지에서 데이터 플랫폼으로"의 방향을 추구하고 있습니다. AWS는 S3 자체에 기능을 내장하는 방향이고, Azure는 Data Lake Storage + Fabric 통합, Google Cloud는 BigLake + BigQuery 통합으로 접근하고 있습니다.
+쿼리 엔진의 지원 포맷과 접근 방법을 확인하세요.
 :::
 
 ## 자주 하는 실수
 
 - **수명주기 정책 미설정** — 수명주기 정책 없이 운영하면 오래된 데이터가 고비용 스토리지 클래스에 계속 남아 불필요한 비용이 누적됩니다.
 - **퍼블릭 접근 방치** — 버킷/컨테이너의 퍼블릭 접근을 차단하지 않으면 민감한 데이터가 인터넷에 노출될 수 있습니다.
-- **버전 관리 미활성화** — 버전 관리를 활성화하지 않으면 실수로 덮어쓰거나 삭제한 데이터를 복구할 수 없습니다.
+- **복구 설정 미확인** — 버전 관리, 일시 삭제 또는 백업의 복구 범위를 확인하세요.
 
 ## 체크리스트
 
@@ -160,7 +160,7 @@ S3 Metadata는 이전에 10억 객체 초과 버킷에 적용되던 live invento
 - [Amazon S3 스토리지 클래스](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/storage-class-intro.html)
 - [S3 Intelligent-Tiering](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/intelligent-tiering.html)
 - [S3 Tables 문서](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-tables.html)
-- [S3 Metadata 문서](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-metadata.html)
+- [S3 Metadata 문서](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html)
 - [AWS Lake Formation 문서](https://docs.aws.amazon.com/ko_kr/lake-formation/)
 - [Amazon Athena 문서](https://docs.aws.amazon.com/ko_kr/athena/)
 
@@ -177,7 +177,7 @@ S3 Metadata는 이전에 10억 객체 초과 버킷에 적용되던 live invento
 - [Google Cloud Storage 문서](https://cloud.google.com/storage/docs)
 - [Cloud Storage 클래스](https://cloud.google.com/storage/docs/storage-classes)
 - [Autoclass 문서](https://cloud.google.com/storage/docs/autoclass)
-- [BigLake 문서](https://cloud.google.com/biglake)
+- [Google Cloud Lakehouse 문서](https://docs.cloud.google.com/lakehouse/docs)
 - [BigQuery External Tables](https://cloud.google.com/bigquery/docs/external-data-cloud-storage)
 
 ### OCI

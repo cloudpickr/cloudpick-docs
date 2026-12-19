@@ -89,11 +89,11 @@ S3 Metadataでは、10億オブジェクトを超えるバケットに適用さ�
 
 | ユースケース | 説明 | なぜオブジェクトストレージなのか |
 | --- | --- | --- |
-| 静的Webホスティング | SPA、静的サイトの配信 | CDN連携、サーバーレス、無限にスケール |
+| 静的Webホスティング | SPA、静的サイトの配信 | CDNオリジンとして利用 |
 | データレイク | 原本データの保存場所 | スキーマ不要、低コストな大容量、多様なフォーマット |
-| ログ/イベントアーカイブ | 監査ログ、イベントストリームの保存 | append-only、ライフサイクルポリシーによる自動アーカイブ |
+| ログ/イベントアーカイブ | 監査ログ、イベントストリームの保存 | ライフサイクルポリシーによる自動アーカイブ |
 | ML学習データ | 画像、テキスト、特徴量ストア | 大容量の非構造化データ、並列読み取り |
-| バックアップ/DR | DBスナップショット、システムイメージ | 耐久性99.999999999%、クロスリージョン複製 |
+| バックアップ/DR | DBスナップショット、システムイメージ | 複製オプションで別リージョンにコピーを保持 |
 | メディア保存/ストリーミング | 動画、画像の原本 | 大容量、CDNオリジン、トランスコーディングパイプラインの入力 |
 
 :::note
@@ -102,7 +102,7 @@ S3 Metadataでは、10億オブジェクトを超えるバケットに適用さ�
 
 ## オブジェクトストレージの進化
 
-オブジェクトストレージは単純なファイル保存場所を超え、**データレイクの基本ストレージ**として定着しました。かつてはデータ分析のために別途のデータウェアハウスへデータをコピーする必要がありましたが、今ではオブジェクトストレージにデータをそのまま置いて直接分析する**レイクハウス**(Lakehouse)アーキテクチャが標準になりつつあります。
+レイクハウスではオブジェクトストレージ上のテーブルをクエリできます。
 
 ### レイクハウスパターン
 
@@ -120,30 +120,30 @@ S3 Metadataでは、10億オブジェクトを超えるバケットに適用さ�
 
 | ベンダー | トリガー | 処理 |
 | --- | --- | --- |
-| AWS | S3 Event Notification | Lambda、Step Functions、EventBridge |
-| Azure | Blob Trigger | Functions、Data Factory |
-| Google Cloud | Cloud Storage Trigger | Cloud Functions、Dataflow |
-| OCI | OCI Events | OCI Functions、Data Flow |
+| AWS | S3 Event Notifications | Lambda、EventBridge経由のStep Functions |
+| Azure | Blob Storageイベント (Event Grid) | Functions、Data Factory |
+| Google Cloud | Cloud Storageイベント (Eventarc) | Cloud Run functions |
+| OCI | OCI Events | OCI Functions |
 
 ### ベンダー別データプラットフォームサービス
 
 | 機能 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **データレイク** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **テーブル保存(Iceberg)** | S3 Tables (PutRowsによる直接ストリーミング取り込み) | Data Lake Storage + Synapse | BigLake(Icebergネイティブ) | — |
-| **メタデータ自動管理** | S3 Metadata (live inventoryの10億超過月次維持料金撤廃、2026-12-01から) | Blob Index Tags | — | — |
-| **ベクトル保存/検索** | S3 Vectors(GA) | AI Search + Blob連携 | BigQuery Vector Index | AI Vector Search(Autonomous DB) |
-| **SQL直接クエリ** | S3 Select、Athena | Query Acceleration、Synapse | BigQuery External Tables | OCI Data Flow(Spark) |
+| **データレイク** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + Google Cloud Lakehouse | OCI Object Storage + Oracle AI Data Platform |
+| **テーブル保存 (Iceberg)** | S3 Tables (PutRowsによる直接ストリーミング取り込み) | Fabric OneLake (Icebergテーブルへのショートカット) | Google Cloud Lakehouse (Iceberg) | Oracle AI Data Platform (OCI Object Storageを利用) |
+| **メタデータ管理** | S3 Metadata (live inventory) | Blob Index Tags (ユーザー定義) | Storage Insightsインベントリレポート | — |
+| **ベクトル保存/検索** | S3 Vectors(GA) | AI Search + Blob連携 | BigQuery Vector Index | Autonomous AI Vector Database |
+| **SQL直接クエリ** | Athena | Synapse、Query Acceleration | BigQuery External Tables | OCI Data Flow (Spark) |
 
 :::note
-どのベンダーも「ストレージからデータプラットフォームへ」という方向性を追求しています。AWSはS3自体に機能を内蔵する方向であり、AzureはData Lake Storage + Fabric統合、Google CloudはBigLake + BigQuery統合というアプローチを取っています。
+クエリエンジンが対応する形式とアクセス方法を確認してください。
 :::
 
 ## よくある間違い
 
 - **ライフサイクルポリシー未設定** — ライフサイクルポリシーなしで運用すると、古いデータが高コストなストレージクラスに留まり続け、不要なコストが積み上がります。
 - **パブリックアクセスの放置** — バケット/コンテナのパブリックアクセスをブロックしないと、機密データがインターネットに露出する可能性があります。
-- **バージョニング未有効化** — バージョニングを有効化していないと、誤って上書き/削除したデータを復旧できません。
+- **復旧設定の確認漏れ** — バージョン管理、ソフト削除、バックアップの復旧範囲を確認してください。
 
 ## チェックリスト
 
@@ -160,7 +160,7 @@ S3 Metadataでは、10億オブジェクトを超えるバケットに適用さ�
 - [Amazon S3ストレージクラス](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/storage-class-intro.html)
 - [S3 Intelligent-Tiering](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/intelligent-tiering.html)
 - [S3 Tablesドキュメント](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-tables.html)
-- [S3 Metadataドキュメント](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-metadata.html)
+- [S3 Metadataドキュメント](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html)
 - [AWS Lake Formationドキュメント](https://docs.aws.amazon.com/ko_kr/lake-formation/)
 - [Amazon Athenaドキュメント](https://docs.aws.amazon.com/ko_kr/athena/)
 
@@ -177,7 +177,7 @@ S3 Metadataでは、10億オブジェクトを超えるバケットに適用さ�
 - [Google Cloud Storageドキュメント](https://cloud.google.com/storage/docs)
 - [Cloud Storageクラス](https://cloud.google.com/storage/docs/storage-classes)
 - [Autoclassドキュメント](https://cloud.google.com/storage/docs/autoclass)
-- [BigLakeドキュメント](https://cloud.google.com/biglake)
+- [Google Cloud Lakehouseドキュメント](https://docs.cloud.google.com/lakehouse/docs)
 - [BigQuery External Tables](https://cloud.google.com/bigquery/docs/external-data-cloud-storage)
 
 ### OCI

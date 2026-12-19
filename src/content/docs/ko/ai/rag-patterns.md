@@ -11,11 +11,11 @@ RAG 기초(벡터 스토어·임베딩·기본 검색)는 [AI 시작하기](../.
 
 ## 기본 RAG의 한계
 
-단순히 "문서 → 임베딩 → 검색 → LLM에 전달"만으로는 실무 품질을 맞추기 어렵습니다. Azure와 AWS 공식 가이드가 공통으로 지적하는 문제:
+단순히 "문서 → 임베딩 → 검색 → LLM에 전달"만으로는 실무 품질을 맞추기 어렵습니다.
 
-- **청킹(Chunking)이 잘못되면 문맥이 잘려서 검색 품질이 떨어집니다.**
-- **검색된 문서 중 정말 관련 있는 것을 상위에 올리는 Re-ranking 없이는 LLM이 엉뚱한 맥락을 참조합니다.**
-- **사용자 질문이 모호하면 벡터 검색만으로는 답을 찾기 어렵습니다.** (예: 대명사, 축약어)
+- **청킹(Chunking)** — Azure 청킹 가이드는 큰 문서를 작은 단위로 나누고, 방식마다 장단점을 시험하라고 합니다. AWS 작성 가이드는 큰 문서를 더 작은 단위로 나누면 검색과 인덱싱이 쉬워진다고 합니다.
+- **Re-ranking** — 검색 결과의 관련도 순서를 다시 매기는 패턴입니다.
+- **모호한 질문** — 대명사나 축약어가 있으면 질문을 풀어 검색하는 편이 낫습니다.
 
 출처:
 - [Azure — Develop a RAG Solution: Chunking Phase](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)
@@ -35,16 +35,16 @@ RAG 기초(벡터 스토어·임베딩·기본 검색)는 [AI 시작하기](../.
 | **Semantic** | 의미가 비슷한 문장을 묶어 분할 | 긴 설명문 |
 | **Document-structure** | 헤딩, 섹션 기반 분할 | 매뉴얼, 위키, 기술 문서 |
 
-Azure 공식 가이드는 `Fixed-size` → `Recursive` → `Document-structure` 순으로 난이도를 높이며 시도할 것을 권장합니다 ([Chunking Phase 문서](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)).
+Azure 청킹 가이드는 구조가 적은 문서에 문장 단위 분할이나 중첩이 있는 고정 크기 분할을 안내하고, 여러 방식을 시험해 고르라고 합니다 ([Chunking Phase 문서](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)).
 
 ### 청크 크기 가이드
 
 - **너무 작으면** — 문맥이 부족해서 검색된 조각이 의미를 잃음
 - **너무 크면** — 한 청크에 여러 주제가 섞여 검색 정확도 하락, LLM 토큰 소비 증가
 
-일반적인 시작점 (Azure 가이드):
-- 청크 크기: **500–1500 토큰**
-- 중첩(Overlap): 청크 간 10–20% 겹침으로 문맥 유실 방지
+Azure AI Search 청킹 문서가 권하는 시작점([청킹](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents)):
+- 청크 크기: **512토큰**
+- 중첩(Overlap): **25%**(128토큰)
 
 :::note
 청크 크기는 한 번 정해도 끝이 아닙니다. 대표 질문으로 검색 품질을 측정하고 조정하는 반복 작업이 필요합니다.
@@ -54,9 +54,9 @@ Azure 공식 가이드는 `Fixed-size` → `Recursive` → `Document-structure` 
 
 | 벤더 | 지원 방식 | 참고 |
 | --- | --- | --- |
-| AWS Bedrock Knowledge Bases | 기본, 고정 크기, 계층적(Hierarchical), 시맨틱(Semantic) 청킹 | [Knowledge Bases 청킹 옵션](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html) |
+| AWS Bedrock Knowledge Bases | 기본, 고정 크기, 계층적(Hierarchical), 시맨틱(Semantic) 청킹 | [Knowledge Bases 청킹 옵션](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html) |
 | Azure AI Search (Foundry IQ) | 통합 벡터화 시 자동 청킹, 사용자 정의 가능 | [Azure AI Search 청킹](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents) |
-| Vertex AI RAG Engine | 청크 크기/중첩 설정, RagManagedDb 자동 관리 | [RAG Engine 문서](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) |
+| RAG Engine (Gemini platform) | 기본 청크 1,024토큰, 중첩 256토큰 | [RAG Engine 변환](https://docs.cloud.google.com/gemini/platform/build/rag-engine/fine-tune-rag-transformations) |
 
 ### 관리형 RAG 파이프라인
 
@@ -64,9 +64,9 @@ Azure 공식 가이드는 `Fixed-size` → `Recursive` → `Document-structure` 
 
 | 벤더 | 서비스 | 특징 |
 | --- | --- | --- |
-| AWS | [Amazon Bedrock Managed Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) | **2026.06 GA**. 6개 네이티브 데이터 커넥터(S3, SharePoint, Confluence, Web Crawler, Google Drive, OneDrive), **Smart Parsing**(멀티포맷 자동 파싱), **Agentic Retriever**(복잡한 멀티스텝 쿼리를 에이전트가 분해·검색), 관리형 벡터 스토어. AgentCore Gateway MCP 통합 |
-| Azure | [Azure AI Search (Foundry IQ)](https://learn.microsoft.com/azure/search/) | 통합 벡터화, 시맨틱 랭커 내장, 커스텀 스킬 파이프라인. Microsoft Foundry 포털의 관리형 지식 계층으로도 활용 |
-| Google Cloud | [RAG Engine (Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) | 소스 연결 → 임베딩 → 검색을 통합 관리. **Cross Corpus Retrieval**(여러 RAG 코퍼스 동시 검색, 프리뷰). RagManagedDb로 인프라 자동 관리 |
+| AWS | [Amazon Bedrock Managed Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) | **2026.06 GA**. 6개 네이티브 데이터 커넥터(S3, SharePoint, Confluence, Web Crawler, Google Drive, OneDrive), **Smart Parsing**(멀티포맷 자동 파싱), **Agentic Retriever**(복잡한 멀티스텝 쿼리를 분해·검색), 관리형 벡터 스토어. Amazon Bedrock AgentCore 통합과 MCP 호환 |
+| Azure | [Azure AI Search (Foundry IQ)](https://learn.microsoft.com/azure/search/) | 통합 벡터화, 시맨틱 랭커, 스킬셋 파이프라인. 에이전트가 Microsoft Foundry 포털의 지식 베이스에 연결할 수 있음 |
+| Google Cloud | [RAG Engine (Gemini platform)](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | 데이터 수집, 변환, 임베딩, 인덱싱, 검색을 통합 관리. **Cross Corpus Retrieval**은 `us-central1`에서만 제공. Serverless 모드는 프리뷰이며 `us-central1`에서만 제공되고, 이 모드에서는 RagManagedDb를 벡터 DB로 쓸 수 없음 |
 
 :::note
 관리형 RAG는 빠른 프로토타이핑에 적합하지만, 청킹 로직이나 검색 알고리즘을 세밀하게 조정해야 하는 경우에는 직접 구축이 더 유리할 수 있습니다.

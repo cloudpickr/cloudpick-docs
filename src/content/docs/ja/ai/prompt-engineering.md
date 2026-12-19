@@ -99,7 +99,7 @@ Claudeはthinkingがオフのとき、chain-of-thoughtプロンプトを使え�
 質問: 契約書に「甲」と「乙」という表現が出てきますが、どういう意味ですか?
 ```
 
-ほとんどのAPIでは、システムプロンプト(System Prompt)を別途指定できます([Anthropicガイド](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts))。
+Claudeではシステムプロンプトで役割を指定できます([Anthropicガイド](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices))。Googleは、多くのモデルAPIでシステム指示を専用パラメーターで指定すると案内しています([Gemini platformのプロンプト戦略](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies))。
 
 ### 出力形式の強制
 
@@ -119,8 +119,8 @@ Claudeはthinkingがオフのとき、chain-of-thoughtプロンプトを使え�
 ```
 
 一部のベンダーは**構造化された出力(Structured Output)** をネイティブでサポートしています。
-- [Microsoft Foundry Structured Outputs](https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs)
-- [Vertex AI Controlled Generation](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output)
+- [Microsoft Foundry Structured Outputs](https://learn.microsoft.com/azure/foundry/openai/how-to/structured-outputs)
+- [Gemini platform Structured output](https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output)
 
 ### ReAct (Reasoning + Acting)
 
@@ -145,7 +145,7 @@ Answer: 2024年オリンピック開催地はパリであり、ソウルとの�
 **出典:**
 - 論文: [Yao et al., 2022 — ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - [AWS — Using Tools (Function Calling) with Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html)
-- [Anthropic — Tool use](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview)
+- [Anthropic — Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 ## 技法の選択基準
 
@@ -154,16 +154,16 @@ Answer: 2024年オリンピック開催地はパリであり、ソウルとの�
 | 状況 | 推奨技法 | 理由 / 注意 |
 | --- | --- | --- |
 | 単純な分類・抽出・変換 | Zero-shot | 例なしで十分。トークンの無駄を最小化 |
-| 出力形式・トーンが難しい | Few-shot | 2〜5個の例で形式を「見せる」。例が偏らないように |
-| 多段階推論・数学・論理 | Chain-of-Thought | 中間推論を誘導。**ただし推論特化モデル(o系、推論モード)はCoTを内蔵するため明示的CoTは不要または逆効果** |
+| 出力形式・トーンが難しい | Few-shot | 例で形式を示す。Claudeは例を3–5個含めるよう勧めています |
+| 多段階推論・数学・論理 | Chain-of-Thought | ClaudeはthinkingがオフのときCoTを使える。OpenAIのガイドはGPT-5のreasoningモデルに中間手順をすべて指定しないよう求めている |
 | 構造化出力(JSONなど)が必須 | 出力形式の強制 + スキーマ | プロンプト指示より**ネイティブの構造化出力/関数呼び出しAPI**(対応時)の方が信頼性が高い |
 | 外部ツール・検索と結合 | ReAct / ツール呼び出し | エージェントワークフロー。ループコスト・無限ループ防止策が必要 |
 | 一貫した役割・ポリシー適用 | System Prompt / Persona | セッション全体に固定。ユーザー入力で上書きされないように |
 
 **モデルタイプ別の考慮:**
 
-- **汎用モデル(GPT-6、Claude Sonnetなど)**: Few-shot・CoTが品質を有意に向上させる。
-- **推論特化モデル(o系、Claude推論モードなど)**: 内部で推論するため「段階的に考えて」等の指示は不要で、過度なCoT指示はむしろ性能・コストに不利になり得る。
+- **Claude**: thinkingがオフのとき、chain-of-thoughtプロンプトを使える。
+- **GPT-5のreasoningモデル**: OpenAIのガイドは、明確な目標・強い制約・明示的な出力契約を示し、中間手順をすべて指定しないよう求めている。
 - **コスト観点**: Few-shotの例やCoTは入力トークンを増やす。反復呼び出しが多い経路では例数・推論長を最小化するかプロンプトキャッシングを活用する。
 
 :::note

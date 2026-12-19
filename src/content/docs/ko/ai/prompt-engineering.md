@@ -99,7 +99,7 @@ Claude는 thinking이 꺼져 있을 때 chain-of-thought 프롬프트를 쓸 수
 질문: 계약서에 '갑'과 '을' 표현이 나오는데 무슨 뜻인가요?
 ```
 
-대부분의 API는 시스템 프롬프트(System Prompt)를 별도로 지정할 수 있습니다 ([Anthropic 가이드](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts)).
+Claude는 시스템 프롬프트로 역할을 지정할 수 있습니다 ([Anthropic 가이드](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)). Google은 많은 모델 API가 시스템 지시를 별도 매개변수로 받는다고 안내합니다 ([Gemini platform 프롬프트 전략](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)).
 
 ### 출력 형식 강제
 
@@ -119,8 +119,8 @@ Claude는 thinking이 꺼져 있을 때 chain-of-thought 프롬프트를 쓸 수
 ```
 
 일부 벤더는 **구조화된 출력(Structured Output)** 을 네이티브로 지원합니다:
-- [Microsoft Foundry Structured Outputs](https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs)
-- [Vertex AI Controlled Generation](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output)
+- [Microsoft Foundry Structured Outputs](https://learn.microsoft.com/azure/foundry/openai/how-to/structured-outputs)
+- [Gemini platform Structured output](https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output)
 
 ### ReAct (Reasoning + Acting)
 
@@ -145,7 +145,7 @@ Answer: 2024년 올림픽 개최지는 파리이며, 서울과의 거리는 약 
 **출처:**
 - 논문: [Yao et al., 2022 — ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - [AWS — Using Tools (Function Calling) with Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html)
-- [Anthropic — Tool use](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview)
+- [Anthropic — Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 ## 기법 선택 기준
 
@@ -154,16 +154,16 @@ Answer: 2024년 올림픽 개최지는 파리이며, 서울과의 거리는 약 
 | 상황 | 권장 기법 | 이유 / 주의 |
 | --- | --- | --- |
 | 단순 분류·추출·변환 | Zero-shot | 예시 없이도 충분. 토큰 낭비 최소화 |
-| 출력 형식·톤이 까다로움 | Few-shot | 예시 2–5개로 형식을 "보여주기". 예시가 편향되지 않게 |
-| 다단계 추론·수학·논리 | Chain-of-Thought | 중간 추론을 유도. **단, 추론 특화 모델(o-시리즈, 추론 모드)은 CoT를 내장하므로 명시적 CoT가 불필요하거나 역효과** |
+| 출력 형식·톤이 까다로움 | Few-shot | 예시로 형식을 보여주기. Claude는 예시 3–5개를 권함 |
+| 다단계 추론·수학·논리 | Chain-of-Thought | Claude는 thinking이 꺼져 있을 때 CoT를 쓸 수 있음. OpenAI 가이드는 GPT-5 reasoning 모델에 중간 단계를 모두 지정하지 말라고 함 |
 | 구조화 출력(JSON 등)이 필수 | 출력 형식 강제 + 스키마 | 프롬프트 지시보다 **네이티브 구조화 출력/함수 호출 API**(지원 시)가 더 신뢰성 높음 |
 | 외부 도구·검색과 결합 | ReAct / 도구 호출 | 에이전트 워크플로. 루프 비용·무한루프 방지 장치 필요 |
 | 일관된 역할·정책 적용 | System Prompt / Persona | 세션 전반에 고정. 사용자 입력으로 덮어쓰이지 않게 |
 
 **모델 유형별 고려:**
 
-- **일반 모델(GPT-6, Claude Sonnet 등)**: Few-shot·CoT가 품질을 유의미하게 끌어올림.
-- **추론 특화 모델(o-시리즈, Claude 추론 모드 등)**: 내부적으로 추론하므로 "단계별로 생각하라" 류 지시가 불필요하고, 과도한 CoT 지시는 오히려 성능·비용에 불리할 수 있음.
+- **Claude**: thinking이 꺼져 있을 때 chain-of-thought 프롬프트를 쓸 수 있습니다.
+- **GPT-5 reasoning 모델**: OpenAI 가이드는 명확한 목표, 강한 제약, 명시적 출력 계약을 주고 중간 단계를 모두 지정하지 말라고 합니다.
 - **비용 관점**: Few-shot 예시와 CoT는 입력 토큰을 늘립니다. 반복 호출이 많은 경로에서는 예시 수·추론 길이를 최소화하거나 프롬프트 캐싱을 활용합니다.
 
 :::note

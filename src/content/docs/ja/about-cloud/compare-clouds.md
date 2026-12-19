@@ -72,7 +72,7 @@ Amazonのeコマースインフラから出発したAWSは、成熟したサー�
 
 Microsoftのエンタープライズソフトウェアエコシステム（Microsoft 365、Active Directory、Dynamics 365）と緊密に統合されます。既存のMicrosoft環境を利用する企業にとって、導入経路が比較的明確です。
 
-- **主な強み:** Microsoft 365/AD統合、ハイブリッド（Azure Arc、Azure Stack）、エンタープライズ契約（EA）
+- **主な強み:** Microsoft 365/AD統合、ハイブリッド（Azure Arc、Azure Local）、エンタープライズ契約（EA）
 - **差別化ポイント:** Microsoft Foundry（旧Azure AI Foundry）、同一地理内のリージョンペア（一部例外あり）で DR を設計できる場合、GitHub/VS Code統合
 - **注意点:** サービスのリブランディングが頻繁なため、最新名称を公式ドキュメントで確認すること。リージョンごとにサービス可用性が異なる場合がある
 
@@ -110,7 +110,7 @@ Oracleのデータベース技術力をクラウドに拡張したOCIは、Oracl
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | AWS/Google Cloud/オンプレミスのサーバー、Kubernetes、DBをAzure Portalで統合管理 |
 | **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Google Cloud内外のKubernetesクラスターをfleetとしてまとめて管理 |
-| **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Azure/AWS/Google Cloudとの連携のための統合ソリューション |
+| **[Oracle Multicloud Hub](https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm)** | OCI | OCIコンソールでAWS、Azure、Google Cloudに接続されたOracleリソースとネットワーク対応を確認 |
 
 ## ベンダーが提供する公式比較資料
 

@@ -72,7 +72,7 @@ AWS, which grew out of Amazon's e-commerce infrastructure, has a mature service 
 
 Azure integrates tightly with Microsoft's enterprise software ecosystem (Microsoft 365, Active Directory, Dynamics 365). Organizations already running a Microsoft environment tend to have a relatively clear adoption path.
 
-- **Core strength:** Microsoft 365/AD integration, hybrid (Azure Arc, Azure Stack), Enterprise Agreements (EA)
+- **Core strength:** Microsoft 365/AD integration, hybrid (Azure Arc, Azure Local), Enterprise Agreements (EA)
 - **Differentiators:** Microsoft Foundry (formerly Azure AI Foundry), DR design where a region pair usually sits in the same geography, with some exceptions, GitHub/VS Code integration
 - **Caveats:** Service rebranding happens frequently, so verify current naming in official docs. Service availability can vary by region.
 
@@ -110,7 +110,7 @@ Services that let you manage resources in another cloud through your own managem
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | Unified management of AWS/Google Cloud/on-premises servers, Kubernetes, and DBs from the Azure Portal |
 | **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Groups Kubernetes clusters inside and outside Google Cloud into a fleet for joint management |
-| **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Integrated solution for interoperability with Azure/AWS/Google Cloud |
+| **[Oracle Multicloud Hub](https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm)** | OCI | From the OCI Console, inspect Oracle resources and network mappings linked to AWS, Azure, and Google Cloud |
 
 ## Official Comparison Materials from Vendors
 

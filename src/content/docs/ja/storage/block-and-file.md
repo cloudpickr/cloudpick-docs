@@ -102,11 +102,11 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 ## 主な違い
 
-**AWS** — EBSのボリュームタイプが最も細分化されており、Multi-AZ VolumesとAdaptive Volumes(使用量ベース課金)を提供します。FSxでWindows/Lustre/NetApp/OpenZFSの4種類のファイルシステムをマネージドで提供します。EFSはサーバーレスで容量管理が不要です。
+**AWS** — EBSはMulti-AZ VolumesとAdaptive Volumesを提供します。FSxはWindows File Server、Lustre、NetApp ONTAP、OpenZFSに対応し、EFSは容量を自動拡張します。
 
-**Azure** — Azure FilesがSMBとNFSの両方をサポートし、Windows/Linux混在環境に有利です。File Syncでオンプレミスのファイルサーバーをクラウドと同期できます。Managed Diskスナップショットには削除防止のための不変ポリシー(Public Preview、最大90日)を適用できます。
+**Azure** — VM復元ポイントのInstant Access(GA)では、バックグラウンドコピー中にPremium SSD v2とUltra Diskの復元を開始できます。Managed Diskのスナップショット不変ポリシーはPublic Previewで、保管期間は最大90日です。Azure FilesはSMBまたはNFS共有を提供し、Azure NetApp Filesはデュアルプロトコルボリュームに対応します。
 
-**Google Cloud** — Hyperdiskによりブロックストレージの性能をプロビジョニング後も動的に調整できます。FilestoreはEnterpriseティアでリージョン間複製をサポートします。
+**Google Cloud** — FilestoreのZonal、Regional、単一共有のEnterpriseはリージョン間の非同期レプリケーションに対応します。NetApp VolumesはSMBとNFSのデュアルプロトコルボリュームに対応します。
 
 **OCI** — Block Volumesはオンラインでのサイズ変更と性能ティア変更をサポートし、File StorageはNFSv3ベースでスナップショットとクロスAD複製を提供します。
 
@@ -114,13 +114,13 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 | こういう場合 | これを選択 |
 | --- | --- |
-| 高性能DB用の低遅延ブロックストレージが必要なとき | AWS EBS io2 Block ExpressまたはAzure Ultra Disk |
-| ブロックストレージのIOPSを運用中に動的に変更したいとき | AWS EBS gp3またはGoogle Cloud Hyperdisk |
-| AZ障害時でもブロックディスクが維持される必要があるとき | AWS EBS Multi-AZ Volumes(gp3/io2)、Azure ZRS DiskまたはGoogle Cloud Regional Persistent Disk |
+| 高性能DB向けに低レイテンシのブロックストレージが必要 | EBS io2a/io2、Azure Ultra Disk、Hyperdisk Extreme、OCI Ultra High Performance |
+| ブロックストレージのIOPSを運用中に調整したい | EBS gp3またはHyperdisk Balanced |
+| AZ障害時もブロックディスクのデータを維持したい | EBS Multi-AZ、Azure ZRS、Hyperdisk Balanced High Availability、Regional Persistent Disk |
 | 複数サーバーが同時にファイルを共有する必要があるとき(NFS) | AWS EFSまたはGoogle Cloud Filestore |
-| Windows SMB + Linux NFS混在環境のとき | Azure Files |
+| SMBとNFSで同じデータを共有したい | Azure NetApp Files、FSx for NetApp ONTAP、Google Cloud NetApp Volumesのデュアルプロトコルボリューム |
 | オンプレミスのファイルサーバーをクラウドと同期するとき | Azure File Sync |
-| HPC用の高性能ファイルシステムが必要なとき | AWS FSx for Lustre |
+| HPC向けに高性能ファイルシステムが必要 | FSx for Lustre、Azure Managed Lustre、Google Cloud Managed Lustre、OCI File Storage with Lustre |
 
 ## 統合バックアップ管理
 
@@ -128,10 +128,10 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | AWS Backup | EBS、EFS、RDS、DynamoDB、S3などを統合管理。クロスリージョン/クロスアカウントバックアップ |
-| Azure | Azure Backup | VM、Disks、Files、SQL、Blobなどを統合。Recovery Services Vault |
-| Google Cloud | Backup and DR Service | Compute Engine、GKE、Cloud SQLなどを統合 |
-| OCI | OCI Backup | Block Volume、Boot Volume、DBバックアップを統合管理 |
+| AWS | AWS Backup | EBS、EFS、RDS、DynamoDB、S3など。リソースに応じてリージョン間・アカウント間コピーに対応 |
+| Azure | Azure Backup | VM、Files、VM上のSQL ServerにはRecovery Services vault。Disks、BlobはBackup vaultで管理 |
+| Google Cloud | Backup and DR Service | Compute Engine、Cloud SQL、AlloyDB、Filestoreなど。GKEには別サービスのBackup for GKEを使用 |
+| OCI | Block Volumeバックアップ / Autonomous Recovery Service | ブロック・ブートボリュームはBlock Volume、Oracle DBはRecovery Serviceで保護 |
 
 :::note
 バックアップ周期の設計、3-2-1ルール、ランサムウェア対策、DRとの関係などの詳細は[バックアップと復旧](../../storage/backup/)を参照してください。
@@ -139,9 +139,9 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 ## よくある間違い
 
-- **ファイルストレージをWebサーバーのデプロイ原本として使用** — オンプレミスのNASパターンをそのまま持ち込み、オブジェクトストレージ比で5～10倍のコストが発生
+- **静的ウェブコンテンツにファイルストレージを使用** — オブジェクトストレージとCDNを検討してください。
 - **ボリュームサイズを過度に大きくプロビジョニング** — 縮小ができないため後から減らせない。必要な分だけ割り当て、オンライン拡張を活用する
-- **ブロックストレージのAZ依存性を見落とす** — 別のAZのインスタンスにボリュームを接続できず、AZ障害時に復旧が遅延する
+- **ゾーン型ブロックストレージのAZ制約を見落とす** — ボリュームの接続範囲と、別のゾーンでの復元やフェールオーバーの手順を確認してください。
 
 ## チェックリスト
 
@@ -170,11 +170,11 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 ### Google Cloud
 
-- [Persistent Diskドキュメント](https://cloud.google.com/compute/docs/disks)
-- [Hyperdiskドキュメント](https://cloud.google.com/compute/docs/disks/hyperdisks)
-- [Regional Persistent Disk](https://cloud.google.com/compute/docs/disks/regional-persistent-disk)
-- [Filestoreドキュメント](https://cloud.google.com/filestore/docs)
-- [Machine Image](https://cloud.google.com/compute/docs/machine-images)
+- [Persistent Diskドキュメント](https://docs.cloud.google.com/compute/docs/disks)
+- [Hyperdiskドキュメント](https://docs.cloud.google.com/compute/docs/disks/hyperdisks)
+- [Regional Persistent Disk](https://docs.cloud.google.com/compute/docs/disks/regional-persistent-disk)
+- [Filestoreドキュメント](https://docs.cloud.google.com/filestore/docs)
+- [Machine Image](https://docs.cloud.google.com/compute/docs/machine-images)
 
 ### OCI
 

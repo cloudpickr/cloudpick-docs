@@ -102,11 +102,11 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ## 핵심 차이점
 
-**AWS** — EBS 볼륨 타입이 가장 세분화되어 있고, Multi-AZ Volumes와 Adaptive Volumes(사용량 기반 과금)를 제공합니다. FSx로 Windows/Lustre/NetApp/OpenZFS 4종의 파일 시스템을 관리형으로 제공합니다. EFS는 서버리스로 용량 관리가 불필요합니다.
+**AWS** — EBS는 Multi-AZ Volumes와 Adaptive Volumes를 제공합니다. FSx는 Windows File Server, Lustre, NetApp ONTAP, OpenZFS를 지원하며 EFS는 용량을 자동 확장합니다.
 
-**Azure** — Azure Files가 SMB와 NFS를 모두 지원하여 Windows/Linux 혼합 환경에 유리합니다. File Sync로 온프레미스 파일 서버를 클라우드와 동기화할 수 있습니다. Managed Disk 스냅샷에는 삭제 방지를 위한 불변 정책(Public Preview, 최대 90일)을 적용할 수 있습니다.
+**Azure** — Premium SSD v2와 Ultra Disk는 VM 복원 지점의 Instant Access(GA)로 백그라운드 복사 중에도 복원을 시작할 수 있습니다. Managed Disk 스냅샷의 불변 정책은 Public Preview이며 보존 기간은 최대 90일입니다. Azure Files는 SMB 또는 NFS 공유를 제공하며 Azure NetApp Files는 이중 프로토콜 볼륨을 지원합니다.
 
-**Google Cloud** — Hyperdisk로 블록 스토리지 성능을 프로비저닝 후에도 동적으로 조절할 수 있습니다. Filestore는 Enterprise 티어에서 리전 간 복제를 지원합니다.
+**Google Cloud** — Filestore의 Zonal, Regional, 단일 공유 Enterprise는 리전 간 비동기 복제를 지원합니다. NetApp Volumes는 SMB와 NFS의 이중 프로토콜 볼륨을 지원합니다.
 
 **OCI** — Block Volumes는 온라인 크기 변경과 성능 티어 변경을 지원하며, File Storage는 NFSv3 기반으로 스냅샷과 크로스 AD 복제를 제공합니다.
 
@@ -114,13 +114,13 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 | 이럴 때 | 이것을 선택 |
 | --- | --- |
-| 고성능 DB용 저지연 블록 스토리지가 필요할 때 | AWS EBS io2 Block Express 또는 Azure Ultra Disk |
-| 블록 스토리지 IOPS를 운영 중 동적으로 변경하고 싶을 때 | AWS EBS gp3 또는 Google Cloud Hyperdisk |
-| AZ 장애에도 블록 디스크가 유지되어야 할 때 | AWS EBS Multi-AZ Volumes(gp3/io2), Azure ZRS Disk 또는 Google Cloud Regional Persistent Disk |
+| 고성능 DB용 저지연 블록 스토리지가 필요할 때 | EBS io2a/io2, Azure Ultra Disk, Hyperdisk Extreme 또는 OCI Ultra High Performance |
+| 블록 스토리지 IOPS를 운영 중 동적으로 변경하고 싶을 때 | AWS EBS gp3 또는 Google Cloud Hyperdisk Balanced |
+| AZ 장애에도 블록 디스크 데이터가 유지되어야 할 때 | EBS Multi-AZ, Azure ZRS, Hyperdisk Balanced High Availability 또는 Regional Persistent Disk |
 | 여러 서버가 동시에 파일을 공유해야 할 때 (NFS) | AWS EFS 또는 Google Cloud Filestore |
-| Windows SMB + Linux NFS 혼합 환경일 때 | Azure Files |
+| 같은 데이터를 SMB와 NFS로 공유할 때 | Azure NetApp Files, FSx for NetApp ONTAP 또는 Google Cloud NetApp Volumes의 이중 프로토콜 볼륨 |
 | 온프레미스 파일 서버를 클라우드와 동기화할 때 | Azure File Sync |
-| HPC용 고성능 파일 시스템이 필요할 때 | AWS FSx for Lustre |
+| HPC용 고성능 파일 시스템이 필요할 때 | FSx for Lustre, Azure Managed Lustre, Google Cloud Managed Lustre 또는 OCI File Storage with Lustre |
 
 ## 통합 백업 관리
 
@@ -128,10 +128,10 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3 등 통합 관리. 크로스 리전/크로스 계정 백업 |
-| Azure | Azure Backup | VM, Disks, Files, SQL, Blob 등 통합. Recovery Services Vault |
-| Google Cloud | Backup and DR Service | Compute Engine, GKE, Cloud SQL 등 통합 |
-| OCI | OCI Backup | Block Volume, Boot Volume, DB 백업 통합 관리 |
+| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3 등. 리소스별 리전 간·계정 간 백업 복사 |
+| Azure | Azure Backup | VM, Files, VM의 SQL Server는 Recovery Services vault. Disks, Blob은 Backup vault에서 관리 |
+| Google Cloud | Backup and DR Service | Compute Engine, Cloud SQL, AlloyDB, Filestore 등. GKE는 별도 Backup for GKE |
+| OCI | Block Volume 백업 / Autonomous Recovery Service | 블록·부트 볼륨은 Block Volume, Oracle DB는 Recovery Service에서 보호 |
 
 :::note
 백업 주기 설계, 3-2-1 규칙, 랜섬웨어 대비, DR과의 관계 등 상세는 [백업과 복구](../../storage/backup/)를 참고하세요.
@@ -139,9 +139,9 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ## 자주 하는 실수
 
-- **파일 스토리지를 웹 서버 배포 원본으로 사용** — 온프레미스 NAS 패턴을 그대로 가져와 객체 스토리지 대비 5–10배 비용 발생
+- **정적 웹 콘텐츠에 파일 스토리지 사용** — 객체 스토리지와 CDN을 검토하세요.
 - **볼륨 크기를 과도하게 크게 프로비저닝** — 축소가 불가능하므로 나중에 줄일 수 없음. 필요한 만큼만 할당하고 온라인 확장 활용
-- **블록 스토리지의 AZ 종속성을 간과** — 다른 AZ의 인스턴스에 볼륨을 연결할 수 없어 AZ 장애 시 복구가 지연됨
+- **영역형 블록 스토리지의 AZ 제약을 간과** — 볼륨 연결 범위와 다른 영역에서 복원하거나 장애 조치하는 절차를 확인하세요.
 
 ## 체크리스트
 
@@ -170,11 +170,11 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ### Google Cloud
 
-- [Persistent Disk 문서](https://cloud.google.com/compute/docs/disks)
-- [Hyperdisk 문서](https://cloud.google.com/compute/docs/disks/hyperdisks)
-- [Regional Persistent Disk](https://cloud.google.com/compute/docs/disks/regional-persistent-disk)
-- [Filestore 문서](https://cloud.google.com/filestore/docs)
-- [Machine Image](https://cloud.google.com/compute/docs/machine-images)
+- [Persistent Disk 문서](https://docs.cloud.google.com/compute/docs/disks)
+- [Hyperdisk 문서](https://docs.cloud.google.com/compute/docs/disks/hyperdisks)
+- [Regional Persistent Disk](https://docs.cloud.google.com/compute/docs/disks/regional-persistent-disk)
+- [Filestore 문서](https://docs.cloud.google.com/filestore/docs)
+- [Machine Image](https://docs.cloud.google.com/compute/docs/machine-images)
 
 ### OCI
 

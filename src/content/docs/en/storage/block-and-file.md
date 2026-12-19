@@ -102,11 +102,11 @@ Consider object storage with a CDN for static assets and container images for ap
 
 ## Key Differences
 
-**AWS** — EBS has the most granular set of volume types and offers Multi-AZ Volumes and Adaptive Volumes (usage-based billing). FSx provides four managed file systems: Windows, Lustre, NetApp, and OpenZFS. EFS is serverless, so no capacity management is required.
+**AWS** — EBS offers Multi-AZ and Adaptive Volumes. FSx supports Windows File Server, Lustre, NetApp ONTAP, and OpenZFS. EFS scales automatically.
 
-**Azure** — Azure Files supports both SMB and NFS, making it advantageous for mixed Windows/Linux environments. File Sync lets you synchronize an on-premises file server with the cloud. Managed Disk snapshots can use an immutability policy (Public Preview; up to 90 days) to prevent deletion.
+**Azure** — VM restore point Instant Access (GA) starts Premium SSD v2 and Ultra Disk restores during background copy. Managed Disk snapshot immutability (Public Preview) supports up to 90 days. Azure Files offers SMB or NFS shares. Azure NetApp Files supports dual protocol.
 
-**Google Cloud** — Hyperdisk allows block storage performance to be adjusted dynamically even after provisioning. Filestore supports cross-region replication on the Enterprise tier.
+**Google Cloud** — Filestore Zonal, Regional, and single-share Enterprise support async cross-region replication. NetApp Volumes supports SMB/NFS dual protocol.
 
 **OCI** — Block Volumes support online resizing and performance tier changes, while File Storage is NFSv3-based and offers snapshots and cross-AD replication.
 
@@ -114,13 +114,13 @@ Consider object storage with a CDN for static assets and container images for ap
 
 | When | Choose this |
 | --- | --- |
-| You need low-latency block storage for a high-performance DB | AWS EBS io2 Block Express or Azure Ultra Disk |
-| You want to change block storage IOPS dynamically during operation | AWS EBS gp3 or Google Cloud Hyperdisk |
-| Block disks must survive an AZ failure | AWS EBS Multi-AZ Volumes (gp3/io2), Azure ZRS Disk, or Google Cloud Regional Persistent Disk |
+| Low-latency storage for a high-performance DB | EBS io2a/io2, Azure Ultra Disk, Hyperdisk Extreme, or OCI Ultra High Performance |
+| Adjust block storage IOPS while running | EBS gp3 or Hyperdisk Balanced |
+| Retain block data during an AZ outage | EBS Multi-AZ, Azure ZRS, Hyperdisk Balanced High Availability, or Regional Persistent Disk |
 | Multiple servers need to share files concurrently (NFS) | AWS EFS or Google Cloud Filestore |
-| Mixed Windows SMB + Linux NFS environment | Azure Files |
+| Share data over SMB and NFS | Dual-protocol volumes on Azure NetApp Files, FSx for NetApp ONTAP, or NetApp Volumes |
 | Synchronizing an on-premises file server with the cloud | Azure File Sync |
-| You need a high-performance file system for HPC | AWS FSx for Lustre |
+| High-performance file system for HPC | FSx for Lustre, Azure Managed Lustre, Google Cloud Managed Lustre, or OCI File Storage with Lustre |
 
 ## Integrated Backup Management
 
@@ -128,10 +128,10 @@ Snapshots operate at the individual volume level, but integrated backup services
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | AWS Backup | Integrated management of EBS, EFS, RDS, DynamoDB, S3, and more. Cross-region/cross-account backup |
-| Azure | Azure Backup | Integrates VMs, Disks, Files, SQL, Blob, and more. Recovery Services Vault |
-| Google Cloud | Backup and DR Service | Integrates Compute Engine, GKE, Cloud SQL, and more |
-| OCI | OCI Backup | Integrated management of Block Volume, Boot Volume, and DB backups |
+| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3, and more. Cross-region and cross-account copies vary by resource |
+| Azure | Azure Backup | Recovery Services vault for VMs, Files, and SQL Server on VMs. Backup vault for Disks and Blob |
+| Google Cloud | Backup and DR Service | Compute Engine, Cloud SQL, AlloyDB, Filestore, and more. GKE uses the separate Backup for GKE |
+| OCI | Block Volume backups / Autonomous Recovery Service | Block and boot volumes in Block Volume. Oracle DBs in Recovery Service |
 
 :::note
 For details on backup frequency design, the 3-2-1 rule, ransomware preparedness, and the relationship to DR, see [Backup and Recovery](../../storage/backup/).
@@ -139,9 +139,9 @@ For details on backup frequency design, the 3-2-1 rule, ransomware preparedness,
 
 ## Common Mistakes
 
-- **Using file storage as a web server's deployment source** — Carrying over the on-premises NAS pattern, incurring 5–10x the cost compared to object storage
+- **Serving static assets from file storage** — Consider object storage with a CDN.
 - **Over-provisioning volume size** — Since shrinking isn't possible, you can't reduce it later. Allocate only what's needed and use online expansion
-- **Overlooking block storage's AZ dependency** — Volumes cannot be attached to instances in a different AZ, delaying recovery during an AZ failure
+- **Overlooking zonal attachment limits** — Plan recovery in another AZ.
 
 ## Checklist
 
@@ -170,11 +170,11 @@ For details on backup frequency design, the 3-2-1 rule, ransomware preparedness,
 
 ### Google Cloud
 
-- [Persistent Disk documentation](https://cloud.google.com/compute/docs/disks)
-- [Hyperdisk documentation](https://cloud.google.com/compute/docs/disks/hyperdisks)
-- [Regional Persistent Disk](https://cloud.google.com/compute/docs/disks/regional-persistent-disk)
-- [Filestore documentation](https://cloud.google.com/filestore/docs)
-- [Machine Image](https://cloud.google.com/compute/docs/machine-images)
+- [Persistent Disk documentation](https://docs.cloud.google.com/compute/docs/disks)
+- [Hyperdisk documentation](https://docs.cloud.google.com/compute/docs/disks/hyperdisks)
+- [Regional Persistent Disk](https://docs.cloud.google.com/compute/docs/disks/regional-persistent-disk)
+- [Filestore documentation](https://docs.cloud.google.com/filestore/docs)
+- [Machine Image](https://docs.cloud.google.com/compute/docs/machine-images)
 
 ### OCI
 

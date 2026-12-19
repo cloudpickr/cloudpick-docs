@@ -35,9 +35,9 @@ flowchart TD
 
 | 벤더 | 내부 트랜짓 | 클라우드 간 직접 연결 |
 | --- | --- | --- |
-| AWS | Transit Gateway | AWS Interconnect – multicloud |
-| Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect (AWS GA, Google Cloud 프리뷰), Oracle Interconnect |
-| Google Cloud | Network Connectivity Center (NCC) | Google Cross-Cloud Interconnect |
+| AWS | AWS Transit Gateway / AWS Cloud WAN | AWS Interconnect – multicloud |
+| Azure | Virtual WAN / VNet Peering | [Azure Multicloud Interconnect](https://learn.microsoft.com/azure/multicloud-interconnect/overview) (AWS GA, Google Cloud 프리뷰), Oracle Interconnect for Azure |
+| Google Cloud | Network Connectivity Center (NCC) | Cross-Cloud Interconnect / Partner Cross-Cloud Interconnect |
 | OCI | DRG (Dynamic Routing Gateway) | Oracle Interconnect (Azure, Google Cloud, AWS) |
 
 ## 벤더 간 직접 연결 (Cross-Cloud Interconnect)
@@ -49,7 +49,7 @@ flowchart TD
 | 서비스 | 연결 구간 | 상태 |
 | --- | --- | --- |
 | [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA. Google Cloud(2026.04), OCI(2026.07, us-east-1). Azure GA(2026.11, AWS us-east-1·ap-southeast-2·eu-central-1) |
-| [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 전용 연결 GA. Partner 연결은 AWS GA, Azure 프리뷰(1 Gbps) |
+| [**Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 전용 연결 GA. [Partner 연결](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-cci-for-csp-overview)은 AWS GA(NCC 연동 포함), Azure 공개 프리뷰(1 Gbps) |
 | [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. OCI 전송 요금 없음. Azure는 ExpressRoute 요금제에 따름 |
 | [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (2026.07). us-east-1 대응. AWS는 대역폭·티어별 시간 요금 적용 |
 | [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-gcp.htm) | OCI ↔ Google Cloud | GA. 크로스 클라우드 데이터 전송 무료 |
@@ -91,8 +91,8 @@ flowchart TD
 | Google Cloud → 인터넷 | Standard Tier 예시 $0.085/GiB (무료 구간 후 10,240GiB까지) | Standard Tier는 계정당 처음 200GiB/월 무료 |
 | OCI → 인터넷 | 처음 10TB/월 무료 | 초과분은 출발 지역별 과금 |
 | AWS → Direct Connect | 송신 리전 및 Direct Connect 위치별 과금 | 포트 시간 요금 별도 |
-| Azure → ExpressRoute | 포함 (Unlimited 플랜) | 회선비에 포함 |
-| Google Cloud → Interconnect | ~$0.05/GB | 회선비 별도 |
+| Azure → ExpressRoute | Metered Data는 아웃바운드 종량 과금, Unlimited Data는 전송 요금 포함 | 고정 포트 요금 별도 |
+| Google Cloud → Interconnect | 약 $0.05/GiB | 회선비 별도 |
 | OCI → FastConnect | 데이터 전송량에 따른 요금 없음 (프라이빗 피어링) | 포트 및 회선비 별도 |
 
 > Google Cloud Interconnect의 전송 단가는 연결 위치와 VLAN 연결 리전에 따라 달라집니다. 표의 Google Cloud 단가는 인도네시아 내 연결의 $0.0484/GiB를 반올림한 예입니다. 회선 또는 VLAN 연결 요금은 별도입니다. 최신 가격은 각 벤더의 공식 가격표를 확인하세요.
@@ -112,7 +112,7 @@ flowchart TD
 
 | 벤더 | 서비스 | 특징 |
 | --- | --- | --- |
-| AWS | Route 53 Private Hosted Zone | VPC 연결. Resolver 규칙으로 조건부 포워딩 |
+| AWS | Route 53 Private Hosted Zone | VPC 연결. Route 53 VPC Resolver 규칙으로 조건부 포워딩 |
 | Azure | Azure Private DNS Zone | VNet 링크 |
 | Google Cloud | Cloud DNS Private Zone | VPC 바인딩 |
 | OCI | OCI DNS Private View | VCN 연결 |
@@ -123,10 +123,10 @@ flowchart TD
 
 | 도메인 패턴 | 포워딩 대상 |
 | --- | --- |
-| `*.aws.internal` | Route 53 Inbound Endpoint |
-| `*.azure.internal` | Azure DNS Private Resolver |
+| `*.aws.internal` | Route 53 VPC Resolver 인바운드 엔드포인트 |
+| `*.azure.internal` | Azure DNS Private Resolver 인바운드 엔드포인트 |
 | `*.gcp.internal` | Cloud DNS 인바운드 서버 정책이 생성한 진입점 |
-| `*.oci.internal` | OCI DNS Inbound Endpoint |
+| `*.oci.internal` | OCI Private DNS Resolver 수신(Listening) 엔드포인트 |
 | `*.corp.internal` | 온프레미스 DNS |
 
 **구현 방법:**
@@ -135,7 +135,7 @@ flowchart TD
 3. 온프레미스 DNS 서버 또는 허브 VPC의 DNS를 중앙 포워더로 사용
 
 :::note
-**팁:** Route 53 Resolver의 아웃바운드 엔드포인트를 허브로 사용하면, AWS에서 Azure/Google Cloud의 프라이빗 레코드를 조회할 수 있습니다.
+**팁:** Route 53 VPC Resolver의 아웃바운드 엔드포인트를 허브로 사용하면, AWS에서 Azure/Google Cloud의 프라이빗 레코드를 조회할 수 있습니다.
 :::
 
 ## 자주 하는 실수

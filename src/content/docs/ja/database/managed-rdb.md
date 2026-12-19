@@ -37,14 +37,14 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 | ベンダー | 製品 | タイプ | サポートエンジン |
 | --- | --- | --- | --- |
-| AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server |
+| AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server、IBM Db2 |
 | AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ |
 | AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07）。監査ロギングGA（2026.11） |
 | Azure | Azure SQL Database | 管理型 | SQL Serverベース。Database AgentsはPreview（Fabric Database Hub、手動対応が必要） |
 | Azure | Azure Database for MySQL/PostgreSQL | 管理型 | オープンソースエンジン管理型。PostgreSQL flexible server向けDatabase Agentsは限定Preview（VS Code、承認が必要） |
 | Azure | Azure HorizonDB | **ネイティブ** | PostgreSQL互換。コンピューティング・ストレージ分離の分散ストレージ。ベクトルインデックス（pgvector・DiskANN）内蔵。GA（2026.11） |
 | Google Cloud | Cloud SQL | 管理型 | MySQL、PostgreSQL、SQL Server。Cloud SQL for MySQLブルーグリーンデプロイGA（2026.11） |
-| Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.7.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換。AlloyDB Express（PostgreSQL 18、scale-to-zero・最初の12か月間の月次無料枠）Preview（2026.11） |
+| Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.9.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換。AlloyDB Express（PostgreSQL 18、scale-to-zero・最初の12か月間の月次無料枠）Preview（2026.11） |
 | OCI | Autonomous Database | **ネイティブ** | Oracle DBベース。自動チューニング/パッチ/スケーリング |
 | OCI | MySQL HeatWave | 管理型 | MySQL互換。OLTP + OLAP統合処理 |
 
@@ -74,7 +74,7 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | **RDB** | AWS | Aurora DSQL | サポート（アクティブ-アクティブ マルチリージョン） | 強い一貫性（分散トランザクション） |
 | **RDB** | Google Cloud | Spanner | サポート | 強い一貫性(グローバルトランザクション) |
 | **NoSQL** | Azure | Cosmos DB | サポート | 5段階のレベル選択可能 |
-| **NoSQL** | AWS | DynamoDB Global Tables | サポート | 結果整合性(リージョン間) |
+| **NoSQL** | AWS | DynamoDB Global Tables | サポート | 結果整合性（MREC）または強い一貫性（MRSC） |
 | **RDB** | OCI | Autonomous Data Guard | — (クロスリージョンレプリケーション) | 強い一貫性(プライマリ) |
 
 ### グローバルDBが難しい理由
@@ -83,8 +83,8 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 | トレードオフ | 説明 |
 | --- | --- |
-| **強い一貫性 + マルチリージョン書き込み** | SpannerとAurora DSQLが対応。リージョン間の書き込み遅延とコストを考慮 |
-| **結果整合性 + マルチリージョン書き込み** | DynamoDB Global Tables、Cosmos DB。競合解決戦略が必要 |
+| **強い一貫性 + マルチリージョン書き込み** | Spanner、Aurora DSQL、DynamoDB Global Tables（MRSC）が対応。リージョン間の書き込み遅延とコストを考慮 |
+| **結果整合性 + マルチリージョン書き込み** | DynamoDB Global Tables（MREC）、Cosmos DB。競合解決戦略が必要 |
 | **強い一貫性 + 単一リージョン書き込み** | Aurora Global DB。読み取りのみ分散。最もシンプルだが書き込み遅延が存在 |
 
 :::caution
@@ -96,9 +96,9 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 ## 主な違い
 
-**AWS Aurora** — MySQL/PostgreSQL互換。ストレージが3つのAZに6つのコピーとして自動レプリケーションされます。Aurora Serverlessでアイドル時にコスト0が可能。Aurora PostgreSQLでは、データベースブランチング（Preview、2026.12；PostgreSQL 17以上、ブランチのコンピューティングと変更データ量に課金）、Amazon S3 Tablesへの継続的レプリケーション統合（Preview、2026.12；PostgreSQL 16.4・17.4・18.3以上）、共有クラスター内のマルチテナント分離向けdata groups（Preview、2026.12；Amazon RDS Database Preview環境のPostgreSQL 19 beta 4限定）を提供します。Aurora MySQLでは、複数クラスターを一元管理・ルーティングするdatabase cluster groups（Preview、2026.12；Aurora MySQL 8.4・一部リージョン限定）を提供します。
+**AWS Aurora** — MySQL/PostgreSQL互換。ストレージが3つのAZに6つのコピーとして自動レプリケーションされます。Aurora Serverlessでアイドル時にコンピュートコスト0が可能（ストレージは別途課金）。Aurora PostgreSQLでは、データベースブランチング（Preview、2026.12；PostgreSQL 17以上、ブランチのコンピューティングと変更データ量に課金）、Amazon S3 Tablesへの継続的レプリケーション統合（Preview、2026.12；PostgreSQL 16.4・17.4・18.3以上）、共有クラスター内のマルチテナント分離向けdata groups（Preview、2026.12；Amazon RDS Database Preview環境のPostgreSQL 19 beta 4限定）を提供します。Aurora MySQLでは、複数クラスターを一元管理・ルーティングするdatabase cluster groups（Preview、2026.12；Aurora MySQL 8.4・一部リージョン限定）を提供します。
 
-**Azure SQL Database** — SQL Serverベース。既存のSQL Serverワークロードを最も容易にマイグレーションできます。Hyperscaleティアで100TBまで拡張でき、アクティブgeoレプリカを最大4つまで構成できます（GA、2026.11）。Azure SQL Managed InstanceのNext-gen General Purposeティアはゾーン冗長をサポートしており（GA、2026.11）、提供可否はリージョンごとのAzure Elastic SAN ZRS対応に依存します。サポート対象のパフォーマンス問題を検出・調査し対応ガイドを提供するDatabase Agentsは、Fabric Database HubでPreviewとして提供されており、すべての変更は手動対応が必要です。Azure Database for PostgreSQL flexible server向けDatabase Agentsは、Visual Studio Codeで承認制の限定Previewとして提供されています。
+**Azure SQL Database** — SQL Serverベース。既存のSQL Serverワークロードを最も容易にマイグレーションできます。Hyperscaleティアで単一DB 128TB（エラスティックプール100TB）まで拡張でき、アクティブgeoレプリカを最大4つまで構成できます（GA、2026.11）。Azure SQL Managed InstanceのNext-gen General Purposeティアはゾーン冗長をサポートしており（GA、2026.11）、提供可否はリージョンごとのAzure Elastic SAN ZRS対応に依存します。サポート対象のパフォーマンス問題を検出・調査し対応ガイドを提供するDatabase Agentsは、Fabric Database HubでPreviewとして提供されており、すべての変更は手動対応が必要です。Azure Database for PostgreSQL flexible server向けDatabase Agentsは、Visual Studio Codeで承認制の限定Previewとして提供されています。
 
 **Azure HorizonDB** — PostgreSQL互換のクラウドネイティブDB（GA、2026.11）。コンピューティング・ストレージ分離アーキテクチャとゾーン回復力ストレージを標準で備え、pgvector・DiskANNベクトルインデックスやMicrosoft Foundry連携をサポートします。
 
@@ -126,7 +126,7 @@ Oracleは自社データベースを競合他社のデータセンター内に�
 | 既存SQL Serverワークロードのマイグレーション | Azure SQL Database |
 | PostgreSQL + AI/ベクトル検索統合 | Google Cloud AlloyDB、Azure HorizonDB |
 | Oracle DB + 自動チューニング/パッチ | OCI Autonomous Database |
-| アイドル時にコスト0(開発/テスト) | Aurora Serverless、Azure SQL Serverless |
+| アイドル時にコンピュートコスト0(開発/テスト) | Aurora Serverless、Azure SQL Serverless |
 | OLTP + OLAP統合MySQL | OCI MySQL HeatWave |
 
 ## よくある間違い

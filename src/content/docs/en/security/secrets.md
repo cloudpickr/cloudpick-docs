@@ -26,7 +26,7 @@ Applications use sensitive information (secrets) such as database passwords, API
 | AWS | SSM Parameter Store | Simple key-value storage. Has a free tier. Automatic rotation is limited |
 | Azure | Key Vault (Secrets) | Integrated management of secrets + keys + certificates |
 | Google Cloud | Secret Manager | Built-in version management. Access control via IAM |
-| OCI | OCI Vault (Secrets) | Secret storage + version management. Access control via IAM policies |
+| OCI | OCI Secret Management Service (formerly OCI Vault Secrets) | Secret storage + version management. Access control via IAM policies |
 
 ### Encryption Key Management (KMS)
 
@@ -34,10 +34,10 @@ Services that manage the keys used to encrypt secrets.
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | KMS (Key Management Service) | Vendor-managed keys / customer-managed keys (CMK) / BYOK |
+| AWS | KMS (Key Management Service) | Vendor-managed keys / customer-managed keys (CMK) / BYOK / External Key Store (XKS) |
 | Azure | Key Vault (Keys) | HSM support (supports HSM-backed AES symmetric keys `oct-HSM` in Premium). Dedicated HSM via Managed HSM |
 | Google Cloud | Cloud KMS | Supports HSM and external key management (EKM) |
-| OCI | OCI Vault (Keys) | Software keys / HSM keys. BYOK support |
+| OCI | OCI Vault (Keys) | Software keys / HSM keys. Supports BYOK, External Key Management (EKM), and Dedicated KMS |
 
 ### Certificate Management
 
@@ -45,7 +45,7 @@ Services that manage the keys used to encrypt secrets.
 | --- | --- | --- |
 | AWS | ACM (Certificate Manager) | Free public certificate issuance. Automatic integration with ALB/CloudFront |
 | Azure | App Service Certificates / Key Vault | Certificate lifecycle managed in Key Vault |
-| Google Cloud | Certificate Manager | Free managed certificates. Automatic integration with Load Balancer |
+| Google Cloud | Certificate Manager | Google-managed certificates (first 100 per project/month free). Automatic integration with Load Balancer |
 | OCI | OCI Certificates | Certificate issuance and lifecycle management. Load Balancer integration |
 
 ## Key Differences
@@ -56,11 +56,11 @@ Services that manage the keys used to encrypt secrets.
 
 **Google Cloud** — Secret Manager provides version management by default, letting you track secret change history and roll back to a previous version. It also natively supports rotation schedules — set the rotation frequency, and Secret Manager sends Pub/Sub notifications that trigger Cloud Functions to perform the actual rotation.
 
-**OCI** — Vault manages secrets and encryption keys together in one service, with a choice between HSM keys and software keys. Fine-grained access control is possible via IAM policies.
+**OCI** — Vault manages encryption keys (with a choice between HSM keys and software keys), while secret management has moved to the dedicated Secret Management Service. Fine-grained access control is possible via IAM policies.
 
 ## Encryption Key Management Models
 
-There are three models depending on who generates and manages the encryption key.
+There are four models depending on who generates and manages the encryption key.
 
 | Model | Description | Characteristics |
 | --- | --- | --- |

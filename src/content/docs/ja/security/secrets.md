@@ -26,7 +26,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 | AWS | SSM Parameter Store | シンプルなキー・バリュー保存。無料ティアあり。自動ローテーションは限定的 |
 | Azure | Key Vault (Secrets) | シークレット＋鍵＋証明書の統合管理 |
 | Google Cloud | Secret Manager | バージョン管理を内蔵。IAMでアクセス制御 |
-| OCI | OCI Vault (Secrets) | シークレット保存＋バージョン管理。IAMポリシーでアクセス制御 |
+| OCI | OCI Secret Management Service (旧OCI Vault Secrets) | シークレット保存＋バージョン管理。IAMポリシーでアクセス制御 |
 
 ### 暗号化鍵管理 (KMS)
 
@@ -34,10 +34,10 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | KMS (Key Management Service) | ベンダー管理鍵 / 顧客管理鍵(CMK) / BYOK |
+| AWS | KMS (Key Management Service) | ベンダー管理鍵 / 顧客管理鍵(CMK) / BYOK / 外部キーストア(XKS) |
 | Azure | Key Vault (Keys) | HSM対応（PremiumでHSM保護のAES対称鍵 `oct-HSM` に対応）。Managed HSMで専用HSM |
 | Google Cloud | Cloud KMS | HSM、外部鍵管理(EKM)対応 |
-| OCI | OCI Vault (Keys) | ソフトウェア鍵 / HSM鍵。BYOK対応 |
+| OCI | OCI Vault (Keys) | ソフトウェア鍵 / HSM鍵。BYOK、外部鍵管理(EKM)、Dedicated KMS対応 |
 
 ### 証明書管理
 
@@ -45,7 +45,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 | --- | --- | --- |
 | AWS | ACM (Certificate Manager) | 無料の公的証明書発行。ALB/CloudFront自動連携 |
 | Azure | App Service Certificates / Key Vault | Key Vaultで証明書のライフサイクル管理 |
-| Google Cloud | Certificate Manager | 無料のマネージド証明書。Load Balancer自動連携 |
+| Google Cloud | Certificate Manager | Googleマネージド証明書 (プロジェクトあたり月100件まで無料)。Load Balancer自動連携 |
 | OCI | OCI Certificates | 証明書発行およびライフサイクル管理。Load Balancer連携 |
 
 ## 主な違い
@@ -56,11 +56,11 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 
 **Google Cloud** — Secret Managerがバージョン管理を標準で提供しており、シークレットの変更履歴を追跡し、以前のバージョンへロールバックできます。ローテーションスケジュールもネイティブで設定可能で、指定周期ごとにPub/Sub通知を送信し、Cloud Functionでローテーションを実行するパターンを容易に実装できます。
 
-**OCI** — Vault一つでシークレットと暗号化鍵を統合管理し、HSM鍵とソフトウェア鍵を選択できます。IAMポリシーによってきめ細かなアクセス制御が可能です。
+**OCI** — Vaultで暗号化鍵を管理し(HSM鍵とソフトウェア鍵を選択可能)、シークレット機能は専用のSecret Management Serviceへ移行しました。IAMポリシーによってきめ細かなアクセス制御が可能です。
 
 ## 暗号化鍵管理モデル
 
-暗号化鍵を誰が生成・管理するかによって、3つのモデルがあります。
+暗号化鍵を誰が生成・管理するかによって、4つのモデルがあります。
 
 | モデル | 説明 | 特徴 |
 | --- | --- | --- |

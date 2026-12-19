@@ -52,7 +52,7 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | 既存エコシステム | Desktop Agent | Coding Agent | 自律運用エージェント |
 | --- | --- | --- | --- |
 | **Microsoft 365中心** | Microsoft 365 Copilot | GitHub Copilot, Codex | Security Copilot, Azure Copilot |
-| **AWS中心** | AWS Quick | Kiro, Claude Code, Codex | AWS Ops Agent, AWS Security Agent, AWS Ops Agent for FinOps |
+| **AWS中心** | AWS Quick | Kiro, Claude Code, Codex | AWS Ops Agent, AWS Security Agent, AWS Ops Agent for FinOps (Preview) |
 | **マルチクラウド/中立** | Claude DesktopまたはChatGPT | Claude Code, Kiro, Codex, Grok Build, OpenCode | ベンダー組み合わせ |
 | **Google Workspace中心** | Gemini Enterprise | Antigravity, Gemini Code Assist | Security Operations Agents |
 
@@ -70,7 +70,7 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | **データ保護** | コネクタ許可リスト、モデル学習の無効化、機密データ分類後のアクセス制御、DLP連携 |
 | **行動境界** | アクセスレベル別の承認ポリシー (読み取りも機密度に応じて制限可能、書き込み/送信/決済は承認が必要)。すべてのプロンプト・ツール呼び出しの監査ログ (保持ポリシーとPII二次保存リスクを併せて検討) |
 | **コスト管理** | Seat + 使用量課金のモニタリング、役割別モデルティア制限、チーム別予算上限 |
-| **エージェントID** | エージェントを非人間IDとして管理 — 最小権限の原則、行動ベースのアクセス制御(Policy-Based Access Control)。Azureでは[Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview)でエージェントにディレクトリ第一級IDを付与し、条件付きアクセス・ライフサイクル管理を人間IDと同様に適用 |
+| **エージェントID** | エージェントを非人間IDとして管理 — 最小権限の原則、行動ベースのアクセス制御(Policy-Based Access Control)。Azureでは[Entra Agent ID](https://learn.microsoft.com/entra/agent-id/what-are-agent-identities)でエージェントにディレクトリ第一級IDを付与し、条件付きアクセス・ライフサイクル管理を人間IDと同様に適用 |
 
 ### ガバナンスツールマッピング
 
@@ -78,8 +78,8 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | --- | --- |
 | **AWS** | Bedrock AgentCore (ポリシー/可観測性), IAM, CloudTrail, Quickアドミン |
 | **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (中央エージェント管理), Copilot Studio, Entra + Purview |
-| **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
-| **OCI** | — (IAM, Logging, Cloud Guardの組み合わせで対応。専用のエージェントガバナンス製品は公式文書を確認) |
+| **Google Cloud** | Gemini platform (旧Gemini Enterprise Agent Platform: Agent Registry, Agent Gateway, Model Armor, Security Dashboard) |
+| **OCI** | OCI Enterprise AI (ガードレール・アクセス制御・可観測性), IAM, Logging, Cloud Guard |
 
 - Azure: Microsoftエージェントの基本的な利用・アクティビティのインサイトと、Microsoft 365 Copilot・Copilot Coworkのプラグイン・スキルのガバナンスはGAです。
 - Azure: Azure AI Gateway・LiteLLM経由のMCPサーバーのガバナンスと、ローカル・シャドーエージェントのガバナンスはPreviewです。
@@ -130,21 +130,21 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 
 ### AWS
 
-- [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html)
+- [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
 - [AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
 
 ### Azure
 
-- [Microsoft Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview)
+- [Microsoft Entra Agent ID](https://learn.microsoft.com/entra/agent-id/what-are-agent-identities)
 - [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/)
 - [Microsoft Purview](https://learn.microsoft.com/purview/)
 
 ### Google Cloud
 
-- [Vertex AI / Gemini Enterprise Agent Platform](https://cloud.google.com/vertex-ai/docs)
-- [Google Cloud IAM](https://cloud.google.com/iam/docs)
+- [Gemini platform (旧Vertex AI / Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini/platform)
+- [Google Cloud IAM](https://docs.cloud.google.com/iam/docs)
 
 ### OCI
 
 - [Oracle Cloud Infrastructure IAM](https://docs.oracle.com/en-us/iaas/Content/Identity/home.htm)
-- [Oracle Cloud Guard](https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm)
+- [Oracle Cloud Guard](https://docs.oracle.com/en-us/iaas/Content/cloud-guard/home.htm)

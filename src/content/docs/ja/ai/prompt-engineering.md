@@ -13,7 +13,7 @@ LLM/プロンプトが初めての方は、まず[AI入門](../../ai/getting-sta
 
 プロンプトエンジニアリングは「**モデルにどのように質問・指示すれば望む答えが得られるか**」を扱います。同じモデルでもプロンプト次第で出力品質が大きく変わります。
 
-Anthropicの公式文書によると、プロンプトエンジニアリングは*「経験科学(empirical science)」*であり、最も重要なのは**評価基準の定義 → 反復テスト**です。単に「良いプロンプト」を探すのではなく、測定可能な指標で改善していくプロセスです — [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/claude/docs/prompt-engineering)
+Anthropicの公式文書は、プロンプトを改善する前に**成功基準の定義、その基準に対する経験的なテスト、改善する初稿**を先に用意するよう求めています。単に「良いプロンプト」を探すのではなく、測定可能な基準で改善していくプロセスです — [Anthropic Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 
 ## 基本原則
 
@@ -27,9 +27,11 @@ Microsoft、Google、Anthropicの公式ガイドが共通して強調する原�
 - **反復評価** — 代表的な事例で品質を測定してから改善します。
 
 出典:
-- [Microsoft — Prompt engineering techniques](https://learn.microsoft.com/azure/cognitive-services/openai/concepts/prompt-engineering)
-- [Google Cloud — Prompting strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies)
-- [Anthropic — Prompt engineering overview](https://docs.anthropic.com/claude/docs/prompt-engineering)
+- [Microsoft — Prompt engineering techniques](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering)
+- [Google Cloud — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+
+Microsoftの文書は、これらの技法をgpt-5やo-seriesのようなreasoningモデルには推奨しないと記しています。
 
 ## 主要パターン
 
@@ -61,12 +63,12 @@ Microsoft、Google、Anthropicの公式ガイドが共通して強調する原�
 ```
 
 **出典:**
-- [Google Cloud — Give examples (few-shot prompting)](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples)
-- [Anthropic — Use examples (multishot prompting)](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting)
+- [Google Cloud — Give examples (few-shot prompting)](https://docs.cloud.google.com/gemini/platform/models/prompts/few-shot-examples)
+- [Anthropic — Use examples (multishot prompting)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Chain-of-Thought (CoT)
 
-モデルが段階的に推論するように誘導します。数学、論理推論、複雑な分類作業で精度が大きく向上します。
+モデルが段階的に推論するように誘導します。Microsoftのガイドは、すぐに答えようとすると推論の誤りが増え得るとし、各段階とその結果を一緒に出すよう案内しています。
 
 ```
 問題を段階的に解いてください。
@@ -77,11 +79,13 @@ Microsoft、Google、Anthropicの公式ガイドが共通して強調する原�
 1.
 ```
 
-最新のフロンティアモデル(Claude・GPT・Gemini系列など)は内部的にCoTを自動で行うこともありますが、「**段階的に説明してください(Think step by step)**」のような明示的な指示は依然として効果があります。
+Claudeはthinkingがオフのとき、chain-of-thoughtプロンプトを使えると案内しています。OpenAIのreasoningガイドは、GPT-5のreasoningモデルについて、明確な目標・強い制約・明示的な出力契約を示し、中間手順をすべて指定しないよう求めています。GoogleはThinkingを使う場合、段階的な推論指示なしで試すよう案内しています。
 
 **出典:**
 - [Microsoft — Chain of thought prompting](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/chain-of-thought-prompting)
-- [Anthropic — Let Claude think (CoT)](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought)
+- [Anthropic — Let Claude think (CoT)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI — Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
+- [Google Cloud — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
 - 論文: [Wei et al., 2022 — Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)
 
 ### 役割の付与 (System Prompt / Persona)

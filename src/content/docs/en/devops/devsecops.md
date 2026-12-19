@@ -91,7 +91,7 @@ Detects security misconfigurations before deployment in [infrastructure code](..
 | [tfsec](https://aquasecurity.github.io/tfsec/) (now part of Trivy) | Terraform | Merged into Trivy. Native HCL analysis |
 | [KICS](https://kics.io/) | Terraform, CloudFormation, Ansible, Docker | Open source. Supports multiple IaC formats |
 | [cfn-nag](https://github.com/stelligent/cfn_nag) | CloudFormation | AWS-specific |
-| [Azure Policy (DeployIfNotExists)](https://learn.microsoft.com/azure/governance/policy/concepts/effects#deployifnotexists) | ARM/Bicep | Enforces policy at deployment time |
+| [Azure Policy (Deny / DeployIfNotExists)](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) | ARM/Bicep | Denies at deployment (Deny) or remediates after deployment (DeployIfNotExists) |
 
 ### Example IaC Security Validation Pipeline
 
@@ -112,10 +112,10 @@ Defines security policies as code so they can be enforced automatically.
 | --- | --- | --- |
 | [AWS SCP (Service Control Policies)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) | AWS | Enforces allow/deny actions at the Organization level |
 | [Azure Policy](https://learn.microsoft.com/azure/governance/policy/overview) | Azure | Evaluates policy on resource creation/change. Deny/audit/auto-remediate |
-| [Google Cloud Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview) | Google Cloud | Organization-level constraints (region restrictions, service restrictions, etc.) |
-| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/security-zone/home.htm) | OCI | Attaches security policies to compartments. Denies violating operations (preventive policy enforcement) |
+| [Google Cloud Organization Policy](https://docs.cloud.google.com/organization-policy/overview) | Google Cloud | Organization-level constraints (region restrictions, service restrictions, etc.) |
+| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/Content/security-zone/home.htm) | OCI | Attaches security policies to compartments. Denies violating operations (preventive policy enforcement) |
 | [OPA (Open Policy Agent)](https://www.openpolicyagent.org/) | Vendor-neutral | Define general-purpose policy in the Rego language. Kubernetes, Terraform, API gateways, etc. |
-| [HashiCorp Sentinel](https://www.hashicorp.com/sentinel) | Vendor-neutral | Enforces policy in Terraform Enterprise/Cloud |
+| [HashiCorp Sentinel](https://developer.hashicorp.com/sentinel) | Vendor-neutral | Enforces policy in HCP Terraform / Terraform Enterprise |
 
 ### Policy-as-Code Application Examples
 
@@ -123,7 +123,7 @@ Defines security policies as code so they can be enforced automatically.
 | --- | --- |
 | "All S3 buckets must be encrypted" | AWS Config Rule + auto-remediation Lambda |
 | "Production resources allowed only in specific regions" | SCP / Organization Policy / Azure Policy |
-| "Deny resource creation without tags" | Azure Policy (Deny) / AWS Tag Policy |
+| "Deny resource creation without tags" | Azure Policy (Deny) / AWS SCP (tag condition) |
 | "Container images only from approved registries" | OPA Gatekeeper (Kubernetes Admission) |
 | "Deny Terraform plan that assigns a public IP" | Sentinel / Checkov CI gate |
 
@@ -133,10 +133,10 @@ Detects secrets (API keys, passwords, tokens) committed to a code repository. Fo
 
 | Tool | Characteristics |
 | --- | --- |
-| [GitHub Secret Scanning](https://docs.github.com/en/code-security/secret-scanning) | Automatic detection on push. Automatically notifies vendors via the partner program |
+| [GitHub Secret Scanning](https://docs.github.com/en/code-security/how-tos/secure-your-secrets) | Automatic detection on push. Automatically notifies vendors via the partner program |
 | [GitLeaks](https://gitleaks.io/) | Open source. Pre-commit hook + CI integration |
-| [TruffleHog](https://trufflesecurity.com/trufflehog) | Scans the entire Git history. 600+ secret patterns |
-| [Amazon Q Developer (code scanning)](https://aws.amazon.com/q/developer/) | Detects secrets/vulnerabilities in code (formerly CodeGuru Security). IDE plugin migration to [Kiro](https://kiro.dev/) complete. The Q Developer IDE plugin is in maintenance mode (EOS April 2027) |
+| [TruffleHog](https://trufflesecurity.com/trufflehog) | Scans the entire Git history. 800+ secret patterns |
+| [Amazon Q Developer (code scanning)](https://aws.amazon.com/q/developer/) | Detects secrets/vulnerabilities in code (formerly CodeGuru Security). Q Developer IDE plugins reach EOS on April 30, 2027, with migration guided to [Kiro](https://kiro.dev/) |
 
 :::caution
 **Block secret commits at the source with a pre-commit hook.** Once a secret enters the Git history, force-pushing it away can still leave it in caches. Prevention is the best strategy.
@@ -180,6 +180,6 @@ Detects secrets (API keys, passwords, tokens) committed to a code repository. Fo
 ### Standards and Community
 
 - [OWASP DevSecOps Guideline](https://devsecops.owasp.org/)
-- [NIST SP 800-218 (Secure Software Development Framework)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
+- [NIST SP 800-218 (Secure Software Development Framework)](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [CIS Software Supply Chain Security Guide](https://www.cisecurity.org/cis-benchmarks)
 - [SLSA (Supply-chain Levels for Software Artifacts)](https://slsa.dev/)

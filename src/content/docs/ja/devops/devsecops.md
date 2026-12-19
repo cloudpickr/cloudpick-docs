@@ -91,7 +91,7 @@ Terraform、CloudFormation、Bicepなどの[インフラコード](../../devops/
 | [tfsec](https://aquasecurity.github.io/tfsec/)（現Trivy） | Terraform | Trivyに統合。HCLネイティブ分析 |
 | [KICS](https://kics.io/) | Terraform、CloudFormation、Ansible、Docker | オープンソース。マルチIaC対応 |
 | [cfn-nag](https://github.com/stelligent/cfn_nag) | CloudFormation | AWS特化 |
-| [Azure Policy（DeployIfNotExists）](https://learn.microsoft.com/azure/governance/policy/concepts/effects#deployifnotexists) | ARM/Bicep | デプロイ時のポリシー強制 |
+| [Azure Policy（Deny / DeployIfNotExists）](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) | ARM/Bicep | デプロイ時に拒否（Deny）またはデプロイ後に自動是正（DeployIfNotExists） |
 
 ### IaCセキュリティ検証パイプラインの例
 
@@ -112,10 +112,10 @@ graph LR
 | --- | --- | --- |
 | [AWS SCP（Service Control Policies）](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) | AWS | Organizationレベルで許可/拒否アクションを強制 |
 | [Azure Policy](https://learn.microsoft.com/azure/governance/policy/overview) | Azure | リソース作成／変更時にポリシーを評価。拒否／監査／自動是正 |
-| [Google Cloud Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview) | Google Cloud | 組織レベルの制約条件（リージョン制限、サービス制限など） |
-| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/security-zone/home.htm) | OCI | コンパートメントにセキュリティポリシーを付与。違反操作を拒否（予防的ポリシー強制） |
+| [Google Cloud Organization Policy](https://docs.cloud.google.com/organization-policy/overview) | Google Cloud | 組織レベルの制約条件（リージョン制限、サービス制限など） |
+| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/Content/security-zone/home.htm) | OCI | コンパートメントにセキュリティポリシーを付与。違反操作を拒否（予防的ポリシー強制） |
 | [OPA（Open Policy Agent）](https://www.openpolicyagent.org/) | ベンダー中立 | Rego言語で汎用ポリシーを定義。Kubernetes、Terraform、APIゲートウェイなど |
-| [HashiCorp Sentinel](https://www.hashicorp.com/sentinel) | ベンダー中立 | Terraform Enterprise/Cloudでポリシーを強制 |
+| [HashiCorp Sentinel](https://developer.hashicorp.com/sentinel) | ベンダー中立 | HCP Terraform / Terraform Enterpriseでポリシーを強制 |
 
 ### ポリシーコード化の適用例
 
@@ -123,7 +123,7 @@ graph LR
 | --- | --- |
 | 「すべてのS3バケットは暗号化必須」 | AWS Config Rule＋自動是正Lambda |
 | 「プロダクションリソースは特定リージョンのみ許可」 | SCP / Organization Policy / Azure Policy |
-| 「タグのないリソースの作成を拒否」 | Azure Policy（Deny）/ AWS Tag Policy |
+| 「タグのないリソースの作成を拒否」 | Azure Policy（Deny）/ AWS SCP（タグ条件） |
 | 「コンテナイメージは承認済みレジストリのみ」 | OPA Gatekeeper（Kubernetes Admission） |
 | 「Terraform planでパブリックIP割り当て時に拒否」 | Sentinel / Checkov CIゲート |
 
@@ -133,10 +133,10 @@ graph LR
 
 | ツール | 特徴 |
 | --- | --- |
-| [GitHub Secret Scanning](https://docs.github.com/en/code-security/secret-scanning) | Push時に自動検出。パートナープログラムによりベンダーへ自動通知 |
+| [GitHub Secret Scanning](https://docs.github.com/en/code-security/how-tos/secure-your-secrets) | Push時に自動検出。パートナープログラムによりベンダーへ自動通知 |
 | [GitLeaks](https://gitleaks.io/) | オープンソース。Pre-commit hook＋CI統合 |
-| [TruffleHog](https://trufflesecurity.com/trufflehog) | Gitヒストリー全体をスキャン。600以上のシークレットパターン |
-| [Amazon Q Developer（コードスキャン）](https://aws.amazon.com/q/developer/) | コード内のシークレット・脆弱性検出（旧CodeGuru Security）。IDEプラグインは[Kiro](https://kiro.dev/)へ移行完了。Q Developer IDEプラグインは保守モード（EOS 2027.04） |
+| [TruffleHog](https://trufflesecurity.com/trufflehog) | Gitヒストリー全体をスキャン。800以上のシークレットパターン |
+| [Amazon Q Developer（コードスキャン）](https://aws.amazon.com/q/developer/) | コード内のシークレット・脆弱性検出（旧CodeGuru Security）。Q Developer IDEプラグインは2027年4月30日にサポート終了予定で、[Kiro](https://kiro.dev/)への移行を案内 |
 
 :::caution
 **Pre-commit hookでシークレットのコミットを未然に防いでください。** 一度Gitヒストリーに入ったシークレットは、force pushで削除してもキャッシュに残る可能性があります。予防が最善です。
@@ -180,6 +180,6 @@ graph LR
 ### 標準とコミュニティ
 
 - [OWASP DevSecOps Guideline](https://devsecops.owasp.org/)
-- [NIST SP 800-218（Secure Software Development Framework）](https://csrc.nist.gov/publications/detail/sp/800-218/final)
+- [NIST SP 800-218（Secure Software Development Framework）](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [CIS Software Supply Chain Security Guide](https://www.cisecurity.org/cis-benchmarks)
 - [SLSA（Supply-chain Levels for Software Artifacts）](https://slsa.dev/)

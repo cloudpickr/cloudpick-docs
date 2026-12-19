@@ -91,7 +91,7 @@ Terraform, CloudFormation, Bicep 등 [인프라 코드](../../devops/iac/)에서
 | [tfsec](https://aquasecurity.github.io/tfsec/) (현 Trivy) | Terraform | Trivy에 통합. HCL 네이티브 분석 |
 | [KICS](https://kics.io/) | Terraform, CloudFormation, Ansible, Docker | 오픈소스. 멀티 IaC 지원 |
 | [cfn-nag](https://github.com/stelligent/cfn_nag) | CloudFormation | AWS 특화 |
-| [Azure Policy (DeployIfNotExists)](https://learn.microsoft.com/azure/governance/policy/concepts/effects#deployifnotexists) | ARM/Bicep | 배포 시 정책 강제 |
+| [Azure Policy (Deny / DeployIfNotExists)](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) | ARM/Bicep | 배포 시 거부(Deny) 또는 배포 후 자동 교정(DeployIfNotExists) |
 
 ### IaC 보안 검증 파이프라인 예시
 
@@ -112,10 +112,10 @@ graph LR
 | --- | --- | --- |
 | [AWS SCP (Service Control Policies)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) | AWS | Organization 수준에서 허용/거부 액션 강제 |
 | [Azure Policy](https://learn.microsoft.com/azure/governance/policy/overview) | Azure | 리소스 생성/변경 시 정책 평가. 거부/감사/자동 교정 |
-| [Google Cloud Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview) | Google Cloud | 조직 수준 제약 조건 (리전 제한, 서비스 제한 등) |
-| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/security-zone/home.htm) | OCI | 컴파트먼트에 보안 정책 부착. 위반 작업 거부 (예방적 정책 강제) |
+| [Google Cloud Organization Policy](https://docs.cloud.google.com/organization-policy/overview) | Google Cloud | 조직 수준 제약 조건 (리전 제한, 서비스 제한 등) |
+| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/Content/security-zone/home.htm) | OCI | 컴파트먼트에 보안 정책 부착. 위반 작업 거부 (예방적 정책 강제) |
 | [OPA (Open Policy Agent)](https://www.openpolicyagent.org/) | 벤더 중립 | Rego 언어로 범용 정책 정의. Kubernetes, Terraform, API 게이트웨이 등 |
-| [HashiCorp Sentinel](https://www.hashicorp.com/sentinel) | 벤더 중립 | Terraform Enterprise/Cloud에서 정책 강제 |
+| [HashiCorp Sentinel](https://developer.hashicorp.com/sentinel) | 벤더 중립 | HCP Terraform / Terraform Enterprise에서 정책 강제 |
 
 ### 정책 코드화 적용 예시
 
@@ -123,7 +123,7 @@ graph LR
 | --- | --- |
 | "모든 S3 버킷은 암호화 필수" | AWS Config Rule + 자동 교정 Lambda |
 | "프로덕션 리소스는 특정 리전만 허용" | SCP / Organization Policy / Azure Policy |
-| "태그 없는 리소스 생성 거부" | Azure Policy (Deny) / AWS Tag Policy |
+| "태그 없는 리소스 생성 거부" | Azure Policy (Deny) / AWS SCP (태그 조건) |
 | "컨테이너 이미지는 승인된 레지스트리만" | OPA Gatekeeper (Kubernetes Admission) |
 | "Terraform plan에 퍼블릭 IP 할당 시 거부" | Sentinel / Checkov CI 게이트 |
 
@@ -133,10 +133,10 @@ graph LR
 
 | 도구 | 특징 |
 | --- | --- |
-| [GitHub Secret Scanning](https://docs.github.com/en/code-security/secret-scanning) | Push 시 자동 탐지. 파트너 프로그램으로 벤더에 자동 알림 |
+| [GitHub Secret Scanning](https://docs.github.com/en/code-security/how-tos/secure-your-secrets) | Push 시 자동 탐지. 파트너 프로그램으로 벤더에 자동 알림 |
 | [GitLeaks](https://gitleaks.io/) | 오픈소스. Pre-commit hook + CI 통합 |
-| [TruffleHog](https://trufflesecurity.com/trufflehog) | Git 히스토리 전체 스캔. 600+ 시크릿 패턴 |
-| [Amazon Q Developer (코드 스캔)](https://aws.amazon.com/q/developer/) | 코드 내 시크릿·취약점 탐지 (구 CodeGuru Security). IDE 플러그인은 [Kiro](https://kiro.dev/)로 전환 완료. Q Developer IDE 플러그인은 유지보수 모드 (EOS 2027.04) |
+| [TruffleHog](https://trufflesecurity.com/trufflehog) | Git 히스토리 전체 스캔. 800+ 시크릿 패턴 |
+| [Amazon Q Developer (코드 스캔)](https://aws.amazon.com/q/developer/) | 코드 내 시크릿·취약점 탐지(구 CodeGuru Security). Q Developer IDE 플러그인은 2027년 4월 30일 지원 종료 예정이며 [Kiro](https://kiro.dev/) 전환 안내 |
 
 :::caution
 **Pre-commit hook으로 시크릿 커밋을 원천 차단하세요.** 한번 Git 히스토리에 들어간 시크릿은 force push로 제거해도 캐시에 남을 수 있습니다. 예방이 최선입니다.
@@ -180,6 +180,6 @@ graph LR
 ### 표준 및 커뮤니티
 
 - [OWASP DevSecOps Guideline](https://devsecops.owasp.org/)
-- [NIST SP 800-218 (Secure Software Development Framework)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
+- [NIST SP 800-218 (Secure Software Development Framework)](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [CIS Software Supply Chain Security Guide](https://www.cisecurity.org/cis-benchmarks)
 - [SLSA (Supply-chain Levels for Software Artifacts)](https://slsa.dev/)

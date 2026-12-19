@@ -34,7 +34,7 @@ Cloud vendors provide **agent-based or proxy-based** managed access services, en
 | **Target public IP required** | No | No | No | No |
 | **Target inbound ports** | None for Session Manager (outbound HTTPS to service endpoints) | Allow Bastion to reach the SSH/RDP port | Allow IAP to reach the target TCP port | Allow the Bastion private endpoint to reach the target port |
 | **Authentication and authorization** | IAM policies | Azure RBAC + VM sign-in credentials | IAM for tunnel access + VM sign-in credentials | IAM for session access + session SSH key |
-| **Session logs** | S3/CloudWatch Logs | Azure Monitor | Cloud Audit Logs | OCI Logging |
+| **Access auditing and session capture** | CloudTrail / S3 or CloudWatch Logs | Bastion diagnostic logs / Premium session recording | Cloud Audit Logs | OCI Audit |
 | **File transfer** | SCP over SSH sessions | Native client with Standard or Premium | SCP over an IAP tunnel | Via an SSH tunnel |
 | **Cost** | No additional service charge for EC2 sessions | Developer is free, dedicated SKUs incur hourly and data transfer charges | Basic IAP for Google Cloud resources has no additional charge | No charge for Bastion itself |
 
@@ -128,45 +128,45 @@ Shell access needs to be recorded: **who, when, on which instance, and what was 
 
 | Vendor | API/management log | Session content log | Storage location |
 | --- | --- | --- | --- |
-| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager session logging (command input/output stream) | CloudTrail → S3, session logs → S3/CloudWatch Logs |
-| Azure | **Activity Log** (Bastion connection events) | Bastion diagnostic logs (connection metadata) | Log Analytics Workspace |
-| Google Cloud | **Cloud Audit Logs** (IAP tunnel creation/termination) | OS Login audit logs (metadata only, command content not recorded) | Cloud Logging |
-| OCI | **Audit Log** (Bastion session creation/expiration) | OCI Logging (session metadata) | OCI Logging / Object Storage |
+| AWS | **CloudTrail** (`StartSession`, `TerminateSession`, `SendCommand`) | Session Manager shell input and output (requires configuration) | CloudTrail → S3, session logs → S3/CloudWatch Logs |
+| Azure | Bastion diagnostic logs (connection metadata) | Graphical session recording in Premium | Diagnostic logs → Log Analytics or another configured destination, recordings → Blob Storage |
+| Google Cloud | **Cloud Audit Logs** (IAP authorization events) | Configure on the target OS as needed | Audit logs → Cloud Logging |
+| OCI | **OCI Audit** (Bastion API calls) | Configure on the target OS as needed | API audit logs → OCI Audit |
 
 **CloudTrail integration (AWS example):**
 
 CloudTrail automatically records the "management actions" of session access:
 
 - `StartSession` — Who opened a session on which instance (user ARN, instance ID, time)
-- `TerminateSession` — Session end time
-- `SendCommand` (Run Command) — Record of remote command execution (including command content)
-- These events can integrate with [Security Posture Management](../../security/security-posture/)'s GuardDuty/Security Hub to automatically detect abnormal patterns
+- `TerminateSession` — Time the API was called to terminate a session
+- `SendCommand` (Run Command) — Request to run a remote command
+- To detect anomalous access, send audit logs to the monitoring tools used for [security posture management](../../security/security-posture/) and configure detection rules.
 
 **Logging configuration checklist:**
 
-- [ ] Confirm API audit logging is enabled (CloudTrail/Activity Log/Audit Logs — enabled by default in most cases)
+- [ ] Check that each service collects the required API audit and access events
 - [ ] Enable session content logging (AWS: configure S3/CloudWatch in Session Manager Preferences)
 - [ ] Enable command input/output recording (disabled by default on AWS — must be explicitly turned on)
-- [ ] Set a log retention period (1-7 years depending on compliance requirements)
+- [ ] Set log retention according to applicable regulations and organizational policy
 - [ ] Encrypt logs (encrypt at rest with KMS/Key Vault)
-- [ ] Prevent log tampering (S3 Object Lock, immutable storage, etc.)
+- [ ] Check that tamper protection is compatible with the recording service
 - [ ] SIEM integration (detect anomalous patterns: access at unusual hours, mass command execution, access to unapproved instances)
 
 :::caution
-**AWS Session Manager doesn't record command input/output by default.** You must explicitly enable logging to S3 or CloudWatch Logs in Session Manager Preferences. If not enabled, CloudTrail records only "who connected," not "what they did."
+**Configure logging to capture AWS Session Manager shell input and output.** Select S3 or CloudWatch Logs in session preferences. Session Manager cannot record the contents of SSH or port-forwarding sessions.
 :::
 
 ## Common Mistakes
 
 - **Opening SSH port 22 to 0.0.0.0/0** — Keep management ports off the public internet. For proxy-based access, restrict the target port to the connection sources documented by the vendor.
 - **Sharing a common SSH key across multiple team members** — You can't identify who connected. Use IAM-based authentication to track access per individual.
-- **Not enabling session logging** — There's no evidence of "who did what" when an incident occurs. AWS Session Manager is disabled by default, so it must be explicitly turned on.
+- **Leaving session logging disabled** — Enable recording for supported session types and verify that logs are collected for incident investigations.
 
 ## Checklist
 
 - [ ] Do production instances have no public IP and get accessed only through a managed service (Session Manager/Bastion/IAP)?
 - [ ] Is a JIT (Just-In-Time) approval workflow applied for production access?
-- [ ] Is command input/output logged for every session, and does the retention period meet compliance requirements?
+- [ ] Have you verified command input/output capture for access methods that require it, and does retention meet compliance requirements?
 
 ## References
 

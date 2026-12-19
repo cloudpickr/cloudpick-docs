@@ -11,11 +11,11 @@ For RAG basics (vector stores, embeddings, basic retrieval), read the RAG sectio
 
 ## Limitations of Basic RAG
 
-Simply "document → embedding → retrieve → pass to LLM" is insufficient for production quality. Common problems cited by Azure and AWS official guides:
+Simply "document → embedding → retrieve → pass to LLM" is insufficient for production quality.
 
-- **Poor chunking** breaks context, degrading retrieval quality.
-- **Without re-ranking**, the LLM references irrelevant context from retrieved results.
-- **Ambiguous user queries** (pronouns, abbreviations) defeat vector search alone.
+- **Chunking** — The Azure chunking guide says to split large documents and to test the trade-offs of each approach. The AWS writing guide says breaking large documents into smaller units makes retrieval and indexing easier.
+- **Re-ranking** — A pattern that reorders retrieved results by relevance.
+- **Ambiguous queries** — Pronouns and abbreviations are easier to retrieve after the query is expanded.
 
 Sources:
 - [Azure — Develop a RAG Solution: Chunking Phase](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)
@@ -35,16 +35,16 @@ How much and how documents are split determines retrieval quality.
 | **Semantic** | Group semantically similar sentences | Long explanatory text |
 | **Document-structure** | Split by headings/sections | Manuals, wikis, technical docs |
 
-Azure recommends trying `Fixed-size` → `Recursive` → `Document-structure` in order of increasing sophistication (see the [Chunking Phase guide](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)).
+The Azure chunking guide points to sentence-based or fixed-size splitting with overlap for documents with little structure, and says to test approaches before choosing one (see the [Chunking Phase guide](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)).
 
 ### Chunk Size Guide
 
 - **Too small** — Insufficient context; retrieved fragments lose meaning.
 - **Too large** — Multiple topics in one chunk degrades precision; increases token consumption.
 
-General starting point (Azure guide):
-- Chunk size: **500–1500 tokens**
-- Overlap: 10–20% between chunks to prevent context loss
+Starting point recommended by the [Azure AI Search chunking page](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents):
+- Chunk size: **512 tokens**
+- Overlap: **25%** (128 tokens)
 
 :::note
 Chunk size is never "set and forget." Measure retrieval quality with representative queries and adjust iteratively.
@@ -54,9 +54,9 @@ Chunk size is never "set and forget." Measure retrieval quality with representat
 
 | Vendor | Supported Methods | Reference |
 | --- | --- | --- |
-| AWS Bedrock Knowledge Bases | Default, fixed-size, hierarchical, semantic | [KB Chunking Options](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html) |
+| AWS Bedrock Knowledge Bases | Default, fixed-size, hierarchical, semantic | [KB Chunking Options](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html) |
 | Azure AI Search (Foundry IQ) | Auto-chunking with integrated vectorization, customizable | [Azure AI Search Chunking](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents) |
-| Vertex AI RAG Engine | Chunk size/overlap configuration, RagManagedDb auto-management | [RAG Engine](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) |
+| RAG Engine (Gemini platform) | Default chunk size 1,024 tokens, overlap 256 tokens | [RAG transformations](https://docs.cloud.google.com/gemini/platform/build/rag-engine/fine-tune-rag-transformations) |
 
 ### Managed RAG Pipelines
 
@@ -64,9 +64,9 @@ Instead of building chunking, embedding, retrieval, and re-ranking yourself, **m
 
 | Vendor | Service | Strengths |
 | --- | --- | --- |
-| AWS | [Bedrock Managed Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) | **GA June 2026**. 6 native data connectors (S3, SharePoint, Confluence, Web Crawler, Google Drive, OneDrive), Smart Parsing (automatic multi-format parsing), Agentic Retriever (agent decomposes and searches complex multi-step queries), managed vector store. AgentCore Gateway MCP integration |
-| Azure | [Azure AI Search (Foundry IQ)](https://learn.microsoft.com/azure/search/) | Integrated vectorization, built-in semantic ranker, custom skill pipeline. Also serves as managed knowledge layer in the Microsoft Foundry portal |
-| Google Cloud | [RAG Engine (Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) | Source → embedding → retrieval unified. **Cross Corpus Retrieval** (simultaneous retrieval across multiple RAG corpora, Preview). RagManagedDb for automatic infra management |
+| AWS | [Bedrock Managed Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) | **GA June 2026**. 6 native data connectors (S3, SharePoint, Confluence, Web Crawler, Google Drive, OneDrive), Smart Parsing (automatic multi-format parsing), Agentic Retriever (decomposes and searches complex multi-step queries), managed vector store. Amazon Bedrock AgentCore integration and MCP compatibility |
+| Azure | [Azure AI Search (Foundry IQ)](https://learn.microsoft.com/azure/search/) | Integrated vectorization, semantic ranker, skillset pipeline. Agents can connect to knowledge bases in the Microsoft Foundry portal |
+| Google Cloud | [RAG Engine (Gemini platform)](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | Ingestion, transformation, embedding, indexing, and retrieval are managed together. **Cross Corpus Retrieval** is available only in `us-central1`. Serverless mode is Preview and available only in `us-central1`; RagManagedDb cannot be used as the vector database in that mode |
 
 :::note
 Managed RAG is ideal for rapid prototyping. For fine-grained control over chunking logic or search algorithms, custom builds may be preferable.

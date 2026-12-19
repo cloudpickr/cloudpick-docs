@@ -11,11 +11,11 @@ RAGの基礎(ベクトルストア・エンベディング・基本的な検索)
 
 ## 基本的なRAGの限界
 
-単純に「文書 → エンベディング → 検索 → LLMに渡す」だけでは、実務レベルの品質を満たすことは困難です。AzureとAWSの公式ガイドが共通して指摘する問題:
+単純に「文書 → エンベディング → 検索 → LLMに渡す」だけでは、実務レベルの品質を満たすことは困難です。
 
-- **チャンキング(Chunking)を誤ると、文脈が途切れて検索品質が低下します。**
-- **検索された文書のうち本当に関連性の高いものを上位に上げるRe-rankingがなければ、LLMが見当違いの文脈を参照します。**
-- **ユーザーの質問が曖昧な場合、ベクトル検索だけでは答えを見つけるのが困難です。**(例: 代名詞、省略語)
+- **チャンキング(Chunking)** — Azureのチャンキングガイドは、大きな文書を小さく分割し、方式ごとの利点と欠点を試すよう案内しています。AWSの作成ガイドは、大きな文書を小さな単位に分けると検索とインデックス作成がしやすくなるとしています。
+- **Re-ranking** — 検索結果を関連度の順に並べ直すパターンです。
+- **曖昧な質問** — 代名詞や省略語がある場合は、質問を展開してから検索する方が扱いやすいです。
 
 出典:
 - [Azure — Develop a RAG Solution: Chunking Phase](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase)
@@ -35,16 +35,16 @@ RAGの基礎(ベクトルストア・エンベディング・基本的な検索)
 | **Semantic** | 意味が近い文をまとめて分割 | 長い説明文 |
 | **Document-structure** | 見出し、セクションベースの分割 | マニュアル、Wiki、技術文書 |
 
-Azureの公式ガイドは、`Fixed-size` → `Recursive` → `Document-structure` の順に難易度を上げながら試すことを推奨しています([Chunking Phaseドキュメント](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase))。
+Azureのチャンキングガイドは、構造の少ない文書には文単位の分割、または重複のある固定サイズ分割を案内し、複数の方式を試して選ぶよう求めています([Chunking Phaseドキュメント](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase))。
 
 ### チャンクサイズガイド
 
 - **小さすぎると** — 文脈が不足し、検索された断片が意味を失う
 - **大きすぎると** — 1つのチャンクに複数のトピックが混在し検索精度が低下、LLMのトークン消費が増加
 
-一般的な出発点(Azureガイド):
-- チャンクサイズ: **500～1500トークン**
-- 重複(Overlap): チャンク間で10～20%重ねることで文脈の欠落を防止
+Azure AI Searchのチャンキング文書が勧める出発点([チャンキング](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents)):
+- チャンクサイズ: **512トークン**
+- 重複(Overlap): **25%**(128トークン)
 
 :::note
 チャンクサイズは一度決めたら終わりではありません。代表的な質問で検索品質を測定し、調整を繰り返す作業が必要です。
@@ -54,9 +54,9 @@ Azureの公式ガイドは、`Fixed-size` → `Recursive` → `Document-structur
 
 | ベンダー | 対応方式 | 参考 |
 | --- | --- | --- |
-| AWS Bedrock Knowledge Bases | 基本、固定サイズ、階層的(Hierarchical)、セマンティック(Semantic)チャンキング | [Knowledge Basesチャンキングオプション](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html) |
+| AWS Bedrock Knowledge Bases | 基本、固定サイズ、階層的(Hierarchical)、セマンティック(Semantic)チャンキング | [Knowledge Basesチャンキングオプション](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html) |
 | Azure AI Search (Foundry IQ) | 統合ベクトル化時の自動チャンキング、ユーザー定義可能 | [Azure AI Searchチャンキング](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents) |
-| Vertex AI RAG Engine | チャンクサイズ/重複の設定、RagManagedDbで自動管理 | [RAG Engineドキュメント](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) |
+| RAG Engine (Gemini platform) | 既定のチャンクは1,024トークン、重複は256トークン | [RAG Engineの変換](https://docs.cloud.google.com/gemini/platform/build/rag-engine/fine-tune-rag-transformations) |
 
 ### マネージドRAGパイプライン
 
@@ -64,9 +64,9 @@ Azureの公式ガイドは、`Fixed-size` → `Recursive` → `Document-structur
 
 | ベンダー | サービス | 特徴 |
 | --- | --- | --- |
-| AWS | [Amazon Bedrock Managed Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) | **2026年6月GA**。6つのネイティブデータコネクタ(S3、SharePoint、Confluence、Web Crawler、Google Drive、OneDrive)、**Smart Parsing**(マルチフォーマット自動パース)、**Agentic Retriever**(複雑なマルチステップクエリをエージェントが分解・検索)、マネージドベクトルストア。AgentCore Gateway MCP統合 |
-| Azure | [Azure AI Search (Foundry IQ)](https://learn.microsoft.com/azure/search/) | 統合ベクトル化、セマンティックランカー内蔵、カスタムスキルパイプライン。Microsoft Foundryポータルのマネージドナレッジレイヤーとしても利用可能 |
-| Google Cloud | [RAG Engine (Gemini Enterprise Agent Platform)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) | ソース接続 → エンベディング → 検索を統合管理。**Cross Corpus Retrieval**(複数RAGコーパスの同時検索、プレビュー)。RagManagedDbでインフラ自動管理 |
+| AWS | [Amazon Bedrock Managed Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) | **2026年6月GA**。6つのネイティブデータコネクタ(S3、SharePoint、Confluence、Web Crawler、Google Drive、OneDrive)、**Smart Parsing**(マルチフォーマット自動パース)、**Agentic Retriever**(複雑なマルチステップクエリを分解・検索)、マネージドベクトルストア。Amazon Bedrock AgentCore統合とMCP互換 |
+| Azure | [Azure AI Search (Foundry IQ)](https://learn.microsoft.com/azure/search/) | 統合ベクトル化、セマンティックランカー、スキルセットパイプライン。エージェントがMicrosoft Foundryポータルのナレッジベースに接続できる |
+| Google Cloud | [RAG Engine (Gemini platform)](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | データ収集、変換、エンベディング、インデックス、検索を統合管理。**Cross Corpus Retrieval**は `us-central1` のみで提供。Serverlessモードはプレビューで `us-central1` のみで提供され、このモードではRagManagedDbをベクトルDBとして使えない |
 
 :::note
 マネージドRAGは迅速なプロトタイピングに適していますが、チャンキングロジックや検索アルゴリズムを細かく調整する必要がある場合は、自前構築の方が有利な場合があります。

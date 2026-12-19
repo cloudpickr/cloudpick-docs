@@ -33,7 +33,7 @@ Each vendor provides a console for managing cloud resources from a web browser.
 - **Avoid manual production changes** — Manual changes made through the console are hard to trace and impossible to reproduce. It's recommended to manage production environments via CLI or IaC.
 
 :::caution
-Making direct changes to a production environment through the console leaves no change history and cannot be reproduced. Treat **changes via an IaC pipeline** as the rule, and use the console only for status checks and emergency response.
+Manual console changes may still appear in an audit log such as CloudTrail, but they are hard to reproduce as code history. Treat **changes via an IaC pipeline** as the rule, and use the console only for status checks and emergency response.
 :::
 
 ## CLI (Command Line Interface)
@@ -112,7 +112,7 @@ For details on comparing IaC tools, Terraform state management, module design, a
 
 ## Common Mistakes
 
-- **"Creating it through the console is enough"** — Resources created via the console leave no history, making them impossible to reproduce or audit. Production should be managed with IaC.
+- **"Creating it through the console is enough"** — Resources created via the console have no code history, so they are hard to reproduce, and auditing depends on activity logs such as CloudTrail. Production should be managed with IaC.
 - **"CLI and SDK are the same thing"** — The CLI is a tool for running one-off commands in a terminal, while the SDK is a library integrated into application code. Their purposes differ.
 - **"Cloud Shell means no local installation is needed"** — Cloud Shell is a temporary environment, and its state may reset when the session ends. Ongoing operations require a local CLI installation.
 

@@ -30,12 +30,12 @@ GPU instances essential for AI training and inference are compared across major 
 
 | Spec | H100 (Hopper) | H200 (Hopper) | B200 (Blackwell) | GB200 (Blackwell) |
 | --- | --- | --- | --- | --- |
-| **Memory** | 80GB HBM3 | 141GB HBM3e | 192GB HBM3e | 384GB (2×192GB) |
-| **Bandwidth** | 3.35 TB/s | 4.8 TB/s | 8.0 TB/s | 16 TB/s (Superchip) |
+| **Memory** | 80GB HBM3 | 141GB HBM3e | 180GB HBM3e | 372GB (Superchip) |
+| **Bandwidth** | 3.35 TB/s | 4.8 TB/s | Up to 8 TB/s | 16 TB/s (Superchip) |
 | **NVLink** | 900 GB/s | 900 GB/s | 1.8 TB/s | NVL72 domain |
 | **TDP** | 700W | 700W | 1000W | 1200W (Superchip) |
 | **Best for** | General training/inference | Large inference, long context | Next-gen training | Trillion-parameter frontier models |
-| **Memory (vs H100)** | 1× | ~1.8× | ~2.4× | ~4.8× (2×B200 combined) |
+| **Memory (vs H100)** | 1× | ~1.8× | ~2.3× | ~4.7× (Superchip) |
 
 :::note
 Inference throughput (tokens/sec, etc.) varies widely by model, precision, batch size, framework, and system configuration. Benchmark multiples such as "n× vs H100" are tied to specific conditions in vendor-published materials, so check the [NVIDIA datasheets](https://www.nvidia.com/en-us/data-center/) and each CSP's instance documentation before adopting.
@@ -43,21 +43,21 @@ Inference throughput (tokens/sec, etc.) varies widely by model, precision, batch
 
 **Selection guide:**
 - **H100/H200** — Relatively wide region availability. Suited to mid-scale training, fine-tuning, and general inference. H200 shares the same architecture family as H100 but has more memory and bandwidth, favoring long-context inference.
-- **B200 / B300 (Blackwell, Blackwell Ultra)** — The flagship generation actually offered on cloud in 2026. B300 (Blackwell Ultra) is GA via AWS EC2 P6-B300 and expanding across regions, with larger memory (~288GB class) and better quantized-inference efficiency than B200. Native FP4 support tends to improve inference efficiency, but actual throughput should be measured per workload.
+- **B200 / B300 (Blackwell, Blackwell Ultra)** — The flagship generation actually offered on cloud in 2026. B300 (Blackwell Ultra) is GA via AWS EC2 P6-B300 and expanding across regions, with more GPU memory and better quantized-inference efficiency than B200. Per-GPU memory is listed as 263–288GB depending on the vendor page. Native FP4 support tends to improve inference efficiency, but actual throughput should be measured per workload.
 - **NVIDIA Rubin** — AWS EC2 P7-VeraRubin UltraServers (us-east-1) and P7-Rubin instances (us-west-2) became generally available on December 1, 2026. Available through EC2 Capacity Blocks for ML and AWS AI Factories. Check each vendor's official documentation for availability of Rubin-class systems elsewhere.
 - **GB200 NVL72** — Combines Grace CPU + B200 GPU into a Superchip. Links many GPUs in a single NVLink domain for training extremely large models. Region availability and commitment capacity can be limited.
 
 :::note
-Most enterprise AI workloads (RAG inference, fine-tuning, mid-scale training) are well served by **H100/H200**. Choose the minimum GPU tier matching your workload — higher generations have limited region availability and harder reservation.
+Most enterprise AI workloads (RAG inference, fine-tuning, mid-scale training) are well served by **H100/H200**. Choose B200 when large-scale training or high inference throughput is required, and GB200 only for frontier-model training. Choose the minimum GPU tier matching your workload — higher generations have limited region availability and harder reservation.
 :::
 
 ### Vendor GPU Instances
 
 | GPU | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/) (GA) | Check official docs | Check official docs | Check official docs |
-| **B200 (Blackwell)** | [P6-B200](https://aws.amazon.com/ec2/instance-types/p6/) (8×B200 180GB) | [ND GB200-v6](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series) | [A4](https://cloud.google.com/blog/products/compute/introducing-a4-vms-powered-by-nvidia-b200-gpu-aka-blackwell/) (8×B200) | BM.GPU.B200.8 (8×B200) |
-| **GB200 (NVLink)** | [P6e-GB200 UltraServer](https://aws.amazon.com/ec2/instance-types/p6/) (up to 72 GPUs) | ND GB200-v6 (NVLink domain) | [A4X](https://cloud.google.com/blog/products/compute/new-a4x-vms-powered-by-nvidia-gb200-gpus) (GB200 NVL72) | — |
+| NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/) (GA) | Confidential NVL72 tech showcase | [A5X](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines) (SLA does not apply) | Check official docs |
+| **B200 (Blackwell)** | [P6-B200](https://aws.amazon.com/ec2/instance-types/p6/) (8×B200 180GB) | No standalone B200 series | [A4](https://cloud.google.com/blog/products/compute/introducing-a4-vms-powered-by-nvidia-b200-gpu-aka-blackwell/) (8×B200) | BM.GPU.B200.8 (8×B200) |
+| **GB200 (NVLink)** | [P6e-GB200 UltraServer](https://aws.amazon.com/ec2/instance-types/p6/) (up to 72 GPUs) | ND GB200-v6 (NVLink domain) | [A4X](https://cloud.google.com/blog/products/compute/new-a4x-vms-powered-by-nvidia-gb200-gpus) (GB200 NVL72) | BM.GPU.GB200.4 |
 | H100 instances | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
 | A100 instances | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 40GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 40GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100) |
 | RTX PRO / Inference-Optimized | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
@@ -83,7 +83,7 @@ A RAG (Retrieval-Augmented Generation) pipeline combines a vector database, embe
 
 - **AWS** — OpenSearch Serverless + Titan Embeddings + Bedrock Knowledge Bases
 - **Azure** — AI Search + Microsoft Foundry
-- **Google Cloud** — Vertex AI Vector Search + Gemini Embedding + RAG Engine
+- **Google Cloud** — Vector search in Gemini + Gemini Embedding + RAG Engine
 - **OCI** — OCI Search/Oracle 23ai + Cohere Embed + Enterprise AI Agents
 
 :::note

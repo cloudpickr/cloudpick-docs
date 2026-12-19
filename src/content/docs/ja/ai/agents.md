@@ -62,6 +62,7 @@ LLMチャットはブラウザの中に閉じ込められていました。Deskt
 - AWS DevOps/SRE: [ネットワーク接続の問題分析](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (Preview).
 - AWS DevOps/SRE: [コード変更のリスク分析 GA (2027-02-02まで追加料金なし)](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/).
 - AWS DevOps/SRE: [constellations](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) (チーム横断のインシデント調査を調整).
+- AWS DevOps/SRE: [SlackコードチャネルとMicrosoft Teamsの双方向会話](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-devops-agent-slack-code-channels-teams-two-way/)をサポートする(2026-11-19).
 
 ### 常時稼働プロアクティブエージェントへの移行
 
@@ -137,13 +138,13 @@ AgentCore GatewayおよびClaude製品群ですでにサポート中。
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | フレームワーク非依存、Harness(マネージド、オープンソースのStrands harnessとは別)、Memory、Gateway(ツール接続・呼び出し)、MCP |
 | Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API、MCP、[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)ガバナンス |
 | Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(オープンソース)、A2Aネイティブ、Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAGエージェント、Oracle DB連携、AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — A2AサーバーとMCPサーバーを組み込みツールとしてサポート (2026-11-10提供開始). |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAGエージェント、Oracle DB連携、AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — A2AサーバーとMCPサーバーを組み込みツールとしてサポート (2026-11-10提供開始). MCPサーバーは[外部IdPサインイン](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm)をサポートする(2026-12-10). |
 
 - Bedrock AgentCore: [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (2026-08-18 GA), [2026-11-29に電子商取引の決済を追加](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/).
 - Bedrock AgentCore: [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview、Harnessの外部ツール連携), [エージェント・フリートのコスト可視化](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview).
 - Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview、使用したモデルとAWSリソースにのみ課金).
-- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA、エージェント自身のIDで外部サービスやCloud Run・GKEのワークロードに認証).
-- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA)、Agent Substrate (GA)、Agent Gateway (Preview、Rapidチャネル).
+- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA、エージェント自身のIDで外部サービスやCloud Run・GKEのワークロードに認証). [リージョン・マルチリージョンエンドポイント](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026)はGA(2026-12-08).
+- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA)、Agent Substrate (GA)、Agent Identity for GKE (GA)、Agent Gateway (Preview、Rapidチャネル).
 
 ### エージェントレジストリとゲートウェイ
 

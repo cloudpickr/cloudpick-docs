@@ -31,11 +31,11 @@ Commonly used DNS record types.
 | **NS** | Specifies the authoritative name servers for the domain | `example.com → ns1.example.com` |
 | **SRV** | Specifies a service location (including port) | `_sip._tcp.example.com → 10 60 5060 sip.example.com` |
 | **PTR** | Reverse-maps an IP to a domain | `34.216.184.93.in-addr.arpa → example.com` |
-| **ALIAS/ANAME** | Similar to CNAME but usable at the root domain | AWS Alias, Azure Alias, Google Cloud's own ALIAS record type (Public Zone only) |
+| **ALIAS/ANAME** | Similar to CNAME but usable at the root domain | AWS Alias, Azure Alias, Google Cloud ALIAS (Public Zone only), OCI ALIAS |
 
 ### AWS's Alias Record Characteristics
 
-AWS Route 53's **Alias Record** looks like a CNAME, but it's resolved internally by AWS rather than through a DNS query, so it's usable at the root domain (zone apex) and incurs no cost. It's used to point to AWS resources such as ELB, CloudFront, and S3 website hosting.
+AWS Route 53's **Alias Record** looks like a CNAME, but it's resolved internally by AWS rather than through a DNS query, so it's usable at the root domain (zone apex) and incurs no query charge for AWS resources. It's used to point to AWS resources such as ELB, CloudFront, and S3 website hosting.
 
 ## Hosted Zones (Public vs Private)
 
@@ -56,7 +56,7 @@ This lets you use the same domain for an internal API endpoint without exposing 
 | --- | --- | --- | --- |
 | AWS | Route 53 Public Hosted Zone | Route 53 Private Hosted Zone (VPC association) | Implemented by separating Public/Private Zones |
 | Azure | Azure Public DNS Zone | Azure Private DNS Zone (VNet link, auto registration) | Public/Private Zone separation |
-| Google Cloud | Cloud DNS Public Zone | Cloud DNS Private Zone (VPC binding) | Native split-horizon support |
+| Google Cloud | Cloud DNS Public Zone | Cloud DNS Private Zone (VPC binding) | Implemented by combining Public/Private Zones |
 | OCI | OCI DNS Public Zone | OCI DNS Private Views (VCN association) | DNS Views for conditional responses |
 
 ### Usage Scenarios
@@ -118,7 +118,7 @@ Routing policies for controlling traffic at the DNS level.
 ## Common Mistakes
 
 - **Setting a TTL that's too long (e.g., 86400 seconds) while configuring failover** — DNS propagation can take up to 24 hours. Set TTL to 300 seconds or less for records requiring failover.
-- **Using CNAME at the root domain (zone apex)** — This violates DNS standards and won't work. Use AWS Alias, Azure Alias, or Google Cloud's ALIAS record.
+- **Using CNAME at the root domain (zone apex)** — This violates DNS standards and won't work. Use AWS Alias, Azure Alias, or Google Cloud/OCI ALIAS records.
 - **Configuring Failover routing without health checks** — Failover won't happen even if an incident occurs. Routing policy and health checks must always be configured together.
 
 ## Checklist
@@ -145,7 +145,7 @@ Routing policies for controlling traffic at the DNS level.
 
 - [Azure DNS Documentation](https://learn.microsoft.com/ko-kr/azure/dns/)
 - [Azure Traffic Manager Documentation](https://learn.microsoft.com/ko-kr/azure/traffic-manager/)
-- [Azure DNS SLA (100%)](https://azure.microsoft.com/en-us/support/legal/sla/dns/v1_1/)
+- [Azure DNS SLA (100%)](https://learn.microsoft.com/azure/reliability/reliability-dns-public)
 
 ### Google Cloud
 

@@ -31,11 +31,11 @@ DNSが停止すると、サービスURL自体が応答しなくなり、サー�
 | **NS** | 該当ドメインの権威ネームサーバーの指定 | `example.com → ns1.example.com` |
 | **SRV** | サービスの場所を指定（ポートを含む） | `_sip._tcp.example.com → 10 60 5060 sip.example.com` |
 | **PTR** | IPをドメインに逆引きマッピング | `34.216.184.93.in-addr.arpa → example.com` |
-| **ALIAS/ANAME** | CNAMEと類似だがルートドメインで使用可能 | AWS Alias、Azure Alias、Google Cloud独自のALIASレコードタイプ（Public Zone限定） |
+| **ALIAS/ANAME** | CNAMEと類似だがルートドメインで使用可能 | AWS Alias、Azure Alias、Google Cloud ALIAS（Public Zone限定）、OCI ALIAS |
 
 ### AWSのAliasレコードの特徴
 
-AWS Route 53の**Alias Record**はCNAMEのように見えますが、DNSクエリではなくAWS内部で直接解決されるため、ルートドメイン（zone apex）にも使用可能で、コストもかかりません。ELB、CloudFront、S3ウェブサイトホスティングなどのAWSリソースを指す際に使用します。
+AWS Route 53の**Alias Record**はCNAMEのように見えますが、DNSクエリではなくAWS内部で直接解決されるため、ルートドメイン（zone apex）にも使用可能で、AWSリソース向けのクエリコストもかかりません。ELB、CloudFront、S3ウェブサイトホスティングなどのAWSリソースを指す際に使用します。
 
 ## ホストゾーン（Public vs Private）
 
@@ -56,7 +56,7 @@ DNSホストゾーンは、ドメインのレコードを管理するコンテ�
 | --- | --- | --- | --- |
 | AWS | Route 53 Public Hosted Zone | Route 53 Private Hosted Zone（VPC接続） | Public/Private Zoneの分離で実装 |
 | Azure | Azure Public DNS Zone | Azure Private DNS Zone（VNetリンク、自動登録） | Public/Private Zoneの分離 |
-| Google Cloud | Cloud DNS Public Zone | Cloud DNS Private Zone（VPCバインディング） | ネイティブSplit-horizonサポート |
+| Google Cloud | Cloud DNS Public Zone | Cloud DNS Private Zone（VPCバインディング） | Public/Private Zoneの組み合わせで実装 |
 | OCI | OCI DNS Public Zone | OCI DNS Private Views（VCN接続） | DNS Viewsによる条件付き応答 |
 
 ### 活用シナリオ
@@ -118,7 +118,7 @@ DNSレベルでトラフィックを制御できるルーティングポリシ�
 ## よくある間違い
 
 - **TTLを長く設定（例: 86400秒）したままフェイルオーバーを構成** — DNS切り替えが伝播するまで最大24時間かかります。フェイルオーバーが必要なレコードはTTL 300秒以下に設定してください。
-- **ルートドメイン（zone apex）にCNAMEを使用** — DNS標準違反であり動作しません。AWS Alias、Azure Alias、Google Cloud ALIASレコードを使用してください。
+- **ルートドメイン（zone apex）にCNAMEを使用** — DNS標準違反であり動作しません。AWS Alias、Azure Alias、Google Cloud・OCI ALIASレコードを使用してください。
 - **ヘルスチェックなしでFailoverルーティングを設定** — 障害が発生しても切り替わりません。ルーティングポリシーとヘルスチェックは必ず併せて構成してください。
 
 ## チェックリスト
@@ -145,7 +145,7 @@ DNSレベルでトラフィックを制御できるルーティングポリシ�
 
 - [Azure DNSドキュメント](https://learn.microsoft.com/ko-kr/azure/dns/)
 - [Azure Traffic Managerドキュメント](https://learn.microsoft.com/ko-kr/azure/traffic-manager/)
-- [Azure DNS SLA（100%）](https://azure.microsoft.com/en-us/support/legal/sla/dns/v1_1/)
+- [Azure DNS SLA（100%）](https://learn.microsoft.com/azure/reliability/reliability-dns-public)
 
 ### Google Cloud
 

@@ -60,7 +60,9 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 | --- | --- | --- | --- |
 | **Jev** | TypeSafe AI | 호스티드 | TypeSafe가 "System One"으로 이름 붙여 2026년 9월 중순 공개한 모델. 타입 질문(Noul·Choice·Score)에 확률·신뢰도 판정. 컨텍스트 32,000토큰, 입력 100만 토큰당 $0.042·출력 과금 없음, zero data retention. [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) 경유 제공 |
 | **GLiNER2.5-Decide** | Fastino Labs | 오픈웨이트(Apache 2.0) | 2026년 9월 말 공개. 모델 카드 기준 340M 파라미터로 **GPU 없이 CPU에서도 실행**. DeBERTa-v3 인코더 기반, 라우팅·감성·yes/no 게이트·순위 점수 등 운영 판정에 특화. 확률 분포·신뢰도·제약 충족 메타데이터 반환. 오픈소스 [GLiNER2](https://github.com/fastino-ai/GLiNER2) 계열의 의사결정 파생 |
-| **Strands Decider 2B** | Strands Labs | 오픈웨이트(Apache 2.0) | 2026년 10월 초 공개. Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 포인터 헤드(약 100만 파라미터)를 얹어 열거된 선택지 중 하나를 가리키는 방식. 로컬(CPU·CUDA·MPS·MLX) 실행, 선택지 분포 기반 신뢰도 제공. 배포물은 어댑터·헤드이며 Qwen 베이스 가중치는 별도로 받아야 함. 지연은 자체 측정 기준으로 과제·하드웨어에 따라 편차가 큼(예: RTX 3090 전체 중앙값 약 115ms). [블로그](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+| **Strands Decider 2B** | Strands Labs | 오픈웨이트(Apache 2.0) | 2026년 10월 초 공개. 로컬(CPU·CUDA·MPS·MLX) 실행, 선택지 분포 기반 신뢰도 제공. 배포물은 어댑터·헤드이며 Qwen 베이스 가중치는 별도 다운로드 필요. [블로그](https://strandsagents.com/blog/introducing-strands-decider/) · [GitHub](https://github.com/strands-labs/strands-decider) |
+
+Strands Decider 2B는 Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 포인터 헤드(약 100만 파라미터)를 얹어 열거된 선택지 중 하나를 가리키는 방식이며, 지연은 자체 측정 기준으로 과제·하드웨어에 따라 편차가 큽니다(예: RTX 3090 전체 중앙값 약 115ms).
 
 위 모델들은 비슷한 입출력 규약을 공유하면서도 **배포 형태**(호스티드 ↔ 오픈웨이트)와 **실행 환경**(관리형 API ↔ 로컬 CPU/GPU)이 갈립니다. 선택 축은 "어디서 돌릴 것인가(데이터 반출 제약·엣지 여부)"와 "요구 정확도·지연"입니다.
 
@@ -76,15 +78,15 @@ description: "벤더별 AI 플랫폼, 모델 카탈로그, GPU/AI 칩, Applied A
 
 | 모델 제공사 | 주요 모델 | 1P (직접) | 3P (클라우드 제공) |
 | --- | --- | --- | --- |
-| **OpenAI** | GPT-6 계열(Astra 플래그십 / Sol 중급 / Luna 저비용), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
+| **OpenAI** | GPT-6 계열(GPT-6.3 Astra 플래그십 / GPT-6.2 Sol 범용 / GPT-6.1 Terra 시각·컴퓨터 사용 / GPT-6 Luna 저비용), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
 | **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
-| **Google** | Gemini 4 세대(Carbon/Neon/Hydrogen)와 Gemini 3.x Flash 계열 (세대·변형·Preview/GA는 [공식 문서](https://ai.google.dev/) 확인), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (네이티브) |
+| **Google** | Gemini 4 계열(Carbon/Neon/Hydrogen/Argon)·Gemini Helium과 Gemini 3.x Flash 계열 (세대·변형·Preview/GA는 [공식 문서](https://ai.google.dev/) 확인), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (네이티브) |
 | **SpaceXAI (구 xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
 | **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(오픈웨이트), 멀티모달 | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(임포트), 셀프호스팅 |
 | **Meta** | Llama 4 (오픈웨이트), Muse 계열 | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (호스팅) |
 | **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic 등) + **Nova 2**(Lite는 GA, Pro는 Preview, Nova 2.5 Sonic은 음성 GA), **Amazon Ergo-1.0**(오픈웨이트 MoE, 2026년 12월 GA) | — (Bedrock 전용) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry 전용) | Azure Foundry |
-| **Mistral** | Large 4, Small 4 | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
+| **Mistral** | Mistral 5 Flash, Mistral 5 Nano(오픈웨이트 MoE), Large 4, Small 4 (Codestral 25.08은 2026-12-31 종료) | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
 | **Upstage** | Solar Pro 4/3, Solar Mini 4.5, Solar Open 2 | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
 | **LG AI Research** | EXAONE 4.x | 직접 계약 | Marketplace, 셀프호스팅 |
 
@@ -141,9 +143,9 @@ GPU 인스턴스를 골랐다면, 이를 어떻게 클러스터로 묶어 학습
 
 **Amazon Bedrock** — 자체 개발 **Amazon Nova** 모델(1세대 Premier/Pro/Lite/Micro/Sonic 등과 **Nova 2** Lite/Pro 등 — [공식 모델 목록](https://aws.amazon.com/nova/models/)에서 세대·가용 상태 확인), 오픈웨이트 모델 **Amazon Ergo-1.0**(2026년 12월 GA)과 Anthropic Claude, OpenAI GPT 시리즈 등 다양한 제공사 모델을 하나의 API로 접근할 수 있습니다. 모델 선택 폭이 넓으며, AI 에이전트 구축을 위한 AgentCore 등 운영 체계가 강점입니다.
 
-**Microsoft Foundry** — 구 Azure AI Foundry가 브랜드를 통합한 상위 플랫폼입니다. OpenAI 모델(GPT-6 계열, GPT-5.6 계열)을 엔터프라이즈 환경에서 쓸 수 있는 주요 경로이며, Anthropic, Meta 등 타사 모델도 폭넓게 제공합니다. 자체 **MAI 모델군**(MAI-Image-2.6 GA·2.7 Preview, Voice, Transcribe — 상태는 [Foundry 모델 문서](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) 확인)과 **Foundry Local**(로컬/단절망 실행)이 추가되었습니다. Microsoft 365, GitHub, Power Platform 등 기존 Microsoft 생태계와의 깊은 통합이 최대 강점입니다.
+**Microsoft Foundry** — 구 Azure AI Foundry가 브랜드를 통합한 상위 플랫폼입니다. OpenAI 모델(GPT-6 계열 — GPT-6.3 Astra·GPT-6.2 Sol·GPT-6.1 Terra·GPT-6 Luna 등, GPT-5.6 계열)을 엔터프라이즈 환경에서 쓸 수 있는 주요 경로이며, Anthropic, Meta 등 타사 모델도 폭넓게 제공합니다. 자체 **MAI 모델군**(MAI-Image-2.6 GA·2.7 Preview, Voice, Transcribe — 상태는 [Foundry 모델 문서](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) 확인)과 **Foundry Local**(로컬/단절망 실행)이 추가되었습니다. Microsoft 365, GitHub, Power Platform 등 기존 Microsoft 생태계와의 깊은 통합이 최대 강점입니다.
 
-**Gemini Enterprise Agent Platform** — 구 Vertex AI가 에이전트 중심으로 전면 개편된 플랫폼입니다. Google 자체 **Gemini 4 세대**(Carbon/Neon/Hydrogen)와 Gemini 3.x Flash 계열(각 변형의 세대·Preview/GA·한도는 [공식 문서](https://cloud.google.com/vertex-ai/generative-ai/docs) 확인)의 네이티브 멀티모달 능력과 TPU 인프라가 강점입니다. 장문 컨텍스트·추론 모드·**Gemini Omni**(멀티모달)와 Agent Studio를 통한 로우코드 에이전트 개발, Google Search/BigQuery와의 결합이 차별점입니다. Gemini 4 Neon은 검증된 엔터프라이즈 고객과 일부 리전에 한정해 제공됩니다.
+**Gemini Enterprise Agent Platform** — 구 Vertex AI가 에이전트 중심으로 전면 개편된 플랫폼입니다. Google 자체 **Gemini 4 계열**(Carbon/Neon/Hydrogen/Argon)과 **Gemini Helium**, Gemini 3.x Flash 계열(각 변형의 세대·Preview/GA·한도는 [공식 문서](https://cloud.google.com/vertex-ai/generative-ai/docs) 확인)의 네이티브 멀티모달 능력과 TPU 인프라가 강점입니다. 장문 컨텍스트·추론 모드·**Gemini Omni**(멀티모달)와 Agent Studio를 통한 로우코드 에이전트 개발, Google Search/BigQuery와의 결합이 차별점입니다. Gemini Helium(2026-12-18 GA)·Neon·Carbon은 검증된 엔터프라이즈 고객과 일부 리전에 한정해 제공되며, Gemini 4 Argon은 Gemini API(1P)에서는 2026-12-15 폐기되어 기존 프로젝트 요청이 Carbon으로 자동 라우팅되지만 Agent Platform에서는 GA로 제공됩니다.
 
 **OCI Enterprise AI** — 구 OCI Generative AI가 확장된 플랫폼입니다. Cohere, Meta Llama, SpaceXAI Grok, Google Gemini 등의 모델을 OCI 인프라에서 호스팅하며, 전용 AI 클러스터(Dedicated AI Cluster)와 RDMA 기반 Bare Metal GPU로 고성능 워크로드를 지원합니다. **AI Guardrails**(콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어)와 **Enterprise AI Agents**(GA)가 추가되었습니다. OpenAI와의 파트너십으로 OpenAI 모델(API)과 Codex를 OCI Marketplace에서 Oracle Universal Credits로 이용할 수 있으며, Oracle Database/애플리케이션과의 네이티브 통합이 강점입니다.
 

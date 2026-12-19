@@ -39,7 +39,11 @@ If the edge runtime is the software layer, the choice of **accelerator hardware*
 :::
 
 :::caution
-For edge accelerators, the **lifespan of the software ecosystem** matters as much as hardware lifespan. A product whose driver and runtime updates have stopped cannot support new kernels or new model formats, creating early replacement pressure. [Google Edge TPU / Coral](https://developers.google.com/coral/guides/faq) in the Layer 1 table above is one example: with no official product EOL notice, its [legacy API repository is archived and marked as no longer maintained](https://github.com/google-coral/edgetpu). The similarly named **Coral NPU is a separate thing — an open source NPU IP for silicon partners** — and is not the official successor to the Edge TPU module family, so do not read it as a continuation of the same product. **Verify current support status and driver update history directly** before placing such families in a new design. Prices are not fixed either and have been adjusted around generational transitions, so validate large-scale deployment plans with a fresh quote.
+For edge accelerators, the **lifespan of the software ecosystem** matters as much as hardware lifespan. A product whose driver and runtime updates have stopped cannot support new kernels or new model formats, creating early replacement pressure.
+
+[Google Edge TPU / Coral](https://developers.google.com/coral/guides/faq) in the Layer 1 table above is one example: with no official product EOL notice, its [legacy API repository is archived and marked as no longer maintained](https://github.com/google-coral/edgetpu). The similarly named **Coral NPU is a separate thing — an open source NPU IP for silicon partners** — and is not the official successor to the Edge TPU module family, so do not read it as a continuation of the same product.
+
+**Verify current support status and driver update history directly** before placing such families in a new design. Prices are not fixed either and have been adjusted around generational transitions, so validate large-scale deployment plans with a fresh quote.
 :::
 
 ### Sensor Data Pipeline — Ingestion, Storage, Labeling
@@ -54,7 +58,7 @@ Data arriving from the edge cannot be used for training as-is. Physical AI data 
 | Labeling | [SageMaker Ground Truth](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html) (closed to new customers) | [Azure ML data labeling](https://learn.microsoft.com/azure/machine-learning/how-to-label-data) | — (managed service ended; partner or open source) | [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/) |
 
 :::caution
-**Managed labeling services are shrinking rather than growing.** Google Cloud's Vertex AI data labeling was [shut down on October 3, 2024](https://cloud.google.com/vertex-ai/docs/deprecations), and AWS SageMaker Ground Truth stopped accepting new customers on July 30, 2026 (existing customers may continue to use it, with no new features planned). Ground Truth Plus reached end of support on June 30, 2026. Do not tie labeling to a single cloud's managed service; make a structure **replaceable by open source or partner tooling** your default.
+**Managed labeling services are shrinking rather than growing.** Google Cloud's Vertex AI data labeling was [shut down on October 3, 2024](https://cloud.google.com/vertex-ai/docs/deprecations). AWS SageMaker Ground Truth stopped accepting new customers on July 30, 2026 (existing customers may continue to use it, with no new features planned). Ground Truth Plus reached end of support on June 30, 2026. Do not tie labeling to a single cloud's managed service; make a structure **replaceable by open source or partner tooling** your default.
 :::
 
 :::note
@@ -75,7 +79,7 @@ Training robots and vehicles only in the real world is costly, risky, and slow. 
 :::
 
 :::note
-In the digital twin and robot simulation layer, **the NVIDIA Omniverse and Isaac ecosystem is widely used.** The major clouds all support running this stack on GPU instances, and rather than depending on one cloud's proprietary managed product, checking **whether the stack can be moved and run on any cloud (portability)** first is the way to reduce lock-in.
+In the digital twin and robot simulation layer, **the NVIDIA Omniverse and Isaac ecosystem is widely used.** The major clouds all support running this stack on GPU instances. Rather than depending on one cloud's proprietary managed product, checking **whether the stack can be moved and run on any cloud (portability)** first is the way to reduce lock-in.
 :::
 
 ### Why Training Data Is Scarce

@@ -58,11 +58,19 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 
 ## Key Differences
 
-**AWS API Gateway** — Has the deepest integration with Lambda, optimized for exposing serverless backends as APIs. It's split into 3 types for different purposes (REST API / HTTP API / WebSocket API), and HTTP API costs about 1/3 of REST API. Most new projects start with HTTP API, choosing REST API only when caching, WAF, or Usage Plans are needed. Amazon Bedrock Gateway and smart routing entered gated preview for select customers on December 1, 2026. Bedrock Gateway authenticates requests through an IdP such as Okta or Microsoft Entra ID, or through AWS IAM. It controls model access per user or group and enforces daily, weekly, or monthly dollar spending limits. It connects to Bedrock models and supported external providers, with configurable fallback models for when a model is unavailable. Invocations are logged to Amazon S3. Amazon CloudWatch and OpenTelemetry provide observability, and AWS CloudTrail audits spending limit changes. Smart routing selects a model for each request, and shadow mode lets you inspect those choices before switching. Bedrock Gateway governs access, spending limits, and auditing for model inference requests, while AgentCore Gateway provides an entry point for agents to invoke tools, MCP tools, and other agents.
+**AWS API Gateway** — Has the deepest integration with Lambda, optimized for exposing serverless backends as APIs. It's split into 3 types for different purposes (REST API / HTTP API / WebSocket API), and HTTP API costs about 1/3 of REST API. Most new projects start with HTTP API, choosing REST API only when caching, WAF, or Usage Plans are needed.
+
+Amazon Bedrock Gateway and smart routing entered gated preview for select customers on December 1, 2026. Bedrock Gateway authenticates requests through an IdP such as Okta or Microsoft Entra ID, or through AWS IAM. It controls model access per user or group and enforces daily, weekly, or monthly dollar spending limits. It connects to Bedrock models and supported external providers, with configurable fallback models for when a model is unavailable.
+
+Invocations are logged to Amazon S3. Amazon CloudWatch and OpenTelemetry provide observability, and AWS CloudTrail audits spending limit changes. Smart routing selects a model for each request, and shadow mode lets you inspect those choices before switching. Bedrock Gateway governs access, spending limits, and auditing for model inference requests, while AgentCore Gateway provides an entry point for agents to invoke tools, MCP tools, and other agents.
 
 **Azure API Management** — A full-featured platform with a built-in developer portal, API versioning, and policy engine. A single service handles REST, WebSocket, and GraphQL. On-premises and cloud APIs can be unified under a single gateway. The standalone Azure AI Gateway service (GA) provides publishing, security, and governance for AI models and MCP tools. All v2 tiers (Basic v2, Standard v2, Premium v2) are now GA with flexible pricing and performance options.
 
-Microsoft began moving AI Gateway to the `Microsoft.ApiManagement/aigateways` resource type on October 14, 2026. Migrate existing `AIGateway` SKU resources before January 15, 2027. The resource type cannot be changed in place. Create a new resource and update the application runtime URL and use a new runtime access key or Entra identity. When authenticating with a key at the new gateway runtime URL, use the `Authorization: Bearer` header. When authenticating with a key on the earlier resource, use the `api-key` header. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
+Microsoft began moving AI Gateway to the `Microsoft.ApiManagement/aigateways` resource type on October 14, 2026. Migrate existing `AIGateway` SKU resources before January 15, 2027.
+
+The resource type cannot be changed in place. Create a new resource and update the application runtime URL and use a new runtime access key or Entra identity.
+
+When authenticating with a key at the new gateway runtime URL, use the `Authorization: Bearer` header. When authenticating with a key on the earlier resource, use the `api-key` header. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
 **Google Cloud Apigee** — An enterprise platform that manages APIs as a product. A single service handles all protocols, with strengths in API usage analytics, monetization, and partner management. Gemini Code Assist integration for natural-language API spec generation is now GA, and API Hub supports agent registration, assessment, and Git-based synchronization.
 
@@ -126,6 +134,14 @@ Cloud APIs have complex authentication flows (OAuth, API Key, IAM Sig v4) and fr
 - [ ] Is authentication/authorization (API Key, JWT, IAM) applied to every endpoint?
 - [ ] Is rate limiting (throttling) configured to prevent backend overload?
 - [ ] Is the OpenAPI spec synced with IaC so the API configuration is managed as code?
+
+## Related Documents
+
+- [Load Balancer](../../networking/load-balancer/) — L4/L7 traffic distribution and division of roles with the API entry point
+- [Serverless](../../compute/serverless/) — Connecting functions and containers as API backends
+- [Message Queues and Event Streaming](../../database/messaging/) — Offloading to asynchronous processing
+- [Zero Trust](../../security/zero-trust/) — API access control and identity-based verification
+- [Secrets Management](../../security/secrets/) — API key and token lifecycle
 
 ## References
 

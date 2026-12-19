@@ -31,11 +31,11 @@ DNS가 중단되면 서비스 URL 자체가 응답하지 않아 전체 서비스
 | **NS** | 해당 도메인의 권한 있는 네임서버 지정 | `example.com → ns1.example.com` |
 | **SRV** | 서비스 위치 지정 (포트 포함) | `_sip._tcp.example.com → 10 60 5060 sip.example.com` |
 | **PTR** | IP를 도메인으로 역방향 매핑 | `34.216.184.93.in-addr.arpa → example.com` |
-| **ALIAS/ANAME** | CNAME과 유사하되 루트 도메인에서 사용 가능 | AWS Alias, Azure Alias, Google Cloud 자체 ALIAS 레코드 타입(Public Zone 한정) |
+| **ALIAS/ANAME** | CNAME과 유사하되 루트 도메인에서 사용 가능 | AWS Alias, Azure Alias, Google Cloud ALIAS(Public Zone 한정), OCI ALIAS |
 
 ### AWS의 Alias 레코드 특징
 
-AWS Route 53의 **Alias Record**는 CNAME처럼 보이지만 DNS 쿼리가 아닌 AWS 내부에서 직접 리졸빙되어, 루트 도메인(zone apex)에도 사용 가능하고 비용도 없습니다. ELB, CloudFront, S3 웹사이트 호스팅 등 AWS 리소스를 가리킬 때 사용합니다.
+AWS Route 53의 **Alias Record**는 CNAME처럼 보이지만 DNS 쿼리가 아닌 AWS 내부에서 직접 리졸빙되어, 루트 도메인(zone apex)에도 사용 가능하고 AWS 리소스 대상 쿼리 비용도 없습니다. ELB, CloudFront, S3 웹사이트 호스팅 등 AWS 리소스를 가리킬 때 사용합니다.
 
 ## 호스팅존 (Public vs Private)
 
@@ -56,7 +56,7 @@ DNS 호스팅존은 도메인의 레코드를 관리하는 컨테이너입니다
 | --- | --- | --- | --- |
 | AWS | Route 53 Public Hosted Zone | Route 53 Private Hosted Zone (VPC 연결) | Public/Private Zone 분리로 구현 |
 | Azure | Azure Public DNS Zone | Azure Private DNS Zone (VNet 링크, 자동 등록) | Public/Private Zone 분리 |
-| Google Cloud | Cloud DNS Public Zone | Cloud DNS Private Zone (VPC 바인딩) | 네이티브 Split-horizon 지원 |
+| Google Cloud | Cloud DNS Public Zone | Cloud DNS Private Zone (VPC 바인딩) | Public/Private Zone 조합으로 구현 |
 | OCI | OCI DNS Public Zone | OCI DNS Private Views (VCN 연결) | DNS Views로 조건부 응답 |
 
 ### 활용 시나리오
@@ -118,7 +118,7 @@ DNS 수준에서 트래픽을 제어할 수 있는 라우팅 정책입니다.
 ## 자주 하는 실수
 
 - **TTL을 너무 길게 설정(예: 86400초)한 채 장애 조치 구성** — DNS 전환이 전파되기까지 최대 24시간 걸립니다. 장애 조치가 필요한 레코드는 TTL 300초 이하로 설정하세요.
-- **루트 도메인(zone apex)에 CNAME 사용** — DNS 표준 위반이며 동작하지 않습니다. AWS Alias, Azure Alias, Google Cloud ALIAS 레코드를 사용하세요.
+- **루트 도메인(zone apex)에 CNAME 사용** — DNS 표준 위반이며 동작하지 않습니다. AWS Alias, Azure Alias, Google Cloud·OCI ALIAS 레코드를 사용하세요.
 - **헬스 체크 없이 Failover 라우팅 설정** — 장애가 발생해도 전환되지 않습니다. 라우팅 정책과 헬스 체크는 반드시 함께 구성하세요.
 
 ## 체크리스트
@@ -145,7 +145,7 @@ DNS 수준에서 트래픽을 제어할 수 있는 라우팅 정책입니다.
 
 - [Azure DNS 문서](https://learn.microsoft.com/ko-kr/azure/dns/)
 - [Azure Traffic Manager 문서](https://learn.microsoft.com/ko-kr/azure/traffic-manager/)
-- [Azure DNS SLA (100%)](https://azure.microsoft.com/en-us/support/legal/sla/dns/v1_1/)
+- [Azure DNS SLA (100%)](https://learn.microsoft.com/azure/reliability/reliability-dns-public)
 
 ### Google Cloud
 

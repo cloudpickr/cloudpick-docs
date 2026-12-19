@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31261",
+  "policy_action": "marker-refresh",
+  "tier_hint": "C",
+  "tier_reasons": [
+    "2026년 12월 전체 검토(줄 단위 공식 출처 대조, 미확인 줄 해소, 현행 대표 제품 점검)를 마친 2개 논리 문서(networking/api-gateway, ai/multicloud-ai; ko/en/ja 6파일)의 기준 마커를 2026년 9월→12월로 승격한다. 마커 라인의 월 토큰만 바뀌며 본문은 불변이다. 근거: PR #353–#360, #362, #366, #367과 감사표.",
+    "모든 marker-refresh는 C다. 새 사실 주장이 없어 claim_ledger는 비어 있다. Refs #306."
+  ],
+  "target_path": "src/content/docs/en/ai/multicloud-ai.md",
+  "changed_paths": [
+    "src/content/docs/en/ai/multicloud-ai.md",
+    "src/content/docs/en/networking/api-gateway.md",
+    "src/content/docs/ja/ai/multicloud-ai.md",
+    "src/content/docs/ja/networking/api-gateway.md",
+    "src/content/docs/ko/ai/multicloud-ai.md",
+    "src/content/docs/ko/networking/api-gateway.md"
+  ],
+  "generated_by_llm": false,
+  "claim_ledger": [],
+  "marker_refresh": {
+    "from_month": {
+      "ko": "2026년 9월",
+      "en": "September 2026",
+      "ja": "2026年9月"
+    },
+    "to_month": {
+      "ko": "2026년 12월",
+      "en": "December 2026",
+      "ja": "2026年12月"
+    },
+    "manifest_sha256": "2f888d4255532cc01d46cc19e2e47429891c39f7e67ea71b593f6d8dc3a042de",
+    "changed_paths_count": 6
+  }
+}

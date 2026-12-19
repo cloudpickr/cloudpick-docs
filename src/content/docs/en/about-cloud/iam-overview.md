@@ -26,27 +26,27 @@ In the cloud, hundreds of services and thousands of resources are accessible via
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | IAM + IAM Identity Center | Users, groups, roles, policies. Multi-account SSO via Identity Center |
-| Azure | Microsoft Entra ID (formerly Azure AD) | Directory service + RBAC. Integrated with Microsoft 365 |
-| Google Cloud | Cloud IAM | Project/folder/organization-level RBAC. Service accounts for service-to-service authentication |
+| Azure | Microsoft Entra ID (formerly Azure AD) | Cloud identity service. Agent ID platform is GA |
+| Google Cloud | IAM | Project/folder/organization-level access management. Service accounts authenticate workloads |
 | OCI | OCI IAM with Identity Domains | Users, groups, policies, compartment-based access control |
 
 ## Authentication Methods
 
 | Method | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Console login** | Username + password + MFA | Entra ID account + MFA | Google account + MFA | Username + password + MFA |
-| **CLI/SDK** | Access Key or `aws login` | `az login` (browser) | `gcloud auth login` (browser) | API Key or `oci session authenticate` |
+| **Console login** | Username + password | Entra ID account | Google account | Username + password |
+| **CLI/SDK** | Access Key, `aws login`; Identity Center uses `aws sso login` | `az login` | `gcloud auth login` | API signing key or `oci session authenticate` |
 | **Service-to-service** | IAM Role (temporary credentials) | Managed Identity | Service Account | Instance Principal |
-| **External IdP integration** | SAML/OIDC Federation | Entra ID External ID | Workforce Identity Federation | SAML/OIDC Federation |
+| **External IdP integration** | SAML 2.0 or OIDC | SAML federation, External ID | Workforce Identity Federation (OIDC or SAML 2.0) | SAML 2.0, OpenID Connect IdP |
 
 ## Permission Management Models
 
 | Vendor | Model | Characteristics |
 | --- | --- | --- |
-| **AWS** | Policy-based (JSON) | Combines identity-based and resource-based policies. Most granular but complex |
+| **AWS** | Policy-based (JSON) | Combines identity-based and resource-based policies |
 | **Azure** | RBAC (role-based) | Built-in/custom roles. Scoped to subscription/resource group/resource. Dynamic control via Conditional Access |
 | **Google Cloud** | RBAC (role-based, hierarchical inheritance) | Inherits organization → folder → project. Direct use of external tokens via Workload Identity Federation |
-| **OCI** | Policy-based (HCL-like) | Intuitive syntax such as `Allow group X to manage Y in compartment Z`. Compartment hierarchy inheritance |
+| **OCI** | Policy-based | Syntax `Allow <subject> to <verb> <resource-type> in <location>`. Compartment hierarchy inheritance |
 
 ## Comparison of Credential Types
 
@@ -55,7 +55,7 @@ In the cloud, hundreds of services and thousands of resources are accessible via
 | AWS | Access Key | IAM Role (Instance Profile, Task Role) | OIDC/SAML Federation |
 | Azure | Service Principal Secret | Managed Identity | Entra External ID, Workload Identity Federation |
 | Google Cloud | Service Account Key (JSON) | Attached Service Account | Workload Identity Federation |
-| OCI | API Signing Key | Instance Principal | SAML/OIDC Federation |
+| OCI | API Signing Key | Instance Principal | SAML 2.0, OpenID Connect |
 
 ## Common Mistakes
 
@@ -73,17 +73,17 @@ In the cloud, hundreds of services and thousands of resources are accessible via
 
 ### AWS
 
-- [AWS IAM Documentation](https://docs.aws.amazon.com/ko_kr/iam/)
-- [IAM Identity Center](https://docs.aws.amazon.com/ko_kr/singlesignon/)
+- [AWS IAM Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+- [IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
 
 ### Azure
 
-- [Microsoft Entra ID Documentation](https://learn.microsoft.com/ko-kr/entra/identity/)
-- [Azure RBAC](https://learn.microsoft.com/ko-kr/azure/role-based-access-control/)
+- [Microsoft Entra ID Documentation](https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra)
+- [Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
 
 ### Google Cloud
 
-- [Cloud IAM Documentation](https://cloud.google.com/iam/docs)
+- [IAM Documentation](https://docs.cloud.google.com/iam/docs)
 
 ### OCI
 

@@ -40,9 +40,9 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server |
 | AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ |
 | AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07）。監査ロギングGA（2026.11） |
-| Azure | Azure SQL Database | 管理型 | SQL Serverベース |
-| Azure | Azure Database for MySQL/PostgreSQL | 管理型 | オープンソースエンジン管理型 |
-| Azure | Azure HorizonDB | **ネイティブ** | PostgreSQL互換。コンピューティング・ストレージ分離の分散ストレージ。ベクトルインデックス（pgvector・DiskANN）内蔵。GA（2026.11）。SQL・PostgreSQL Database AgentはPreview |
+| Azure | Azure SQL Database | 管理型 | SQL Serverベース。Database AgentsはPreview（Fabric Database Hub、手動対応が必要） |
+| Azure | Azure Database for MySQL/PostgreSQL | 管理型 | オープンソースエンジン管理型。PostgreSQL flexible server向けDatabase Agentsは限定Preview（VS Code、承認が必要） |
+| Azure | Azure HorizonDB | **ネイティブ** | PostgreSQL互換。コンピューティング・ストレージ分離の分散ストレージ。ベクトルインデックス（pgvector・DiskANN）内蔵。GA（2026.11） |
 | Google Cloud | Cloud SQL | 管理型 | MySQL、PostgreSQL、SQL Server。Cloud SQL for MySQLブルーグリーンデプロイGA（2026.11） |
 | Google Cloud | AlloyDB | **ネイティブ** | PostgreSQL互換。独自設計。ベクトル検索内蔵。AlloyDB Omni（K8s Operator 1.7.0 GA）でオンプレミス/マルチクラウドデプロイ対応。PostgreSQL 18互換。AlloyDB Express（PostgreSQL 18、scale-to-zero・最初の12か月間の月次無料枠）Preview（2026.11） |
 | OCI | Autonomous Database | **ネイティブ** | Oracle DBベース。自動チューニング/パッチ/スケーリング |
@@ -98,9 +98,9 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 **AWS Aurora** — MySQL/PostgreSQL互換。ストレージが3つのAZに6つのコピーとして自動レプリケーションされます。Aurora Serverlessでアイドル時にコスト0が可能。Aurora PostgreSQLでは、データベースブランチング（Preview、2026.12；PostgreSQL 17以上、ブランチのコンピューティングと変更データ量に課金）、Amazon S3 Tablesへの継続的レプリケーション統合（Preview、2026.12；PostgreSQL 16.4・17.4・18.3以上）、共有クラスター内のマルチテナント分離向けdata groups（Preview、2026.12；Amazon RDS Database Preview環境のPostgreSQL 19 beta 4限定）を提供します。Aurora MySQLでは、複数クラスターを一元管理・ルーティングするdatabase cluster groups（Preview、2026.12；Aurora MySQL 8.4・一部リージョン限定）を提供します。
 
-**Azure SQL Database** — SQL Serverベース。既存のSQL Serverワークロードを最も容易にマイグレーションできます。Hyperscaleティアで100TBまで拡張でき、アクティブgeoレプリカを最大4つまで構成できます（GA、2026.11）。Azure SQL Managed InstanceのNext-gen General Purposeティアはゾーン冗長をサポートしており（GA、2026.11）、提供可否はリージョンごとのAzure Elastic SAN ZRS対応に依存します。
+**Azure SQL Database** — SQL Serverベース。既存のSQL Serverワークロードを最も容易にマイグレーションできます。Hyperscaleティアで100TBまで拡張でき、アクティブgeoレプリカを最大4つまで構成できます（GA、2026.11）。Azure SQL Managed InstanceのNext-gen General Purposeティアはゾーン冗長をサポートしており（GA、2026.11）、提供可否はリージョンごとのAzure Elastic SAN ZRS対応に依存します。サポート対象のパフォーマンス問題を検出・調査し対応ガイドを提供するDatabase Agentsは、Fabric Database HubでPreviewとして提供されており、すべての変更は手動対応が必要です。Azure Database for PostgreSQL flexible server向けDatabase Agentsは、Visual Studio Codeで承認制の限定Previewとして提供されています。
 
-**Azure HorizonDB** — PostgreSQL互換のクラウドネイティブDB（GA、2026.11）。コンピューティング・ストレージ分離アーキテクチャとゾーン回復力ストレージを標準で備え、pgvector・DiskANNベクトルインデックスやMicrosoft Foundry連携をサポートします。AI支援の運用機能であるSQL・PostgreSQL Database AgentはPreview（2026.11；FabricのDatabase Hub・VS Code PostgreSQL拡張で提供）です。
+**Azure HorizonDB** — PostgreSQL互換のクラウドネイティブDB（GA、2026.11）。コンピューティング・ストレージ分離アーキテクチャとゾーン回復力ストレージを標準で備え、pgvector・DiskANNベクトルインデックスやMicrosoft Foundry連携をサポートします。
 
 **Google Cloud AlloyDB** — PostgreSQL互換。ベクトル検索が内蔵されており、AIワークロードとの統合が強みで、PostgreSQL 17以降では`ai.analyze_sentiment`などのSQL内蔵AI関数とスマートバッチング（smart batching）高速化をサポートします（GA、2026.11）。AlloyDB Omniにより、オンプレミスやマルチクラウド（GDC含む）環境にもデプロイ可能で、PostgreSQL 18互換と透過的データ暗号化（TDE）をサポートします。迅速なプロトタイピングやエージェントワークフロー向けのAlloyDB Expressは、アイドル時のscale-to-zeroと最初の12か月間の月次無料枠を提供します（Preview、2026.11；PostgreSQL 18限定）。
 
@@ -113,7 +113,7 @@ Oracleは自社データベースを競合他社のデータセンター内に�
 | サービス | 配置場所 | 特徴 |
 | --- | --- | --- |
 | [Oracle Database@Azure](https://www.oracle.com/cloud/azure/) | Azure DC | Azure Portalからネイティブプロビジョニング。Oracle AI Database@Azureとして提供され、単一OCIテナンシへの同一Azureテナント内複数プライベートオファー・Azureサブスクリプション連携に対応（GA、2026.10；1サブスクリプションにつきプライベートオファー1件） |
-| [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | AWSコンソールから直接プロビジョニング。Oracle AI Database@AWSにリブランディング。22リージョンに拡大（2026.08）。シンガポール・ミラノ追加 |
+| [Oracle Database@AWS](https://www.oracle.com/cloud/aws/) | AWS DC | AWSコンソールから直接プロビジョニング。Oracle AI Database@AWSにリブランディング。対応リージョンおよびサービス別の利用可能物理ゾーンは継続的に拡大しており、最新一覧は[公式リージョン可用性ドキュメント](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm)を参照 |
 | [Oracle Database@Google Cloud](https://www.oracle.com/cloud/google/) | Google Cloud DC | Google Cloudコンソールから直接使用 |
 
 アプリとDBが同一データセンターにあるため、レイテンシ最小化、イグレスコストなし、データ主権の充足が可能です。

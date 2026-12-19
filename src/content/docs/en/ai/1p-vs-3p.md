@@ -28,6 +28,8 @@ Example: "ChatGPT Enterprise for all employees"
      → Channel: Direct (1P)
 ```
 
+This document first explains **① usage type** (Seat vs API), then compares **② channel** (1P vs 3P).
+
 ---
 
 ## ① Usage Type: Seat vs API
@@ -37,15 +39,22 @@ Example: "ChatGPT Enterprise for all employees"
 | **User** | Individual employees (incl. developers) | Applications, services, automation systems |
 | **How** | Use provider-built UI/tools directly (chat, Claude Code, Copilot) | Embed model programmatically in your product/service |
 | **Billing** | Per-user subscription | Per-token/request usage-based |
-| **Best for** | Personal productivity — writing, analysis, coding, research | Customer-facing features, large-scale automation, batch processing |
-| **Control** | User/group/admin policies | API keys, per-project budgets, rate limits |
+| **Best for** | Personal productivity — writing, analysis, coding, research | Customer-facing features, large-scale automation, batch processing, system integration |
+| **Control** | User/group/admin policies | API keys and service accounts, per-project budgets, rate limits |
 | **Cost predictability** | Seats × price = fixed | Variable with usage |
 
 :::caution
 **"Seat = non-developers, API = developers" is wrong.** Developers use coding agents (Claude Code, Copilot) on Seat plans. The key distinction is **human uses directly** (Seat) vs. **embedded in systems** (API).
 :::
 
+**Selection criteria:**
+- Employees use AI tools directly (chat, coding, analysis) → **Seat** (Business/Team/Enterprise)
+- Embed an LLM in your products or services for customers → **API**
+- Both are needed → **Operate Seat and API separately** (most enterprises)
+
 ### Why Choose 3P for API Usage
+
+When enterprises call APIs from code, they often choose 3P (Bedrock/Vertex/Azure Foundry) over direct access to the model provider (1P).
 
 | Reason for 3P | Explanation |
 | --- | --- |
@@ -71,7 +80,13 @@ Common enterprise pattern: **Production on 3P** (governance, commit consumption,
 
 ## ② Channel: Where to Buy and Operate
 
+:::note
+This section explains why the experience differs by channel for the same model. For model performance comparisons, see [AI Platform and Model Comparison](../../ai/ai-ml/).
+:::
+
 ### Channel Architecture Patterns
+
+FM providers deliver models to customers through four broad patterns. Understanding these patterns helps clarify each provider’s offerings.
 
 | Pattern | Analogy | Operator | Billing | Feature Scope |
 | --- | --- | --- | --- | --- |
@@ -86,6 +101,8 @@ Common enterprise pattern: **Production on 3P** (governance, commit consumption,
 | --- | --- | --- | --- | --- |
 | **OpenAI** | api.openai.com (Enterprise) | — | Azure Foundry, Bedrock | ✗ (closed weights) |
 | **Anthropic** | api.anthropic.com (Enterprise) | Claude Platform on AWS (CCU billing) | Bedrock Claude, Vertex AI Claude | ✗ (closed weights) |
+| **Upstage** | console.upstage.ai | — | AWS/Azure Marketplace, SageMaker | ✅ Solar Open (open-weight) |
+| **LG EXAONE** | Direct contract | — | Marketplace | ✅ open-weight (Hugging Face) |
 | **Meta Llama** | — | — | Bedrock, Vertex, Azure (hosted) | ✅ open-weight (primary path) |
 | **Mistral** | api.mistral.ai | — | Bedrock, Azure, Vertex | ✅ open-weight (partial) |
 
@@ -96,7 +113,9 @@ Common enterprise pattern: **Production on 3P** (governance, commit consumption,
 | New model availability | First | Near-simultaneous | Days to weeks delay | When open-weight released |
 | Feature scope | Full | Full | Within cloud API | None (build yourself) |
 | Fine-tuning | Full options | Full options | Limited or delayed | Complete freedom (own GPU) |
+| Agents/tools | Latest (Claude Code, Codex, etc.) | Latest | Platform-specific frameworks (AgentCore, etc.) | Build yourself (LangGraph, etc.) |
 | VPC/Network isolation | Enterprise only | Within marketplace | Supported (check region/service) | Full isolation (own infra) |
+| Compliance | Provider certifications | Provider + cloud certifications | Cloud certifications available (configuration required) | Customer responsibility |
 | Commit consumption | No | Yes | Yes | No (infra costs only) |
 | Operational burden | None | None | Low | High (GPU, model serving, updates) |
 

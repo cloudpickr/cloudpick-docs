@@ -82,6 +82,13 @@ The Azure Service Bus Premium tier supports [Geo-Replication](https://learn.micr
 - [ ] Have you configured a Dead Letter Queue and retry policy (max attempts, backoff)?
 - [ ] Have you confirmed there's no message loss on consumer failure (at-least-once guarantee)?
 
+## Related Documents
+
+- [Serverless](../../compute/serverless/) — event triggers, asynchronous calls, and queue integration
+- [API Gateway](../../networking/api-gateway/) — separating synchronous API frontends from asynchronous backends
+- [Data Pipelines and ETL](../../database/data-pipeline/) — streaming and batch pipelines
+- [Unified Observability Architecture](../../devops/observability/) — observing queue and stream latency and failures
+
 ## References
 
 ### AWS

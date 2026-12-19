@@ -56,11 +56,11 @@ Most enterprise AI workloads (RAG inference, fine-tuning, mid-scale training) ar
 | GPU | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | NVIDIA Rubin | [P7-VeraRubin UltraServers / P7-Rubin](https://aws.amazon.com/ec2/instance-types/p7/) (GA) | Check official docs | Check official docs | Check official docs |
-| **B200** | P6-B200 (8×B200) | ND GB200-v6 | A4 (8×B200) | BM.GPU.B200.8 |
-| **GB200 NVLink** | P6e-GB200 UltraServer (up to 72) | ND GB200-v6 (NVLink) | A4X (GB200 NVL72) | — |
-| **H100** | p5.48xlarge (8×H100) | ND H100 v5 (8×H100) | a3-highgpu-8g (8×H100) | BM.GPU.H100.8 |
-| **A100** | p4d.24xlarge (8×A100) | ND A100 v4 (8×A100) | a2-highgpu-8g (8×A100) | BM.GPU.A100-v2.8 |
-| **RTX PRO / Inference-Optimized** | G7 (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
+| **B200 (Blackwell)** | [P6-B200](https://aws.amazon.com/ec2/instance-types/p6/) (8×B200 180GB) | [ND GB200-v6](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series) | [A4](https://cloud.google.com/blog/products/compute/introducing-a4-vms-powered-by-nvidia-b200-gpu-aka-blackwell/) (8×B200) | BM.GPU.B200.8 (8×B200) |
+| **GB200 (NVLink)** | [P6e-GB200 UltraServer](https://aws.amazon.com/ec2/instance-types/p6/) (up to 72 GPUs) | ND GB200-v6 (NVLink domain) | [A4X](https://cloud.google.com/blog/products/compute/new-a4x-vms-powered-by-nvidia-gb200-gpus) (GB200 NVL72) | — |
+| H100 instances | [p5.48xlarge](https://aws.amazon.com/ec2/instance-types/p5/) (8×H100 80GB) | [ND H100 v5](https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series) (8×H100 80GB) | [a3-highgpu-8g](https://cloud.google.com/compute/docs/gpus#h100-gpus) (8×H100 80GB) | [BM.GPU.H100.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×H100 80GB) |
+| A100 instances | [p4d.24xlarge](https://aws.amazon.com/ec2/instance-types/p4/) (8×A100 40GB) | [ND A100 v4](https://learn.microsoft.com/en-us/azure/virtual-machines/nda100-v4-series) (8×A100 40GB) | [a2-highgpu-8g](https://cloud.google.com/compute/docs/gpus#a100-gpus) (8×A100 40GB) | [BM.GPU.A100-v2.8](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm) (8×A100) |
+| RTX PRO / Inference-Optimized | [G7](https://aws.amazon.com/ec2/instance-types/g7/) (NVIDIA RTX PRO 4500 Blackwell) | — | — | — |
 | **Custom AI Chips** | Trainium3 (EC2 Trn3 UltraServers, GA), Trainium2 (Trn2), Inferentia2 (Inf2). Trainium3SR (limited preview) uses Trainium3 for prefill and an SRAM-based chip for decode. Trainium4 is planned for the second half of 2027. | Maia 200 (production inference for Microsoft services), Maia 300 (deployment planned for 2027). No customer VM series has been publicly announced. | Ironwood (TPU7x, 7th generation, GA), Trillium (v6e), and upcoming 8th-generation TPU 8t/8i families | — |
 | **Reserved Options** | Reserved Instances, Savings Plans | Reserved VM Instances | CUD (Committed Use Discount) | Capacity Reservation |
 | **Spot/Preemptible** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
@@ -79,12 +79,12 @@ This section is a catalog/comparison of "which GPUs exist." Designing and operat
 
 ## RAG Pipeline Services
 
-| Vendor | Vector Search | Embedding | Managed RAG |
-| --- | --- | --- | --- |
-| **AWS** | OpenSearch Serverless | Titan Embeddings | Bedrock Knowledge Bases |
-| **Azure** | AI Search | Microsoft Foundry | AI Search + Foundry |
-| **Google Cloud** | Vertex AI Vector Search | Gemini Embedding | RAG Engine |
-| **OCI** | OCI Search / Oracle 23ai | Cohere Embed | Enterprise AI Agents |
+A RAG (Retrieval-Augmented Generation) pipeline combines a vector database, embedding model, LLM, and orchestration. Key services by vendor:
+
+- **AWS** — OpenSearch Serverless + Titan Embeddings + Bedrock Knowledge Bases
+- **Azure** — AI Search + Microsoft Foundry
+- **Google Cloud** — Vertex AI Vector Search + Gemini Embedding + RAG Engine
+- **OCI** — OCI Search/Oracle 23ai + Cohere Embed + Enterprise AI Agents
 
 :::note
 For RAG implementation patterns (hybrid search, chunking, re-ranking, orchestration), see [Advanced RAG Patterns](../../ai/rag-patterns/).

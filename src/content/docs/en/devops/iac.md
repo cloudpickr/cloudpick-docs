@@ -7,20 +7,20 @@ description: "Covers IaC concepts, comparisons of vendor-native and multicloud t
 
 ## Overview
 
-Creating infrastructure with console clicks is fast, but it's not reproducible and change history can't be tracked. Even if you automate with CLI scripts, the code has no way of knowing "what the current state actually is." When the person in charge changes, no one knows why a server is configured the way it is.
+Direct console changes make it harder to reproduce an environment and track why it changed. To rerun a CLI script safely, design it to check the current state and handle repeated execution.
 
 **IaC** (Infrastructure as Code) defines the desired state of infrastructure as code, enabling version control, code review, automated deployment, and change tracking. It replaces the documents that used to describe server configuration on-premises with executable code.
 
 | Approach | Problem | Solved by IaC |
 | --- | --- | --- |
-| Console clicks | Not reproducible, no history, hard to trace mistakes | Code = documentation = an executable blueprint |
-| CLI scripts | Current state unknown, no idempotency | Declarative: compares against current state and applies only the diff |
-| Manual documentation | Docs and reality drift apart | Code is always the current state (single source of truth) |
+| Console clicks | Hard to repeat manual steps and track why changes were made | Version-controlled executable configuration |
+| CLI scripts | State checks and idempotency require explicit handling | Declarative tools plan changes between current and desired configurations |
+| Manual documentation | Docs and deployed resources can diverge | Define the desired state in code |
 
 ### Imperative vs Declarative
 
 - **Imperative** — "Create this, delete that" executed in order. CLI scripts.
-- **Declarative** — Defines "this is the final state." The tool compares against the current state and applies only the difference. The IaC mainstream.
+- **Declarative** — Define the desired state. The tool compares it with the real state and plans the required changes.
 
 ## Product Comparison
 
@@ -29,9 +29,9 @@ Creating infrastructure with console clicks is fast, but it's not reproducible a
 | Vendor | Product | Language/format | Notes |
 | --- | --- | --- | --- |
 | AWS | CloudFormation | YAML, JSON | AWS-only. Managed by stack |
-| AWS | CDK (Cloud Development Kit) | TypeScript, Python, Java, Go, C# | Generates CloudFormation from a programming language |
+| AWS | AWS CDK (Cloud Development Kit) | TypeScript, JavaScript, Python, Java, Go, C# | Generates CloudFormation templates from code |
 | Azure | Bicep | Bicep DSL | A concise alternative to ARM Templates |
-| Azure | ARM Templates | JSON | Azure-native. Complex but full-featured |
+| Azure | ARM Templates | JSON | Declarative templates for Azure Resource Manager |
 | Google Cloud | Infrastructure Manager / Config Connector | HCL (Terraform) / K8s YAML | Managed Terraform service (successor to the discontinued Deployment Manager) and K8s-based management |
 | OCI | OCI Resource Manager | HCL (Terraform) | Terraform-based. OCI-native managed offering |
 
@@ -39,9 +39,9 @@ Creating infrastructure with console clicks is fast, but it's not reproducible a
 
 | Product | Language | Notes |
 | --- | --- | --- |
-| Terraform / OpenTofu | HCL (HashiCorp Configuration Language) | Most widely used. Supports every vendor. Terraform 1.16 / OpenTofu 1.12 (as of 2026) |
-| Pulumi | TypeScript, Python, Go, C#, Java | Uses general-purpose programming languages. Easy to test. Pulumi Neo (agentic infrastructure) launched |
-| Crossplane | Kubernetes YAML | Manages cloud resources from a K8s cluster |
+| Terraform / OpenTofu | HCL (HashiCorp Configuration Language) | Manage multiple clouds through providers. Stable series: Terraform 1.17 / OpenTofu 1.13 |
+| Pulumi | TypeScript, JavaScript, Python, Go, .NET, Java, YAML | Supports general-purpose languages and YAML. Pulumi Agents includes the built-in Neo agent |
+| Crossplane | Kubernetes YAML | Extends the Kubernetes API to manage cloud resources and offer composed APIs |
 
 ### Unified Resource Management API
 

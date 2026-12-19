@@ -7,20 +7,20 @@ description: "IaC 개념, 벤더 네이티브/멀티클라우드 도구 비교, 
 
 ## 개요
 
-콘솔에서 클릭으로 인프라를 만들면 빠르지만, 동일 환경 재현이 극히 어렵고 변경 이력을 체계적으로 추적하기 어렵습니다. CLI 스크립트로 자동화해도 "현재 상태가 어떤지"를 코드가 알지 못합니다. 담당자가 바뀌면 "이 서버가 왜 이렇게 설정되어 있는지" 아무도 모르는 상황이 됩니다.
+콘솔에서 직접 변경하면 같은 환경을 재현하고 변경 의도를 추적하기 어렵습니다. CLI 스크립트의 재실행이 안전하려면 현재 상태 확인과 중복 실행 처리를 설계해야 합니다.
 
 **IaC** (Infrastructure as Code)는 인프라의 원하는 상태를 코드로 정의하여, 버전 관리, 코드 리뷰, 자동 배포, 변경 추적을 가능하게 합니다. 온프레미스에서 서버 설정을 문서로 관리하던 것을, 실행 가능한 코드로 대체하는 것입니다.
 
 | 방식 | 문제 | IaC로 해결 |
 | --- | --- | --- |
-| 콘솔 클릭 | 재현 불가, 이력 없음, 실수 추적 어려움 | 코드 = 문서 = 실행 가능한 설계도 |
-| CLI 스크립트 | 현재 상태 모름, 멱등성 없음 | 선언형: 현재 상태와 비교하여 차이만 적용 |
-| 수동 문서화 | 문서와 실제가 불일치 | 코드가 곧 최신 상태 (Single Source of Truth) |
+| 콘솔 클릭 | 수동 절차 재현과 변경 의도 추적이 어려움 | 실행 가능한 구성의 버전 관리 |
+| CLI 스크립트 | 상태 확인과 멱등성을 별도로 구현해야 함 | 선언형 도구가 현재 구성과 목표 구성의 차이를 계획 |
+| 수동 문서화 | 문서와 실제가 불일치할 수 있음 | 코드에서 원하는 상태를 정의 |
 
 ### 명령형 vs 선언형
 
 - **명령형** (Imperative) — "이것을 만들어라, 저것을 삭제해라" 순서대로 실행. CLI 스크립트.
-- **선언형** (Declarative) — "최종 상태는 이것이다"를 정의. 도구가 현재 상태와 비교하여 차이만 적용. IaC의 주류.
+- **선언형** (Declarative) — 원하는 상태를 정의합니다. 도구가 실제 상태와 비교해 필요한 변경을 계획합니다.
 
 ## 제품 비교
 
@@ -29,9 +29,9 @@ description: "IaC 개념, 벤더 네이티브/멀티클라우드 도구 비교, 
 | 벤더 | 제품 | 언어/형식 | 비고 |
 | --- | --- | --- | --- |
 | AWS | CloudFormation | YAML, JSON | AWS 전용. 스택 단위 관리 |
-| AWS | CDK (Cloud Development Kit) | TypeScript, Python, Java, Go, C# | 프로그래밍 언어로 CloudFormation 생성 |
+| AWS | AWS CDK (Cloud Development Kit) | TypeScript, JavaScript, Python, Java, Go, C# | 프로그래밍 언어로 CloudFormation 템플릿 생성 |
 | Azure | Bicep | Bicep DSL | ARM Template의 간결한 대안 |
-| Azure | ARM Templates | JSON | Azure 네이티브. 복잡하지만 완전한 기능 |
+| Azure | ARM Templates | JSON | Azure Resource Manager의 선언형 템플릿 |
 | Google Cloud | Infrastructure Manager / Config Connector | HCL (Terraform) / K8s YAML | 관리형 Terraform(지원 종료된 Deployment Manager의 후속) 및 K8s 기반 관리 |
 | OCI | OCI Resource Manager | HCL (Terraform) | Terraform 기반. OCI 네이티브 관리형 |
 
@@ -39,9 +39,9 @@ description: "IaC 개념, 벤더 네이티브/멀티클라우드 도구 비교, 
 
 | 제품 | 언어 | 비고 |
 | --- | --- | --- |
-| Terraform / OpenTofu | HCL (HashiCorp Configuration Language) | 가장 널리 사용. 모든 벤더 지원. Terraform 1.16 / OpenTofu 1.12 (2026년 기준) |
-| Pulumi | TypeScript, Python, Go, C#, Java | 일반 프로그래밍 언어 사용. 테스트 용이. Pulumi Neo(에이전트 인프라) 출시 |
-| Crossplane | Kubernetes YAML | K8s 클러스터에서 클라우드 리소스 관리 |
+| Terraform / OpenTofu | HCL (HashiCorp Configuration Language) | 프로바이더로 여러 클라우드 관리. 안정 계열: Terraform 1.17 / OpenTofu 1.13 |
+| Pulumi | TypeScript, JavaScript, Python, Go, .NET, Java, YAML | 일반 프로그래밍 언어와 YAML 지원. Pulumi Agents에 내장 에이전트 Neo 제공 |
+| Crossplane | Kubernetes YAML | Kubernetes API를 확장해 클라우드 리소스와 조합형 API를 관리 |
 
 ### 통합 리소스 관리 API
 

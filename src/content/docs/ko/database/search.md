@@ -64,7 +64,7 @@ Apache Lucene (검색 엔진 라이브러리)
 
 | 벤더 | 전문 검색 | AI 검색 (하이브리드) | 로그 분석 |
 | --- | --- | --- | --- |
-| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (관리형·Serverless) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
+| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (관리형·Serverless). 관리형 도메인은 S3의 JSON·NDJSON·JSON 배열을 [Intelligent ingestion](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/intelligent-ingestion.html)으로 직접 색인 | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
 | Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/) | Foundry IQ / AI Search (벡터 + 키워드 + 시맨틱) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
 | Google Cloud | — (전용 엔진 없음; Firestore Enterprise 텍스트 검색 지원) | [Agent Search (구 Vertex AI Search)](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
 | OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Log Analytics (구 Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) |

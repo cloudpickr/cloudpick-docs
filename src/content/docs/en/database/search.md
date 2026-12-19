@@ -64,7 +64,7 @@ This document focuses on full-text search and log analytics.
 
 | Vendor | Full-text search | AI search (hybrid) | Log analytics |
 | --- | --- | --- | --- |
-| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (managed & Serverless) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
+| AWS | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) (managed & Serverless). Managed domains can index JSON, NDJSON, and JSON arrays from S3 directly with [intelligent ingestion](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/intelligent-ingestion.html) | OpenSearch + k-NN | [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) |
 | Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/) | Foundry IQ / AI Search (vector + keyword + semantic) | [Log Analytics](https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs) |
 | Google Cloud | — (no dedicated engine; Firestore Enterprise supports text search) | [Agent Search (formerly Vertex AI Search)](https://cloud.google.com/generative-ai-app-builder/docs) | [Cloud Logging](https://cloud.google.com/logging/docs) + [BigQuery](https://cloud.google.com/bigquery/docs) |
 | OCI | [OCI Search with OpenSearch](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm) | OpenSearch + k-NN | [OCI Log Analytics (formerly Logging Analytics)](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) |

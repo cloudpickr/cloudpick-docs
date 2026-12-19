@@ -96,11 +96,11 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 ## 主な違い
 
-**AWS Aurora** — MySQL/PostgreSQL互換。ストレージが3つのAZに6つのコピーとして自動レプリケーションされます。Aurora Serverlessでアイドル時にコンピュートコスト0が可能（ストレージは別途課金）。Aurora PostgreSQLでは、データベースブランチング（Preview、2026.12；PostgreSQL 17以上、ブランチのコンピューティングと変更データ量に課金）、Amazon S3 Tablesへの継続的レプリケーション統合（Preview、2026.12；PostgreSQL 16.4・17.4・18.3以上）、共有クラスター内のマルチテナント分離向けdata groups（Preview、2026.12；Amazon RDS Database Preview環境のPostgreSQL 19 beta 4限定）を提供します。Aurora MySQLでは、複数クラスターを一元管理・ルーティングするdatabase cluster groups（Preview、2026.12；Aurora MySQL 8.4・一部リージョン限定）を提供します。
+**AWS Aurora** — MySQL/PostgreSQL互換。ストレージが3つのAZに6つのコピーとして自動レプリケーションされます。Aurora Serverlessでアイドル時にコンピュートコスト0が可能（ストレージは別途課金）。Aurora PostgreSQLでは、データベースブランチング（Preview、2026.12；PostgreSQL 17以上、ブランチのコンピューティングと変更データ量に課金）、Amazon S3 Tablesへの継続的レプリケーション統合（Preview、2026.12；PostgreSQL 16.4・17.4・18.3以上）、共有クラスター内のマルチテナント分離向けdata groups（Preview、2026.12；Amazon RDS Database Preview環境のPostgreSQL 19 beta 4限定）を提供します。Aurora MySQL（Aurora MySQL 8.4・一部リージョン限定）およびAurora PostgreSQL（Amazon RDS Database Preview環境のPostgreSQL 19.0限定）では、複数クラスターを一元管理・ルーティングするdatabase cluster groups（Preview、2026.12）を提供します。
 
 **Azure SQL Database** — SQL Serverベース。既存のSQL Serverワークロードを最も容易にマイグレーションできます。Hyperscaleティアで単一DB 128TB（エラスティックプール100TB）まで拡張でき、アクティブgeoレプリカを最大4つまで構成できます（GA、2026.11）。Azure SQL Managed InstanceのNext-gen General Purposeティアはゾーン冗長をサポートしており（GA、2026.11）、提供可否はリージョンごとのAzure Elastic SAN ZRS対応に依存します。サポート対象のパフォーマンス問題を検出・調査し対応ガイドを提供するDatabase Agentsは、Fabric Database HubでPreviewとして提供されており、すべての変更は手動対応が必要です。Azure Database for PostgreSQL flexible server向けDatabase Agentsは、Visual Studio Codeで承認制の限定Previewとして提供されています。
 
-**Azure HorizonDB** — PostgreSQL互換のクラウドネイティブDB（GA、2026.11）。コンピューティング・ストレージ分離アーキテクチャとゾーン回復力ストレージを標準で備え、pgvector・DiskANNベクトルインデックスやMicrosoft Foundry連携をサポートします。
+**Azure HorizonDB** — PostgreSQL互換のクラウドネイティブDB（GA、2026.11）。コンピューティング・ストレージ分離アーキテクチャとゾーン回復力ストレージを標準で備え、pgvector・DiskANNベクトルインデックス、Microsoft Foundry連携、Terraform（`azurerm`プロバイダー）によるネイティブプロビジョニング（GA、2026.12）をサポートします。
 
 **Google Cloud AlloyDB** — PostgreSQL互換。ベクトル検索が内蔵されており、AIワークロードとの統合が強みで、PostgreSQL 17以降では`ai.analyze_sentiment`などのSQL内蔵AI関数とスマートバッチング（smart batching）高速化をサポートします（GA、2026.11）。AlloyDB Omniにより、オンプレミスやマルチクラウド（GDC含む）環境にもデプロイ可能で、PostgreSQL 18互換と透過的データ暗号化（TDE）をサポートします。迅速なプロトタイピングやエージェントワークフロー向けのAlloyDB Expressは、アイドル時のscale-to-zeroと最初の12か月間の月次無料枠を提供します（Preview、2026.11；PostgreSQL 18限定）。
 

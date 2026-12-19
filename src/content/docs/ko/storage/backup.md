@@ -88,13 +88,13 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ## 랜섬웨어 대비
 
-백업 자체가 랜섬웨어 공격 대상이 될 수 있습니다. 불변(immutable) 백업이 필수입니다.
+백업도 랜섬웨어의 공격 대상이 될 수 있으므로 불변 사본과 관리 권한 분리를 고려합니다.
 
 | 기능 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **불변 백업** | Backup Vault Lock (WORM) | Recovery Services Vault Immutability | Backup Vault Immutability | Immutable Backup |
-| **MFA 삭제 보호** | Backup Vault Lock | Soft Delete + MFA | Bucket Lock | Resource Lock |
-| **크로스 계정 격리** | Backup Account 분리 + Vault 복제 | Cross-tenant Backup | Cross-Project Backup | Cross-Tenancy Backup |
+| **불변 백업** | AWS Backup Vault Lock(Compliance), Logically air-gapped vault | 잠긴 Immutable vault | 최소 보존 기간을 강제하는 Backup vault | Block Volume Retention Lock(Compliance) |
+| **중요 작업 보호** | Logically air-gapped vault의 복원 접근에 다자간 승인 | Resource Guard를 통한 다중 사용자 권한 부여 | 프로젝트 삭제 방지용 lien 해제에 PAM 다자간 승인 | Block Volume 삭제 방지(Governance) |
+| **격리·복구 경계** | 별도 백업 계정으로 복사 | VM 구독 간 백업(동일 테넌트), 테넌트 간 복원(Preview, 자격 증명 모음에 저장된 복구 지점만) | 중앙 백업 프로젝트에서 서비스 프로젝트 보호 | Oracle이 관리하는 별도 테넌시의 Autonomous Recovery Service |
 
 ## DR과의 관계
 
@@ -104,8 +104,8 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 | 한계 | 설명 |
 | --- | --- |
-| **RPO 갭** | 스냅샷은 주기적(매시간/매일). 마지막 스냅샷 이후 변경분은 유실 |
-| **RTO 지연** | 스냅샷에서 볼륨 복원 → 인스턴스 연결 → 서비스 기동까지 수십 분–수 시간 |
+| **RPO 갭** | 스냅샷 이후 변경분은 해당 스냅샷으로 복구할 수 없음 |
+| **RTO 지연** | 볼륨 복원, 인스턴스 연결, 서비스 기동에 걸리는 시간을 모두 포함해야 함 |
 | **인프라 미포함** | 스냅샷은 디스크 데이터만. 네트워크, LB, DNS, IAM 등 인프라 전체를 복구해야 서비스가 뜸 |
 | **의존성 정합성** | DB + 앱 + 캐시를 각각 다른 시점에 스냅샷하면 데이터 불일치 발생 가능 |
 | **테스트 부재** | 스냅샷이 있어도 복구 절차를 테스트하지 않으면 실제 장애 시 실패할 수 있음 |
@@ -114,12 +114,12 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 | 구분 | 백업 (스냅샷) | DR (재해복구) |
 | --- | --- | --- |
-| 목적 | 데이터 손실 방지 | 서비스 연속성 보장 |
+| 목적 | 시점 사본에서 데이터 복구 | 장애 후 서비스 복구 및 연속성 확보 |
 | 복구 대상 | 개별 파일/볼륨/DB | 서비스 전체 (인프라 + 데이터 + 설정) |
-| RPO | 시간–일 단위 | 초–분 단위 (실시간 복제) |
-| RTO | 수십 분–수 시간 | 초–분 (자동 페일오버) |
-| 방식 | 스냅샷 + 크로스 리전 복사 | Pilot Light / Warm Standby / Active-Active |
-| 비용 | 저렴 (스토리지 비용만) | 대기 인프라 비용 발생 |
+| RPO | 복구에 사용할 수 있는 최신 스냅샷 시점에 좌우 | 백업 주기 또는 복제 지연 등 전략에 좌우 |
+| RTO | 데이터 복원 시간에 좌우 | 인프라 기동·장애 조치·검증 시간 등을 포함 |
+| 방식 | 스냅샷 + 필요 시 리전 간 복사 | 백업·복원 / Pilot Light / Warm Standby / Active-Active |
+| 비용 | 백업 관리·저장·복원 비용 | 전략에 따라 복제·대기 인프라 등의 비용 추가 |
 
 :::note
 실제 DR 전략과 구현 방법은 [재해복구](../../governance/dr/)를 참고하세요.
@@ -132,13 +132,13 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ## 자주 하는 실수
 
-- **스냅샷을 같은 계정/리전에만 보관** — 계정 해킹이나 리전 장애 시 백업까지 함께 유실됨. 3-2-1 규칙에 따라 별도 계정/리전에 복제 필요
+- **스냅샷을 같은 계정과 리전에만 보관** — 계정 침해와 리전 장애에 대비해 별도 권한으로 관리하는 오프사이트 사본을 마련하세요.
 - **백업을 만들어 놓고 복구 테스트를 하지 않음** — 실제 장애 시 복구 절차가 동작하지 않거나 데이터가 손상된 것을 뒤늦게 발견
-- **불변(Immutable) 백업을 설정하지 않음** — 랜섬웨어가 백업까지 암호화/삭제하여 복구가 불가능해짐
+- **불변 백업을 설정하지 않음** — 랜섬웨어가 백업을 삭제하거나 암호화할 수 있으므로 보존 기간에 맞는 불변 사본을 구성하세요.
 
 ## 체크리스트
 
-- [ ] 3-2-1 규칙에 따라 최소 1개의 백업을 별도 계정 또는 다른 리전에 보관하는가
+- [ ] 3-2-1 원칙에 따라 다른 리전 등 오프사이트에 백업 사본을 보관하는가
 - [ ] 분기 1회 이상 실제 복구 테스트를 수행하고 결과를 문서화하는가
 - [ ] Backup Vault Lock / Immutability 설정으로 백업 삭제를 방지하는가
 
@@ -156,8 +156,8 @@ description: "통합 백업 서비스, RPO/RTO 트레이드오프, 3-2-1 규칙,
 
 ### Google Cloud
 
-- [Backup and DR Service 문서](https://cloud.google.com/backup-disaster-recovery/docs)
-- [Persistent Disk 스냅샷](https://cloud.google.com/compute/docs/disks/create-snapshots)
+- [Backup and DR Service 문서](https://docs.cloud.google.com/backup-disaster-recovery/docs)
+- [Persistent Disk 스냅샷](https://docs.cloud.google.com/compute/docs/disks/create-snapshots)
 
 ### OCI
 

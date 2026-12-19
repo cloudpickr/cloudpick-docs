@@ -79,26 +79,26 @@ description: "オンデマンド、予約、スポット課金モデルと、イ
 
 ### データ転送(Egress)コスト
 
-クラウドへデータをアップロードすること(Ingress)は無料ですが、クラウドから外部へデータを送出すること(Egress)は有料です。大容量データを頻繁に外部へ転送するワークロードでは、このコストが相当な額になる場合があります。
+クラウドから外部へデータを送出すること(Egress)は、無料範囲を超えると課金されます。Azure、Google Cloud、OCIはインバウンドデータ転送を無料と案内しています。大容量データを頻繁に外部へ転送するワークロードでは、イグレスコストが相当な額になる場合があります。
 
 | ベンダー | 無料範囲 | 以降の単価 | 他クラウドへの移行時 |
 | --- | --- | --- | --- |
-| AWS | 月100GB | $0.09～0.12/GB（リージョンにより異なる） | 無料（申請が必要） |
-| Azure | 月100GB | $0.08～0.12/GB | 無料（申請が必要） |
-| Google Cloud | 月200GB | $0.08～0.12/GB | 無料（申請が必要） |
-| OCI | **月10TB** | $0.0085/GB | 該当なし（デフォルトの無料範囲で十分） |
+| AWS | 月100GB（中国・GovCloudを除き、サービスとリージョンを合算） | リージョンと段階により異なる | AWS全体または対象サービスのデータを移す場合は無料（資格確認） |
+| Azure | 月100GB | 送信元の大陸とルーティングにより異なる | 無料（クレジット申請） |
+| Google Cloud | Premium既定は月1GiB、Standardは月200GiB | ティアと宛先により異なる | 無料（Exit Noticeの提出） |
+| OCI | **月10TB** | 送信元リージョングループにより異なる | — |
 
 :::note
-AWS、Azure、Google Cloudはいずれも、他のクラウドやオンプレミスへ完全に移行する場合にイグレスコストを免除するポリシーを提供しています。ただし、事前申請が必要であり、日常的なデータ転送には適用されません。
+AWS、Azure、Google Cloudは、他のクラウドやオンプレミスへデータを移すときに、イグレス費用を免除するかクレジットで戻す手続きを提供しています。日常的なデータ転送には適用されません。
 :::
 
 ### マルチクラウド間のデータ移動 — コストとレイテンシ
 
 マルチクラウドを検討する際に最も大きな現実的な障壁は、**クラウド間のデータ転送コスト**と**物理的距離によるレイテンシ**です。
 
-**データ重力(Data Gravity):** データが蓄積された場所にコンピューティングリソースが集まらざるを得ません。ペタバイト級のデータを別のベンダーへ移動するコストは、数万〜数十万ドルに達する場合があります。
+**データ重力(Data Gravity):** データが蓄積された場所にコンピューティングリソースが集まらざるを得ません。大容量データを別のベンダーへ移すと、イグレスコストが大きくなることがあります。
 
-**クラウド間分散時のレイテンシ:** Web(AWS) - DB(OCI)のように、階層をクラウド間で分けると、往復レイテンシ(RTT)が追加されます。同一リージョン内のAZ間RTTは約1msですが、クラウド間の専用接続は5～20msが追加されます。この差は、API呼び出しが多いサービスでは体感性能に大きな影響を与えます。
+**クラウド間分散時のレイテンシ:** Web(AWS) - DB(OCI)のように、階層をクラウド間で分けると、往復レイテンシ(RTT)が追加されます。同一リージョン内より、クラウド間接続の遅延の方が大きいことがあります。API呼び出しが多いサービスでは、この差が体感性能に影響することがあります。
 
 **マルチクラウド分散時の判断基準:**
 
@@ -147,7 +147,7 @@ CloudWatch(AWS)、Azure Monitor(Azure)、Cloud Logging(Google Cloud)などのモ
 
 ### 標準およびフレームワーク
 
-- [FinOps Foundation — FinOps Framework](https://finops.org/framework) — クラウドコスト管理フレームワーク
+- [FinOps Foundation — FinOps Framework](https://www.finops.org/framework/) — クラウドコスト管理フレームワーク
 - [FinOps Foundation — FOCUS Specification](https://focus.finops.org/) — マルチクラウドコストデータ標準化仕様
 - [Flexera State of the Cloud Report](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) — 年次クラウドコスト/採用状況レポート
 
@@ -163,7 +163,7 @@ CloudWatch(AWS)、Azure Monitor(Azure)、Cloud Logging(Google Cloud)などのモ
 - [Azure価格設定](https://azure.microsoft.com/ko-kr/pricing/)
 - [Azure料金計算機](https://azure.microsoft.com/ko-kr/pricing/calculator/)
 - [Azure Cost Management](https://azure.microsoft.com/ko-kr/products/cost-management/)
-- [Azure無料アカウント](https://azure.microsoft.com/ko-kr/free/)
+- [Azure無料アカウント](https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account)
 
 ### Google Cloud
 

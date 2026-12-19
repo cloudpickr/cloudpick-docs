@@ -85,9 +85,9 @@ FDE와 SI(System Integrator)는 모두 고객 현장에서 코드를 작성하�
 
 | 과제 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| 남의 계정에서 일하기 | 고객의 AWS/Azure/GCP 계정에서 최소 권한으로 작업 | [계정과 조직 구조](../../about-cloud/accounts-and-organizations/) |
+| 남의 계정에서 일하기 | 고객의 AWS/Azure/Google Cloud/OCI 계정에서 최소 권한으로 작업 | [계정과 조직 구조](../../about-cloud/accounts-and-organizations/) |
 | 협상된 IAM | 고객 보안팀과 조율한 제한된 접근 권한 | [IAM 개요](../../about-cloud/iam-overview/) |
-| 망분리 환경 | 에어갭, 프록시 전용, 제한된 인터넷 접근 | [망분리와 네트워크 격리](../../security/network-isolation/) |
+| 에어갭 환경 | 에어갭, 프록시 전용, 제한된 인터넷 접근 | [망분리와 네트워크 격리](../../security/network-isolation/) |
 | 원격 접근 제약 | 고객별 VPN, 배스천 호스트, 제로 트러스트 접근 | [원격 접근 관리](../../devops/remote-access/) |
 | 규정 준수 | 고객의 산업별 규제 (금융: PCI-DSS, 의료: HIPAA, 공공: FedRAMP) | [규정 준수](../../governance/compliance/) |
 
@@ -102,7 +102,7 @@ FDE는 고객 환경에 따라 어떤 클라우드든 다룰 수 있어야 합�
 
 ### 보안과 거버넌스
 
-고객 보안팀은 FDE에게 가장 까다로운 이해관계자입니다.
+고객 보안팀은 FDE가 조율해야 하는 주요 이해관계자입니다.
 
 - [IAM 심화](../../security/iam/) — 크로스 어카운트, 임시 자격 증명
 - [시크릿 관리](../../security/secrets/) — 고객 환경의 시크릿 접근
@@ -149,7 +149,7 @@ FDE가 프로덕션 코드를 소유한다면, 운영도 함께 알아야 합니
 | 백엔드 | FastAPI, NestJS, Spring Boot |
 | 프론트엔드 | React, Next.js (운영 대시보드, 고객 포탈) |
 | 데이터 | PostgreSQL, Spark, dbt, Airflow, Kafka |
-| 클라우드 | AWS, Azure, GCP (EC2, K8s, Lambda, S3 등) |
+| 클라우드 | AWS, Azure, Google Cloud, OCI |
 | 컨테이너 | Docker, Kubernetes, Helm |
 | IaC | Terraform, Pulumi, CloudFormation |
 | CI/CD | GitHub Actions, GitLab CI, Argo CD |
@@ -181,8 +181,10 @@ AWS는 2026년 6월 30일 AWS FDE가 에이전트 배포 기술과 AI-Driven Dev
 
 ## 참고하기
 
-- [Palantir Forward Deployed Engineering 모델](https://fde.academy/blog/how-palantir-invented-the-forward-deployed-engineer-model)
-- [Pragmatic Engineer: Forward Deployed Engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
-- [FDE vs Solutions Architect (2026)](https://fde.academy/blog/forward-deployed-engineer-vs-solutions-architect)
-- [Forbes: AI Giants Bet Billions On FDE (2026)](https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/)
+- [Palantir 커리어: Delta 역할](https://www.palantir.com/careers/)
+- [Palantir: Software Engineer와 Forward Deployed Software Engineer](https://www.palantir.com/careers/students-and-early-talent/)
+- [OpenAI Deployment Company 발표](https://openai.com/index/openai-launches-the-deployment-company/)
+- [Anthropic 엔터프라이즈 AI 서비스 회사 발표](https://www.anthropic.com/news/enterprise-ai-services-company)
+- [Ode with Anthropic 공식 발표](https://www.ode.com/press/anthropic-blackstone-and-hellman-friedman-introduce-ode-with-anthropic-an-enterprise-ai-services-firm)
 - [AWS Forward Deployed Engineering 발표](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [AWS AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)

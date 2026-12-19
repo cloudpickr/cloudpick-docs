@@ -79,26 +79,26 @@ description: "온디맨드, 예약, 스팟 과금 모델과 이그레스 등 숨
 
 ### 데이터 전송(Egress) 비용
 
-클라우드로 데이터를 올리는 것(Ingress)은 무료이지만, 클라우드에서 외부로 데이터를 내보내는 것(Egress)은 유료입니다. 대용량 데이터를 자주 외부로 전송하는 워크로드에서는 이 비용이 상당할 수 있습니다.
+클라우드에서 외부로 데이터를 내보내는 것(Egress)은 무료 범위를 넘으면 과금됩니다. Azure, Google Cloud, OCI는 인바운드 데이터 전송을 무료로 안내합니다. 대용량 데이터를 자주 외부로 전송하는 워크로드에서는 이그레스 비용이 상당할 수 있습니다.
 
 | 벤더 | 무료 범위 | 이후 단가 | 타 클라우드 전환 시 |
 | --- | --- | --- | --- |
-| AWS | 월 100GB | $0.09–0.12/GB (리전별 상이) | 무료 (신청 필요) |
-| Azure | 월 100GB | $0.08–0.12/GB | 무료 (신청 필요) |
-| Google Cloud | 월 200GB | $0.08–0.12/GB | 무료 (신청 필요) |
-| OCI | **월 10TB** | $0.0085/GB | 해당 없음 (기본 무료 범위로 충분) |
+| AWS | 월 100GB(중국·GovCloud 제외, 서비스·리전 합산) | 리전·구간별 상이 | 전체 또는 해당 서비스 데이터를 옮길 때 무료(자격 확인) |
+| Azure | 월 100GB | 출발 대륙·라우팅별 상이 | 무료(크레딧 신청) |
+| Google Cloud | Premium 기본은 월 1GiB, Standard는 월 200GiB | 티어·목적지별 상이 | 무료(Exit Notice 제출) |
+| OCI | **월 10TB** | 출발 리전 그룹별 상이 | — |
 
 :::note
-AWS, Azure, Google Cloud 모두 다른 클라우드나 온프레미스로 완전히 전환하는 경우 이그레스 비용을 면제하는 정책을 제공합니다. 단, 사전 신청이 필요하며 일상적 데이터 전송에는 적용되지 않습니다.
+AWS, Azure, Google Cloud는 다른 클라우드나 온프레미스로 데이터를 옮길 때 이그레스 비용을 면제하거나 크레딧으로 돌려주는 절차를 제공합니다. 일상적 데이터 전송에는 적용되지 않습니다.
 :::
 
 ### 멀티클라우드 데이터 이동 — 비용과 지연시간
 
 멀티클라우드를 고려할 때 가장 큰 현실적 장벽은 **클라우드 간 데이터 전송 비용**과 **물리적 거리로 인한 지연시간**입니다.
 
-**데이터 중력(Data Gravity):** 데이터가 쌓인 곳으로 컴퓨팅 리소스가 모일 수밖에 없습니다. 페타바이트급 데이터를 다른 벤더로 옮기는 비용은 수만–수십만 달러에 달할 수 있습니다.
+**데이터 중력(Data Gravity):** 데이터가 쌓인 곳으로 컴퓨팅 리소스가 모일 수밖에 없습니다. 대용량 데이터를 다른 벤더로 옮기면 이그레스 비용이 커질 수 있습니다.
 
-**클라우드 간 분산 시 지연시간:** Web(AWS) - DB(OCI)처럼 티어를 클라우드 간에 나누면, 왕복 지연시간(RTT)이 추가됩니다. 같은 리전 내 AZ 간 RTT는 약 1ms이지만, 클라우드 간 전용 연결은 5–20ms가 추가됩니다. 이 차이가 API 호출이 많은 서비스에서는 체감 성능에 큰 영향을 줍니다.
+**클라우드 간 분산 시 지연시간:** Web(AWS) - DB(OCI)처럼 티어를 클라우드 간에 나누면, 왕복 지연시간(RTT)이 추가됩니다. 같은 리전 안보다 클라우드 간 연결의 지연이 더 클 수 있습니다. API 호출이 많은 서비스에서는 이 차이가 체감 성능에 영향을 줄 수 있습니다.
 
 **멀티클라우드 분산 시 판단 기준:**
 
@@ -147,7 +147,7 @@ CloudWatch(AWS), Azure Monitor(Azure), Cloud Logging(Google Cloud) 등 모니터
 
 ### 표준 및 프레임워크
 
-- [FinOps Foundation — FinOps Framework](https://finops.org/framework) — 클라우드 비용 관리 프레임워크
+- [FinOps Foundation — FinOps Framework](https://www.finops.org/framework/) — 클라우드 비용 관리 프레임워크
 - [FinOps Foundation — FOCUS Specification](https://focus.finops.org/) — 멀티클라우드 비용 데이터 표준화 스펙
 - [Flexera State of the Cloud Report](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) — 연간 클라우드 비용/채택 현황 리포트
 
@@ -163,7 +163,7 @@ CloudWatch(AWS), Azure Monitor(Azure), Cloud Logging(Google Cloud) 등 모니터
 - [Azure 가격 책정](https://azure.microsoft.com/ko-kr/pricing/)
 - [Azure 가격 계산기](https://azure.microsoft.com/ko-kr/pricing/calculator/)
 - [Azure Cost Management](https://azure.microsoft.com/ko-kr/products/cost-management/)
-- [Azure 무료 계정](https://azure.microsoft.com/ko-kr/free/)
+- [Azure 무료 계정](https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account)
 
 ### Google Cloud
 

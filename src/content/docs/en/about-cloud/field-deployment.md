@@ -85,7 +85,7 @@ The realities you encounter when first entering a customer environment. This is 
 
 | Challenge | Description | Related documentation |
 | --- | --- | --- |
-| Working in someone else's account | Operating with least privilege in the customer's AWS/Azure/GCP account | [Account and Organization Structure](../../about-cloud/accounts-and-organizations/) |
+| Working in someone else's account | Operating with least privilege in the customer's AWS/Azure/Google Cloud/OCI account | [Account and Organization Structure](../../about-cloud/accounts-and-organizations/) |
 | Negotiated IAM | Restricted access permissions coordinated with the customer's security team | [IAM Overview](../../about-cloud/iam-overview/) |
 | Air-gapped environments | Air gaps, proxy-only access, restricted internet access | [Network Isolation](../../security/network-isolation/) |
 | Remote access constraints | Customer-specific VPNs, bastion hosts, zero-trust access | [Remote Access Management](../../devops/remote-access/) |
@@ -102,7 +102,7 @@ An FDE must be able to work with whichever cloud the customer environment uses.
 
 ### Security and Governance
 
-The customer's security team is often an FDE's toughest stakeholder.
+The customer's security team is a primary stakeholder an FDE must coordinate with.
 
 - [IAM in Depth](../../security/iam/) — cross-account access, temporary credentials
 - [Secrets Management](../../security/secrets/) — accessing secrets in a customer environment
@@ -149,7 +149,7 @@ Every customer environment differs, but these are the tools FDEs commonly work w
 | Backend | FastAPI, NestJS, Spring Boot |
 | Frontend | React, Next.js (ops dashboards, customer portals) |
 | Data | PostgreSQL, Spark, dbt, Airflow, Kafka |
-| Cloud | AWS, Azure, GCP (EC2, K8s, Lambda, S3, etc.) |
+| Cloud | AWS, Azure, Google Cloud, OCI |
 | Containers | Docker, Kubernetes, Helm |
 | IaC | Terraform, Pulumi, CloudFormation |
 | CI/CD | GitHub Actions, GitLab CI, Argo CD |
@@ -181,8 +181,10 @@ For agent architecture patterns and the specific deployment/operations considera
 
 ## References
 
-- [The Palantir Forward Deployed Engineering Model](https://fde.academy/blog/how-palantir-invented-the-forward-deployed-engineer-model)
-- [Pragmatic Engineer: Forward Deployed Engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
-- [FDE vs Solutions Architect (2026)](https://fde.academy/blog/forward-deployed-engineer-vs-solutions-architect)
-- [Forbes: AI Giants Bet Billions On FDE (2026)](https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/)
-- [AWS Forward Deployed Engineering Announcement](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [Palantir Careers: Delta role](https://www.palantir.com/careers/)
+- [Palantir: Software Engineer and Forward Deployed Software Engineer](https://www.palantir.com/careers/students-and-early-talent/)
+- [OpenAI Deployment Company announcement](https://openai.com/index/openai-launches-the-deployment-company/)
+- [Anthropic enterprise AI services company announcement](https://www.anthropic.com/news/enterprise-ai-services-company)
+- [Ode with Anthropic official announcement](https://www.ode.com/press/anthropic-blackstone-and-hellman-friedman-introduce-ode-with-anthropic-an-enterprise-ai-services-firm)
+- [AWS Forward Deployed Engineering announcement](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [AWS AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)

@@ -66,15 +66,15 @@ TAMはベンダー内部組織との連携チャネルとしての役割を果�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | Trusted Advisor | コスト、セキュリティ、パフォーマンス、耐障害性、サービス制限のチェック。全項目チェックはBusiness Support以上で利用可能 |
+| AWS | Trusted Advisor | コスト最適化、パフォーマンス、セキュリティ、耐障害性、サービス制限、運用の優秀性のチェック。全項目チェックはBusiness Support+以上で利用可能 |
 | Azure | Azure Advisor | コスト、セキュリティ、信頼性、運用の卓越性、パフォーマンスに関する推奨事項。全プランで利用可能 |
-| Google Cloud | Recommender / Active Assist | コスト、セキュリティ、パフォーマンス、管理効率性に関する推奨事項。全プランで利用可能 |
-| OCI | Cloud Advisor | コスト最適化、セキュリティ、パフォーマンスに関する推奨事項。全テナンシーで利用可能 |
+| Google Cloud | Recommender / Active Assist | コスト、セキュリティ、パフォーマンス、信頼性、管理効率性、持続可能性に関する推奨事項。大半は無料で利用可能(一部プレミアム機能・BigQueryエクスポートは別途条件あり) |
+| OCI | Cloud Advisor | コスト最適化、セキュリティ、パフォーマンス、可用性に関する推奨事項。全テナンシーで利用可能 |
 
 これらのサービスを定期的に確認し推奨事項を適用すれば、コストとセキュリティの両方を改善できます。
 
 :::caution
-一部の推奨事項は、有料サポートプランでのみすべて表示されます。例: AWS Trusted AdvisorはBasicプランではコアチェックのみを提供し、全項目チェック(コスト最適化など)はBusiness Support以上で有効化されます。
+一部の推奨事項は、有料サポートプランでのみすべて表示されます。例: AWS Trusted AdvisorはBasicプランではコアチェックのみを提供し、全項目チェック(コスト最適化など)はBusiness Support+以上で有効化されます。
 :::
 
 ## MSP (Managed Service Provider) パートナー
@@ -110,13 +110,13 @@ MSPは一般的に**クラウド使用料に対して追加マージンを取り
 
 | ベンダー | コミュニティ | 備考 |
 | --- | --- | --- |
-| AWS | [re:Post](https://repost.aws/) | Q&Aコミュニティ。未回答の質問はAWSエンジニアにエスカレーション |
+| AWS | [re:Post](https://repost.aws/) | Q&Aコミュニティ。有料サポートプラン加入時は優先応答・サポートケース連携 |
 | AWS | [re:Post Knowledge Center](https://repost.aws/knowledge-center) | よくある質問集 |
-| Azure | [Microsoft Q&A](https://learn.microsoft.com/ko-kr/answers/) | 製品別Q&A |
+| Azure | [Microsoft Q&A](https://learn.microsoft.com/answers/) | 製品別Q&A |
 | Azure | [Tech Community](https://techcommunity.microsoft.com/) | ブログ、フォーラム、イベント |
-| Google Cloud | [Google Cloud Community](https://www.googlecloudcommunity.com/) | ディスカッションフォーラム |
+| Google Cloud | [Google Developer Forums (Google Cloud)](https://discuss.google.dev/) | 公式開発者ディスカッションフォーラム |
 | Google Cloud | [Stack Overflow (google-cloudタグ)](https://stackoverflow.com/questions/tagged/google-cloud-platform) | 開発関連Q&A |
-| OCI | [Oracle Cloud Community](https://community.oracle.com/mosc/categories/oci) | Oracle公式フォーラム |
+| OCI | [Cloud Customer Connect](https://community.oracle.com/customerconnect/) | Oracle公式コミュニティフォーラム |
 
 :::note
 上記のリストは代表的なコミュニティのみを選別したものです。この他にもベンダー別・トピック別・地域別のコミュニティが数多く存在します。
@@ -145,21 +145,21 @@ MSPは一般的に**クラウド使用料に対して追加マージンを取り
 
 ### AWS
 
-- [AWS Supportプラン](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html)
-- [AWSパートナープログラム](https://aws.amazon.com/ko/partners/)
+- [AWS Supportプラン](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
+- [AWSパートナープログラム](https://aws.amazon.com/partners/)
 
 ### Azure
 
-- [Azureサポートプラン](https://learn.microsoft.com/ko-kr/azure/azure-portal/supportability/how-to-create-azure-support-request)
-- [Azure Advisor](https://learn.microsoft.com/ko-kr/azure/advisor/)
-- [Azureパートナー](https://partner.microsoft.com/ko-kr/)
+- [Azureサポートプラン](https://azure.microsoft.com/support/plans/)
+- [Azure Advisor](https://learn.microsoft.com/azure/advisor/)
+- [Azureパートナー](https://partner.microsoft.com/)
 
 ### Google Cloud
 
-- [Google Cloudサポート](https://cloud.google.com/support/docs)
-- [Recommender](https://cloud.google.com/recommender/docs)
-- [Google Cloudパートナー](https://cloud.google.com/find-a-partner)
+- [Google Cloudサポート](https://docs.cloud.google.com/support/docs)
+- [Recommender](https://docs.cloud.google.com/recommender/docs)
+- [Google Cloudパートナー](https://cloud.google.com/find-a-partner/)
 
 ### OCI
 

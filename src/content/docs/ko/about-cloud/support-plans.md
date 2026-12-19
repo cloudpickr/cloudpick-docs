@@ -66,15 +66,15 @@ TAM은 벤더 내부 조직과의 연결 통로 역할을 합니다. 대규모 �
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | Trusted Advisor | 비용, 보안, 성능, 내결함성, 서비스 한도 검사. 전체 검사는 Business Support 이상 |
+| AWS | Trusted Advisor | 비용 최적화, 성능, 보안, 내결함성, 서비스 한도, 운영 우수성 검사. 전체 검사는 Business Support+ 이상 |
 | Azure | Azure Advisor | 비용, 보안, 안정성, 운영 우수성, 성능 권장 사항. 모든 플랜에서 이용 가능 |
-| Google Cloud | Recommender / Active Assist | 비용, 보안, 성능, 관리 효율성 권장 사항. 모든 플랜에서 이용 가능 |
-| OCI | Cloud Advisor | 비용 최적화, 보안, 성능 권장 사항. 모든 테넌시에서 이용 가능 |
+| Google Cloud | Recommender / Active Assist | 비용, 보안, 성능, 안정성, 관리 효율성, 지속 가능성 권장 사항. 대부분 무료 이용 가능(일부 프리미엄 기능·BigQuery 내보내기는 별도 조건) |
+| OCI | Cloud Advisor | 비용 최적화, 보안, 성능, 고가용성 권장 사항. 모든 테넌시에서 이용 가능 |
 
 이 서비스들은 정기적으로 확인하고 권장 사항을 적용하면 비용과 보안 모두 개선할 수 있습니다.
 
 :::caution
-일부 권장 사항은 유료 지원 플랜에서만 전체가 노출됩니다. 예: AWS Trusted Advisor는 Basic 플랜에서 핵심 검사만 제공하고, 전체 검사(비용 최적화 등)는 Business Support 이상에서 활성화됩니다.
+일부 권장 사항은 유료 지원 플랜에서만 전체가 노출됩니다. 예: AWS Trusted Advisor는 Basic 플랜에서 핵심 검사만 제공하고, 전체 검사(비용 최적화 등)는 Business Support+ 이상에서 활성화됩니다.
 :::
 
 ## MSP (Managed Service Provider) 파트너
@@ -110,13 +110,13 @@ MSP는 일반적으로 **클라우드 사용료에 대한 추가 마진을 받�
 
 | 벤더 | 커뮤니티 | 비고 |
 | --- | --- | --- |
-| AWS | [re:Post](https://repost.aws/) | Q&A 커뮤니티. 미답변 질문은 AWS 엔지니어에게 에스컬레이션 |
+| AWS | [re:Post](https://repost.aws/) | Q&A 커뮤니티. 유료 지원 플랜 가입 시 우선 응답·지원 케이스 연계 |
 | AWS | [re:Post Knowledge Center](https://repost.aws/knowledge-center) | 자주 묻는 질문 모음 |
-| Azure | [Microsoft Q&A](https://learn.microsoft.com/ko-kr/answers/) | 제품별 Q&A |
+| Azure | [Microsoft Q&A](https://learn.microsoft.com/answers/) | 제품별 Q&A |
 | Azure | [Tech Community](https://techcommunity.microsoft.com/) | 블로그, 포럼, 이벤트 |
-| Google Cloud | [Google Cloud Community](https://www.googlecloudcommunity.com/) | 토론 포럼 |
+| Google Cloud | [Google Developer Forums (Google Cloud)](https://discuss.google.dev/) | 공식 개발자 토론 포럼 |
 | Google Cloud | [Stack Overflow (google-cloud 태그)](https://stackoverflow.com/questions/tagged/google-cloud-platform) | 개발 관련 Q&A |
-| OCI | [Oracle Cloud Community](https://community.oracle.com/mosc/categories/oci) | Oracle 공식 포럼 |
+| OCI | [Cloud Customer Connect](https://community.oracle.com/customerconnect/) | Oracle 공식 커뮤니티 포럼 |
 
 :::note
 위 목록은 대표적인 커뮤니티만 선별한 것입니다. 이 외에도 벤더별·주제별·지역별 커뮤니티가 다수 존재합니다.
@@ -145,21 +145,21 @@ MSP는 일반적으로 **클라우드 사용료에 대한 추가 마진을 받�
 
 ### AWS
 
-- [AWS Support 플랜](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html)
-- [AWS 파트너 프로그램](https://aws.amazon.com/ko/partners/)
+- [AWS Support 플랜](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
+- [AWS 파트너 프로그램](https://aws.amazon.com/partners/)
 
 ### Azure
 
-- [Azure 지원 플랜](https://learn.microsoft.com/ko-kr/azure/azure-portal/supportability/how-to-create-azure-support-request)
-- [Azure Advisor](https://learn.microsoft.com/ko-kr/azure/advisor/)
-- [Azure 파트너](https://partner.microsoft.com/ko-kr/)
+- [Azure 지원 플랜](https://azure.microsoft.com/support/plans/)
+- [Azure Advisor](https://learn.microsoft.com/azure/advisor/)
+- [Azure 파트너](https://partner.microsoft.com/)
 
 ### Google Cloud
 
-- [Google Cloud 지원](https://cloud.google.com/support/docs)
-- [Recommender](https://cloud.google.com/recommender/docs)
-- [Google Cloud 파트너](https://cloud.google.com/find-a-partner)
+- [Google Cloud 지원](https://docs.cloud.google.com/support/docs)
+- [Recommender](https://docs.cloud.google.com/recommender/docs)
+- [Google Cloud 파트너](https://cloud.google.com/find-a-partner/)
 
 ### OCI
 

@@ -48,16 +48,16 @@ Platform engineering is not something every organization needs. Before picking t
 | **Environment management** | Create/delete ephemeral (preview) environments | Argo CD ApplicationSet, vCluster |
 | **Internal module registry** | Vetted Terraform modules and Helm charts | HCP Terraform private registry (modules), Harbor (OCI Helm charts) |
 
-### Open-Source Ecosystem Map
+### Tool Ecosystem Map
 
 **Portal & catalog:**
-- Backstage (Spotify, CNCF Incubating) — the broadest ecosystem, rich plugins
-- Port — SaaS, no code required
-- Cortex — SaaS, strong scorecards
+- Backstage (CNCF Incubating) — plugin-based developer portal
+- Port — SaaS developer portal
+- Cortex — SaaS developer portal with scorecards
 
 **GitOps & deployment:**
-- Argo CD — the K8s deployment standard, multi-cluster
-- Flux — lightweight, CNCF Graduated
+- Argo CD — GitOps delivery for Kubernetes, multi-cluster support
+- Flux — GitOps for Kubernetes (CNCF Graduated)
 - Tekton — K8s-native CI/CD pipeline
 
 **Infrastructure abstraction:**
@@ -66,14 +66,14 @@ Platform engineering is not something every organization needs. Before picking t
 
 **Policy & governance:**
 - OPA/Gatekeeper — K8s Admission Control
-- Kyverno — YAML-based policy (lower barrier to entry than OPA)
+- Kyverno — policy resources declared in YAML
 
 **Observability:**
 - OpenTelemetry — the vendor-neutral instrumentation standard (CNCF Graduated)
-- Prometheus + Grafana — the de facto standard for metrics collection/visualization
+- Prometheus + Grafana — metrics collection and visualization
 
 **Secrets:**
-- HashiCorp Vault — the most mature, multicloud
+- HashiCorp Vault — multicloud secrets management
 - External Secrets Operator — connects vendor secret managers to K8s
 
 ## Multicloud Standardization
@@ -82,7 +82,7 @@ One of the core values of platform engineering is **abstracting away vendor diff
 
 | Abstraction layer | Method | Tools |
 | --- | --- | --- |
-| **Infrastructure provisioning** | Vendor-neutral IaC | [Crossplane](https://www.crossplane.io/) (K8s-native), Terraform modules |
+| **Infrastructure provisioning** | Encapsulate provider-specific implementations behind a shared interface | [Crossplane](https://www.crossplane.io/) (Kubernetes-native), Terraform modules |
 | **Deployment** | Unified GitOps | Argo CD (multi-cluster) |
 | **Secrets** | Unified secrets management | External Secrets Operator |
 | **Observability** | Unified metrics/logs | OpenTelemetry + Grafana |
@@ -113,7 +113,7 @@ The platform team treats internal developers as "customers" and operates the pla
 ### Standards and Community
 
 - [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
-- [Backstage Documentation](https://backstage.io/docs/)
-- [Crossplane Documentation](https://docs.crossplane.io/)
+- [Backstage Documentation](https://backstage.io/docs/landing-page/doc-landing-page/)
+- [Crossplane Documentation](https://docs.crossplane.io/latest/)
 - [Humanitec Platform Orchestrator](https://humanitec.com/)
 - [Team Topologies — Platform Teams](https://teamtopologies.com/)

@@ -48,16 +48,16 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 | **환경 관리** | 임시 환경(Preview Env) 생성/삭제 | Argo CD ApplicationSet, vCluster |
 | **내부 모듈 레지스트리** | 검증된 Terraform 모듈, Helm 차트 | HCP Terraform private registry(모듈), Harbor(OCI Helm 차트) |
 
-### 오픈소스 생태계 맵
+### 도구 생태계 맵
 
 **포털 & 카탈로그:**
-- Backstage (Spotify, CNCF Incubating) — 가장 넓은 생태계, 플러그인 풍부
-- Port — SaaS, 코드 불필요
-- Cortex — SaaS, 스코어카드 강점
+- Backstage (CNCF Incubating) — 플러그인 기반 포털
+- Port — SaaS 개발자 포털
+- Cortex — SaaS 개발자 포털, 스코어카드 제공
 
 **GitOps & 배포:**
-- Argo CD — K8s 배포 표준, 멀티 클러스터
-- Flux — 경량, CNCF Graduated
+- Argo CD — Kubernetes용 GitOps 배포, 멀티 클러스터
+- Flux — Kubernetes용 GitOps (CNCF Graduated)
 - Tekton — K8s 네이티브 CI/CD 파이프라인
 
 **인프라 추상화:**
@@ -66,14 +66,14 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 
 **정책 & 거버넌스:**
 - OPA/Gatekeeper — K8s Admission Control
-- Kyverno — YAML 기반 정책 (OPA보다 진입장벽 낮음)
+- Kyverno — YAML로 선언하는 정책 리소스
 
 **관측가능성:**
 - OpenTelemetry — 벤더 중립 계측 표준 (CNCF Graduated)
-- Prometheus + Grafana — 메트릭 수집/시각화 사실상 표준
+- Prometheus + Grafana — 메트릭 수집 및 시각화
 
 **시크릿:**
-- HashiCorp Vault — 가장 성숙, 멀티클라우드
+- HashiCorp Vault — 멀티클라우드 시크릿 관리
 - External Secrets Operator — K8s에서 벤더 시크릿 매니저 연동
 
 ## 멀티클라우드 표준화
@@ -82,7 +82,7 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 
 | 추상화 계층 | 방법 | 도구 |
 | --- | --- | --- |
-| **인프라 프로비저닝** | 벤더 중립 IaC | [Crossplane](https://www.crossplane.io/) (K8s 네이티브), Terraform 모듈 |
+| **인프라 프로비저닝** | 공통 인터페이스로 클라우드별 구현 캡슐화 | [Crossplane](https://www.crossplane.io/) (K8s 네이티브), Terraform 모듈 |
 | **배포** | 통합 GitOps | Argo CD (멀티 클러스터) |
 | **시크릿** | 통합 시크릿 관리 | External Secrets Operator |
 | **관측** | 통합 메트릭/로그 | OpenTelemetry + Grafana |
@@ -113,7 +113,7 @@ description: "플랫폼 엔지니어링과 IDP(Internal Developer Platform)의 �
 ### 표준 및 커뮤니티
 
 - [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
-- [Backstage 문서](https://backstage.io/docs/)
-- [Crossplane 문서](https://docs.crossplane.io/)
+- [Backstage 문서](https://backstage.io/docs/landing-page/doc-landing-page/)
+- [Crossplane 문서](https://docs.crossplane.io/latest/)
 - [Humanitec Platform Orchestrator](https://humanitec.com/)
 - [Team Topologies — Platform Teams](https://teamtopologies.com/)

@@ -82,10 +82,10 @@ Since an API becomes hard to change once deployed to production, staged deployme
 
 | Feature | AWS API Gateway | Azure APIM | Google Cloud Apigee | OCI API Gateway |
 | --- | --- | --- | --- | --- |
-| **Stage/environment** | Stages (dev, staging, prod) | Environments | Environments (test, prod) | Deployments |
-| **Canary deployment** | Canary Deployment (weight-based) | Revision + Release | Revision + TargetServer | Route Rule (weight-based) |
-| **Version management** | API Version (v1, v2 as separate endpoints) | API Revision + Version | API Revision + Version | Spec Version |
-| **Rollback** | Switch to a previous Deployment | Switch Revision | Switch Revision | Switch to a previous Deployment |
+| **Stage/environment** | Stages (dev, staging, prod) | Separate APIM instances (e.g., test, prod) | Environments (test, prod) | Deployments |
+| **Canary deployment** | REST API Canary Deployment (weighted) | Backend pool weighting | TargetServer weighting | Request-based backend selection |
+| **Version management** | Separate paths (e.g., /v1, /v2) | API Revision + Version | Proxy revision + separate base path | Path prefixes per deployment |
+| **Rollback** | Switch to a previous deployment | Set a previous revision as current | Redeploy a previous proxy revision | Update the deployment with its previous specification |
 
 ## Progressive Deployment Strategies
 
@@ -95,12 +95,12 @@ Once an API is exposed publicly, **maintaining backward compatibility** is essen
 
 | Strategy | Description | Vendor implementation |
 | --- | --- | --- |
-| **Canary** | Send a small amount of traffic (5-10%) to the new version, monitor, then expand | AWS: API Gateway Canary Deployment (Stage weighting), Azure APIM: Revision + Traffic Split, Google Cloud Apigee: TargetServer weighting |
-| **Blue/Green** | Run two environments simultaneously, then switch traffic. Immediate rollback possible | AWS: switch Stage, Azure APIM: switch Revision, Google Cloud: switch Revision |
+| **Canary** | Send a small share of traffic to the new version, monitor, then expand | AWS: REST API Canary Deployment (stage weighting), Azure APIM: backend pool weighting, Apigee: TargetServer weighting |
+| **Blue/Green** | Run two environments in parallel and switch traffic. Return to the previous environment if needed | AWS: switch the deployment mapped to the stage, Azure APIM: backend pools, Apigee: retain and redeploy the previous proxy revision |
 | **Version separation** | Coexist as separate `/v1`, `/v2` endpoints | Supported by every vendor. New version added without affecting existing consumers |
 
 :::caution
-API Gateway's own Canary feature is a canary for "gateway configuration changes." A canary for backend code deployment must be handled separately, via Lambda Alias weighting, load balancer Target Group weighting, or a service mesh.
+Amazon API Gateway REST API canaries send a share of traffic to a new API deployment. To roll out backend code independently, you can use Lambda alias weights, load balancer target group weights, or a service mesh.
 :::
 
 ## OpenAPI (Swagger) Integration
@@ -121,13 +121,13 @@ Teams that defined API specs with Swagger on-premises can maintain the same work
 | Vendor console testing | AWS console Test tab, APIM Test tab | Quick validation before deployment |
 | curl / httpie | Fast CLI-based testing | Smoke testing in a CI/CD pipeline |
 
-Cloud APIs have complex authentication flows (OAuth, API Key, IAM Sig v4) and frequently switch between environments (dev/staging/prod), so it's efficient to manage environment variables and authentication systematically with a tool like Postman.
+Use Postman environment variables to switch dev/staging/prod URLs and manage API authentication settings such as OAuth tokens or IAM SigV4 signatures.
 
 ## Common Mistakes
 
-- **Starting with REST API without distinguishing it from HTTP API** — On AWS, HTTP API costs 1/3 and meets most requirements. Choose REST API only when caching, WAF, or Usage Plans are needed.
+- **Overlooking the differences between REST and HTTP APIs** — Use AWS REST APIs when you need caching, WAF, usage plans, or request validation. Compare pricing if HTTP API meets the requirements.
 - **Changing an existing response format without API versioning** — Existing consumers (clients) break immediately. Add a new version (`/v2`) and keep the existing version running.
-- **Mistaking API Gateway's Canary for a backend code deployment canary** — API Gateway Canary is about gateway configuration changes. Backend code deployment needs to be configured separately, via Lambda Alias weighting or an LB Target Group.
+- **Confusing API and backend canary scopes** — To control API and backend code rollouts independently, you can use Lambda alias weights or load balancer target group weights.
 
 ## Checklist
 

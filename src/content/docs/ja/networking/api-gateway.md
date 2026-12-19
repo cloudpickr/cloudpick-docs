@@ -82,10 +82,10 @@ APIは本番にデプロイされると変更が難しいため、開発→ス�
 
 | 機能 | AWS API Gateway | Azure APIM | Google Cloud Apigee | OCI API Gateway |
 | --- | --- | --- | --- | --- |
-| **Stage/Environment** | Stages (dev, staging, prod) | Environments | Environments (test, prod) | Deployments |
-| **Canaryデプロイ** | Canary Deployment(重み付けベース) | Revision + Release | Revision + TargetServer | Route Rule(重み付け) |
-| **バージョン管理** | API Version(v1、v2別エンドポイント) | API Revision + Version | API Revision + Version | Spec Version |
-| **ロールバック** | 以前のDeploymentへ切り替え | Revision切り替え | Revision切り替え | 以前のDeploymentへ切り替え |
+| **Stage/Environment** | Stages（dev、staging、prod） | APIM インスタンスを分離（例: test、prod） | Environments（test、prod） | Deployments |
+| **カナリアデプロイ** | REST API Canary Deployment（重み付け） | バックエンドプールの重み付け | TargetServer の重み付け | リクエスト条件に基づくバックエンド選択 |
+| **バージョン管理** | パスを分離（例: /v1、/v2） | API Revision + Version | プロキシの Revision + ベースパスの分離 | デプロイごとのパスプレフィックス |
+| **ロールバック** | 以前の Deployment に切り替え | 以前の Revision を現在に設定 | 以前のプロキシ Revision を再デプロイ | 以前の仕様で Deployment を更新 |
 
 ## 段階的デプロイ戦略
 
@@ -95,12 +95,12 @@ APIを外部に公開した後は、**後方互換性の維持**が重要です�
 
 | 戦略 | 説明 | ベンダー別実装 |
 | --- | --- | --- |
-| **Canary** | 新バージョンに少量のトラフィック(5〜10%)を送りモニタリング後に拡大 | AWS: API Gateway Canary Deployment(Stage重み付け)、Azure APIM: Revision + Traffic Split、Google Cloud Apigee: TargetServer重み付け |
-| **Blue/Green** | 2つの環境を同時運用後にトラフィックを切り替え。即座にロールバック可能 | AWS: Stage切り替え、Azure APIM: Revision切り替え、Google Cloud: Revision切り替え |
+| **カナリア** | 新バージョンに少量のトラフィックを送り、監視後に拡大 | AWS: REST API Canary Deployment（Stage の重み付け）、Azure APIM: バックエンドプールの重み付け、Apigee: TargetServer の重み付け |
+| **Blue/Green** | 2 つの環境を並行稼働し、トラフィックを切り替え。問題があれば以前の環境に戻す | AWS: Stage にマッピングしたデプロイを切り替え、Azure APIM: バックエンドプール、Apigee: 以前のプロキシ Revision を保持して再デプロイ |
 | **バージョン分離** | `/v1`、`/v2`別エンドポイントで共存 | 全ベンダー対応。既存利用者への影響なく新バージョンを追加 |
 
 :::caution
-API Gateway自体のCanary機能は「ゲートウェイ設定変更」に対するCanaryです。バックエンドコードデプロイのCanaryは別途、Lambda Alias重み付け、ロードバランサーのTarget Group重み付け、またはサービスメッシュを使用する必要があります。
+Amazon API Gateway の REST API カナリアは、新しい API デプロイにトラフィックの一部を送ります。バックエンドコードを独立して段階的に展開するには、Lambda エイリアスやロードバランサーのターゲットグループの重み付け、サービスメッシュを利用できます。
 :::
 
 ## OpenAPI(Swagger)連携
@@ -121,13 +121,13 @@ API Gateway自体のCanary機能は「ゲートウェイ設定変更」に対す
 | ベンダーコンソールテスト | AWSコンソールTestタブ、APIM Testタブ | デプロイ前の迅速な検証 |
 | curl / httpie | CLIベースの迅速なテスト | CI/CDパイプラインでのスモークテスト |
 
-クラウドAPIは認証フロー(OAuth、API Key、IAM Sig v4)が複雑で、環境(dev/staging/prod)別の切り替えが頻繁なため、Postmanのようなツールで環境変数と認証を体系的に管理することが効率的です。
+Postman の環境変数で dev/staging/prod の URL を切り替え、OAuth トークンや IAM SigV4 署名など API ごとの認証設定を管理できます。
 
 ## よくある間違い
 
-- **REST APIとHTTP APIを区別せずREST APIで開始** — AWSではHTTP APIがコスト1/3で、ほとんどの要件を満たします。キャッシング・WAF・Usage Planが必要な場合にのみREST APIを選択してください。
+- **REST API と HTTP API の機能差を確認しない** — キャッシュ、WAF、使用量プラン、リクエスト検証などが必要な場合は AWS の REST API を使用します。HTTP API で要件を満たせる場合は料金を比較します。
 - **APIバージョン管理なしに既存の応答形式を変更** — 既存の利用者(クライアント)が即座に壊れます。新バージョン(`/v2`)を追加し既存バージョンを維持してください。
-- **API GatewayのCanaryをバックエンドコードデプロイのCanaryと誤解** — API Gateway Canaryはゲートウェイ設定変更に対するものです。バックエンドコードデプロイはLambda Alias重み付けやLB Target Groupで別途構成する必要があります。
+- **API デプロイとバックエンドのカナリア範囲を混同する** — API とバックエンドコードの展開を個別に制御するには、Lambda エイリアスやロードバランサーのターゲットグループの重み付けを利用できます。
 
 ## チェックリスト
 

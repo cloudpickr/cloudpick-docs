@@ -82,10 +82,10 @@ API는 프로덕션에 배포되면 변경이 어렵기 때문에, 개발→스�
 
 | 기능 | AWS API Gateway | Azure APIM | Google Cloud Apigee | OCI API Gateway |
 | --- | --- | --- | --- | --- |
-| **Stage/Environment** | Stages (dev, staging, prod) | Environments | Environments (test, prod) | Deployments |
-| **Canary 배포** | Canary Deployment (가중치 기반) | Revision + Release | Revision + TargetServer | Route Rule (가중치) |
-| **버전 관리** | API Version (v1, v2 별도 엔드포인트) | API Revision + Version | API Revision + Version | Spec Version |
-| **롤백** | 이전 Deployment로 전환 | Revision 전환 | Revision 전환 | 이전 Deployment로 전환 |
+| **Stage/Environment** | Stages (dev, staging, prod) | 별도 APIM 인스턴스 (예: test, prod) | Environments (test, prod) | Deployments |
+| **Canary 배포** | REST API Canary Deployment (가중치) | 백엔드 풀 가중치 | TargetServer 가중치 | 요청 조건에 따른 백엔드 선택 |
+| **버전 관리** | 별도 경로 (예: /v1, /v2) | API Revision + Version | 프록시 Revision + 별도 Base Path | Deployment별 경로 접두사 |
+| **롤백** | 이전 Deployment로 전환 | 이전 Revision을 현재로 설정 | 이전 프록시 Revision 재배포 | 이전 명세로 Deployment 갱신 |
 
 ## 점진적 배포 전략
 
@@ -95,12 +95,12 @@ API를 외부에 공개한 뒤에는 **하위 호환성 유지**가 핵심입니
 
 | 전략 | 설명 | 벤더별 구현 |
 | --- | --- | --- |
-| **Canary** | 새 버전에 소량 트래픽(5–10%)을 보내고 모니터링 후 확대 | AWS: API Gateway Canary Deployment (Stage 가중치), Azure APIM: Revision + Traffic Split, Google Cloud Apigee: TargetServer 가중치 |
-| **Blue/Green** | 두 환경을 동시 운영 후 트래픽 전환. 롤백 즉시 가능 | AWS: Stage 전환, Azure APIM: Revision 전환, Google Cloud: Revision 전환 |
+| **Canary** | 새 버전에 소량 트래픽을 보내고 모니터링 후 확대 | AWS: REST API Canary Deployment (Stage 가중치), Azure APIM: 백엔드 풀 가중치, Apigee: TargetServer 가중치 |
+| **Blue/Green** | 두 환경을 동시에 운영하고 트래픽을 전환. 문제가 있으면 이전 환경으로 복귀 | AWS: Stage에 매핑한 배포 전환, Azure APIM: 백엔드 풀, Apigee: 이전 프록시 Revision 유지 및 재배포 |
 | **버전 분리** | `/v1`, `/v2` 별도 엔드포인트로 공존 | 모든 벤더 지원. 기존 소비자 영향 없이 새 버전 추가 |
 
 :::caution
-API Gateway 자체의 Canary 기능은 "게이트웨이 설정 변경"에 대한 Canary입니다. 백엔드 코드 배포의 Canary는 별도로 Lambda Alias 가중치, 로드밸런서 Target Group 가중치, 또는 서비스 메시를 사용해야 합니다.
+Amazon API Gateway의 REST API Canary는 새 API 배포로 트래픽 일부를 보냅니다. 백엔드 코드만 독립적으로 점진 배포하려면 Lambda Alias 가중치, 로드밸런서 Target Group 가중치 또는 서비스 메시를 사용할 수 있습니다.
 :::
 
 ## OpenAPI(Swagger) 연동
@@ -121,13 +121,13 @@ API Gateway 자체의 Canary 기능은 "게이트웨이 설정 변경"에 대한
 | 벤더 콘솔 테스트 | AWS 콘솔 Test 탭, APIM Test 탭 | 배포 전 빠른 검증 |
 | curl / httpie | CLI 기반 빠른 테스트 | CI/CD 파이프라인에서 스모크 테스트 |
 
-클라우드 API는 인증 흐름(OAuth, API Key, IAM Sig v4)이 복잡하고, 환경(dev/staging/prod)별 전환이 빈번하므로 Postman 같은 도구로 환경 변수와 인증을 체계적으로 관리하는 것이 효율적입니다.
+Postman 환경 변수로 dev/staging/prod URL을 전환하고 OAuth 토큰이나 IAM SigV4 서명 등 각 API의 인증 설정을 관리할 수 있습니다.
 
 ## 자주 하는 실수
 
-- **REST API와 HTTP API를 구분하지 않고 REST API로 시작** — AWS에서 HTTP API가 비용 1/3이고 대부분의 요구를 충족합니다. 캐싱·WAF·Usage Plan이 필요한 경우에만 REST API를 선택하세요.
+- **REST API와 HTTP API의 기능 차이를 확인하지 않음** — AWS에서 캐싱, WAF, 사용량 계획, 요청 검증 등이 필요하면 REST API를 사용하세요. HTTP API의 기능으로 충분하면 요금을 비교하세요.
 - **API 버전 관리 없이 기존 응답 형식을 변경** — 기존 소비자(클라이언트)가 즉시 깨집니다. 새 버전(`/v2`)을 추가하고 기존 버전을 유지하세요.
-- **API Gateway의 Canary를 백엔드 코드 배포 Canary로 착각** — API Gateway Canary는 게이트웨이 설정 변경에 대한 것입니다. 백엔드 코드 배포는 Lambda Alias 가중치나 LB Target Group으로 별도 구성해야 합니다.
+- **API 배포와 백엔드 코드 배포의 Canary 범위를 혼동** — API 배포와 백엔드 코드 배포를 각각 제어하려면 Lambda Alias 가중치나 로드밸런서 Target Group 가중치를 사용할 수 있습니다.
 
 ## 체크리스트
 

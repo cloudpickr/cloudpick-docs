@@ -24,7 +24,7 @@ Kubernetes自体が初めてなら、[コンテナサービス](../../../compute
 Kubernetesは既定でGPUを認識しないため、ベンダーのdevice pluginとドライバ・オペレータをインストールして、GPUをスケジューリング可能なリソースとして公開します。
 
 - **GPUノードプール** — 汎用ノードと分離したGPU専用ノードプールを構成します。（[ノードプール構成](../../../compute/containers/#ノードプール構成)を参照）
-- **device plugin / オペレータ** — ドライバ・device plugin・DCGMを一括デプロイする[NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)が事実上の標準です。
+- **device plugin / DRA / オペレータ** — ドライバ・device plugin・DCGMを一括デプロイする[NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)が事実上の標準です。Kubernetes v1.35で安定版（Stable）となった[DRA（Dynamic Resource Allocation）](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)による柔軟なGPU割り当て・共有への移行が進んでいます。
 - **taint/toleration** — GPUノードにtaintをかけ、非GPUワークロードが高価なGPUノードを占有しないようにします。
 
 ## GPU共有 — MIGとtime-slicing
@@ -34,7 +34,7 @@ Kubernetesは既定でGPUを認識しないため、ベンダーのdevice plugin
 | 方式 | 分離レベル | 適したワークロード | 限界 |
 | --- | --- | --- | --- |
 | **MIG (Multi-Instance GPU)** | ハードウェアパーティション（メモリ・演算の分離） | 予測可能なマルチテナント推論 | 対応GPU・プロファイルの制約、動的変更の負担 |
-| **MPS (Multi-Process Service)** | プロセス空間の共有（部分的分離） | 協調的なマルチプロセス、小規模推論 | メモリ分離を保証しない、障害伝播の可能性 |
+| **MPS (Multi-Process Service)** | プロセス空間の共有（部分的分離） | 協調的なマルチプロセス、小規模推論 | ハードウェア分離を保証しない、障害伝播の可能性 |
 | **Time-slicing** | 時間分割（分離なし） | 開発・実験、バースト的ワークロード | 性能干渉・OOMのリスク、公平性を保証しない |
 
 MIGはハードウェア分離で最も強く、time-slicingは分離がなく、MPSはその中間で複数のプロセスが一つのGPUコンテキストを共有します。3方式ともNVIDIA GPUの共通機能であり、特定ベンダー専用ではありません。
@@ -62,7 +62,7 @@ Time-slicingはメモリ・演算を分離しないため、あるジョブのOO
 | [Volcano](https://volcano.sh/) | バッチスケジューラ、gang scheduling・キュー・プリエンプション統合、HPC/AI志向 |
 
 :::note
-KueueとVolcanoはいずれもベンダー中立のオープンソースであり、どのクラウドのKubernetesでも動作します。マネージド学習プラットフォーム（SageMaker HyperPod、Vertex AIなど）は同様のキューイング・gang schedulingを内蔵で提供するため、自己構成の代わりに活用できます。
+KueueとVolcanoはいずれもベンダー中立のオープンソースであり、どのクラウドのKubernetesでも動作します。マネージドプラットフォーム（SageMaker HyperPodタスクガバナンス、GKE Dynamic Workload SchedulerとKueueの連携など）は同様のキューイング・gang schedulingを内蔵または統合提供するため、自己構成の代わりに活用できます。
 :::
 
 :::note
@@ -73,9 +73,9 @@ KueueとVolcanoはいずれもベンダー中立のオープンソースであ�
 
 | 項目 | AWS (EKS) | Azure (AKS) | Google Cloud (GKE) | OCI (OKE) |
 | --- | --- | --- | --- | --- |
-| **GPUノードプール** | マネージドノードグループ | GPUノードプール | GPUノードプール | GPUノードプール |
-| **ドライバインストール** | GPU Operator / EKS最適化AMI | GPU Operator / AKS GPUイメージ | GPU Operator / GKEドライバ自動インストール | GPU Operator / OKEイメージ |
-| **GPU共有** | MIG、MPS、time-slicing | MIG、MPS、time-slicing | MIG、MPS、time-slicing | MIG、MPS、time-slicing |
+| **GPUノードプール** | マネージドノードグループ、EKS Auto Mode / Karpenter | GPUノードプール | GPUノードプール（Standard）、Autopilot GPU Pod | GPUノードプール |
+| **ドライバインストール** | GPU Operator / EKS最適化AMI / EKS Auto Mode（DRA内蔵） | AKSマネージドGPUノードプール（推奨） / GPU Operator | GPU Operator / GKEドライバ自動インストール | GPU Operatorアドオン / OKE GPUイメージ |
+| **GPU共有** | MIG、MPS、time-slicing | MIG、MPS、time-slicing | MIG、MPS、time-sharing | MIG、MPS、time-slicing |
 
 :::note
 GPU共有・gang scheduling・オペレータは大半がオープンソース層で動作するため、ベンダー間で概念が類似しています。ただしノードプールのプロビジョニングAPI、ドライバ自動インストールの方式、対応GPU世代はベンダーごとに異なるため、各ベンダーの公式ドキュメントで確認してください。
@@ -122,7 +122,7 @@ GPUクラスターはCPU中心の可観測性だけではボトルネックを�
 
 ### ベンダー別
 
-- [AWS — EKS GPUワークロード](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
-- [Azure — AKS GPUノードプール](https://learn.microsoft.com/azure/aks/gpu-cluster)
-- [Google Cloud — GKE GPU](https://cloud.google.com/kubernetes-engine/docs/how-to/gpus)
+- [AWS — EKS NVIDIA GPU管理](https://docs.aws.amazon.com/eks/latest/userguide/device-management-nvidia.html)
+- [Azure — AKS GPUノードプール](https://learn.microsoft.com/azure/aks/use-nvidia-gpu)
+- [Google Cloud — GKE GPU](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus)
 - [OCI — OKE GPUノード](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengrunninggpunodes.htm)

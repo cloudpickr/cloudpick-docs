@@ -19,7 +19,7 @@ description: "IAM実務設計、認証方式、権限モデル、最小権限ツ
 
 | 方式 | 特徴 | 適した対象 |
 | --- | --- | --- |
-| **長期認証情報** (Access Key, API Key) | 有効期限なし。漏洩時に即座に悪用され得る | ❌ 可能な限り使用しないこと |
+| **長期認証情報** (Access Key、API Key) | 長期間有効な場合があり、漏洩時の影響が長引く可能性がある | ❌ 可能な限り使用しない |
 | **ロールベースの一時認証情報** (IAM Role, Managed Identity) | 自動発行/失効。コードにシークレット不要 | ✅ デバイス/サービス (ワークロード) |
 | **フェデレーション** (OIDC, SAML, Workload Identity) | 外部IdPトークンをクラウド権限に交換 | ✅ 人(SSO)、サードパーティ、CI/CD |
 
@@ -45,7 +45,7 @@ IAMで管理するIDは大きく3種類です。それぞれ作成/権限付与/
 | --- | --- | --- |
 | **入社** | アカウント作成＋グループ割り当て＋MFA強制 | AWS: Identity Centerでユーザー作成、または外部IdP(Okta、Microsoft Entra ID)連携。Azure: Entra IDユーザー作成。Google Cloud: Cloud IdentityまたはWorkspace。OCI: Identity Domainユーザー作成 |
 | **部署異動** | 既存グループの削除＋新グループの割り当て | グループベースの権限であればグループのみ変更。個別ポリシーを付与していた場合は手動での整理が必要 |
-| **退職** | アカウント無効化 → セッション無効化 → 一定期間後に削除 | 即座に削除すると監査追跡が不可能。無効化後90日間の保持を推奨 |
+| **退職** | アカウントを無効化 → セッションを失効 → 保持期間後に削除 | 削除前に監査に必要な識別情報とアクティビティの記録を保全 |
 | **定期レビュー** | 未使用アカウント/過剰権限の検知 | AWS: Access Analyzer、Azure: Access Reviews、Google Cloud: IAM Recommender |
 
 **実務原則:**
@@ -60,8 +60,8 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 | ベンダー | 推奨方式 | 説明 |
 | --- | --- | --- |
 | AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | EC2/ECS/Lambdaにロールを関連付けると、一時認証情報が自動的に注入される。AIエージェント・ワークロード向けに既存IAMロールの上でSPIFFE準拠の検証可能なIDを付与するIAM for agents（Preview、2026年12月1日。Amazon EKS・Bedrock AgentCore Runtime/Gateway対応）も提供 |
-| Azure | **Managed Identity** (System-assigned / User-assigned) | VM/App Service/Functionに関連付け。トークンの自動発行/更新 |
-| Google Cloud | **Attached Service Account** + Workload Identity | GKE PodにService Accountを関連付け。キーファイル不要。AIエージェントが独自のIDで外部サービスおよびCloud Run・GKEワークロードに認証するAgent Identity（GA、2026年11月23日）に対応 |
+| Azure | **Managed Identity** (System-assigned / User-assigned) | VM・App Service・Azure Functions でトークンを取得。AI エージェント専用の ID には Microsoft Entra Agent ID（GA）を使用可能 |
+| Google Cloud | **アタッチされたサービス アカウント** / Workload Identity Federation for GKE | GKE ワークロードはキーファイルなしで認証可能。Agent Identity によりエージェント固有の ID で外部サービスと Cloud Run・GKE ワークロードに認証可能（GA）。GKE 上のエージェント向け Agent Identity も GA |
 | OCI | **Instance Principal / Resource Principal** | Compute/Functionに動的グループマッチングで権限を付与 |
 
 **絶対にしてはいけないこと:**
@@ -73,7 +73,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 - CI/CDパイプラインはOIDC Federationで一時認証情報を発行 (GitHub Actions → AWS Roleなど)
 
 :::danger
-**Azure MFA義務化フェーズ2 (2025年10月に施行完了、現在適用中):** MicrosoftはAzure CLI、Azure PowerShell、IaCツール(Terraform azurermなど)、ARM API呼び出し経路にもMFAを強制します。ユーザーアカウントで`az login`した後にTerraformを実行していたパイプラインは、**サービスプリンシパル(Service Principal) + Federated Credential**または**Managed Identity**へ移行する必要があります。未移行のパイプラインは認証失敗で停止します。詳細は[Microsoft公式ガイド](https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication)を参照してください。
+**Azure の MFA 義務化フェーズ 2** — 2025 年 10 月 1 日から、ユーザー アカウントが Azure リソースを作成・更新・削除する際の MFA の適用が段階的に始まりました。読み取り操作は対象外です。自動化にはワークロード ID を使用します。[Microsoft のガイド](https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication)
 :::
 
 ### サードパーティ(外部パートナー/SaaS/ベンダー)
@@ -106,15 +106,15 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 
 | ベンダー | 製品 | 機能 |
 | --- | --- | --- |
-| AWS | IAM Access Analyzer | 未使用ロール/権限の検知。CloudTrailベースの最小権限ポリシー自動生成 |
-| AWS | CloudTrail | すべてのAPI呼び出しを記録。誰が何をしたかを監査 |
-| Azure | Entra ID Governance (Access Reviews) | 定期的な権限レビューの自動化。過剰権限の検知 |
+| AWS | IAM Access Analyzer | 未使用のロールと権限を検知。CloudTrail のアクティビティからレビュー用のポリシーを生成 |
+| AWS | CloudTrail | イベント履歴は管理イベントを表示。データイベントは別途ログ収集の設定が必要 |
+| Azure | Entra ID Governance (Access Reviews) | アクセス権の定期レビューの設定とレビュー結果の適用 |
 | Google Cloud | IAM Recommender | 未使用権限の検知＋縮小の推奨 |
 | Google Cloud | Policy Analyzer | 誰がどのリソースにアクセス可能かを分析 |
 
 ### 実践ガイド
 
-- 最初は広い権限で開始しますが、一定期間後は実際に使用された権限のみ残して縮小します。
+- 業務に必要な最小限の権限から始め、実際の使用状況を確認して不要な権限を削減します。
 - 定期的に(四半期ごとに)未使用のロールと権限をレビューします。
 - サービス間のアクセスには、長期認証情報(Access Key)の代わりにロール(Role)/管理IDを使用します。
 
@@ -130,7 +130,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 | **外部SaaS・他クラウド認証情報の仲介** | アプリ・エージェントがSnowflake・Databricks・SalesforceおよびAzure・GCPサービスへアクセスする際、アプリごとにOAuth・認証情報処理を再実装せずに済むよう仲介（Public Preview、2026年11月29日） | AWS IAM Credential Broker（Public Preview） |
 
 :::note
-マルチクラウド環境でIdPを統合しないと、アカウント管理の分断、退職者処理の漏れ、権限監査の不可能化などの問題が発生します。最初にすべきことは、**1つのIdPを定め、すべてのクラウドを連携させる**ことです。
+中央 IdP を使用する場合も、クラウドごとの権限と監査記録を確認します。
 :::
 
 ## IAMセキュリティ点検チェックリスト
@@ -151,7 +151,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 
 - **個別ユーザーに直接ポリシーを付与** — グループベースの管理を行わないため、退職/異動時に権限整理が漏れ、過剰権限が蓄積する
 - **CI/CDに長期Access Keyを使用** — OIDC Federationの代わりに長期キーをシークレットに保存し、漏洩時に即座に悪用される可能性がある
-- **退職者アカウントを即座に削除** — 無効化せずすぐに削除し、監査追跡が不可能になる。無効化後90日間の保持を推奨
+- **記録保全前にアカウントを削除する** — アカウントを無効化し、方針に従って監査記録を保全してから削除します。
 
 ## 参考資料
 
@@ -173,7 +173,7 @@ EC2、Lambda、コンテナ、CI/CDパイプラインなど**人ではないワ�
 ### Google Cloud
 
 - [Cloud IAM ドキュメント](https://cloud.google.com/iam/docs)
-- [IAM Recommender](https://cloud.google.com/iam/docs/recommender-overview)
+- [IAM ロールの推奨事項](https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview)
 - [Policy Analyzer](https://cloud.google.com/policy-intelligence/docs/analyze-iam-policies)
 - [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation)
 

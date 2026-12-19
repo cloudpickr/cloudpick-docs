@@ -58,6 +58,7 @@ AIワークロード（LLM API呼び出し、GPU学習/推論）は、従来の�
 - **モデル階層化** — 単純な分類は軽量モデル（GPT-6 Luna、Haiku）、複雑な推論は高性能モデル
 - **プロンプトキャッシング** — 繰り返されるシステムプロンプトをキャッシュして入力トークンを削減
 - **コストタグ** — AIワークロードを別タグ（`ai:true`、`model:claude-fable-5`）で分離追跡
+- **モデル別コスト配分** — AWS Cost Categories のルールで Amazon Bedrock のモデル・モデルプロバイダー・推論タイプ・機能の属性を使い、コストをチームごとに配分（2026年12月、追加料金なし）
 - **プラットフォーム組み込みコスト制御** — [Microsoft Foundryコスト制御](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)（Public Preview）のようにプロジェクト・モデルデプロイ・エージェント・ホスト型エージェントセッション単位で支出・トークン予算を設定し、閾値到達時にアラートまたはリクエスト遮断を適用（Preview範囲はGPT・OpenAI oシリーズモデルのモデルトークンに限定され、他社モデル・PTU・ツール/コンピュート費用は対象外）
 
 :::note

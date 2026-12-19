@@ -71,7 +71,7 @@ description: "オンデマンド、予約、スポット課金モデルと、イ
 
 **OCIのイグレスポリシー** — Always Freeリソースとして、月10TBまでのアウトバウンドデータが無料です。マルチクラウド環境でデータ移動が頻繁な場合、コスト差を生むことがあります。
 
-**OCI Universal Credits** — 年間コミットメントのクレジットを、対象のOracle IaaSおよびPaaS利用に充当するモデルです。最小期間は12か月です。
+**OCI Universal Credits** — 年間コミットメントのクレジットを、対象のOracle IaaSおよびPaaS利用に充当するモデルです。最小期間は12か月です。 2026年12月に世界で提供を開始した [Oracle Cloud Universal Credits](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/oracle-cloud-universal-credits-subscriptions.htm) プログラムでは、対象顧客がOCI（Oracle AI Databaseを含む）、Fusion Cloud、一部の業界向けクラウドサービスを単一契約で購入できます。
 
 ## 隠れたコストへの注意事項
 

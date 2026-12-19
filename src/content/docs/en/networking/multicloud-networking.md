@@ -76,20 +76,20 @@ A connection over a dedicated physical circuit. Low latency and high bandwidth, 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Service name** | Direct Connect | ExpressRoute | Cloud Interconnect | FastConnect |
-| **Max bandwidth** | 100 Gbps | 100 Gbps | 200 Gbps | 100 Gbps |
+| **Max bandwidth** | 400 Gbps (select locations) | 400 Gbps (ExpressRoute Direct, select locations) | 400 Gbps (up to 3.2 Tbps bundled) | 400 Gbps |
 | **PoP** | Vendor IX/colocation. See country guides | Same | Same | Same |
-| **Minimum commitment** | None (billed hourly per port) | None to 1 year | None | None (billed hourly per port) |
-| **Egress discount** | ~50% discount vs. standard | Unlimited egress included | Discount vs. standard | 10TB/month egress free |
+| **Minimum commitment** | None (billed hourly per port) | None (monthly pay-as-you-go; partner terms separate) | None | None (billed hourly per port) |
+| **Egress discount** | Discounted vs. internet (varies by region) | Metered/Unlimited choice (included on Unlimited/Local) | Discount vs. standard | Free data transfer on private VCs ($0) |
 
 > The figures above are as of the time of writing and are subject to change. Check each vendor's official pricing for the latest figures.
 
 :::note
-**Azure ExpressRoute's distinctive point:** egress fees are included in the circuit fee, which can be the most economical option for large-volume data movement.
+**Azure ExpressRoute's distinctive point:** With an Unlimited Data plan or Local circuit, egress fees are included in the circuit fee, which can improve cost predictability for large-volume data movement.
 :::
 
 ### Cloud Exchange (Megaport, Equinix Fabric)
 
-A Cloud Exchange is a service that lets you connect to multiple clouds simultaneously through a single physical connection. It's the most efficient connection method in a multicloud environment.
+A Cloud Exchange is a service that lets you connect to multiple clouds simultaneously through a single physical connection. It is an operationally efficient option when connecting multiple clouds at once.
 
 ```mermaid
 graph LR
@@ -101,7 +101,7 @@ graph LR
 
 **Cloud Exchange options (global):**
 - **Megaport**, **Equinix Fabric** — PoPs in many regions. Check country guides for whether a local PoP exists in the target country
-- Country-specific IXes (e.g., KINX in Korea) are covered in country guides such as [Korea](../../korea/)
+- For country-specific local IXes, see the respective country guides
 
 :::note
 **When to use:** when connecting 3 or more clouds, or when on-premises must also be connected
@@ -111,7 +111,7 @@ graph LR
 
 | Criterion | Site-to-Site VPN | Dedicated connection (DX/ER/CI/FC) | Cloud Exchange |
 | --- | --- | --- | --- |
-| **Bandwidth** | ~1 Gbps | 10-100 Gbps | 1-10 Gbps |
+| **Bandwidth** | 1-5 Gbps (per tunnel) | 10-400 Gbps | 1-10 Gbps |
 | **Latency** | Via internet (variable) | Dedicated circuit (stable) | Dedicated circuit (stable) |
 | **Build time** | Minutes to hours | Weeks to months | Days to weeks |
 | **Initial cost** | Low | High (port fee, circuit fee) | Medium |
@@ -162,4 +162,4 @@ Transit architecture patterns, a detailed egress cost comparison, and DNS integr
 
 - [RFC 1918 — Address Allocation for Private Internets](https://datatracker.ietf.org/doc/html/rfc1918)
 - [Megaport](https://www.megaport.com/) — global Cloud Exchange
-- [Equinix Fabric](https://www.equinix.com/interconnection-services/equinix-fabric) — global Cloud Exchange. See country guides for local IXes
+- [Equinix Fabric](https://www.equinix.com/product-solutions/connectivity/fabric) — global Cloud Exchange. See country guides for local IXes

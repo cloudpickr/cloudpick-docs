@@ -145,7 +145,7 @@ flowchart TD
 
 | Vendor | Peering | Hub service |
 | --- | --- | --- |
-| AWS | VPC Peering | Transit Gateway |
+| AWS | VPC Peering | Transit Gateway (policy-based routing by source and destination IP, port, and protocol. GA in supported commercial Regions, [expanded to GovCloud](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/) in Dec 2026) |
 | Azure | VNet Peering (global) | Virtual WAN |
 | Google Cloud | VPC Peering / Shared VPC | Mostly unnecessary due to the global VPC |
 | OCI | Local/Remote Peering Gateway | DRG |

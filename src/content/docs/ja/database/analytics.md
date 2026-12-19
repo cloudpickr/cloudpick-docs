@@ -67,11 +67,11 @@ Microsoft Fabric内のサーバーレスPostgreSQLである[Fabric HorizonDB](ht
 | ベンダー | レイクハウスアプローチ |
 | --- | --- |
 | AWS | S3 + Glue Catalog + Redshift Spectrum + Athena(Apache Icebergサポート)。RedshiftのIceberg機能と、GlueのSnowflake・Databricksカタログ連携は2026年11月に発表。DuckDBを利用するAthenaはプレビュー（2026年12月、ワークグループで選択）。EMRとRedshiftのDuckDBは予定。 |
-| Azure | ADLS Gen2 + Synapse + Delta Lake。新規レイクハウスはMicrosoft Fabric OneLake |
-| Google Cloud | GCS + BigQuery。外部テーブルはBigLakeテーブル（製品名BigLakeはGoogle Cloud Lakehouseに変更） |
+| Azure | ADLS Gen2 + Synapse + Delta Lake。新規レイクハウスはMicrosoft Fabric OneLake。Azure Databricksの [Private network gateway](https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway)（GA、Premium）はサーバーレスコンピューティングを顧客VNetのリソースに接続 |
+| Google Cloud | GCS + BigQuery。外部テーブルはBigLakeテーブル（製品名BigLakeはGoogle Cloud Lakehouseに変更）。[Managed Service for Apache Spark](https://docs.cloud.google.com/managed-spark/docs/release-notes#December_10_2026) のサーバーレスランタイム1.2.93および2.2.93では、BigQueryコネクタの完全なクエリプッシュダウンを廃止。リネージの転送先として `datacatalog` または `kinesis` を明示したワークロードは `gcplineage` への移行が必要 |
 | OCI | Object Storage + Autonomous AI Lakehouse + OCI Data Flow(Spark) |
 
-- **AWS** — RedshiftはIcebergの複数ステートメントトランザクションとタイムトラベルをサポートします（2026年11月）。Glue Data CatalogはSnowflake Horizon CatalogとDatabricks Unity Catalogの連携を発表しました（2026年11月）。
+- **AWS** — RedshiftはIcebergの複数ステートメントトランザクションとタイムトラベルをサポートします（2026年11月）。Glue Data CatalogはSnowflake Horizon CatalogとDatabricks Unity Catalogの連携を発表しました（2026年11月）。 Glue 6.1とEMR 8.2はSQLパイプラインの各段階に [Icebergマテリアライズドビュー](https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/) を使用でき、射影、フィルター、内部結合を増分更新できます。
 - **AWS** — [DuckDBを利用するAthena](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)はワークグループで選べるプレビューです（2026年12月）。EMRとRedshiftへのDuckDB導入は[計画段階](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)です。
 
 ## BI可視化ツール

@@ -145,7 +145,7 @@ flowchart TD
 
 | ベンダー | ピアリング | ハブサービス |
 | --- | --- | --- |
-| AWS | VPC Peering | Transit Gateway |
+| AWS | VPC Peering | Transit Gateway （送信元・宛先IPアドレス、ポート、プロトコルに基づくポリシーベースルーティング。対応商用リージョンでGA、2026年12月に [GovCloudへ拡大](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/)） |
 | Azure | VNet Peering（グローバル） | Virtual WAN |
 | Google Cloud | VPC Peering / Shared VPC | グローバルVPCのためほとんど不要 |
 | OCI | Local/Remote Peering Gateway | DRG |

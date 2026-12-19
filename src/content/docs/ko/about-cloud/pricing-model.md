@@ -71,7 +71,7 @@ description: "온디맨드, 예약, 스팟 과금 모델과 이그레스 등 숨
 
 **OCI의 이그레스 정책** — Always Free 리소스로 월 10TB까지 아웃바운드 데이터가 무료입니다. 멀티클라우드 환경에서 데이터 이동이 빈번한 경우 비용 차이를 만들 수 있습니다.
 
-**OCI Universal Credits** — 연간 약정 크레딧을 적격 Oracle IaaS·PaaS 사용에 적용하는 모델입니다. 최소 약정 기간은 12개월입니다.
+**OCI Universal Credits** — 연간 약정 크레딧을 적격 Oracle IaaS·PaaS 사용에 적용하는 모델입니다. 최소 약정 기간은 12개월입니다. 2026년 12월 전 세계에 출시된 [Oracle Cloud Universal Credits](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/oracle-cloud-universal-credits-subscriptions.htm) 프로그램은 적격 고객이 한 계약으로 OCI(Oracle AI Database 포함), Fusion Cloud 및 일부 산업별 클라우드 서비스를 구매할 수 있게 합니다.
 
 ## 숨겨진 비용 주의사항
 

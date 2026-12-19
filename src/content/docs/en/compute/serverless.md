@@ -69,9 +69,9 @@ These constraints are gradually easing (Provisioned Concurrency, extended execut
 
 ## Key differences
 
-- **AWS Lambda** — Rich event-source integration with AWS services. Natively supports diverse triggers such as API Gateway, S3, and DynamoDB Streams. With **Lambda Web Functions** (GA, October 2026), it also offers an execution model where code handles HTTP requests directly and is billed on active CPU time and held memory (supports Node.js and Python runtimes; existing event-driven functions were renamed to Lambda Event Functions). Lambda Managed Instances also supports GPU-accelerated Event Functions on EC2 G-series instances in commercial regions where both are available. [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) Set `MinExecutionEnvironments` to 0 to let an idle version scale to zero. [Best practices for GPU-accelerated Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
+- **AWS Lambda** — Rich event-source integration with AWS services. Natively supports diverse triggers such as API Gateway, S3, and DynamoDB Streams. Lambda Event Functions automatically publish [version state changes](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-function-state-events/) triggered by customer actions such as creation or updates to EventBridge. With **Lambda Web Functions** (GA, October 2026), it also offers an execution model where code handles HTTP requests directly and is billed on active CPU time and held memory (supports Node.js and Python runtimes; existing event-driven functions were renamed to Lambda Event Functions). Lambda Managed Instances also supports GPU-accelerated Event Functions on EC2 G-series instances in commercial regions where both are available. [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) Set `MinExecutionEnvironments` to 0 to let an idle version scale to zero. [Best practices for GPU-accelerated Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html)
 - **Google Cloud Cloud Run** — Existing container images can be deployed as-is without modification, simplifying the migration path.
-- **Azure Functions** — Durable Functions can handle even long-running, stateful workflows in a serverless manner.
+- **Azure Functions** — Durable Functions can handle even long-running, stateful workflows in a serverless manner. Azure App Service and Functions hosted on App Service infrastructure automatically negotiate [hybrid post-quantum key exchange](https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html) with compatible TLS 1.3 clients (GA, excluding Azure Container Apps hosting).
 - **OCI Functions** — Based on Fn Project (open source), it can run Docker containers directly as functions, resulting in lower vendor lock-in.
 
 ## Serverless vs. containers vs. VMs
@@ -108,13 +108,13 @@ flowchart TD
 
 Cold start is serverless's biggest downside. Here's a summary of mitigation methods by vendor.
 
-| Strategy | Description | AWS Lambda | Azure Functions | Google Cloud Cloud Functions/Run | OCI Functions |
+| Strategy | Description | AWS Lambda | Azure Functions | Google Cloud Run / Run functions | OCI Functions |
 | --- | --- | --- | --- | --- | --- |
-| **Pre-provisioning** | Keep pre-warmed instances ready (incurs cost even while idle) | Provisioned Concurrency | Premium Plan (Pre-warmed) | Min Instances | — |
+| **Pre-provisioning** | Keep pre-warmed instances ready (incurs cost even while idle) | Provisioned Concurrency | Flex Consumption (Always Ready) / Premium Plan (Pre-warmed) | Min Instances | Provisioned Concurrency |
 | **Keep-warm calls** | Periodically call the function to keep it warm | EventBridge schedule | Timer Trigger | Cloud Scheduler | OCI Events |
 | **Runtime choice** | Use a runtime with fast initialization | Go, Rust have fast cold starts. Java/.NET are slow | Same | Same | Same |
 | **Lightweighting** | Reduce package size, minimize dependencies | Use Lambda Layers | Same | Same | Same |
-| **SnapStart** | Fast start based on a snapshot | Lambda SnapStart (Java) | — | — | — |
+| **SnapStart** | Fast start based on a snapshot | Lambda SnapStart (Java, Python, .NET) | — | — | — |
 
 ## Concurrency limits and throughput
 
@@ -123,8 +123,8 @@ Serverless auto-scales but is not unlimited. You need to know how many requests 
 | Vendor | Default concurrency limit | Expandable |
 | --- | --- | --- |
 | AWS Lambda | 1,000 concurrent executions per account (per region) | Can be increased via support request |
-| Azure Functions | Consumption Plan: limited. Premium: higher | Elastic Premium Plan |
-| Google Cloud Cloud Functions (2nd gen) | Per-instance concurrent request limit and function/project scaling limit are separate (check [official quotas](https://cloud.google.com/functions/quotas)) | Adjustable |
+| Azure Functions | Flex Consumption recommended (Consumption is legacy; Linux Consumption retires on 2028-09-30). Instance limits vary by plan | Flex Consumption / Elastic Premium Plan |
+| Google Cloud Run functions (2nd gen) | Per-instance concurrent request limit and function/project scaling limit are separate (check [official quotas](https://docs.cloud.google.com/functions/quotas)) | Adjustable |
 | OCI Functions | Per-tenancy limit | Can be increased via support request |
 
 ### Concurrency limiting strategies
@@ -132,7 +132,7 @@ Serverless auto-scales but is not unlimited. You need to know how many requests 
 - **Reserved Concurrency** (AWS Lambda) — Reserve or cap the concurrent execution count for a specific function
 - **Throttling** — Use supported retry policies (exponential backoff)
 - **Queue-based buffering** — Absorb traffic spikes with SQS/Service Bus/Pub/Sub
-- **Downstream protection** — 1,000 concurrency = 1,000 DB connections. Always place a connection pooler such as RDS Proxy, Cloud SQL Auth Proxy, or PgBouncer between Lambda and the DB
+- **Downstream protection** — 1,000 concurrency = 1,000 DB connections. Always place a connection pooler such as RDS Proxy, Cloud SQL Managed Connection Pooling, or PgBouncer between Lambda and the DB
 
 ## Container image support
 
@@ -157,7 +157,7 @@ Serverless reduces infrastructure management, but operations doesn't disappear.
 
 ## Common mistakes
 
-- **Direct DB connections (connection exhaustion)** — Connecting directly to a DB from Lambda/Functions creates as many connections as concurrent executions, exhausting the DB connection pool. Always place a connection pooler such as RDS Proxy, Cloud SQL Auth Proxy, or PgBouncer.
+- **Direct DB connections (connection exhaustion)** — Connecting directly to a DB from Lambda/Functions creates as many connections as concurrent executions, exhausting the DB connection pool. Always place a connection pooler such as RDS Proxy, Cloud SQL Managed Connection Pooling, or PgBouncer.
 - **Ignoring cold start** — Operating a latency-sensitive workload without cold start mitigation settings (Provisioned Concurrency, Min Instances) degrades user experience.
 - **All logic in one function** — Putting multiple responsibilities into a single function makes debugging hard, increases timeout risk, and prevents reuse. Apply the single-responsibility principle.
 
@@ -179,13 +179,13 @@ Serverless reduces infrastructure management, but operations doesn't disappear.
 ### Azure
 
 - [Azure Functions documentation](https://learn.microsoft.com/ko-kr/azure/azure-functions/)
-- [Azure Durable Functions documentation](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview)
+- [Azure Durable Functions documentation](https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-overview)
 
 ### Google Cloud
 
-- [Google Cloud Functions documentation](https://cloud.google.com/functions/docs)
-- [Google Cloud Run documentation](https://cloud.google.com/run/docs)
-- [Google Cloud Workflows documentation](https://cloud.google.com/workflows/docs)
+- [Google Cloud Run functions documentation](https://docs.cloud.google.com/functions/docs)
+- [Google Cloud Run documentation](https://docs.cloud.google.com/run/docs)
+- [Google Cloud Workflows documentation](https://docs.cloud.google.com/workflows/docs)
 
 ### OCI
 

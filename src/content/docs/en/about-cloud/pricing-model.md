@@ -71,7 +71,7 @@ Every vendor offers a free usage allowance for new users. It's a structure desig
 
 **OCI's egress policy** — Always Free resources include 10 TB per month of outbound data. Frequent multi-cloud data movement can create a cost difference.
 
-**OCI Universal Credits** — Annual commitment credits apply to eligible Oracle IaaS and PaaS usage. The minimum term is 12 months.
+**OCI Universal Credits** — Annual commitment credits apply to eligible Oracle IaaS and PaaS usage. The minimum term is 12 months. The [Oracle Cloud Universal Credits](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/oracle-cloud-universal-credits-subscriptions.htm) program launched globally in December 2026 and lets eligible customers purchase OCI services (including Oracle AI Database), Fusion Cloud, and selected industry cloud services under one contract.
 
 ## Watch Out for Hidden Costs
 

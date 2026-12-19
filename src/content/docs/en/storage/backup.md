@@ -27,7 +27,7 @@ Beyond integrated services, individual services offer options such as snapshots,
 | Target | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Block disk** | EBS snapshot | Managed Disk snapshot | Persistent Disk snapshot | Block Volume backup |
-| **VM recovery** | AMI | VM Restore Point | Machine Image | Boot volume backup, with data volumes protected separately |
+| **VM recovery** | AMI | VM Restore Point. [Instant Access](https://learn.microsoft.com/azure/virtual-machines/virtual-machines-create-restore-points#instant-access) (GA) lets you start restoring Premium SSD v2 or Ultra Disk data disks from application-consistent restore points before the background copy completes | Machine Image | Boot volume backup, with data volumes protected separately |
 | **Managed DB** | RDS automated backup + snapshot | Azure SQL Database automated backup | Cloud SQL automated backup | Base Database Service automated backup |
 | **Object storage** | S3 versioning + Replication | Blob versioning + Replication | Object Versioning | Source versioning, replication excludes older versions |
 

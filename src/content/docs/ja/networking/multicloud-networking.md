@@ -76,20 +76,20 @@ RFC 1918のプライベートアドレス帯（`10.0.0.0/8`、`172.16.0.0/12`、
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **サービス名** | Direct Connect | ExpressRoute | Cloud Interconnect | FastConnect |
-| **最大帯域幅** | 100 Gbps | 100 Gbps | 200 Gbps | 100 Gbps |
+| **最大帯域幅** | 400 Gbps（一部ロケーション） | 400 Gbps（ExpressRoute Direct、一部ロケーション） | 400 Gbps（バンドル最大3.2 Tbps） | 400 Gbps |
 | **接続拠点（PoP）** | ベンダー別IX/コロケーション。国ガイドを参照 | 同一 | 同一 | 同一 |
-| **最小契約期間** | なし（ポート時間課金） | なし～1年 | なし | なし（ポート時間課金） |
-| **Egress割引** | 通常比 ～50%割引 | 無制限Egress込み | 通常比割引 | Egress 10TB/月無料 |
+| **最小契約期間** | なし（ポート時間課金） | なし（月額従量課金、パートナー契約は別途） | なし | なし（ポート時間課金） |
+| **Egress割引** | 通常インターネット比割引（リージョンごとに異なる） | Metered/Unlimited選択（Unlimited・Local込み） | 通常比割引 | プライベートVCのデータ転送無料（$0） |
 
 > 上記の数値は文書作成時点のものであり、変更される可能性があります。最新の価格は各ベンダーの公式価格表をご確認ください。
 
 :::note
-**Azure ExpressRouteの特異点:** Egress料金が回線料金に含まれているため、大量のデータ移動時に最も経済的な場合があります。
+**Azure ExpressRouteの特異点:** Unlimited DataプランまたはLocal回線を選択するとEgress料金が回線料金に含まれるため、大量のデータ移動時にコスト予測の面で有利な場合があります。
 :::
 
 ### Cloud Exchange（Megaport、Equinix Fabric）
 
-Cloud Exchangeは1本の物理接続で複数のクラウドに同時接続できるサービスです。マルチクラウド環境において最も効率的な接続方式です。
+Cloud Exchangeは1本の物理接続で複数のクラウドに同時接続できるサービスです。複数のクラウドを同時に接続する際に運用効率が高い方式です。
 
 ```mermaid
 graph LR
@@ -101,7 +101,7 @@ graph LR
 
 **Cloud Exchangeの選択肢（グローバル）:**
 - **Megaport**、**Equinix Fabric** — 多数のリージョンにPoP。対象国のローカルPoPの有無は国ガイドで確認
-- 国別IX（例: 韓国のKINX）は[韓国](../../korea/)などの国ガイドを参照してください
+- 国別ローカルIXは各国ガイドを参照してください
 
 :::note
 **使用場面:** 3つ以上のクラウドを接続する場合、オンプレミスも併せて接続する場合
@@ -111,7 +111,7 @@ graph LR
 
 | 基準 | Site-to-Site VPN | 専用接続（DX/ER/CI/FC） | Cloud Exchange |
 | --- | --- | --- | --- |
-| **帯域幅** | ~1 Gbps | 10～100 Gbps | 1～10 Gbps |
+| **帯域幅** | 1～5 Gbps（トンネルあたり） | 10～400 Gbps | 1～10 Gbps |
 | **レイテンシ** | インターネット経由（変動あり） | 専用回線（安定） | 専用回線（安定） |
 | **構築時間** | 数分～数時間 | 数週間～数か月 | 数日～数週間 |
 | **初期コスト** | 低い | 高い（ポート費、回線費） | 中程度 |
@@ -162,4 +162,4 @@ graph LR
 
 - [RFC 1918 — Address Allocation for Private Internets](https://datatracker.ietf.org/doc/html/rfc1918)
 - [Megaport](https://www.megaport.com/) — グローバル Cloud Exchange
-- [Equinix Fabric](https://www.equinix.com/interconnection-services/equinix-fabric) — グローバル Cloud Exchange。国別IXは各国ガイドを参照
+- [Equinix Fabric](https://www.equinix.com/product-solutions/connectivity/fabric) — グローバル Cloud Exchange。国別IXは各国ガイドを参照

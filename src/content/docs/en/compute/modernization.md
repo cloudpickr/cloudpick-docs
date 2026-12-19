@@ -10,7 +10,7 @@ description: "Explains modernization strategies and key patterns for transformin
 **Modernization** is the work of restructuring an existing application to fit the cloud environment in order to improve scalability, deployment speed, and operational efficiency. The core is not adding new features, but aligning an existing workload with cloud best practices.
 
 :::note
-Each vendor provides a modernization framework: [AWS Migration Hub](https://docs.aws.amazon.com/migrationhub/), [Azure CAF Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/), [Google Cloud Application Modernization](https://cloud.google.com/solutions/application-modernization).
+Each vendor provides modernization frameworks and tools: [AWS Transform](https://aws.amazon.com/transform/), [Azure CAF Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/), [Google Cloud Application Modernization](https://cloud.google.com/solutions/application-modernization).
 :::
 
 ### Difference from migration
@@ -35,9 +35,7 @@ Lift & Shift alone doesn't capture enough of the cloud's benefits. If you operat
 - **Operational burden** — You have to manage OS patching, security, and monitoring yourself.
 - **Cost** — Less efficient compared to managed/serverless options.
 
-Google Cloud's official guide describes modernization as follows:
-
-*"A gradual journey that moves you beyond the limitations of legacy applications into a scalable, resilient, and flexible system"* — [Google Cloud Architecture](https://cloud.google.com/architecture/modernization-path-dotnet-applications-google-cloud)
+Google Cloud's official guide describes modernization as a gradual, structured journey that moves beyond the limitations of legacy monoliths to achieve cost efficiency, resilience, and deployment flexibility ([Google Cloud .NET Modernization Path](https://docs.cloud.google.com/dotnet/docs/modernization-path-dotnet-applications-google-cloud)).
 
 ## Common failure patterns
 
@@ -59,7 +57,7 @@ The three main strategies proposed by the Microsoft Cloud Adoption Framework:
 | **Refactor** | Partially rewrite the application structure. Begin decomposing into services | Medium-high | Splitting out a specific function from a monolith |
 | **Rearchitect** | Redesign the architecture from scratch. Microservices, serverless | High | Fundamental improvement of scalability/resilience needed |
 
-Source: [Azure CAF Modernization Strategies](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect)
+Source: [Azure CAF Modernization Strategies](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization)
 
 ### Staged transition path
 
@@ -118,7 +116,7 @@ graph LR
 
 A pattern for handling transactions that span multiple services in a microservices environment. Instead of the distributed transactions of a traditional DB, it maintains consistency through **compensating transactions**.
 
-Source: [AWS Prescriptive Guidance — Saga Pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html)
+Source: [AWS Prescriptive Guidance — Saga Orchestration Pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 
 ### Event-driven architecture
 
@@ -204,22 +202,22 @@ Principle **6 (stateless)** in particular is key to cloud scaling. Sessions, cac
 
 ### AWS
 
-- [AWS Prescriptive Guidance — Cloud Design Patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/welcome.html)
-- [AWS Prescriptive Guidance — Modernization strategy](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
-- [AWS — Decomposing monoliths into microservices](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
-- [AWS App2Container](https://aws.amazon.com/app2container/)
+- [AWS Prescriptive Guidance — Cloud Design Patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/)
+- [AWS — Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
+- [AWS Prescriptive Guidance — Decomposing monoliths into microservices](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/introduction.html)
+- [AWS Transform](https://aws.amazon.com/transform/)
 
 ### Azure
 
-- [Cloud Adoption Framework: Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/)
-- [Modernization guidance: Replatform, Refactor, Rearchitect](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect)
+- [Cloud Adoption Framework: Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization)
+- [Azure Catalyst Overview](https://learn.microsoft.com/azure/migrate/migrate-services-overview?view=migrate)
 - [Azure Architecture Center — Application Modernization](https://learn.microsoft.com/azure/architecture/guide/)
 
 ### Google Cloud
 
 - [Cloud Application Modernization Program (CAMP)](https://cloud.google.com/solutions/camp)
-- [Application Modernization Solutions](https://cloud.google.com/solutions/application-modernization/)
-- [Modernization path for .NET applications](https://cloud.google.com/architecture/modernization-path-dotnet-applications-google-cloud)
+- [Application Modernization Solutions](https://cloud.google.com/solutions/application-modernization)
+- [Modernization path for .NET applications](https://docs.cloud.google.com/dotnet/docs/modernization-path-dotnet-applications-google-cloud)
 
 ### OCI
 

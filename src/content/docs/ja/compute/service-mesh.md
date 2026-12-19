@@ -28,7 +28,7 @@ description: "サービスメッシュの概念、サイドカー vs サイド�
 | モデル | 方式 | 利点 | 欠点 |
 | --- | --- | --- | --- |
 | **サイドカー** (Sidecar) | 各Podにプロキシコンテナ(Envoyなど)を注入 | 成熟したエコシステム、機能が豊富 | リソースオーバーヘッド(メモリ/CPU)、レイテンシ増加 |
-| **サイドカーレス** (Sidecarless) | ノードレベルまたはカーネルレベルで処理 | リソース節約、レイテンシ最小 | まだ初期段階、機能が限定的 |
+| **サイドカーレス** (Sidecarless) | ノードレベルまたはカーネルレベルで処理 | リソース節約、レイテンシ最小 | L7機能拡張には別プロキシ(Waypoint・Envoy)が必要、一部マネージドアドオンは未対応 |
 
 代表的な実装:
 - サイドカー: Istio (Envoy)、Linkerd (linkerd2-proxy)
@@ -38,19 +38,19 @@ description: "サービスメッシュの概念、サイドカー vs サイド�
 
 | ソリューション | プロキシ | 特徴 |
 | --- | --- | --- |
-| [Istio](https://istio.io/) | Envoy | 最も機能が豊富。Ambient Meshでサイドカーレスをサポート。複雑度は高い |
+| [Istio](https://istio.io/) | Envoy | 豊富な機能と広いエコシステム。Ambientモード(GA)でサイドカーレスをサポート。複雑度は高い |
 | [Linkerd](https://linkerd.io/) | linkerd2-proxy (Rust) | 軽量、シンプル。リソースオーバーヘッド最小。機能はIstioに比べ限定的 |
-| [Consul Connect](https://www.consul.io/docs/connect) | Envoy | HashiCorpエコシステム統合。マルチプラットフォーム(K8s + VM) |
+| [Consul service mesh](https://developer.hashicorp.com/consul/docs/connect) | Envoy | HashiCorpエコシステム統合(旧Consul Connect)。マルチプラットフォーム(K8s + VM) |
 
 ## ベンダーマネージドサービス
 
 | ベンダー | サービス | 基盤 | 特徴 |
 | --- | --- | --- | --- |
-| AWS | [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) (メンテナンスモード) / ECS Service Connect | Envoy | App Meshは新規導入非推奨。ECS Service ConnectまたはVPC Latticeを推奨 |
+| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (旧[App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html)はサポート終了) | Envoy | App Meshは2026年9月30日にサポート終了。ECSはService Connect、EKS/マルチサービスはVPC LatticeまたはIstioを推奨 |
 | AWS | [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | AWSネイティブ | サービス間接続をVPCレベルで管理。サイドカー不要 |
-| Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | AKSネイティブ統合。コントロールプレーンはマネージド |
-| Google Cloud | [Cloud Service Mesh](https://cloud.google.com/service-mesh/docs) | Istioベース | GKE統合。マネージドコントロールプレーン + データプレーン |
-| OCI | 自社マネージドなし | — | OKEでIstio/Linkerdを直接インストール |
+| Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | AKSネイティブ統合。コントロールプレーンはマネージド(Ambientモード未対応) |
+| Google Cloud | [Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs) | Istioベース | GKE統合。マネージドコントロールプレーン + データプレーン |
+| OCI | マネージド終了([OCI Service Mesh](https://docs.oracle.com/en-us/iaas/Content/service-mesh/home.htm) 2025年5月EOL) | — | OKEでオープンソースのIstio/Linkerdを直接インストール |
 
 ## いつ導入すべきか
 
@@ -89,10 +89,10 @@ description: "サービスメッシュの概念、サイドカー vs サイド�
 
 ### Google Cloud
 
-- [Google Cloud Cloud Service Mesh](https://cloud.google.com/service-mesh/docs)
+- [Google Cloud Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs)
 
 ### 標準とコミュニティ
 
 - [Istio ドキュメント](https://istio.io/latest/docs/)
-- [Linkerd ドキュメント](https://linkerd.io/2/overview/)
+- [Linkerd ドキュメント](https://linkerd.io/docs/overview/)
 - [CNCF Service Mesh Landscape](https://landscape.cncf.io/card-mode?category=service-mesh)

@@ -108,13 +108,13 @@ flowchart TD
 
 Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩和方法をまとめます。
 
-| 戦略 | 説明 | AWS Lambda | Azure Functions | Google Cloud Cloud Functions/Run | OCI Functions |
+| 戦略 | 説明 | AWS Lambda | Azure Functions | Google Cloud Run / Run functions | OCI Functions |
 | --- | --- | --- | --- | --- | --- |
-| **事前プロビジョニング** | 事前にウォームアップされたインスタンスを維持(アイドル時もコスト発生) | Provisioned Concurrency | Premium Plan (Pre-warmed) | Min Instances | — |
+| **事前プロビジョニング** | 事前にウォームアップされたインスタンスを維持(アイドル時もコスト発生) | Provisioned Concurrency | Flex Consumption (Always Ready) / Premium Plan (Pre-warmed) | Min Instances | Provisioned Concurrency |
 | **Keep-warm呼び出し** | 定期的に関数を呼び出しウォーム状態を維持 | EventBridgeスケジュール | Timer Trigger | Cloud Scheduler | OCI Events |
 | **ランタイム選択** | 高速初期化ランタイムを使用 | Go、Rustは Cold Startが速い。Java/.NETは遅い | 同様 | 同様 | 同様 |
 | **軽量化** | パッケージサイズ縮小、依存関係の最小化 | Lambda Layers活用 | 同様 | 同様 | 同様 |
-| **SnapStart** | スナップショットベースの高速起動 | Lambda SnapStart (Java) | — | — | — |
+| **SnapStart** | スナップショットベースの高速起動 | Lambda SnapStart (Java、Python、.NET) | — | — | — |
 
 ## 並行性の制限とスループット
 
@@ -123,8 +123,8 @@ Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩�
 | ベンダー | デフォルト並行性制限 | 拡張可否 |
 | --- | --- | --- |
 | AWS Lambda | アカウントあたり1,000同時実行(リージョン別) | サポートリクエストで増加可能 |
-| Azure Functions | Consumption Plan: 制限あり。Premium: より高い | Elastic Premium Plan |
-| Google Cloud Cloud Functions (第2世代) | インスタンスあたりのconcurrent request上限と関数/プロジェクトのスケーリング上限は別([公式quotas](https://cloud.google.com/functions/quotas)を確認) | 調整可能 |
+| Azure Functions | Flex Consumption推奨(Consumptionはレガシー、Linux Consumptionは2028-09-30に廃止予定)。プラン別インスタンス上限あり | Flex Consumption / Elastic Premium Plan |
+| Google Cloud Run functions (第2世代) | インスタンスあたりのconcurrent request上限と関数/プロジェクトのスケーリング上限は別([公式quotas](https://docs.cloud.google.com/functions/quotas)を確認) | 調整可能 |
 | OCI Functions | テナンシー別制限 | サポートリクエストで増加 |
 
 ### 並行性制限戦略
@@ -132,7 +132,7 @@ Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩�
 - **Reserved Concurrency** (AWS Lambda) — 特定の関数に同時実行数を予約または制限
 - **Throttling** — サポートされているリトライポリシーを使用(指数バックオフ)
 - **キューベースのバッファリング** — SQS/Service Bus/Pub/Subでトラフィックスパイクを吸収
-- **ダウンストリームの保護** — 並行性1,000 = DBコネクション1,000個。RDS Proxy、Cloud SQL Auth Proxy、PgBouncerなど、LambdaとDBの間に必ずコネクションプーラーを配置してください
+- **ダウンストリームの保護** — 並行性1,000 = DBコネクション1,000個。RDS Proxy、Cloud SQL Managed Connection Pooling、PgBouncerなど、LambdaとDBの間に必ずコネクションプーラーを配置してください
 
 ## コンテナイメージのサポート
 
@@ -157,7 +157,7 @@ Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩�
 
 ## よくある間違い
 
-- **DB直接接続(コネクション枯渇)** — Lambda/FunctionからDBに直接接続すると、同時実行数分のコネクションが生成されDBコネクションプールが枯渇します。RDS Proxy、Cloud SQL Auth Proxy、PgBouncerなどのコネクションプーラーを必ず配置してください。
+- **DB直接接続(コネクション枯渇)** — Lambda/FunctionからDBに直接接続すると、同時実行数分のコネクションが生成されDBコネクションプールが枯渇します。RDS Proxy、Cloud SQL Managed Connection Pooling、PgBouncerなどのコネクションプーラーを必ず配置してください。
 - **コールドスタートの無視** — 応答遅延に敏感なワークロードでコールドスタート緩和設定(Provisioned Concurrency、Min Instances)なしに運用すると、ユーザー体験が低下します。
 - **1つの関数にすべてのロジック** — 1つの関数に複数の責務を持たせると、デバッグが難しくなり、タイムアウトのリスクが高まり、再利用が不可能になります。単一責任の原則を適用してください。
 
@@ -179,13 +179,13 @@ Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩�
 ### Azure
 
 - [Azure Functions ドキュメント](https://learn.microsoft.com/ko-kr/azure/azure-functions/)
-- [Azure Durable Functions ドキュメント](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview)
+- [Azure Durable Functions ドキュメント](https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-overview)
 
 ### Google Cloud
 
-- [Google Cloud Functions ドキュメント](https://cloud.google.com/functions/docs)
-- [Google Cloud Run ドキュメント](https://cloud.google.com/run/docs)
-- [Google Cloud Workflows ドキュメント](https://cloud.google.com/workflows/docs)
+- [Google Cloud Run functions ドキュメント](https://docs.cloud.google.com/functions/docs)
+- [Google Cloud Run ドキュメント](https://docs.cloud.google.com/run/docs)
+- [Google Cloud Workflows ドキュメント](https://docs.cloud.google.com/workflows/docs)
 
 ### OCI
 

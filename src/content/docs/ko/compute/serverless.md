@@ -108,13 +108,13 @@ flowchart TD
 
 Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방법을 정리합니다.
 
-| 전략 | 설명 | AWS Lambda | Azure Functions | Google Cloud Cloud Functions/Run | OCI Functions |
+| 전략 | 설명 | AWS Lambda | Azure Functions | Google Cloud Run / Run functions | OCI Functions |
 | --- | --- | --- | --- | --- | --- |
-| **사전 프로비저닝** | 미리 웜업된 인스턴스 유지 (유휴에도 비용 발생) | Provisioned Concurrency | Premium Plan (Pre-warmed) | Min Instances | — |
+| **사전 프로비저닝** | 미리 웜업된 인스턴스 유지 (유휴에도 비용 발생) | Provisioned Concurrency | Flex Consumption (Always Ready) / Premium Plan (Pre-warmed) | Min Instances | Provisioned Concurrency |
 | **Keep-warm 호출** | 주기적으로 함수를 호출하여 웜 상태 유지 | EventBridge 스케줄 | Timer Trigger | Cloud Scheduler | OCI Events |
 | **런타임 선택** | 빠른 초기화 런타임 사용 | Go, Rust는 Cold Start 빠름. Java/.NET은 느림 | 동일 | 동일 | 동일 |
 | **경량화** | 패키지 크기 축소, 의존성 최소화 | Lambda Layers 활용 | 동일 | 동일 | 동일 |
-| **SnapStart** | 스냅샷 기반 빠른 시작 | Lambda SnapStart (Java) | — | — | — |
+| **SnapStart** | 스냅샷 기반 빠른 시작 | Lambda SnapStart (Java, Python, .NET) | — | — | — |
 
 ## 동시성 제한과 처리량
 
@@ -123,8 +123,8 @@ Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방�
 | 벤더 | 기본 동시성 제한 | 확장 가능 |
 | --- | --- | --- |
 | AWS Lambda | 계정당 1,000 동시 실행 (리전별) | 지원 요청으로 증가 가능 |
-| Azure Functions | Consumption Plan: 제한 있음. Premium: 더 높음 | Elastic Premium Plan |
-| Google Cloud Cloud Functions (2세대) | 인스턴스당 concurrent request 한도와 함수/프로젝트 확장 한도가 별도 ([공식 quotas](https://cloud.google.com/functions/quotas) 확인) | 조정 가능 |
+| Azure Functions | Flex Consumption 권장 (Consumption은 레거시, Linux Consumption은 2028-09-30 은퇴 예정). 플랜별 인스턴스 한도 상이 | Flex Consumption / Elastic Premium Plan |
+| Google Cloud Run functions (2세대) | 인스턴스당 concurrent request 한도와 함수/프로젝트 확장 한도가 별도 ([공식 quotas](https://docs.cloud.google.com/functions/quotas) 확인) | 조정 가능 |
 | OCI Functions | 테넌시별 제한 | 지원 요청으로 증가 |
 
 ### 동시성 제한 전략
@@ -132,7 +132,7 @@ Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방�
 - **Reserved Concurrency** (AWS Lambda) — 특정 함수에 동시 실행 수 예약 또는 제한
 - **Throttling** — 지원되는 리트라이 정책 사용 (지수 백오프)
 - **큐 기반 버퍼링** — SQS/Service Bus/Pub/Sub로 트래픽 스파이크 흡수
-- **다운스트림 보호** — 동시성 1,000 = DB 커넥션 1,000개. RDS Proxy, Cloud SQL Auth Proxy, PgBouncer 등 Lambda와 DB 사이에 커넥션 풀러를 반드시 배치하세요
+- **다운스트림 보호** — 동시성 1,000 = DB 커넥션 1,000개. RDS Proxy, Cloud SQL Managed Connection Pooling, PgBouncer 등 Lambda와 DB 사이에 커넥션 풀러를 반드시 배치하세요
 
 ## 컨테이너 이미지 지원
 
@@ -157,7 +157,7 @@ Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방�
 
 ## 자주 하는 실수
 
-- **DB 직접 연결 (커넥션 고갈)** — Lambda/Function에서 DB에 직접 연결하면 동시 실행 수만큼 커넥션이 생성되어 DB 커넥션 풀이 고갈됩니다. RDS Proxy, Cloud SQL Auth Proxy, PgBouncer 등 커넥션 풀러를 반드시 배치하세요.
+- **DB 직접 연결 (커넥션 고갈)** — Lambda/Function에서 DB에 직접 연결하면 동시 실행 수만큼 커넥션이 생성되어 DB 커넥션 풀이 고갈됩니다. RDS Proxy, Cloud SQL Managed Connection Pooling, PgBouncer 등 커넥션 풀러를 반드시 배치하세요.
 - **콜드 스타트 무시** — 응답 지연에 민감한 워크로드에서 콜드 스타트 완화 설정(Provisioned Concurrency, Min Instances) 없이 운영하면 사용자 경험이 저하됩니다.
 - **함수 하나에 모든 로직** — 하나의 함수에 여러 책임을 넣으면 디버깅이 어렵고, 타임아웃 위험이 커지며, 재사용이 불가능합니다. 단일 책임 원칙을 적용하세요.
 
@@ -179,13 +179,13 @@ Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방�
 ### Azure
 
 - [Azure Functions 문서](https://learn.microsoft.com/ko-kr/azure/azure-functions/)
-- [Azure Durable Functions 문서](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview)
+- [Azure Durable Functions 문서](https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-overview)
 
 ### Google Cloud
 
-- [Google Cloud Functions 문서](https://cloud.google.com/functions/docs)
-- [Google Cloud Run 문서](https://cloud.google.com/run/docs)
-- [Google Cloud Workflows 문서](https://cloud.google.com/workflows/docs)
+- [Google Cloud Run functions 문서](https://docs.cloud.google.com/functions/docs)
+- [Google Cloud Run 문서](https://docs.cloud.google.com/run/docs)
+- [Google Cloud Workflows 문서](https://docs.cloud.google.com/workflows/docs)
 
 ### OCI
 

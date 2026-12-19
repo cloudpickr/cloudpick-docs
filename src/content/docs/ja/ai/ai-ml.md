@@ -15,7 +15,7 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 
 | 世代 | 主要技術 | 特徴 | クラウドサービス例 |
 | --- | --- | --- | --- |
-| **従来型ML** | 回帰、分類、クラスタリング | 定型データベース、フィーチャーエンジニアリングが必要 | SageMaker, Azure ML, Vertex AI |
+| **従来型ML** | 回帰、分類、クラスタリング | 定型データベース、フィーチャーエンジニアリングが必要 | SageMaker, Azure ML, Gemini platform(旧Vertex AI) |
 | **ディープラーニング** | CNN, RNN, Transformer | 非定型データ(画像、テキスト、音声)の処理。GPU必須 | GPUインスタンス、マネージド学習プラットフォーム |
 | **生成AI** | ファウンデーションモデル (LLM、マルチモーダル) | テキスト/画像/コード生成。API呼び出しで利用 | Bedrock, Microsoft Foundry, Gemini |
 | **エージェンティックAI** | LLM + ツール呼び出し + 自律実行 | 目標を与えると自ら計画・実行・検証 | AgentCore, Foundry Agents, [詳細→](../../ai/agents/) |
@@ -44,7 +44,7 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 | **画像生成** | テキスト → 画像 | GPT Image系, MAI-Image, Gemini画像モデル(Nano Banana系) | マーケティング、デザイン |
 | **音声 (TTS/STT)** | テキスト ↔ 音声 | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | 議事録、ARS、アクセシビリティ、音声エージェント |
 | **動画生成** | テキスト → 動画 | Nova Reel（2026-09-30 EOL）, Veo 3.1, Gemini Omni 1.2 Flash | 広告、ショート動画 |
-| **動画理解** | 動画 → テキスト | Bedrock（TwelveLabs Pegasus）、Vertex AI（Gemini）、Azure AI Content Understanding、OCI Generative AI（Video Understanding） | 動画検索、シーン分析、字幕・要約 |
+| **動画理解** | 動画 → テキスト | Bedrock（TwelveLabs Pegasus）、Gemini platform（Gemini）、Azure Content Understanding、OCI Generative AI（Video Understanding） | 動画検索、シーン分析、字幕・要約 |
 | **マルチモーダル** | テキスト+画像(+音声等はモデルごと) → テキスト | GPT-6系, Gemini 4系, Claude Opus 5.5 | 文書理解、画像分析 |
 | **エンベディング** | テキスト/画像 → ベクトル | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG、類似度検索 |
 
@@ -81,14 +81,14 @@ Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、�
 | **OpenAI** | GPT-6系(GPT-6.3 Astraフラッグシップ / GPT-6.2 Sol汎用 / GPT-6.1 Terra視覚・コンピュータ操作 / GPT-6 Luna低コスト)、GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
 | **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
 | **Google** | Gemini 4系(Carbon/Neon/Hydrogen/Argon)・Gemini HeliumとGemini 3.x Flash系 (世代・バリアント・Preview/GAは[公式文書](https://ai.google.dev/)で確認)、Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (ネイティブ) |
-| **SpaceXAI (旧xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(オープンウェイト)、マルチモーダル | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI(インポート), セルフホスティング |
-| **Meta** | Llama 4 (オープンウェイト)、Muse系 | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI (ホスティング) |
-| **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic等) + **Nova 2**(Lite GA、Pro Preview、Nova 2.5 Sonicは音声GA)、**Amazon Ergo-1.0**(オープンウェイトMoE、2026年12月GA) | — (Bedrock専用) | Bedrock |
+| **SpaceXAI (旧xAI)** | Grok 4.7, Grok Imagine | [docs.grok.com](https://docs.grok.com/developers/models) | OCI, Vertex AI, Bedrock, Azure |
+| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(オープンウェイト)、マルチモーダル | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI(インポート), セルフホスティング |
+| **Meta** | Llama 4 (オープンウェイト)、Muse系 | [dev.meta.ai](https://dev.meta.ai/) | Bedrock, Vertex, Azure, OCI (ホスティング) |
+| **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic等) + **Nova 2**(Lite・2 Sonic・2.5 Sonic音声等、BedrockでActive)、**Amazon Ergo-1.0**(オープンウェイトMoE、2026年12月GA) | — (Bedrock専用) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry専用) | Azure Foundry |
 | **Mistral** | Mistral 5 Flash, Mistral 5 Nano(オープンウェイトMoE)、Large 4, Small 4 (Codestral 25.08は2026-12-31終了) | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
 | **Upstage** | Solar Pro 4、Solar Mini 4.5、Solar Open 2（オープンウェイト。API提供は2026-08-12終了。Solar Pro 3の版は2026-10-30に非推奨） | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
-| **LG AI Research** | EXAONE 4.x | 直接契約 | Marketplace、セルフホスティング |
+| **LG AI Research** | EXAONE 4.x | 直接契約 | セルフホスティング(Hugging Face) |
 
 :::note
 **1P(直接)と3P(クラウド提供)の違い** — 同じモデルでもチャネルによって機能範囲、クォータ、請求方式が異なります。チャネル選択基準は[LLMチャネル選択ガイド](../../ai/1p-vs-3p/)を参照してください。
@@ -104,16 +104,16 @@ Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、�
 
 | プラットフォーム | 強み |
 | --- | --- |
-| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | マルチモデル単一API、AgentCore、AWS IAM/VPC統合、EDP消化 |
-| [Microsoft Foundry](https://azure.microsoft.com/products/ai-services/openai-service) | OpenAI主力チャネル、M365/GitHub統合、Foundry Local(閉域網)、PTU |
-| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Geminiネイティブ、1Mトークンのコンテキスト(Gemini 4)、Model Garden 200+モデル、ADK |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | マルチモデル単一API、AgentCore、AWS IAM/VPC統合 |
+| [Microsoft Foundry](https://azure.microsoft.com/products/ai-foundry) | OpenAI主力チャネル、M365/GitHub統合、Foundry Local(閉域網)、PTU |
+| [Gemini platform (旧Vertex AI)](https://cloud.google.com/gemini/platform) | Geminiネイティブ、1Mトークンのコンテキスト(Gemini 4)、Model Garden 200+モデル、ADK |
 | [OCI Enterprise AI](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Oracle DB統合、専用GPUクラスター(RDMA)、イグレス10TB無料 |
 
 ### AIエージェント / RAG
 
 | ベンダー | エージェントプラットフォーム | RAG |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB(Smart Parsing, Agentic Retriever), Web Search |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB(Smart Parsing, Agentic Retriever), [Bedrock Web Search](https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.html) |
 | Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/foundry/agents/overview) | Azure AI Search |
 | Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | RAG Engine |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | OCI Search連携 |
@@ -130,7 +130,7 @@ Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、�
 | --- | --- | --- |
 | AWS | SageMaker AI | 学習、チューニング、デプロイ、MLOps統合プラットフォーム |
 | Azure | Azure Machine Learning | ノートブック、AutoML、パイプライン、モデルレジストリ |
-| Google Cloud | Vertex AI | 学習、デプロイ、パイプライン、Feature Store統合 |
+| Google Cloud | Gemini platform(旧Vertex AI) | 学習、デプロイ、パイプライン、Feature store統合 |
 | OCI | OCI Data Science | ノートブック、モデル学習/デプロイ、パイプライン |
 
 ### GPU / AIアクセラレータ

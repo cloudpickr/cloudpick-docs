@@ -126,30 +126,30 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 
 <Tabs>
 <TabItem label="AWS EKS">
-- Control plane is managed; nodes are user-managed (Managed Node Group or Fargate)
-- IRSA and EKS Pod Identity map IAM Roles per pod (supports IAM for agents in Preview — issues SPIFFE-compliant verifiable identities and automatically renewing short-lived credentials to agents and workloads via EKS Pod Identity)
-- VPC CNI (assigns VPC IPs directly to pods)
-- ALB Ingress Controller automatically creates an AWS ALB
+- AWS manages the control plane. Compute options include managed node groups, Fargate, and EKS Auto Mode.
+- Grant Pods IAM permissions through IRSA or EKS Pod Identity. IAM for agents offers agent and workload identities in preview and can issue SPIFFE-compatible identities on EKS.
+- Amazon VPC CNI assigns VPC IPs to Pods.
+- AWS Load Balancer Controller provisions ALBs for Ingress or Gateway resources.
 </TabItem>
 
 <TabItem label="Azure AKS">
-- Control plane is free (only node costs)
+- Cluster management has Free, Standard, and Premium tiers. AKS Automatic is preconfigured with the Standard tier.
 - Entra ID integration (RBAC + Conditional Access)
-- Azure CNI or kubenet
+- Use Azure CNI Overlay or Pod Subnet. The legacy kubenet option retires on March 31, 2028.
 - Native KEDA integration (event-driven autoscaling)
 </TabItem>
 
 <TabItem label="Google Cloud GKE">
-- **Autopilot mode**: fully automated node management (billed per pod)
-- Workload Identity removes the need for a Service Account Key
+- **Autopilot mode** — GKE manages nodes. General-purpose workloads are billed based on Pod resource requests.
+- Workload Identity Federation for GKE grants access to Google Cloud resources without service account keys.
 - Native Gateway API support
 - Release Channel manages automatic upgrades
 </TabItem>
 
 <TabItem label="OCI OKE">
-- Control plane is free
-- Virtual Node (serverless node) option
-- OCI IAM dynamic groups map pod permissions
+- Basic clusters have no cluster management fee. Enhanced clusters are billed separately.
+- Virtual nodes (serverless nodes) are available on enhanced clusters.
+- On enhanced clusters, OKE workload identity grants OCI IAM permissions to Kubernetes service accounts.
 - Flannel or OCI VCN-Native Pod Networking
 </TabItem>
 </Tabs>
@@ -157,8 +157,8 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 ## Common Mistakes
 
 - **Delaying cluster upgrades until reaching an unsupported version** — This leads to forced upgrades or a halt in security patches. Establish an upgrade plan every quarter.
-- **Operating without a Network Policy** — The default allows all pod-to-pod communication. Once breached, lateral movement is unrestricted.
-- **Setting the VPC subnet IP range too small, causing pod scheduling failures** — In a VPC CNI environment, both nodes and pods consume VPC IPs. Allocate a sufficient CIDR (/20 or larger) during initial design.
+- **Operating without NetworkPolicy** — Define which connections Pods need, then verify that the network plugin enforces the policy.
+- **Pod placement fails when subnet IPs run out** — For VPC-native networking, size the IP ranges for maximum nodes, Pods per node, and temporary upgrade nodes.
 
 ## Checklist
 
@@ -182,6 +182,6 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 
 ### Standards and Community
 
-- [AWS EKS Best Practices Guide](https://aws.github.io/aws-eks-best-practices/)
-- [Argo CD Documentation](https://argo-cd.readthedocs.io/)
-- [CNCF Kubernetes Security Best Practices](https://kubernetes.io/docs/concepts/security/)
+- [AWS EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html)
+- [Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/)
+- [Kubernetes security documentation](https://kubernetes.io/docs/concepts/security/)

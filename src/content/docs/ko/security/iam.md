@@ -19,7 +19,7 @@ description: "IAM 실무 설계, 인증 방식, 권한 모델, 최소 권한 도
 
 | 방식 | 특징 | 적합한 대상 |
 | --- | --- | --- |
-| **장기 자격 증명** (Access Key, API Key) | 만료 없음. 유출 시 즉시 악용 가능 | ❌ 가능하면 사용하지 말 것 |
+| **장기 자격 증명** (Access Key, API Key) | 오래 유효할 수 있어 유출 시 노출 기간이 길어질 수 있음 | ❌ 가능하면 사용하지 말 것 |
 | **역할 기반 임시 자격 증명** (IAM Role, Managed Identity) | 자동 발급/만료. 코드에 시크릿 불필요 | ✅ 기기/서비스 (워크로드) |
 | **페더레이션** (OIDC, SAML, Workload Identity) | 외부 IdP 토큰을 클라우드 권한으로 교환 | ✅ 사람(SSO), 서드파티, CI/CD |
 
@@ -45,7 +45,7 @@ IAM에서 관리하는 ID는 크게 3가지입니다. 각각 생성/권한 부�
 | --- | --- | --- |
 | **입사** | 계정 생성 + 그룹 배정 + MFA 강제 | AWS: Identity Center에서 사용자 생성 또는 외부 IdP(Okta, Microsoft Entra ID) 연동. Azure: Entra ID 사용자 생성. Google Cloud: Cloud Identity 또는 Workspace. OCI: Identity Domain 사용자 생성 |
 | **부서 이동** | 기존 그룹 제거 + 새 그룹 배정 | 그룹 기반 권한이면 그룹만 변경. 개별 정책 부여했다면 수동 정리 필요 |
-| **퇴사** | 계정 비활성화 → 세션 무효화 → 일정 기간 후 삭제 | 즉시 삭제하면 감사 추적 불가. 비활성화 후 90일 보존 권장 |
+| **퇴사** | 계정 비활성화 → 세션 무효화 → 일정 기간 후 삭제 | 계정 삭제 전에 감사에 필요한 식별 정보와 활동 기록 보존 |
 | **정기 검토** | 미사용 계정/과다 권한 탐지 | AWS: Access Analyzer, Azure: Access Reviews, Google Cloud: IAM Recommender |
 
 **실무 원칙:**
@@ -60,8 +60,8 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 | 벤더 | 권장 방식 | 설명 |
 | --- | --- | --- |
 | AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | EC2/ECS/Lambda에 역할을 연결하면 임시 자격 증명이 자동 주입됨. AI 에이전트·워크로드용으로 기존 IAM 역할 위에 SPIFFE 호환 검증 가능 ID를 부여하는 IAM for agents(Preview, 2026-12-01; Amazon EKS·Bedrock AgentCore Runtime/Gateway 지원)도 제공 |
-| Azure | **Managed Identity** (System-assigned / User-assigned) | VM/App Service/Function에 연결. 토큰 자동 발급/갱신 |
-| Google Cloud | **Attached Service Account** + Workload Identity | GKE Pod에 Service Account 연결. 키 파일 불필요. AI 에이전트가 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드에 인증하는 Agent Identity(GA, 2026-11-23) 지원 |
+| Azure | **Managed Identity** (System-assigned / User-assigned) | VM·App Service·Azure Functions에서 토큰 발급. AI 에이전트 전용 ID에는 Microsoft Entra Agent ID(GA) 사용 가능 |
+| Google Cloud | **연결된 서비스 계정** / Workload Identity Federation for GKE | GKE 워크로드는 키 파일 없이 인증. Agent Identity로 에이전트 자체 ID를 사용해 외부 서비스 및 Cloud Run·GKE 워크로드에 인증 가능(GA). GKE에서 실행되는 에이전트용 Agent Identity도 GA |
 | OCI | **Instance Principal / Resource Principal** | Compute/Function에 동적 그룹 매칭으로 권한 부여 |
 
 **절대 하지 말 것:**
@@ -73,7 +73,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 - CI/CD 파이프라인은 OIDC Federation으로 임시 자격 증명 발급 (GitHub Actions → AWS Role 등)
 
 :::danger
-**Azure MFA 의무화 2단계 (2025.10 시행 완료, 현재 적용 중):** Microsoft는 Azure CLI, Azure PowerShell, IaC 도구(Terraform azurerm 등), ARM API 호출 경로에도 MFA를 강제합니다. 사용자 계정으로 `az login` 후 Terraform을 실행하던 파이프라인은 **서비스 프린시펄(Service Principal) + Federated Credential** 또는 **Managed Identity**로 전환해야 합니다. 미전환 파이프라인은 인증 실패로 중단됩니다. 상세 내용은 [Microsoft 공식 안내](https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication)를 참고하세요.
+**Azure MFA 의무화 2단계** — 2025년 10월 1일부터 사용자 계정의 Azure 리소스 생성·수정·삭제에 MFA가 단계적으로 적용되기 시작했습니다. 읽기는 제외됩니다. 자동화에는 워크로드 ID를 사용하세요. [Microsoft 안내](https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication)
 :::
 
 ### 서드파티 (외부 파트너/SaaS/벤더)
@@ -106,15 +106,15 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 
 | 벤더 | 제품 | 기능 |
 | --- | --- | --- |
-| AWS | IAM Access Analyzer | 미사용 역할/권한 탐지. CloudTrail 기반 최소 권한 정책 자동 생성 |
-| AWS | CloudTrail | 모든 API 호출 기록. 누가 무엇을 했는지 감사 |
-| Azure | Entra ID Governance (Access Reviews) | 정기적 권한 검토 자동화. 과다 권한 탐지 |
+| AWS | IAM Access Analyzer | 미사용 역할·권한 탐지. CloudTrail 활동에서 검토용 정책 생성 |
+| AWS | CloudTrail | 기본 이벤트 기록은 관리 이벤트를 표시. 데이터 이벤트는 별도 수집 설정 필요 |
+| Azure | Entra ID Governance (Access Reviews) | 접근 권한 검토를 정기적으로 실행하고 검토 결과를 적용 |
 | Google Cloud | IAM Recommender | 미사용 권한 탐지 + 축소 권장 |
 | Google Cloud | Policy Analyzer | 누가 어떤 리소스에 접근 가능한지 분석 |
 
 ### 실천 가이드
 
-- 처음에는 넓은 권한으로 시작하되, 일정 기간 후 실제 사용된 권한만 남기고 축소합니다.
+- 업무 수행에 필요한 최소 권한으로 시작하고, 실제 사용 기록을 검토해 불필요한 권한을 줄입니다.
 - 정기적으로(분기별) 미사용 역할과 권한을 검토합니다.
 - 서비스 간 접근은 장기 자격 증명(Access Key) 대신 역할(Role)/관리 ID를 사용합니다.
 
@@ -130,7 +130,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 | **외부 SaaS·타 클라우드 자격 증명 중개** | 앱·에이전트가 Snowflake·Databricks·Salesforce 및 Azure·GCP 서비스에 접근할 때 앱마다 OAuth·자격 증명 처리를 다시 만들지 않도록 중개 (Public Preview, 2026-11-29) | AWS IAM Credential Broker (Public Preview) |
 
 :::note
-멀티클라우드 환경에서 IdP를 통합하지 않으면: 계정 관리 파편화, 퇴사자 처리 누락, 권한 감사 불가능 등의 문제가 발생합니다. 가장 먼저 해야 할 일은 **하나의 IdP를 정하고 모든 클라우드를 연동**하는 것입니다.
+중앙 IdP를 사용하더라도 클라우드별 권한과 감사 기록을 검토하세요.
 :::
 
 ## IAM 보안 점검 체크리스트
@@ -151,7 +151,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 
 - **개별 사용자에게 직접 정책을 부여** — 그룹 기반 관리를 하지 않아 퇴사/이동 시 권한 정리가 누락되고 과다 권한이 누적됨
 - **CI/CD에 장기 Access Key 사용** — OIDC Federation 대신 장기 키를 시크릿에 저장하여 유출 시 즉시 악용 가능
-- **퇴사자 계정을 즉시 삭제** — 비활성화 없이 바로 삭제하여 감사 추적이 불가능해짐. 비활성화 후 90일 보존 권장
+- **기록 보존 전에 퇴사자 계정을 삭제** — 계정을 비활성화하고 조직 정책에 따라 감사 기록을 보존한 후 삭제합니다.
 
 ## 참고하기
 
@@ -173,7 +173,7 @@ EC2, Lambda, 컨테이너, CI/CD 파이프라인 등 **사람이 아닌 워크�
 ### Google Cloud
 
 - [Cloud IAM 문서](https://cloud.google.com/iam/docs)
-- [IAM Recommender](https://cloud.google.com/iam/docs/recommender-overview)
+- [IAM 역할 추천](https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview)
 - [Policy Analyzer](https://cloud.google.com/policy-intelligence/docs/analyze-iam-policies)
 - [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation)
 

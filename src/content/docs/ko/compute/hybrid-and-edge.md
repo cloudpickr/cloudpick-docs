@@ -13,26 +13,26 @@ description: "하이브리드 클라우드, 엣지 컴퓨팅, 멀티클라우드
 
 | 벤더 | 온프레미스 확장 | 엣지 | 멀티클라우드 관리 |
 | --- | --- | --- | --- |
-| AWS | [Outposts](https://aws.amazon.com/outposts/) (랙/서버) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/), [Wavelength](https://aws.amazon.com/wavelength/) | EKS Anywhere, ECS Anywhere |
-| Azure | [Azure Stack HCI](https://learn.microsoft.com/azure/azure-local/), [Azure Local](https://learn.microsoft.com/azure/azure-local/) | Azure Edge Zones | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
-| Google Cloud | [Google Distributed Cloud](https://cloud.google.com/distributed-cloud) (Connected/Edge/Air-gapped) | GDC Edge | [GKE Enterprise](https://cloud.google.com/kubernetes-engine/enterprise/docs) |
-| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/), [Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) | — | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
+| AWS | [Outposts](https://aws.amazon.com/outposts/) (랙/서버) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/), [Wavelength](https://aws.amazon.com/wavelength/) | EKS Hybrid Nodes, EKS Anywhere, ECS Anywhere |
+| Azure | [Azure Local](https://learn.microsoft.com/azure/azure-local/) (구 Azure Stack HCI, 단절 운영 지원) | [Azure Extended Zones](https://learn.microsoft.com/azure/extended-zones/overview) | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
+| Google Cloud | [Google Distributed Cloud](https://docs.cloud.google.com/distributed-cloud/docs) (Connected/Air-gapped/Software only) | GDC Connected (구 GDC Edge) | [GKE Multi-Cloud](https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs) (구 GKE Enterprise 기능 통합) |
+| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/), [Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) (Isolated 포함) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm) | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
 
 ## 사용 사례
 
 | 사례 | 요구사항 | 적합한 솔루션 |
 | --- | --- | --- |
-| **데이터 주권** | 데이터가 특정 국가/시설 밖으로 나가면 안 됨 | Dedicated Region, Azure Stack, GDC Air-gapped |
-| **초저지연** | 공장 자동화, 실시간 게임, AR/VR | Local Zones, Wavelength, Edge Zones |
-| **기존 투자 보호** | 온프레미스 장비 수명 남음 + 클라우드 서비스 사용 | Arc, GKE Enterprise, EKS Anywhere |
-| **규제 (망분리)** | 인터넷 연결 불가 환경 | GDC Air-gapped, Dedicated Region |
+| **데이터 주권** | 데이터가 특정 국가/시설 밖으로 나가면 안 됨 | Dedicated Region, Azure Local, GDC Air-gapped |
+| **초저지연** | 공장 자동화, 실시간 게임, AR/VR | Local Zones, Wavelength, Extended Zones |
+| **기존 투자 보호** | 온프레미스 장비 수명 남음 + 클라우드 서비스 사용 | Arc, GKE Multi-Cloud, EKS Hybrid Nodes / EKS Anywhere |
+| **규제 (네트워크 격리/에어갭)** | 인터넷 연결 불가 환경 | GDC Air-gapped, Azure Local (단절 운영), Compute Cloud@Customer Isolated |
 
 ## 멀티클라우드 아키텍처 패턴
 
 | 패턴 | 설명 | 예시 |
 | --- | --- | --- |
 | **Split-stack** | 계층별로 다른 벤더 사용 | 프런트엔드(AWS CloudFront) + 백엔드/DB(OCI) |
-| **Data Gravity** | 대용량 데이터는 한 곳에, 분석/AI는 여러 벤더에서 접근 | 데이터레이크(GCS) + ML(Vertex AI) + 서빙(AWS) |
+| **Data Gravity** | 대용량 데이터는 한 곳에, 분석/AI는 여러 벤더에서 접근 | 데이터레이크(GCS) + ML(Gemini platform, 구 Vertex AI) + 서빙(AWS) |
 | **Best-of-Breed** | 서비스 영역별 최적 벤더 선택 | AI(Google Cloud) + 엔터프라이즈 앱(Azure) + DB(OCI) |
 | **Cloud-bursting** | 평상시 온프레미스, 피크 시 퍼블릭 확장 | 온프레미스 K8s + EKS/AKS/GKE 버스트 |
 | **DR/Failover** | 주 벤더 장애 시 보조 벤더로 전환 | AWS(주) + Azure(DR) |
@@ -65,7 +65,7 @@ description: "하이브리드 클라우드, 엣지 컴퓨팅, 멀티클라우드
 
 ### Google Cloud
 
-- [Google Distributed Cloud 문서](https://cloud.google.com/distributed-cloud)
+- [Google Distributed Cloud 문서](https://docs.cloud.google.com/distributed-cloud/docs)
 
 ### OCI
 
@@ -74,4 +74,4 @@ description: "하이브리드 클라우드, 엣지 컴퓨팅, 멀티클라우드
 
 ### 표준 및 커뮤니티
 
-- [CNCF Multi-Cloud Patterns](https://www.cncf.io/reports/cncf-annual-survey-2023/)
+- [CNCF Annual Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/)

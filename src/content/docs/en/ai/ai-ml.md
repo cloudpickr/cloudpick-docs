@@ -141,13 +141,13 @@ Once you have chosen GPU instances, how to combine them into a cluster for train
 
 ## Key Differences
 
-**Amazon Bedrock** — Provides access to a wide range of provider models — including its own **Amazon Nova** models (1st-generation Premier/Pro/Lite/Micro/Sonic, etc., and **Nova 2** Lite/Pro, etc. — check the [official model list](https://aws.amazon.com/nova/models/) for generation and availability status), the open-weight model **Amazon Ergo-1.0** (GA December 2026), as well as Anthropic Claude, the OpenAI GPT series, and more — through a single API. It offers a broad model selection, and its strength lies in operational capabilities such as AgentCore for building AI agents.
+**Amazon Bedrock** — The Bedrock API provides access to Amazon Nova models such as Nova 2 Lite and Nova 2.5 Sonic, the open-weight Amazon Ergo-1.0 (GA in December 2026), Anthropic Claude, and the OpenAI GPT series. Check the [official model list](https://aws.amazon.com/nova/models/) for Nova generations and availability. AgentCore supports operating AI agents.
 
 **Microsoft Foundry** — Formerly Azure AI Foundry, now the unified upper-level platform that consolidated the brand. It is the primary channel for using OpenAI models (the GPT-6 family — GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, etc. — and the GPT-5.6 family) in enterprise environments, and it also offers a wide range of third-party models such as Anthropic and Meta. It has added its own **MAI model family** (MAI-Image-2.6 GA and 2.7 Preview, Voice, Transcribe — check the [Foundry model documentation](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image) for status) and **Foundry Local** (for local/air-gapped execution). Its greatest strength is deep integration with the existing Microsoft ecosystem, including Microsoft 365, GitHub, and Power Platform.
 
 **Gemini Enterprise Agent Platform** — A full agent-centric overhaul of the former Vertex AI. Its strengths are the native multimodal capabilities of Google's own **Gemini 4 family** (Carbon/Neon/Hydrogen/Argon), **Gemini Helium**, and Gemini 3.x Flash class (check the [official documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) for each variant's generation and Preview/GA status and limits) and its TPU infrastructure. Its differentiators are long context, reasoning mode, **Gemini Omni** (multimodal), low-code agent development through Agent Studio, and integration with Google Search/BigQuery. Gemini Helium (GA 2026-12-18), Neon, and Carbon are limited to verified enterprise customers in select regions, while Gemini 4 Argon was deprecated on the Gemini API (1P) on 2026-12-15 with existing project requests automatically routed to Carbon, though it remains GA on the Agent Platform.
 
-**OCI Enterprise AI** — An expanded platform that evolved from the former OCI Generative AI. It hosts models such as Cohere, Meta Llama, SpaceXAI Grok, and Google Gemini on OCI infrastructure, and supports high-performance workloads with Dedicated AI Clusters and RDMA-based Bare Metal GPUs. It has added **AI Guardrails** (content moderation, PII detection, prompt injection defense) and **Enterprise AI Agents** (GA). Through its partnership with OpenAI, OpenAI models (API) and Codex are available on the OCI Marketplace via Oracle Universal Credits, and its strength is native integration with Oracle Database and applications.
+**OCI Enterprise AI** — Offers models such as Cohere, Meta Llama, and Grok, along with Dedicated AI Clusters. OCI also offers bare metal GPU instances with RDMA networking. AI Guardrails supports content moderation, PII detection, and prompt injection detection. Enterprise AI Agents can run through the OCI Responses API or managed hosting. US customers can apply eligible Oracle Universal Credits when purchasing access to the OpenAI API and Codex through OCI Marketplace.
 
 :::tip[AI System Lifecycle & Enterprise Adoption Matrix]
 The 7-stage end-to-end AI System Life Cycle, 4-Tier adoption matrix with control boundaries, technical task selection guide, and MLOps vs LLMOps operational frameworks are detailed comprehensively in [AI System Lifecycle and Engineering](../../ai/lifecycle/).
@@ -159,10 +159,10 @@ The 7-stage end-to-end AI System Life Cycle, 4-Tier adoption matrix with control
 
 | Area | Vendor Services | Trend (2025–2026) |
 | --- | --- | --- |
-| Contact center | Amazon Connect, Azure Contact Center, Google CCAI | Copilot → autonomous agent transition |
-| Document processing | Textract, Document Intelligence, Document AI | Combined with LLM/multimodal reasoning |
-| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | Agentic analytics, dashboard agents |
-| Healthcare | Amazon Connect Health, Azure Health Bot | HIPAA-compliant agents |
+| Contact center | Amazon Connect Customer, Dynamics 365 Contact Center, Google Cloud CCAI Platform | Agent assistance and automated customer service |
+| Document processing | Amazon Textract, Azure Document Intelligence, Google Cloud Document AI | OCR and structured data extraction |
+| BI | AWS Quick, Copilot in Power BI, Gemini in Looker | Natural-language querying and data analysis |
+| Healthcare | Amazon Connect Health, Microsoft Healthcare agent service | Patient engagement and support for healthcare staff |
 
 ### Physical AI (Connecting to the Physical World)
 

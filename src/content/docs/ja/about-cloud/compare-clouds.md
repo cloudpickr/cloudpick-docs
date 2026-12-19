@@ -127,7 +127,7 @@ Azureは、AWSおよびGoogle Cloudユーザー向けの移行ガイドを提供
 
 ### Oracle Cloud
 
-- [OCI Migration Hub（オンプレミスおよび他クラウドからOCIへ）](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
+- [OracleオンプレミスアプリケーションをOCIへ移行](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
 - [OCI Cloud Adoption Framework](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/home.htm)
 
 ### AWS
@@ -148,7 +148,7 @@ AWSは他社と異なり直接的なサービス比較ページを提供して�
 
 ### ベンダー公式ネットワーク性能資料
 
-- [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
+- [AWS — Network Synthetic Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — ネットワーク往復遅延時間統計](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
 - [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
@@ -156,7 +156,6 @@ AWSは他社と異なり直接的なサービス比較ページを提供して�
 
 以下のツールは参考用であり、特定時点の測定結果がベンダーの全般的な性能を代表するものではありません。
 
-- [GCPing](https://gcping.com) — Google Cloudリージョン別レイテンシ測定
 - [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Azureリージョン別レイテンシ測定
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — マルチベンダーリージョン間レイテンシ
 - [Cloud Ping Test](https://cloudping.me) — マルチベンダー同時比較

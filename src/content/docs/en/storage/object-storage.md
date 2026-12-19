@@ -56,7 +56,11 @@ If you're unsure, start with the standard class, then set up automatic transitio
 
 ## Key Differences
 
-**AWS S3** — Launched in 2006 as one of the first object storage services in the public cloud, the S3 API has been widely adopted as an industry-compatible standard. Most third-party tools, other cloud vendors, and on-premises storage support an S3-compatible API. AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Tables support direct streaming ingestion via the PutRows API into Iceberg tables, and general purpose buckets can use GetPart to read individual parts of a multipart upload even before the upload completes. As of December 1, 2026, S3 Metadata live inventory tables no longer charge a monthly maintenance fee for buckets with more than 1 billion objects. S3 Annotations lets you attach up to 1GB of queryable context (metadata) directly to an object, allowing AI agents to discover, understand, and process data without a separate metadata system.
+**AWS S3** — Launched in 2006 as one of the first object storage services in the public cloud, the S3 API has been widely adopted as an industry-compatible standard. Most third-party tools, other cloud vendors, and on-premises storage support an S3-compatible API.
+
+AWS is evolving storage itself to embed analytics and AI capabilities, with services like S3 Tables, S3 Metadata, S3 Vectors, and **S3 Annotations**. S3 Tables support direct streaming ingestion via the PutRows API into Iceberg tables, and general purpose buckets can use GetPart to read individual parts of a multipart upload even before the upload completes.
+
+As of December 1, 2026, S3 Metadata live inventory tables no longer charge a monthly maintenance fee for buckets with more than 1 billion objects. S3 Annotations lets you attach up to 1GB of queryable context (metadata) directly to an object, allowing AI agents to discover, understand, and process data without a separate metadata system.
 
 **Azure Blob Storage** — Blob Storage and Data Lake Storage Gen2 are unified within the same storage account. Hierarchical namespace (folder structure) support makes file management convenient for big data workloads. Integration with Microsoft Fabric simplifies building analytics pipelines.
 

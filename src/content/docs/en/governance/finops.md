@@ -55,7 +55,7 @@ AI workloads (LLM API calls, GPU training/inference) have a **fundamentally diff
 **Practical responses:**
 
 - **Per-task token budgets** — set maximum token limits per agent/API call
-- **Model tiering** — use lightweight models (GPT-5.6 Luna, Haiku) for simple classification, high-performance models for complex reasoning
+- **Model tiering** — use lightweight models (GPT-6 Luna, Haiku) for simple classification, high-performance models for complex reasoning
 - **Prompt caching** — cache recurring system prompts to reduce input token cost
 - **Cost tags** — track AI workloads separately with dedicated tags (`ai:true`, `model:claude-fable-5`)
 - **Platform-native cost controls** — set spending or token budgets per project, model deployment, agent, or hosted agent session and alert or block requests at thresholds, such as [Microsoft Foundry cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls) (Public Preview; preview scope is limited to model tokens for GPT and OpenAI o-series models, excluding third-party models, PTU deployments, and tool/compute charges)

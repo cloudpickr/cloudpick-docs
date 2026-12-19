@@ -77,9 +77,13 @@ AIエージェントを企業に導入する際、「どのツールを使うか
 | ベンダー | エージェントガバナンスツール |
 | --- | --- |
 | **AWS** | Bedrock AgentCore (ポリシー/可観測性), IAM, CloudTrail, Quickアドミン |
-| **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (中央エージェント管理), Copilot Studio, Entra + Purview. Microsoftエージェントの基本的な利用・アクティビティのインサイトと、Microsoft 365 Copilot・Copilot Coworkのプラグイン・スキルのガバナンスはGAです。Azure AI Gateway・LiteLLM経由のMCPサーバーのガバナンスと、ローカル・シャドーエージェントのガバナンスはPreviewです。Action Centerは2026年12月にPreview予定です。 |
+| **Azure** | [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) (中央エージェント管理), Copilot Studio, Entra + Purview |
 | **Google Cloud** | Gemini Enterprise Agent Platform (Registry, Gateway, Security Dashboard) |
 | **OCI** | — (IAM, Logging, Cloud Guardの組み合わせで対応。専用のエージェントガバナンス製品は公式文書を確認) |
+
+- Azure: Microsoftエージェントの基本的な利用・アクティビティのインサイトと、Microsoft 365 Copilot・Copilot Coworkのプラグイン・スキルのガバナンスはGAです。
+- Azure: Azure AI Gateway・LiteLLM経由のMCPサーバーのガバナンスと、ローカル・シャドーエージェントのガバナンスはPreviewです。
+- Azure: Action Centerは2026年12月にPreview予定です。
 
 ---
 

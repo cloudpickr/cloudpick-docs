@@ -39,11 +39,12 @@ GPUインフラは構築後の運用段階でコストと安定性が分かれ�
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **容量予約** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html)、On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Compute 予約 / Future Reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview)、Calendar mode、Flex-start（DWS） | Capacity Reservations |
+| **容量予約** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html)、On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Compute 予約 / Future Reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview)、Calendar mode | Capacity Reservations |
 | **コミット割引** | Savings Plans、Reserved Instances | Reserved VM Instances、Azure Savings Plan for Compute | CUD (Committed Use Discount) | Universal Credits（消費コミット） |
 | **プリエンプティブル** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
 
 - **容量ブロック・予約キュー** — 特定期間のGPU容量を事前に予約します。大規模学習は開始前の容量確保が前提です。
+- **待機型プロビジョニング** — Google Cloud Flex-start（DWS）は容量を事前に保証しません。指定した待機時間内にリソースが確保されれば開始し、確保できなければリクエストは失敗します。実行は最大7日間です。開始時期を柔軟にできるワークロードに適しています。
 - **リージョンの希少性** — 最新のGPUは少数のリージョンにのみあり、数量が限られます。希望するリージョン・世代の実際の可用性を事前に確認する必要があります。
 - **マルチリージョン・マルチクラウドフォールバック** — 単一リージョンの容量不足に備え、代替リージョン・世代をフォールバックとして準備します。データの所在・イグレスコストを一緒に考慮します。
 

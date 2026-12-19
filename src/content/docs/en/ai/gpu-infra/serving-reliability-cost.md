@@ -39,11 +39,12 @@ As of 2026, the latest-generation GPUs often are **not immediately available on 
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Capacity reservation** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html), On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Compute reservations / Future Reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview), Calendar mode, Flex-start (DWS) | Capacity Reservations |
+| **Capacity reservation** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html), On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Compute reservations / Future Reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview), Calendar mode | Capacity Reservations |
 | **Committed discounts** | Savings Plans, Reserved Instances | Reserved VM Instances, Azure Savings Plan for Compute | CUD (Committed Use Discount) | Universal Credits (spend commitment) |
 | **Preemptible** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
 
 - **Capacity blocks/reservation queues** — Reserve GPU capacity for a specific period in advance. Large-scale training presupposes securing capacity before start.
+- **Queued provisioning** — Google Cloud Flex-start (DWS) does not guarantee capacity in advance. VMs start only if resources become available within the requested wait time; otherwise the request fails, and VMs run for up to seven days. It suits workloads that can start at any time.
 - **Regional scarcity** — The latest GPUs exist only in a few regions with limited quantities. Verify actual availability of the desired region/generation in advance.
 - **Multi-region/multicloud fallback** — Prepare alternative regions/generations as fallback against single-region capacity shortfalls. Consider data location and egress cost together.
 

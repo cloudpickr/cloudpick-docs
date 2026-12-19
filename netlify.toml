@@ -9,12 +9,13 @@
   # 로컬에서 다른 npm 메이저로 lock을 재생성해 `npm ci`가 깨지는 사고를 예방한다.
   NPM_VERSION = "10"
 
-# ─── 빌드 분 절약: Deploy Preview 빌드를 건너뛴다 ───
+# ─── 빌드 분 절약: Deploy Preview는 필요할 때만 빌드한다 ───
 # 무료 요금제는 월 300 빌드 분이며 한도를 넘으면 빌드가 차단된다.
-# PR 검증은 GitHub Actions(build, lint, link-check)가 전담하므로 Deploy Preview는 생략한다.
-# ignore 명령이 종료 코드 0이면 Netlify가 해당 빌드를 건너뛴다.
+# PR 검증은 GitHub Actions(build, lint, link-check)가 전담하므로 기본은 Deploy Preview를 건너뛴다.
+# PR의 마지막 커밋 메시지에 [preview]가 있으면 빌드한다(예: git commit --allow-empty -m "preview 요청 [preview]").
+# ignore 명령 종료 코드 0이면 빌드를 건너뛰고 1이면 빌드한다.
 [context.deploy-preview]
-  ignore = "exit 0"
+  ignore = "! git log -1 --pretty=%B | grep -qiF '[preview]'"
 
 # ─── Build Plugin: llms-full.txt를 Blob에 업로드하고 dist에서 삭제 ───
 [[plugins]]

@@ -101,25 +101,25 @@ Used when network transfer is impractical due to data size, or when the network 
 
 ### Offline Transfer Steps
 
-1. Order the device through the vendor's console/API
+1. Order the device through the shipping service portal
 2. The vendor ships the device
 3. Copy data onto the device on-premises
 4. Ship the device back to the vendor
 5. The vendor uploads the data from its data center to cloud storage
 6. After verification, the data on the device is securely erased
 
-The process typically takes 2–3 weeks and can significantly reduce network egress costs.
+For shipped devices, check device availability, shipping and return schedules, and ingestion time.
 
 ## Hybrid Cache/Gateway
 
-An approach that lets on-premises applications use cloud storage without any changes.
+These services give on-premises applications access to cloud storage. Check support for the file protocols and behavior your applications need.
 
 | Vendor | Product | Delivery form |
 | --- | --- | --- |
 | AWS | [Storage Gateway](https://aws.amazon.com/storagegateway/) | File/Volume/Tape Gateway |
 | Azure | [Azure File Sync](https://learn.microsoft.com/azure/storage/file-sync/) | File server extension |
 | Google Cloud | [Cloud Storage FUSE](https://cloud.google.com/storage/docs/cloud-storage-fuse/overview) | Mounted like a file system |
-| OCI | [Storage Gateway](https://docs.oracle.com/en-us/iaas/Content/StorageGateway/home.htm) | NFS v4 interface |
+| OCI | [Storage Gateway](https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm) | Existing customers only |
 
 ## Verification and Integrity
 
@@ -130,11 +130,11 @@ Integrity verification is essential after large-scale data transfer.
 - **Sampling test** — Download random files to confirm they can actually be opened
 - **Permission preservation check** — Verify owner, read/write permissions, and ACLs are preserved
 
-Vendor tools mostly perform automatic verification, but it's safer to also perform manual verification for critical data.
+Check what the transfer tool verifies automatically and validate critical data independently.
 
 ## Common Mistakes
 
-- **Underestimating network transfer time** — Calculating based on theoretical bandwidth, when actual transfers take 1.5–2x as long. Retries, verification, and network efficiency must be factored in
+- **Underestimating network transfer time** — Use measured throughput and account for retries and verification.
 - **Skipping integrity verification after transfer** — Confirming only file counts without checksum comparison, discovering corrupted files too late
 - **Not estimating egress cost in advance** — For tens of TB of online transfer, egress cost can exceed the rental fee for an offline device
 
@@ -168,6 +168,6 @@ Vendor tools mostly perform automatic verification, but it's safer to also perfo
 
 ### OCI
 
-- [OCI Data Transfer documentation](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm)
-- [OCI Storage Gateway documentation](https://docs.oracle.com/en-us/iaas/Content/StorageGateway/home.htm)
+- [OCI Data Transfer end-of-life notice](https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm)
+- [OCI Storage Gateway end-of-life notice](https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm)
 - [OCI Object Storage Replication](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingreplication.htm)

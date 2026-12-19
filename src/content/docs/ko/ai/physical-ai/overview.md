@@ -63,6 +63,9 @@ Physical AI는 활발한 연구 단계이고, 도입 판단에는 "지금 무엇
 
 ### 크로스벤더
 
-- [NVIDIA Isaac GR00T (개발자 페이지)](https://developer.nvidia.com/isaac/gr00t)
+- [NVIDIA Isaac GR00T](https://www.nvidia.com/en-us/industries/robotics/isaac-groot/)
 - [NVIDIA Omniverse](https://www.nvidia.com/en-us/omniverse/)
 - [NVIDIA Jetson 모듈 라인업](https://developer.nvidia.com/embedded/jetson-modules)
+- [AWS — Guidance for Physical AI for Robotics on AWS](https://aws.amazon.com/solutions/physical-ai-for-robotics-on-aws/)
+- [Azure Local 소형 폼팩터 배포(프리뷰, 검증된 디바이스만)](https://learn.microsoft.com/azure/azure-local/small-form-factor/small-form-factor-overview)
+- [Gemini Robotics ER 2(프리뷰, Gemini Developer API)](https://aistudio.google.com/docs/robotics-overview)

@@ -54,9 +54,9 @@ RFC 1918のプライベートアドレス帯（`10.0.0.0/8`、`172.16.0.0/12`、
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **サービス名** | Site-to-Site VPN | VPN Gateway | Cloud VPN | Site-to-Site VPN |
-| **最大帯域幅** | 1.25 Gbps（トンネルあたり） | 10 Gbps（VpnGw5） | 3 Gbps（HA VPN） | 250 Mbps（トンネルあたり） |
+| **最大帯域幅** | 5 Gbps（大容量トンネル、標準1.25 Gbps） | 10 Gbps（VpnGw5AZ） | 3 Gbps（HA VPN） | インターネット回線依存（複数トンネルECMP拡張） |
 | **HA構成** | 2トンネルを標準提供 | Active-Activeモード | HA VPN（99.99% SLA） | 冗長トンネルを推奨 |
-| **コスト（例）** | ~$0.05/h + Egress | ~$0.19/h（VpnGw1） | ~$0.075/h + Egress | 時間課金 + Egress。リージョンごとに異なる |
+| **コスト（例）** | $0.05/h（標準、US基準） + Egress | 時間課金 + Egress（SKU・リージョンごとに異なる） | $0.05～$0.075/h（トンネルあたり） + Egress | VPN接続無料 + Egress（月10TB無料） |
 
 > 上記の数値は文書作成時点のものであり、変更される可能性があります。最新の価格は各ベンダーの公式価格表をご確認ください。
 

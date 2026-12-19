@@ -73,7 +73,7 @@ For DNS integration in a multicloud environment (conditional forwarding, cross-v
 | --- | --- | --- |
 | AWS | Route 53 | All-in-one: domain registration + DNS + health checks + routing policies. 100% SLA |
 | Azure | Azure DNS + Traffic Manager | DNS hosting and traffic routing are separate services. **100% SLA** |
-| Google Cloud | Cloud DNS | 100% SLA. Native DNSSEC support. No built-in health checks |
+| Google Cloud | Cloud DNS | 100% SLA. Supports routing policies, health checks, and DNSSEC |
 | OCI | OCI DNS | Global Anycast. Provides routing policy via Traffic Management |
 
 ### Routing Policies
@@ -84,9 +84,9 @@ Routing policies for controlling traffic at the DNS level.
 | --- | --- | --- | --- | --- | --- |
 | **Geographic** | Route based on user location | Geolocation / Geoproximity | Geographic | Geolocation | Geolocation Steering |
 | **Weighted** | Ratio-based distribution (A/B testing, gradual rollout) | Weighted | Weighted | Weighted Round Robin | Load Balancer |
-| **Failover** | Switch to a backup endpoint on health-check failure | Failover | Priority | — (separate health checks) | Failover |
+| **Failover** | Switch to a backup endpoint on health-check failure | Failover | Priority | Failover | Failover |
 | **Latency-based** | Route to the fastest region | Latency | Performance | — | — |
-| **Multivalue** | Return multiple IPs + health checks | Multivalue Answer | — | — | — |
+| **Multivalue** | Return multiple IPs + health checks | Multivalue Answer | MultiValue | — | — |
 
 ### Health Checks
 
@@ -94,14 +94,14 @@ Routing policies for controlling traffic at the DNS level.
 | --- | --- | --- |
 | AWS | Route 53 Health Checks | HTTP/HTTPS/TCP. Integrated with CloudWatch alarms. Automatic DNS failover on failure |
 | Azure | Traffic Manager Probes | HTTP/HTTPS/TCP. Endpoint monitoring |
-| Google Cloud | — | Cloud DNS has no built-in health checks. Combine with Cloud Load Balancing health checks |
+| Google Cloud | Cloud DNS Health Checks | HTTP/HTTPS/TCP. Health checks and automatic failover for internal LBs and external endpoints |
 | OCI | Health Checks | HTTP/HTTPS/TCP. Integrated with DNS Traffic Management |
 
 ## Key Differences
 
 - **AWS Route 53** — All-in-one, from domain registration to routing. Offers the widest variety of routing policies (Geoproximity, Multivalue, etc.).
 - **Azure** — DNS hosting (Azure DNS) and global traffic routing (Traffic Manager) are separate services. Traffic Manager acts as a DNS-based global load balancer.
-- **Google Cloud Cloud DNS** — Its strengths are native DNSSEC support and native split-horizon support. It has no built-in health checks, so failover needs to be combined with Cloud Load Balancing.
+- **Google Cloud Cloud DNS** — Supports a 100% SLA, DNSSEC with automatic key management, and split-horizon by combining Public and Private Zones. Routing policies include health checks for automatic failover across internal LBs and external endpoints.
 - **OCI DNS** — Traffic Management provides geographic routing, failover, and other policies, and integrates with Health Checks for automatic DNS failover.
 
 ## DNSSEC
@@ -112,7 +112,7 @@ Routing policies for controlling traffic at the DNS level.
 | --- | --- |
 | AWS Route 53 | Supports DNSSEC signing and registration |
 | Azure DNS | Supports DNSSEC signing |
-| Google Cloud Cloud DNS | Supports DNSSEC signing (default-enable option) |
+| Google Cloud Cloud DNS | Supports DNSSEC signing (per-zone activation, automatic key management) |
 | OCI DNS | Supports DNSSEC signing |
 
 ## Common Mistakes

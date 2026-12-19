@@ -73,7 +73,7 @@ DNS 호스팅존은 도메인의 레코드를 관리하는 컨테이너입니다
 | --- | --- | --- |
 | AWS | Route 53 | 도메인 등록 + DNS + 헬스 체크 + 라우팅 정책 올인원. 100% SLA |
 | Azure | Azure DNS + Traffic Manager | DNS 호스팅과 트래픽 라우팅이 별도 서비스로 분리. **100% SLA** |
-| Google Cloud | Cloud DNS | 100% SLA. DNSSEC 기본 지원. 자체 헬스 체크 없음 |
+| Google Cloud | Cloud DNS | 100% SLA. 라우팅 정책·헬스 체크 및 DNSSEC 지원 |
 | OCI | OCI DNS | 글로벌 Anycast. Traffic Management로 라우팅 정책 제공 |
 
 ### 라우팅 정책
@@ -84,9 +84,9 @@ DNS 수준에서 트래픽을 제어할 수 있는 라우팅 정책입니다.
 | --- | --- | --- | --- | --- | --- |
 | **지리적** | 사용자 위치 기반 라우팅 | Geolocation / Geoproximity | Geographic | Geolocation | Geolocation Steering |
 | **가중치** | 비율 기반 분배 (A/B 테스트, 점진적 배포) | Weighted | Weighted | Weighted Round Robin | Load Balancer |
-| **장애 조치** | 헬스 체크 실패 시 대체 엔드포인트로 전환 | Failover | Priority | — (별도 헬스 체크) | Failover |
+| **장애 조치** | 헬스 체크 실패 시 대체 엔드포인트로 전환 | Failover | Priority | Failover | Failover |
 | **지연 시간** | 가장 빠른 리전으로 라우팅 | Latency | Performance | — | — |
-| **멀티밸류** | 여러 IP 반환 + 헬스 체크 | Multivalue Answer | — | — | — |
+| **멀티밸류** | 여러 IP 반환 + 헬스 체크 | Multivalue Answer | MultiValue | — | — |
 
 ### 헬스 체크
 
@@ -94,14 +94,14 @@ DNS 수준에서 트래픽을 제어할 수 있는 라우팅 정책입니다.
 | --- | --- | --- |
 | AWS | Route 53 Health Checks | HTTP/HTTPS/TCP. CloudWatch 알람 연동. 장애 시 자동 DNS 전환 |
 | Azure | Traffic Manager Probes | HTTP/HTTPS/TCP. 엔드포인트 모니터링 |
-| Google Cloud | — | Cloud DNS 자체 헬스 체크 없음. Cloud Load Balancing 헬스 체크와 조합 |
+| Google Cloud | Cloud DNS Health Checks | HTTP/HTTPS/TCP. 내부 LB·외부 엔드포인트 헬스 체크 및 자동 장애 조치 |
 | OCI | Health Checks | HTTP/HTTPS/TCP. DNS Traffic Management와 연동 |
 
 ## 핵심 차이점
 
 - **AWS Route 53** — 도메인 등록부터 라우팅까지 올인원. 라우팅 정책이 가장 다양합니다(Geoproximity, Multivalue 등).
 - **Azure** — DNS 호스팅(Azure DNS)과 글로벌 트래픽 라우팅(Traffic Manager)이 별도 서비스입니다. Traffic Manager는 DNS 기반 글로벌 로드밸런서 역할을 합니다.
-- **Google Cloud Cloud DNS** — DNSSEC 기본 지원, Split-horizon 네이티브 지원이 강점입니다. 자체 헬스 체크가 없어 장애 조치는 Cloud Load Balancing과 조합해야 합니다.
+- **Google Cloud Cloud DNS** — 100% SLA, 자동 키 관리를 포함한 DNSSEC, Public/Private Zone 조합의 Split-horizon을 지원합니다. 라우팅 정책 내 헬스 체크로 내부 LB와 외부 엔드포인트의 자동 장애 조치를 구성할 수 있습니다.
 - **OCI DNS** — Traffic Management로 지리적 라우팅, 장애 조치 등의 정책을 제공하며, Health Checks와 연동하여 자동 DNS 전환이 가능합니다.
 
 ## DNSSEC
@@ -112,7 +112,7 @@ DNS 수준에서 트래픽을 제어할 수 있는 라우팅 정책입니다.
 | --- | --- |
 | AWS Route 53 | DNSSEC 서명 및 등록 지원 |
 | Azure DNS | DNSSEC 서명 지원 |
-| Google Cloud Cloud DNS | DNSSEC 서명 지원 (기본 활성화 옵션) |
+| Google Cloud Cloud DNS | DNSSEC 서명 지원 (존별 활성화, 키 자동 관리) |
 | OCI DNS | DNSSEC 서명 지원 |
 
 ## 자주 하는 실수

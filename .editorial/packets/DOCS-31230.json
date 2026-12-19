@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31230",
+  "policy_action": "update",
+  "tier_hint": "B",
+  "tier_reasons": [
+    "eu/sovereign-ai.md(461자 문단·장문 3개)와 eu/index.md(413자 문단)의 ko/en/ja 문단·문장 분할(표현·배치 정리, 사실 변경 없음, 표 셀 미변경) 및 en/ja eu/index.md 누락 '참고하기' 절의 ko 기준 번역 복구(링크 URL ../governance/compliance/ 동일).",
+    "문서 기준 마커(eu/sovereign-ai.md: 2026년 10월 / October 2026 / 2026年10月, eu/index.md: 2026년 9월 / September 2026 / 2026年9月)는 유지한다.",
+    "보류 없음. 요청 범위 밖 파일(singapore/korea 인덱스 등)과 표 셀은 건드리지 않았다."
+  ],
+  "target_path": "src/content/docs/ko/eu/sovereign-ai.md",
+  "changed_paths": [
+    "src/content/docs/ko/eu/sovereign-ai.md",
+    "src/content/docs/en/eu/sovereign-ai.md",
+    "src/content/docs/ja/eu/sovereign-ai.md",
+    "src/content/docs/ko/eu/index.md",
+    "src/content/docs/en/eu/index.md",
+    "src/content/docs/ja/eu/index.md"
+  ],
+  "generated_by_llm": true,
+  "writer": {
+    "model": "gemini-4-neon",
+    "provider": "google"
+  },
+  "claim_ledger": []
+}

@@ -10,7 +10,7 @@ description: "レガシーアプリケーションをクラウドネイティブ
 **モダナイゼーション** (Modernization)は、既存アプリケーションをクラウド環境に合わせて再構成し、拡張性、デプロイ速度、運用効率を改善する作業です。新しい機能を追加することではなく、既存ワークロードをクラウドのベストプラクティスに合わせて整えることが核心です。
 
 :::note
-各ベンダーはモダナイゼーションフレームワークを提供しています: [AWS Migration Hub](https://docs.aws.amazon.com/migrationhub/)、[Azure CAF Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/)、[Google Cloud Application Modernization](https://cloud.google.com/solutions/application-modernization)。
+各ベンダーはモダナイゼーションフレームワークおよびツールを提供しています: [AWS Transform](https://aws.amazon.com/transform/)、[Azure CAF Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/)、[Google Cloud Application Modernization](https://cloud.google.com/solutions/application-modernization)。
 :::
 
 ### マイグレーションとの違い
@@ -35,9 +35,7 @@ description: "レガシーアプリケーションをクラウドネイティブ
 - **運用負担** — OSパッチ、セキュリティ、モニタリングを自ら管理する必要があります。
 - **コスト** — マネージド/サーバーレスに比べて非効率です。
 
-Google Cloudの公式ガイドはモダナイゼーションを次のように説明しています。
-
-*「レガシーアプリケーションの限界を脱し、拡張可能で、復元力があり、柔軟なシステムへ転換する段階的な旅」* — [Google Cloud Architecture](https://cloud.google.com/architecture/modernization-path-dotnet-applications-google-cloud)
+Google Cloudの公式ガイドは、レガシーモノリスの限界を脱し、段階的かつ構造化されたプロセスを通じてコスト効率、復元力、デプロイの柔軟性を確保する旅としてモダナイゼーションを説明しています([Google Cloud .NET Modernization Path](https://docs.cloud.google.com/dotnet/docs/modernization-path-dotnet-applications-google-cloud))。
 
 ## よくある失敗事例
 
@@ -59,7 +57,7 @@ Microsoft Cloud Adoption Frameworkが提示する3つの主要戦略:
 | **Refactor** (リファクタ) | アプリケーション構造を一部書き換え。サービス分解の開始 | 中～高 | モノリシックから特定機能を分離 |
 | **Rearchitect** (リアーキテクト) | アーキテクチャをゼロから再設計。マイクロサービス、サーバーレス | 高 | 拡張性/復元力の根本的な改善が必要 |
 
-出典: [Azure CAF Modernization Strategies](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect)
+出典: [Azure CAF Modernization Strategies](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization)
 
 ### 段階的な移行経路
 
@@ -118,7 +116,7 @@ graph LR
 
 マイクロサービス環境で複数サービスにまたがるトランザクションを処理するパターンです。既存DBの分散トランザクションの代わりに**補償トランザクション(Compensating Transaction)** で一貫性を維持します。
 
-出典: [AWS Prescriptive Guidance — Saga Pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html)
+出典: [AWS Prescriptive Guidance — Saga Orchestration Pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 
 ### Event-Driven Architecture
 
@@ -204,22 +202,22 @@ graph LR
 
 ### AWS
 
-- [AWS Prescriptive Guidance — Cloud Design Patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/welcome.html)
-- [AWS Prescriptive Guidance — Modernization strategy](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
-- [AWS — Decomposing monoliths into microservices](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
-- [AWS App2Container](https://aws.amazon.com/app2container/)
+- [AWS Prescriptive Guidance — Cloud Design Patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/)
+- [AWS — Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
+- [AWS Prescriptive Guidance — Decomposing monoliths into microservices](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/introduction.html)
+- [AWS Transform](https://aws.amazon.com/transform/)
 
 ### Azure
 
-- [Cloud Adoption Framework: Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/)
-- [Modernization guidance: Replatform, Refactor, Rearchitect](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect)
+- [Cloud Adoption Framework: Modernize](https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization)
+- [Azure Catalyst 概要](https://learn.microsoft.com/azure/migrate/migrate-services-overview?view=migrate)
 - [Azure Architecture Center — Application Modernization](https://learn.microsoft.com/azure/architecture/guide/)
 
 ### Google Cloud
 
 - [Cloud Application Modernization Program (CAMP)](https://cloud.google.com/solutions/camp)
-- [Application Modernization Solutions](https://cloud.google.com/solutions/application-modernization/)
-- [Modernization path for .NET applications](https://cloud.google.com/architecture/modernization-path-dotnet-applications-google-cloud)
+- [Application Modernization Solutions](https://cloud.google.com/solutions/application-modernization)
+- [Modernization path for .NET applications](https://docs.cloud.google.com/dotnet/docs/modernization-path-dotnet-applications-google-cloud)
 
 ### OCI
 

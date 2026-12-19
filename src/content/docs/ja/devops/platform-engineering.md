@@ -48,16 +48,16 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 | **環境管理** | 一時環境(プレビュー環境)の作成/削除 | Argo CD ApplicationSet, vCluster |
 | **内部モジュールレジストリ** | 検証済みのTerraformモジュールとHelmチャート | HCP Terraform private registry(モジュール)、Harbor(OCI Helmチャート) |
 
-### オープンソースエコシステムマップ
+### ツールエコシステムマップ
 
 **ポータル&カタログ:**
-- Backstage (Spotify、CNCF Incubating) — 最も広いエコシステム、豊富なプラグイン
-- Port — SaaS、コード不要
-- Cortex — SaaS、スコアカードに強み
+- Backstage (CNCF Incubating) — プラグインベースの開発者ポータル
+- Port — SaaS開発者ポータル
+- Cortex — スコアカードを備えたSaaS開発者ポータル
 
 **GitOps&デプロイ:**
-- Argo CD — K8sデプロイの標準、マルチクラスター
-- Flux — 軽量、CNCF Graduated
+- Argo CD — Kubernetes向けGitOpsデプロイ、マルチクラスター対応
+- Flux — Kubernetes向けGitOps (CNCF Graduated)
 - Tekton — K8sネイティブCI/CDパイプライン
 
 **インフラ抽象化:**
@@ -66,14 +66,14 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 
 **ポリシー&ガバナンス:**
 - OPA/Gatekeeper — K8s Admission Control
-- Kyverno — YAMLベースのポリシー(OPAより導入障壁が低い)
+- Kyverno — YAMLで宣言するポリシーリソース
 
 **可観測性:**
 - OpenTelemetry — ベンダー中立の計測標準(CNCF Graduated)
-- Prometheus + Grafana — メトリクス収集/可視化の事実上の標準
+- Prometheus + Grafana — メトリクスの収集と可視化
 
 **シークレット:**
-- HashiCorp Vault — 最も成熟、マルチクラウド
+- HashiCorp Vault — マルチクラウドのシークレット管理
 - External Secrets Operator — K8sでベンダーシークレットマネージャーと連携
 
 ## マルチクラウド標準化
@@ -82,7 +82,7 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 
 | 抽象化レイヤー | 方法 | ツール |
 | --- | --- | --- |
-| **インフラプロビジョニング** | ベンダー中立IaC | [Crossplane](https://www.crossplane.io/) (K8sネイティブ), Terraformモジュール |
+| **インフラプロビジョニング** | 共通インターフェースでクラウドごとの実装を隠蔽 | [Crossplane](https://www.crossplane.io/) (Kubernetesネイティブ)、Terraformモジュール |
 | **デプロイ** | 統合GitOps | Argo CD (マルチクラスター) |
 | **シークレット** | 統合シークレット管理 | External Secrets Operator |
 | **可観測性** | 統合メトリクス/ログ | OpenTelemetry + Grafana |
@@ -113,7 +113,7 @@ description: "プラットフォームエンジニアリングとIDP(Internal De
 ### 標準とコミュニティ
 
 - [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
-- [Backstageドキュメント](https://backstage.io/docs/)
-- [Crossplaneドキュメント](https://docs.crossplane.io/)
+- [Backstageドキュメント](https://backstage.io/docs/landing-page/doc-landing-page/)
+- [Crossplaneドキュメント](https://docs.crossplane.io/latest/)
 - [Humanitec Platform Orchestrator](https://humanitec.com/)
 - [Team Topologies — Platform Teams](https://teamtopologies.com/)

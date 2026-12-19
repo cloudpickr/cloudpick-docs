@@ -15,10 +15,10 @@ All vendors offer paid plans in addition to free basic support, and response tim
 
 | Vendor | Plan tiers | Notes |
 | --- | --- | --- |
-| AWS | Basic → Business Support+ → Enterprise → Unified Operations | [New tier structure effective January 2027](https://aws.amazon.com/premiumsupport/plans/) |
-| Azure | Basic → Developer → Standard → Professional Direct → Unified | |
+| AWS | Basic → Business Support+ → Enterprise Support → Unified Operations | [Legacy Developer, Business, and Enterprise On-Ramp discontinued January 1, 2027](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html) |
+| Azure | Basic → Developer → Standard → Professional Direct → Unified Enterprise | Unified Enterprise covers Microsoft 365 and Dynamics 365 |
 | Google Cloud | Basic → Standard → Enhanced → Premium | |
-| OCI | Basic → Paid (Premier) | Premier includes a dedicated CSM |
+| OCI | Free Tier (community) → Paid account (Oracle Cloud Support included) | Dedicated support via separate Customer Success Services contract |
 
 If you run production workloads, a paid plan is recommended. Response times during incidents differ significantly, and you also gain access to architecture reviews and cost optimization advice.
 
@@ -36,10 +36,10 @@ Higher-tier plans assign a dedicated Technical Account Manager (TAM). A TAM's ro
 
 | Vendor | Plan with TAM | Title |
 | --- | --- | --- |
-| AWS | Enterprise / Unified Operations | Technical Account Manager |
-| Azure | Unified (formerly Premier) | Designated Support Engineer |
+| AWS | Enterprise Support / Unified Operations | Technical Account Manager |
+| Azure | Unified Enterprise | Customer Success Account Manager (CSAM) |
 | Google Cloud | Premium | Technical Account Manager |
-| OCI | Premier | Customer Success Manager (CSM) |
+| OCI | Customer Success Services (separate contract) | Technical Account Manager (TAM) |
 
 :::note
 A TAM serves as a channel into the vendor's internal organization. For large-scale adoption or entry into regulated markets, having a TAM enables faster access to the vendor's internal resources (security team, compliance team, service team).
@@ -49,15 +49,15 @@ A TAM serves as a channel into the vendor's internal organization. For large-sca
 
 The biggest difference between paid plans is the response time during incidents.
 
-| Severity | Description | AWS Enterprise | Azure Professional Direct | Google Cloud Enhanced | OCI Premier |
+| Severity | Description | AWS Enterprise Support | Azure Professional Direct | Google Cloud Enhanced | OCI Cloud Support (paid accounts) |
 | --- | --- | --- | --- | --- | --- |
-| **Critical** | Production down | < 15 min | < 1 hour | < 1 hour | < 1 hour |
-| **Urgent** | Partial production impact | < 4 hours | < 4 hours | < 4 hours | < 2 hours |
-| **Normal** | Non-production impact | < 12 hours | < 8 hours | < 8 hours | < 6 hours |
-| **Low** | General questions | < 24 hours | < 24 hours | < 24 hours | < 24 hours |
+| **Critical** | Production down | < 15 min (business-critical) / < 1 hour (production) | < 1 hour (Sev A) | Within 1 hour (P1) | Within 15 min (Sev 1, 24x7) |
+| **Urgent** | Partial production impact | < 4 hours | < 2 hours (Sev B) | Within 4 hours (P2) | Within 2 hours (Sev 2, business hours) |
+| **Normal** | Non-production impact | < 12 hours | < 4 business hours (Sev C) | Within 8 hours (P3) | Within 3 hours (Sev 3, business hours) |
+| **Low** | General questions | < 24 hours | — (3-tier scale) | Within 8 hours (P4) | Within 8 hours (Sev 4, business hours) |
 
 :::note
-Table values are based on the vendors' official SLAs and may vary by plan or contract. Check each vendor's official support page for the latest figures.
+Table values are official vendor initial response targets (including reasonable-effort targets) and may vary by plan or contract. Top-tier plans provide faster responses (e.g., AWS Unified Operations < 5 min, Azure Unified Enterprise Sev 1 < 15 min, Google Cloud Premium P1 15 min).
 :::
 
 ## Advisor / recommendation services

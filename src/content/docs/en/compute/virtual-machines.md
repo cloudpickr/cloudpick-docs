@@ -76,7 +76,7 @@ VMs are the **compute service with the greatest management burden**. You have to
 | Your goal is Arm-based cost savings | AWS EC2 Graviton |
 | You want to use an Arm VM on the free tier | OCI Ampere A1 |
 | You need GPU/AI accelerators + in-house chips (Inferentia, Trainium) | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
-| You need a bare metal server | OCI Bare Metal, AWS Bare Metal, or Google Cloud C4D bare metal (GA). Local SSD `*-lssd-metal` machine types and support for up to 10 NICs per instance are in preview. |
+| You need a bare metal server | OCI Bare Metal, AWS Bare Metal, or Google Cloud C4D bare metal (GA). Local SSD `*-lssd-metal` machine types and support for up to 10 NICs per instance are GA as of 2026-12-15. A bare metal instance requires a dedicated host server. |
 
 ## Purchasing options (pricing models)
 

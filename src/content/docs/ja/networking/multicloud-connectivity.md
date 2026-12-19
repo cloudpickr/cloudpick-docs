@@ -36,7 +36,7 @@ flowchart TD
 | ベンダー | 内部トランジット | クラウド間直接接続 |
 | --- | --- | --- |
 | AWS | Transit Gateway | AWS Interconnect – multicloud |
-| Azure | Virtual WAN / VNet Peering | （パートナー連携: Google Cross-Cloud、Oracle Interconnect） |
+| Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect（AWS GA、Google Cloudプレビュー）、Oracle Interconnect |
 | Google Cloud | Cloud Router / NCC | Google Cross-Cloud Interconnect |
 | OCI | DRG（Dynamic Routing Gateway） | Oracle Interconnect（Azure、Google Cloud、AWS） |
 
@@ -46,10 +46,10 @@ flowchart TD
 
 2025年12月のAWS re:Inventで、AWSとGoogle Cloudが**オープン相互運用仕様**に基づく共同マルチクラウドインターコネクトを発表しました。Microsoft Azureもこの仕様への参加を確認しており、Oracleも連携を発表しました（2026年4月）。この流れは単一ベンダーのイニシアチブではなく、業界全体でのマルチクラウド相互運用標準化の動きです。
 
-| サービス | 接続区間 | ステータス（2026年9月時点） |
+| サービス | 接続区間 | ステータス |
 | --- | --- | --- |
-| [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA。Google Cloud（2026年4月）、OCI（2026年7月、us-east-1）。Azureはプレビュー（2026年8月） |
-| [**Google Cross-Cloud Interconnect**](https://cloud.google.com/network-connectivity/docs/interconnect/concepts/cross-cloud-overview) | Google Cloud ↔ AWS/Azure/OCI | GA。オープン相互運用仕様ベース |
+| [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA。Google Cloud（2026年4月）、OCI（2026年7月、us-east-1）。Azure GA（2026年11月、AWS us-east-1・ap-southeast-2・eu-central-1） |
+| [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 専用接続はGA。Partner接続はAWSがGA、Azureがプレビュー（1 Gbps） |
 | [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA。クロスクラウドデータ転送は無料 |
 | [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA（2026年7月）。us-east-1対応。クロスクラウドデータ転送は無料 |
 | [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/Network/Concepts/access-to-google-cloud-platform.htm) | OCI ↔ Google Cloud | GA。クロスクラウドデータ転送は無料 |
@@ -60,9 +60,9 @@ flowchart TD
 
 | | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **AWS** | — | 🔶 プレビュー（2026年8月） | ✅ GA | ✅ GA |
-| **Azure** | 🔶 プレビュー（2026年8月） | — | ✅ GA | ✅ GA |
-| **Google Cloud** | ✅ GA | ✅ GA | — | ✅ GA |
+| **AWS** | — | ✅ GA | ✅ GA | ✅ GA |
+| **Azure** | ✅ GA | — | ✅ 専用接続GA / 🔶 Partnerプレビュー | ✅ GA |
+| **Google Cloud** | ✅ GA | ✅ 専用接続GA / 🔶 Partnerプレビュー | — | ✅ GA |
 | **OCI** | ✅ GA | ✅ GA | ✅ GA | — |
 
 ### Cross-Cloud Interconnect vs 専用接続 + IX
@@ -78,7 +78,7 @@ flowchart TD
 **選定基準:**
 
 - ベンダー間直接接続がサポートされる区間であれば、Cross-Cloud Interconnectはシンプルでレイテンシも低い
-- まだサポートされていない区間（例: AWS ↔ Azure）や、オンプレミスも併せて接続する必要がある場合はIX経由方式を使用
+- まだサポートされていない区間や、オンプレミスも併せて接続する必要がある場合はIX経由方式を使用
 
 ## Egressコスト比較
 

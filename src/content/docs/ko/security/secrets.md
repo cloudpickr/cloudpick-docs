@@ -82,7 +82,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 | AWS Secrets Manager | RDS, DocumentDB, Redshift 네이티브 교체. Lambda로 커스텀 교체 함수 작성 가능. Managed External Secrets로 서드파티(Salesforce, MongoDB Atlas, Confluent Cloud, Jenkins 등) 자격 증명도 자동 교체 |
 | Azure Key Vault | 인증서 자동 갱신. 시크릿은 Event Grid + Function App으로 교체 구현 |
 | Google Cloud Secret Manager | 교체 스케줄(Rotation Schedule) 네이티브 지원 — 교체 주기와 시간을 설정하면 Pub/Sub 토픽으로 알림 발송. Cloud Function이 구독하여 실제 교체 로직을 실행하는 패턴 |
-| OCI Vault | Secret Rotation 지원 (Autonomous DB, MySQL 네이티브). Function으로 커스텀 교체 |
+| OCI Secret Management | Secret Rotation 지원 (Autonomous AI Database 네이티브). OCI Functions로 커스텀 교체 |
 
 ### 외부 시크릿 저장소 연동
 
@@ -90,9 +90,9 @@ HashiCorp Vault, CyberArk 등 외부 시크릿 관리 솔루션을 사용하는 
 
 | 통합 방식 | 설명 |
 | --- | --- |
-| **External Secrets Operator** | 클라우드 벤더 시크릿 저장소(AWS Secrets Manager, Azure Key Vault 등)의 시크릿을 Kubernetes Secret으로 자동 동기화. v1.x GA 달성으로 프로덕션 안정성 확보 |
+| **External Secrets Operator** | 클라우드 벤더 시크릿 저장소(AWS Secrets Manager, Azure Key Vault 등)의 시크릿을 Kubernetes Secret으로 자동 동기화. 안정 v1 API 및 GA 달성으로 프로덕션 안정성 확보 |
 | **HashiCorp Vault Dynamic Secrets** | Vault가 AWS IAM, DB 자격 증명을 동적으로 생성 |
-| **CSI Secret Store Driver** | Kubernetes Pod에 시크릿을 파일로 마운트 |
+| **Secrets Store CSI Driver** | Kubernetes Pod에 시크릿을 파일로 마운트 |
 
 ## 구성/프로퍼티 관리 (Configuration Management)
 
@@ -115,7 +115,7 @@ HashiCorp Vault, CyberArk 등 외부 시크릿 관리 솔루션을 사용하는 
 | AWS | [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) | 계층형 키-값 저장. String/StringList/SecureString 타입. 무료 표준 티어 (10,000개). 고급 티어는 정책 기반 만료/알림 |
 | AWS | [AWS AppConfig](https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html) | Feature flag + 구성 배포. 점진적 롤아웃, 검증 후 배포, 자동 롤백 |
 | Azure | [Azure App Configuration](https://learn.microsoft.com/azure/azure-app-configuration/overview) | 중앙 구성 저장소. Feature flag 내장. Key Vault 참조로 시크릿 연동. 라벨로 환경별 분리 |
-| Google Cloud | [Runtime Configurator](https://cloud.google.com/deployment-manager/runtime-configurator) (레거시) / [Firebase Remote Config](https://firebase.google.com/docs/remote-config) | Runtime Configurator는 제한적. 서버 앱은 Secret Manager에 비밀이 아닌 값도 저장하는 패턴이 일반적 |
+| Google Cloud | [Runtime Configurator](https://cloud.google.com/deployment-manager/runtime-configurator) (Deployment Manager 2026-03-31 지원 종료, 2027-06-30 종료 예정) / [Firebase Remote Config](https://firebase.google.com/docs/remote-config) | Runtime Configurator는 제한적. 서버 앱은 Secret Manager에 비밀이 아닌 값도 저장하는 패턴이 일반적 |
 | OCI | [OCI Resource Manager Variables](https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Concepts/resourcemanager.htm) / Vault | 전용 구성 서비스 없음. Vault에 비밀이 아닌 값도 저장하거나, Object Storage + 앱 로직으로 구현 |
 
 ### 실무 패턴
@@ -146,16 +146,16 @@ HashiCorp Vault, CyberArk 등 외부 시크릿 관리 솔루션을 사용하는 
 
 ### AWS
 
-- [AWS Secrets Manager 문서](https://docs.aws.amazon.com/ko_kr/secretsmanager/)
-- [AWS KMS 문서](https://docs.aws.amazon.com/ko_kr/kms/)
-- [AWS Certificate Manager 문서](https://docs.aws.amazon.com/ko_kr/acm/)
-- [SSM Parameter Store](https://docs.aws.amazon.com/ko_kr/systems-manager/latest/userguide/systems-manager-parameter-store.html)
+- [AWS Secrets Manager 문서](https://docs.aws.amazon.com/secretsmanager/)
+- [AWS KMS 문서](https://docs.aws.amazon.com/kms/)
+- [AWS Certificate Manager 문서](https://docs.aws.amazon.com/acm/)
+- [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html)
 
 ### Azure
 
-- [Azure Key Vault 문서](https://learn.microsoft.com/ko-kr/azure/key-vault/)
-- [Key Vault 시크릿](https://learn.microsoft.com/ko-kr/azure/key-vault/secrets/)
-- [Key Vault 인증서](https://learn.microsoft.com/ko-kr/azure/key-vault/certificates/)
+- [Azure Key Vault 문서](https://learn.microsoft.com/azure/key-vault/)
+- [Key Vault 시크릿](https://learn.microsoft.com/azure/key-vault/secrets/)
+- [Key Vault 인증서](https://learn.microsoft.com/azure/key-vault/certificates/)
 
 ### Google Cloud
 
@@ -166,4 +166,5 @@ HashiCorp Vault, CyberArk 등 외부 시크릿 관리 솔루션을 사용하는 
 ### OCI
 
 - [OCI Vault 문서](https://docs.oracle.com/en-us/iaas/Content/KeyManagement/home.htm)
+- [OCI Secret Management Service 문서](https://docs.oracle.com/en-us/iaas/Content/secret-management/home.htm)
 - [OCI Certificates 문서](https://docs.oracle.com/en-us/iaas/Content/certificates/home.htm)

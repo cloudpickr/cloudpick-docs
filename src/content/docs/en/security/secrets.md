@@ -82,7 +82,7 @@ Periodically and automatically changing secrets minimizes damage in the event of
 | AWS Secrets Manager | Native rotation for RDS, DocumentDB, Redshift. Custom rotation functions can be written with Lambda. Managed External Secrets extends automated rotation to third-party credentials (Salesforce, MongoDB Atlas, Confluent Cloud, Jenkins, etc.) |
 | Azure Key Vault | Automatic certificate renewal. Secret rotation is implemented via Event Grid + Function App |
 | Google Cloud Secret Manager | Natively supports rotation schedules — set the rotation frequency and time, and Secret Manager sends notifications to a Pub/Sub topic. A subscribing Cloud Function executes the actual rotation logic |
-| OCI Vault | Supports secret rotation (native for Autonomous DB, MySQL). Custom rotation via Function |
+| OCI Secret Management | Supports secret rotation (native for Autonomous AI Database). Custom rotation via OCI Functions |
 
 ### External Secret Store Integration
 
@@ -90,9 +90,9 @@ When using an external secrets management solution such as HashiCorp Vault or Cy
 
 | Integration method | Description |
 | --- | --- |
-| **External Secrets Operator** | Automatically syncs secrets from a cloud vendor's secret store (AWS Secrets Manager, Azure Key Vault, etc.) into a Kubernetes Secret. Has reached v1.x GA for production stability |
+| **External Secrets Operator** | Automatically syncs secrets from a cloud vendor's secret store (AWS Secrets Manager, Azure Key Vault, etc.) into a Kubernetes Secret. Reached GA with a stable v1 API for production stability |
 | **HashiCorp Vault Dynamic Secrets** | Vault dynamically generates AWS IAM or DB credentials |
-| **CSI Secret Store Driver** | Mounts secrets as files into Kubernetes pods |
+| **Secrets Store CSI Driver** | Mounts secrets as files into Kubernetes pods |
 
 ## Configuration/Property Management
 
@@ -115,7 +115,7 @@ Unlike secrets (passwords, API keys), **configuration values** (feature flags, e
 | AWS | [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) | Hierarchical key-value storage. String/StringList/SecureString types. Free standard tier (10,000 parameters). Advanced tier adds policy-based expiration/notifications |
 | AWS | [AWS AppConfig](https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html) | Feature flags + configuration deployment. Gradual rollout, validation before deployment, automatic rollback |
 | Azure | [Azure App Configuration](https://learn.microsoft.com/azure/azure-app-configuration/overview) | Centralized configuration store. Built-in feature flags. Secret integration via Key Vault references. Environment separation via labels |
-| Google Cloud | [Runtime Configurator](https://cloud.google.com/deployment-manager/runtime-configurator) (legacy) / [Firebase Remote Config](https://firebase.google.com/docs/remote-config) | Runtime Configurator is limited. Server apps commonly store non-secret values in Secret Manager as well |
+| Google Cloud | [Runtime Configurator](https://cloud.google.com/deployment-manager/runtime-configurator) (Deployment Manager end of support 2026-03-31; shutdown 2027-06-30) / [Firebase Remote Config](https://firebase.google.com/docs/remote-config) | Runtime Configurator is limited. Server apps commonly store non-secret values in Secret Manager as well |
 | OCI | [OCI Resource Manager Variables](https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Concepts/resourcemanager.htm) / Vault | No dedicated configuration service. Non-secret values are stored in Vault, or implemented with Object Storage + application logic |
 
 ### Practical Patterns
@@ -146,16 +146,16 @@ Unlike secrets (passwords, API keys), **configuration values** (feature flags, e
 
 ### AWS
 
-- [AWS Secrets Manager Documentation](https://docs.aws.amazon.com/ko_kr/secretsmanager/)
-- [AWS KMS Documentation](https://docs.aws.amazon.com/ko_kr/kms/)
-- [AWS Certificate Manager Documentation](https://docs.aws.amazon.com/ko_kr/acm/)
-- [SSM Parameter Store](https://docs.aws.amazon.com/ko_kr/systems-manager/latest/userguide/systems-manager-parameter-store.html)
+- [AWS Secrets Manager Documentation](https://docs.aws.amazon.com/secretsmanager/)
+- [AWS KMS Documentation](https://docs.aws.amazon.com/kms/)
+- [AWS Certificate Manager Documentation](https://docs.aws.amazon.com/acm/)
+- [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html)
 
 ### Azure
 
-- [Azure Key Vault Documentation](https://learn.microsoft.com/ko-kr/azure/key-vault/)
-- [Key Vault Secrets](https://learn.microsoft.com/ko-kr/azure/key-vault/secrets/)
-- [Key Vault Certificates](https://learn.microsoft.com/ko-kr/azure/key-vault/certificates/)
+- [Azure Key Vault Documentation](https://learn.microsoft.com/azure/key-vault/)
+- [Key Vault Secrets](https://learn.microsoft.com/azure/key-vault/secrets/)
+- [Key Vault Certificates](https://learn.microsoft.com/azure/key-vault/certificates/)
 
 ### Google Cloud
 
@@ -166,4 +166,5 @@ Unlike secrets (passwords, API keys), **configuration values** (feature flags, e
 ### OCI
 
 - [OCI Vault Documentation](https://docs.oracle.com/en-us/iaas/Content/KeyManagement/home.htm)
+- [OCI Secret Management Service Documentation](https://docs.oracle.com/en-us/iaas/Content/secret-management/home.htm)
 - [OCI Certificates Documentation](https://docs.oracle.com/en-us/iaas/Content/certificates/home.htm)

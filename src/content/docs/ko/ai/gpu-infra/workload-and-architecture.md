@@ -128,16 +128,16 @@ OCI의 **Dedicated AI Cluster**는 위 학습 인프라와 다른 계층입니�
 
 | 오케스트레이터 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Slurm (HPC)** | [HyperPod + Slurm](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html) (관리형) | [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws) (솔루션 템플릿·고객 테넌트 배포) | [Cluster Director](https://cloud.google.com/products/cluster-director) (관리형) · [Cluster Toolkit](https://cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster) (자체 배포) | [HPC Cluster Stack + Slurm](https://github.com/oracle-quickstart/oci-hpc) (자체 배포·GPU 클러스터 네트워크 기반) |
+| **Slurm (HPC)** | [HyperPod + Slurm](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html) (관리형) | [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws) (솔루션 템플릿·고객 테넌트 배포) | [Cluster Director](https://cloud.google.com/products/cluster-director) (관리형) · [Cluster Toolkit](https://docs.cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster) (자체 배포) | [HPC Cluster Stack + Slurm](https://github.com/oracle-quickstart/oci-hpc) (자체 배포·GPU 클러스터 네트워크 기반) |
 | **쿠버네티스** | HyperPod + EKS / EKS | AKS | GKE | OKE |
-| **하이브리드** | — | — | [Cluster Director — Slurm on GKE](https://cloud.google.com/blog/products/compute/cluster-director-is-now-generally-available) (Preview) | — |
+| **하이브리드** | — | — | [Slurm Operator add-on for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview) (Preview) | — |
 
 :::caution
 위 표의 항목들은 **같은 역할을 하는 서로 다른 구현**이며 1:1 등가가 아닙니다. 읽을 때 세 가지를 구분하세요.
 
 - **운영 모델** — 벤더 관리형, 고객 테넌트에 배포되는 솔루션 템플릿, 직접 배포하는 툴킷은 조달·업데이트·장애 대응 책임이 서로 다릅니다.
-- **성숙도** — Cluster Director의 Slurm on GKE는 2026년 9월 기준 **Preview**입니다. 프로덕션 전제로 삼기 전에 현행 출시 단계를 확인하세요.
-- **`—`의 의미** — 2026년 9월 기준 해당 벤더의 1st-party 하이브리드를 확인하지 못했다는 뜻이며, 서드파티·자체 구성까지 불가능하다는 의미는 아닙니다.
+- **성숙도** — Slurm Operator add-on for GKE는 2026년 12월 기준 **Preview**이며 Standard 클러스터만 지원합니다. 프로덕션 전제로 삼기 전에 현행 출시 단계를 확인하세요.
+- **`—`의 의미** — 2026년 12월 기준 해당 벤더의 1st-party 하이브리드를 확인하지 못했다는 뜻이며, 서드파티·자체 구성까지 불가능하다는 의미는 아닙니다.
 
 벤더별 프로비저닝 방식·복원력 기능·통합 수준은 각 공식 문서로 확인하세요.
 :::
@@ -165,7 +165,7 @@ Slurm은 이 문서 범위에서 오케스트레이터 선택 축까지만 다�
 - [ ] 워크로드를 사전학습/파인튜닝/추론으로 분류하고 지배적 병목(연산·메모리·통신)을 식별했는가
 - [ ] 노드 내/노드 간/스토리지 3계층을 각각 분리해 설계했는가
 - [ ] 다수 노드 학습 시 근접 배치(placement group/cluster network)를 명시적으로 요청했는가
-- [ ] GPU-NIC NUMA 정렬과 NCCL 토폴로지 인식을 확인했는가
+- [ ] GPU-NIC 정렬과 NCCL 토폴로지 인식을 확인했는가
 - [ ] 매니지드 클러스터와 직접 구성의 이식성·운영 트레이드오프를 평가했는가
 
 ## 참고하기

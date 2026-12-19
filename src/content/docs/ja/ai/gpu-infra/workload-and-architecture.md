@@ -128,16 +128,16 @@ OCIの**Dedicated AI Cluster**は上記の学習インフラとは異なる層�
 
 | オーケストレータ | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Slurm (HPC)** | [HyperPod + Slurm](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html) (マネージド) | [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws) (ソリューションテンプレート・顧客テナントにデプロイ) | [Cluster Director](https://cloud.google.com/products/cluster-director) (マネージド)・[Cluster Toolkit](https://cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster) (自己デプロイ) | [HPC Cluster Stack + Slurm](https://github.com/oracle-quickstart/oci-hpc) (自己デプロイ・GPUクラスターネットワーク基盤) |
+| **Slurm (HPC)** | [HyperPod + Slurm](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html) (マネージド) | [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws) (ソリューションテンプレート・顧客テナントにデプロイ) | [Cluster Director](https://cloud.google.com/products/cluster-director) (マネージド)・[Cluster Toolkit](https://docs.cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster) (自己デプロイ) | [HPC Cluster Stack + Slurm](https://github.com/oracle-quickstart/oci-hpc) (自己デプロイ・GPUクラスターネットワーク基盤) |
 | **Kubernetes** | HyperPod + EKS / EKS | AKS | GKE | OKE |
-| **ハイブリッド** | — | — | [Cluster Director — Slurm on GKE](https://cloud.google.com/blog/products/compute/cluster-director-is-now-generally-available) (Preview) | — |
+| **ハイブリッド** | — | — | [Slurm Operator add-on for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview) (Preview) | — |
 
 :::caution
 上表の項目は**同じ役割を果たす異なる実装**であり、1対1の等価ではありません。読む際は次の3点を区別してください。
 
 - **運用モデル** — ベンダーマネージド、顧客テナントにデプロイするソリューションテンプレート、自らデプロイするツールキットでは、調達・更新・障害対応の責任がそれぞれ異なります。
-- **成熟度** — Cluster DirectorのSlurm on GKEは2026年9月時点で**Preview**です。本番の前提とする前に現行のリリース段階を確認してください。
-- **`—`の意味** — 2026年9月時点で当該ベンダーの1st-partyハイブリッドを確認できなかったという意味であり、サードパーティや自己構成まで不可能という意味ではありません。
+- **成熟度** — Slurm Operator add-on for GKEは2026年12月時点で**Preview**であり、Standardクラスターのみ対応します。本番の前提とする前に現行のリリース段階を確認してください。
+- **`—`の意味** — 2026年12月時点で当該ベンダーの1st-partyハイブリッドを確認できなかったという意味であり、サードパーティや自己構成まで不可能という意味ではありません。
 
 ベンダーごとのプロビジョニング方式・回復力機能・統合の深さは、各公式ドキュメントで確認してください。
 :::
@@ -165,7 +165,7 @@ OCIの**Dedicated AI Cluster**は上記の学習インフラとは異なる層�
 - [ ] ワークロードを事前学習/ファインチューニング/推論に分類し、支配的なボトルネック（演算・メモリ・通信）を特定したか
 - [ ] ノード内/ノード間/ストレージの3層をそれぞれ分離して設計したか
 - [ ] 多数ノード学習時に近接配置（placement group/cluster network）を明示的に要求したか
-- [ ] GPU-NICのNUMA整列とNCCLトポロジ認識を確認したか
+- [ ] GPU-NIC整列とNCCLトポロジ認識を確認したか
 - [ ] マネージドクラスターと自己構成の移植性・運用トレードオフを評価したか
 
 ## 参考リンク

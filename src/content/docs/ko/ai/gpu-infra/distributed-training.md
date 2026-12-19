@@ -65,20 +65,20 @@ description: "데이터·텐서·파이프라인 병렬화(DP/TP/PP)와 3D 하�
 
 | 프레임워크 | 주요 병렬화 | 특징 |
 | --- | --- | --- |
-| [PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html) | DP (sharding) | PyTorch 네이티브, 파라미터/옵티마이저 상태 분산 |
+| [PyTorch FSDP / FSDP2](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html) | DP (sharding) | PyTorch 네이티브, 파라미터/옵티마이저 상태 분산 (신규 코드는 FSDP2 `fully_shard` 권장) |
 | [DeepSpeed](https://www.deepspeed.ai/) | DP(ZeRO) + PP + TP | ZeRO 단계별 메모리 최적화, 오프로딩 지원 |
-| [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | TP + PP + DP | 대규모 Transformer 사전학습에 최적화된 TP 구현 |
+| [Megatron-LM / Megatron Core](https://github.com/NVIDIA/Megatron-LM) | TP + PP + DP (+ EP/CP) | 대규모 Transformer 사전학습용 레퍼런스(Megatron-LM) 및 조합형 라이브러리(Megatron Core) |
 
 :::note
-프레임워크 선택은 벤더 중립적입니다. 다만 각 클라우드의 매니지드 학습 플랫폼(SageMaker, Vertex AI, Azure ML 등)은 이 프레임워크들을 사전 통합한 분산 학습 라이브러리·레시피를 제공하며, 이를 쓰면 통신 설정·토폴로지 최적화가 자동화되는 대신 해당 플랫폼에 종속됩니다.
+프레임워크 선택은 벤더 중립적입니다. 다만 각 클라우드의 매니지드 학습 플랫폼(SageMaker AI, Gemini platform(구 Vertex AI), Azure ML 등)은 이 프레임워크들을 사전 통합한 분산 학습 라이브러리·레시피를 제공하며, 이를 쓰면 통신 설정·토폴로지 최적화가 자동화되는 대신 해당 플랫폼에 종속됩니다.
 :::
 
 ## 체크포인트 전략
 
-대규모 학습은 수 시간~수 주간 실행되므로, 노드 실패에 대비한 체크포인트가 필수입니다. 체크포인트 설계는 **저장 빈도와 스토리지 대역폭의 균형** 문제입니다.
+대규모 학습은 수 시간–수 주간 실행되므로, 노드 실패에 대비한 체크포인트가 필수입니다. 체크포인트 설계는 **저장 빈도와 스토리지 대역폭의 균형** 문제입니다.
 
 - **빈도** — 너무 잦으면 저장 오버헤드로 GPU가 유휴 상태가 되고, 너무 드물면 실패 시 손실되는 계산량이 커집니다.
-- **스토리지 대역폭** — 수백 GB~수 TB급 체크포인트를 짧은 시간에 써야 하므로, [스토리지 계층](../workload-and-architecture/#레퍼런스-아키텍처--3계층-통신-모델)의 처리량이 병목이 됩니다.
+- **스토리지 대역폭** — 수백 GB–수 TB급 체크포인트를 짧은 시간에 써야 하므로, [스토리지 계층](../workload-and-architecture/#레퍼런스-아키텍처--3계층-통신-모델)의 처리량이 병목이 됩니다.
 - **비동기·분산 저장** — 학습을 멈추지 않고 백그라운드로 저장하거나, 각 GPU가 자신의 샤드만 병렬 저장해 시간을 단축합니다.
 - **자동 재개** — 실패 감지 후 마지막 체크포인트에서 재개하는 흐름은 [추론 서빙·안정성·비용 최적화 — 안정성·장애 대응](../serving-reliability-cost/#안정성장애-대응)에서 다룹니다.
 
@@ -108,14 +108,14 @@ description: "데이터·텐서·파이프라인 병렬화(DP/TP/PP)와 3D 하�
 
 ### 공통 (벤더 중립)
 
-- [PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html)
+- [PyTorch FSDP / FSDP2](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html)
 - [DeepSpeed](https://www.deepspeed.ai/)
-- [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM)
+- [NVIDIA Megatron-LM / Megatron Core](https://github.com/NVIDIA/Megatron-LM)
 - [NVIDIA NCCL 문서](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
 
 ### 벤더별 분산 학습
 
-- [AWS — SageMaker 분산 학습](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)
+- [AWS — SageMaker AI 분산 학습](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)
 - [Azure — Azure ML 분산 학습](https://learn.microsoft.com/azure/machine-learning/concept-distributed-training)
-- [Google Cloud — Vertex AI 분산 학습](https://cloud.google.com/vertex-ai/docs/training/distributed-training)
+- [Google Cloud — Gemini platform(구 Vertex AI) 분산 학습](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training)
 - [OCI — Data Science 분산 학습](https://docs.oracle.com/en-us/iaas/Content/data-science/using/jobs-distributed-jobs.htm)

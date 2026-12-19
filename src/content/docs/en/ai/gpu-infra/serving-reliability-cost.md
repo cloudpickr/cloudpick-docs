@@ -39,11 +39,12 @@ As of 2026, the latest-generation GPUs often are **not immediately available on 
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Capacity reservation** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html), On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Future Reservations](https://cloud.google.com/compute/docs/instances/reservations-overview), Calendar mode | Capacity Reservation |
-| **Committed discounts** | Savings Plans, Reserved Instances | Reserved VM Instances | CUD (Committed Use Discount) | Universal Credits, commitments |
+| **Capacity reservation** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html), On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Compute reservations / Future Reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview), Calendar mode | Capacity Reservations |
+| **Committed discounts** | Savings Plans, Reserved Instances | Reserved VM Instances, Azure Savings Plan for Compute | CUD (Committed Use Discount) | Universal Credits (spend commitment) |
 | **Preemptible** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
 
 - **Capacity blocks/reservation queues** — Reserve GPU capacity for a specific period in advance. Large-scale training presupposes securing capacity before start.
+- **Queued provisioning** — Google Cloud Flex-start (DWS) does not guarantee capacity in advance. VMs start only if resources become available within the requested wait time; otherwise the request fails, and VMs run for up to seven days. It suits workloads that can start at any time.
 - **Regional scarcity** — The latest GPUs exist only in a few regions with limited quantities. Verify actual availability of the desired region/generation in advance.
 - **Multi-region/multicloud fallback** — Prepare alternative regions/generations as fallback against single-region capacity shortfalls. Consider data location and egress cost together.
 
@@ -52,7 +53,7 @@ The newer the GPU generation, the more limited its regional availability and the
 :::
 
 :::note
-The columns above are different in nature. **Capacity reservation** (Capacity Blocks, Future Reservations, etc.) is a mechanism to "secure quantity," whereas **committed discounts** (Savings Plans, CUD, RI, etc.) are financial commitments to "lower price." The two generally do not stack, so design capacity reservation and cost reduction separately. Also note that OCI Universal Credits is an account-level spend commitment, not a GPU-capacity discount.
+The rows above are different in nature. **Capacity reservation** (Capacity Blocks, Future Reservations, etc.) is a mechanism to "secure quantity," whereas **committed discounts** (Savings Plans, CUD, RI, etc.) are financial commitments to "lower price." AWS On-Demand Capacity Reservations, Azure On-Demand Capacity Reservations, and standard Google Cloud reservations can stack with Savings Plans, RIs, and CUDs, whereas fixed-term advance reservations such as AWS Capacity Blocks for ML and Google Cloud Calendar mode use separate pricing and do not accept commitment discounts—verify stacking eligibility per offering. Also note that OCI Universal Credits is an account-level spend commitment, not a GPU-capacity discount.
 :::
 
 ## Cost Optimization
@@ -105,8 +106,8 @@ This is the final part (Part 4) of the GPU infrastructure series. The series sta
 
 ### Google Cloud
 
-- [Compute reservations](https://cloud.google.com/compute/docs/instances/reservations-overview)
-- [Spot VMs](https://cloud.google.com/compute/docs/instances/spot)
+- [Compute reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview)
+- [Spot VMs](https://docs.cloud.google.com/compute/docs/instances/spot)
 
 ### OCI
 

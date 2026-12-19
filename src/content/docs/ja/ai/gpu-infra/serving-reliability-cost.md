@@ -39,11 +39,12 @@ GPUインフラは構築後の運用段階でコストと安定性が分かれ�
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **容量予約** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html)、On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Future Reservations](https://cloud.google.com/compute/docs/instances/reservations-overview)、Calendar mode | Capacity Reservation |
-| **コミット割引** | Savings Plans、Reserved Instances | Reserved VM Instances | CUD (Committed Use Discount) | Universal Credits、コミット |
+| **容量予約** | [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html)、On-Demand Capacity Reservations | On-Demand Capacity Reservations | [Compute 予約 / Future Reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview)、Calendar mode | Capacity Reservations |
+| **コミット割引** | Savings Plans、Reserved Instances | Reserved VM Instances、Azure Savings Plan for Compute | CUD (Committed Use Discount) | Universal Credits（消費コミット） |
 | **プリエンプティブル** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
 
 - **容量ブロック・予約キュー** — 特定期間のGPU容量を事前に予約します。大規模学習は開始前の容量確保が前提です。
+- **待機型プロビジョニング** — Google Cloud Flex-start（DWS）は容量を事前に保証しません。指定した待機時間内にリソースが確保されれば開始し、確保できなければリクエストは失敗します。実行は最大7日間です。開始時期を柔軟にできるワークロードに適しています。
 - **リージョンの希少性** — 最新のGPUは少数のリージョンにのみあり、数量が限られます。希望するリージョン・世代の実際の可用性を事前に確認する必要があります。
 - **マルチリージョン・マルチクラウドフォールバック** — 単一リージョンの容量不足に備え、代替リージョン・世代をフォールバックとして準備します。データの所在・イグレスコストを一緒に考慮します。
 
@@ -52,7 +53,7 @@ GPUインフラは構築後の運用段階でコストと安定性が分かれ�
 :::
 
 :::note
-上表の軸は性格が異なります。**容量確保**（Capacity Blocks・Future Reservationsなど）は「数量を押さえる」メカニズムであり、**コミット割引**（Savings Plans・CUD・RIなど）は「価格を下げる」財務コミットです。両者は一般に重ねて適用されないため、容量確保とコスト削減を別々に設計する必要があります。また、OCI Universal CreditsはGPU容量割引ではなく、アカウント単位の消費コミットである点に留意してください。
+上表の軸は性格が異なります。**容量確保**（Capacity Blocks・Future Reservationsなど）は「数量を押さえる」メカニズムであり、**コミット割引**（Savings Plans・CUD・RIなど）は「価格を下げる」財務コミットです。AWS On-Demand Capacity Reservations・Azure On-Demand Capacity Reservations・Google Cloudの通常予約はSavings Plans・RI・CUDと併用できますが、AWS Capacity Blocks for MLやGoogle Cloud Calendar modeのような期間限定の事前予約は別料金体系となりコミット割引が適用されないため、併用の可否を製品ごとに確認する必要があります。また、OCI Universal CreditsはGPU容量割引ではなく、アカウント単位の消費コミットである点に留意してください。
 :::
 
 ## コスト最適化
@@ -105,8 +106,8 @@ GPUはクラウドで最も高価なリソースであるため、利用率と�
 
 ### Google Cloud
 
-- [Compute 予約](https://cloud.google.com/compute/docs/instances/reservations-overview)
-- [Spot VMs](https://cloud.google.com/compute/docs/instances/spot)
+- [Compute 予約](https://docs.cloud.google.com/compute/docs/instances/reservations-overview)
+- [Spot VMs](https://docs.cloud.google.com/compute/docs/instances/spot)
 
 ### OCI
 

@@ -24,7 +24,7 @@ If Kubernetes itself is new to you, we recommend reading [Container Services](..
 Kubernetes does not recognize GPUs by default, so you install a vendor device plugin along with drivers/operators to expose GPUs as schedulable resources.
 
 - **GPU node pool** — Configure a dedicated GPU node pool separate from general-purpose nodes. (See [Node pool composition](../../../compute/containers/#node-pool-composition).)
-- **Device plugin / operator** — The [NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html), which deploys drivers, device plugin, and DCGM together, is the de facto standard.
+- **Device plugin / DRA / operator** — The [NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html), which deploys drivers, device plugin, and DCGM together, is the de facto standard. Adoption is shifting toward [Dynamic Resource Allocation (DRA)](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/) (Stable since Kubernetes v1.35) for flexible GPU allocation and sharing.
 - **taint/toleration** — Taint GPU nodes so non-GPU workloads do not occupy expensive GPU nodes.
 
 ## GPU Sharing — MIG and Time-Slicing
@@ -34,7 +34,7 @@ Letting multiple jobs share a single GPU can raise utilization for small inferen
 | Method | Isolation level | Suitable workloads | Limitations |
 | --- | --- | --- | --- |
 | **MIG (Multi-Instance GPU)** | Hardware partition (memory/compute isolation) | Predictable multi-tenant inference | Supported-GPU/profile constraints, dynamic-change overhead |
-| **MPS (Multi-Process Service)** | Shared process space (partial isolation) | Cooperative multi-process, small inference | No memory-isolation guarantee, fault propagation possible |
+| **MPS (Multi-Process Service)** | Shared process space (partial isolation) | Cooperative multi-process, small inference | No hardware-isolation guarantee, fault propagation possible |
 | **Time-slicing** | Time division (no isolation) | Development/experiments, bursty workloads | Interference/OOM risk, no fairness guarantee |
 
 MIG is the strongest via hardware isolation, time-slicing has no isolation, and MPS sits in between with multiple processes sharing one GPU context. All three are common NVIDIA GPU features, not vendor-exclusive.
@@ -62,7 +62,7 @@ Distributed training can only start once it secures **all** the GPUs it needs **
 | [Volcano](https://volcano.sh/) | Batch scheduler, gang scheduling/queues/preemption integrated, HPC/AI-oriented |
 
 :::note
-Kueue and Volcano are both vendor-neutral open source and run on any cloud's Kubernetes. Managed training platforms (SageMaker HyperPod, Vertex AI, etc.) provide similar queuing/gang scheduling built in, so you can use them instead of building your own.
+Kueue and Volcano are both vendor-neutral open source and run on any cloud's Kubernetes. Managed platforms (such as SageMaker HyperPod task governance and GKE Dynamic Workload Scheduler with Kueue integration) provide similar queuing/gang scheduling built in or integrated, so you can use them instead of building everything yourself.
 :::
 
 :::note
@@ -73,9 +73,9 @@ This document covers scheduling on Kubernetes. Using Slurm (an HPC batch schedul
 
 | Item | AWS (EKS) | Azure (AKS) | Google Cloud (GKE) | OCI (OKE) |
 | --- | --- | --- | --- | --- |
-| **GPU node pool** | Managed node groups | GPU node pools | GPU node pools | GPU node pools |
-| **Driver installation** | GPU Operator / EKS-optimized AMI | GPU Operator / AKS GPU image | GPU Operator / GKE driver auto-install | GPU Operator / OKE image |
-| **GPU sharing** | MIG, MPS, time-slicing | MIG, MPS, time-slicing | MIG, MPS, time-slicing | MIG, MPS, time-slicing |
+| **GPU node pool** | Managed node groups, EKS Auto Mode / Karpenter | GPU node pools | GPU node pools (Standard), Autopilot GPU Pods | GPU node pools |
+| **Driver installation** | GPU Operator / EKS-optimized AMI / EKS Auto Mode (built-in DRA) | AKS-managed GPU node pools (recommended) / GPU Operator | GPU Operator / GKE driver auto-install | GPU Operator add-on / OKE GPU image |
+| **GPU sharing** | MIG, MPS, time-slicing | MIG, MPS, time-slicing | MIG, MPS, time-sharing | MIG, MPS, time-slicing |
 
 :::note
 GPU sharing, gang scheduling, and operators mostly run at the open-source tier, so concepts are similar across vendors. However, the node-pool provisioning API, driver auto-install method, and supported GPU generations differ per vendor, so verify with each vendor's official documentation.
@@ -122,7 +122,7 @@ GPU clusters cannot be diagnosed for bottlenecks with CPU-centric observability 
 
 ### Vendor-specific
 
-- [AWS — EKS GPU workloads](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
-- [Azure — AKS GPU node pools](https://learn.microsoft.com/azure/aks/gpu-cluster)
-- [Google Cloud — GKE GPUs](https://cloud.google.com/kubernetes-engine/docs/how-to/gpus)
+- [AWS — EKS NVIDIA GPU management](https://docs.aws.amazon.com/eks/latest/userguide/device-management-nvidia.html)
+- [Azure — AKS GPU node pools](https://learn.microsoft.com/azure/aks/use-nvidia-gpu)
+- [Google Cloud — GKE GPUs](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus)
 - [OCI — OKE GPU nodes](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengrunninggpunodes.htm)

@@ -54,11 +54,11 @@ This document first explains **① usage type** (Seat vs API), then compares **�
 
 ### Why Choose 3P for API Usage
 
-When enterprises call APIs from code, they often choose 3P (Bedrock/Vertex/Azure Foundry) over direct access to the model provider (1P).
+When enterprises call APIs from code, they often choose 3P (Bedrock / Gemini platform (formerly Vertex AI) / Microsoft Foundry) over direct access to the model provider (1P).
 
 | Reason for 3P | Explanation |
 | --- | --- |
-| **Consume existing cloud commits** | AWS EDP, Azure EA/MACC can offset LLM costs |
+| **Consume existing cloud commits** | Existing commitments such as Azure MACC or Google Cloud Flexible Savings Plans (CUDs) can offset LLM costs depending on vendor and contract terms |
 | **Network isolation** | VPC/PrivateLink — traffic stays off public internet |
 | **Compliance leverage** | Reuse cloud vendor's existing certifications (HIPAA, SOC 2, etc.) |
 | **Unified billing/governance** | Single invoice, cost tags for team tracking, IAM access control |
@@ -99,12 +99,12 @@ FM providers deliver models to customers through four broad patterns. Understand
 
 | Provider | A. Direct | B. Provider + Cloud billing | C. Cloud-hosted (3P) | D. Self-hosting |
 | --- | --- | --- | --- | --- |
-| **OpenAI** | api.openai.com (Enterprise) | — | Azure Foundry, Bedrock | ✗ (closed weights) |
-| **Anthropic** | api.anthropic.com (Enterprise) | Claude Platform on AWS (CCU billing) | Bedrock Claude, Vertex AI Claude | ✗ (closed weights) |
-| **Upstage** | console.upstage.ai | — | AWS/Azure Marketplace, SageMaker | ✅ Solar Open (open-weight) |
-| **LG EXAONE** | Direct contract | — | Marketplace | ✅ open-weight (Hugging Face) |
-| **Meta Llama** | — | — | Bedrock, Vertex, Azure (hosted) | ✅ open-weight (primary path) |
-| **Mistral** | api.mistral.ai | — | Bedrock, Azure, Vertex | ✅ open-weight (partial) |
+| **OpenAI** | api.openai.com (Enterprise) | — | Microsoft Foundry, Bedrock | ✅ gpt-oss (Apache 2.0; frontier closed) |
+| **Anthropic** | api.anthropic.com (Enterprise) | AWS (Claude Platform), Foundry (Anthropic), GCP (Anthropic managed) (CCU) | Bedrock, Gemini platform, Foundry (Azure) | ✗ (closed weights) |
+| **Upstage** | console.upstage.ai | — | AWS/Azure Marketplace | ✅ Solar Open (open-weight) |
+| **LG EXAONE** | Direct contract | — | — | ✅ open-weight (Hugging Face) |
+| **Meta (Llama/Muse)** | dev.meta.ai (Muse) | — | Bedrock, Gemini platform, Foundry (hosted) | ✅ Llama open-weight (primary) |
+| **Mistral** | api.mistral.ai | — | Bedrock, Microsoft Foundry, Gemini platform | ✅ open-weight (partial) |
 
 ### Pattern Comparison
 
@@ -114,9 +114,9 @@ FM providers deliver models to customers through four broad patterns. Understand
 | Feature scope | Full | Full | Within cloud API | None (build yourself) |
 | Fine-tuning | Full options | Full options | Limited or delayed | Complete freedom (own GPU) |
 | Agents/tools | Latest (Claude Code, Codex, etc.) | Latest | Platform-specific frameworks (AgentCore, etc.) | Build yourself (LangGraph, etc.) |
-| VPC/Network isolation | Enterprise only | Within marketplace | Supported (check region/service) | Full isolation (own infra) |
-| Compliance | Provider certifications | Provider + cloud certifications | Cloud certifications available (configuration required) | Customer responsibility |
-| Commit consumption | No | Yes | Yes | No (infra costs only) |
+| VPC/Network isolation | Varies by provider (Enterprise) | PrivateLink etc.; inference on provider infra | Supported (check region/service) | Full isolation (own infra) |
+| Compliance | Provider certifications | Provider terms (cloud-sole processing/some certs need C) | Cloud certifications available (configuration required) | Customer responsibility |
+| Commit consumption | No | Yes (check eligibility) | Yes (check eligibility) | No (infra costs only) |
 | Operational burden | None | None | Low | High (GPU, model serving, updates) |
 
 :::note
@@ -128,11 +128,11 @@ For details on **Pattern D (self-hosting/open-weight)** — representative model
 | Requirement | Suitable Pattern |
 | --- | --- |
 | Latest Claude Code + fast updates | **A. Direct** |
-| Claude Code + consuming AWS EDP + AWS invoice | **B. Provider service + Cloud billing** (Claude Platform on AWS) |
-| Claude API only + VPC isolation + existing AWS governance | **C. Cloud-hosted** (Bedrock Claude) |
+| Latest Claude platform features + consolidated AWS Marketplace billing | **B. Provider service + Cloud billing** (Claude Platform on AWS) |
+| Claude API & Claude Code + AWS as sole data processor, VPC isolation, existing AWS governance | **C. Cloud-hosted** (Bedrock Claude) |
 
 :::caution
-**Pattern B is not offered by every provider.** Anthropic's "Claude Platform on AWS" is the representative example; OpenAI currently has no equivalent separate offering. Check the provider-channel mapping table above for what each provider offers.
+**Pattern B is not offered by every provider.** Anthropic offers Pattern B on AWS, Microsoft Foundry, and Google Cloud; check the mapping table above for each provider.
 :::
 
 ---
@@ -202,16 +202,16 @@ Each provider's license tiers (Seat plans, API tiers), 3P reserved capacity (PTU
 
 ### Model Providers
 
-- [OpenAI API Rate Limits](https://platform.openai.com/docs/guides/rate-limits)
-- [OpenAI API Pricing](https://openai.com/api/pricing/)
+- [OpenAI API Rate Limits](https://developers.openai.com/api/docs/guides/rate-limits)
+- [OpenAI API Pricing](https://openai.com/business/pricing/#api)
 - [Anthropic Claude Plans & Pricing](https://claude.com/pricing)
-- [Anthropic API Documentation](https://docs.anthropic.com/)
+- [Anthropic API Documentation](https://platform.claude.com/docs/en/home)
 - [Upstage Console](https://console.upstage.ai/)
 
 ### Cloud Channels
 
 - [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/)
 - [Amazon Bedrock Pricing](https://aws.amazon.com/bedrock/pricing/)
-- [Azure AI Foundry Quotas and Limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits)
+- [Microsoft Foundry Quotas and Limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits)
 - [Azure OpenAI Pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
-- [Vertex AI Generative AI](https://cloud.google.com/vertex-ai/generative-ai/docs)
+- [Gemini platform Models (formerly Vertex AI)](https://docs.cloud.google.com/gemini/platform/models)

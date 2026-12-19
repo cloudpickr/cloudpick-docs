@@ -191,6 +191,14 @@ python3 scripts/lint-strikethrough.py
   ```
   `MISS`가 하나도 없어야 합니다.
 
+## Deploy Preview는 필요할 때만 빌드
+
+Netlify 무료 요금제는 월 300 빌드 분이며 한도를 넘으면 빌드가 차단됩니다. PR 검증(빌드·린트·링크 검사)은 GitHub Actions가 담당하므로 Deploy Preview는 기본적으로 건너뜁니다(`netlify.toml`의 `[context.deploy-preview]`).
+
+- 미리보기가 필요하면 PR 브랜치의 마지막 커밋 메시지에 `[preview]`를 넣어 푸시합니다. 예: `git commit --allow-empty -m "미리보기 요청 [preview]"`. 푸시 이후 새 커밋이 생기면 다시 건너뛰므로, 필요할 때마다 `[preview]` 커밋을 추가합니다.
+- 빌드 분을 쓰지 않는 방법: 로컬에서 `npm run build && npx netlify deploy --dir=dist --alias=preview-<이름>`으로 초안 배포를 올릴 수 있습니다(Netlify 빌드 분을 쓰지 않음). 이 경우 빌드 플러그인(`llms-full.txt` 제거)이 실행되지 않으므로 공개 전용 확인 용도로만 씁니다.
+- 현재 사용량은 `netlify api getAccountBuildStatus --data '{"account_id":"<계정 ID>"}'`로 확인합니다.
+
 ## 외부 링크(참고하기) 관리
 
 - `참고하기`의 외부 공식 링크는 매 커밋(push/PR)마다 CI(`External Link Check`, lychee)가 검사합니다. 한국 도메인(`.go.kr`, `.or.kr`, `.naver.com`, `.ntruss.com` 등)은 해외 CI IP에서 차단이 잦아 lychee에서 제외하고, 한국 리전 NCP 함수(`scripts/check-korean-links.mjs`)가 전담 검증합니다.

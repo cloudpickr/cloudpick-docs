@@ -67,24 +67,24 @@ RAG 검색·응답 품질 지표(Recall@K, MRR, NDCG, Faithfulness, Answer Relev
 
 벤더별 모니터링:
 - AWS: CloudWatch + Bedrock 메트릭 (InvocationLatency, InputTokenCount, OutputTokenCount)
-- Azure: Azure Monitor + AI Studio 메트릭
-- Google Cloud: Cloud Monitoring + Vertex AI 메트릭
+- Azure: Azure Monitor Application Insights + Foundry 모니터링
+- Google Cloud: Cloud Monitoring + Gemini platform 모델 관측
 
 ### LLM Observability 플랫폼
 
-벤더 네이티브 모니터링 외에, LLM 워크로드에 특화된 전문 Observability 도구가 있습니다. 프롬프트 트레이싱, RAG 품질 분석, 비용 추적, 평가 자동화를 통합 제공합니다.
+벤더 네이티브 모니터링 외에, LLM 워크로드에 특화된 전문 Observability 도구가 있습니다. 제품마다 트레이싱, 평가, 비용 추적의 범위가 다릅니다.
 
 | 제품 | 유형 | 주요 기능 | 참고 |
 | --- | --- | --- | --- |
-| [Arize AI](https://arize.com/) | 상용 | 트레이싱, 평가, 드리프트 탐지, RAG 분석, 가드레일 모니터링 | [Phoenix](https://github.com/Arize-ai/phoenix) (오픈소스 버전) |
-| [LangSmith](https://smith.langchain.com/) | 상용 (LangChain) | LangChain/LangGraph 네이티브 트레이싱·평가, 프롬프트 허브 | LangChain 생태계 사용 시 자연스러운 선택 |
+| [Arize AI](https://arize.com/) | 상용 | 트레이싱, 평가, 온라인 평가 | [Phoenix](https://github.com/Arize-ai/phoenix) (오픈소스, 셀프호스트) |
+| [LangSmith](https://smith.langchain.com/) | 상용 (LangChain) | 트레이싱, 온라인 평가, 비용·지연 모니터링 | LangChain 외 프레임워크도 지원 |
 | [Langfuse](https://langfuse.com/) | 오픈소스 | 셀프호스팅 가능, 프롬프트 관리·트레이싱·비용 추적 | 벤더 종속 없이 자체 운영 가능 |
-| [Weights & Biases (Weave)](https://wandb.ai/site/weave) | 상용 | 실험 추적 + LLM 트레이싱 + 평가 | ML 실험 관리와 통합 |
+| [Weights & Biases (Weave)](https://wandb.ai/site/weave) | 상용 | 에이전트 트레이싱, 평가, 가드레일 | 프로덕션 에이전트 관측 |
 
 **선택 기준:**
 
 - 벤더 네이티브(CloudWatch/Azure Monitor)로 기본 메트릭은 충분하지만, **프롬프트 단위 트레이싱**과 **RAG 파이프라인 디버깅**에는 전문 도구가 필요
-- LangChain 기반이면 LangSmith, 프레임워크 비종속이면 Arize/Langfuse
+- 프레임워크와 무관하게 트레이싱·평가가 필요하면 LangSmith, Arize, Langfuse를 비교
 - 데이터 주권이 중요하면 Langfuse(셀프호스팅) 또는 Arize Phoenix(오픈소스)
 
 ### 에이전트 관측 (Agent Observability)
@@ -133,7 +133,7 @@ AI 에이전트는 단일 LLM 호출과 달리 **멀티스텝 트라젝토리**(
 ## 자주 하는 실수
 
 - **평가 없이 프롬프트/모델을 변경하고 배포** — 회귀 테스트를 하지 않아 기존에 잘 동작하던 응답 품질이 갑자기 저하됨
-- **프롬프트/응답 로그에 PII를 그대로 저장** — 마스킹 없이 로그를 저장하여 개인정보보호법 위반 및 데이터 유출 위험
+- **프롬프트/응답 로그에 PII를 그대로 저장** — 마스킹 없이 로그를 저장하여 개인정보 규제 위반 및 데이터 유출 위험
 - **모델 Fallback 전략 없이 단일 모델에 의존** — 벤더 Rate Limit이나 장애 시 서비스 전체가 중단됨
 
 ## 체크리스트

@@ -67,24 +67,24 @@ RAG retrieval/response quality metrics (Recall@K, MRR, NDCG, Faithfulness, Answe
 
 Vendor-specific monitoring:
 - AWS: CloudWatch + Bedrock metrics (InvocationLatency, InputTokenCount, OutputTokenCount)
-- Azure: Azure Monitor + AI Studio metrics
-- Google Cloud: Cloud Monitoring + Vertex AI metrics
+- Azure: Azure Monitor Application Insights + Foundry monitoring
+- Google Cloud: Cloud Monitoring + Gemini platform model observability
 
 ### LLM Observability Platforms
 
-Beyond vendor-native monitoring, specialized observability tools exist for LLM workloads. They provide integrated prompt tracing, RAG quality analysis, cost tracking, and evaluation automation.
+Beyond vendor-native monitoring, specialized observability tools exist for LLM workloads. Tracing, evaluation, and cost tracking differ by product.
 
 | Product | Type | Key Features | Notes |
 | --- | --- | --- | --- |
-| [Arize AI](https://arize.com/) | Commercial | Tracing, eval, drift detection, RAG analysis, guardrail monitoring | [Phoenix](https://github.com/Arize-ai/phoenix) (open-source version) |
-| [LangSmith](https://smith.langchain.com/) | Commercial (LangChain) | LangChain/LangGraph native tracing & eval, prompt hub | Natural choice when already using the LangChain ecosystem |
+| [Arize AI](https://arize.com/) | Commercial | Tracing, evaluation, online evaluation | [Phoenix](https://github.com/Arize-ai/phoenix) (open source, self-hosted) |
+| [LangSmith](https://smith.langchain.com/) | Commercial (LangChain) | Tracing, online evaluation, cost and latency monitoring | Supports frameworks other than LangChain |
 | [Langfuse](https://langfuse.com/) | Open-source | Self-hostable, prompt management, tracing, cost tracking | Self-operable without vendor lock-in |
-| [Weights & Biases (Weave)](https://wandb.ai/site/weave) | Commercial | Experiment tracking + LLM tracing + eval | Integrates with ML experiment management |
+| [Weights & Biases (Weave)](https://wandb.ai/site/weave) | Commercial | Agent tracing, evaluation, guardrails | Production agent observability |
 
 **Selection criteria:**
 
 - Vendor-native tools (CloudWatch/Azure Monitor) cover basic metrics, but **prompt-level tracing** and **RAG pipeline debugging** require a dedicated tool
-- LangSmith for LangChain-based stacks; Arize/Langfuse for framework-agnostic stacks
+- If you need tracing and evaluation independent of framework, compare LangSmith, Arize, and Langfuse
 - Langfuse (self-hosted) or Arize Phoenix (open-source) when data sovereignty matters
 
 ### Agent Observability

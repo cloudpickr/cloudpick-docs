@@ -173,27 +173,30 @@ This document covers Slurm only up to the orchestrator-choice axis, delegating d
 ### AWS
 
 - [Elastic Fabric Adapter (EFA)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html)
-- [SageMaker HyperPod](https://aws.amazon.com/sagemaker/hyperpod/)
+- [SageMaker HyperPod](https://aws.amazon.com/sagemaker/ai/hyperpod/)
 - [SageMaker HyperPod — Slurm orchestration](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html)
 
 ### Azure
 
-- [GPU-optimized VM sizes](https://learn.microsoft.com/azure/virtual-machines/sizes/overview)
+- [ND GB300-v6 series](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series)
+- [ND MI300X v5 series](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-mi300x-v5-series)
+- [CycleCloud Health Checks](https://learn.microsoft.com/azure/cyclecloud/how-to/healthcheck?view=cyclecloud-8)
 - [Azure CycleCloud](https://learn.microsoft.com/azure/cyclecloud/)
 - [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws)
 
 ### Google Cloud
 
-- [Cloud GPUs](https://cloud.google.com/compute/docs/gpus)
-- [AI Hypercomputer](https://cloud.google.com/ai-hypercomputer)
-- [Cluster Toolkit — self-managed Slurm cluster](https://cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster)
+- [GPU network bandwidth](https://docs.cloud.google.com/compute/docs/gpus/gpu-network-bandwidth)
+- [AI Hypercomputer](https://docs.cloud.google.com/ai-hypercomputer/docs)
+- [Cluster Toolkit — self-managed Slurm cluster](https://docs.cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster)
 - [Cluster Director (product page)](https://cloud.google.com/products/cluster-director)
-- [Cluster Director GA announcement (includes Slurm on GKE Preview)](https://cloud.google.com/blog/products/compute/cluster-director-is-now-generally-available)
+- [Slurm Operator add-on for GKE (Preview)](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview)
 
 ### OCI
 
 - [OCI HPC Cluster Stack — self-deployed Slurm](https://github.com/oracle-quickstart/oci-hpc)
 - [Cluster Networks](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm)
+- [OCI MI300X Quick Start](https://docs.oracle.com/en-us/iaas/Content/Compute/gpu-quick-start/amd/MI300X/README-MI300X.htm)
 - [OCI GPU Compute](https://www.oracle.com/cloud/compute/gpu/)
 
 ### Common

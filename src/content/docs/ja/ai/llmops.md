@@ -67,24 +67,24 @@ RAGの検索・応答品質指標(Recall@K、MRR、NDCG、Faithfulness、Answer 
 
 ベンダー別モニタリング:
 - AWS: CloudWatch + Bedrockメトリクス(InvocationLatency, InputTokenCount, OutputTokenCount)
-- Azure: Azure Monitor + AI Studioメトリクス
-- Google Cloud: Cloud Monitoring + Vertex AIメトリクス
+- Azure: Azure Monitor Application Insights + Foundryモニタリング
+- Google Cloud: Cloud Monitoring + Gemini platformモデル観測
 
 ### LLM Observabilityプラットフォーム
 
-ベンダーネイティブのモニタリングに加え、LLMワークロードに特化した専門的なObservabilityツールがあります。プロンプトトレーシング、RAG品質分析、コスト追跡、評価自動化を統合的に提供します。
+ベンダーネイティブのモニタリングに加え、LLMワークロードに特化した専門的なObservabilityツールがあります。トレーシング、評価、コスト追跡の範囲は製品ごとに異なります。
 
 | 製品 | 種類 | 主な機能 | 参考 |
 | --- | --- | --- | --- |
-| [Arize AI](https://arize.com/) | 商用 | トレーシング、評価、ドリフト検出、RAG分析、ガードレールモニタリング | [Phoenix](https://github.com/Arize-ai/phoenix)(オープンソース版) |
-| [LangSmith](https://smith.langchain.com/) | 商用(LangChain) | LangChain/LangGraphネイティブのトレーシング・評価、プロンプトハブ | LangChainエコシステム利用時の自然な選択 |
+| [Arize AI](https://arize.com/) | 商用 | トレーシング、評価、オンライン評価 | [Phoenix](https://github.com/Arize-ai/phoenix)(オープンソース、セルフホスト) |
+| [LangSmith](https://smith.langchain.com/) | 商用(LangChain) | トレーシング、オンライン評価、コスト・遅延モニタリング | LangChain以外のフレームワークも対応 |
 | [Langfuse](https://langfuse.com/) | オープンソース | セルフホスティング可能、プロンプト管理・トレーシング・コスト追跡 | ベンダーロックインなしで自前運用可能 |
-| [Weights & Biases (Weave)](https://wandb.ai/site/weave) | 商用 | 実験追跡 + LLMトレーシング + 評価 | ML実験管理との統合 |
+| [Weights & Biases (Weave)](https://wandb.ai/site/weave) | 商用 | エージェントトレーシング、評価、ガードレール | 本番エージェントの観測 |
 
 **選定基準:**
 
 - ベンダーネイティブ(CloudWatch/Azure Monitor)で基本的なメトリクスは十分だが、**プロンプト単位のトレーシング**と**RAGパイプラインのデバッグ**には専門ツールが必要
-- LangChainベースならLangSmith、フレームワーク非依存ならArize/Langfuse
+- フレームワークに依存せずトレーシングと評価が必要なら、LangSmith、Arize、Langfuseを比較
 - データ主権が重要ならLangfuse(セルフホスティング)またはArize Phoenix(オープンソース)
 
 ### エージェント観測(Agent Observability)
@@ -133,7 +133,7 @@ AIエージェントは単一のLLM呼び出しとは異なり、**マルチス�
 ## よくある間違い
 
 - **評価なしにプロンプト/モデルを変更してデプロイ** — 回帰テストを行わず、これまで正常に動作していた応答品質が突然低下する
-- **プロンプト/応答ログにPIIをそのまま保存** — マスキングなしにログを保存し、個人情報保護法違反およびデータ漏洩のリスク
+- **プロンプト/応答ログにPIIをそのまま保存** — マスキングなしにログを保存し、個人情報規制違反およびデータ漏洩のリスク
 - **モデルFallback戦略なしに単一モデルに依存** — ベンダーのRate Limitや障害時にサービス全体が停止する
 
 ## チェックリスト

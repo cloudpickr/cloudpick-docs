@@ -173,27 +173,30 @@ Slurm은 이 문서 범위에서 오케스트레이터 선택 축까지만 다�
 ### AWS
 
 - [Elastic Fabric Adapter (EFA)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html)
-- [SageMaker HyperPod](https://aws.amazon.com/sagemaker/hyperpod/)
+- [SageMaker HyperPod](https://aws.amazon.com/sagemaker/ai/hyperpod/)
 - [SageMaker HyperPod — Slurm 오케스트레이션](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-slurm.html)
 
 ### Azure
 
-- [GPU 최적화 VM 크기](https://learn.microsoft.com/azure/virtual-machines/sizes/overview)
+- [ND GB300-v6 시리즈](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series)
+- [ND MI300X v5 시리즈](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-mi300x-v5-series)
+- [CycleCloud Health Checks](https://learn.microsoft.com/azure/cyclecloud/how-to/healthcheck?view=cyclecloud-8)
 - [Azure CycleCloud](https://learn.microsoft.com/azure/cyclecloud/)
 - [CycleCloud Workspace for Slurm](https://learn.microsoft.com/azure/cyclecloud/overview-ccws)
 
 ### Google Cloud
 
-- [Cloud GPUs](https://cloud.google.com/compute/docs/gpus)
-- [AI Hypercomputer](https://cloud.google.com/ai-hypercomputer)
-- [Cluster Toolkit — 자체 관리형 Slurm 클러스터](https://cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster)
+- [GPU 네트워크 대역폭](https://docs.cloud.google.com/compute/docs/gpus/gpu-network-bandwidth)
+- [AI Hypercomputer](https://docs.cloud.google.com/ai-hypercomputer/docs)
+- [Cluster Toolkit — 자체 관리형 Slurm 클러스터](https://docs.cloud.google.com/ai-hypercomputer/docs/create/create-self-managed-slurm-cluster)
 - [Cluster Director (제품 페이지)](https://cloud.google.com/products/cluster-director)
-- [Cluster Director GA 발표 (Slurm on GKE Preview 포함)](https://cloud.google.com/blog/products/compute/cluster-director-is-now-generally-available)
+- [Slurm Operator add-on for GKE (Preview)](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview)
 
 ### OCI
 
 - [OCI HPC Cluster Stack — Slurm 자체 배포](https://github.com/oracle-quickstart/oci-hpc)
 - [Cluster Networks](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingclusternetworks.htm)
+- [OCI MI300X Quick Start](https://docs.oracle.com/en-us/iaas/Content/Compute/gpu-quick-start/amd/MI300X/README-MI300X.htm)
 - [OCI GPU Compute](https://www.oracle.com/cloud/compute/gpu/)
 
 ### 공통

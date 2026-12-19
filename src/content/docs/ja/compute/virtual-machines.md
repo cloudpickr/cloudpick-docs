@@ -30,14 +30,14 @@ description: "汎用、Arm、GPU仮想マシン製品とイメージ(OSテンプ
 | --- | --- | --- |
 | AWS | EC2 Graviton (最新 m9g/c9g/r9g、m8g、t9g（バースト可能、GA）、t4gなど) | 自社設計のArmプロセッサ(最新Graviton5、旧世代Graviton4/3/2も併行提供)。x86に比べ高いコストパフォーマンス。Graviton5のI9g/I9ge/X9g/X9gdはGA、C9gn（Nitro v7ベース）とX9gdzはプレビュー。 |
 | Azure | Cobalt 200 VM（GA） / Cobalt 100 (Dpsv6など) / Dpsv5シリーズ | 自社設計Cobalt 200/100およびAmpere Altraベース。Cobalt 200は一部リージョンで提供し、2026年末までに拡大予定 |
-| Google Cloud | Axion (C4A) / Tau T2A | 自社設計AxionおよびArmベース汎用 |
+| Google Cloud | Axion (C4A, N4A) / Tau T2A | 自社設計AxionおよびArmベース汎用 |
 | OCI | Ampere A1 Compute | Ampere Altraベース。無料枠を提供 |
 
 ### GPU / AIアクセラレータ
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | P7（GA、EC2 Capacity Blocks for ML経由）、P5、**G7**、G5、Inf2、Trn1/Trn2、Trn3（GA） | NVIDIA (Rubin、H100、**RTX PRO 4500 Blackwell**) + 自社チップ(Inferentia、Trainium)。G7は主要クラウド初のRTX PRO Blackwell提供 |
+| AWS | P7（GA、EC2 Capacity Blocks for ML経由）、P5、**G7**、G5、Inf2、Trn1/Trn2、Trn3（GA） | NVIDIA (Rubin、H100、**RTX PRO 4500 Blackwell**) + 自社チップ(Inferentia、Trainium)。G7は主要クラウド初のRTX PRO 4500 Blackwell提供 |
 | Azure | NC、ND、NVシリーズ | NVIDIA A100、H100 |
 | Google Cloud | A3、A2、G2シリーズ + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 自社TPU（第7世代Ironwood/TPU7xはGA、第8世代TPU 8t/8i系は提供予定） |
 | OCI | GPU Instances (A10、A100、H100) | NVIDIA GPU。Bare Metalオプション提供 |
@@ -51,7 +51,7 @@ description: "汎用、Arm、GPU仮想マシン製品とイメージ(OSテンプ
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | AMI (Amazon Machine Image) | Marketplaceでサードパーティイメージを提供 |
-| Azure | VM Image / Shared Image Gallery | |
+| Azure | VM Image / Azure Compute Gallery | |
 | Google Cloud | Image / Image Family | |
 | OCI | Custom Image / Platform Image | Marketplaceでサードパーティイメージを提供 |
 
@@ -72,7 +72,7 @@ VMは**管理負担が最も大きいコンピューティングサービス**�
 | --- | --- |
 | Windowsワークロード + 既存ライセンスの活用 | Azure VM (Hybrid Benefit) |
 | インスタンスタイプの選択肢が最も多く必要なとき | AWS EC2 |
-| CPU/メモリを1 vCPU単位で自由に組み合わせたいとき | Google Cloud Compute Engine (Custom Machine Type) またはOCI (Flexible Shape) |
+| CPU/メモリを柔軟に組み合わせたいとき | Google Cloud Compute Engine (Custom Machine Type) またはOCI (Flexible Shape) |
 | Armベースのコスト削減が目標のとき | AWS EC2 Graviton |
 | 無料枠でArm VMを使用したいとき | OCI Ampere A1 |
 | GPU/AIアクセラレータ + 自社チップ(Inferentia、Trainium)が必要なとき | AWS EC2 (P5、Inf2、Trn1/Trn2/Trn3) |
@@ -86,7 +86,7 @@ VMは**管理負担が最も大きいコンピューティングサービス**�
 | --- | --- | --- | --- |
 | **オンデマンド (On-Demand / Pay-As-You-Go)** | 使用した分だけ秒/時間単位で課金 | 0% (基準価格) | なし |
 | **予約 (Reserved)** | 1年または3年契約 | 最大72% | 使用しなくても料金が発生 |
-| **利用コミット割引 (Savings Plans / Savings Plan / CUD)** | 時間あたりの利用金額を契約 | 最大72% | 柔軟だが利用量のコミットが必要 |
+| **利用コミット割引 (Savings Plans / Savings Plan / CUD)** | 時間あたりの利用金額を契約 | 最大72%（Azure最大65%） | 柔軟だが利用量のコミットが必要 |
 | **Spot / Preemptible** | 余剰キャパシティを安価に利用 | 最大90% | いつでも回収される可能性あり |
 | **Reserved Capacity** | 特定のAZ/ゾーンにキャパシティを予約 | — | キャパシティ確保を保証 |
 
@@ -125,7 +125,7 @@ VMは**管理負担が最も大きいコンピューティングサービス**�
 
 - [ ] ワークロードの特性(CPU/メモリ/GPU)に合ったインスタンスファミリーを選択したか
 - [ ] 安定利用のワークロードに対して予約インスタンスまたはSavings Plansを適用したか
-- [ ] OSパッチ、セキュリティアップデートの自動化(SSM、Update Managementなど)が構成されているか
+- [ ] OSパッチ、セキュリティアップデートの自動化(SSM、Azure Update Managerなど)が構成されているか
 
 ## 参考資料
 

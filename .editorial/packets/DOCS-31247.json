@@ -1,0 +1,27 @@
+{
+"schema_version":1,
+"jira_key":"DOCS-31247",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["축1 기존 문서 전체 공식 출처 대조 및 확인된 세 로케일 동시 정정.","문서 기준 마커는 유지한다.","미확인 보류: OCI WebSocket·GraphQL 제한 명시, API Hub 에이전트 평가·Git 동기화, 벤더 콘솔 배포 전 테스트 범위. #352 API 키 줄은 별도 수정본에서 확인."],
+"target_path":"src/content/docs/ko/networking/api-gateway.md",
+"changed_paths":["src/content/docs/ko/networking/api-gateway.md","src/content/docs/en/networking/api-gateway.md","src/content/docs/ja/networking/api-gateway.md"],
+"generated_by_llm":true,
+"writer":{"model":"gpt-6.2-sol","provider":"openai"},
+"claim_ledger":[
+{"claim":"개발자 포털은 Azure API Management처럼 해당 기능을 지원하는 제품에서 제공한다.","source_url":"https://learn.microsoft.com/azure/api-management/developer-portal-overview","quote":"The API Management developer portal is an automatically generated, fully customizable website","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Apigee는 API 참조 문서를 개발자 포털에 게시할 수 있다.","source_url":"https://docs.cloud.google.com/apigee/docs/api-platform/publish/portal/publish-apis","quote":"interactive API reference documentation","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"API Gateway는 정책으로 JWT 유효성을 직접 검증할 수 있다.","source_url":"https://learn.microsoft.com/azure/api-management/validate-jwt-policy","quote":"The validate-jwt policy enforces existence and validity","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Apigee의 요청 사용량 쿼터는 Quota 정책으로 설정한다.","source_url":"https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/quota-policy","quote":"Quota policy","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"OCI API Gateway는 entitlement가 포함된 사용량 계획을 지원한다.","source_url":"https://docs.oracle.com/en-us/iaas/Content/APIGateway/Tasks/apigatewaydefiningusageplans.htm","quote":"create a usage plan definition that includes an entitlement","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Apigee 커스텀 호스트 이름은 환경 그룹에 설정한다.","source_url":"https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview","quote":"You define hostnames on your environment groups","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"OCI API Gateway 커스텀 도메인은 사용자 지정 TLS 인증서를 쓴다.","source_url":"https://docs.oracle.com/en-us/iaas/Content/APIGateway/Tasks/apigatewaysettingupcustomdomainscerts.htm","quote":"you must obtain a custom TLS certificate","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Azure API Management는 WebSocket 패스스루를 지원한다.","source_url":"https://learn.microsoft.com/azure/api-management/websocket-api","quote":"API Management supports WebSocket passthrough.","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Apigee는 WebSocket 패스스루를 지원한다.","source_url":"https://docs.cloud.google.com/apigee/docs/api-platform/develop/websocket-config?hl=en","quote":"Apigee acts as a pass-through for WebSocket traffic","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Azure API Management는 GraphQL API를 지원한다.","source_url":"https://learn.microsoft.com/azure/api-management/graphql-apis-overview","quote":"API Management helps you import, manage, protect, test, publish, and monitor GraphQL APIs.","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Apigee에는 GraphQL 정책이 있다.","source_url":"https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/graphql-policy","quote":"The GraphQL policy parses GraphQL payloads","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"AWS AppSync는 GraphQL과 Pub/Sub API를 지원한다.","source_url":"https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html","quote":"GraphQL and Pub/Sub APIs","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"AWS HTTP API는 저비용 옵션이며 REST API에는 요청 검증과 사용량 계획 같은 추가 기능이 있다.","source_url":"https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html","quote":"at a lower price. Choose REST APIs if you need features such as API keys, per-client throttling, request","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Apigee API Hub는 에이전트 등록을 프리뷰로 제공한다.","source_url":"https://docs.cloud.google.com/apigee/docs/apihub/release-notes","quote":"Agent registration with A2A agent cards, and AWS Bedrock AgentCore and Azure AI Foundry agent plugins (Preview)","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"}
+]
+}

@@ -9,7 +9,7 @@ description: "Compares the role of API Gateway, authentication integration, and 
 
 When exposing backend services externally as APIs, implementing authentication, rate limiting, request transformation, and monitoring separately for every service creates duplication. **API Gateway** acts as a front door that handles these common concerns in one place.
 
-This is similar to putting authentication/routing logic into a reverse proxy (Nginx, HAProxy) on-premises, but a cloud API Gateway is managed and provides integrated scaling, monitoring, and even a developer portal.
+Like an on-premises reverse proxy (Nginx, HAProxy), it forwards requests. Managed gateways provide monitoring, and Azure API Management and Apigee also provide developer portals.
 
 ### Key Features
 
@@ -22,7 +22,7 @@ This is similar to putting authentication/routing logic into a reverse proxy (Ng
 
 ### Authentication/Authorization Integration
 
-API Gateway itself doesn't handle authentication logic — it integrates with an external authentication service.
+An API gateway can validate JWTs through a policy or integrate with an external identity provider or custom authorizer.
 
 | Vendor | Authentication service | Notes |
 | --- | --- | --- |
@@ -38,18 +38,18 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 
 | Feature | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Usage plans/quotas** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Rate Limiting | Rate Limiting Policy |
+| **Usage plans/quotas** | Usage Plans + API Keys | Subscription + Quota Policy | Apigee Quota Policy | Usage Plans + Entitlements |
 | **Request validation** | Request Validator (model schema) | APIM Policy (validate-content) | Apigee OAS Validation | Request Validation Policy |
-| **Custom domain** | Custom Domain + ACM certificate | Custom Domain + Managed Certificate | Custom Domain + SSL | Custom Domain + SSL certificate |
-| **WebSocket** | WebSocket API | — (separate SignalR) | — (separate Firebase Realtime) | — |
-| **GraphQL** | AppSync | — (3rd party) | — (3rd party) | — |
+| **Custom domain** | Custom Domain + ACM certificate | Custom Domain + certificate | Apigee environment group hostname + TLS | Custom Domain + TLS certificate |
+| **WebSocket** | WebSocket API | WebSocket passthrough | Apigee WebSocket passthrough | — |
+| **GraphQL** | AppSync GraphQL API | GraphQL API | Apigee GraphQL policy | — |
 
 ## Product Comparison
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | API Gateway (REST/HTTP/WebSocket) | Native integration with Lambda. Ideal for serverless API composition |
-| AWS | AppSync | GraphQL-only. Supports real-time subscriptions |
+| AWS | AppSync | GraphQL and Pub/Sub APIs. Supports real-time subscriptions |
 | AWS | Amazon Bedrock Gateway | Gated preview for select customers. Controls model access and spending limits. |
 | Azure | API Management (APIM) | Built-in developer portal. Unifies multicloud/hybrid APIs. The separate Azure AI Gateway service (GA) governs AI models and MCP tools. |
 | Google Cloud | Apigee | Enterprise API management platform. Analytics/monetization features |
@@ -58,7 +58,7 @@ API Gateway itself doesn't handle authentication logic — it integrates with an
 
 ## Key Differences
 
-**AWS API Gateway** — Has the deepest integration with Lambda, optimized for exposing serverless backends as APIs. It's split into 3 types for different purposes (REST API / HTTP API / WebSocket API), and HTTP API costs about 1/3 of REST API. Most new projects start with HTTP API, choosing REST API only when caching, WAF, or Usage Plans are needed.
+**AWS API Gateway** — Integrates with Lambda to expose serverless backends. It offers REST APIs, HTTP APIs, and WebSocket APIs. HTTP APIs can reduce costs. REST APIs support additional features such as caching, AWS WAF, usage plans, and request validation.
 
 Amazon Bedrock Gateway and smart routing entered gated preview for select customers on December 1, 2026. Bedrock Gateway authenticates requests through an IdP such as Okta or Microsoft Entra ID, or through AWS IAM. It controls model access per user or group and enforces daily, weekly, or monthly dollar spending limits. It connects to Bedrock models and supported external providers, with configurable fallback models for when a model is unavailable.
 
@@ -72,7 +72,7 @@ The resource type cannot be changed in place. Create a new resource and update t
 
 When authenticating with a key at the new gateway runtime URL, use the `Authorization: Bearer` header. When authenticating with a key on the earlier resource, use the `api-key` header. Other APIM SKUs are unaffected. [Azure AI Gateway migration guide](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — An enterprise platform that manages APIs as a product. A single service handles all protocols, with strengths in API usage analytics, monetization, and partner management. Gemini Code Assist integration for natural-language API spec generation is now GA, and API Hub supports agent registration, assessment, and Git-based synchronization.
+**Google Cloud Apigee** — An API management platform with usage analytics, monetization, and partner management. Natural-language API specification generation with Gemini Code Assist is generally available. Agent registration in API Hub is in preview. API Hub also supports agent assessment and Git-based synchronization.
 
 **OCI API Gateway** — Natively integrates with OCI Functions, and a single service lets you configure authentication (JWT validation), rate limiting, and request transformation as policies.
 

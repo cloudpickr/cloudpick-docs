@@ -37,7 +37,7 @@ flowchart TD
 | --- | --- | --- |
 | AWS | Transit Gateway | AWS Interconnect – multicloud |
 | Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect (AWS GA, Google Cloud preview), Oracle Interconnect |
-| Google Cloud | Cloud Router / NCC | Google Cross-Cloud Interconnect |
+| Google Cloud | Network Connectivity Center (NCC) | Google Cross-Cloud Interconnect |
 | OCI | DRG (Dynamic Routing Gateway) | Oracle Interconnect (Azure, Google Cloud, AWS) |
 
 ## Direct Inter-Vendor Connections (Cross-Cloud Interconnect)
@@ -50,9 +50,9 @@ At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multic
 | --- | --- | --- |
 | [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA. Google Cloud (April 2026), OCI (July 2026, us-east-1). Azure GA (Nov 2026, AWS us-east-1, ap-southeast-2, eu-central-1) |
 | [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | Dedicated connection GA. Partner connection: AWS GA, Azure preview (1 Gbps) |
-| [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. Cross-cloud data transfer is free |
-| [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (July 2026). us-east-1. Cross-cloud data transfer is free |
-| [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/Network/Concepts/access-to-google-cloud-platform.htm) | OCI ↔ Google Cloud | GA. Cross-cloud data transfer is free |
+| [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. No OCI transfer fee. Azure charges depend on the ExpressRoute plan |
+| [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (July 2026). us-east-1. AWS bills hourly by bandwidth and tier |
+| [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-gcp.htm) | OCI ↔ Google Cloud | GA. Cross-cloud data transfer is free |
 
 ### Availability Matrix
 
@@ -69,16 +69,16 @@ At AWS re:Invent in December 2025, AWS and Google Cloud announced a joint multic
 
 | Comparison item | Cross-Cloud Interconnect | Dedicated connection + IX (Direct Connect + ExpressRoute, etc.) |
 | --- | --- | --- |
-| **Path** | Direct inter-vendor connection (single hop) | Via an IX or colocation facility (2-3 hops) |
-| **Setup complexity** | Select the counterpart vendor in the console, then provision | Dedicated connections on both sides + IX port + BGP configuration |
-| **Latency** | Minimal (direct connection within the same metro) | Slightly higher via the IX |
-| **Cost structure** | Port cost + data transfer (free transfer on OCI) | Both-side dedicated connection cost + IX port cost |
-| **Available segments** | Only segments the vendor supports | Any segment where an IX exists |
+| **Path** | Private inter-provider connection | Via an IX or colocation facility |
+| **Setup complexity** | Managed partner connections integrate provisioning. Dedicated connections require setup on both sides | Dedicated connections on both sides + IX port + BGP configuration |
+| **Latency** | Varies by provider connection location and traffic path | Varies by IX location and traffic path |
+| **Cost structure** | Port, circuit, and transfer charges vary by service | Both-side dedicated connection cost + IX port cost |
+| **Available segments** | Only segments supported by the providers | Segments supported by the exchange and both providers |
 
 **Selection criteria:**
 
-- If direct inter-vendor connectivity is supported for the segment, Cross-Cloud Interconnect is simpler and has lower latency
-- For segments not yet supported, or when on-premises must also be connected, use the IX-based approach
+- A supported managed inter-provider connection can reduce provisioning steps
+- Consider an IX for segments without managed connectivity. For on-premises connectivity, consider an IX or dedicated connection
 
 ## Egress Cost Comparison
 

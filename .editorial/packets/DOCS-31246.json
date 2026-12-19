@@ -1,0 +1,23 @@
+{
+"schema_version":1,
+"jira_key":"DOCS-31246",
+"policy_action":"update",
+"tier_hint":"B",
+"tier_reasons":["축1 기존 문서 전체 공식 출처 대조 및 확인된 세 로케일 동시 정정.","문서 기준 마커는 유지한다.","미확인 보류: 허브 위치의 보편 규칙, 압축·캐싱의 일반화, 야간 배치 비용, 조건부 포워딩의 필수 여부. #351 FastConnect 줄은 별도 수정본에서 확인."],
+"target_path":"src/content/docs/ko/networking/multicloud-connectivity.md",
+"changed_paths":["src/content/docs/ko/networking/multicloud-connectivity.md","src/content/docs/en/networking/multicloud-connectivity.md","src/content/docs/ja/networking/multicloud-connectivity.md"],
+"generated_by_llm":true,
+"writer":{"model":"gpt-6.2-sol","provider":"openai"},
+"claim_ledger":[
+{"claim":"Google Cloud의 내부 트랜짓 허브는 Network Connectivity Center에서 제공한다.","source_url":"https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview","quote":"An NCC hub is a global resource","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Oracle Interconnect for Azure의 OCI 쪽 FastConnect 전송은 별도 전송량 요금이 없다.","source_url":"https://docs.oracle.com/en/solutions/learn-cross-cloud-interconnect/select-intercloud-connectivity-method1.html","quote":"There's no separate charge for data transfer.","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Azure ExpressRoute 전송 포함 여부는 요금제에 따라 결정된다.","source_url":"https://azure.microsoft.com/pricing/details/expressroute/","quote":"All inbound and outbound data transfer is free of charge.","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"OCI 연결의 AWS 쪽 Interconnect 비용은 대역폭과 티어별 시간 요금이다.","source_url":"https://aws.amazon.com/interconnect/multicloud/pricing/","quote":"you are charged hourly for each interconnect based on your selected bandwidth","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Oracle Interconnect for Google Cloud의 공식 링크는 multicloud/interconnect-gcp.htm이다.","source_url":"https://docs.oracle.com/iaas/Content/Network/Concepts/access-to-google-cloud-platform.htm","quote":"Oracle Interconnect for Google Cloud lets you create a cross-cloud connection","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"Google은 전용 연결과 관리형 파트너 연결의 설정 및 연결 위치를 구분한다.","source_url":"https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview","quote":"Compare Cross-Cloud Interconnect to partner Cross-Cloud Interconnect","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"교환 사업자 경유 연결은 참여 벤더의 연결 시설과 교환 사업자를 함께 사용한다.","source_url":"https://docs.oracle.com/en/solutions/learn-cross-cloud-interconnect/select-intercloud-connectivity-method1.html","quote":"Connect through a cloud exchange provider such as Megaport or Equinix.","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"AWS 관리형 인터커넥트는 수동 설정 단계를 줄인다.","source_url":"https://aws.amazon.com/blogs/aws/aws-interconnect-is-now-generally-available-with-a-new-option-to-simplify-last-mile-connectivity/","quote":"removing the friction of discovering partners and the complexity of manual network configurations","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"사업자 및 연결 유형에 따라 인터커넥트 비용은 포트·회선·전송 요금의 조합이 다르다.","source_url":"https://cloud.google.com/network-connectivity/interconnect/pricing","quote":"Google charges you on an hourly basis for Partner Cross-Cloud Interconnect transports.","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"},
+{"claim":"전용 연결과 교환 사업자 경유는 필요에 따라 선택할 수 있는 별도의 방식이다.","source_url":"https://docs.oracle.com/en/solutions/learn-cross-cloud-interconnect/select-intercloud-connectivity-method1.html","quote":"Use a direct cross-cloud interconnect service","checked_at":"2026-12-19T03:04:36Z","volatile":true,"status":"verified"}
+]
+}

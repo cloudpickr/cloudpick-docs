@@ -54,9 +54,9 @@ The fastest way to get started. Builds an IPsec tunnel over the internet.
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Service name** | Site-to-Site VPN | VPN Gateway | Cloud VPN | Site-to-Site VPN |
-| **Max bandwidth** | 1.25 Gbps (per tunnel) | 10 Gbps (VpnGw5) | 3 Gbps (HA VPN) | 250 Mbps (per tunnel) |
+| **Max bandwidth** | 5 Gbps (large bandwidth tunnel; standard 1.25 Gbps) | 10 Gbps (VpnGw5AZ) | 3 Gbps (HA VPN) | Internet-dependent (multi-tunnel ECMP scaling) |
 | **HA configuration** | 2 tunnels provided by default | Active-Active mode | HA VPN (99.99% SLA) | Redundant tunnels recommended |
-| **Cost (example)** | ~$0.05/h + egress | ~$0.19/h (VpnGw1) | ~$0.075/h + egress | Hourly billing + egress. Varies by region |
+| **Cost (example)** | $0.05/h (standard, US) + egress | Hourly billing + egress (varies by SKU/region) | $0.05–$0.075/h (per tunnel) + egress | Free VPN connection + egress (10TB/month free) |
 
 > The figures above are as of the time of writing and are subject to change. Check each vendor's official pricing for the latest figures.
 

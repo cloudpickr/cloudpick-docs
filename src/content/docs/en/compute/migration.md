@@ -117,17 +117,17 @@ Items to verify at the actual cutover moment.
 ## Migration tools
 
 :::note
-**AI-assisted migration:** Each CSP offers services that use AI to automate migration assessment, code conversion, and testing. Notable examples include [AWS Transform](https://aws.amazon.com/transform/) (AI-based code conversion), [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) (an agent-led solution unifying Azure Migrate and GitHub Copilot modernization — the existing migration agent and GitHub Copilot rulebooks/BYOM are GA, while integrated app/database modernization and BizTalk → Logic Apps migration are in Public Preview), and [Google Cloud Dual Run](https://cloud.google.com/blog/products/databases/dual-run-for-mainframe-modernization) (parallel mainframe validation). These can significantly reduce manual analysis time for large-scale legacy conversions, but AI output still requires validation.
+**AI-assisted migration:** Each CSP offers services that use AI to automate migration assessment, code conversion, and testing. Notable examples include [AWS Transform](https://aws.amazon.com/transform/) (agentic AI discovery, migration, and code modernization), [Azure Catalyst](https://azure.microsoft.com/products/catalyst/) (formerly Azure Migrate — unified assessment and migration; the conversational planning Azure Catalyst agent is in Preview), [Google Cloud Dual Run](https://docs.cloud.google.com/mainframe-dual-run/docs/dual-run-overview) (parallel mainframe validation), and [Mainframe Assessment Tool](https://docs.cloud.google.com/mainframe-assessment-tool/docs/overview). These can significantly reduce manual analysis time for large-scale legacy conversions, but AI output still requires validation.
 :::
 
 ### Assessment and discovery
 
 | Vendor | Product | Capability |
 | --- | --- | --- |
-| AWS | [Application Discovery Service](https://aws.amazon.com/application-discovery/) | Agent-based/agentless on-premises inventory collection |
-| AWS | [Migration Hub](https://aws.amazon.com/migration-hub/) | Central migration dashboard |
-| Azure | [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/) | Assessment plus integrated server/DB migration (now part of Azure Catalyst) |
-| Google Cloud | [Migration Center](https://cloud.google.com/migration-center/docs) | Portfolio assessment, dependency mapping |
+| AWS | [AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html) (replacing Application Discovery Service) | Agentic AI on-premises inventory collection and analysis (ADS closed to new customers, retiring March 2027) |
+| AWS | [Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html) (retiring March 2027) | Legacy central migration dashboard (AWS recommends moving to AWS Transform) |
+| Azure | [Azure Catalyst](https://learn.microsoft.com/azure/migrate/migrate-services-overview) (formerly Azure Migrate) | Unified assessment and server, database, and web app migration |
+| Google Cloud | [Migration Center](https://docs.cloud.google.com/migration-center/docs) | Portfolio assessment, dependency mapping |
 | OCI | [Cloud Migrations](https://docs.oracle.com/en-us/iaas/Content/cloud-migration/home.htm) | Integrated assessment and execution |
 
 ### VM/server migration

@@ -138,7 +138,7 @@ AI 에이전트, 서비스 계정, CI/CD 파이프라인 봇 등 비인간 ID의
 
 #### Microsoft Entra Agent ID
 
-Microsoft는 AI 에이전트를 디렉터리에서 독립 관리되는 1급 ID(first-class identity)로 다루는 [Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview)를 도입했습니다 (Build 2025). 에이전트에 조건부 액세스, 수명주기 관리, 감사 로그가 사람 ID와 동일하게 적용됩니다. 에이전트 도입 거버넌스 상세는 [AI 에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
+Microsoft는 AI 에이전트를 디렉터리에서 독립 관리되는 1급 ID(first-class identity)로 다루는 [Entra Agent ID](https://learn.microsoft.com/entra/agent-id/)를 정식 제공합니다 (GA). 에이전트에 조건부 액세스, 수명주기 관리, 감사 로그가 사람 ID와 동일하게 적용됩니다. 에이전트 도입 거버넌스 상세는 [AI 에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
 
 ### 워크로드 ID 강화
 
@@ -146,7 +146,7 @@ Microsoft는 AI 에이전트를 디렉터리에서 독립 관리되는 1급 ID(f
 | --- | --- |
 | **Microsoft** | Entra Workload ID에 Conditional Access + 지속적 접근 평가(CAE) 적용 |
 | **AWS** | 멤버 계정 루트 사용자 MFA 필수화, IAM 역할/OIDC 공급자 쿼터 증가. 기존 IAM 역할 위에 SPIFFE 호환 검증 가능 에이전트·워크로드 ID를 부여하는 IAM for agents(Preview, 2026-12-01; Amazon EKS·Bedrock AgentCore Runtime/Gateway 지원) 추가 |
-| **Google Cloud** | Workforce Identity Federation 확장 — 동기화 없는 속성 기반 SSO, 컨텍스트 인식 IAM. AI 에이전트가 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드에 인증하는 Agent Identity 정식 제공(GA, 2026-11-23) |
+| **Google Cloud** | Workforce Identity Federation 확장 — 동기화 없는 속성 기반 SSO, 컨텍스트 인식 IAM. AI 에이전트가 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드에 인증하는 Agent Identity 정식 제공(GA, 2026-11-23; 리전·멀티리전 엔드포인트 GA 2026-12-08) |
 
 멀티클라우드/하이브리드 환경에서는 **SPIFFE/SPIRE** (CNCF Graduated)로 워크로드 간 상호 인증을 표준화할 수 있습니다. 단기 자격 증명(X.509 SVID, JWT)을 자동 발급/회전하여 장기 시크릿을 제거합니다.
 
@@ -157,7 +157,7 @@ Microsoft는 AI 에이전트를 디렉터리에서 독립 관리되는 1급 ID(f
 | 구성 요소 | 역할 | Zero Trust 연관 |
 | --- | --- | --- |
 | **CSPM** | 클라우드 구성 오류 탐지 | 잘못 열린 접근 경로 사전 차단 |
-| **CIEM** | 클라우드 ID/권한 관리 | 과도한 권한 탐지, 비인간 ID 포함. Azure: Entra Permissions Management는 2025.04부터 **독립 SKU 신규 판매를 중단**하고 핵심 CIEM 기능을 Defender for Cloud CSPM에 통합. 기존 고객은 기존 라이선스 조건에 따라 계속 사용 가능 |
+| **CIEM** | 클라우드 ID/권한 관리 | 과도한 권한 탐지, 비인간 ID 포함. Azure: Entra Permissions Management는 2025.04 신규 판매 중단 후 **2025.11.01 공식 종료**(지원 중단)되었으며, 핵심 CIEM 기능은 Defender for Cloud CSPM에 통합 |
 | **CWPP** | 워크로드 런타임 보호 | 침해 가정 하의 실행 시점 방어 |
 
 이 세 요소를 ID 중심으로 통합 관리하는 것이 현재 방향이며, 구성 오류(misconfiguration)와 권한 확산(privilege sprawl)이 클라우드 침해의 주요 경로로 지목되고 있습니다.

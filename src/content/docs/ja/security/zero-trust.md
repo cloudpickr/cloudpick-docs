@@ -138,7 +138,7 @@ AIエージェント、サービスアカウント、CI/CDパイプラインボ�
 
 #### Microsoft Entra Agent ID
 
-Microsoftは、AIエージェントをディレクトリ内で独立管理される1級ID(first-class identity)として扱う[Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview)を導入しました (Build 2025)。エージェントには、条件付きアクセス、ライフサイクル管理、監査ログが人間IDと同様に適用されます。エージェント導入のガバナンス詳細は[AIエージェント導入ガイド](../../ai/agent-adoption/)を参照してください。
+Microsoftは、AIエージェントをディレクトリ内で独立管理される1級ID(first-class identity)として扱う[Entra Agent ID](https://learn.microsoft.com/entra/agent-id/)を正式提供しています (GA)。エージェントには、条件付きアクセス、ライフサイクル管理、監査ログが人間IDと同様に適用されます。エージェント導入のガバナンス詳細は[AIエージェント導入ガイド](../../ai/agent-adoption/)を参照してください。
 
 ### ワークロードIDの強化
 
@@ -146,7 +146,7 @@ Microsoftは、AIエージェントをディレクトリ内で独立管理され
 | --- | --- |
 | **Microsoft** | Entra Workload IDにConditional Access＋継続的アクセス評価(CAE)を適用 |
 | **AWS** | メンバーアカウントのルートユーザーMFA必須化、IAMロール/OIDCプロバイダーのクォータ増加。既存IAMロールの上でSPIFFE準拠の検証可能なエージェント・ワークロードIDを付与するIAM for agents（Preview、2026年12月1日。Amazon EKS・Bedrock AgentCore Runtime/Gateway対応）を追加 |
-| **Google Cloud** | Workforce Identity Federationの拡張 — 同期不要の属性ベースSSO、コンテキスト認識IAM。AIエージェントが独自のIDで外部サービスおよびCloud Run・GKEワークロードに認証するAgent Identityが正式提供（GA、2026年11月23日） |
+| **Google Cloud** | Workforce Identity Federationの拡張 — 同期不要の属性ベースSSO、コンテキスト認識IAM。AIエージェントが独自のIDで外部サービスおよびCloud Run・GKEワークロードに認証するAgent Identityが正式提供（GA、2026年11月23日。リージョン・マルチリージョンエンドポイントGA 2026年12月8日） |
 
 マルチクラウド/ハイブリッド環境では、**SPIFFE/SPIRE** (CNCF Graduated)によりワークロード間の相互認証を標準化できます。短期認証情報(X.509 SVID、JWT)を自動発行/ローテーションすることで、長期シークレットを排除します。
 
@@ -157,7 +157,7 @@ Microsoftは、AIエージェントをディレクトリ内で独立管理され
 | 構成要素 | 役割 | Zero Trustとの関連 |
 | --- | --- | --- |
 | **CSPM** | クラウド構成ミスの検知 | 誤って開放されたアクセス経路の事前遮断 |
-| **CIEM** | クラウドID/権限管理 | 過剰権限の検知、非人間IDを含む。Azure: Entra Permissions Managementは2025年4月から**独立SKUの新規販売を終了**し、中核CIEM機能をDefender for Cloud CSPMへ統合。既存顧客は既存のライセンス条件に基づき継続利用可能 |
+| **CIEM** | クラウドID/権限管理 | 過剰権限の検知、非人間IDを含む。Azure: Entra Permissions Managementは2025年4月に新規販売を終了し、**2025年11月1日に正式終了**(サポート終了)となり、中核CIEM機能はDefender for Cloud CSPMへ統合 |
 | **CWPP** | ワークロードランタイム保護 | 侵害を前提とした実行時点での防御 |
 
 この3要素をID中心に統合管理することが現在の方向性であり、構成ミス(misconfiguration)と権限拡散(privilege sprawl)がクラウド侵害の主要な経路として指摘されています。

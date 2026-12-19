@@ -95,17 +95,17 @@ AI 시스템의 7단계 수명주기, 배포 단계별 책임 경계, 그리고 
 
 - [ ] 코드 커밋부터 프로덕션 배포까지 자동화된 파이프라인이 존재하는가?
 - [ ] 개발자가 프로덕션 메트릭과 로그를 직접 확인할 수 있는가?
-- [ ] 배포 빈도, 리드 타임, 변경 실패율, 복구 시간(DORA 4 Metrics)을 측정하고 있는가?
+- [ ] 배포 빈도, 변경 리드 타임, 실패 배포 복구 시간, 변경 실패율, 배포 재작업률(DORA 5대 지표)을 측정하고 있는가?
 
 ## 참고하기
 
 ### AWS
 
-- [AWS DevOps 가이드](https://docs.aws.amazon.com/ko_kr/whitepapers/latest/introduction-devops-aws/introduction-devops-aws.html)
+- [AWS DevOps 가이드](https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/)
 
 ### Azure
 
-- [Azure DevOps 소개](https://learn.microsoft.com/ko-kr/devops/what-is-devops)
+- [Azure DevOps 소개](https://learn.microsoft.com/devops/what-is-devops)
 
 ### Google Cloud
 

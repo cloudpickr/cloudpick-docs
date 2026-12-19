@@ -48,7 +48,7 @@ The first thing to decide in AI adoption is not "which technology" but **"throug
 | --- | --- | --- | --- |
 | **① Conversational AI apps & platforms** | Subscribe to finished chatbots/copilots and use them right away. Build internal bots with no-code builders | Non-technical staff, business planners | ChatGPT, Gemini app, Microsoft 365 Copilot, Copilot Studio |
 | **② AI coding tools** | Developers delegate code writing/editing to AI in the IDE or terminal | Software engineers | GitHub Copilot, Claude Code, Codex, Kiro, Grok Build |
-| **③ API & SDK** | Apps and agents call models programmatically and embed them in products | Development teams, system integrators | Amazon Bedrock API, Azure Foundry SDK, api.openai.com |
+| **③ API & SDK** | Apps and agents call models programmatically and embed them in products | Development teams, system integrators | Amazon Bedrock API, Microsoft Foundry SDK, api.openai.com |
 
 :::note
 - **①→②→③ is not a sequence (maturity ladder).** It is a choice based on **the primary interface** according to "who is doing what."
@@ -88,10 +88,10 @@ The unit a model uses to process text. Roughly one word ≈ 1–2 tokens. Most A
 
 | Generation | Core Tech | What It Does | Cloud Services |
 | --- | --- | --- | --- |
-| **Traditional ML** | Regression, classification, clustering, trees | Predict/classify structured data (churn, anomaly detection, recommendations) | SageMaker AI, Azure ML, Vertex AI, OCI Data Science |
+| **Traditional ML** | Regression, classification, clustering, trees | Predict/classify structured data (churn, anomaly detection, recommendations) | SageMaker AI, Azure ML, Gemini platform (formerly Vertex AI), OCI Data Science |
 | **Deep Learning** | CNN, RNN, Transformer | Process unstructured data (image recognition, speech, translation) | GPU instances + ML platforms |
-| **Generative AI** | Foundation models (LLM, multimodal) | Generate text/image/code/speech | Bedrock, Microsoft Foundry, Gemini |
-| **Agentic AI** | LLM + tool use + autonomous execution | Given a goal, plans, executes, and verifies on its own | AgentCore, Foundry Agents, Gemini Agent Platform |
+| **Generative AI** | Foundation models (LLM, multimodal) | Generate text/image/code/speech | Bedrock, Microsoft Foundry, Gemini platform, OCI Enterprise AI |
+| **Agentic AI** | LLM + tool use + autonomous execution | Given a goal, plans, executes, and verifies on its own | Bedrock AgentCore, Foundry Agent Service, Gemini platform, OCI Enterprise AI |
 
 :::note
 Traditional ML remains active where data pipelines exist; deep learning thrives for specialized workloads such as image and speech. For a detailed comparison of per-generation vendor services and models, see [AI Platform and Model Comparison](../../ai/ai-ml/). For structured-data prediction and training your own models (traditional ML pipelines), see [ML Platforms](../../ai/ai-ml/#ml-platforms).
@@ -113,7 +113,7 @@ graph TD
 
 ### Stage 1: API Call
 
-The simplest starting point. Send a question to one of Amazon Bedrock, Microsoft Foundry, Gemini Enterprise, or OCI Enterprise AI and receive an answer. Ready to use for chatbots, document summarization, translation, and similar tasks. See [AI Platform and Model Comparison](../../ai/ai-ml/) for vendor comparisons, and [When This Helps](../../ai/ai-ml/#when-this-helps) for a broader list of use cases.
+The simplest starting point. Send a question to one of Amazon Bedrock, Microsoft Foundry, Gemini platform, or OCI Enterprise AI and receive an answer. Ready to use for chatbots, document summarization, translation, and similar tasks. See [AI Platform and Model Comparison](../../ai/ai-ml/) for vendor comparisons, and [When This Helps](../../ai/ai-ml/#when-this-helps) for a broader list of use cases.
 
 ### Stage 2: Prompt Engineering
 
@@ -183,23 +183,23 @@ The table below takes a beginner's **learning-order** view (simple → advanced)
 
 ### AWS
 - [Amazon Bedrock](https://aws.amazon.com/bedrock/)
-- [Amazon Nova 2 Model Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-nova.html)
+- [Amazon Nova 2 Model Guide](https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html)
 
 ### Azure
-- [Microsoft Foundry Documentation](https://learn.microsoft.com/azure/ai-studio/)
+- [Microsoft Foundry Documentation](https://learn.microsoft.com/azure/foundry/)
 - [Microsoft Foundry Portal](https://ai.azure.com/)
 
 ### Google Cloud
-- [Gemini Enterprise Agent Platform](https://cloud.google.com/vertex-ai/docs)
-- [Gemini Models](https://deepmind.google/technologies/gemini/)
+- [Gemini platform Documentation (formerly Vertex AI)](https://docs.cloud.google.com/gemini/platform)
+- [Gemini Models](https://deepmind.google/models/gemini/)
 
 ### OCI
-- [OCI Enterprise AI](https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/)
+- [OCI Enterprise AI](https://www.oracle.com/artificial-intelligence/enterprise-ai/)
 - [Oracle AI Database (Vector Search)](https://www.oracle.com/database/ai-vector-search/)
 
 ### Introductory Resources
 - [AWS — What is Generative AI?](https://aws.amazon.com/what-is/generative-ai/)
-- [Microsoft Learn — Azure OpenAI Service overview](https://learn.microsoft.com/azure/ai-services/openai/overview)
+- [Microsoft Learn — Foundry Models sold by Azure (formerly Azure OpenAI overview)](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure)
 - [Google Cloud — Gen AI Overview](https://cloud.google.com/ai/generative-ai)
 - [Oracle — What Is Generative AI?](https://www.oracle.com/artificial-intelligence/generative-ai/what-is-generative-ai/)
 

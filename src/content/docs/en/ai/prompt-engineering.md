@@ -88,7 +88,7 @@ Sources:
 
 ### Role Assignment (System Prompt / Persona)
 
-Assign a role to shape tone, expertise, and response scope. Most APIs support a separate system prompt.
+Assign a role to shape tone, expertise, and response scope. Claude can take a role in the system prompt. Google says that for many model APIs, system instructions are specified in a dedicated parameter.
 
 ```
 You are a Korean legal expert. Explain in terms a layperson can understand,
@@ -97,7 +97,7 @@ while using legal terminology accurately.
 Question: What do the contract terms '갑' (gap, "Party A") and '을' (eul, "Party B") mean?
 ```
 
-See the [Anthropic guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts) for more on system prompts.
+See the [Anthropic guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and [Gemini platform prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies) for system instructions.
 
 ### Structured Output
 
@@ -117,8 +117,8 @@ Review: "These earbuds are amazing! Great sound quality and long battery life. F
 ```
 
 Some vendors natively support **Structured Outputs**:
-- [Microsoft Foundry Structured Outputs](https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs)
-- [Vertex AI Controlled Generation](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output)
+- [Microsoft Foundry Structured Outputs](https://learn.microsoft.com/azure/foundry/openai/how-to/structured-outputs)
+- [Gemini platform Structured output](https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output)
 
 ### ReAct (Reasoning + Acting)
 
@@ -143,7 +143,7 @@ Answer: The 2024 Olympics host city is Paris, approximately 8,957 km from Seoul.
 Sources:
 - [Yao et al., 2022 — ReAct](https://arxiv.org/abs/2210.03629)
 - [AWS — Tool Use with Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html)
-- [Anthropic — Tool use](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview)
+- [Anthropic — Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 ## Choosing the Right Technique
 
@@ -152,16 +152,16 @@ Knowing the patterns matters less than judging **which technique to use when**. 
 | Situation | Recommended technique | Why / caution |
 | --- | --- | --- |
 | Simple classification/extraction/transformation | Zero-shot | Sufficient without examples; minimizes token waste |
-| Tricky output format or tone | Few-shot | "Show" the format with 2–5 examples; avoid biased examples |
-| Multi-step reasoning, math, logic | Chain-of-Thought | Elicits intermediate reasoning. **But reasoning-specialized models (o-series, reasoning modes) build in CoT, so explicit CoT is unnecessary or even counterproductive** |
+| Tricky output format or tone | Few-shot | Show the format with examples. Claude recommends 3–5 examples |
+| Multi-step reasoning, math, logic | Chain-of-Thought | Claude can use CoT when thinking is off. OpenAI's guide says not to prescribe every intermediate step for GPT-5 reasoning models |
 | Structured output (JSON, etc.) required | Output-format enforcement + schema | **Native structured-output / function-calling APIs** (where supported) are more reliable than prompt instructions |
 | Combined with external tools/search | ReAct / tool calling | Agentic workflow; needs loop-cost and infinite-loop safeguards |
 | Consistent role/policy | System Prompt / Persona | Fixed across the session; must not be overridden by user input |
 
 **By model type:**
 
-- **General models (GPT-6, Claude Sonnet, etc.)**: Few-shot and CoT meaningfully improve quality.
-- **Reasoning-specialized models (o-series, Claude reasoning mode, etc.)**: They reason internally, so "think step by step" instructions are unnecessary, and excessive CoT can hurt performance and cost.
+- **Claude**: When thinking is off, you can fall back on chain-of-thought prompting.
+- **GPT-5 reasoning models**: OpenAI's guide says to give a clear goal, strong constraints, and an explicit output contract without prescribing every intermediate step.
 - **Cost angle**: Few-shot examples and CoT increase input tokens. On high-frequency paths, minimize example count / reasoning length or use prompt caching.
 
 :::note

@@ -71,12 +71,12 @@ Official Rate Limits: [platform.claude.com/docs/en/api/rate-limits](https://plat
 
 | Vendor | Method | When to Use |
 | --- | --- | --- |
-| **Azure PTU** (Provisioned Throughput Unit) | Fixed hourly billing, guaranteed throughput | >150–200M tokens/mo steady traffic |
-| **Bedrock Provisioned Throughput** | Reserved model units (1/6-month commit) | High-volume steady workloads + latency guarantees |
+| **Azure PTU** (Provisioned Throughput Unit) | Hourly billing or a 1-month or 1-year reservation, guaranteed throughput | When steady traffic and guaranteed throughput are required |
+| **Bedrock Provisioned Throughput** | Reserved model units (no commitment, 1 month, 6 months) | Throughput for high-volume steady workloads |
 | **Bedrock On-demand** | Per-token billing, no reservation | Burst/experimental/irregular workloads |
 
 :::note
-Reserved capacity (PTU, Provisioned) incurs cost even when idle. Check vendor pricing pages for exact prices and break-even points.
+Reserved capacity (PTU, Provisioned) incurs cost even when idle. Gemini platform Provisioned Throughput has 1-week, 1-month, 3-month, and 1-year terms. OCI Generative AI dedicated mode uses a Dedicated AI Cluster. Check vendor pricing pages for exact prices and break-even points.
 :::
 
 ---
@@ -87,10 +87,10 @@ Reserved capacity (PTU, Provisioned) incurs cost even when idle. Check vendor pr
 
 | Channel | Cost Tracking | Budget/Alerts | Team Allocation |
 | --- | --- | --- | --- |
-| **OpenAI** | Platform Usage Dashboard | Per-project monthly budget cap | Projects + API Keys |
-| **Anthropic** | Console usage dashboard | Per-workspace spend cap | Workspaces |
-| **Azure Foundry** | Microsoft Cost Management | Azure Budgets + alerts | Resource tags (`project`, `team`) |
-| **Bedrock** | AWS Cost Explorer + CUR 2.0 | AWS Budgets + Cost Anomaly Detection | Inference profiles + cost allocation tags |
+| **OpenAI** | Analytics Usage | Monthly spend limits per organization, project, and API key | Projects + API Keys |
+| **Anthropic** | Claude Console Usage and Cost | Monthly workspace spend limits | Workspaces |
+| **Azure Foundry** | Microsoft Cost Management | Azure Budgets + alerts | `project` tag (models sold by Azure, Preview) |
+| **Bedrock** | AWS Cost Explorer + CUR 2.0 | AWS Budgets + Cost Anomaly Detection | Application inference profiles (InvokeModel and Converse) + cost allocation tags |
 
 ### Enterprise Cost Management Patterns
 
@@ -100,7 +100,7 @@ Reserved capacity (PTU, Provisioned) incurs cost even when idle. Check vendor pr
 | **Chargeback** | Deduct from team budgets. Effective at preventing agent cost runaway |
 | **Model Routing** | Simple tasks → lightweight model; complex tasks → frontier model |
 | **Token Budgets** | Daily/monthly token caps per project/team/user |
-| **AI Gateway** | LiteLLM, Portkey, etc. for virtual key issuance, hard budgets, routing control |
+| **AI Gateway** | LiteLLM virtual keys and the Portkey Model Catalog control budgets and model access |
 
 :::note
 The table above focuses on organization-level **billing models and procurement governance** (who spends how much, and how it is allocated/charged). For runtime controls that enforce per-request budgets (budget guardrails) and switch models on failure (fallback), see [LLMOps](../../ai/llmops/); for per-model inference unit-cost reduction (prompt caching, batch, model routing), see [AI Platforms and Model Comparison — Inference Cost Optimization](../../ai/ai-ml/#inference-cost-optimization).
@@ -123,7 +123,7 @@ Seat/API pricing, minimum seats, and tier limits change frequently. Verify again
 ### Model Providers
 
 - [OpenAI Business/Enterprise Pricing](https://openai.com/business/pricing/)
-- [OpenAI API Pricing](https://openai.com/api/pricing/)
+- [OpenAI API Pricing](https://openai.com/business/pricing/#api)
 - [Anthropic (Claude) Plans](https://claude.com/pricing)
 - [Anthropic API Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - [Upstage Console](https://console.upstage.ai/)
@@ -132,5 +132,5 @@ Seat/API pricing, minimum seats, and tier limits change frequently. Verify again
 
 - [Amazon Bedrock Pricing](https://aws.amazon.com/bedrock/pricing/)
 - [Azure OpenAI Pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
-- [Google Cloud Vertex AI Pricing](https://cloud.google.com/vertex-ai/pricing)
-- [OCI Generative AI Pricing](https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing/)
+- [Gemini platform pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing)
+- [OCI Enterprise AI cost estimator](https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/)

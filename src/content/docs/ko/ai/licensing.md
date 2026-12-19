@@ -71,12 +71,12 @@ API 사용 티어는 누적 크레딧 구매액에 따라 자동 승급됩니다
 
 | 벤더 | 방식 | 적합 시점 |
 | --- | --- | --- |
-| **Azure PTU** (Provisioned Throughput Unit) | 고정 시간당 과금, 처리량 보장 | 월 1.5–2억+ 토큰 이상 안정 트래픽 |
-| **Bedrock Provisioned Throughput** | 모델 유닛 예약 (1/6개월 커밋) | 대량 안정 워크로드 + 지연시간 보장 |
+| **Azure PTU** (Provisioned Throughput Unit) | 시간당 과금 또는 1개월·1년 예약, 처리량 보장 | 안정 트래픽과 처리량 보장이 필요할 때 |
+| **Bedrock Provisioned Throughput** | 모델 유닛 예약 (무약정, 1개월, 6개월) | 대량 안정 워크로드의 처리량 확보 |
 | **Bedrock On-demand** | 토큰당 과금, 예약 없음 | 버스트/실험/불규칙 워크로드 |
 
 :::note
-예약 용량(PTU, Provisioned)은 사용하지 않아도 비용이 발생합니다. 정확한 가격과 손익분기점은 벤더 공식 페이지를 확인하세요.
+예약 용량(PTU, Provisioned)은 사용하지 않아도 비용이 발생합니다. Gemini platform Provisioned Throughput은 1주·1개월·3개월·1년 약정입니다. OCI Generative AI의 dedicated 모드는 Dedicated AI Cluster를 씁니다. 정확한 가격과 손익분기점은 벤더 공식 페이지를 확인하세요.
 :::
 
 ---
@@ -87,10 +87,10 @@ API 사용 티어는 누적 크레딧 구매액에 따라 자동 승급됩니다
 
 | 채널 | 비용 추적 | 예산/알림 | 팀별 할당 |
 | --- | --- | --- | --- |
-| **OpenAI** | Platform Usage Dashboard | 프로젝트별 월간 예산 상한 | Projects + API Keys |
-| **Anthropic** | Console 사용량 대시보드 | 워크스페이스별 지출 캡 | Workspaces |
-| **Azure Foundry** | Microsoft Cost Management | Azure Budgets + 알림 | 리소스 태그 (`project`, `team`) |
-| **Bedrock** | AWS Cost Explorer + CUR 2.0 | AWS Budgets + Cost Anomaly Detection | 추론 프로파일 + 비용 할당 태그 |
+| **OpenAI** | Analytics Usage | 조직·프로젝트·API 키별 월간 지출 한도 | Projects + API Keys |
+| **Anthropic** | Claude Console Usage·Cost | 워크스페이스 월간 지출 한도 | Workspaces |
+| **Azure Foundry** | Microsoft Cost Management | Azure Budgets + 알림 | `project` 태그 (Azure 판매 모델, Preview) |
+| **Bedrock** | AWS Cost Explorer + CUR 2.0 | AWS Budgets + Cost Anomaly Detection | 애플리케이션 추론 프로파일(InvokeModel·Converse) + 비용 할당 태그 |
 
 ### 엔터프라이즈 비용 관리 패턴
 
@@ -100,7 +100,7 @@ API 사용 티어는 누적 크레딧 구매액에 따라 자동 승급됩니다
 | **Chargeback** | 팀 예산에서 실제 차감. 에이전트 비용 폭주 방지에 효과적 |
 | **모델 라우팅** | 단순 작업은 경량 모델, 복잡한 작업만 프론티어 모델로 분기 |
 | **토큰 예산** | 프로젝트/팀/사용자별 일/월 토큰 상한 |
-| **AI 게이트웨이** | LiteLLM, Portkey 등으로 가상 키 발급, 하드 예산, 라우팅 제어 |
+| **AI 게이트웨이** | LiteLLM 가상 키와 Portkey Model Catalog로 예산·모델 접근을 제어 |
 
 :::note
 위 표는 조직 차원의 **과금 모델·조달 거버넌스**(누가 얼마를 쓰는지, 어떻게 배분·청구하는지)에 초점을 둡니다. 프로덕션 런타임에서 요청 단위로 예산을 강제하고(Budget Guardrail) 모델 장애 시 전환하는(Fallback) 운영 통제는 [LLMOps](../../ai/llmops/)를, 모델별 추론 단가 절감(프롬프트 캐싱·배치·모델 라우팅)은 [AI 플랫폼과 모델 비교 — 추론 비용 최적화](../../ai/ai-ml/#추론-비용-최적화)를 참고하세요.
@@ -123,7 +123,7 @@ Seat/API 가격·최소 좌석·티어 한도는 수시로 바뀝니다. 아래 
 ### 모델 제공사
 
 - [OpenAI Business/Enterprise 가격](https://openai.com/business/pricing/)
-- [OpenAI API 가격](https://openai.com/api/pricing/)
+- [OpenAI API 가격](https://openai.com/business/pricing/#api)
 - [Anthropic (Claude) 플랜](https://claude.com/pricing)
 - [Anthropic API 가격](https://platform.claude.com/docs/en/about-claude/pricing)
 - [Upstage Console](https://console.upstage.ai/)
@@ -132,5 +132,5 @@ Seat/API 가격·최소 좌석·티어 한도는 수시로 바뀝니다. 아래 
 
 - [Amazon Bedrock 가격](https://aws.amazon.com/bedrock/pricing/)
 - [Azure OpenAI 가격](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
-- [Google Cloud Vertex AI 가격](https://cloud.google.com/vertex-ai/pricing)
-- [OCI Generative AI 가격](https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing/)
+- [Gemini platform 가격](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing)
+- [OCI Enterprise AI 비용 추정](https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/)

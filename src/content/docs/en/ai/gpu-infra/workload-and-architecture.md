@@ -92,11 +92,11 @@ Two things must line up to realize inter-node communication performance. First, 
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Proximity placement** | Placement Group (Cluster) | Proximity Placement Group + VMSS | Compact Placement Policy | Cluster Network (built-in proximity provisioning) |
-| **NUMA/GPU-NIC alignment** | Instance topology exposed, NCCL topology awareness | Topology exposed | gVNIC + topology awareness | Bare Metal topology pinning |
+| **Proximity placement** | Placement Group (Cluster) | Proximity Placement Group + VMSS | Standalone instances use compact placement. MIGs use workload policies; A4X Max and A4X require one except for a single test instance | Cluster Network (Bare Metal proximity placement) |
+| **NUMA/GPU-NIC alignment** | DescribeInstanceTopology shows relative network proximity between instances | Per-GPU InfiniBand NIC (ND) | On A4 and A3 Ultra, each GPU is aligned with a CX-7 NIC | Bare Metal. MI300X has one RDMA NIC per GPU |
 
 - **Proximity placement** — To bind training nodes at low latency, you must explicitly request proximity placement. Nodes scattered without a placement group incur higher collective-communication latency, reducing training throughput.
-- **NUMA/GPU-NIC affinity** — If a GPU and the NIC it uses reside on different NUMA nodes, data traverses the inter-socket link, causing latency and bandwidth loss. Align them with NCCL topology awareness and process binding.
+- **NUMA/GPU-NIC affinity** — If a GPU and the NIC it uses reside on different NUMA nodes, data traverses the inter-socket link, causing latency and bandwidth loss. Place the GPU and NIC in the same NUMA zone and bind the process.
 
 ## Managed GPU Clusters
 
@@ -104,13 +104,13 @@ Instead of assembling nodes, fabric, and scheduler yourself, using a vendor-prov
 
 | Vendor | Managed cluster product | Characteristics |
 | --- | --- | --- |
-| AWS | [SageMaker HyperPod](https://aws.amazon.com/sagemaker/hyperpod/) | Node health checks/auto-replacement, checkpoint-based resume built in |
-| Azure | [CycleCloud](https://learn.microsoft.com/azure/cyclecloud/) + ND series | HPC/AI cluster orchestration, scheduler integration (auto node-replacement not built in — configured via scheduler/scripts) |
-| Google Cloud | [AI Hypercomputer / Cluster Director](https://cloud.google.com/ai-hypercomputer) | Integrated infrastructure stack, topology-aware provisioning |
+| AWS | [SageMaker HyperPod](https://aws.amazon.com/sagemaker/ai/hyperpod/) | Node health checks and auto-replacement. On Slurm, checkpoint resume for clusters larger than 16 nodes |
+| Azure | [CycleCloud](https://learn.microsoft.com/azure/cyclecloud/) + ND series | HPC/AI cluster orchestration. Node Health Checks keep unhealthy VMs from joining, HealthCheck terminates unhealthy VMs, and over-provisioning replaces them |
+| Google Cloud | [AI Hypercomputer / Cluster Director](https://docs.cloud.google.com/ai-hypercomputer/docs) | Integrated infrastructure stack, topology-aware provisioning |
 | OCI | [Supercluster](https://www.oracle.com/cloud/compute/gpu/) | RDMA cluster network, ultra-low-latency connectivity for large GPU counts (Bare Metal) |
 
 :::note
-OCI's **Dedicated AI Cluster** is a different tier from the training infrastructure above. It is a managed (PaaS) resource within OCI Enterprise AI for fine-tuning and hosting pre-trained foundation models, not training infrastructure you assemble yourself. The equivalent for large-scale training infrastructure is Supercluster.
+OCI's **Dedicated AI Cluster** is a different tier from the training infrastructure above. It is a dedicated resource in OCI Generative AI for fine-tuning and hosting pretrained models, not training infrastructure you assemble yourself. The equivalent for large-scale training infrastructure is Supercluster.
 :::
 
 :::note

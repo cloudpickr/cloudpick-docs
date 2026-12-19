@@ -152,7 +152,7 @@ flowchart TD
 
 ## Private Service Connectivity
 
-When accessing cloud-managed services (storage, DB, etc.), traffic goes through a NAT Gateway by default. Using **private service connectivity** keeps traffic from leaving the vendor's internal network, providing both security and cost benefits.
+Cloud-managed services (storage, DB, and similar) can be reached with **private service connectivity** instead of a public path. This can connect to the service without an internet gateway or NAT.
 
 | Vendor | Product | Notes |
 | --- | --- | --- |

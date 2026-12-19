@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31254",
+  "policy_action": "marker-refresh",
+  "tier_hint": "C",
+  "tier_reasons": [
+    "2026년 12월 전체 검토(공식 출처 줄 단위 대조와 현행 대표 제품 누락 점검)를 마친 3개 논리 문서(networking/multicloud-connectivity, compute/virtual-machines, database/managed-rdb; ko/en/ja 9파일)의 기준 마커를 2026년 9월→12월로 승격한다. 마커 라인의 월 토큰만 바뀌며 본문은 불변이다.",
+    "검토 근거: 감사표 /tmp/weekend-review/audit-*.md, completeness-*.md 및 PR #351–#364의 근거 패킷. multicloud-connectivity는 공식 출처로 입증할 수 없는 일반 설계 지침 4줄(허브 배치 규칙, 압축·캐시 일괄 적용, 야간 배치 비용 효과, DNS 포워딩 필수 여부)이 확인 불가로 남아 있다.",
+    "모든 marker-refresh는 C다. 새 사실 주장이 없어 claim_ledger는 비어 있다. Refs #306."
+  ],
+  "target_path": "src/content/docs/en/compute/virtual-machines.md",
+  "changed_paths": [
+    "src/content/docs/en/compute/virtual-machines.md",
+    "src/content/docs/en/database/managed-rdb.md",
+    "src/content/docs/en/networking/multicloud-connectivity.md",
+    "src/content/docs/ja/compute/virtual-machines.md",
+    "src/content/docs/ja/database/managed-rdb.md",
+    "src/content/docs/ja/networking/multicloud-connectivity.md",
+    "src/content/docs/ko/compute/virtual-machines.md",
+    "src/content/docs/ko/database/managed-rdb.md",
+    "src/content/docs/ko/networking/multicloud-connectivity.md"
+  ],
+  "generated_by_llm": false,
+  "claim_ledger": [],
+  "marker_refresh": {
+    "from_month": {
+      "ko": "2026년 9월",
+      "en": "September 2026",
+      "ja": "2026年9月"
+    },
+    "to_month": {
+      "ko": "2026년 12월",
+      "en": "December 2026",
+      "ja": "2026年12月"
+    },
+    "manifest_sha256": "4b8f39464c4c24445638b58f239eaff7592099b15b6693482555bd7d69613bdb",
+    "changed_paths_count": 9
+  }
+}

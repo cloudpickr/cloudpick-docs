@@ -73,14 +73,14 @@ graph LR
 
 ## VPCネットワーキング
 
-Kubernetesクラスタは VPC サブネット上で動作し、Podネットワーキングの方式によってIP消費量とパフォーマンスが変わります。
+マネージド Kubernetes では、Pod の IP アドレス割り当て方式によって VPC・VNet・VCN サブネットのアドレス消費量が変わります。
 
 ### Pod CIDRとサブネットの関係
 
 | 方式 | 説明 | ベンダー |
 | --- | --- | --- |
-| **VPCネイティブ（PodにVPC IPを割り当て）** | PodがVPC IPを直接使用。VPC内の他リソースと直接通信可能 | AWS VPC CNI、Azure CNI、Google Cloud Alias IP |
-| **オーバーレイネットワーク** | Podに別のCIDRを割り当て。VPC IPを消費しないがカプセル化オーバーヘッドあり | Azure kubenet、Calico VXLAN、Flannel |
+| **VPC ネイティブ（Pod に VPC IP を割り当て）** | 仮想ネットワークのアドレス空間から Pod に IP を割り当て | Amazon VPC CNI、Azure CNI Pod Subnet、GKE Alias IP |
+| **オーバーレイネットワーク** | Pod に別のアドレス空間を割り当て、VPC サブネットの IP を節約 | Azure CNI Overlay、Calico VXLAN、Flannel VXLAN |
 
 ### サブネットIP枯渇問題
 
@@ -88,28 +88,28 @@ VPCネイティブ方式では、ノード＋Podがすべて VPC IPを消費す�
 
 | ベンダー | 対応方法 |
 | --- | --- |
-| AWS | Prefix Delegation（ノードごとに/28ブロックを割り当て）、Secondary CIDRの追加 |
-| Azure | Azure CNI Overlay（Podにオーバーレイ IPを使用）、Azure CNI + Dynamic IP Allocation |
-| Google Cloud | Alias IP ranges、/14デフォルトPod CIDR（十分に広い） |
+| AWS | VPC CNI Prefix Delegation（ENI に IPv4 /28 プレフィックスを割り当て）、セカンダリ CIDR の追加 |
+| Azure | Azure CNI Overlay または Azure CNI Pod Subnet の動的 IP 割り当て |
+| Google Cloud | VPC ネイティブクラスターの最大ノード数とノードあたりの最大 Pod 数に合わせて Pod 用セカンダリ IP 範囲を設計 |
 
 ### サービス公開パターン
 
 | 段階 | 方式 | VPCリソース |
 | --- | --- | --- |
 | ClusterIP | クラスタ内部からのみアクセス | なし |
-| NodePort | ノードIP＋ポートで外部公開 | Security Groupルールの追加 |
-| LoadBalancer | クラウドLBを自動作成 | LB + Target Group + Security Group |
-| Ingress/Gateway | L7ルーティング（パス/ホストベース） | ALB/App Gateway/Cloud LBを自動作成 |
+| NodePort | ノード IP のポートに到達経路を提供 | 外部アクセスにはルーティングとファイアウォールルールが必要 |
+| LoadBalancer | 対応する環境で外部ロードバランサーを通じて Service を公開 | ロードバランサー、バックエンド、ファイアウォールの構成は実装による |
+| Ingress/Gateway | ホストやパスなどの条件で HTTP トラフィックをルーティング | コントローラーが設定に従ってクラウドロードバランサーを構成 |
 
 ### ネットワークポリシー
 
-Pod間トラフィックを制御するKubernetesネイティブ機能です。VPC Security Groupとは役割が異なります。
+NetworkPolicy は、対応するネットワークプラグインで選択された Pod のトラフィックを制御します。ファイアウォールルールはベンダーの仮想ネットワーク層で適用されます。
 
 | 区分 | Network Policy（Podレベル） | Security Group（VPCレベル） |
 | --- | --- | --- |
-| 適用対象 | Pod ↔ Pod | インスタンス/ENI ↔ 外部 |
+| 適用対象 | 選択された Pod の受信・送信トラフィック | 関連付けられたインターフェースやリソースのトラフィック |
 | 実装 | Calico、Cilium、ベンダーネイティブ | ベンダーVPC機能 |
-| デフォルト動作 | 全許可（ポリシーがない場合） | 全拒否（インバウンド） |
+| デフォルト動作 | 該当方向を分離するポリシーがなければ許可 | ベンダーと初期ルールによる |
 
 :::note
 VPC/サブネット設計の基礎（CIDR計画、パブリック/プライベート分離、Transit Gateway）は[VPCとサブネット](../../networking/vpc-subnet/)を、管理型Kubernetesの選定とノード戦略は[コンテナサービス](../../compute/containers/)を参照してください。
@@ -119,7 +119,7 @@ VPC/サブネット設計の基礎（CIDR計画、パブリック/プライベ�
 
 - [AWS EKS — VPC and Subnet Best Practices](https://docs.aws.amazon.com/eks/latest/best-practices/subnets.html)
 - [Azure AKS — IP Address Planning](https://learn.microsoft.com/azure/aks/concepts-network-ip-address-planning)
-- [Google Cloud GKE — VPC-native Cluster Networking](https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
+- [Google Cloud GKE — VPC-native Cluster Networking](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
 - [OCI OKE — Network Configuration](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengnetworkconfig.htm)
 
 ## ベンダー別の違い

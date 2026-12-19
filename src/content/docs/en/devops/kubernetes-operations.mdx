@@ -73,14 +73,14 @@ graph LR
 
 ## VPC Networking
 
-A Kubernetes cluster runs on top of a VPC subnet, and the pod networking approach determines IP consumption and performance.
+On managed Kubernetes, the Pod IP allocation model affects address consumption in VPC, VNet, or VCN subnets.
 
 ### Pod CIDR and Subnet Relationship
 
 | Approach | Description | Vendor |
 | --- | --- | --- |
-| **VPC-native (VPC IP assigned to pods)** | Pods use VPC IPs directly. Can communicate directly with other resources in the VPC | AWS VPC CNI, Azure CNI, Google Cloud Alias IP |
-| **Overlay network** | A separate CIDR is assigned to pods. Doesn't consume VPC IPs, but adds encapsulation overhead | Azure kubenet, Calico VXLAN, Flannel |
+| **VPC-native (Pod uses a VPC IP)** | Assigns Pod IPs from the virtual network’s address space | Amazon VPC CNI, Azure CNI Pod Subnet, GKE Alias IP |
+| **Overlay network** | Assigns Pod addresses from a separate range to conserve VPC subnet IPs | Azure CNI Overlay, Calico VXLAN, Flannel VXLAN |
 
 ### Subnet IP Exhaustion
 
@@ -88,28 +88,28 @@ With the VPC-native approach, both nodes and pods consume VPC IPs, which can exh
 
 | Vendor | Mitigation |
 | --- | --- |
-| AWS | Prefix Delegation (allocates a /28 block per node), adding a Secondary CIDR |
-| Azure | Azure CNI Overlay (pods use an overlay IP), Azure CNI + Dynamic IP Allocation |
-| Google Cloud | Alias IP ranges, /14 default Pod CIDR (sufficiently large) |
+| AWS | VPC CNI prefix delegation (assigns IPv4 /28 prefixes to ENIs), or add a secondary CIDR |
+| Azure | Azure CNI Overlay or dynamic IP allocation with Azure CNI Pod Subnet |
+| Google Cloud | Size secondary Pod IP ranges for the maximum node count and maximum Pods per node in a VPC-native cluster |
 
 ### Service Exposure Patterns
 
 | Level | Method | VPC resource |
 | --- | --- | --- |
 | ClusterIP | Accessible only within the cluster | None |
-| NodePort | Exposed externally via node IP + port | Adds a Security Group rule |
-| LoadBalancer | Automatically creates a cloud LB | LB + Target Group + Security Group |
-| Ingress/Gateway | L7 routing (path/host-based) | Automatically creates ALB/App Gateway/Cloud LB |
+| NodePort | Exposes a port on node IPs | External access requires routing and firewall rules |
+| LoadBalancer | Exposes a Service through an external load balancer in supported environments | Load balancer, backend, and firewall configuration depend on the implementation |
+| Ingress/Gateway | Routes HTTP traffic by host, path, or other supported criteria | The controller configures a cloud load balancer according to its settings |
 
 ### Network Policy
 
-A Kubernetes-native feature for controlling pod-to-pod traffic. Its role differs from a VPC Security Group.
+NetworkPolicy controls traffic for selected Pods when the network plugin supports it. Firewall rules apply at the cloud provider’s virtual network layer.
 
 | Distinction | Network Policy (pod level) | Security Group (VPC level) |
 | --- | --- | --- |
-| Applies to | Pod ↔ Pod | Instance/ENI ↔ external |
+| Scope | Inbound and outbound traffic for selected Pods | Traffic on associated interfaces or resources |
 | Implementation | Calico, Cilium, vendor-native | Vendor VPC feature |
-| Default behavior | Allow all (if no policy) | Deny all (inbound) |
+| Default behavior | Allowed unless a policy isolates the Pod in that direction | Depends on the cloud and initial rules |
 
 :::note
 For VPC/subnet design fundamentals (CIDR planning, public/private separation, Transit Gateway), see [VPC and Subnets](../../networking/vpc-subnet/); for managed Kubernetes selection and node strategy, see [Container Services](../../compute/containers/).
@@ -119,7 +119,7 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 
 - [AWS EKS — VPC and Subnet Best Practices](https://docs.aws.amazon.com/eks/latest/best-practices/subnets.html)
 - [Azure AKS — IP Address Planning](https://learn.microsoft.com/azure/aks/concepts-network-ip-address-planning)
-- [Google Cloud GKE — VPC-native Cluster Networking](https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
+- [Google Cloud GKE — VPC-native Cluster Networking](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
 - [OCI OKE — Network Configuration](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengnetworkconfig.htm)
 
 ## Vendor Differences

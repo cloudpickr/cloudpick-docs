@@ -7,39 +7,39 @@ description: "統合バックアップサービス、RPO/RTOのトレードオ�
 
 ## 概要
 
-オンプレミスではバックアップソフトウェアをインストールし、テープライブラリや別のストレージにバックアップを実行します。バックアップ対象(VM、DB、ファイル)ごとにツールが異なり、保存ポリシーの管理も手動です。
+オンプレミスではバックアップソフトウェアとテープライブラリ、または別のストレージを使用して、バックアップと保管ポリシーを運用できます。
 
-クラウドでは**統合バックアップサービス**を通じて、複数のサービス(VM、ブロックストレージ、ファイル、データベースなど)のバックアップを1つのポリシーで管理できます。スケジュール、保存期間、クロスリージョン複製を一元的に設定し、復旧もコンソールから実行します。
+クラウドの **統合バックアップサービス** は、対応するVM、ブロックストレージ、ファイル、データベースのスケジュールと保管期間を一元管理します。復元先とリージョン間のバックアップコピーの対応はワークロードによって異なります。
 
 ## 製品比較
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | AWS Backup | EBS、EFS、RDS、DynamoDB、S3などを統合。クロスリージョン/クロスアカウントバックアップに対応。オンプレミス・自己管理ワークロード(Cohesityベース、使用量ベース課金) |
-| Azure | Azure Backup | VM、Disks、Files、SQL、Blobなどを統合。Recovery Services Vaultで管理 |
-| Google Cloud | Backup and DR Service | Compute Engine、GKE、Cloud SQLなどを統合 |
-| OCI | OCI Backup | Block Volume、Boot Volume、DBシステムのバックアップ。ポリシーベースの自動バックアップ |
+| AWS | AWS Backup | EBS、EFS、RDS、DynamoDB、S3など。リソースに応じてリージョン間・アカウント間コピーに対応。Cohesity技術を使ったハイブリッドバックアップ |
+| Azure | Azure Backup | Recovery Services vault(VM、Files、VM上のSQL Server)、Backup vault(Disks、Blob、AKSなど) |
+| Google Cloud | Backup and DR Service | Compute Engine、Cloud SQL、AlloyDB、Filestoreなど。GKEには別サービスのBackup for GKEを利用 |
+| OCI | Block Volumeバックアップ / Autonomous Recovery Service | ボリュームはBlock Volumeのポリシーで保護。Oracle DBはRecovery Serviceで保護 |
 
 ### 個別サービスバックアップ
 
-統合サービス以外にも、各ストレージ/DBサービス自体にバックアップ機能が内蔵されています。
+統合サービスのほか、個別サービスのスナップショット、イメージ、自動バックアップなどを利用できます。オブジェクトのバージョニングやレプリケーションもバックアップ設計に活用できます。
 
 | 対象 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **ブロックディスク** | EBSスナップショット | Managed Diskスナップショット | Persistent Diskスナップショット | Block Volumeバックアップ |
-| **VM全体** | AMI | VM Image / Restore Point | Machine Image | Custom Image |
-| **マネージドDB** | RDS自動バックアップ + スナップショット | Azure SQL自動バックアップ | Cloud SQL自動バックアップ | DB System自動バックアップ |
-| **オブジェクトストレージ** | S3バージョニング + Replication | Blobバージョニング + Replication | Object Versioning | Object Storageバージョニング + Replication |
+| **VM復旧** | AMI | VM Restore Point | Machine Image | ブートボリュームのバックアップ。データボリュームは別途保護 |
+| **マネージドDB** | RDS自動バックアップ + スナップショット | Azure SQL Database自動バックアップ | Cloud SQL自動バックアップ | Base Database Service自動バックアップ |
+| **オブジェクトストレージ** | S3バージョニング + Replication | Blobバージョニング + Replication | Object Versioning | ソースのバージョニング、レプリケーションは旧バージョンを除外 |
 
 ## 主な違い
 
-**AWS Backup** — 最も多くのAWSサービスをサポートしており、クロスアカウントバックアップによってセキュリティアカウントにバックアップを隔離できます。Backup Vault Lockでバックアップの削除を防ぐWORM(Write Once Read Many)機能も提供します。Cohesityのデータ保護技術により、オンプレミスのリソースと自己管理ワークロードも一元的に保護でき、課金は使用量ベースです。
+**AWS Backup** — 対応リソースの復旧ポイントを別アカウントにコピーできます。Backup Vault Lockのコンプライアンスモードは猶予期間が終了すると保管期間中の削除を防ぎます。Cohesityベースのアプライアンスで、対応するオンプレミス・自己管理リソースを保護できます。Vault Lockはクラウドの保管庫にコピーした復旧ポイントに適用されます。
 
-**Azure Backup** — 1つのRecovery Services VaultでVM、ディスク、ファイル、SQLを統合管理します。Azure Site Recoveryと連携すれば、バックアップとDRを1つの体系で運用できます。 Azure VMは同じテナントとリージョン内の別サブスクリプションにあるRecovery Services Vaultにもバックアップできます(GA)。Confidential VMはこのサブスクリプション間バックアップの対象外です。[サポート範囲](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 既存のバックアップデータはコンテナー間で移動できません。 [Azure Backup サポートマトリックス](https://learn.microsoft.com/azure/backup/backup-support-matrix)
+**Azure Backup** — ワークロードに応じてRecovery Services vaultまたはBackup vaultを使用します。Azure Site Recoveryは別途、レプリケーションとフェールオーバーを担います。Azure VMは同じテナントとリージョンの別サブスクリプションのRecovery Services vaultにもバックアップできます(GA)。Confidential VMはこのサブスクリプション間バックアップの対象外です。[対応範囲](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) 既存のバックアップデータを保管庫間で移動することはできません。[Azure Backupサポートマトリックス](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 
-**Google Cloud Backup and DR** — 管理コンソールでバックアップ計画を定義し、復旧時に元の場所または別の場所へ復元できます。
+**Google Cloud Backup and DR** — 対応ワークロードをバックアッププランで管理します。中央管理プロジェクトのバックアッププランを複数のサービスプロジェクトのリソースに適用できます。
 
-**OCI Backup** — Block Volume、Boot Volume、DBシステムのポリシーベースの自動バックアップをサポートし、クロスリージョン複製でDRを構成できます。
+**OCI** — Block Volumeではブロック・ブートボリュームをポリシーでバックアップし、バックアップを別リージョンにコピーできます。Base Database Serviceのマネージド自動バックアップ先にはAutonomous Recovery Serviceを使用できます。
 
 ## バックアップ周期とコスト
 

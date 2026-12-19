@@ -54,11 +54,11 @@ FM을 도입할 때 **두 가지 독립적인 선택**이 있습니다. 이 둘�
 
 ### API를 쓸 때: 왜 3P(클라우드 경유)를 선택하나
 
-엔터프라이즈가 API를 코드에서 호출할 때, 모델사 직접(1P)보다 **3P(Bedrock/Vertex/Azure Foundry)를 선택하는 경우가 많습니다.**
+엔터프라이즈가 API를 코드에서 호출할 때, 모델사 직접(1P)보다 **3P(Bedrock / Gemini platform(구 Vertex AI) / Microsoft Foundry)를 선택하는 경우가 많습니다.**
 
 | 3P를 선택하는 이유 | 설명 |
 | --- | --- |
-| **기존 클라우드 커밋 소진** | AWS EDP, Azure EA/MACC가 있으면 LLM 비용을 기존 약정에서 차감 가능 |
+| **기존 클라우드 커밋 소진** | Azure MACC, Google Cloud Flexible Savings Plans(CUD) 등 기존 약정·계약 조건에 따라 LLM 비용 차감 가능 (벤더·계약별 적용 범위 확인) |
 | **네트워크 격리** | VPC/Private Link로 트래픽이 퍼블릭 인터넷을 경유하지 않음 |
 | **컴플라이언스 활용** | 클라우드 벤더의 기존 인증(HIPAA, SOC 2 등) 활용 가능 |
 | **통합 빌링/거버넌스** | 기존 청구서에 합산, 비용 태그로 팀별 추적, IAM으로 접근 제어 |
@@ -99,12 +99,12 @@ FM 제공사가 고객에게 모델을 전달하는 경로는 크게 **4가지 �
 
 | 제공사 | A. 직접 이용 | B. 모델사 서비스 + 클라우드 결제 | C. 클라우드 제공 (3P Inference) | D. 셀프호스팅 |
 | --- | --- | --- | --- | --- |
-| **OpenAI** | api.openai.com (Enterprise) | — | Azure Foundry, Bedrock | ✗ (비공개 웨이트) |
-| **Anthropic** | api.anthropic.com (Enterprise) | Claude Platform on AWS (CCU 빌링) | Bedrock Claude, Vertex AI Claude | ✗ (비공개 웨이트) |
-| **Upstage** | console.upstage.ai | — | AWS/Azure Marketplace, SageMaker | ✅ Solar Open (오픈웨이트) |
-| **LG EXAONE** | 직접 계약 | — | Marketplace | ✅ 오픈웨이트 (Hugging Face) |
-| **Meta Llama** | — | — | Bedrock, Vertex, Azure (호스팅) | ✅ 오픈웨이트 (주 사용 경로) |
-| **Mistral** | api.mistral.ai | — | Bedrock, Azure, Vertex | ✅ 오픈웨이트 일부 |
+| **OpenAI** | api.openai.com (Enterprise) | — | Microsoft Foundry, Bedrock | ✅ gpt-oss (Apache 2.0; 프론티어 비공개) |
+| **Anthropic** | api.anthropic.com (Enterprise) | AWS(Claude Platform), Foundry(Anthropic), GCP(Anthropic 관리형) (CCU) | Bedrock, Gemini platform, Foundry(Azure) | ✗ (비공개 웨이트) |
+| **Upstage** | console.upstage.ai | — | AWS/Azure Marketplace | ✅ Solar Open (오픈웨이트) |
+| **LG EXAONE** | 직접 계약 | — | — | ✅ 오픈웨이트 (Hugging Face) |
+| **Meta (Llama/Muse)** | dev.meta.ai (Muse) | — | Bedrock, Gemini platform, Foundry (호스팅) | ✅ Llama 오픈웨이트 (주 경로) |
+| **Mistral** | api.mistral.ai | — | Bedrock, Microsoft Foundry, Gemini platform | ✅ 오픈웨이트 일부 |
 
 ### 패턴별 특성 비교
 
@@ -114,9 +114,9 @@ FM 제공사가 고객에게 모델을 전달하는 경로는 크게 **4가지 �
 | 플랫폼 기능 | 전체 | 전체 | 클라우드 API 범위 내 | 없음 (직접 구축) |
 | Fine-tuning | 풀 옵션 | 풀 옵션 | 제한적이거나 지연 | 완전 자유 (자체 GPU) |
 | 에이전트/도구 | 최신 (Claude Code, Codex 등) | 최신 | 자체 프레임워크 (AgentCore 등) | 직접 구축 (LangGraph 등) |
-| VPC/네트워크 격리 | Enterprise 전용 | 마켓플레이스 내 격리 | 지원 (리전/서비스별 확인) | 완전 격리 (자체 인프라) |
-| 컴플라이언스 | 제공사 인증 | 제공사 + 클라우드 인증 | 클라우드 인증 활용 가능 (구성 필요) | 자체 책임 |
-| 커밋 소진 | 불가 | 가능 | 가능 | 불가 (인프라 비용만) |
+| VPC/네트워크 격리 | 제공사별 상이 (Enterprise) | PrivateLink 등 지원, 추론은 모델사 인프라 | 지원 (리전/서비스별 확인) | 완전 격리 (자체 인프라) |
+| 컴플라이언스 | 제공사 인증 | 모델사 약관 적용 (클라우드 단독 처리·일부 인증은 C) | 클라우드 인증 활용 가능 (구성 필요) | 자체 책임 |
+| 커밋 소진 | 불가 | 가능 (약정별 확인) | 가능 (약정별 확인) | 불가 (인프라 비용만) |
 | 운영 부담 | 없음 | 없음 | 낮음 | 높음 (GPU, 모델 서빙, 업데이트) |
 
 :::note
@@ -128,11 +128,11 @@ FM 제공사가 고객에게 모델을 전달하는 경로는 크게 **4가지 �
 | 요구사항 | 적합한 패턴 |
 | --- | --- |
 | 최신 Claude Code + 빠른 업데이트 | **A. 직접 이용** |
-| Claude Code + AWS EDP 소진 + AWS 청구서 | **B. 모델사 서비스 + 클라우드 결제** (Claude Platform on AWS) |
-| Claude API만 필요 + VPC 격리 + 기존 AWS 거버넌스 | **C. 클라우드 제공** (Bedrock Claude) |
+| 최신 Claude 플랫폼 기능 + AWS Marketplace 통합 청구 | **B. 모델사 서비스 + 클라우드 결제** (Claude Platform on AWS) |
+| Claude API·Claude Code + AWS 단독 데이터 처리·VPC 격리·기존 AWS 거버넌스 | **C. 클라우드 제공** (Bedrock Claude) |
 
 :::caution
-**패턴 B는 모든 제공사가 제공하는 것이 아닙니다.** Anthropic의 "Claude Platform on AWS"가 대표적이며, OpenAI는 현재 이에 해당하는 별도 오퍼링이 없습니다. 제공사별 가용한 패턴을 위 매핑 표에서 확인하세요.
+**패턴 B는 모든 제공사가 제공하는 것이 아닙니다.** Anthropic은 AWS·Microsoft Foundry·Google Cloud에서 패턴 B를 제공하지만, 제공사별 지원 채널은 위 매핑 표에서 확인하세요.
 :::
 
 ---
@@ -202,16 +202,16 @@ FM 제공사가 고객에게 모델을 전달하는 경로는 크게 **4가지 �
 
 ### 모델 제공사
 
-- [OpenAI API Rate Limits](https://platform.openai.com/docs/guides/rate-limits)
-- [OpenAI API 가격](https://openai.com/api/pricing/)
+- [OpenAI API Rate Limits](https://developers.openai.com/api/docs/guides/rate-limits)
+- [OpenAI API 가격](https://openai.com/business/pricing/#api)
 - [Anthropic Claude 플랜·가격](https://claude.com/pricing)
-- [Anthropic API 문서](https://docs.anthropic.com/)
+- [Anthropic API 문서](https://platform.claude.com/docs/en/home)
 - [Upstage Console](https://console.upstage.ai/)
 
 ### 클라우드 채널
 
 - [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/)
 - [Amazon Bedrock 가격](https://aws.amazon.com/bedrock/pricing/)
-- [Azure AI Foundry Quotas and Limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits)
+- [Microsoft Foundry Quotas and Limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits)
 - [Azure OpenAI 가격](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
-- [Vertex AI Generative AI](https://cloud.google.com/vertex-ai/generative-ai/docs)
+- [Gemini platform Models (구 Vertex AI)](https://docs.cloud.google.com/gemini/platform/models)

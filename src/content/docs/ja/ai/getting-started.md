@@ -48,7 +48,7 @@ AI導入で最初に決めるべきは「どの技術か」ではなく、**「�
 | --- | --- | --- | --- |
 | **① 対話型AIアプリ・プラットフォーム** | 完成されたチャットボット・Copilotを購読してすぐ使う。ノーコードビルダーで社内ボットも作成 | 非エンジニア・一般社員、業務企画者 | ChatGPT、Geminiアプリ、Microsoft 365 Copilot、Copilot Studio |
 | **② AIコーディングツール** | 開発者がIDE・ターミナルでAIにコードの作成・修正を委任 | ソフトウェアエンジニア | GitHub Copilot、Claude Code、Codex、Kiro、Grok Build |
-| **③ API・SDK** | アプリ・エージェントがプログラムからモデルを呼び出して製品に組み込む | 開発チーム、システムインテグレーション | Amazon Bedrock API、Azure Foundry SDK、api.openai.com |
+| **③ API・SDK** | アプリ・エージェントがプログラムからモデルを呼び出して製品に組み込む | 開発チーム、システムインテグレーション | Amazon Bedrock API、Microsoft Foundry SDK、api.openai.com |
 
 :::note
 - **①→②→③は順番(成熟度の段階)ではありません。** 「誰が、何をしようとしているか」に応じた**主な利用インターフェース**基準の選択です。
@@ -88,10 +88,10 @@ AI導入で最初に決めるべきは「どの技術か」ではなく、**「�
 
 | 世代 | 中核技術 | できること | クラウドサービス |
 | --- | --- | --- | --- |
-| **従来型ML** | 回帰、分類、クラスタリング、ツリー | 構造化データの予測・分類(離脱予測、異常検知、レコメンド) | SageMaker AI、Azure ML、Vertex AI、OCI Data Science |
+| **従来型ML** | 回帰、分類、クラスタリング、ツリー | 構造化データの予測・分類(離脱予測、異常検知、レコメンド) | SageMaker AI、Azure ML、Gemini platform(旧Vertex AI)、OCI Data Science |
 | **ディープラーニング** | CNN、RNN、Transformer | 非構造化データ処理(画像認識、音声、翻訳) | GPUインスタンス + MLプラットフォーム |
-| **生成AI** | ファウンデーションモデル(LLM、マルチモーダル) | テキスト/画像/コード/音声の生成 | Bedrock、Microsoft Foundry、Gemini |
-| **エージェンティックAI** | LLM + ツール呼び出し + 自律実行 | 目標を与えると自ら計画・実行・検証 | AgentCore、Foundry Agents、Gemini Agent Platform |
+| **生成AI** | ファウンデーションモデル(LLM、マルチモーダル) | テキスト/画像/コード/音声の生成 | Bedrock、Microsoft Foundry、Gemini platform、OCI Enterprise AI |
+| **エージェンティックAI** | LLM + ツール呼び出し + 自律実行 | 目標を与えると自ら計画・実行・検証 | Bedrock AgentCore、Foundry Agent Service、Gemini platform、OCI Enterprise AI |
 
 :::note
 従来型MLはすでにデータパイプラインがある組織で、ディープラーニングは画像/音声など特化ワークロードで依然として活発です。世代別のベンダーサービス・モデルの詳細比較は[AIプラットフォームとモデル比較](../../ai/ai-ml/)を参照してください。構造化データの予測・自前モデルの学習(従来型MLパイプライン)は[MLプラットフォーム](../../ai/ai-ml/#mlプラットフォーム)を参照してください。
@@ -113,7 +113,7 @@ graph TD
 
 ### ステップ1: API呼び出し
 
-最も簡単な出発点です。Amazon Bedrock、Microsoft Foundry、Gemini Enterprise、OCI Enterprise AIのいずれかのAPIに質問を送り、答えを受け取ります。チャットボット・文書要約・翻訳などの用途にそのまま使えます。ベンダー別サービス比較は[AIプラットフォームとモデル比較](../../ai/ai-ml/)を、有用なユースケース全般は[こんな状況で役立ちます](../../ai/ai-ml/#こんな状況で役立ちます)を参照してください。
+最も簡単な出発点です。Amazon Bedrock、Microsoft Foundry、Gemini platform、OCI Enterprise AIのいずれかのAPIに質問を送り、答えを受け取ります。チャットボット・文書要約・翻訳などの用途にそのまま使えます。ベンダー別サービス比較は[AIプラットフォームとモデル比較](../../ai/ai-ml/)を、有用なユースケース全般は[こんな状況で役立ちます](../../ai/ai-ml/#こんな状況で役立ちます)を参照してください。
 
 ### ステップ2: プロンプトエンジニアリング
 
@@ -184,27 +184,27 @@ RAGは[ベクトルストア](../../ai/vector-store/)と共に動作します。
 ### AWS
 
 - [Amazon Bedrock 紹介](https://aws.amazon.com/bedrock/)
-- [Amazon Nova 2 モデルガイド](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-nova.html)
+- [Amazon Nova 2 モデルガイド](https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html)
 
 ### Azure
 
-- [Microsoft Foundry 公式文書](https://learn.microsoft.com/azure/ai-studio/)
+- [Microsoft Foundry 公式文書](https://learn.microsoft.com/azure/foundry/)
 - [Microsoft Foundry Portal](https://ai.azure.com/)
 
 ### Google Cloud
 
-- [Gemini Enterprise Agent Platform 文書](https://cloud.google.com/vertex-ai/docs)
-- [Gemini モデル公式サイト](https://deepmind.google/technologies/gemini/)
+- [Gemini platform 公式文書 (旧Vertex AI)](https://docs.cloud.google.com/gemini/platform)
+- [Gemini モデル公式サイト](https://deepmind.google/models/gemini/)
 
 ### OCI
 
-- [OCI Enterprise AI 概要](https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/)
+- [OCI Enterprise AI 概要](https://www.oracle.com/artificial-intelligence/enterprise-ai/)
 - [Oracle AI Database (ベクトル検索)](https://www.oracle.com/database/ai-vector-search/)
 
 ### 入門資料
 
 - [AWS — What is Generative AI?](https://aws.amazon.com/what-is/generative-ai/)
-- [Microsoft Learn — Azure OpenAI Service overview](https://learn.microsoft.com/azure/ai-services/openai/overview)
+- [Microsoft Learn — Foundry Models sold by Azure (旧Azure OpenAI概要)](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure)
 - [Google Cloud — Gen AI Overview](https://cloud.google.com/ai/generative-ai)
 - [Oracle — What Is Generative AI?](https://www.oracle.com/artificial-intelligence/generative-ai/what-is-generative-ai/)
 

@@ -19,7 +19,7 @@ There are broadly three ways to authenticate in the cloud. **Which credential yo
 
 | Method | Characteristics | Suitable for |
 | --- | --- | --- |
-| **Long-term credentials** (Access Key, API Key) | Never expire. Immediately exploitable if leaked | ❌ Avoid using if at all possible |
+| **Long-term credentials** (Access Key, API Key) | Extended exposure if leaked | ❌ Avoid when possible |
 | **Role-based temporary credentials** (IAM Role, Managed Identity) | Automatically issued/expired. No secrets needed in code | ✅ Devices/services (workloads) |
 | **Federation** (OIDC, SAML, Workload Identity) | Exchanges an external IdP token for cloud permissions | ✅ People (SSO), third parties, CI/CD |
 
@@ -45,7 +45,7 @@ There are broadly three types of identity managed under IAM. Each has a differen
 | --- | --- | --- |
 | **Onboarding** | Create the account + assign to a group + enforce MFA | AWS: create a user in Identity Center or integrate an external IdP (Okta, Microsoft Entra ID). Azure: create an Entra ID user. Google Cloud: Cloud Identity or Workspace. OCI: create an Identity Domain user |
 | **Department transfer** | Remove existing groups + assign new groups | If permissions are group-based, only the group needs to change. If individual policies were attached, manual cleanup is required |
-| **Offboarding** | Disable the account → invalidate sessions → delete after a retention period | Deleting immediately makes audit tracing impossible. Retaining a disabled account for 90 days is recommended |
+| **Offboarding** | Disable → revoke sessions → delete after retention | Preserve audit records first |
 | **Periodic review** | Detect unused accounts/excessive permissions | AWS: Access Analyzer, Azure: Access Reviews, Google Cloud: IAM Recommender |
 
 **Practical principles:**
@@ -60,8 +60,8 @@ How to grant permissions to **non-human workloads** such as EC2, Lambda, contain
 | Vendor | Recommended method | Description |
 | --- | --- | --- |
 | AWS | **IAM Role** (Instance Profile, Task Role, Execution Role) | Attaching a role to EC2/ECS/Lambda automatically injects temporary credentials. Also offers IAM for agents (Preview, December 1, 2026; supports Amazon EKS and Bedrock AgentCore Runtime/Gateway), which provides SPIFFE-compliant verifiable identities for AI agents and workloads on top of existing IAM roles |
-| Azure | **Managed Identity** (System-assigned / User-assigned) | Attached to VM/App Service/Function. Tokens are automatically issued/renewed |
-| Google Cloud | **Attached Service Account** + Workload Identity | Attach a Service Account to a GKE Pod. No key file needed. Supports Agent Identity (GA, November 23, 2026) for authenticating AI agents using their own identity to external services and workloads on Cloud Run or GKE |
+| Azure | **Managed Identity** (System-assigned / User-assigned) | Tokens for VMs, App Service, and Azure Functions. Microsoft Entra Agent ID (GA) for agents |
+| Google Cloud | **Attached service account** / Workload Identity Federation for GKE | Keyless GKE authentication. Agent Identity (GA) authenticates agents to external services and Cloud Run or GKE workloads. Agent Identity for GKE (GA) |
 | OCI | **Instance Principal / Resource Principal** | Grant permissions to Compute/Function via dynamic group matching |
 
 **Never do this:**
@@ -73,7 +73,7 @@ How to grant permissions to **non-human workloads** such as EC2, Lambda, contain
 - Issue temporary credentials for CI/CD pipelines via OIDC Federation (e.g., GitHub Actions → AWS Role)
 
 :::danger
-**Azure MFA Mandate Phase 2 (took effect October 2025, currently in force):** Microsoft now enforces MFA on the Azure CLI, Azure PowerShell, IaC tools (e.g., Terraform azurerm), and ARM API call paths as well. Pipelines that run `az login` with a user account before running Terraform must switch to a **service principal + federated credential** or a **managed identity**. Unconverted pipelines will fail authentication and stop working. See [Microsoft's official guidance](https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication) for details.
+**Azure phase 2 MFA** — rollout began October 1, 2025, for user accounts creating, updating, or deleting Azure resources. Reads are exempt. Use workload identities for automation. [Microsoft guidance](https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication)
 :::
 
 ### Third Parties (external partners/SaaS/vendors)
@@ -106,15 +106,15 @@ To uphold the principle of least privilege, you need to continuously monitor act
 
 | Vendor | Product | Function |
 | --- | --- | --- |
-| AWS | IAM Access Analyzer | Detects unused roles/permissions. Automatically generates least-privilege policies based on CloudTrail |
-| AWS | CloudTrail | Records every API call. Audits who did what |
-| Azure | Entra ID Governance (Access Reviews) | Automates periodic permission reviews. Detects excessive permissions |
+| AWS | IAM Access Analyzer | Finds unused access and drafts policies from CloudTrail activity |
+| AWS | CloudTrail | Event history shows management events. Data events require separate configuration |
+| Azure | Entra ID Governance (Access Reviews) | Schedules access reviews and applies decisions |
 | Google Cloud | IAM Recommender | Detects unused permissions + recommends reductions |
 | Google Cloud | Policy Analyzer | Analyzes who can access which resources |
 
 ### Practical Guidance
 
-- Start with broad permissions, then narrow them down after a period of time to only what was actually used.
+- Start with least privilege. Review usage and remove unused access.
 - Review unused roles and permissions regularly (quarterly).
 - Use roles/managed identities for service-to-service access instead of long-term credentials (Access Keys).
 
@@ -130,7 +130,7 @@ Creating separate accounts with each vendor when using multiple clouds leads to 
 | **External SaaS and cross-cloud credential brokering** | Brokers credentials so applications and agents can access Snowflake, Databricks, Salesforce, and services in Azure and GCP without rebuilding OAuth and credential handling in every app (Public Preview, November 29, 2026) | AWS IAM Credential Broker (Public Preview) |
 
 :::note
-If you don't unify the IdP in a multi-cloud environment, problems arise: fragmented account management, missed offboarding, and impossible permission audits. The first thing to do is **choose a single IdP and federate all clouds to it**.
+Review permissions and audit logs in each cloud.
 :::
 
 ## IAM Security Checklist
@@ -151,7 +151,7 @@ If you don't unify the IdP in a multi-cloud environment, problems arise: fragmen
 
 - **Attaching policies directly to individual users** — without group-based management, permission cleanup gets missed during offboarding/transfers, and excessive permissions accumulate
 - **Using long-term Access Keys in CI/CD** — storing long-term keys as secrets instead of using OIDC Federation makes them immediately exploitable if leaked
-- **Deleting departed employees' accounts immediately** — deleting without first disabling makes audit tracing impossible. Retaining a disabled account for 90 days is recommended
+- **Deleting accounts before record retention** — disable accounts and retain audit records before deletion.
 
 ## References
 
@@ -173,7 +173,7 @@ If you don't unify the IdP in a multi-cloud environment, problems arise: fragmen
 ### Google Cloud
 
 - [Cloud IAM Documentation](https://cloud.google.com/iam/docs)
-- [IAM Recommender](https://cloud.google.com/iam/docs/recommender-overview)
+- [IAM role recommendations](https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview)
 - [Policy Analyzer](https://cloud.google.com/policy-intelligence/docs/analyze-iam-policies)
 - [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation)
 

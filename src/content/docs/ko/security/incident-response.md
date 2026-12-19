@@ -66,17 +66,17 @@ graph LR
 | 영역 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **탐지** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **조사** | Detective | Sentinel (Investigation) | Google Unified Security (구 Chronicle) | Logging Analytics |
-| **자동 대응** | EventBridge → Lambda/Step Functions | Sentinel Playbook (Logic Apps) | Cloud Functions / Workflows | Events → Functions |
+| **조사** | Amazon Detective, AWS Security Incident Response | Microsoft Sentinel (Defender 포털) | Google Security Operations (Google Unified Security 구성 요소) | Oracle Log Analytics |
+| **자동 대응** | EventBridge → Lambda/Step Functions | Microsoft Sentinel 플레이북 (Logic Apps) | Cloud Run functions / Workflows | Events → Functions |
 | **포렌식** | 스냅샷 + SSM + Athena (로그 쿼리) | Disk Snapshot + Log Analytics | Disk Snapshot + BigQuery | Block Volume Backup + Logging |
-| **로그 장기 보존** | S3 + Glacier (Object Lock) | Immutable Blob Storage | Cloud Storage (Retention Lock) | Object Storage (Retention Rules) |
+| **로그 장기 보존** | Amazon S3 (Object Lock) | Azure Blob Storage (불변 스토리지) | Cloud Storage (Bucket Lock) | Object Storage (Retention Rules) |
 
 ## 사전 준비 사항
 
 사고가 발생하기 **전에** 준비해야 할 것들:
 
 - [ ] **포렌식 전용 계정** — 증거를 격리 보존할 별도 계정/구독/프로젝트
-- [ ] **비상 접근 (Break-glass) 계정** — 평소 비활성, 사고 시에만 활성화. 사후 감사 필수
+- [ ] **비상 접근(Break-glass) 계정** — 일상 작업에 사용하지 않고, 평소 인증 경로에 장애가 생겨도 접근 가능한지 정기적으로 검증. 사용 시 감사 필수
 - [ ] **로그 보존 정책** — 감사 로그(CloudTrail/Activity Log/Audit Log/OCI Audit)를 최소 1년 이상 보존 (변조 방지 설정)
 - [ ] **연락 체계** — 보안팀, 경영진, 법무, 벤더 지원 연락처
 - [ ] **Runbook** — 사고 유형별 대응 절차 문서화 (IAM 키 유출, 데이터 유출, 랜섬웨어 등)
@@ -91,8 +91,8 @@ graph LR
 ## 자주 하는 실수
 
 - **사고 발생 후에야 런북을 작성** — 사전 준비 없이 사고를 맞으면 판단 지연, 증거 유실, 피해 확대로 이어짐
-- **침해된 인스턴스를 즉시 종료(terminate)** — 메모리, 디스크, 네트워크 연결 정보가 사라져 포렌식이 불가능해짐. 격리 후 스냅샷 먼저 확보해야 함
-- **감사 로그 보존 기간이 짧음** — 기본 90일 보존으로 두어 사고 조사 시 과거 로그가 이미 삭제된 상태
+- **침해된 인스턴스를 즉시 종료** — 메모리와 활성 연결 정보 등 휘발성 증거를 잃을 수 있습니다. 종료하기 전에 필요한 데이터를 수집하세요.
+- **기본 감사 로그 보존에 의존** — 로그 유형마다 기본 보존 기간을 확인하고, 조사에 필요한 기간만큼 내보내거나 별도 보존을 설정하세요.
 
 ## 체크리스트
 
@@ -113,7 +113,7 @@ graph LR
 
 ### Google Cloud
 
-- [Google Cloud Responding to Security Incidents](https://cloud.google.com/security/incident-response)
+- [Google Cloud Responding to Security Incidents](https://docs.cloud.google.com/docs/security/incident-response)
 
 ### OCI
 

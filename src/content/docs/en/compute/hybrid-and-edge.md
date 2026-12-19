@@ -13,26 +13,26 @@ Not every workload is suited to the public cloud. There is demand for **extendin
 
 | Vendor | On-premises extension | Edge | Multi-cloud management |
 | --- | --- | --- | --- |
-| AWS | [Outposts](https://aws.amazon.com/outposts/) (rack/server) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/), [Wavelength](https://aws.amazon.com/wavelength/) | EKS Anywhere, ECS Anywhere |
-| Azure | [Azure Stack HCI](https://learn.microsoft.com/azure/azure-local/), [Azure Local](https://learn.microsoft.com/azure/azure-local/) | Azure Edge Zones | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
-| Google Cloud | [Google Distributed Cloud](https://cloud.google.com/distributed-cloud) (Connected/Edge/Air-gapped) | GDC Edge | [GKE Enterprise](https://cloud.google.com/kubernetes-engine/enterprise/docs) |
-| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/), [Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) | — | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
+| AWS | [Outposts](https://aws.amazon.com/outposts/) (rack/server) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/), [Wavelength](https://aws.amazon.com/wavelength/) | EKS Hybrid Nodes, EKS Anywhere, ECS Anywhere |
+| Azure | [Azure Local](https://learn.microsoft.com/azure/azure-local/) (formerly Azure Stack HCI, supports disconnected operations) | [Azure Extended Zones](https://learn.microsoft.com/azure/extended-zones/overview) | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
+| Google Cloud | [Google Distributed Cloud](https://docs.cloud.google.com/distributed-cloud/docs) (Connected/Air-gapped/Software only) | GDC Connected (formerly GDC Edge) | [GKE Multi-Cloud](https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs) (GKE Enterprise features integrated) |
+| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/), [Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) (including Isolated) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm) | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
 
 ## Use cases
 
 | Case | Requirement | Suitable solution |
 | --- | --- | --- |
-| **Data sovereignty** | Data must not leave a specific country/facility | Dedicated Region, Azure Stack, GDC Air-gapped |
-| **Ultra-low latency** | Factory automation, real-time gaming, AR/VR | Local Zones, Wavelength, Edge Zones |
-| **Protecting existing investment** | On-premises equipment still has useful life + wants to use cloud services | Arc, GKE Enterprise, EKS Anywhere |
-| **Regulatory (network isolation)** | Environment with no internet connectivity | GDC Air-gapped, Dedicated Region |
+| **Data sovereignty** | Data must not leave a specific country/facility | Dedicated Region, Azure Local, GDC Air-gapped |
+| **Ultra-low latency** | Factory automation, real-time gaming, AR/VR | Local Zones, Wavelength, Extended Zones |
+| **Protecting existing investment** | On-premises equipment still has useful life + wants to use cloud services | Arc, GKE Multi-Cloud, EKS Hybrid Nodes / EKS Anywhere |
+| **Regulatory (network isolation/air-gapped)** | Environment with no internet connectivity | GDC Air-gapped, Azure Local (disconnected operations), Compute Cloud@Customer Isolated |
 
 ## Multi-cloud architecture patterns
 
 | Pattern | Description | Example |
 | --- | --- | --- |
 | **Split-stack** | Different vendors for different layers | Frontend (AWS CloudFront) + backend/DB (OCI) |
-| **Data gravity** | Keep large-volume data in one place; access it from multiple vendors for analytics/AI | Data lake (GCS) + ML (Vertex AI) + serving (AWS) |
+| **Data gravity** | Keep large-volume data in one place; access it from multiple vendors for analytics/AI | Data lake (GCS) + ML (Gemini platform, formerly Vertex AI) + serving (AWS) |
 | **Best-of-breed** | Choose the optimal vendor per service area | AI (Google Cloud) + enterprise apps (Azure) + DB (OCI) |
 | **Cloud-bursting** | On-premises normally, burst to public cloud at peak | On-premises K8s + EKS/AKS/GKE bursting |
 | **DR/Failover** | Switch to a secondary vendor if the primary vendor has an outage | AWS (primary) + Azure (DR) |
@@ -65,7 +65,7 @@ Multi-cloud patterns add complexity. Review the motivations and trade-offs first
 
 ### Google Cloud
 
-- [Google Distributed Cloud documentation](https://cloud.google.com/distributed-cloud)
+- [Google Distributed Cloud documentation](https://docs.cloud.google.com/distributed-cloud/docs)
 
 ### OCI
 
@@ -74,4 +74,4 @@ Multi-cloud patterns add complexity. Review the motivations and trade-offs first
 
 ### Standards and community
 
-- [CNCF Multi-Cloud Patterns](https://www.cncf.io/reports/cncf-annual-survey-2023/)
+- [CNCF Annual Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/)

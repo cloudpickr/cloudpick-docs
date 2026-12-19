@@ -52,9 +52,9 @@ This is the wait time after a scaling event before the next scaling action. Too 
 | Vendor | Default | Cold start mitigation |
 | --- | --- | --- |
 | AWS | 300 seconds | Warm Pool (pre-initialized instances on standby) |
-| Azure | 5 minutes | Instance Protection, Custom Script Extension |
-| Google Cloud | 60 seconds (Initial Delay) | Auto-healing + pre-built images |
-| OCI | 300 seconds | Configurable cooldown period |
+| Azure | 5 minutes | Standby Pools (Flexible orchestration, pre-provisioned VMs), pre-built images |
+| Google Cloud | 60 seconds (initialization period; 10-minute default scale-in stabilization) | Pre-built images |
+| OCI | 300 seconds (minimum/default) | Custom images (pre-built) |
 
 ## Limitations of auto scaling
 
@@ -72,9 +72,9 @@ Mixing on-demand and Spot instances in an auto scaling group can reduce cost for
 | Vendor | Method | Notes |
 | --- | --- | --- |
 | AWS | ASG Mixed Instances Policy | Specify on-demand base + Spot ratio. Pool of multiple instance types |
-| Azure | VMSS Spot Priority Mix | Configure Spot VM ratio. Choose an eviction policy |
-| Google Cloud | MIG + Spot VMs | Include Spot VMs in the MIG. Automatic recreation on preemption |
-| OCI | Instance Pool + Preemptible | Mix Preemptible instances into the pool |
+| Azure | VMSS Spot Priority Mix | Requires Flexible orchestration. Configure Spot VM ratio and eviction policy |
+| Google Cloud | MIG + Spot VMs | Spot MIG (automatic recreation on preemption). Combine separate MIGs for on-demand mix |
+| OCI | Not supported (Instance Pool) | Preemptible instances cannot be used in Instance Pools or Instance Configurations |
 
 ## Services with built-in auto scaling
 
@@ -82,10 +82,10 @@ These services are automatically handled by the platform without you having to c
 
 | Vendor | Service | Description |
 | --- | --- | --- |
-| AWS | Elastic Beanstalk, ECS Service Auto Scaling, Lambda | Scaling built into app deployment |
+| AWS | Elastic Beanstalk, ECS Service Auto Scaling, App Runner, Lambda | Scaling built into app deployment / requests |
 | Azure | App Service (Auto Scale), Container Apps, Functions | PaaS-level auto scaling |
 | Google Cloud | Cloud Run, App Engine, GKE Autopilot | Request-based auto scale up/down |
-| OCI | Container Instances, Functions | Serverless auto scaling |
+| OCI | Functions, OKE Virtual Nodes | Serverless auto scaling (Container Instances has no built-in auto scaling) |
 
 :::note
 Before configuring VM-level auto scaling directly, first assess whether your workload fits one of the services above. Using PaaS/serverless greatly simplifies VM scaling policy, but concurrency limits, maximum instance counts, and downstream protection still need to be configured separately.
@@ -94,9 +94,9 @@ Before configuring VM-level auto scaling directly, first assess whether your wor
 ## Key differences
 
 - **AWS** — Deploys mixed on-demand/Spot instances via Mixed Instances Policy. Warm Pool keeps pre-initialized instances standing by to mitigate cold starts.
-- **Azure** — VMSS manages VM deployment and scaling as a single resource. Spot Priority Mix optimizes cost.
-- **Google Cloud** — Auto-healing is built into MIGs by default, automatically replacing unhealthy instances. Shortest cooldown (60 seconds) for the fastest response.
-- **OCI** — Instance Pool-based auto scaling. Supports metric- and schedule-based scaling, with Preemptible instance mixing available.
+- **Azure** — VMSS manages VM deployment and scaling as a single resource. Supports Spot Priority Mix and Standby Pools in Flexible orchestration mode.
+- **Google Cloud** — MIGs automatically repair stopped/preempted VMs and support configurable health-check autohealing. The 60-second default is the new-VM initialization period (10-minute default scale-in stabilization).
+- **OCI** — Instance Pool-based auto scaling (metric- and schedule-based). Preemptible instances are not supported in Instance Pools.
 
 ## Auto scaling setup checklist
 
@@ -124,18 +124,18 @@ Before configuring VM-level auto scaling directly, first assess whether your wor
 
 ### AWS
 
-- [AWS Auto Scaling documentation](https://docs.aws.amazon.com/ko_kr/autoscaling/)
-- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/ko_kr/autoscaling/ec2/userguide/)
+- [AWS Auto Scaling documentation](https://docs.aws.amazon.com/autoscaling/)
+- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/)
 
 ### Azure
 
-- [Azure VM Scale Sets documentation](https://learn.microsoft.com/ko-kr/azure/virtual-machine-scale-sets/)
-- [Azure Autoscale documentation](https://learn.microsoft.com/ko-kr/azure/azure-monitor/autoscale/autoscale-overview)
+- [Azure VM Scale Sets documentation](https://learn.microsoft.com/azure/virtual-machine-scale-sets/)
+- [Azure Autoscale documentation](https://learn.microsoft.com/azure/azure-monitor/autoscale/autoscale-overview)
 
 ### Google Cloud
 
-- [Google Cloud Autoscaler documentation](https://cloud.google.com/compute/docs/autoscaler)
-- [Google Cloud MIG documentation](https://cloud.google.com/compute/docs/instance-groups)
+- [Google Cloud Autoscaler documentation](https://docs.cloud.google.com/compute/docs/autoscaler)
+- [Google Cloud MIG documentation](https://docs.cloud.google.com/compute/docs/instance-groups)
 
 ### OCI
 

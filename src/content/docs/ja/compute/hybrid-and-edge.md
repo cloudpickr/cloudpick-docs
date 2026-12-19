@@ -13,26 +13,26 @@ description: "ハイブリッドクラウド、エッジコンピューティン
 
 | ベンダー | オンプレミス拡張 | エッジ | マルチクラウド管理 |
 | --- | --- | --- | --- |
-| AWS | [Outposts](https://aws.amazon.com/outposts/) (ラック/サーバー) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)、[Wavelength](https://aws.amazon.com/wavelength/) | EKS Anywhere、ECS Anywhere |
-| Azure | [Azure Stack HCI](https://learn.microsoft.com/azure/azure-local/)、[Azure Local](https://learn.microsoft.com/azure/azure-local/) | Azure Edge Zones | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
-| Google Cloud | [Google Distributed Cloud](https://cloud.google.com/distributed-cloud) (Connected/Edge/Air-gapped) | GDC Edge | [GKE Enterprise](https://cloud.google.com/kubernetes-engine/enterprise/docs) |
-| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/)、[Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) | — | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
+| AWS | [Outposts](https://aws.amazon.com/outposts/) (ラック/サーバー) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)、[Wavelength](https://aws.amazon.com/wavelength/) | EKS Hybrid Nodes、EKS Anywhere、ECS Anywhere |
+| Azure | [Azure Local](https://learn.microsoft.com/azure/azure-local/) (旧Azure Stack HCI、切断運用サポート) | [Azure Extended Zones](https://learn.microsoft.com/azure/extended-zones/overview) | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
+| Google Cloud | [Google Distributed Cloud](https://docs.cloud.google.com/distributed-cloud/docs) (Connected/Air-gapped/Software only) | GDC Connected (旧GDC Edge) | [GKE Multi-Cloud](https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs) (旧GKE Enterprise機能を統合) |
+| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/)、[Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) (Isolated含む) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm) | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
 
 ## ユースケース
 
 | 事例 | 要件 | 適したソリューション |
 | --- | --- | --- |
-| **データ主権** | データが特定の国/施設の外に出てはならない | Dedicated Region、Azure Stack、GDC Air-gapped |
-| **超低遅延** | 工場自動化、リアルタイムゲーム、AR/VR | Local Zones、Wavelength、Edge Zones |
-| **既存投資の保護** | オンプレミス機器の寿命が残っている+クラウドサービスを利用 | Arc、GKE Enterprise、EKS Anywhere |
-| **規制 (網分離)** | インターネット接続不可の環境 | GDC Air-gapped、Dedicated Region |
+| **データ主権** | データが特定の国/施設の外に出てはならない | Dedicated Region、Azure Local、GDC Air-gapped |
+| **超低遅延** | 工場自動化、リアルタイムゲーム、AR/VR | Local Zones、Wavelength、Extended Zones |
+| **既存投資の保護** | オンプレミス機器の寿命が残っている+クラウドサービスを利用 | Arc、GKE Multi-Cloud、EKS Hybrid Nodes / EKS Anywhere |
+| **規制 (ネットワーク隔離/エアギャップ)** | インターネット接続不可の環境 | GDC Air-gapped、Azure Local (切断運用)、Compute Cloud@Customer Isolated |
 
 ## マルチクラウドアーキテクチャパターン
 
 | パターン | 説明 | 例 |
 | --- | --- | --- |
 | **Split-stack** | 階層ごとに異なるベンダーを使用 | フロントエンド(AWS CloudFront)+バックエンド/DB(OCI) |
-| **Data Gravity** | 大容量データは一箇所に、分析/AIは複数ベンダーからアクセス | データレイク(GCS)+ML(Vertex AI)+サービング(AWS) |
+| **Data Gravity** | 大容量データは一箇所に、分析/AIは複数ベンダーからアクセス | データレイク(GCS)+ML(Gemini platform、旧Vertex AI)+サービング(AWS) |
 | **Best-of-Breed** | サービス領域ごとに最適なベンダーを選択 | AI(Google Cloud)+エンタープライズアプリ(Azure)+DB(OCI) |
 | **Cloud-bursting** | 平常時はオンプレミス、ピーク時にパブリック拡張 | オンプレミスK8s+EKS/AKS/GKEバースト |
 | **DR/Failover** | 主ベンダー障害時に補助ベンダーへ切り替え | AWS(主)+Azure(DR) |
@@ -65,7 +65,7 @@ description: "ハイブリッドクラウド、エッジコンピューティン
 
 ### Google Cloud
 
-- [Google Distributed Cloud 文書](https://cloud.google.com/distributed-cloud)
+- [Google Distributed Cloud 文書](https://docs.cloud.google.com/distributed-cloud/docs)
 
 ### OCI
 
@@ -74,4 +74,4 @@ description: "ハイブリッドクラウド、エッジコンピューティン
 
 ### 標準およびコミュニティ
 
-- [CNCF Multi-Cloud Patterns](https://www.cncf.io/reports/cncf-annual-survey-2023/)
+- [CNCF Annual Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/)

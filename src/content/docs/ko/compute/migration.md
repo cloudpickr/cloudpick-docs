@@ -117,17 +117,17 @@ Gartner가 제시하고 AWS가 확장한 **7R 프레임워크** 는 워크로드
 ## 마이그레이션 도구
 
 :::note
-**AI 지원 마이그레이션:** 각 CSP는 AI를 활용하여 마이그레이션 평가·코드 변환·테스트를 자동화하는 서비스를 제공하고 있습니다. [AWS Transform](https://aws.amazon.com/transform/)(AI 기반 코드 변환), [Azure Catalyst](https://azure.microsoft.com/products/catalyst/)(Azure Migrate와 GitHub Copilot 현대화를 통합한 에이전트 기반 솔루션 — 기존 migration agent와 GitHub Copilot rulebooks·BYOM은 GA, 통합 앱·DB 현대화와 BizTalk → Logic Apps 전환 등은 Public Preview), [Google Cloud Dual Run](https://cloud.google.com/blog/products/databases/dual-run-for-mainframe-modernization)(메인프레임 병렬 검증) 등이 대표적입니다. 대규모 레거시 전환 시 수작업 분석 시간을 크게 줄일 수 있으나, AI 결과물에 대한 검증은 여전히 필요합니다.
+**AI 지원 마이그레이션:** 각 CSP는 AI를 활용하여 마이그레이션 평가·코드 변환·테스트를 자동화하는 서비스를 제공하고 있습니다. [AWS Transform](https://aws.amazon.com/transform/)(에이전트형 AI 기반 디스커버리·마이그레이션·코드 현대화), [Azure Catalyst](https://azure.microsoft.com/products/catalyst/)(구 Azure Migrate — 평가·마이그레이션 통합, 대화형 계획용 Azure Catalyst agent는 Preview), [Google Cloud Dual Run](https://docs.cloud.google.com/mainframe-dual-run/docs/dual-run-overview)(메인프레임 병렬 검증) 및 [Mainframe Assessment Tool](https://docs.cloud.google.com/mainframe-assessment-tool/docs/overview) 등이 대표적입니다. 대규모 레거시 전환 시 수작업 분석 시간을 크게 줄일 수 있으나, AI 결과물에 대한 검증은 여전히 필요합니다.
 :::
 
 ### 평가 및 발견
 
 | 벤더 | 제품 | 기능 |
 | --- | --- | --- |
-| AWS | [Application Discovery Service](https://aws.amazon.com/application-discovery/) | 에이전트/에이전트리스 방식으로 온프레미스 인벤토리 수집 |
-| AWS | [Migration Hub](https://aws.amazon.com/migration-hub/) | 마이그레이션 중앙 대시보드 |
-| Azure | [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/) | 평가, 서버/DB 마이그레이션 통합 (Azure Catalyst 통합 경험에 포함) |
-| Google Cloud | [Migration Center](https://cloud.google.com/migration-center/docs) | 포트폴리오 평가, 의존성 매핑 |
+| AWS | [AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html) (구 Application Discovery Service) | 에이전트형 AI 기반 온프레미스 인벤토리 수집·분석 (ADS 신규 종료·2027년 3월 폐지 예정) |
+| AWS | [Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html) (2027년 3월 폐지 예정) | 기존 마이그레이션 중앙 대시보드 (신규는 AWS Transform으로 이전 권장) |
+| Azure | [Azure Catalyst](https://learn.microsoft.com/azure/migrate/migrate-services-overview) (구 Azure Migrate) | 평가, 서버·DB·웹앱 마이그레이션 통합 |
+| Google Cloud | [Migration Center](https://docs.cloud.google.com/migration-center/docs) | 포트폴리오 평가, 의존성 매핑 |
 | OCI | [Cloud Migrations](https://docs.oracle.com/en-us/iaas/Content/cloud-migration/home.htm) | 평가 및 실행 통합 |
 
 ### VM/서버 마이그레이션

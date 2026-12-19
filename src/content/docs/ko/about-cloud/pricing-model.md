@@ -27,7 +27,7 @@ description: "온디맨드, 예약, 스팟 과금 모델과 이그레스 등 숨
 | --- | --- | --- | --- | --- |
 | **온디맨드** | 없음 (기준 가격) | — | 없음 | 개발/테스트, 트래픽 예측 어려운 서비스 |
 | **예약/약정** | 벤더·약정 유형별 상이 | 보통 1년 또는 3년 | 없음 (계약 보장) | 안정적 프로덕션, 24/7 운영 |
-| **스팟/프리엠티블** | 60–90% | — | **있음** (벤더 회수 가능) | 배치, CI/CD, 데이터 분석 |
+| **스팟/프리엠티블** | 벤더별 상이 | — | **있음** (벤더 회수 가능) | 배치, CI/CD, 데이터 분석 |
 | **프리 티어** | 100% (무료 범위 내) | — | 무료 범위 초과 시 과금 또는 중단 | 학습, PoC, 소규모 실험 |
 
 ### 온디맨드 (On-Demand / Pay-As-You-Go)
@@ -40,11 +40,11 @@ description: "온디맨드, 예약, 스팟 과금 모델과 이그레스 등 숨
 
 ### 스팟/프리엠티블 인스턴스 (Spot / Preemptible)
 
-벤더의 유휴 리소스를 온디맨드 대비 60–90% 할인된 가격에 사용할 수 있습니다. 단, 벤더가 리소스를 회수할 수 있으므로 언제든 중단될 수 있습니다. 배치 처리, 데이터 분석, CI/CD 빌드 등 중단에 강한 워크로드에 적합합니다.
+벤더의 유휴 리소스를 온디맨드보다 낮은 가격에 사용할 수 있습니다. AWS Spot Instances는 온디맨드 대비 최대 90%, Azure Spot Virtual Machines는 종량제 대비 최대 90%까지 할인됩니다. Google Cloud Spot VMs는 여러 머신 유형에서 온디맨드 대비 최대 91%까지 할인됩니다. OCI 프리엠티블 용량은 모든 리전에서 온디맨드보다 50% 저렴합니다. 벤더가 리소스를 회수할 수 있으므로 언제든 중단될 수 있습니다. 배치 처리, 데이터 분석, CI/CD 빌드 등 중단에 강한 워크로드에 적합합니다.
 
 중단 시 대응:
 
-- **중단 신호** — 벤더가 회수 2분 전(AWS) 또는 30초 전(Google Cloud/Azure)에 메타데이터 엔드포인트로 알림을 보냅니다. 애플리케이션이 이 신호를 감지하여 진행 중인 작업을 체크포인트로 저장하고 정상 종료해야 합니다.
+- **중단 신호** — AWS는 Spot Instance 중지 또는 종료 2분 전에 중단 알림을 보냅니다. Azure는 Spot VM을 회수할 때 30초 전에 알립니다. Google Cloud Spot VM의 선점 알림 기본값은 0초이며, 생성 시 120초로 설정할 수 있습니다. 알림 이후 종료 구간은 최대 30초입니다. OCI는 인스턴스 종료가 시작되기 2분 전에 선점 이벤트를 보냅니다. 애플리케이션이 이 신호를 감지하여 진행 중인 작업을 체크포인트로 저장하고 정상 종료해야 합니다.
 - **상태 복구** — 작업 상태를 외부 스토리지(S3, Blob 등)에 주기적으로 저장(체크포인트)하고, 새 인스턴스가 시작되면 마지막 체크포인트부터 재개합니다.
 - **자동 재시도** — Auto Scaling Group이나 Managed Instance Group이 중단된 인스턴스를 자동으로 대체합니다. 작업 큐(SQS 등)와 조합하면 실패한 작업이 다른 인스턴스에서 자동 재처리됩니다.
 
@@ -57,21 +57,21 @@ description: "온디맨드, 예약, 스팟 과금 모델과 이그레스 등 숨
 | 과금 모델 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **온디맨드** | On-Demand | Pay-As-You-Go | On-Demand | Pay-As-You-Go |
-| **약정 할인 (인스턴스)** | Reserved Instances | Reserved VM Instances | — | — |
-| **약정 할인 (유연)** | Savings Plans | Azure Savings Plan | CUD (Committed Use) | Universal Credits |
-| **스팟** | Spot Instances | Spot VMs | Spot VMs | Preemptible Instances |
+| **약정 할인 (인스턴스)** | Reserved Instances | Reserved VM Instances | 리소스 기반 CUD | — |
+| **약정 할인 (유연)** | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits |
+| **스팟** | Spot Instances | Spot Virtual Machines | Spot VMs | Preemptible Instances |
 | **자동 할인** | — | — | SUD (Sustained Use) | — |
-| **이그레스 무료** | — | — | 200GB/월 | **10TB/월** |
-| **프리 티어** | 12개월 + Always Free | 12개월 + Always Free | 90일 $300 + Always Free | Always Free (넉넉) |
-| **과금 단위** | 초 단위 | 초 단위 | 초 단위 | 초 단위 |
+| **이그레스 무료** | 월 100GB | 월 100GB | Premium 기본 월 1GiB, Standard 월 200GiB | **월 10TB** |
+| **프리 티어** | 신규 최대 $200 크레딧, Free 플랜 최대 6개월, Always Free | 12개월 무료량 + Always Free, 무료 계정 $200 크레딧(30일) | $300 크레딧 90일 + Always Free | $300 크레딧 30일 + Always Free |
+| **과금 단위** | 초 단위(최소 60초) | VM은 분 단위 | 최소 1분 후 초 단위 | VM은 초 단위(최소 1분) |
 
 ### 핵심 차이점
 
-**Google Cloud의 SUD(Sustained Use Discounts)** — 약정 없이 한 달 동안 일정 시간 이상 사용하면 자동으로 최대 30% 할인.
+**Google Cloud의 SUD(Sustained Use Discounts)** — 약정 없이 한 달 사용량에 따라 자동 적용됩니다. 대상 리소스와 머신 유형에 따라 월 최대 할인율은 20% 또는 30%입니다.
 
-**OCI의 이그레스 정책** — 월 10TB까지 이그레스 무료. 멀티클라우드 환경에서 데이터 이동이 빈번한 경우 큰 비용 차이를 만듦.
+**OCI의 이그레스 정책** — Always Free 리소스로 월 10TB까지 아웃바운드 데이터가 무료입니다. 멀티클라우드 환경에서 데이터 이동이 빈번한 경우 비용 차이를 만들 수 있습니다.
 
-**OCI Universal Credits** — 모든 OCI 서비스에 사용 가능한 유연한 약정 모델. 특정 서비스에 묶이지 않음.
+**OCI Universal Credits** — 연간 약정 크레딧을 적격 Oracle IaaS·PaaS 사용에 적용하는 모델입니다. 최소 약정 기간은 12개월입니다.
 
 ## 숨겨진 비용 주의사항
 

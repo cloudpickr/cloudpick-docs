@@ -19,28 +19,28 @@ description: "범용, Arm, GPU 가상머신 제품과 이미지(OS 템플릿)를
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | EC2 (M/C/R 인스턴스) | 인스턴스 유형이 가장 다양. 1초 단위 과금 |
-| Azure | Virtual Machines (D/F/E 시리즈) | Windows 워크로드에 강점 (Azure Hybrid Benefit으로 라이선스 절감) |
-| Google Cloud | Compute Engine (N/C/E/M 머신 시리즈) | Custom Machine Type (CPU/메모리 비율 자유 지정) |
-| OCI | OCI Compute | Flexible Shape으로 CPU/메모리 자유 조합. Ampere A1 무료 티어 |
+| AWS | EC2 (M/C/R 인스턴스: 최신 M8/M9g, C8/C9g, R8/R9g 등) | 인스턴스 유형이 가장 다양. 1초 단위 과금 |
+| Azure | Virtual Machines (D/F/E 시리즈: 최신 v7/v6 등) | Windows 워크로드에 강점 (Azure Hybrid Benefit으로 라이선스 절감) |
+| Google Cloud | Compute Engine (N/C/E/M 머신 시리즈: 최신 N4/N4D, C4/C4D, M4 등) | Custom Machine Type (CPU/메모리 비율 자유 지정) |
+| OCI | OCI Compute (Standard4/Standard3, E6/E5, Ampere A4/A2/A1 등) | Flexible Shape으로 CPU/메모리 자유 조합. Ampere A1 무료 티어 |
 
 ### Arm 기반 VM
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | EC2 Graviton (최신 m9g/c9g/r9g, m8g, t9g(버스터블, GA), t4g 등) | 자체 설계 Arm 프로세서(최신 Graviton5, 이전 세대 Graviton4/3/2 병행). x86 대비 높은 가격 대비 성능. Graviton5의 I9g/I9ge/X9g/X9gd는 GA, C9gn(Nitro v7 기반)과 X9gdz는 프리뷰. |
-| Azure | Cobalt 200 VM(GA) / Cobalt 100 (Dpsv6 등) / Dpsv5 시리즈 | 자체 설계 Cobalt 200/100 및 Ampere Altra 기반. Cobalt 200은 일부 리전에서 제공하며 2026년 말까지 확대 계획 |
+| Azure | Cobalt 200 VM (Dpsv7/Epsv7 등, GA) / Cobalt 100 (Dpsv6 등) / Dpsv5 시리즈 | 자체 설계 Cobalt 200/100 및 Ampere Altra 기반. Cobalt 200은 일부 리전에서 제공하며 2026년 말까지 확대 계획 |
 | Google Cloud | Axion (C4A, N4A) / Tau T2A | 자체 설계 Axion 및 Arm 기반 범용 |
-| OCI | Ampere A1 Compute | Ampere Altra 기반. 무료 티어 제공 |
+| OCI | Ampere A4 / A2 / A1 Compute | AmpereOne M(A4), AmpereOne(A2), Ampere Altra(A1) 기반. Ampere A1 무료 티어 제공 |
 
 ### GPU / AI 가속기
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | P7(GA, EC2 Capacity Blocks for ML 경유), P5, **G7**, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, H100, **RTX PRO 4500 Blackwell**) + 자체 칩(Inferentia, Trainium). G7은 주요 클라우드 최초로 RTX PRO 4500 Blackwell 제공 |
-| Azure | NC, ND, NV 시리즈 | NVIDIA A100, H100 |
-| Google Cloud | A3, A2, G2 시리즈 + TPU (v5p/v6e/Ironwood) | NVIDIA H100 + 자체 TPU (7세대 Ironwood/TPU7x GA, 8세대 TPU 8t/8i 계열 출시 예정) |
-| OCI | GPU Instances (A10, A100, H100) | NVIDIA GPU. Bare Metal 옵션 제공 |
+| AWS | P7 (GA, EC2 Capacity Blocks for ML 경유), P6 (P6-B200/B300, P6e-GB200/GB300), P5/P5en, G7/G7e, G6/G6e, G5, Inf2, Trn1/Trn2, Trn3 (GA) | NVIDIA (Rubin, GB300/GB200, B300/B200, H200/H100, RTX PRO 4500/6000 Blackwell, L40S/L4) + 자체 칩(Inferentia, Trainium). G7은 주요 클라우드 최초로 RTX PRO 4500 Blackwell 제공 |
+| Azure | ND (GB300-v6, GB200-v6, H200 v5, H100 v5, MI300X v5 등), NC (RTX PRO 6000 BSE v6, H100 v5 등), NV 시리즈 | NVIDIA (GB300, GB200, H200, H100, A100, RTX PRO 6000 Blackwell) 및 AMD Instinct MI300X |
+| Google Cloud | A5X, A4X Max/A4X, A4, A3 (Ultra 등), A2, G4, G2 시리즈 + TPU (v5p/v6e/Ironwood) | NVIDIA (Vera Rubin, GB300/GB200, B200, H200/H100, RTX PRO 6000 Blackwell, L4) + 자체 TPU (7세대 Ironwood/TPU7x GA, 8세대 TPU 8t/8i 계열 출시 예정) |
+| OCI | GPU Instances (GB300, GB200, B300, B200, H200, H100, RTX PRO 6000 Blackwell, L40S, A100, A10 / AMD MI355X, MI300X) | NVIDIA 및 AMD Instinct GPU. Bare Metal 옵션 제공 |
 
 :::note
 여러 GPU 인스턴스를 하나의 클러스터로 묶어 대규모 학습·추론을 돌리려면, 통신망·배치·분산 학습·용량 확보 설계가 필요합니다. [GPU 인프라](../../ai/gpu-infra/workload-and-architecture/) 문서군을 참고하세요.
@@ -75,7 +75,7 @@ VM은 **관리 부담이 가장 큰 컴퓨팅 서비스**입니다. OS 패치, �
 | CPU/메모리를 유연하게 조합하고 싶을 때 | Google Cloud Compute Engine (Custom Machine Type) 또는 OCI (Flexible Shape) |
 | Arm 기반 비용 절감이 목표일 때 | AWS EC2 Graviton |
 | 무료 티어로 Arm VM을 사용하고 싶을 때 | OCI Ampere A1 |
-| GPU/AI 가속기 + 자체 칩(Inferentia, Trainium)이 필요할 때 | AWS EC2 (P5, Inf2, Trn1/Trn2/Trn3) |
+| GPU/AI 가속기 + 자체 칩(Inferentia, Trainium)이 필요할 때 | AWS EC2 (P7/P6/P5, Inf2, Trn1/Trn2/Trn3) |
 | Bare Metal 서버가 필요할 때 | OCI Bare Metal, AWS Bare Metal 또는 Google Cloud C4D 베어메탈(GA). 로컬 SSD를 갖춘 `*-lssd-metal`과 인스턴스당 최대 10개 NIC 지원은 2026-12-15 GA이며, 베어메탈 인스턴스는 전용 호스트 서버가 필요합니다 |
 
 ## 구매 옵션 (가격 모델)

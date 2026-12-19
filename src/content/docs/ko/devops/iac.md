@@ -45,36 +45,36 @@ description: "IaC 개념, 벤더 네이티브/멀티클라우드 도구 비교, 
 
 ### 통합 리소스 관리 API
 
-IaC 도구가 리소스를 관리하려면 각 서비스별 API를 호출해야 합니다. AWS는 이를 단일 API로 표준화했습니다.
+IaC 도구는 벤더의 관리 API로 리소스를 조회하고 변경합니다. 지원되는 리소스에는 공통 인터페이스를 사용할 수 있습니다.
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | Cloud Control API | 모든 AWS + 3rd party 리소스를 CRUD-L 단일 API로 관리. Terraform 등 IaC 도구의 백엔드로 사용 |
-| Azure | Azure Resource Manager (ARM) REST API | 모든 Azure 리소스를 단일 관리 계층으로 제어. AzAPI Terraform 프로바이더로 직접 호출 가능 |
-| Google Cloud | Infrastructure Manager API / 개별 API | 관리형 Terraform 실행 API 및 Config Connector(K8s API) 제공 |
+| AWS | Cloud Control API | 지원되는 AWS·서드파티 리소스 유형에 공통 CRUD-L 제공. Terraform AWSCC 프로바이더에서 사용 |
+| Azure | Azure Resource Manager (ARM) REST API | Azure 리소스 관리 계층. AzAPI Terraform 프로바이더에서 직접 호출 |
+| Google Cloud | Infrastructure Manager API / Kubernetes API | 관리형 Terraform 실행 또는 Config Connector를 통한 Kubernetes 리소스 조정 |
 | OCI | OCI Resource Manager API | Terraform State 관리 + 리소스 프로비저닝 API |
 
-AWS Cloud Control API는 Terraform이 새 AWS 리소스를 지원할 때 개별 서비스 API 대신 Cloud Control API를 백엔드로 사용할 수 있어, 새 서비스 출시 시 IaC 지원이 빨라집니다.
+Terraform에서 AWSCC 프로바이더를 사용할 때는 해당 리소스 유형이 Cloud Control API를 지원하는지 확인하세요.
 
 ## 핵심 차이점
 
-**AWS CloudFormation / CDK** — AWS 서비스와 가장 빠르게 연동됩니다. 새 서비스 출시 시 CloudFormation 지원이 가장 먼저 나옵니다. CDK는 프로그래밍 언어의 조건문, 반복문, 추상화를 활용할 수 있어 대규모 인프라 관리에 유리합니다. CDK Mixins GA(2026.03)로 재사용 가능한 인프라 패턴 합성이 더 쉬워졌습니다. CDK는 v2가 현역이며 Construct Library와 CLI가 별도 패키지로 분리되었습니다.
+**AWS CloudFormation / CDK** — CDK는 프로그래밍 언어의 조건문, 반복문, 추상화를 활용해 CloudFormation 템플릿을 생성합니다. CDK Mixins는 2026년 3월 정식 출시되어 재사용 가능한 구성을 합성할 수 있습니다. CDK v2의 Construct Library와 CLI는 별도 패키지입니다.
 
 **Azure Bicep** — ARM Template의 복잡한 JSON을 간결한 DSL로 대체합니다. VS Code 확장으로 자동 완성과 검증을 제공합니다.
 
-**Terraform** — 멀티클라우드 환경에서 사실상 표준입니다. 하나의 언어(HCL)로 AWS, Azure, Google Cloud를 모두 관리할 수 있습니다. 상태 파일(State) 관리가 필요합니다. 최신 안정 버전은 1.16 계열로, 동적 모듈 소스(변수로 source/version 지정), variable/output deprecation 메커니즘, 인라인 타입 변환 함수 등이 제공됩니다.
+**Terraform** — 프로바이더를 사용해 하나의 언어(HCL)로 AWS, Azure, Google Cloud 등의 리소스를 관리합니다. 관리 대상과 실제 리소스의 매핑은 상태에 저장됩니다.
 
-**OpenTofu** — Terraform의 MPL-2.0 오픈소스 포크로 CNCF Sandbox 프로젝트(2025.04 가입)입니다. 최신 안정 버전은 1.12이며, 상태 파일 암호화, 조기 변수 평가(early variable evaluation), 에페메럴 값(ephemeral values) 등 Terraform과 차별화되는 기능을 독자적으로 개발하고 있습니다. Terraform HCL과 높은 호환성을 유지합니다.
+**OpenTofu** — Terraform의 MPL-2.0 오픈소스 포크이자 CNCF Sandbox 프로젝트입니다. 상태 암호화와 조기 변수 평가를 지원합니다. 마이그레이션 전에는 모듈과 프로바이더 호환성을 확인하세요.
 
 **OCI Resource Manager** — Terraform 기반의 관리형 IaC 서비스로, 상태 파일 관리와 리소스 프로비저닝을 OCI 콘솔에서 통합 운영할 수 있습니다.
 
 ## Terraform 상태 관리
 
-Terraform은 현재 인프라 상태를 `terraform.tfstate` 파일에 저장합니다. 이 파일은 다음 역할을 합니다.
+Terraform은 상태를 구성된 백엔드에 저장합니다. 기본 로컬 백엔드의 파일 이름은 `terraform.tfstate`입니다. 상태는 다음 역할을 합니다.
 
 - **리소스 매핑** — 코드의 리소스를 실제 클라우드 리소스 ID와 연결
-- **의존성 추적** — 변경 시 어떤 리소스를 먼저/나중에 처리할지 결정
-- **성능 최적화** — 매번 모든 리소스를 조회하지 않고 캐시된 상태 사용
+- **의존성 메타데이터** — 구성에서 리소스를 제거한 뒤에도 삭제 순서를 판단하는 데 사용
+- **속성 캐시** — 조회한 리소스 속성을 상태에 기록. 기본 `plan`은 실제 리소스를 다시 조회
 
 ### 로컬 vs 원격 백엔드
 
@@ -84,18 +84,18 @@ Terraform은 현재 인프라 상태를 `terraform.tfstate` 파일에 저장합�
 
 | 방식 | 장점 | 단점 |
 | --- | --- | --- |
-| **로컬 상태** | 설정 간단 | 팀 협업 불가, 파일 유실 위험, 시크릿이 plaintext로 저장 |
-| **원격 백엔드** | 팀 협업, 잠금(locking), 암호화, 버전 관리 | 초기 설정 필요 |
+| **로컬 상태** | 설정 간단 | 공유와 복구를 별도 관리. 시크릿이 평문으로 저장될 수 있음 |
+| **원격 백엔드** | 상태 공유. 잠금, 암호화, 버전 관리는 백엔드와 설정에 따라 지원 | 초기 설정 필요 |
 
 ### 원격 백엔드 옵션
 
 | 백엔드 | 사용 사례 |
 | --- | --- |
-| **S3 + DynamoDB** | AWS 환경. S3는 상태 저장, DynamoDB는 동시 실행 잠금 |
+| **Amazon S3** | 상태 저장 및 `use_lockfile`로 잠금. DynamoDB 기반 잠금은 사용 중단 예정(deprecated) |
 | **Azure Storage** | Azure 환경. Blob Storage + Lease 기반 잠금 |
 | **GCS** | Google Cloud 환경. 객체 버전 관리로 이력 추적 |
-| **OCI Resource Manager** | OCI 관리형 백엔드. 상태와 실행을 OCI에서 통합 관리 |
-| **Terraform Cloud / HCP Terraform** | 멀티클라우드. UI, 정책, 팀 관리 통합 |
+| **OCI Resource Manager** | OCI에서 Terraform 상태와 작업 실행을 관리하는 서비스 |
+| **HCP Terraform** | 멀티클라우드. UI, 정책, 팀 관리 통합 |
 
 ## 모듈 설계 모범사례
 
@@ -132,24 +132,24 @@ IaC 외부에서 리소스가 수동으로 변경되면 코드와 실제 상태�
 
 | 벤더 | 드리프트 탐지 도구 |
 | --- | --- |
-| AWS | CloudFormation Drift Detection, Config Rules |
-| Azure | Policy, Blueprints Compliance |
-| Google Cloud | Config Connector (K8s 모델로 드리프트 자동 수정) |
+| AWS | CloudFormation Drift Detection과 드리프트 인식 변경 세트, AWS Config Rules |
+| Azure | Azure Policy로 규정 준수 평가 |
+| Google Cloud | Config Connector (지원하는 리소스의 상태를 선언과 조정) |
 | OCI | Resource Manager Drift Detection |
 | Terraform | `terraform plan` (현재 상태와 코드 비교) |
 
-드리프트를 근본적으로 막으려면 **SCP/Azure Policy/Organization Policy**로 콘솔에서의 수동 변경을 제한하고, 모든 변경을 IaC 파이프라인을 통해서만 수행하도록 강제합니다. IaC 코드 자체의 보안 검증(Checkov, tfsec 등)은 [DevSecOps](../../devops/devsecops/)를 참고하세요.
+수동 변경을 줄이려면 IaC 파이프라인을 기본 변경 경로로 지정하고, IAM 권한과 조직 정책으로 직접 변경 범위를 제한하세요. IaC 코드 자체의 보안 검증(Checkov, tfsec 등)은 [DevSecOps](../../devops/devsecops/)를 참고하세요.
 
 ## 자주 하는 실수
 
 - **콘솔 직접 수정 후 drift 방치** — 콘솔에서 리소스를 수동 변경하면 코드와 실제 상태가 불일치(drift)합니다. 이를 방치하면 다음 `apply` 시 예상치 못한 변경이 발생합니다.
-- **상태 파일 로컬 저장** — `terraform.tfstate`를 로컬에 저장하면 팀 협업이 어렵고, 파일 유실 시 인프라 형상 추적 및 관리가 극히 어려워집니다. 원격 백엔드를 사용하세요.
+- **상태 파일 로컬 저장** — 팀에서는 상태 공유와 복구를 위해 원격 백엔드를 사용하세요.
 - **모듈화 없이 복사-붙여넣기** — 동일한 코드를 여러 환경에 복사하면 변경 시 모든 곳을 수동으로 수정해야 하며, 불일치가 발생합니다.
-- **Azure에서 사용자 계정으로 IaC 실행** — 2025.10부터 Azure CLI/PowerShell/ARM API에 MFA가 강제됩니다. CI/CD 파이프라인이 `az login --identity`(Managed Identity) 또는 서비스 프린시펄 + Federated Credential을 사용하지 않으면 중단됩니다. 상세는 [IAM — Azure MFA 의무화](../../security/iam/)를 참고하세요.
+- **Azure에서 사용자 계정으로 IaC 실행** — 사용자 ID에는 Azure CLI 등 관리 도구에서 MFA 요구 사항이 적용됩니다. 무인 CI/CD에서는 관리 ID 또는 워크로드 ID 페더레이션을 구성한 서비스 주체를 사용하세요. 상세는 [IAM — Azure MFA 의무화](../../security/iam/)를 참고하세요.
 
 ## 체크리스트
 
-- [ ] 원격 상태 저장소(S3+DynamoDB, Azure Storage, GCS 등)를 사용하고 있는가
+- [ ] 원격 상태 저장소(Amazon S3, Azure Storage, GCS 등)를 사용하고 있는가
 - [ ] drift 탐지를 정기적으로 수행하고 있는가 (`terraform plan`, Config Rules 등)
 - [ ] 공통 인프라를 모듈로 분리하여 재사용하고 있는가
 - [ ] `plan` 결과를 코드 리뷰에서 확인하는 프로세스가 있는가
@@ -173,7 +173,7 @@ IaC 외부에서 리소스가 수동으로 변경되면 코드와 실제 상태�
 
 ### Google Cloud
 
-- [Config Connector 문서](https://cloud.google.com/config-connector/docs)
+- [Config Connector 문서](https://docs.cloud.google.com/config-connector/docs)
 
 ### OCI
 

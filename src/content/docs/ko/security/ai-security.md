@@ -91,7 +91,7 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | **행위 관측·로그 모니터링** | 에이전트의 네트워크·도구·파일 활동을 실시간 관측하고 이상 이탈을 즉시 차단(사건의 주요 악화 요인이 로그 모니터링 부재였음) |
 | **사람 승인 게이트** | 외부 시스템에 영향을 주는 행위는 사람 승인을 거치도록 강제 |
 
-멀티클라우드 관점에서는 에이전트 실행 환경(관리형 에이전트 플랫폼 또는 자체 구축)의 **이그레스 정책·격리 수준·감사 로그 제공 여부**를 벤더 선택 기준에 포함해야 합니다. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/)의 for agents와 for threats는 gated preview입니다. [소프트웨어 공급망 차단 기능](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/)은 공개 Preview로, 설치 전에 오픈소스 패키지를 검사해 악성 패키지를 차단합니다. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/)는 감사 증거를 지속적으로 수집하는 GA 서비스입니다.
+멀티클라우드 관점에서는 에이전트 실행 환경(관리형 에이전트 플랫폼 또는 자체 구축)의 **이그레스 정책·격리 수준·감사 로그 제공 여부**를 벤더 선택 기준에 포함해야 합니다. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/)의 for agents와 for threats는 gated preview입니다. [소프트웨어 공급망 차단 기능](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/)은 공개 Preview로, 설치 전에 오픈소스 패키지를 검사해 악성 패키지를 차단합니다. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/)는 감사 증거를 지속적으로 수집하는 GA 서비스입니다. [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/)의 Active Threat Defense 관리형 규칙 그룹은 에이전트형 공격 프레임워크(AOF) 관련 트래픽을 탐지합니다. [AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/)는 Amazon IP 평판 목록으로 해당 인프라에서 들어오는 요청을 탐지합니다.
 
 ## 벤더별 가드레일 서비스
 
@@ -101,7 +101,7 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 유해 콘텐츠 탐지 (폭력/혐오/성적/자해), 프롬프트 실드 |
 | Azure | [Microsoft Defender 로컬 AI 에이전트 런타임 보호](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 발표 기준으로 지원되는 Windows 에이전트에서 GA. Defender for Endpoint P2에서 Audit 및 Block 모드 제공. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection)에는 Preview로 표기 |
 | Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 안전 카테고리별 차단 임계값 설정 |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 지원 문서에 포함된 이미지 스크리닝(GA) |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 지원 문서에 포함된 이미지 스크리닝(GA). 프로젝트 수준 기본 설정(floor settings)의 데이터 레지던시 적용은 GA. 필터 v1·v2는 종료(Retired, 한 리전에서 v1은 Stable 유지). 기존 템플릿에서 종료된 버전을 지정하면 해당 리전의 Stable 버전이 적용됨 |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026.05 GA.** Gemini 기반 자율 보안 플랫폼. Wiz + Mandiant + Security Operations 통합. 위협 모델링, 자동 대응, 지속적 모니터링 |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | 콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어 |
 

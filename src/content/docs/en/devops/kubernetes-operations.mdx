@@ -17,14 +17,14 @@ For a guide to choosing managed Kubernetes, see [Container Services](../../compu
 
 ## Cluster Upgrades
 
-Kubernetes releases three minor versions a year, and each vendor ends support for older versions after a set period.
+Kubernetes releases a minor version roughly every four months. Managed services have their own support windows and upgrade policies.
 
-| Vendor | Service | Supported versions | Upgrade method |
+| Vendor | Service | Version support | Upgrade approach |
 | --- | --- | --- | --- |
-| AWS | EKS | Latest 4 (+ paid Extended Support) | Control plane → node group, sequentially |
-| Azure | AKS | Latest 3 | Control plane → node pool, sequentially. Auto-upgrade option |
-| Google Cloud | GKE | Latest 3 (Rapid/Regular/Stable channels) | Automatic upgrade based on Release Channel |
-| OCI | OKE | Latest 3 | Control plane → node pool, sequentially |
+| AWS | EKS | 14 months of standard support followed by 12 months of paid extended support | Control plane, then node groups |
+| Azure | AKS | Latest GA minor and the previous two (N−2), with optional LTS on Premium | Control plane, then node pools. Automatic upgrade option |
+| Google Cloud | GKE | Version availability varies across Rapid, Regular, and Stable. The Extended channel extends support | Automatic upgrades based on the release channel |
+| OCI | OKE | Three minor versions for new clusters | Control plane, then node pools |
 
 **Upgrade strategies:**
 - **Blue-Green node pool** — Create a new-version node pool → migrate workloads → delete the old node pool
@@ -47,40 +47,40 @@ graph LR
 
 | Area | Tool | Role |
 | --- | --- | --- |
-| **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/), [Kyverno](https://kyverno.io/) | Enforces policy on pod creation (image source restrictions, resource limits, etc.) |
-| **Network Policy** | Calico, Cilium, vendor-native | Controls pod-to-pod communication (default: allow all → allow explicitly only) |
+| **Admission Control** | [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/), [Kyverno](https://kyverno.io/) | Applies policies to resource creation and update requests, such as restrictions on image sources |
+| **Network Policy** | Calico, Cilium, vendor-native implementations | Controls inbound and outbound traffic for selected Pods independently |
 | **Image Policy** | Signature verification (Cosign, Notation) | Allows deployment only from approved registries/signed images |
-| **Workload Identity** | IRSA / EKS Pod Identity (AWS; including IAM for agents Preview), Workload Identity (Google Cloud/Azure) | Maps a cloud IAM role to a pod (no Service Account Key needed). EKS also supports assigning SPIFFE-compliant verifiable identities per agent or workload via EKS Pod Identity (Preview) |
+| **Workload Identity** | AWS IRSA / EKS Pod Identity, Workload Identity Federation for GKE, Microsoft Entra Workload ID, OKE workload identity | Grants cloud permissions to Kubernetes service accounts without storing long-lived keys |
 
 ## Platform Operations
 
 | Component | Role | Representative tools |
 | --- | --- | --- |
-| **Ingress** | Routes external traffic → in-cluster services | NGINX Ingress, AWS ALB Controller, GKE Gateway |
-| **cert-manager** | Automatic TLS certificate issuance/renewal | Let's Encrypt, ACM PCA integration |
+| **Ingress / Gateway API** | Routes external traffic to cluster services | AWS Load Balancer Controller, GKE Gateway. The community Ingress NGINX controller is retired |
+| **cert-manager** | Automates TLS certificate issuance and renewal | Let’s Encrypt, AWS Private CA (external issuer) |
 | **external-dns** | Automatically registers DNS records on service creation | Route 53, Cloud DNS, Azure DNS integration |
-| **Secret delivery** | Injects external secrets → pods | External Secrets Operator, CSI Secret Store Driver |
-| **Backup** | etcd + PV backup | Velero |
+| **Secret delivery** | Synchronizes external secrets to Kubernetes Secrets or mounts them as volumes | External Secrets Operator, Secrets Store CSI Driver |
+| **Backup** | Backs up Kubernetes API resources and persistent volumes | Velero |
 
 ## Observability
 
 | Layer | Collection target | Tools |
 | --- | --- | --- |
-| **Cluster** | Node CPU/memory, pod status, scheduling | Prometheus + Grafana, vendor-native (Container Insights, GKE Monitoring) |
+| **Cluster** | Node CPU and memory, Pod status, scheduling | Prometheus + Grafana and vendor-native tools (Container Insights, Cloud Monitoring for GKE) |
 | **Application** | Request latency, error rate, traces | OpenTelemetry, Jaeger, X-Ray |
-| **Control plane** | API Server latency, etcd status, scheduler | Managed offerings expose limited visibility. Supplement with audit logs |
-| **Events** | Pod restarts, OOM kills, scheduling failures | Kubernetes Events → log collection |
+| **Control plane** | API server, etcd, scheduler | Use metrics and logs exposed by the managed service. Audit logs track API requests |
+| **Events** | Scheduling failures, image pull failures, and similar events | Collect Kubernetes Events separately |
 
 ## VPC Networking
 
-A Kubernetes cluster runs on top of a VPC subnet, and the pod networking approach determines IP consumption and performance.
+On managed Kubernetes, the Pod IP allocation model affects address consumption in VPC, VNet, or VCN subnets.
 
 ### Pod CIDR and Subnet Relationship
 
 | Approach | Description | Vendor |
 | --- | --- | --- |
-| **VPC-native (VPC IP assigned to pods)** | Pods use VPC IPs directly. Can communicate directly with other resources in the VPC | AWS VPC CNI, Azure CNI, Google Cloud Alias IP |
-| **Overlay network** | A separate CIDR is assigned to pods. Doesn't consume VPC IPs, but adds encapsulation overhead | Azure kubenet, Calico VXLAN, Flannel |
+| **VPC-native (Pod uses a VPC IP)** | Assigns Pod IPs from the virtual network’s address space | Amazon VPC CNI, Azure CNI Pod Subnet, GKE Alias IP |
+| **Overlay network** | Assigns Pod addresses from a separate range to conserve VPC subnet IPs | Azure CNI Overlay, Calico VXLAN, Flannel VXLAN |
 
 ### Subnet IP Exhaustion
 
@@ -88,28 +88,28 @@ With the VPC-native approach, both nodes and pods consume VPC IPs, which can exh
 
 | Vendor | Mitigation |
 | --- | --- |
-| AWS | Prefix Delegation (allocates a /28 block per node), adding a Secondary CIDR |
-| Azure | Azure CNI Overlay (pods use an overlay IP), Azure CNI + Dynamic IP Allocation |
-| Google Cloud | Alias IP ranges, /14 default Pod CIDR (sufficiently large) |
+| AWS | VPC CNI prefix delegation (assigns IPv4 /28 prefixes to ENIs), or add a secondary CIDR |
+| Azure | Azure CNI Overlay or dynamic IP allocation with Azure CNI Pod Subnet |
+| Google Cloud | Size secondary Pod IP ranges for the maximum node count and maximum Pods per node in a VPC-native cluster |
 
 ### Service Exposure Patterns
 
 | Level | Method | VPC resource |
 | --- | --- | --- |
 | ClusterIP | Accessible only within the cluster | None |
-| NodePort | Exposed externally via node IP + port | Adds a Security Group rule |
-| LoadBalancer | Automatically creates a cloud LB | LB + Target Group + Security Group |
-| Ingress/Gateway | L7 routing (path/host-based) | Automatically creates ALB/App Gateway/Cloud LB |
+| NodePort | Exposes a port on node IPs | External access requires routing and firewall rules |
+| LoadBalancer | Exposes a Service through an external load balancer in supported environments | Load balancer, backend, and firewall configuration depend on the implementation |
+| Ingress/Gateway | Routes HTTP traffic by host, path, or other supported criteria | The controller configures a cloud load balancer according to its settings |
 
 ### Network Policy
 
-A Kubernetes-native feature for controlling pod-to-pod traffic. Its role differs from a VPC Security Group.
+NetworkPolicy controls traffic for selected Pods when the network plugin supports it. Firewall rules apply at the cloud provider’s virtual network layer.
 
 | Distinction | Network Policy (pod level) | Security Group (VPC level) |
 | --- | --- | --- |
-| Applies to | Pod ↔ Pod | Instance/ENI ↔ external |
+| Scope | Inbound and outbound traffic for selected Pods | Traffic on associated interfaces or resources |
 | Implementation | Calico, Cilium, vendor-native | Vendor VPC feature |
-| Default behavior | Allow all (if no policy) | Deny all (inbound) |
+| Default behavior | Allowed unless a policy isolates the Pod in that direction | Depends on the cloud and initial rules |
 
 :::note
 For VPC/subnet design fundamentals (CIDR planning, public/private separation, Transit Gateway), see [VPC and Subnets](../../networking/vpc-subnet/); for managed Kubernetes selection and node strategy, see [Container Services](../../compute/containers/).
@@ -119,37 +119,37 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 
 - [AWS EKS — VPC and Subnet Best Practices](https://docs.aws.amazon.com/eks/latest/best-practices/subnets.html)
 - [Azure AKS — IP Address Planning](https://learn.microsoft.com/azure/aks/concepts-network-ip-address-planning)
-- [Google Cloud GKE — VPC-native Cluster Networking](https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
+- [Google Cloud GKE — VPC-native Cluster Networking](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips)
 - [OCI OKE — Network Configuration](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengnetworkconfig.htm)
 
 ## Vendor Differences
 
 <Tabs>
 <TabItem label="AWS EKS">
-- Control plane is managed; nodes are user-managed (Managed Node Group or Fargate)
-- IRSA and EKS Pod Identity map IAM Roles per pod (supports IAM for agents in Preview — issues SPIFFE-compliant verifiable identities and automatically renewing short-lived credentials to agents and workloads via EKS Pod Identity)
-- VPC CNI (assigns VPC IPs directly to pods)
-- ALB Ingress Controller automatically creates an AWS ALB
+- AWS manages the control plane. Compute options include managed node groups, Fargate, and EKS Auto Mode.
+- Grant Pods IAM permissions through IRSA or EKS Pod Identity. IAM for agents offers agent and workload identities in preview and can issue SPIFFE-compatible identities on EKS.
+- Amazon VPC CNI assigns VPC IPs to Pods.
+- AWS Load Balancer Controller provisions ALBs for Ingress or Gateway resources.
 </TabItem>
 
 <TabItem label="Azure AKS">
-- Control plane is free (only node costs)
+- Cluster management has Free, Standard, and Premium tiers. AKS Automatic is preconfigured with the Standard tier.
 - Entra ID integration (RBAC + Conditional Access)
-- Azure CNI or kubenet
+- Use Azure CNI Overlay or Pod Subnet. The legacy kubenet option retires on March 31, 2028.
 - Native KEDA integration (event-driven autoscaling)
 </TabItem>
 
 <TabItem label="Google Cloud GKE">
-- **Autopilot mode**: fully automated node management (billed per pod)
-- Workload Identity removes the need for a Service Account Key
+- **Autopilot mode** — GKE manages nodes. General-purpose workloads are billed based on Pod resource requests.
+- Workload Identity Federation for GKE grants access to Google Cloud resources without service account keys.
 - Native Gateway API support
 - Release Channel manages automatic upgrades
 </TabItem>
 
 <TabItem label="OCI OKE">
-- Control plane is free
-- Virtual Node (serverless node) option
-- OCI IAM dynamic groups map pod permissions
+- Basic clusters have no cluster management fee. Enhanced clusters are billed separately.
+- Virtual nodes (serverless nodes) are available on enhanced clusters.
+- On enhanced clusters, OKE workload identity grants OCI IAM permissions to Kubernetes service accounts.
 - Flannel or OCI VCN-Native Pod Networking
 </TabItem>
 </Tabs>
@@ -157,8 +157,8 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 ## Common Mistakes
 
 - **Delaying cluster upgrades until reaching an unsupported version** — This leads to forced upgrades or a halt in security patches. Establish an upgrade plan every quarter.
-- **Operating without a Network Policy** — The default allows all pod-to-pod communication. Once breached, lateral movement is unrestricted.
-- **Setting the VPC subnet IP range too small, causing pod scheduling failures** — In a VPC CNI environment, both nodes and pods consume VPC IPs. Allocate a sufficient CIDR (/20 or larger) during initial design.
+- **Operating without NetworkPolicy** — Define which connections Pods need, then verify that the network plugin enforces the policy.
+- **Pod placement fails when subnet IPs run out** — For VPC-native networking, size the IP ranges for maximum nodes, Pods per node, and temporary upgrade nodes.
 
 ## Checklist
 
@@ -182,6 +182,6 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 
 ### Standards and Community
 
-- [AWS EKS Best Practices Guide](https://aws.github.io/aws-eks-best-practices/)
-- [Argo CD Documentation](https://argo-cd.readthedocs.io/)
-- [CNCF Kubernetes Security Best Practices](https://kubernetes.io/docs/concepts/security/)
+- [AWS EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html)
+- [Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/)
+- [Kubernetes security documentation](https://kubernetes.io/docs/concepts/security/)

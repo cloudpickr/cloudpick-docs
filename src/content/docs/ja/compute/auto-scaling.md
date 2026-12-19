@@ -52,9 +52,9 @@ CPUがボトルネックではないワークロード(I/Oバウンド、メモ�
 | ベンダー | デフォルト値 | コールドスタート緩和 |
 | --- | --- | --- |
 | AWS | 300秒 | Warm Pool (事前初期化されたインスタンスを待機) |
-| Azure | 5分 | Instance Protection、Custom Script Extension |
-| Google Cloud | 60秒 (Initial Delay) | Auto-healing + 事前ビルドイメージ |
-| OCI | 300秒 | クールダウン期間を設定可能 |
+| Azure | 5分 | Standby Pools (Flexibleオーケストレーション、事前プロビジョニングVM待機)、事前ビルドイメージ |
+| Google Cloud | 60秒 (初期化期間、スケールイン安定化デフォルト10分) | 事前ビルドイメージ |
+| OCI | 300秒 (最小・デフォルト) | カスタムイメージ (事前ビルド) |
 
 ## オートスケーリングの限界
 
@@ -72,9 +72,9 @@ CPUがボトルネックではないワークロード(I/Oバウンド、メモ�
 | ベンダー | 方法 | 備考 |
 | --- | --- | --- |
 | AWS | ASG Mixed Instances Policy | オンデマンドベース+Spot比率を指定。複数インスタンスタイプのプール |
-| Azure | VMSS Spot Priority Mix | Spot VM比率を設定。Eviction Policyを選択 |
-| Google Cloud | MIG + Spot VMs | Spot VMをMIGに含める。Preemption時に自動再生成 |
-| OCI | Instance Pool + Preemptible | Preemptibleインスタンスをプールに混合 |
+| Azure | VMSS Spot Priority Mix | Flexibleオーケストレーション必須。Spot VM比率・Eviction Policyを設定 |
+| Google Cloud | MIG + Spot VMs | Spot専用MIG(プリエンプション時に自動再生成)。オンデマンド混合は別MIGで組み合わせ |
+| OCI | 未サポート (Instance Pool) | PreemptibleインスタンスはInstance PoolおよびInstance Configurationで使用不可 |
 
 ## オートスケーリングが内蔵されたサービス
 
@@ -82,10 +82,10 @@ CPUがボトルネックではないワークロード(I/Oバウンド、メモ�
 
 | ベンダー | サービス | 説明 |
 | --- | --- | --- |
-| AWS | Elastic Beanstalk、ECS Service Auto Scaling、Lambda | アプリ展開時にスケーリング内蔵 |
+| AWS | Elastic Beanstalk、ECS Service Auto Scaling、App Runner、Lambda | アプリ展開・リクエストベースのスケーリング内蔵 |
 | Azure | App Service (Auto Scale)、Container Apps、Functions | PaaSレベルの自動スケーリング |
 | Google Cloud | Cloud Run、App Engine、GKE Autopilot | リクエストベースの自動拡張/縮小 |
-| OCI | Container Instances、Functions | サーバーレス自動スケーリング |
+| OCI | Functions、OKE Virtual Nodes | サーバーレス自動スケーリング (Container Instancesは内蔵オートスケーリング未提供) |
 
 :::note
 VMレベルのオートスケーリングを直接設定する前に、ワークロードが上記サービスに適しているか先に検討してください。PaaS/サーバーレスを使用するとVMスケーリングポリシーは大幅に単純化されますが、同時実行制限・最大インスタンス数・ダウンストリーム保護の設定は別途必要です。
@@ -94,9 +94,9 @@ VMレベルのオートスケーリングを直接設定する前に、ワーク
 ## 主な違い
 
 - **AWS** — Mixed Instances Policyでオンデマンド/Spotの混合展開。Warm Poolで事前初期化されたインスタンスを待機させコールドスタートを緩和。
-- **Azure** — VMSSがVM展開とスケーリングを一つのリソースとして管理。Spot Priority Mixでコスト最適化。
-- **Google Cloud** — MIGにAuto-healingが標準内蔵され、異常なインスタンスを自動的に置き換え。クールダウンが60秒と最も短く、素早い反応。
-- **OCI** — Instance Poolベースのオートスケーリング。メトリクス/スケジュールベースのスケーリングをサポートし、Preemptibleインスタンスの混合が可能。
+- **Azure** — VMSSがVM展開とスケーリングを一つのリソースとして管理。FlexibleオーケストレーションでSpot Priority MixとStandby Poolsをサポート。
+- **Google Cloud** — MIGが停止・プリエンプトされたVMを自動復旧し、ヘルスチェックベースのAuto-healingを設定可能。60秒のデフォルトは新規VMの初期化期間(スケールイン安定化はデフォルト10分)。
+- **OCI** — Instance Poolベースのオートスケーリング(メトリクス・スケジュールベースをサポート)。PreemptibleインスタンスはInstance Poolで未サポート。
 
 ## オートスケーリング設定チェックリスト
 
@@ -124,18 +124,18 @@ VMレベルのオートスケーリングを直接設定する前に、ワーク
 
 ### AWS
 
-- [AWS Auto Scaling 文書](https://docs.aws.amazon.com/ko_kr/autoscaling/)
-- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/ko_kr/autoscaling/ec2/userguide/)
+- [AWS Auto Scaling 文書](https://docs.aws.amazon.com/autoscaling/)
+- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/)
 
 ### Azure
 
-- [Azure VM Scale Sets 文書](https://learn.microsoft.com/ko-kr/azure/virtual-machine-scale-sets/)
-- [Azure Autoscale 文書](https://learn.microsoft.com/ko-kr/azure/azure-monitor/autoscale/autoscale-overview)
+- [Azure VM Scale Sets 文書](https://learn.microsoft.com/azure/virtual-machine-scale-sets/)
+- [Azure Autoscale 文書](https://learn.microsoft.com/azure/azure-monitor/autoscale/autoscale-overview)
 
 ### Google Cloud
 
-- [Google Cloud Autoscaler 文書](https://cloud.google.com/compute/docs/autoscaler)
-- [Google Cloud MIG 文書](https://cloud.google.com/compute/docs/instance-groups)
+- [Google Cloud Autoscaler 文書](https://docs.cloud.google.com/compute/docs/autoscaler)
+- [Google Cloud MIG 文書](https://docs.cloud.google.com/compute/docs/instance-groups)
 
 ### OCI
 

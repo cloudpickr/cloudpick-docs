@@ -82,7 +82,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 | AWS Secrets Manager | RDS、DocumentDB、Redshiftのネイティブローテーション。Lambdaでカスタムローテーション関数を作成可能。Managed External Secretsによりサードパーティ（Salesforce、MongoDB Atlas、Confluent Cloud、Jenkinsなど）の認証情報も自動ローテーション対応 |
 | Azure Key Vault | 証明書の自動更新。シークレットはEvent Grid + Function Appでローテーションを実装 |
 | Google Cloud Secret Manager | ローテーションスケジュールをネイティブサポート — ローテーション周期と時間を設定すると、Pub/Subトピックへ通知を送信。Cloud Functionがサブスクライブして実際のローテーションロジックを実行するパターン |
-| OCI Vault | Secret Rotation対応 (Autonomous DB、MySQLネイティブ)。Functionでカスタムローテーション |
+| OCI Secret Management | Secret Rotation対応 (Autonomous AI Databaseネイティブ)。OCI Functionsでカスタムローテーション |
 
 ### 外部シークレットストアとの連携
 
@@ -90,9 +90,9 @@ HashiCorp Vault、CyberArkなど外部のシークレット管理ソリューシ
 
 | 統合方式 | 説明 |
 | --- | --- |
-| **External Secrets Operator** | クラウドベンダーのシークレットストア(AWS Secrets Manager、Azure Key Vaultなど)のシークレットをKubernetes Secretへ自動同期。v1.x GAに到達し本番安定性を確保 |
+| **External Secrets Operator** | クラウドベンダーのシークレットストア(AWS Secrets Manager、Azure Key Vaultなど)のシークレットをKubernetes Secretへ自動同期。安定したv1 APIおよびGA到達により本番安定性を確保 |
 | **HashiCorp Vault Dynamic Secrets** | VaultがAWS IAM、DB認証情報を動的に生成 |
-| **CSI Secret Store Driver** | Kubernetes Podにシークレットをファイルとしてマウント |
+| **Secrets Store CSI Driver** | Kubernetes Podにシークレットをファイルとしてマウント |
 
 ## 構成/プロパティ管理 (Configuration Management)
 
@@ -115,7 +115,7 @@ HashiCorp Vault、CyberArkなど外部のシークレット管理ソリューシ
 | AWS | [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) | 階層型キー・バリュー保存。String/StringList/SecureStringタイプ。無料の標準ティア (10,000件)。高度なティアはポリシーベースの期限切れ/通知 |
 | AWS | [AWS AppConfig](https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html) | Feature flag＋構成デプロイ。段階的ロールアウト、検証後デプロイ、自動ロールバック |
 | Azure | [Azure App Configuration](https://learn.microsoft.com/azure/azure-app-configuration/overview) | 中央構成ストア。Feature flagを内蔵。Key Vault参照でシークレット連携。ラベルで環境別に分離 |
-| Google Cloud | [Runtime Configurator](https://cloud.google.com/deployment-manager/runtime-configurator) (レガシー) / [Firebase Remote Config](https://firebase.google.com/docs/remote-config) | Runtime Configuratorは制限的。サーバーアプリはSecret Managerに機密でない値も保存するパターンが一般的 |
+| Google Cloud | [Runtime Configurator](https://cloud.google.com/deployment-manager/runtime-configurator) (Deployment Managerは2026-03-31サポート終了、2027-06-30終了予定) / [Firebase Remote Config](https://firebase.google.com/docs/remote-config) | Runtime Configuratorは制限的。サーバーアプリはSecret Managerに機密でない値も保存するパターンが一般的 |
 | OCI | [OCI Resource Manager Variables](https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Concepts/resourcemanager.htm) / Vault | 専用の構成サービスなし。Vaultに機密でない値も保存するか、Object Storage＋アプリロジックで実装 |
 
 ### 実務パターン
@@ -146,16 +146,16 @@ HashiCorp Vault、CyberArkなど外部のシークレット管理ソリューシ
 
 ### AWS
 
-- [AWS Secrets Manager ドキュメント](https://docs.aws.amazon.com/ko_kr/secretsmanager/)
-- [AWS KMS ドキュメント](https://docs.aws.amazon.com/ko_kr/kms/)
-- [AWS Certificate Manager ドキュメント](https://docs.aws.amazon.com/ko_kr/acm/)
-- [SSM Parameter Store](https://docs.aws.amazon.com/ko_kr/systems-manager/latest/userguide/systems-manager-parameter-store.html)
+- [AWS Secrets Manager ドキュメント](https://docs.aws.amazon.com/secretsmanager/)
+- [AWS KMS ドキュメント](https://docs.aws.amazon.com/kms/)
+- [AWS Certificate Manager ドキュメント](https://docs.aws.amazon.com/acm/)
+- [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html)
 
 ### Azure
 
-- [Azure Key Vault ドキュメント](https://learn.microsoft.com/ko-kr/azure/key-vault/)
-- [Key Vault シークレット](https://learn.microsoft.com/ko-kr/azure/key-vault/secrets/)
-- [Key Vault 証明書](https://learn.microsoft.com/ko-kr/azure/key-vault/certificates/)
+- [Azure Key Vault ドキュメント](https://learn.microsoft.com/azure/key-vault/)
+- [Key Vault シークレット](https://learn.microsoft.com/azure/key-vault/secrets/)
+- [Key Vault 証明書](https://learn.microsoft.com/azure/key-vault/certificates/)
 
 ### Google Cloud
 
@@ -166,4 +166,5 @@ HashiCorp Vault、CyberArkなど外部のシークレット管理ソリューシ
 ### OCI
 
 - [OCI Vault ドキュメント](https://docs.oracle.com/en-us/iaas/Content/KeyManagement/home.htm)
+- [OCI Secret Management Service ドキュメント](https://docs.oracle.com/en-us/iaas/Content/secret-management/home.htm)
 - [OCI Certificates ドキュメント](https://docs.oracle.com/en-us/iaas/Content/certificates/home.htm)

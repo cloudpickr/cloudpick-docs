@@ -138,7 +138,7 @@ Managing non-human identities — AI agents, service accounts, CI/CD pipeline bo
 
 #### Microsoft Entra Agent ID
 
-Microsoft introduced [Entra Agent ID](https://learn.microsoft.com/entra/workload-id/workload-identities-overview), which treats AI agents as independently managed first-class identities in the directory (announced at Build 2025). Agents receive the same conditional access, lifecycle management, and audit logging as human identities. For details on agent adoption governance, see the [AI Agent Adoption Guide](../../ai/agent-adoption/).
+Microsoft offers [Entra Agent ID](https://learn.microsoft.com/entra/agent-id/) (GA), which treats AI agents as independently managed first-class identities in the directory. Agents receive the same conditional access, lifecycle management, and audit logging as human identities. For details on agent adoption governance, see the [AI Agent Adoption Guide](../../ai/agent-adoption/).
 
 ### Strengthening Workload Identity
 
@@ -146,7 +146,7 @@ Microsoft introduced [Entra Agent ID](https://learn.microsoft.com/entra/workload
 | --- | --- |
 | **Microsoft** | Applied Conditional Access + Continuous Access Evaluation (CAE) to Entra Workload ID |
 | **AWS** | Made MFA mandatory for member account root users, increased IAM role/OIDC provider quotas. Added IAM for agents (Preview, December 1, 2026; supports Amazon EKS and Bedrock AgentCore Runtime/Gateway) providing SPIFFE-compliant verifiable agent and workload identities on top of existing IAM roles |
-| **Google Cloud** | Expanded Workforce Identity Federation — attribute-based SSO without synchronization, context-aware IAM. Agent Identity is generally available (GA, November 23, 2026) for authenticating AI agents using their own identity to external services and workloads on Cloud Run or GKE |
+| **Google Cloud** | Expanded Workforce Identity Federation — attribute-based SSO without synchronization, context-aware IAM. Agent Identity is generally available (GA, November 23, 2026; regional and multi-regional endpoints GA December 8, 2026) for authenticating AI agents using their own identity to external services and workloads on Cloud Run or GKE |
 
 In multicloud/hybrid environments, **SPIFFE/SPIRE** (a CNCF Graduated project) can standardize mutual authentication between workloads. It automatically issues and rotates short-lived credentials (X.509 SVID, JWT), eliminating long-lived secrets.
 
@@ -157,7 +157,7 @@ Cloud security capabilities that were operated as separate, siloed tools are con
 | Component | Role | Relation to Zero Trust |
 | --- | --- | --- |
 | **CSPM** | Detects cloud misconfigurations | Proactively blocks improperly opened access paths |
-| **CIEM** | Manages cloud identity/permissions | Detects excessive permissions, including for non-human identities. Azure: Entra Permissions Management **stopped selling as a standalone SKU** from April 2025 and folded its core CIEM capabilities into Defender for Cloud CSPM. Existing customers can continue under their existing license terms |
+| **CIEM** | Manages cloud identity/permissions | Detects excessive permissions, including for non-human identities. Azure: Entra Permissions Management stopped new sales in April 2025 and **retired (end of support) on November 1, 2025**, with core CIEM capabilities consolidated into Defender for Cloud CSPM |
 | **CWPP** | Protects workload runtime | Runtime defense under an assume-breach posture |
 
 The current direction is to manage these three components together around identity, since misconfiguration and privilege sprawl are cited as the leading paths to cloud breaches.

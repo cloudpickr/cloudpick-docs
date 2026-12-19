@@ -61,28 +61,28 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 
 ### 注意: 可用性ゾーン依存性
 
-ブロックストレージのボリュームは、作成された可用性ゾーン(AZ)に依存します。別のAZのインスタンスには接続できません。これはどのベンダーでも共通です。
+ゾーン型ブロックボリュームは通常、同じ可用性ゾーン(AZ)のインスタンスに接続します。対応するゾーン冗長オプションは、別ゾーンでボリュームを利用できるようデータを複製します。
 
 | ベンダー | デフォルトの動作 | AZ障害への対応オプション |
 | --- | --- | --- |
-| AWS | EBSはデフォルトで単一AZに依存 | スナップショットで別のAZに復元。Multi-AZ Volumes(gp3/io2、2つのAZへ同期複製)でAZ障害時もボリュームを維持可能 |
-| Azure | Managed Diskは単一Zoneに依存 | ZRS(Zone-Redundant Storage)オプションで3つのAZに同期複製。ディスクスナップショットの不変ポリシー(Public Preview、削除防止最大90日) |
-| Google Cloud | Persistent Diskは単一Zoneに依存 | Regional Persistent Diskで2つのZoneに同期複製 |
+| AWS | 単一AZのEBSボリュームは同じAZで接続 | スナップショットから別AZに復元。EBS Multi-AZ(gp3/io2)は2つのAZに同期複製し、利用者がフェールオーバーを開始 |
+| Azure | ゾーン型LRSディスクは同じゾーンで接続 | Premium SSDとStandard SSDのZRSは3つのAZに同期複製 |
+| Google Cloud | ゾーン型Persistent Diskは同じゾーンで接続 | Regional Persistent DiskまたはHyperdisk Balanced High Availabilityで2つのゾーンに同期複製 |
 | OCI | Block Volumeは単一ADに依存 | Block Volume複製(Cross-AD)で別のADに非同期複製(複数ADの商用リージョン) |
 
-マルチAZの高可用性が必要な場合は、スナップショットベースの復旧またはベンダー別の複製オプションを活用する必要があります。
+ゾーン障害時の目標復旧時間に合わせて、スナップショットの復元や複製ボリュームのフェールオーバーを設計・テストしてください。
 
 ### 運用時に知っておくべきこと
 
-- **拡張はできるが縮小はできない** — ボリュームサイズを増やすことはオンラインで可能ですが、減らすことはサポートされていません。縮小が必要な場合は、小さいボリュームを新規作成してデータをコピーする必要があります。
-- **スナップショット = バックアップ + 複製** — スナップショットを別のAZやリージョンにコピーして、DR用途に活用できます。
-- **マシンイメージ** — OS + ディスク全体をイメージとして保存し、同一のサーバーを素早く複製できます(AWS AMI、Azure VM Image、Google Cloud Machine Image)。
-- **性能変更** — AWS gp3とGoogle Cloud Hyperdiskは、ボリュームを切り離すことなくIOPS/スループットを動的に変更できます。
-- **EBS Adaptive Volumes・TRIM** — Adaptive Volumes(gp3a/io2a)はプロビジョニングサイズではなく実際の使用量で課金され、TRIMはすべてのEBSボリュームタイプでサポートされます(Adaptiveはデフォルト有効、それ以外はオプトイン)。
+- **ボリュームサイズの変更** — 対応構成ではオンライン拡張が可能です。容量を縮小するには、小さいボリュームを作成してデータを移行します。
+- **スナップショットからの復旧** — 対応する場合は、別AZでボリュームを復元したり、別リージョンにスナップショットをコピーして復旧に利用したりできます。
+- **マシンイメージ** — AWS AMI、Azure VM Image、Google Cloud Machine Imageを使ってサーバーを再構成できます。イメージに含まれるディスクと設定はサービスごとに確認してください。
+- **性能変更** — AWS gp3と対応するGoogle Cloud Hyperdiskタイプでは、ボリュームを取り外さずにプロビジョニング性能を調整できます。
+- **EBS Adaptive Volumes・TRIM** — Adaptive Volumes(gp3a/io2a)の保存容量は実際に保存したデータ量に基づいて課金されます。TRIMはAdaptive Volumesではデフォルトで有効で、Multi-AZボリュームでは非対応です。
 
 ## ファイルストレージ
 
-オンプレミスのNASに相当します。複数のサーバーが同時に同じファイルシステムにアクセスでき、NFS(Linux)またはSMB(Windows)プロトコルでマウントします。既存のアプリケーションがファイルパス(`/data/file.txt`)でアクセスする方式をそのまま使用できるため、コード変更なしにクラウドへ移行できます。
+マネージドファイルストレージでは、複数のサーバーがNFSやSMBなどで同じファイルシステムにアクセスできます。移行前に、クライアントのプロトコル、権限、ファイルロックの動作を確認してください。
 
 ### 製品比較
 
@@ -90,14 +90,14 @@ description: "ブロック/ファイルストレージの違い、ボリュー�
 | --- | --- | --- |
 | AWS | EFS(Elastic File System) | NFS。サーバーレス — 容量自動拡張、Lambda/コンテナからもマウント可能 |
 | AWS | FSx | Windows(SMB)、Lustre(HPC)、NetApp、OpenZFSをマネージドで提供 |
-| Azure | Azure Files | SMB/NFSの両方に対応。Azure File Syncでオンプレミス連携 |
-| Google Cloud | Filestore | NFSベース。Basic/Enterpriseティア |
+| Azure | Azure Files | SMB/NFS共有。Azure File SyncはWindowsファイルサーバーとSMB共有を同期 |
+| Google Cloud | Filestore | NFS。Zonal、Regional、Multishares for GKE (Enterprise) |
 | OCI | OCI File Storage | NFSv3。スナップショット、複製に対応 |
 
 ### アンチパターン: デプロイの原本として使用しない
 
 :::caution
-オンプレミスでNASをWebサーバーのデプロイ原本として使うパターンをそのままクラウドに持ち込むと、ファイルストレージはオブジェクトストレージより5～10倍高価なため、コストが急増します。クラウドではコンテナイメージやオブジェクトストレージ + CDNを使用し、ファイルストレージは複数サーバーが同時に読み書きする共有データにのみ使用してください。
+静的コンテンツの配信にはオブジェクトストレージとCDN、アプリケーションのデプロイにはコンテナイメージをまず検討します。共有ファイルシステムが必要な場合は、容量、スループット、リクエスト数に応じてコストを比較してください。
 :::
 
 ## 主な違い

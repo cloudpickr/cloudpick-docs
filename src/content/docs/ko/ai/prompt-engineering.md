@@ -176,10 +176,10 @@ Answer: 2024년 올림픽 개최지는 파리이며, 서울과의 거리는 약 
 
 | 벤더 | 특징적 권장사항 | 참고 |
 | --- | --- | --- |
-| **AWS Bedrock (Claude)** | XML 태그로 구조화 (`<context>...</context>`), 명확한 지시 선두 배치 | [Claude Fable 5.2 best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
-| **Microsoft Foundry(GPT 시리즈)** | 시스템 프롬프트로 역할 고정, 형식 예시 제공 | [Azure 프롬프트 엔지니어링 가이드](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering) |
-| **Google Cloud Vertex AI (Gemini)** | 명확한 지시, 제약 조건 명시, 반복 실험 | [Vertex AI Prompt strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies) |
-| **OCI Enterprise AI (Cohere)** | Preamble(시스템 지시)로 페르소나 설정, 도구 사용 시 정확한 JSON 스키마 | [Cohere Prompt Engineering](https://docs.cohere.com/docs/prompt-engineering) |
+| **AWS Bedrock (Claude)** | XML 태그로 구조화 (`<context>...</context>`), 명확하고 직접적인 지시 | [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
+| **Microsoft Foundry(GPT 시리즈)** | 시스템 메시지에 지시, few-shot 예시 | [Azure 프롬프트 엔지니어링 가이드](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering) |
+| **Google Cloud Gemini platform (Gemini)** | 명확한 지시, 제약 조건 명시, 반복 실험 | [Gemini platform Prompt strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies) |
+| **OCI Enterprise AI (Cohere)** | system 메시지로 지시, 도구 사용 시 JSON Schema | [Cohere prompt guide](https://docs.cohere.com/docs/crafting-effective-prompts) · [Cohere tool use](https://docs.cohere.com/docs/tool-use-overview) |
 
 ## 프롬프트 개선 반복 루프
 
@@ -196,11 +196,11 @@ graph LR
     E -->|예| G[배포]
 ```
 
-"좋은 프롬프트"는 한 번에 완성되지 않습니다. 대표 질문 20–50개로 **평가 세트(eval set)** 를 만들고, 프롬프트 변경 시 평가 점수로 비교하는 것이 실무 표준입니다.
+"좋은 프롬프트"는 한 번에 완성되지 않습니다. 대표 질문으로 **평가 세트(eval set)** 를 만들고, 프롬프트 변경 시 평가 점수로 비교합니다.
 
 ## 자주 하는 실수
 
-- **너무 많은 지시를 한 프롬프트에 넣기** — 5가지 이상의 지시는 모델이 놓치기 쉽습니다.
+- **너무 많은 지시를 한 프롬프트에 넣기** — 한 프롬프트에 여러 작업을 넣으면 모델이 놓치기 쉽습니다.
 - **예시 없이 복잡한 형식 요구** — Few-shot 예시가 훨씬 효과적입니다.
 - **대표 질문만 테스트하기** — 엣지 케이스에서 품질이 무너질 수 있습니다.
 - **모델 업그레이드 시 프롬프트 재검토 누락** — 모델 버전에 따라 동일 프롬프트의 출력이 달라질 수 있습니다.
@@ -213,17 +213,18 @@ graph LR
 
 ### Azure
 
-- [Microsoft Foundry — Prompt engineering techniques](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering)
+- [Microsoft Foundry — Prompt engineering techniques](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering)
 - [Microsoft — Generative AI for Beginners](https://learn.microsoft.com/shows/generative-ai-for-beginners/)
 
 ### Google Cloud
 
-- [Google Cloud Vertex AI — Prompting strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies)
+- [Google Cloud Gemini platform — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
 
 ### 표준 및 커뮤니티
 
-- [Anthropic Claude — Prompt engineering overview](https://docs.anthropic.com/claude/docs/prompt-engineering)
-- [Cohere — Prompt engineering](https://docs.cohere.com/docs/prompt-engineering)
+- [Anthropic Claude — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Cohere — Crafting effective prompts](https://docs.cohere.com/docs/crafting-effective-prompts)
+- [OpenAI — Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
 - [Wei et al., 2022 — Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903)
 - [Yao et al., 2022 — ReAct](https://arxiv.org/abs/2210.03629)
 - [Brown et al., 2020 — GPT-3 (Few-shot learning)](https://arxiv.org/abs/2005.14165)

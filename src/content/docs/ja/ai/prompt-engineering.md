@@ -176,10 +176,10 @@ Answer: 2024年オリンピック開催地はパリであり、ソウルとの�
 
 | ベンダー | 特徴的な推奨事項 | 参考 |
 | --- | --- | --- |
-| **AWS Bedrock (Claude)** | XMLタグで構造化(`<context>...</context>`)、明確な指示を先頭に配置 | [Claude Fable 5.2 best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
-| **Microsoft Foundry(GPTシリーズ)** | システムプロンプトで役割を固定、形式の例を提示 | [Azureプロンプトエンジニアリングガイド](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering) |
-| **Google Cloud Vertex AI (Gemini)** | 明確な指示、制約条件の明示、反復実験 | [Vertex AI Prompt strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies) |
-| **OCI Enterprise AI (Cohere)** | Preamble(システム指示)でペルソナ設定、ツール使用時は正確なJSONスキーマ | [Cohere Prompt Engineering](https://docs.cohere.com/docs/prompt-engineering) |
+| **AWS Bedrock (Claude)** | XMLタグで構造化(`<context>...</context>`)、明確で直接的な指示 | [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
+| **Microsoft Foundry(GPTシリーズ)** | システムメッセージに指示、few-shotの例 | [Azureプロンプトエンジニアリングガイド](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering) |
+| **Google Cloud Gemini platform (Gemini)** | 明確な指示、制約条件の明示、反復実験 | [Gemini platform Prompt strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies) |
+| **OCI Enterprise AI (Cohere)** | systemメッセージで指示、ツール使用時はJSON Schema | [Cohere prompt guide](https://docs.cohere.com/docs/crafting-effective-prompts) · [Cohere tool use](https://docs.cohere.com/docs/tool-use-overview) |
 
 ## プロンプト改善の反復ループ
 
@@ -196,11 +196,11 @@ graph LR
     E -->|はい| G[デプロイ]
 ```
 
-「良いプロンプト」は一度で完成しません。代表的な質問20～50個で**評価セット(eval set)** を作り、プロンプト変更時に評価スコアで比較するのが実務標準です。
+「良いプロンプト」は一度で完成しません。代表的な質問で**評価セット(eval set)** を作り、プロンプト変更時に評価スコアで比較します。
 
 ## よくある間違い
 
-- **多すぎる指示を1つのプロンプトに詰め込む** — 5つ以上の指示はモデルが見落としやすくなります。
+- **多すぎる指示を1つのプロンプトに詰め込む** — 1つのプロンプトに複数の作業を入れると、モデルが見落としやすくなります。
 - **例を示さずに複雑な形式を要求する** — Few-shotの例の方がはるかに効果的です。
 - **代表的な質問だけをテストする** — エッジケースで品質が崩れることがあります。
 - **モデルのアップグレード時にプロンプトの再検討を怠る** — モデルバージョンによって同じプロンプトでも出力が変わることがあります。
@@ -213,17 +213,18 @@ graph LR
 
 ### Azure
 
-- [Microsoft Foundry — Prompt engineering techniques](https://learn.microsoft.com/azure/ai-services/openai/concepts/prompt-engineering)
+- [Microsoft Foundry — Prompt engineering techniques](https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering)
 - [Microsoft — Generative AI for Beginners](https://learn.microsoft.com/shows/generative-ai-for-beginners/)
 
 ### Google Cloud
 
-- [Google Cloud Vertex AI — Prompting strategies](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies)
+- [Google Cloud Gemini platform — Prompting strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies)
 
 ### 標準とコミュニティ
 
-- [Anthropic Claude — Prompt engineering overview](https://docs.anthropic.com/claude/docs/prompt-engineering)
-- [Cohere — Prompt engineering](https://docs.cohere.com/docs/prompt-engineering)
+- [Anthropic Claude — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Cohere — Crafting effective prompts](https://docs.cohere.com/docs/crafting-effective-prompts)
+- [OpenAI — Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
 - [Wei et al., 2022 — Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903)
 - [Yao et al., 2022 — ReAct](https://arxiv.org/abs/2210.03629)
 - [Brown et al., 2020 — GPT-3 (Few-shot learning)](https://arxiv.org/abs/2005.14165)

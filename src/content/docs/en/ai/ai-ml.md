@@ -15,7 +15,7 @@ description: Compare AI platforms, model catalogs, GPU/AI accelerators, and Appl
 
 | Generation | Core Tech | Characteristics | Cloud Examples |
 | --- | --- | --- | --- |
-| **Traditional ML** | Regression, classification, clustering | Structured data, feature engineering required | SageMaker, Azure ML, Vertex AI |
+| **Traditional ML** | Regression, classification, clustering | Structured data, feature engineering required | SageMaker, Azure ML, Gemini platform (formerly Vertex AI) |
 | **Deep Learning** | CNN, RNN, Transformer | Unstructured data (image, text, speech). GPU required | GPU instances, managed training platforms |
 | **Generative AI** | Foundation models (LLM, multimodal) | Text/image/code generation. Used via API | Bedrock, Microsoft Foundry, Gemini |
 | **Agentic AI** | LLM + tool use + autonomous execution | Plans, executes, verifies given a goal | AgentCore, Foundry Agents, [details→](../../ai/agents/) |
@@ -44,7 +44,7 @@ On-premises AI/ML requires purchasing GPU servers, installing frameworks, and bu
 | **Image Generation** | Text → Image | GPT Image family, MAI-Image, Gemini image models (Nano Banana family) | Marketing, design |
 | **Speech (TTS/STT)** | Text ↔ Speech | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | Transcription, IVR, accessibility, voice agents |
 | **Video Generation** | Text → Video | Nova Reel (EOL 2026-09-30), Veo 3.1, Gemini Omni 1.2 Flash | Ads, short-form content |
-| **Video Understanding** | Video → Text | Bedrock (TwelveLabs Pegasus), Vertex AI (Gemini), Azure AI Content Understanding, OCI Generative AI (Video Understanding) | Video search, scene analysis, captioning/summarization |
+| **Video Understanding** | Video → Text | Bedrock (TwelveLabs Pegasus), Gemini platform (Gemini), Azure Content Understanding, OCI Generative AI (Video Understanding) | Video search, scene analysis, captioning/summarization |
 | **Multimodal** | Text+Image (+speech etc. varies by model) → Text | GPT-6 class, Gemini 4 class, Claude Opus 5.5 | Document understanding, image analysis |
 | **Embeddings** | Text/Image → Vector | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG, similarity search |
 
@@ -81,14 +81,14 @@ Instead of training models yourself, you call vendor-hosted large language model
 | **OpenAI** | GPT-6 family (GPT-6.3 Astra flagship / GPT-6.2 Sol general / GPT-6.1 Terra visual & computer use / GPT-6 Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
 | **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
 | **Google** | Gemini 4 family (Carbon/Neon/Hydrogen/Argon), Gemini Helium, and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
-| **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [x.ai/api](https://x.ai/api) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.moonshot.ai](https://platform.moonshot.ai/) | Bedrock, OCI (import), self-host |
-| **Meta** | Llama 4 (open-weight), Muse family | [llama.com](https://www.llama.com/) | Bedrock, Vertex, Azure, OCI |
-| **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite GA, Pro Preview, Nova 2.5 Sonic speech GA), **Amazon Ergo-1.0** (open-weight MoE, GA December 2026) | — (Bedrock only) | Bedrock |
+| **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [docs.grok.com](https://docs.grok.com/developers/models) | OCI, Vertex AI, Bedrock, Azure |
+| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI (import), self-host |
+| **Meta** | Llama 4 (open-weight), Muse family | [dev.meta.ai](https://dev.meta.ai/) | Bedrock, Vertex, Azure, OCI |
+| **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite, 2 Sonic, 2.5 Sonic speech, etc.; Active on Bedrock), **Amazon Ergo-1.0** (open-weight MoE, GA December 2026) | — (Bedrock only) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry only) | Azure Foundry |
 | **Mistral** | Mistral 5 Flash, Mistral 5 Nano (open-weight MoE), Large 4, Small 4 (Codestral 25.08 retires 2026-12-31) | [api.mistral.ai](https://docs.mistral.ai/) | Bedrock, Azure, Vertex |
 | **Upstage** | Solar Pro 4, Solar Mini 4.5, Solar Open 2 (open weights; API serving ended 2026-08-12. Solar Pro 3 versions deprecated 2026-10-30) | [console.upstage.ai](https://console.upstage.ai/) | AWS/Azure Marketplace |
-| **LG AI Research** | EXAONE 4.x | Direct contract | Marketplace, self-host |
+| **LG AI Research** | EXAONE 4.x | Direct contract | Self-host (Hugging Face) |
 
 :::note
 **1P vs 3P difference** — The same model may differ in feature scope, quotas, and billing depending on channel. See [LLM Channel Selection Guide](../../ai/1p-vs-3p/).
@@ -104,16 +104,16 @@ Each cloud platform hosting the models above provides distinct value-add capabil
 
 | Platform | Strengths |
 | --- | --- |
-| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | Multi-model single API, AgentCore, AWS IAM/VPC integration, EDP consumption |
-| [Microsoft Foundry](https://azure.microsoft.com/products/ai-services/openai-service) | Primary OpenAI channel, M365/GitHub integration, Foundry Local (air-gapped), PTU |
-| [Vertex AI / Gemini Platform](https://cloud.google.com/vertex-ai) | Native Gemini, 1M-token context (Gemini 4), Model Garden 200+ models, ADK |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | Multi-model single API, AgentCore, AWS IAM/VPC integration |
+| [Microsoft Foundry](https://azure.microsoft.com/products/ai-foundry) | Primary OpenAI channel, M365/GitHub integration, Foundry Local (air-gapped), PTU |
+| [Gemini platform (formerly Vertex AI)](https://cloud.google.com/gemini/platform) | Native Gemini, 1M-token context (Gemini 4), Model Garden 200+ models, ADK |
 | [OCI Enterprise AI](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Oracle DB integration, dedicated GPU clusters (RDMA), 10TB egress free |
 
 ### AI Agents / RAG
 
 | Vendor | Agent Platform | RAG |
 | --- | --- | --- |
-| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB (Smart Parsing, Agentic Retriever), Web Search |
+| AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | [Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) — Managed KB (Smart Parsing, Agentic Retriever), [Bedrock Web Search](https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.html) |
 | Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/foundry/agents/overview) | Azure AI Search |
 | Google Cloud | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | RAG Engine |
 | OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | OCI Search integration |
@@ -130,7 +130,7 @@ For organizations that need to train and deploy their own models.
 | --- | --- | --- |
 | AWS | SageMaker AI | Training, tuning, deployment, MLOps |
 | Azure | Azure Machine Learning | Notebooks, AutoML, pipelines, model registry |
-| Google Cloud | Vertex AI | Training, deployment, pipelines, Feature Store |
+| Google Cloud | Gemini platform (formerly Vertex AI) | Training, deployment, pipelines, Feature store |
 | OCI | OCI Data Science | Notebooks, training/deployment, pipelines |
 
 ### GPU / AI Accelerators

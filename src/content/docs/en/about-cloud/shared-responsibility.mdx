@@ -102,9 +102,9 @@ Where AWS/Azure say "this much is our responsibility, the rest is yours," Google
 <TabItem label="OCI">
 OCI is based on the traditional shared responsibility model, but differentiates itself through **automated security enforcement**.
 
-- **Security Zones** — When applied to a specific compartment, resource creation that violates security best practices is automatically blocked (e.g., creating unencrypted storage is not allowed).
+- **Security Zones** — When applied to a specific compartment, resource creation or updates that violate security policies are automatically denied (e.g., forbidding public buckets or requiring customer-managed keys).
 - **Cloud Guard** — Automatically detects security threats and misconfigurations, and can automatically respond using predefined recipes.
-- **Maximum Security Zones** — Provides preconfigured zones that enforce the strictest security policies.
+- **Maximum Security Recipe** — Provides an Oracle-managed predefined recipe containing a curated set of strict security zone policies.
 
 **Model name:** Shared Security Model
 </TabItem>
@@ -153,27 +153,27 @@ For a detailed compliance guide, see [Compliance](../../governance/compliance/).
 
 ### Standards and frameworks
 
-- [Cloud Security Alliance — Security Guidance v5](https://cloudsecurityalliance.org/guidance/) — Cloud security best practices
+- [Cloud Security Alliance — Security Guidance v5](https://cloudsecurityalliance.org/research/guidance/) — Cloud security best practices
 - [Cloud Security Alliance — Cloud Controls Matrix (CCM)](https://cloudsecurityalliance.org/research/cloud-controls-matrix) — Cloud security controls framework
-- [NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing](https://csrc.nist.gov/publications/detail/sp/800-144/final)
+- [NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing](https://csrc.nist.gov/pubs/sp/800/144/final)
 
 ### AWS
 
-- [Shared Responsibility Model](https://aws.amazon.com/ko/compliance/shared-responsibility-model/)
-- [AWS Security](https://aws.amazon.com/ko/security/)
-- [AWS Artifact (compliance reports)](https://aws.amazon.com/ko/artifact/)
+- [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [AWS Security](https://aws.amazon.com/security/)
+- [AWS Artifact (compliance reports)](https://aws.amazon.com/artifact/)
 
 ### Azure
 
-- [Shared Responsibility in the Cloud](https://learn.microsoft.com/ko-kr/azure/security/fundamentals/shared-responsibility)
-- [Azure Security](https://azure.microsoft.com/ko-kr/explore/security)
-- [Azure Compliance](https://learn.microsoft.com/ko-kr/azure/compliance/)
+- [Shared Responsibility in the Cloud](https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility)
+- [Azure Security](https://azure.microsoft.com/explore/security)
+- [Azure Compliance](https://learn.microsoft.com/azure/compliance/)
 
 ### Google Cloud
 
-- [Shared Fate](https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate)
+- [Shared Fate](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate)
 - [Google Cloud Security](https://cloud.google.com/security)
-- [Compliance Resource Center](https://cloud.google.com/security/compliance)
+- [Compliance Resource Center](https://cloud.google.com/compliance)
 
 ### OCI
 

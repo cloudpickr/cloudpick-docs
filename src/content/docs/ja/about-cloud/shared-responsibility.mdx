@@ -102,9 +102,9 @@ AWS/Azureが「ここまでは私たちの責任、残りはあなたの責任�
 <TabItem label="OCI">
 OCIは伝統的な共同責任モデルを基盤としつつ、**自動化されたセキュリティ強制**に差別化のポイントがあります。
 
-- **Security Zones** — 特定のCompartmentに適用すると、セキュリティのベストプラクティスに違反するリソースの作成が自動的にブロックされます(例: 暗号化されていないストレージの作成不可)。
+- **Security Zones** — 特定のCompartmentに適用すると、セキュリティポリシーに違反するリソースの作成・更新が自動的に拒否されます(例: パブリックバケットの作成禁止、顧客管理キーによる暗号化の強制)。
 - **Cloud Guard** — セキュリティの脅威と構成エラーを自動的に検出し、事前定義されたレシピで自動的に対応できます。
-- **Maximum Security Zones** — 最も厳格なセキュリティポリシーを強制する、事前構成済みのZoneを提供します。
+- **Maximum Security Recipe** — Oracleが管理する事前定義レシピとして、厳格なセキュリティゾーンポリシーのセットを提供します。
 
 **モデル名:** Shared Security Model
 </TabItem>
@@ -153,27 +153,27 @@ OCIは伝統的な共同責任モデルを基盤としつつ、**自動化され
 
 ### 標準とフレームワーク
 
-- [Cloud Security Alliance — Security Guidance v5](https://cloudsecurityalliance.org/guidance/) — クラウドセキュリティのベストプラクティス
+- [Cloud Security Alliance — Security Guidance v5](https://cloudsecurityalliance.org/research/guidance/) — クラウドセキュリティのベストプラクティス
 - [Cloud Security Alliance — Cloud Controls Matrix (CCM)](https://cloudsecurityalliance.org/research/cloud-controls-matrix) — クラウドセキュリティ統制フレームワーク
-- [NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing](https://csrc.nist.gov/publications/detail/sp/800-144/final)
+- [NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing](https://csrc.nist.gov/pubs/sp/800/144/final)
 
 ### AWS
 
-- [共同責任モデル](https://aws.amazon.com/ko/compliance/shared-responsibility-model/)
-- [AWSセキュリティ](https://aws.amazon.com/ko/security/)
-- [AWS Artifact(コンプライアンスレポート)](https://aws.amazon.com/ko/artifact/)
+- [共同責任モデル](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [AWSセキュリティ](https://aws.amazon.com/security/)
+- [AWS Artifact(コンプライアンスレポート)](https://aws.amazon.com/artifact/)
 
 ### Azure
 
-- [クラウドの共同責任](https://learn.microsoft.com/ko-kr/azure/security/fundamentals/shared-responsibility)
-- [Azureセキュリティ](https://azure.microsoft.com/ko-kr/explore/security)
-- [Azureコンプライアンス](https://learn.microsoft.com/ko-kr/azure/compliance/)
+- [クラウドの共同責任](https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility)
+- [Azureセキュリティ](https://azure.microsoft.com/explore/security)
+- [Azureコンプライアンス](https://learn.microsoft.com/azure/compliance/)
 
 ### Google Cloud
 
-- [Shared Fate(共同運命モデル)](https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate)
+- [Shared Fate(共同運命モデル)](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate)
 - [Google Cloudセキュリティ](https://cloud.google.com/security)
-- [コンプライアンスリソースセンター](https://cloud.google.com/security/compliance)
+- [コンプライアンスリソースセンター](https://cloud.google.com/compliance)
 
 ### OCI
 

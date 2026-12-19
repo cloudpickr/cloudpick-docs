@@ -28,7 +28,7 @@ Operating microservices with [container services](../../compute/containers/) mak
 | Model | Approach | Pros | Cons |
 | --- | --- | --- | --- |
 | **Sidecar** | A proxy container (Envoy, etc.) injected into each pod | Mature ecosystem, feature-rich | Resource overhead (memory/CPU), added latency |
-| **Sidecarless** | Handled at the node level or kernel level | Saves resources, minimal latency | Still early-stage, limited features |
+| **Sidecarless** | Handled at the node level or kernel level | Saves resources, minimal latency | Requires separate proxies (Waypoint/Envoy) for L7 features; limited managed add-on support |
 
 Representative implementations:
 - Sidecar: Istio (Envoy), Linkerd (linkerd2-proxy)
@@ -38,19 +38,19 @@ Representative implementations:
 
 | Solution | Proxy | Characteristics |
 | --- | --- | --- |
-| [Istio](https://istio.io/) | Envoy | Most feature-rich. Supports sidecarless via Ambient Mesh. High complexity |
+| [Istio](https://istio.io/) | Envoy | Rich feature set and broad ecosystem. Supports sidecarless via Ambient mode (GA). High complexity |
 | [Linkerd](https://linkerd.io/) | linkerd2-proxy (Rust) | Lightweight, simple. Minimal resource overhead. Fewer features than Istio |
-| [Consul Connect](https://www.consul.io/docs/connect) | Envoy | Integrated with the HashiCorp ecosystem. Multi-platform (K8s + VM) |
+| [Consul service mesh](https://developer.hashicorp.com/consul/docs/connect) | Envoy | Integrated with the HashiCorp ecosystem (formerly Consul Connect). Multi-platform (K8s + VM) |
 
 ## Vendor-managed services
 
 | Vendor | Service | Based on | Characteristics |
 | --- | --- | --- | --- |
-| AWS | [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) (maintenance mode) / ECS Service Connect | Envoy | App Mesh is not recommended for new adoption. ECS Service Connect or VPC Lattice recommended |
+| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (former [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) end of support) | Envoy | App Mesh reached end of support on September 30, 2026. ECS Service Connect for ECS; VPC Lattice or Istio for EKS/multi-service |
 | AWS | [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | AWS native | Manages inter-service connectivity at the VPC level. No sidecar required |
-| Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | Native AKS integration. Managed control plane |
-| Google Cloud | [Cloud Service Mesh](https://cloud.google.com/service-mesh/docs) | Istio-based | GKE integration. Managed control plane + data plane |
-| OCI | No self-managed offering | — | Install Istio/Linkerd directly on OKE |
+| Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | Native AKS integration. Managed control plane (Ambient mode not yet supported) |
+| Google Cloud | [Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs) | Istio-based | GKE integration. Managed control plane + data plane |
+| OCI | Managed service retired ([OCI Service Mesh](https://docs.oracle.com/en-us/iaas/Content/service-mesh/home.htm) EOL May 2025) | — | Install open-source Istio/Linkerd directly on OKE |
 
 ## When to adopt
 
@@ -89,10 +89,10 @@ Representative implementations:
 
 ### Google Cloud
 
-- [Google Cloud Cloud Service Mesh](https://cloud.google.com/service-mesh/docs)
+- [Google Cloud Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs)
 
 ### Standards and community
 
 - [Istio documentation](https://istio.io/latest/docs/)
-- [Linkerd documentation](https://linkerd.io/2/overview/)
+- [Linkerd documentation](https://linkerd.io/docs/overview/)
 - [CNCF Service Mesh Landscape](https://landscape.cncf.io/card-mode?category=service-mesh)

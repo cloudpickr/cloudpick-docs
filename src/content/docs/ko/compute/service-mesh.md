@@ -28,7 +28,7 @@ description: "서비스 메시의 개념, 사이드카 vs 사이드카리스 모
 | 모델 | 방식 | 장점 | 단점 |
 | --- | --- | --- | --- |
 | **사이드카** (Sidecar) | 각 Pod에 프록시 컨테이너(Envoy 등) 주입 | 성숙한 생태계, 기능 풍부 | 리소스 오버헤드 (메모리/CPU), 레이턴시 추가 |
-| **사이드카리스** (Sidecarless) | 노드 레벨 또는 커널 레벨에서 처리 | 리소스 절약, 레이턴시 최소 | 아직 초기 단계, 기능 제한적 |
+| **사이드카리스** (Sidecarless) | 노드 레벨 또는 커널 레벨에서 처리 | 리소스 절약, 레이턴시 최소 | L7 기능 확장 시 별도 프록시(Waypoint·Envoy) 필요, 일부 관리형 애드온 미지원 |
 
 대표 구현:
 - 사이드카: Istio (Envoy), Linkerd (linkerd2-proxy)
@@ -38,19 +38,19 @@ description: "서비스 메시의 개념, 사이드카 vs 사이드카리스 모
 
 | 솔루션 | 프록시 | 특징 |
 | --- | --- | --- |
-| [Istio](https://istio.io/) | Envoy | 가장 기능 풍부. Ambient Mesh로 사이드카리스 지원. 복잡도 높음 |
+| [Istio](https://istio.io/) | Envoy | 풍부한 기능과 넓은 생태계. Ambient 모드(GA)로 사이드카리스 지원. 복잡도 높음 |
 | [Linkerd](https://linkerd.io/) | linkerd2-proxy (Rust) | 경량, 단순. 리소스 오버헤드 최소. 기능은 Istio 대비 제한적 |
-| [Consul Connect](https://www.consul.io/docs/connect) | Envoy | HashiCorp 생태계 통합. 멀티 플랫폼 (K8s + VM) |
+| [Consul service mesh](https://developer.hashicorp.com/consul/docs/connect) | Envoy | HashiCorp 생태계 통합(구 Consul Connect). 멀티 플랫폼 (K8s + VM) |
 
 ## 벤더 관리형 서비스
 
 | 벤더 | 서비스 | 기반 | 특징 |
 | --- | --- | --- | --- |
-| AWS | [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) (유지보수 모드) / ECS Service Connect | Envoy | App Mesh는 신규 도입 비권장. ECS Service Connect 또는 VPC Lattice 권장 |
+| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (구 [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) 지원 종료) | Envoy | App Mesh는 2026년 9월 30일 지원 종료. ECS는 Service Connect, EKS/멀티서비스는 VPC Lattice 또는 Istio 권장 |
 | AWS | [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | AWS 네이티브 | 서비스 간 연결을 VPC 수준에서 관리. 사이드카 불필요 |
-| Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | AKS 네이티브 통합. 컨트롤 플레인 관리형 |
-| Google Cloud | [Cloud Service Mesh](https://cloud.google.com/service-mesh/docs) | Istio 기반 | GKE 통합. 관리형 컨트롤 플레인 + 데이터 플레인 |
-| OCI | 자체 관리형 없음 | — | OKE에서 Istio/Linkerd 직접 설치 |
+| Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | AKS 네이티브 통합. 컨트롤 플레인 관리형 (Ambient 모드 미지원) |
+| Google Cloud | [Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs) | Istio 기반 | GKE 통합. 관리형 컨트롤 플레인 + 데이터 플레인 |
+| OCI | 관리형 종료 ([OCI Service Mesh](https://docs.oracle.com/en-us/iaas/Content/service-mesh/home.htm) 2025년 5월 EOL) | — | OKE에서 오픈소스 Istio/Linkerd 직접 설치 |
 
 ## 언제 도입해야 하는가
 
@@ -89,10 +89,10 @@ description: "서비스 메시의 개념, 사이드카 vs 사이드카리스 모
 
 ### Google Cloud
 
-- [Google Cloud Cloud Service Mesh](https://cloud.google.com/service-mesh/docs)
+- [Google Cloud Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs)
 
 ### 표준 및 커뮤니티
 
 - [Istio 문서](https://istio.io/latest/docs/)
-- [Linkerd 문서](https://linkerd.io/2/overview/)
+- [Linkerd 문서](https://linkerd.io/docs/overview/)
 - [CNCF Service Mesh Landscape](https://landscape.cncf.io/card-mode?category=service-mesh)

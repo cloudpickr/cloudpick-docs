@@ -88,14 +88,14 @@ description: "대용량 데이터를 클라우드로 이전하는 온라인/오�
 
 | 벤더 | 제품 | 용량 | 특징 |
 | --- | --- | --- | --- |
-| AWS | Snowball Edge | 약 80 TB | 2025년 11월 7일부터 신규 고객 주문 불가(기존 고객만 이용). 신규 고객은 Data Transfer Terminal 또는 [DataSync](https://aws.amazon.com/datasync/) 권장 |
-| AWS | Snowcone / Snowmobile | — | 단종(Snowcone HDD/SSD 2024년 11월 단종, Snowmobile 서비스 종료) |
+| AWS | Snowball Edge | 모델별 상이 | 기존 고객만 이용 가능 |
+| AWS | [Data Transfer Terminal](https://aws.amazon.com/data-transfer-terminal/) | 고객 장치에 따라 상이 | 시설에 장치를 지참해 고속 회선으로 업로드 |
 | Azure | [Data Box Disk](https://azure.microsoft.com/products/databox/) | 약 35 TB | SSD 기반 소용량 |
-| Azure | [Data Box](https://azure.microsoft.com/products/databox/) | 약 100 TB | 표준 장비 |
-| Azure | Data Box Heavy | 약 1 PB | 대용량 장비 |
-| Google Cloud | [Transfer Appliance](https://cloud.google.com/transfer-appliance/docs) | TA40: 약 40 TB, TA300: 약 300 TB | 일반/대용량 |
-| OCI | [Data Transfer Appliance](https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm) | 약 150 TB | 임대 장비로 전송 |
-| OCI | Data Transfer Disk | 약 32 TB | 고객이 디스크 구매 후 발송 |
+| Azure | [Data Box Next-gen](https://learn.microsoft.com/azure/databox/data-box-overview) | 120 TB 또는 525 TB (가용) | 차세대 장비 |
+| Azure | Data Box Heavy | — | 서비스 종료로 신규 주문 불가 |
+| Google Cloud | [Transfer Appliance](https://docs.cloud.google.com/transfer-appliance/docs/4.0/overview) | TA40: 약 40 TB, TA300 V2: 약 300 TB | 배송형 장비 |
+| OCI | [Data Transfer Appliance](https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm) | — | 기존 고객만 이용 가능 |
+| OCI | Data Transfer Disk | — | 기존 고객만 이용 가능 |
 
 > 위 수치는 예시이며 리전/시점에 따라 달라집니다. 최신 가격은 각 벤더 공식 가격표를 확인하세요.
 

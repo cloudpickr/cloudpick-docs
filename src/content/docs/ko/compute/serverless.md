@@ -123,7 +123,7 @@ Cold Start는 서버리스의 가장 큰 단점입니다. 벤더별 완화 방�
 | 벤더 | 기본 동시성 제한 | 확장 가능 |
 | --- | --- | --- |
 | AWS Lambda | 계정당 1,000 동시 실행 (리전별) | 지원 요청으로 증가 가능 |
-| Azure Functions | Flex Consumption 권장 (Consumption은 레거시, Linux 종료). 플랜별 인스턴스 한도 상이 | Flex Consumption / Elastic Premium Plan |
+| Azure Functions | Flex Consumption 권장 (Consumption은 레거시, Linux Consumption은 2028-09-30 은퇴 예정). 플랜별 인스턴스 한도 상이 | Flex Consumption / Elastic Premium Plan |
 | Google Cloud Run functions (2세대) | 인스턴스당 concurrent request 한도와 함수/프로젝트 확장 한도가 별도 ([공식 quotas](https://docs.cloud.google.com/functions/quotas) 확인) | 조정 가능 |
 | OCI Functions | 테넌시별 제한 | 지원 요청으로 증가 |
 

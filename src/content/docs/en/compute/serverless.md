@@ -123,7 +123,7 @@ Serverless auto-scales but is not unlimited. You need to know how many requests 
 | Vendor | Default concurrency limit | Expandable |
 | --- | --- | --- |
 | AWS Lambda | 1,000 concurrent executions per account (per region) | Can be increased via support request |
-| Azure Functions | Flex Consumption recommended (Consumption is legacy; Linux retired). Instance limits vary by plan | Flex Consumption / Elastic Premium Plan |
+| Azure Functions | Flex Consumption recommended (Consumption is legacy; Linux Consumption retires on 2028-09-30). Instance limits vary by plan | Flex Consumption / Elastic Premium Plan |
 | Google Cloud Run functions (2nd gen) | Per-instance concurrent request limit and function/project scaling limit are separate (check [official quotas](https://docs.cloud.google.com/functions/quotas)) | Adjustable |
 | OCI Functions | Per-tenancy limit | Can be increased via support request |
 

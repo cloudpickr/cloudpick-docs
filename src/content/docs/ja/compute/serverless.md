@@ -123,7 +123,7 @@ Cold Startはサーバーレスの最大の欠点です。ベンダー別の緩�
 | ベンダー | デフォルト並行性制限 | 拡張可否 |
 | --- | --- | --- |
 | AWS Lambda | アカウントあたり1,000同時実行(リージョン別) | サポートリクエストで増加可能 |
-| Azure Functions | Flex Consumption推奨(Consumptionはレガシー、Linux終了)。プラン別インスタンス上限あり | Flex Consumption / Elastic Premium Plan |
+| Azure Functions | Flex Consumption推奨(Consumptionはレガシー、Linux Consumptionは2028-09-30に廃止予定)。プラン別インスタンス上限あり | Flex Consumption / Elastic Premium Plan |
 | Google Cloud Run functions (第2世代) | インスタンスあたりのconcurrent request上限と関数/プロジェクトのスケーリング上限は別([公式quotas](https://docs.cloud.google.com/functions/quotas)を確認) | 調整可能 |
 | OCI Functions | テナンシー別制限 | サポートリクエストで増加 |
 

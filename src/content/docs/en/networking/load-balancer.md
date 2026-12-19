@@ -40,7 +40,7 @@ DSR (Direct Server Return), which was used on-premises to avoid LB bandwidth bot
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | NLB (Network Load Balancer) | Ultra-low latency, static IP |
+| AWS | NLB (Network Load Balancer) | Ultra-low latency, static IP, QUIC Connection ID encryption (enable only when creating the target group) |
 | Azure | Azure Load Balancer | Standard/Gateway SKUs (Basic retired September 2025) |
 | Google Cloud | Network Load Balancer (Passthrough/Proxy) | Regional or global (Proxy) |
 | OCI | OCI Network Load Balancer | L4. Ultra-low latency, IP hash/5-tuple hash |

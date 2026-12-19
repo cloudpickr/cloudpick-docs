@@ -40,7 +40,7 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | NLB（Network Load Balancer） | 超低遅延、固定IP |
+| AWS | NLB（Network Load Balancer） | 超低遅延、固定IP、QUIC Connection ID暗号化（ターゲットグループ作成時のみ有効化） |
 | Azure | Azure Load Balancer | Standard/Gateway SKU（Basicは2025年9月廃止） |
 | Google Cloud | Network Load Balancer（Passthrough/Proxy） | リージョンまたはグローバル（Proxy） |
 | OCI | OCI Network Load Balancer | L4。超低遅延、IPハッシュ/5-tupleハッシュ |

@@ -61,28 +61,28 @@ Snapshot-based backup and recovery are covered in [Backup and Recovery](../../st
 
 ### Caution: AZ Dependency
 
-A block storage volume is bound to the availability zone (AZ) where it was created and cannot be attached to an instance in a different AZ. This applies to every vendor.
+Zonal block volumes normally attach to instances in the same availability zone (AZ). Supported zone-redundant options replicate data so the volume can be used in another zone.
 
 | Vendor | Default behavior | AZ failure mitigation option |
 | --- | --- | --- |
-| AWS | EBS is bound to a single AZ by default | Restore to a different AZ from a snapshot. Multi-AZ Volumes (gp3/io2, synchronous replication across 2 AZs) keep the volume available through AZ failure |
-| Azure | Managed Disk is bound to a single zone | ZRS (Zone-Redundant Storage) synchronously replicates across 3 AZs. Disk snapshot immutability policies (Public Preview; deletion protection up to 90 days) |
-| Google Cloud | Persistent Disk is bound to a single zone | Regional Persistent Disk synchronously replicates across 2 zones |
+| AWS | Single-AZ EBS volumes attach within their AZ | Restore a snapshot in another AZ. EBS Multi-AZ (gp3/io2) replicates synchronously across two AZs with user-initiated failover |
+| Azure | Zonal LRS disks attach within their zone | ZRS for Premium SSD and Standard SSD replicates synchronously across three AZs |
+| Google Cloud | Zonal Persistent Disk attaches within its zone | Regional Persistent Disk or Hyperdisk Balanced High Availability replicates synchronously across two zones |
 | OCI | Block Volume is bound to a single AD | Block Volume replication (cross-AD) asynchronously replicates to another AD in a commercial multi-AD region |
 
-If multi-AZ high availability is required, use snapshot-based recovery or the vendor's replication options.
+Design and test snapshot restores or replicated-volume failover against the target recovery time for a zone outage.
 
 ### Operational Notes
 
-- **You can expand but not shrink** — Increasing volume size can be done online, but shrinking is not supported. To shrink, create a new smaller volume and copy the data over.
-- **Snapshot = backup + replication** — Snapshots can be copied to a different AZ or region and used for DR.
-- **Machine images** — The entire OS + disk can be saved as an image to quickly clone identical servers (AWS AMI, Azure VM Image, Google Cloud Machine Image).
-- **Performance changes** — AWS gp3 and Google Cloud Hyperdisk allow dynamic changes to IOPS/throughput without detaching the volume.
-- **EBS Adaptive Volumes and TRIM** — Adaptive Volumes (gp3a/io2a) bill for consumed storage rather than provisioned size, and TRIM is supported on all EBS volume types (enabled by default on Adaptive; opt-in on others).
+- **Volume resizing** — Supported configurations allow online expansion. To shrink capacity, create a smaller volume and migrate the data.
+- **Snapshot recovery** — Restore a volume in another AZ or copy a snapshot to another region for recovery where supported.
+- **Machine images** — Use an AWS AMI, Azure VM Image, or Google Cloud Machine Image to recreate a server. Check which disks and configuration the image captures for each service.
+- **Performance changes** — AWS gp3 and supported Google Cloud Hyperdisk types let you adjust provisioned performance without detaching the volume.
+- **EBS Adaptive Volumes and TRIM** — Adaptive Volumes (gp3a/io2a) charge for the data stored. TRIM is enabled by default for Adaptive Volumes and is unsupported for Multi-AZ volumes.
 
 ## File Storage
 
-Equivalent to on-premises NAS. Multiple servers can access the same file system concurrently, mounted via NFS (Linux) or SMB (Windows). Existing applications that access data via a file path (`/data/file.txt`) can keep working unchanged, enabling migration to the cloud without code changes.
+Managed file storage lets multiple servers access the same file system using protocols such as NFS or SMB. Before migrating, verify protocol, permissions, and file locking behavior.
 
 ### Product Comparison
 
@@ -90,14 +90,14 @@ Equivalent to on-premises NAS. Multiple servers can access the same file system 
 | --- | --- | --- |
 | AWS | EFS (Elastic File System) | NFS. Serverless — capacity scales automatically, mountable from Lambda/containers |
 | AWS | FSx | Provides Windows (SMB), Lustre (HPC), NetApp, and OpenZFS as managed services |
-| Azure | Azure Files | Supports both SMB/NFS. Integrates with on-premises via Azure File Sync |
-| Google Cloud | Filestore | NFS-based. Basic/Enterprise tiers |
+| Azure | Azure Files | SMB or NFS shares. Azure File Sync synchronizes Windows file servers with SMB shares |
+| Google Cloud | Filestore | NFS. Zonal, Regional, and Multishares for GKE (Enterprise) |
 | OCI | OCI File Storage | NFSv3. Supports snapshots and replication |
 
 ### Anti-pattern: Don't Use It as a Deployment Source
 
 :::caution
-Carrying over the on-premises pattern of using NAS as a web server's deployment source into the cloud causes costs to spike, since file storage is 5–10x more expensive than object storage. In the cloud, use container images or object storage + CDN, and reserve file storage for shared data that multiple servers read and write concurrently.
+Consider object storage with a CDN for static assets and container images for application deployments. When a deployment requires a shared file system, compare the cost of capacity, throughput, and requests.
 :::
 
 ## Key Differences

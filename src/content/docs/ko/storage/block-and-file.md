@@ -61,28 +61,28 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 
 ### 주의: 가용영역 종속
 
-블록 스토리지 볼륨은 생성된 가용영역(AZ)에 종속됩니다. 다른 AZ의 인스턴스에는 연결할 수 없습니다. 이는 각 벤더 모두 동일합니다.
+영역형 블록 볼륨은 보통 같은 가용영역(AZ)에 있는 인스턴스에 연결합니다. 지원되는 영역 중복 옵션은 볼륨을 다른 영역에서 사용할 수 있도록 복제합니다.
 
 | 벤더 | 기본 동작 | AZ 장애 대응 옵션 |
 | --- | --- | --- |
-| AWS | EBS는 기본적으로 단일 AZ에 종속 | 스냅샷으로 다른 AZ에 복원. Multi-AZ Volumes(gp3/io2, 2개 AZ 동기 복제)로 AZ 장애에도 볼륨 유지 가능 |
-| Azure | Managed Disk는 단일 Zone에 종속 | ZRS(Zone-Redundant Storage) 옵션으로 3개 AZ에 동기 복제. 디스크 스냅샷 불변 정책(Public Preview, 삭제 방지 최대 90일) |
-| Google Cloud | Persistent Disk는 단일 Zone에 종속 | Regional Persistent Disk로 2개 Zone에 동기 복제 |
+| AWS | 단일 AZ EBS 볼륨은 해당 AZ에 연결 | 스냅샷으로 다른 AZ에 복원. EBS Multi-AZ(gp3/io2)는 두 AZ에 동기 복제하며 사용자가 장애 조치를 시작 |
+| Azure | 영역형 LRS 디스크는 해당 영역에 연결 | Premium SSD 및 Standard SSD의 ZRS는 3개 AZ에 동기 복제 |
+| Google Cloud | 영역형 Persistent Disk는 해당 영역에 연결 | Regional Persistent Disk 또는 Hyperdisk Balanced High Availability로 두 영역에 동기 복제 |
 | OCI | Block Volume은 단일 AD에 종속 | Block Volume 복제(Cross-AD)로 다른 AD에 비동기 복제(다중 AD 상용 리전) |
 
-멀티 AZ 고가용성이 필요한 경우, 스냅샷 기반 복구 또는 벤더별 복제 옵션을 활용해야 합니다.
+가용영역 장애 시 목표 복구 시간에 맞춰 스냅샷 복원 또는 복제 볼륨 장애 조치를 설계하고 테스트하세요.
 
 ### 운영 시 알아둘 점
 
-- **확장은 되지만 축소는 안 됨** — 볼륨 크기를 늘리는 것은 온라인으로 가능하지만, 줄이는 것은 지원되지 않습니다. 축소가 필요하면 작은 볼륨을 새로 만들어 데이터를 복사해야 합니다.
-- **스냅샷 = 백업 + 복제** — 스냅샷을 다른 AZ나 리전에 복사하여 DR용으로 활용할 수 있습니다.
-- **머신 이미지** — OS + 디스크 전체를 이미지로 저장하여 동일한 서버를 빠르게 복제할 수 있습니다 (AWS AMI, Azure VM Image, Google Cloud Machine Image).
-- **성능 변경** — AWS gp3와 Google Cloud Hyperdisk는 볼륨을 분리하지 않고도 IOPS/처리량을 동적으로 변경할 수 있습니다.
-- **EBS Adaptive Volumes·TRIM** — Adaptive Volumes(gp3a/io2a)는 프로비저닝 크기가 아니라 실제 사용 저장량으로 과금하며, TRIM은 모든 EBS 볼륨 유형에서 지원합니다(Adaptive는 기본 활성, 그 외는 옵트인).
+- **볼륨 크기 변경** — 지원되는 구성에서는 온라인 확장이 가능합니다. 볼륨 자체를 축소하는 대신 작은 볼륨을 만들어 데이터를 옮깁니다.
+- **스냅샷 복구** — 다른 AZ에서 볼륨을 복원하거나 지원되는 경우 스냅샷을 다른 리전으로 복사해 복구에 사용할 수 있습니다.
+- **머신 이미지** — AWS AMI, Azure VM Image, Google Cloud Machine Image를 활용해 서버를 재구성할 수 있습니다. 이미지에 포함되는 디스크와 설정은 서비스별로 확인하세요.
+- **성능 변경** — AWS gp3 및 지원되는 Google Cloud Hyperdisk 유형은 볼륨을 분리하지 않고 프로비저닝 성능을 조정할 수 있습니다.
+- **EBS Adaptive Volumes·TRIM** — Adaptive Volumes(gp3a/io2a)의 저장 용량 요금은 실제 저장 데이터 기준입니다. TRIM은 Adaptive Volumes에서 기본 활성화되며 Multi-AZ 볼륨에서는 지원되지 않습니다.
 
 ## 파일 스토리지
 
-온프레미스의 NAS에 해당합니다. 여러 서버가 동시에 같은 파일 시스템에 접근할 수 있으며, NFS(Linux) 또는 SMB(Windows) 프로토콜로 마운트합니다. 기존 애플리케이션이 파일 경로(`/data/file.txt`)로 접근하는 방식을 그대로 사용할 수 있어, 코드 수정 없이 클라우드로 이전할 수 있습니다.
+관리형 파일 스토리지에서는 여러 서버가 NFS 또는 SMB 등으로 같은 파일 시스템에 접근할 수 있습니다. 이전 시 클라이언트의 프로토콜, 권한과 파일 잠금 동작이 맞는지 확인하세요.
 
 ### 제품 비교
 
@@ -90,14 +90,14 @@ description: "블록/파일 스토리지 차이, 볼륨 타입, AZ 종속성, �
 | --- | --- | --- |
 | AWS | EFS (Elastic File System) | NFS. 서버리스 — 용량 자동 확장, Lambda/컨테이너에서도 마운트 가능 |
 | AWS | FSx | Windows(SMB), Lustre(HPC), NetApp, OpenZFS를 관리형으로 제공 |
-| Azure | Azure Files | SMB/NFS 모두 지원. Azure File Sync로 온프레미스 연동 |
-| Google Cloud | Filestore | NFS 기반. Basic/Enterprise 티어 |
+| Azure | Azure Files | SMB/NFS 공유. Azure File Sync는 Windows 파일 서버와 SMB 공유를 동기화 |
+| Google Cloud | Filestore | NFS. Zonal, Regional, Multishares for GKE (Enterprise) |
 | OCI | OCI File Storage | NFSv3. 스냅샷, 복제 지원 |
 
 ### 안티패턴: 배포 원본으로 사용하지 마세요
 
 :::caution
-온프레미스에서 NAS를 웹 서버 배포 원본으로 쓰는 패턴을 클라우드에 그대로 가져오면, 파일 스토리지가 객체 스토리지보다 5–10배 비싸기 때문에 비용이 급증합니다. 클라우드에서는 컨테이너 이미지나 객체 스토리지 + CDN을 사용하고, 파일 스토리지는 여러 서버가 동시에 읽고 쓰는 공유 데이터에만 사용하세요.
+정적 콘텐츠 배포는 객체 스토리지와 CDN을, 애플리케이션 배포는 컨테이너 이미지를 우선 검토하세요. 공유 파일 시스템이 필요하면 용량, 처리량, 요청량을 기준으로 비용을 비교합니다.
 :::
 
 ## 핵심 차이점

@@ -34,7 +34,7 @@ description: "키-값, 문서, 와이드 컬럼, 그래프 등 NoSQL 유형별 �
 
 | DB | 유형 | 대표 사용 사례 | 왜 RDB가 아닌 이것인가 |
 | --- | --- | --- | --- |
-| DynamoDB | 키-값/문서 | 세션, 장바구니, 게임 상태, IoT | 무한 스케일, 단일 자릿수 ms 보장, 스키마 유연 |
+| DynamoDB | 키-값/문서 | 세션, 장바구니, 게임 상태, IoT | 대규모 확장, 단일 자릿수 ms 성능, 스키마 유연 |
 | MongoDB (Atlas/DocumentDB/Cosmos DB) | 문서 | 카탈로그, CMS, 사용자 프로필 | 스키마리스, 중첩 문서, 빠른 개발 |
 | Cassandra / Bigtable | 와이드 컬럼 | 시계열, 로그, 추천 | 대규모 쓰기, 리전 분산 |
 | Neptune / Cosmos DB Gremlin | 그래프 | 소셜, 사기 탐지, 지식 그래프 | 관계 탐색이 JOIN보다 빠름 |
@@ -44,8 +44,8 @@ description: "키-값, 문서, 와이드 컬럼, 그래프 등 NoSQL 유형별 �
 | 벤더 | 서비스 | 비고 |
 | --- | --- | --- |
 | AWS | DocumentDB | MongoDB 호환 API, 완전한 MongoDB는 아님 |
-| Azure | Cosmos DB for MongoDB | MongoDB API 호환 모드 |
-| MongoDB Atlas | Atlas (AWS/Azure/Google Cloud) | 멀티클라우드 관리형. 호환성 완벽. 벤더 중립 선택지 |
+| Azure | Azure DocumentDB / Cosmos DB for MongoDB | MongoDB 호환 관리형(DocumentDB) 및 Cosmos DB 호환 API |
+| MongoDB Atlas | Atlas (AWS/Azure/Google Cloud) | 멀티클라우드 관리형. MongoDB 공식 서비스. 벤더 중립 선택지 |
 
 ## 제품 비교
 
@@ -53,11 +53,11 @@ description: "키-값, 문서, 와이드 컬럼, 그래프 등 NoSQL 유형별 �
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | DynamoDB | 완전 서버리스. 밀리초 지연. 용량 자동 확장 |
+| AWS | DynamoDB | 서버리스(온디맨드) 및 프로비저닝 지원. 밀리초 지연 |
 | Azure | Cosmos DB | 멀티 모델(문서, 키-값, 그래프, 와이드 컬럼). 글로벌 분산 |
-| Google Cloud | Firestore | 문서 DB. 모바일/웹 앱에 최적화. 실시간 동기화 |
+| Google Cloud | Firestore | 문서 DB. 실시간 동기화. Enterprise 에디션은 MongoDB 호환 API 지원 |
 | Google Cloud | Bigtable | 와이드 컬럼. 대규모 분석/시계열 |
-| OCI | OCI NoSQL Database | 키-값 + 문서 + 와이드 컬럼. 서버리스 용량 관리 |
+| OCI | OCI NoSQL Database | 키-값 + 문서(JSON) + 테이블. 온디맨드/프로비저닝 용량 관리 |
 
 ### 검색 / 로그 분석 엔진
 
@@ -67,8 +67,8 @@ description: "키-값, 문서, 와이드 컬럼, 그래프 등 NoSQL 유형별 �
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | Neptune | |
-| Azure | Cosmos DB (Gremlin API) | |
+| AWS | Neptune | Gremlin·openCypher·SPARQL 지원, Neptune Analytics 제공 |
+| Azure | Cosmos DB (Gremlin API) | Apache TinkerPop Gremlin 호환 속성 그래프 |
 
 :::note
 인메모리 캐시(Redis/Valkey)의 상세 비교는 [캐시와 인메모리](../../database/cache/)를 참고하세요.
@@ -76,13 +76,13 @@ description: "키-값, 문서, 와이드 컬럼, 그래프 등 NoSQL 유형별 �
 
 ## 핵심 차이점
 
-**AWS DynamoDB** — 완전 서버리스로 용량 관리가 불필요합니다. 단일 자릿수 밀리초 지연을 제공하며, DAX(인메모리 캐시)를 추가하면 마이크로초 수준 응답도 가능합니다.
+**AWS DynamoDB** — 서버리스 온디맨드 모드에서는 용량 관리가 불필요하며 프로비저닝 모드도 선택할 수 있습니다. 단일 자릿수 밀리초 성능을 제공하며, DAX(인메모리 캐시)를 추가하면 최종 일관성 읽기에서 마이크로초 수준 응답도 가능합니다.
 
 **Azure Cosmos DB** — 하나의 서비스로 문서, 키-값, 그래프, 와이드 컬럼을 모두 지원합니다. 글로벌 분산(멀티 리전 쓰기)이 기본 기능으로 내장되어 있습니다.
 
 **Google Cloud Firestore** — 모바일/웹 클라이언트에서 직접 접근할 수 있는 실시간 동기화가 강점입니다. Bigtable은 대규모 분석 워크로드에 특화되어 있습니다.
 
-**OCI NoSQL Database** — 키-값, 문서, 와이드 컬럼을 하나의 서비스로 지원하며, 서버리스 용량 관리와 예측 가능한 저지연 성능을 제공합니다.
+**OCI NoSQL Database** — 키-값, JSON 문서, 테이블 모델을 하나의 서비스로 지원하며, 온디맨드·프로비저닝 용량 관리와 예측 가능한 저지연 성능을 제공합니다.
 
 :::note
 글로벌 분산 DB(DynamoDB Global Tables, Cosmos DB, Spanner 등)의 일관성 트레이드오프와 선택 기준은 [관리형 RDB — 글로벌 분산 DB](../../database/managed-rdb/#글로벌-분산-db)를 참고하세요.
@@ -105,7 +105,7 @@ flowchart TD
 | --- | --- |
 | 완전 서버리스 키-값/문서 DB + 밀리초 지연 | AWS DynamoDB |
 | 하나의 DB로 문서, 키-값, 그래프를 모두 처리 | Azure Cosmos DB |
-| 글로벌 멀티 리전 쓰기 | Azure Cosmos DB |
+| 글로벌 멀티 리전 쓰기 | Azure Cosmos DB, AWS DynamoDB Global Tables |
 | 모바일/웹 앱 실시간 동기화 | Google Cloud Firestore |
 | 대규모 시계열/IoT 데이터 쓰기 | Google Cloud Bigtable |
 | 전문 검색 + 로그 분석 | AWS OpenSearch / OCI Search |
@@ -153,12 +153,13 @@ NoSQL은 RDB와 달리 **쿼리 패턴을 먼저 정하고 키를 설계**해야
 
 ### AWS
 
-- [Amazon DynamoDB 문서](https://docs.aws.amazon.com/ko_kr/dynamodb/)
-- [Amazon Neptune 문서](https://docs.aws.amazon.com/ko_kr/neptune/)
+- [Amazon DynamoDB 문서](https://docs.aws.amazon.com/dynamodb/)
+- [Amazon Neptune 문서](https://docs.aws.amazon.com/neptune/)
 
 ### Azure
 
-- [Azure Cosmos DB 문서](https://learn.microsoft.com/ko-kr/azure/cosmos-db/)
+- [Azure Cosmos DB 문서](https://learn.microsoft.com/azure/cosmos-db/)
+- [Azure DocumentDB 문서](https://learn.microsoft.com/azure/documentdb/overview)
 
 ### Google Cloud
 

@@ -26,11 +26,11 @@ Key areas:
 
 | Area | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **CSPM** | [Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html) | [Defender for Cloud (CSPM)](https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management) | [Security Command Center Enterprise](https://cloud.google.com/security-command-center/docs) — the CSPM component of the Google Unified Security portfolio. Integrates Mandiant threat intelligence | [Cloud Guard](https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm) |
+| **CSPM** | [Security Hub / Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html) | [Defender for Cloud (CSPM)](https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management) | [Security Command Center](https://cloud.google.com/security-command-center/docs) (Standard & Premium; Enterprise tier shutting down 2027-05-21) — integrates Mandiant threat intelligence | [Cloud Guard](https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm) |
 | **CWPP** | [GuardDuty Runtime Monitoring](https://docs.aws.amazon.com/guardduty/latest/ug/runtime-monitoring.html) + [Inspector](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html) | [Defender for Servers/Containers](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-servers-introduction) | [SCC Premium (VM Threat Detection)](https://cloud.google.com/security-command-center/docs/concepts-vm-threat-detection-overview) | [Cloud Guard (Threat Detector)](https://docs.oracle.com/en-us/iaas/cloud-guard/using/detect-recipes.htm) |
 | **Threat detection** | [GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html) | [Defender for Cloud + Sentinel](https://learn.microsoft.com/azure/sentinel/overview) | [SCC Event Threat Detection](https://cloud.google.com/security-command-center/docs/concepts-event-threat-detection-overview) | [Cloud Guard (Activity Detector)](https://docs.oracle.com/en-us/iaas/cloud-guard/using/detect-recipes.htm) |
-| **SIEM/SOAR** | [Security Lake](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html) + third party | [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/) | [Chronicle SIEM](https://cloud.google.com/chronicle/docs) | [OCI Logging Analytics](https://docs.oracle.com/en-us/iaas/logging-analytics/home.htm) (log analysis) + third-party SIEM |
-| **Cost** | GuardDuty pay-as-you-go, Security Hub billed per check | Billed per Defender plan | SCC Standard free / Premium & Enterprise billed | Cloud Guard free |
+| **SIEM/SOAR** | [Security Lake](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html) + third party | [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/) | [Google Security Operations](https://cloud.google.com/chronicle/docs) (formerly Chronicle SIEM) | [Oracle Log Analytics](https://docs.oracle.com/en-us/iaas/log-analytics/home.htm) (formerly OCI Logging Analytics, log analysis) + third-party SIEM |
+| **Cost** | GuardDuty pay-as-you-go; Security Hub Essentials plan billed per resource (30-day free trial), Extended plan billed separately, Security Hub CSPM billed separately | Billed per Defender plan | SCC Standard free / Premium billed (Enterprise shutting down 2027-05-21) | Cloud Guard free (configuration & activity detection included in paid tenancies) |
 
 ## CIS Benchmarks
 
@@ -51,7 +51,7 @@ Key benchmarks:
 
 | Vendor | Service | CIS support |
 | --- | --- | --- |
-| AWS | Security Hub | Automated assessment against CIS AWS Foundations Benchmark v1.4/v3.0. Score dashboard |
+| AWS | Security Hub CSPM | Automated assessment against CIS AWS Foundations Benchmark v1.4/v3.0/v5.0. Score dashboard |
 | Azure | Defender for Cloud | Compliance dashboard based on CIS Azure Foundations. Automatically generates recommendations |
 | Google Cloud | Security Command Center | Scans based on CIS Google Cloud Foundations. Security Health Analytics |
 | OCI | Cloud Guard | Ships with detector recipes based on CIS OCI Foundations Benchmark |
@@ -91,11 +91,11 @@ Defender for Cloud detects threats per workload, while Sentinel collects and cor
 
 #### Google Cloud Security Command Center
 
-Event Threat Detection analyzes Cloud Audit Logs and VPC Flow Logs to detect threats. Integrating with Chronicle SIEM enables large-scale log analysis and threat hunting.
+Event Threat Detection analyzes Cloud Audit Logs and VPC Flow Logs to detect threats. Integrating with Google Security Operations (formerly Chronicle SIEM) enables large-scale log analysis and threat hunting.
 
 #### OCI Cloud Guard
 
-Consists of a **Detector** and a **Responder**. When configuration issues or activity anomalies are detected, it automatically executes response actions (disabling a resource, adding a tag, sending an alert, etc.). Included by default at no additional cost.
+Consists of a **Detector** and a **Responder**. When configuration issues or activity anomalies are detected, it automatically executes response actions (disabling a resource, adding a tag, sending an alert, etc.). Configuration and activity detection are included at no additional cost in paid tenancies (some features such as Instance Security are billed separately).
 
 ## Auto-Remediation
 
@@ -160,7 +160,7 @@ This framework maps to the six functions of the [NIST Cybersecurity Framework 2.
 ### Google Cloud
 
 - [Google Cloud Security Command Center Documentation](https://cloud.google.com/security-command-center/docs)
-- [Google Cloud Chronicle SIEM](https://cloud.google.com/chronicle/docs)
+- [Google Security Operations (formerly Chronicle SIEM)](https://cloud.google.com/chronicle/docs)
 
 ### OCI
 

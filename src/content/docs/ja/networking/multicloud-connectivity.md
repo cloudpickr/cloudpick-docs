@@ -37,7 +37,7 @@ flowchart TD
 | --- | --- | --- |
 | AWS | Transit Gateway | AWS Interconnect – multicloud |
 | Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect（AWS GA、Google Cloudプレビュー）、Oracle Interconnect |
-| Google Cloud | Cloud Router / NCC | Google Cross-Cloud Interconnect |
+| Google Cloud | Network Connectivity Center (NCC) | Google Cross-Cloud Interconnect |
 | OCI | DRG（Dynamic Routing Gateway） | Oracle Interconnect（Azure、Google Cloud、AWS） |
 
 ## ベンダー間直接接続（Cross-Cloud Interconnect）
@@ -50,9 +50,9 @@ flowchart TD
 | --- | --- | --- |
 | [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA。Google Cloud（2026年4月）、OCI（2026年7月、us-east-1）。Azure GA（2026年11月、AWS us-east-1・ap-southeast-2・eu-central-1） |
 | [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 専用接続はGA。Partner接続はAWSがGA、Azureがプレビュー（1 Gbps） |
-| [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA。クロスクラウドデータ転送は無料 |
-| [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA（2026年7月）。us-east-1対応。クロスクラウドデータ転送は無料 |
-| [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/Network/Concepts/access-to-google-cloud-platform.htm) | OCI ↔ Google Cloud | GA。クロスクラウドデータ転送は無料 |
+| [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA。OCI の転送料金なし。Azure は ExpressRoute のプランによる |
+| [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA（2026年7月）。us-east-1 に対応。AWS は帯域幅とティアに応じた時間料金を適用 |
+| [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-gcp.htm) | OCI ↔ Google Cloud | GA。クロスクラウドデータ転送は無料 |
 
 ### 利用可能区間マトリクス
 
@@ -69,16 +69,16 @@ flowchart TD
 
 | 比較項目 | Cross-Cloud Interconnect | 専用接続 + IX（Direct Connect + ExpressRouteなど） |
 | --- | --- | --- |
-| **経由地点** | ベンダー間直接接続（単一ホップ） | IXまたはコロケーション施設経由（2～3ホップ） |
-| **設定の複雑さ** | コンソールで相手ベンダーを選択してプロビジョニング | 両側の専用接続 + IXポート + BGP設定 |
-| **レイテンシ** | 最小（同一メトロ内の直接接続） | IX経由でやや高い |
-| **コスト構造** | ポート費用 + データ転送（OCIは転送無料） | 両側の専用接続費用 + IXポート費用 |
-| **利用可能区間** | ベンダーがサポートする区間のみ | IXが存在するすべての区間 |
+| **経由地点** | ベンダー間のプライベート接続 | IX またはコロケーション施設を経由 |
+| **設定の複雑さ** | マネージドパートナー接続はプロビジョニングを統合。専用接続では両社側の設定が必要 | 両側の専用接続 + IX ポート + BGP 設定 |
+| **レイテンシ** | ベンダーの接続拠点と実際の経路による | IX 拠点と実際の経路による |
+| **コスト構造** | ポート、回線、転送料金はサービスによって異なる | 両側の専用接続費用 + IX ポート費用 |
+| **利用可能区間** | ベンダーが対応する区間のみ | IX 事業者と両ベンダーが対応する区間 |
 
 **選定基準:**
 
-- ベンダー間直接接続がサポートされる区間であれば、Cross-Cloud Interconnectはシンプルでレイテンシも低い
-- まだサポートされていない区間や、オンプレミスも併せて接続する必要がある場合はIX経由方式を使用
+- 対応するマネージドベンダー間接続を使うと、プロビジョニング手順を減らせる
+- マネージド接続の対象外区間では IX 経由を検討。オンプレミスは IX または専用接続を検討
 
 ## Egressコスト比較
 

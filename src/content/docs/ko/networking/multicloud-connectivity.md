@@ -37,7 +37,7 @@ flowchart TD
 | --- | --- | --- |
 | AWS | Transit Gateway | AWS Interconnect – multicloud |
 | Azure | Virtual WAN / VNet Peering | Azure Multicloud Interconnect (AWS GA, Google Cloud 프리뷰), Oracle Interconnect |
-| Google Cloud | Cloud Router / NCC | Google Cross-Cloud Interconnect |
+| Google Cloud | Network Connectivity Center (NCC) | Google Cross-Cloud Interconnect |
 | OCI | DRG (Dynamic Routing Gateway) | Oracle Interconnect (Azure, Google Cloud, AWS) |
 
 ## 벤더 간 직접 연결 (Cross-Cloud Interconnect)
@@ -50,9 +50,9 @@ flowchart TD
 | --- | --- | --- |
 | [**AWS Interconnect – multicloud**](https://aws.amazon.com/interconnect/multicloud/) | AWS ↔ Google Cloud / OCI / Azure | GA. Google Cloud(2026.04), OCI(2026.07, us-east-1). Azure GA(2026.11, AWS us-east-1·ap-southeast-2·eu-central-1) |
 | [**Google Cross-Cloud Interconnect**](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview) | Google Cloud ↔ AWS/Azure/OCI | 전용 연결 GA. Partner 연결은 AWS GA, Azure 프리뷰(1 Gbps) |
-| [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. 크로스 클라우드 데이터 전송 무료 |
-| [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (2026.07). us-east-1 대응. 크로스 클라우드 데이터 전송 무료 |
-| [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/Network/Concepts/access-to-google-cloud-platform.htm) | OCI ↔ Google Cloud | GA. 크로스 클라우드 데이터 전송 무료 |
+| [**Oracle Interconnect for Azure**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-azure.htm) | OCI ↔ Azure | GA. OCI 전송 요금 없음. Azure는 ExpressRoute 요금제에 따름 |
+| [**Oracle Interconnect for AWS**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-aws.htm) | OCI ↔ AWS | GA (2026.07). us-east-1 대응. AWS는 대역폭·티어별 시간 요금 적용 |
+| [**Oracle Interconnect for Google Cloud**](https://docs.oracle.com/iaas/Content/multicloud/interconnect-gcp.htm) | OCI ↔ Google Cloud | GA. 크로스 클라우드 데이터 전송 무료 |
 
 ### 가용 구간 매트릭스
 
@@ -69,16 +69,16 @@ flowchart TD
 
 | 비교 항목 | Cross-Cloud Interconnect | 전용 연결 + IX (Direct Connect + ExpressRoute 등) |
 | --- | --- | --- |
-| **경유 지점** | 벤더 간 직접 연결 (단일 홉) | IX 또는 코로케이션 시설 경유 (2–3홉) |
-| **설정 복잡도** | 콘솔에서 상대 벤더 선택 후 프로비저닝 | 양쪽 전용 연결 + IX 포트 + BGP 설정 |
-| **레이턴시** | 최소 (같은 메트로 내 직접 연결) | IX 경유로 약간 높음 |
-| **비용 구조** | 포트 비용 + 데이터 전송 (OCI는 전송 무료) | 양쪽 전용 연결 비용 + IX 포트 비용 |
-| **가용 구간** | 벤더가 지원하는 구간만 | IX가 있는 모든 구간 |
+| **경유 지점** | 벤더 간 프라이빗 연결 | IX 또는 코로케이션 시설 경유 |
+| **설정 복잡도** | 관리형 파트너 연결은 프로비저닝 통합. 전용 연결은 양쪽 벤더 설정 필요 | 양쪽 전용 연결 + IX 포트 + BGP 설정 |
+| **레이턴시** | 벤더의 연결 위치와 실제 경로에 따라 달라짐 | IX 위치와 실제 경로에 따라 달라짐 |
+| **비용 구조** | 포트·회선 및 전송 요금은 서비스별로 다름 | 양쪽 전용 연결 비용 + IX 포트 비용 |
+| **가용 구간** | 벤더가 지원하는 구간만 | IX 사업자와 양쪽 벤더가 지원하는 구간 |
 
 **선택 기준:**
 
-- 벤더 간 직접 연결이 지원되는 구간이면 Cross-Cloud Interconnect가 단순하고 레이턴시도 낮음
-- 아직 지원되지 않는 구간이거나 온프레미스도 함께 연결해야 하면 IX 경유 방식 사용
+- 벤더 간 관리형 연결이 지원되면 프로비저닝 단계를 줄일 수 있음
+- 관리형 연결이 지원되지 않는 구간은 IX 경유 방식 검토. 온프레미스 연결은 IX 또는 전용 연결 검토
 
 ## 이그레스 비용 비교
 

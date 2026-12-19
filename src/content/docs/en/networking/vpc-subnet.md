@@ -27,7 +27,7 @@ This document covers **VPC design within a single cloud**. For network isolation
 | OCI | VCN | Regional | Regional or AD | Combination of Security Lists and NSG |
 
 :::caution
-**Azure VNet change (2026.03~):** Starting with API version `2025-07-01`, subnets in newly created virtual networks now default to **private** (enforcement date: March 31, 2026). Previously, VMs in a subnet could be assigned a public IP; now outbound internet access requires explicitly configuring a NAT Gateway or a public IP. Existing VNets are unaffected — this applies only to newly created ones. [Official announcement](https://techcommunity.microsoft.com/blog/azurenetworkingblog/private-subnets-by-default-in-azure-virtual-networks-what-changed-and-how-to-use/4513778)
+**Azure VNet change (2026.03–):** APIs after March 31, 2026 default new VNet subnets to **private**. Without explicit outbound, a VM can get a Microsoft-owned default outbound IP. Private VMs need NAT, a public IP, or Standard LB outbound rules. Existing VNets are unchanged. Earlier APIs keep the prior default. [Official guidance](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access)
 :::
 
 ## Subnet Design
@@ -59,7 +59,7 @@ VPC size cannot be rigidly prescribed by a single CIDR block; it must be calcula
 | Consideration | Sizing Principle & Recommendation | Description |
 | --- | --- | --- |
 | **General Workload Subnets** | Start with `/24` (256 IPs) | Standard size for web/app tiers. For high-density container/pod environments, evaluate secondary CIDR blocks. |
-| **Dedicated Infrastructure Subnets** | Minimal allocation by purpose (`/26`–`/28`) | • **AWS TGW Attachment**: `/28` (consumes only 1 ENI per AZ to eliminate IP waste)<br/>• **PrivateLink / Endpoints**: `/27`–`/28` sized to projected interface endpoint counts<br/>• **Vendor Requirements**: Azure `GatewaySubnet` (min `/27`), `AzureFirewallSubnet` (min `/26`), GCP Proxy-only subnet (`/24`) |
+| **Dedicated Infrastructure Subnets** | Minimal allocation by purpose (`/26`–`/28`) | • **AWS TGW Attachment**: small CIDR recommended (for example `/28`)<br/>• **PrivateLink / Endpoints**: `/27`–`/28` sized to projected interface endpoint counts<br/>• **Vendor Requirements**: Azure `GatewaySubnet` (`/27`+, Basic `/29`), `AzureFirewallSubnet` (min `/26`), GCP proxy-only subnet (min `/26`, recommended `/23`) |
 | **Vendor-Reserved IPs** | 3–5 reserved IPs per vendor | AWS and Azure reserve 5 IPs per subnet, GCP reserves 4 (first 2 and last 2), OCI reserves 3. In a `/28` (16 IPs), usable host IPs are only 11 (AWS), which must be accounted for. |
 | **AZ Distribution** | Deploy symmetrically across at least 2, recommended 3 AZs | Symmetrically allocate subnets across AZs to maintain fault domain isolation. |
 
@@ -85,8 +85,8 @@ For multicloud CIDR splitting principles, see [Multicloud Network Design Foundat
 | --- | --- | --- | --- | --- | --- |
 | **Instance** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | Inbound/outbound rules |
 | **Subnet** | Network ACL | NSG (subnet association) | — | Security Lists | Subnet-boundary filtering |
-| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud Firewall | OCI Network Firewall | IDS/IPS, domain filtering |
-| **DDoS** | Shield | DDoS Protection. Custom Policy (GA) can set fixed per-protocol detection thresholds for supported public IP endpoints. | Cloud Armor | OCI WAF | Automatic L3/L4 mitigation |
+| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall | IDS/IPS, domain filtering |
+| **DDoS** | Shield | DDoS Protection. Custom Policy (GA) can set fixed per-protocol detection thresholds for supported public IP endpoints. | Cloud Armor | OCI built-in L3/L4 mitigation | Automatic L3/L4 mitigation |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | Blocks L7 attacks |
 
 ### Remote Access
@@ -108,8 +108,8 @@ The rules that determine where outbound traffic from a subnet gets forwarded.
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Routing unit** | Per subnet | Per subnet (UDR) | VPC-wide (implicit) + custom | Per subnet |
-| **Default internet route** | Must be added explicitly | Provided by default (controlled via NSG) | Provided by default (controlled via firewall) | Must be added explicitly |
-| **NAT** | NAT Gateway (per AZ) | NAT Gateway (per subnet) | Cloud NAT (per region) | NAT Gateway (per VCN) |
+| **Default internet route** | Must be added explicitly | System routes exist; post-2026-03-31 APIs use private subnets that need explicit outbound | Provided by default (controlled via firewall) | Must be added explicitly |
+| **NAT** | Public NAT is in a public subnet; regional NAT can span AZs | NAT Gateway on subnets | Cloud NAT via Cloud Router | NAT Gateway per VCN |
 | **Distinctive point** | Fine-grained per-subnet control | System Routes auto-generated | Automatic across regions since the VPC is global | Security List is separate |
 
 ### Anti-patterns
@@ -148,7 +148,7 @@ flowchart TD
 | AWS | VPC Peering | Transit Gateway |
 | Azure | VNet Peering (global) | Virtual WAN |
 | Google Cloud | VPC Peering / Shared VPC | Mostly unnecessary due to the global VPC |
-| OCI | Local/Remote Peering Gateway | DRG v2 |
+| OCI | Local/Remote Peering Gateway | DRG |
 
 ## Private Service Connectivity
 
@@ -170,7 +170,7 @@ DNS may not automatically resolve even after creating a private endpoint. Also c
 | Distinction | Dedicated line | VPN (IPSec) |
 | --- | --- | --- |
 | **Path** | A physical circuit to the vendor's PoP | An encrypted tunnel over the internet |
-| **Bandwidth** | 1-100 Gbps | Generally 1-5 Gbps |
+| **Bandwidth** | Vendor-specific (AWS dedicated ports: 1, 10, 100, 400 Gbps) | Vendor-specific (AWS standard 1.25 Gbps, large 5 Gbps) |
 | **Latency/stability** | Low and consistent | Varies with internet conditions |
 | **Cost** | Circuit fee + port fee (fixed monthly) | Hourly billing (relatively cheap) |
 | **Build time** | Weeks to months | Minutes to hours |

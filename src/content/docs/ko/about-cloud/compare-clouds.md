@@ -10,15 +10,15 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **운영사** | Amazon | Microsoft | Google | Oracle |
-| **출시** | 2006년 | 2010년 | 2008년 | 2016년 (Gen2) |
-| **시장 점유율** | 28% | 20% | 15% | 비공개 |
+| **출시** | 2006년 | 2010년 | 2008년 | 2016년 |
+| **시장 점유율** | 26% | 19% | 16% | 비공개 |
 | **서비스 포트폴리오** | 매우 넓음 | 매우 넓음 | 넓음 | 핵심 집중 |
-| **리전 수** | [39개](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [70+](https://azure.microsoft.com/explore/global-infrastructure/geographies) | [43개](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
+| **리전 수** | [40개](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [80+](https://azure.microsoft.com/explore/global-infrastructure) | [43개](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
 | **강점** | 넓은 서비스 포트폴리오 | 엔터프라이즈 통합 (M365, AD) | AI/ML과 데이터 분석 | 데이터베이스와 가격 경쟁력 |
 | **콘솔** | [Console](https://console.aws.amazon.com) | [Portal](https://portal.azure.com) | [Console](https://console.cloud.google.com) | [Console](https://cloud.oracle.com) |
 
 :::note
-시장 점유율 출처: [Synergy Research Group — Q2 2026](https://www.srgresearch.com/articles/q2-cloud-market-passes-143-billion-highest-growth-rate-in-eight-years) (AWS 28%, Azure 20%, Google Cloud 15%). 리전 수, 서비스 수 등은 빠르게 변하므로 각 벤더 공식 페이지에서 최신 현황을 확인하세요. 국가별 로컬 리전은 [한국](../../korea/), [미국](../../us/), [EU](../../eu/), [일본](../../japan/), [싱가포르](../../singapore/) 가이드를 참고하세요.
+시장 점유율 출처: [Synergy Research Group — Q3 2026](https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion) (AWS 26%, Azure 19%, Google Cloud 16%). 리전 수, 서비스 수 등은 빠르게 변하므로 각 벤더 공식 페이지에서 최신 현황을 확인하세요. 국가별 로컬 리전은 [한국](../../korea/), [미국](../../us/), [EU](../../eu/), [일본](../../japan/), [싱가포르](../../singapore/) 가이드를 참고하세요.
 :::
 
 ## 주요 서비스 매핑
@@ -29,33 +29,33 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 | --- | --- | --- | --- | --- |
 | **가상머신** | EC2 | Virtual Machines | Compute Engine | Compute |
 | **관리형 K8s** | EKS | AKS | GKE | OKE |
-| **서버리스 함수** | Lambda | Functions | Cloud Functions | OCI Functions |
+| **서버리스 함수** | Lambda | Functions | Cloud Run functions | OCI Functions |
 | **서버리스 컨테이너** | Fargate | Container Apps | Cloud Run | Container Instances |
 | **객체 스토리지** | S3 | Blob Storage | Cloud Storage | Object Storage |
-| **블록 스토리지** | EBS | Managed Disks | Persistent Disk | Block Volume |
-| **관리형 RDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous DB |
-| **NoSQL (문서)** | DynamoDB | Cosmos DB | Firestore / Bigtable | NoSQL Database |
-| **데이터 웨어하우스** | Redshift | Synapse Analytics | BigQuery | Autonomous DW |
+| **블록 스토리지** | EBS | Managed Disks | Persistent Disk / Hyperdisk | Block Volume |
+| **관리형 RDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous AI Database |
+| **NoSQL (문서)** | DynamoDB | Cosmos DB | Firestore | NoSQL Database |
+| **데이터 웨어하우스** | Redshift | Fabric Data Warehouse / Synapse | BigQuery | Autonomous AI Lakehouse |
 | **VPC** | VPC | VNet | VPC (글로벌) | VCN |
 | **로드밸런서 (L7)** | ALB | Application Gateway | Cloud Load Balancing | Load Balancer |
 | **DNS** | Route 53 | Azure DNS | Cloud DNS | OCI DNS |
-| **CDN** | CloudFront | Front Door / CDN | Cloud CDN | — |
+| **CDN** | CloudFront | Front Door | Cloud CDN | — |
 | **IAM** | IAM + Identity Center | Entra ID | Cloud IAM | IAM with Identity Domains |
 | **시크릿 관리** | Secrets Manager | Key Vault | Secret Manager | Vault |
 | **위협 탐지** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager / Deployment Manager | Resource Manager |
+| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager | Resource Manager |
 | **CI/CD** | CodePipeline / CodeBuild | Azure DevOps | Cloud Build | DevOps Service |
-| **데이터 이전 (대용량)** | Snowball / DataSync | Data Box / Data Factory | Transfer Appliance / Storage Transfer | OCI Data Transfer |
+| **데이터 이전 (대용량)** | DataSync / Data Transfer Terminal | Data Box / Data Factory | Transfer Appliance / Storage Transfer | Roving Edge Data Transfer Gateway |
 | **DB 마이그레이션** | Database Migration Service (DMS) | Azure Database Migration Service | Database Migration Service | OCI Database Migration |
 | **메시지 큐** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **이벤트 스트리밍** | MSK (Kafka) | Event Hubs | Pub/Sub | Streaming (Kafka 호환) |
-| **검색** | OpenSearch Service | Azure AI Search | Vertex AI Search | OCI Search with OpenSearch |
-| **데이터 파이프라인 (ETL)** | Glue / MWAA | Data Factory / Synapse Pipelines | Dataflow / Cloud Composer | OCI Data Integration |
+| **검색** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
+| **데이터 파이프라인 (ETL)** | Glue / MWAA | Data Factory | Dataflow / Managed Service for Apache Airflow | OCI Data Integration |
 | **모니터링** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
-| **AI/LLM 플랫폼** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
+| **AI/LLM 플랫폼** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
-서비스명은 빠르게 변경될 수 있습니다. Google Cloud는 자사 기준으로 AWS/Azure 서비스를 매핑한 [비교 문서](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)를 별도로 관리하고 있습니다.
+서비스명은 빠르게 변경될 수 있습니다. Google Cloud는 자사 기준으로 AWS/Azure 서비스를 매핑한 [비교 문서](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)를 별도로 관리하고 있습니다.
 :::
 
 ## 벤더별 특징
@@ -65,15 +65,15 @@ description: "주요 벤더의 특징, 강점, 멀티클라우드 연동 서비�
 Amazon의 이커머스 인프라에서 출발한 AWS는 성숙한 서비스 포트폴리오를 보유합니다. 새로운 서비스 카테고리를 일찍 출시하는 경우가 많고, 글로벌 커뮤니티와 파트너 생태계가 넓습니다.
 
 - **핵심 강점:** 서비스 다양성, 글로벌 리전 수, 커뮤니티/문서 풍부
-- **차별점:** Amazon Bedrock(AI OS로 진화), Nova 2 모델 출시, 세분화된 IAM
-- **주의사항:** 서비스 수가 200+로 많아 초기 선택에 시간이 필요함. 이그레스 비용 구조를 사전에 확인할 것
+- **차별점:** Amazon Bedrock, Nova 2 모델, 세분화된 IAM
+- **주의사항:** 서비스 수가 240+로 많아 초기 선택에 시간이 필요함. 이그레스 비용 구조를 사전에 확인할 것
 
-### Azure — 엔터프라이즈 통합의 강자
+### Azure — 엔터프라이즈 통합
 
 Microsoft의 엔터프라이즈 소프트웨어 생태계(Microsoft 365, Active Directory, Dynamics 365)와 긴밀하게 통합됩니다. 기존 Microsoft 환경을 사용하는 기업에서 도입 경로가 비교적 명확합니다.
 
-- **핵심 강점:** Microsoft 365/AD 통합, 하이브리드(Azure Arc, Azure Stack), 엔터프라이즈 계약(EA)
-- **차별점:** Microsoft Foundry(구 Azure AI Foundry), 동일 국가 내 리전 쌍으로 in-country DR가 가능한 경우, GitHub/VS Code 통합
+- **핵심 강점:** Microsoft 365/AD 통합, 하이브리드(Azure Arc, Azure Local), 엔터프라이즈 계약(EA)
+- **차별점:** Microsoft Foundry(구 Azure AI Foundry), 동일 지리 내 리전 쌍(일부 예외)으로 DR를 설계할 수 있는 경우, GitHub/VS Code 통합
 - **주의사항:** 서비스 리브랜딩이 빈번하므로 최신 명칭을 공식 문서에서 확인할 것. 리전별 서비스 가용성이 다를 수 있음
 
 ### Google Cloud — AI/ML과 데이터 분석
@@ -81,15 +81,15 @@ Microsoft의 엔터프라이즈 소프트웨어 생태계(Microsoft 365, Active 
 Google의 검색·데이터 처리 인프라에서 발전한 Google Cloud는 AI/ML과 대규모 데이터 분석에서 차별화됩니다. 글로벌 VPC, SUD(자동 할인) 등 독특한 설계 철학을 가지고 있습니다.
 
 - **핵심 강점:** AI/ML(Gemini Enterprise, TPU), 데이터 분석(BigQuery), 컨테이너(GKE)
-- **차별점:** Gemini Enterprise Agent Platform(구 Vertex AI), 글로벌 VPC(리전 종속 아님), Shared Fate 보안 모델
+- **차별점:** Gemini platform(구 Vertex AI), 글로벌 VPC(리전 종속 아님), Shared Fate 보안 모델
 - **주의사항:** 엔터프라이즈 도입 시 지원 플랜과 현지 언어 리소스 가용성을 사전에 확인할 것
 
 ### OCI — 데이터베이스와 가격 경쟁력
 
 Oracle의 데이터베이스 기술력을 클라우드로 확장한 OCI는 Oracle DB 워크로드에 강점이 있습니다. 이그레스 비용 정책이 멀티클라우드 구성에 유리한 경우가 있고, 전용 베어메탈 인스턴스를 제공합니다.
 
-- **핵심 강점:** Autonomous Database, Oracle DB 최적화, 이그레스 무료 범위(10TB/월)
-- **차별점:** OCI Enterprise AI(구 OCI Generative AI), 이그레스 10TB/월 무료, Dedicated Region(고객 DC에 OCI 설치)
+- **핵심 강점:** Autonomous AI Database, Oracle DB 최적화, 이그레스 무료 범위(10TB/월)
+- **차별점:** OCI Enterprise AI(문서명 OCI Generative AI), 이그레스 10TB/월 무료, Dedicated Region(고객 DC에 OCI 설치)
 - **주의사항:** Oracle DB 외 워크로드는 서비스 카탈로그와 서드파티 생태계 규모를 사전에 확인할 것
 
 ## 벤더 간 멀티클라우드 연동 서비스
@@ -109,33 +109,32 @@ Oracle의 데이터베이스 기술력을 클라우드로 확장한 OCI는 Oracl
 | 서비스 | 벤더 | 설명 |
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | AWS/Google Cloud/온프레미스의 서버, Kubernetes, DB를 Azure Portal에서 통합 관리 |
-| **[GKE Enterprise (구 Anthos)](https://cloud.google.com/kubernetes-engine/enterprise/docs)** | Google Cloud | AWS/Azure/온프레미스의 Kubernetes를 Google Cloud에서 통합 관리 |
-| **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Azure/AWS/Google Cloud와의 연동을 위한 통합 솔루션 |
+| **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Google Cloud 안팎의 Kubernetes 클러스터를 fleet으로 묶어 관리 |
+| **[Oracle Multicloud Hub](https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm)** | OCI | OCI 콘솔에서 AWS, Azure, Google Cloud에 연결된 Oracle 리소스와 네트워크 매핑을 확인 |
 
 ## 벤더가 제공하는 공식 비교 자료
 
 ### Microsoft Azure
 
-Azure는 AWS와 Google Cloud 사용자를 위한 전환 가이드를 가장 체계적으로 제공합니다.
+Azure는 AWS와 Google Cloud 사용자를 위한 전환 가이드를 제공합니다.
 
 - [AWS 전문가를 위한 Azure](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/)
-  - [AWS와 Azure 서비스 비교](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/services)
 - [Google Cloud 전문가를 위한 Azure](https://learn.microsoft.com/ko-kr/azure/architecture/gcp-professional/)
 
 ### Google Cloud
 
-- [AWS와 Azure 서비스를 Google Cloud와 비교](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [AWS와 Azure 서비스를 Google Cloud와 비교](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
 
 ### Oracle Cloud
 
-- [OCI Migration Hub (온프레미스 및 타 클라우드에서 OCI로)](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
+- [OCI로 Oracle 온프레미스 애플리케이션 마이그레이션](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
 - [OCI Cloud Adoption Framework](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/home.htm)
 
 ### AWS
 
 AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않지만, 타 벤더에서 전환하는 사용자를 위한 가이드를 제공합니다.
 
-- [AWS로의 클라우드 마이그레이션](https://aws.amazon.com/ko/cloud-migration/)
+- [AWS로의 클라우드 마이그레이션](https://aws.amazon.com/ko/migration-and-modernization/)
 - [AWS 서비스 개요 (전체 서비스 목록)](https://aws.amazon.com/ko/products/)
 
 ## 성능 비교 시 주의사항
@@ -149,16 +148,15 @@ AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않
 
 ### 벤더 공식 네트워크 성능 자료
 
-- [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
+- [AWS — Network Synthetic Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — 네트워크 왕복 지연 시간 통계](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
-- [Google Cloud — Performance Dashboard](https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
+- [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
 ### 참고용 측정 도구
 
 아래 도구는 참고용이며, 특정 시점의 측정 결과가 벤더의 전반적 성능을 대표하지 않습니다.
 
-- [GCPing](https://gcping.com) — Google Cloud 리전별 지연 시간 측정
-- [Azure Speed Test 2.0](https://azurespeedtest.azurewebsites.net) — Azure 리전별 지연 시간 측정
+- [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Azure 리전별 지연 시간 측정
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — 멀티 벤더 리전 간 지연 시간
 - [Cloud Ping Test](https://cloudping.me) — 멀티 벤더 동시 비교
 
@@ -179,6 +177,6 @@ AWS는 타사 대비 직접적인 서비스 비교 페이지를 제공하지 않
 ### 커뮤니티 및 리서치
 
 - [Synergy Research Group](https://www.srgresearch.com/) — 클라우드 시장 점유율 분기별 보고
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — 클라우드 벤더 평가
-- [CNCF Cloud Native Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/) — 클라우드 채택 현황 통계
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — 클라우드 플랫폼 서비스 사용자 평가
+- [CNCF Cloud Native Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/) — 클라우드 네이티브 채택 현황 통계
 - [Public Cloud Services Comparison](https://comparecloud.in) — 커뮤니티 기반 서비스 비교

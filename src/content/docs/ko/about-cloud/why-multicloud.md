@@ -29,8 +29,8 @@ ISO/IEC 22123-1은 멀티클라우드를 *"둘 이상의 클라우드 서비스 
 
 멀티클라우드는 이미 주류 전략입니다.
 
-- CNCF Annual Survey 2024에 따르면, 기업의 약 60%가 2개 이상의 클라우드를 사용하고 있습니다.
-- Flexera 2024 State of the Cloud Report는 기업의 89%가 멀티클라우드 전략을 채택했다고 보고합니다.
+- Flexera 2024 State of the Cloud Report에 따르면, 응답 기업의 89%가 멀티클라우드를 사용하고 있습니다.
+- Flexera 2026 State of the Cloud Report에서는 응답 기업의 73%가 하이브리드 클라우드를 운영하고 있으며 멀티클라우드 채택도 전년 대비 2%p 상승했지만, 프라이빗 클라우드 없이 퍼블릭 멀티클라우드만 단독 운영하는 기업은 14%에 그칩니다.
 
 ## 도입 동기
 
@@ -46,10 +46,10 @@ ISO/IEC 22123-1은 멀티클라우드를 *"둘 이상의 클라우드 서비스 
 
 각 벤더의 강점을 조합하는 전략입니다.
 
-- **AI/ML**: Google Cloud Vertex AI + BigQuery로 학습, Amazon SageMaker AI로 서빙
+- **AI/ML**: Google Cloud Gemini platform(구 Vertex AI) + BigQuery로 학습, Amazon SageMaker AI로 서빙
 - **데이터 분석**: Google Cloud BigQuery(분석) + AWS S3(저장)
-- **엔터프라이즈**: Azure Entra ID(ID 통합) + AWS(인프라)
-- **DB 중심**: OCI Autonomous DB + AWS(앱 서버)
+- **엔터프라이즈**: Microsoft Entra ID(ID 통합) + AWS(인프라)
+- **DB 중심**: OCI Autonomous AI Database + AWS(앱 서버)
 
 ### M&A와 조직 통합
 
@@ -144,7 +144,7 @@ ISO/IEC 22123-1은 멀티클라우드를 *"둘 이상의 클라우드 서비스 
 
 ### AWS
 
-- [AWS — Prescriptive Guidance: Strategy for multicloud](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud/welcome.html)
+- [AWS — Multicloud Solutions](https://aws.amazon.com/multicloud/)
 
 ### Azure
 
@@ -152,7 +152,7 @@ ISO/IEC 22123-1은 멀티클라우드를 *"둘 이상의 클라우드 서비스 
 
 ### Google Cloud
 
-- [Google Cloud — Hybrid and Multi-cloud Reference Architectures](https://cloud.google.com/architecture/network-hybrid-multicloud)
+- [Google Cloud — Hybrid and Multi-cloud Reference Architectures](https://docs.cloud.google.com/architecture/network-hybrid-multicloud)
 
 ### OCI
 
@@ -160,10 +160,11 @@ ISO/IEC 22123-1은 멀티클라우드를 *"둘 이상의 클라우드 서비스 
 
 ### 표준 및 커뮤니티
 
-- [ISO/IEC 22123-1 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — 멀티클라우드 공식 정의
-- [ISO/IEC 22123-3 — Multi-cloud reference architecture](https://www.iso.org/standard/90339.html) — 멀티클라우드 레퍼런스 아키텍처 표준
+- [ISO/IEC 22123-1 — Cloud computing: Vocabulary](https://www.iso.org/standard/82758.html) — 멀티클라우드 공식 정의
+- [ISO/IEC 22123-3 — Cloud computing: Reference architecture](https://www.iso.org/standard/82759.html) — 클라우드 컴퓨팅 레퍼런스 아키텍처 표준
 - [NIST SP 500-292 — Cloud Computing Reference Architecture](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) — 클라우드 레퍼런스 아키텍처
-- [NIST Multi-Cloud Security Public Working Group](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) — 멀티클라우드 보안 레퍼런스
+- [NIST Multi-Cloud Security Public Working Group](https://csrc.nist.gov/projects/mcspwg) — 멀티클라우드 보안 레퍼런스
 - [CNCF Annual Survey 2024](https://www.cncf.io/reports/cncf-annual-survey-2024/) — 클라우드 네이티브 채택 현황, 멀티클라우드 통계
-- [FinOps Foundation — FOCUS Specification](https://finops.org/framework) — 멀티클라우드 비용 데이터 표준화
+- [Flexera — 2026 State of the Cloud Report](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) — 하이브리드·멀티클라우드 채택 현황
+- [FinOps Foundation — FOCUS Specification](https://focus.finops.org/) — 멀티클라우드 비용 데이터 표준화
 - [Cloud Security Alliance — Security Guidance](https://cloudsecurityalliance.org/research/guidance) — 멀티클라우드 보안 가이드

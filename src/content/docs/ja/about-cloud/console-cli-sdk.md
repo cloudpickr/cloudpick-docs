@@ -21,19 +21,19 @@ description: "コンソール、CLI、SDK、Cloud Shellの役割とIaCとの関�
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **名称** | AWS Management Console | Azure Portal | Google Cloud Console | OCI Console |
+| **名称** | AWS Management Console | Azure Portal | Google Cloud Console | Oracle Cloud Console |
 | **URL** | [console.aws.amazon.com](https://console.aws.amazon.com) | [portal.azure.com](https://portal.azure.com) | [console.cloud.google.com](https://console.cloud.google.com) | [cloud.oracle.com](https://cloud.oracle.com) |
-| **コンソール現地言語** | 主要言語に対応 | 主要言語に対応 | 言語により差あり | 言語により差あり |
-| **モバイルアプリ** | AWS Console Mobile App | Azure Mobile App | Google Cloud App | OCI Mobile App |
-| **特徴** | サービス別独立コンソール、リージョン選択必須 | 統合ダッシュボード、リソースグループ中心 | プロジェクト中心、検索機能が強力 | Compartment中心、シンプルなUI |
+| **コンソール現地言語** | 主要言語に対応 | 主要言語に対応 | コンソールで言語設定を確認 | 主要言語に対応 |
+| **モバイルアプリ** | AWS Console Mobile Application | Azure mobile app | Google Cloud app | Oracle Cloud Infrastructure Mobile app |
+| **特徴** | サービス別独立コンソール、リージョンリソースはリージョン選択 | 統合ダッシュボード、リソースグループ中心 | プロジェクト中心、検索機能が強力 | Compartment中心 |
 
 ### コンソール使用時の注意点
 
-- **リージョン確認** — AWSとGoogle Cloudはコンソールでリージョンを明示的に選択する必要があります。誤ったリージョンでリソースを作成してしまうミスがよく発生します。
-- **本番環境の変更は控える** — コンソールでの手動変更は追跡が困難で再現できません。本番環境はCLIまたはIaCで管理することを推奨します。
+- **リージョン確認** — AWSとGoogle Cloudのリージョンリソースは、コンソールで対象リージョンを確認する必要があります。誤ったリージョンでリソースを作成してしまうミスがよく発生します。
+- **本番環境の変更は控える** — コンソールでの手動変更はCloudTrailのような監査ログに残ることがあります。コード履歴として再現するのは難しいため、本番環境はCLIまたはIaCで管理することを推奨します。
 
 :::caution
-コンソールで本番環境を直接変更すると、変更履歴が残らず再現も不可能になります。**IaCパイプラインを通じた変更**を原則とし、コンソールは現状確認と緊急対応のみに使用してください。
+コンソールでの手動変更はCloudTrailのような監査ログに残ることがあっても、コード履歴として再現するのは困難です。**IaCパイプラインを通じた変更**を原則とし、コンソールは現状確認と緊急対応のみに使用してください。
 :::
 
 ## CLI（Command Line Interface）
@@ -43,9 +43,9 @@ description: "コンソール、CLI、SDK、Cloud Shellの役割とIaCとの関�
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **CLI名称** | AWS CLI（`aws`） | Azure CLI（`az`） | Google Cloud CLI（`gcloud`） | OCI CLI（`oci`） |
-| **追加CLI** | — | Azure PowerShell | — | — |
-| **インストール** | [インストールガイド](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html) | [インストールガイド](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli) | [インストールガイド](https://cloud.google.com/sdk/docs/install) | [インストールガイド](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
-| **認証** | `aws login`（ブラウザ認証、CLI v2.32+） | `az login`（ブラウザ認証） | `gcloud auth login`（ブラウザ認証） | `oci session authenticate`（ブラウザ認証） |
+| **追加CLI** | AWS Tools for PowerShell | Azure PowerShell | — | — |
+| **インストール** | [インストールガイド](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html) | [インストールガイド](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli) | [インストールガイド](https://docs.cloud.google.com/sdk/docs/install-sdk) | [インストールガイド](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) |
+| **認証** | `aws login`（ブラウザ認証、CLI v2.32+） | `az login`（対話型ログイン） | `gcloud auth login`（ブラウザ認証） | `oci session authenticate`（ブラウザ認証） |
 | **出力形式** | JSON、YAML、Table、Text | JSON、YAML、Table、TSV | JSON、YAML、Table、CSV | JSON、Table |
 
 ### 基本使用例
@@ -64,7 +64,7 @@ gcloud compute instances list --project my-project
 oci compute instance list --compartment-id <compartment-ocid>
 ```
 
-AzureはCLIのほかに**Azure PowerShell**も提供しています。Windows環境で主にPowerShellを使用している組織であれば、Azure PowerShellの方が馴染みやすいかもしれません。
+AWSはCLIのほかに **AWS Tools for PowerShell** を提供しています。AzureはCLIのほかに **Azure PowerShell** も提供しています。Windows環境で主にPowerShellを使用している組織であれば、該当するPowerShellツールの方が馴染みやすいかもしれません。
 
 ## SDK（Software Development Kit）
 
@@ -77,7 +77,7 @@ AzureはCLIのほかに**Azure PowerShell**も提供しています。Windows環
 | **Java** | AWS SDK for Java | azure-sdk-for-java | google-cloud-java | oci-java-sdk |
 | **Go** | AWS SDK for Go | azure-sdk-for-go | google-cloud-go | oci-go-sdk |
 | **.NET (C#)** | AWS SDK for .NET | Azure SDK for .NET | Google Cloud .NET | oci-dotnet-sdk |
-| **インストールドキュメント** | [AWS SDKガイド](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html) | [Azure SDKガイド](https://learn.microsoft.com/ko-kr/azure/developer/) | [Cloud Client Libraries](https://cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDKガイド](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
+| **インストールドキュメント** | [AWS SDKガイド](https://docs.aws.amazon.com/ja_jp/sdkref/latest/guide/overview.html) | [Azure SDKガイド](https://learn.microsoft.com/ja-jp/azure/developer/) | [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) | [OCI SDKガイド](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdks.htm) |
 
 SDKはCLIと異なりアプリケーションコードに直接統合されるため、エラー処理、リトライロジック、非同期呼び出しなどをプログラミング言語の機能を活用して実装できます。
 
@@ -88,10 +88,10 @@ SDKはCLIと異なりアプリケーションコードに直接統合される�
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **名称** | AWS CloudShell | Azure Cloud Shell | Google Cloud Shell | OCI Cloud Shell |
-| **事前インストールツール** | AWS CLI、Python、Node.js、Gitなど | Azure CLI、PowerShell、Terraformなど | gcloud、kubectl、Terraform、Pythonなど | OCI CLI、Python、Terraformなど |
-| **ストレージ** | リージョンごとに1GB | 5GB（Azure Files） | 5GB（ホームディレクトリ） | 5GB（ホームディレクトリ） |
-| **料金** | 無料 | 無料（ストレージ費用は別途） | 無料 | 無料 |
-| **エディタ** | 内蔵エディタ | Monacoエディタ（VS Codeベース） | Theiaエディタ（VS Codeベース） | 内蔵エディタ |
+| **事前インストールツール** | AWS CLI、Python、Node.js、Gitなど | Azure CLI、PowerShell、Terraformなど | gcloud、Python、Gitなど | OCI CLI、Python、Terraformなど |
+| **ストレージ** | リージョンごとに1GB | 5GB（Azure Files） | 5GB（ホームディレクトリ） | ホームリージョンで5GB |
+| **料金** | 無料 | 無料（ストレージ費用は別途） | 無料 | 月間テナンシー上限内で無料 |
+| **エディタ** | 内蔵エディタ | Monacoエディタ | Code OSSベースのエディタ | Code Editor |
 
 ## コードで管理するインフラ（IaC）との関係
 
@@ -112,13 +112,13 @@ IaCツールの比較、Terraformの状態管理、モジュール設計、ド�
 
 ## よくある間違い
 
-- **「コンソールで作れば終わりだ」** — コンソールで作成したリソースは履歴が残らず、再現と監査が不可能です。本番環境はIaCで管理する必要があります。
+- **「コンソールで作れば終わりだ」** — コンソールで作成したリソースはコード履歴がなく再現が難しく、監査はCloudTrailのようなアクティビティログに依存します。本番環境はIaCで管理する必要があります。
 - **「CLIとSDKは同じものだ」** — CLIはターミナルで単発コマンドを実行するツールであり、SDKはアプリケーションコードに統合するライブラリです。用途が異なります。
-- **「Cloud Shellならローカルインストールは不要だ」** — Cloud Shellは一時的な環境であり、セッション終了時に状態が初期化される場合があります。継続的な運用にはローカルCLIのインストールが必要です。
+- **「Cloud Shellならローカルインストールは不要だ」** — Cloud Shellの実行環境はセッション終了時に回収されることがありますが、ホームディレクトリのファイルはベンダーによってセッション間で保持されることがあります。継続的な運用にはローカルCLIのインストールが必要です。
 
 ## チェックリスト
 
-- [ ] CLI認証を、長期的な認証情報（アクセスキー）ではなくブラウザベースの一時認証に設定したか？
+- [ ] CLI認証を、長期的な認証情報（アクセスキー）ではなく対話型の一時認証に設定したか？
 - [ ] 本番環境の変更をコンソールではなくIaCパイプラインを通じて行う原則を確立したか？
 - [ ] 使用するベンダーのCLIをインストールし、基本コマンド（リソース照会）を実行してみたか？
 
@@ -126,21 +126,21 @@ IaCツールの比較、Terraformの状態管理、モジュール設計、ド�
 
 ### AWS
 
-- [AWS CLIインストールガイド](https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/getting-started-install.html)
-- [AWS SDKインストール（言語別）](https://docs.aws.amazon.com/ko_kr/sdkref/latest/guide/overview.html)
-- [AWS CloudShellドキュメント](https://docs.aws.amazon.com/ko_kr/cloudshell/latest/userguide/)
+- [AWS CLIインストールガイド](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)
+- [AWS SDKインストール（言語別）](https://docs.aws.amazon.com/ja_jp/sdkref/latest/guide/overview.html)
+- [AWS CloudShellドキュメント](https://docs.aws.amazon.com/ja_jp/cloudshell/latest/userguide/)
 
 ### Azure
 
-- [Azure CLIインストールガイド](https://learn.microsoft.com/ko-kr/cli/azure/install-azure-cli)
-- [Azure SDKインストール（言語別）](https://learn.microsoft.com/ko-kr/azure/developer/)
-- [Azure Cloud Shellドキュメント](https://learn.microsoft.com/ko-kr/azure/cloud-shell/overview)
+- [Azure CLIインストールガイド](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli)
+- [Azure SDKインストール（言語別）](https://learn.microsoft.com/ja-jp/azure/developer/)
+- [Azure Cloud Shellドキュメント](https://learn.microsoft.com/ja-jp/azure/cloud-shell/overview)
 
 ### Google Cloud
 
-- [Google Cloud CLIインストールガイド](https://cloud.google.com/sdk/docs/install)
-- [Google Cloud Client Libraries（言語別）](https://cloud.google.com/apis/docs/cloud-client-libraries)
-- [Google Cloud Shellドキュメント](https://cloud.google.com/shell/docs)
+- [Google Cloud CLIインストールガイド](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [Google Cloud Client Libraries（言語別）](https://docs.cloud.google.com/apis/docs/cloud-client-libraries)
+- [Google Cloud Shellドキュメント](https://docs.cloud.google.com/shell/docs)
 
 ### OCI
 

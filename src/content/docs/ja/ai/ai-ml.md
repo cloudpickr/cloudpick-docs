@@ -41,7 +41,7 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 | 種類 | 入力 → 出力 | 代表的サービス | ユースケース |
 | --- | --- | --- | --- |
 | **テキスト (LLM)** | テキスト → テキスト | GPT-6系, Claude Opus 5.5, Gemini 4系 | チャットボット、要約、コード生成 |
-| **画像生成** | テキスト → 画像 | GPT Image系, MAI-Image, Gemini画像モデル(Nano Banana系) | マーケティング、デザイン |
+| **画像生成** | テキスト → 画像 | GPT Image系, MAI-Image, Gemini画像モデル(Nano Banana 3 GA等) | マーケティング、デザイン |
 | **音声 (TTS/STT)** | テキスト ↔ 音声 | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | 議事録、ARS、アクセシビリティ、音声エージェント |
 | **動画生成** | テキスト → 動画 | Nova Reel（2026-09-30 EOL）, Veo 3.1, Gemini Omni 1.2 Flash | 広告、ショート動画 |
 | **動画理解** | 動画 → テキスト | Bedrock（TwelveLabs Pegasus）、Gemini platform（Gemini）、Azure Content Understanding、OCI Generative AI（Video Understanding） | 動画検索、シーン分析、字幕・要約 |
@@ -64,7 +64,7 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 
 Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、ポインタヘッド（約100万パラメータ）を載せて列挙された選択肢の一つを指す方式であり、遅延は自社測定基準でタスク・ハードウェアにより大きく変動します（例：RTX 3090で全体中央値約115ms）。
 
-上記のモデルは似た入出力規約を共有しつつ、**デプロイ形態**（ホステッド ↔ オープンウェイト）と**実行環境**（マネージドAPI ↔ ローカルCPU/GPU）で分かれます。選択軸は「どこで動かすか（データ移転制約・エッジの有無）」と「要求精度・遅延」です。
+上記のモデルは似た入出力規約を共有しつつ、**デプロイ形態**（ホステッド ↔ オープンウェイト）と**実行環境**（マネージドAPI ↔ ローカルCPU/GPU）で分かれます。選択軸は「どこで動かすか（データ移転制約・エッジの有無）」と「要求精度・遅延」です。主要クラウドベンダーもこの領域に参入しており、Google Cloud Gemini platformはマルチモーダル共有入力に対し出力トークン0で較正済み確率判定を返すDecisions APIとGemini Decision 2を提供しています（Preview、2026.12；global・us・euエンドポイント限定）。
 
 :::note
 意思決定モデルは、分類・ルーティング・ポリシー判定など**決定が明確に列挙されるタスク**に適しています。自由記述・要約・生成が必要な場合は依然として生成型LLMが適しており、両者は代替ではなく用途が異なります。このカテゴリは2026年9月のJev公開直後からオープンソース再実装を含めて急速に増えているため、導入前にサポートされる質問タイプ・評価精度・較正品質を自社データで検証してください。公開されているベンチマーク値の多くはベンダー自社測定であるため、独立検証なしに順位・優位の主張をそのまま受け取らないでください。
@@ -141,13 +141,13 @@ GPUインスタンスを選んだら、それらをどうクラスターにま�
 
 ## 主な違い
 
-**Amazon Bedrock** — Nova 2 LiteやNova 2.5 SonicなどのAmazon Nova、オープンウェイトのAmazon Ergo-1.0（2026年12月GA）、Anthropic Claude、OpenAI GPTシリーズなどにBedrock APIでアクセスできます。Novaの世代と提供状況は[公式モデル一覧](https://aws.amazon.com/nova/models/)を参照してください。AIエージェントの運用にはAgentCoreを利用できます。
+**Amazon Bedrock** — Nova 2 LiteやNova 2.5 SonicなどのAmazon Nova、オープンウェイトのAmazon Ergo-1.0（2026年12月GA）、Anthropic Claude、OpenAI GPTシリーズ（フラッグシップのGPT-6.3 Astra 2026年12月GAを含む）などにBedrock APIでアクセスできます。Novaの世代と提供状況は[公式モデル一覧](https://aws.amazon.com/nova/models/)を参照してください。AIエージェントの運用にはAgentCoreを利用できます。
 
 **Microsoft Foundry** — 旧Azure AI Foundryがブランドを統合した上位プラットフォームです。OpenAIモデル(GPT-6系 — GPT-6.3 Astra・GPT-6.2 Sol・GPT-6.1 Terra・GPT-6 Luna等、GPT-5.6系列)をエンタープライズ環境で利用できる主要な経路であり、Anthropic、Metaなど他社モデルも幅広く提供します。自社の**MAIモデル群**(MAI-Image-2.6 GA・2.7 Preview、Voice、Transcribe — 状態は[Foundryモデル文書](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image)で確認)と**Foundry Local**(ローカル/閉域網実行)が追加されました。Microsoft 365、GitHub、Power Platformなど既存のMicrosoftエコシステムとの深い統合が最大の強みです。
 
-**Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 4系**(Carbon/Neon/Hydrogen/Argon)と**Gemini Helium**、Gemini 3.x Flash系(各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。Gemini Helium(2026-12-18 GA)・Neon・Carbonは検証済みのエンタープライズ顧客と一部のリージョンに限定して提供され、Gemini 4 ArgonはGemini API(1P)では2026-12-15に廃止され既存プロジェクトのリクエストはCarbonへ自動ルーティングされますが、Agent PlatformではGAとして提供されます。
+**Gemini Enterprise Agent Platform** — 旧Vertex AIがエージェント中心に全面刷新されたプラットフォームです。Google自社の**Gemini 4系**(Carbon/Neon/Hydrogen/Argon)と**Gemini Helium**、Gemini 3.x Flash系(各バリエーションの世代・Preview/GA・上限は[公式文書](https://cloud.google.com/vertex-ai/generative-ai/docs)で確認)のネイティブなマルチモーダル能力とTPUインフラが強みです。長文コンテキスト・推論モード・**Gemini Omni**(マルチモーダル)や、Agent Studioを通じたローコードエージェント開発、Google Search/BigQueryとの連携が差別化ポイントです。Gemini Helium(2026-12-18 GA)・Neon・Carbonは検証済みのエンタープライズ顧客と一部のリージョンに限定して提供され、Gemini 4 ArgonはGemini API(1P)では2026-12-15に廃止され既存プロジェクトのリクエストはCarbonへ自動ルーティングされますが、Agent PlatformではGAとして提供されます。画像生成・編集モデルのGemini Nano Banana 3は一般提供されていますが（GA、2026.12）、グローバルエンドポイント（`locations/global`）専用であり、提供開始時点でデータレジデンシおよびCMEKには非対応です。
 
-**OCI Enterprise AI** — Cohere、Meta Llama、Grokなどのモデルと専用AIクラスター（Dedicated AI Cluster）を提供します。OCIはRDMAネットワーキングに対応するベアメタルGPUインスタンスも提供します。AI Guardrailsはコンテンツモデレーション、PII検出、プロンプトインジェクション検出に対応します。Enterprise AI Agentsでは、OCI Responses APIまたはマネージドホスティングを通じてエージェントを実行できます。米国の顧客は、OCI MarketplaceでOpenAI APIとCodexの利用権を購入する際に、条件を満たすOracle Universal Creditsを適用できます。
+**OCI Enterprise AI** — Cohere、Meta Llama、Grokなどのモデルと専用AIクラスター（Dedicated AI Cluster）を提供します。OCIはRDMAネットワーキングに対応するベアメタルGPUインスタンスも提供します。AI Guardrailsはコンテンツモデレーション、PII検出、プロンプトインジェクション検出に対応します。Enterprise AI Agentsでは、OCI Responses APIまたはマネージドホスティングを通じてエージェントを実行でき、OCI Responses APIは専用AIクラスターでホストするインポートモデル（imported models）の呼び出しにも対応しています（2026年12月に対応モデル4種を追加）。米国の顧客は、OCI MarketplaceでOpenAI APIとCodexの利用権を購入する際に、条件を満たすOracle Universal Creditsを適用できます。
 
 :::tip[AIシステムライフサイクルとエンタープライズ導入マトリクス]
 AIシステムの7段階エンドツーエンドライフサイクル(AI System Life Cycle)、対象ペルソナおよび責任境界別4-Tier導入マトリクス、技術タスク別選択ガイド、そしてMLOps vs LLMOpsの運用体系は、[AIシステムライフサイクルとエンジニアリング](../../ai/lifecycle/)で独立して詳しく解説しています。

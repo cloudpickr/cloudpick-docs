@@ -66,12 +66,12 @@ Lakehouse approach by vendor:
 
 | Vendor | Lakehouse approach |
 | --- | --- |
-| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg support). Redshift Iceberg and third-party catalog discovery are generally available; Athena powered by DuckDB is in preview (Dec 2026, workgroup option); EMR and Redshift DuckDB support is planned. |
-| Azure | ADLS Gen2 + Synapse + Delta Lake (unified via Microsoft Fabric) |
-| Google Cloud | GCS + BigQuery (external table integration via BigLake) |
-| OCI | Object Storage + Autonomous DW + OCI Data Flow (Spark) |
+| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg support). Redshift Iceberg features and Glue integrations with Snowflake and Databricks catalogs were announced in Nov 2026. Athena powered by DuckDB is in preview (Dec 2026, workgroup option). DuckDB for EMR and Redshift is planned. |
+| Azure | ADLS Gen2 + Synapse + Delta Lake. New lakehouses use Microsoft Fabric OneLake |
+| Google Cloud | GCS + BigQuery. External tables are BigLake tables (the BigLake product name is now Google Cloud Lakehouse) |
+| OCI | Object Storage + Autonomous AI Lakehouse + OCI Data Flow (Spark) |
 
-- **AWS** — Redshift Iceberg transactions and time travel are generally available. Glue Data Catalog discovery of datasets in Snowflake Horizon Catalog and Databricks Unity Catalog is generally available.
+- **AWS** — Redshift supports Iceberg multi-statement transactions and time travel (Nov 2026). Glue Data Catalog announced integrations with Snowflake Horizon Catalog and Databricks Unity Catalog (Nov 2026).
 - **AWS** — [Athena powered by DuckDB](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/) is in preview as a workgroup option (Dec 2026). DuckDB support for EMR and Redshift is [planned](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/).
 
 ## BI visualization tools
@@ -81,9 +81,9 @@ Turning analysis results into something people can see requires a BI (Business I
 | Vendor | BI tool | Characteristics |
 | --- | --- | --- |
 | AWS | [AWS Quick Sight](https://aws.amazon.com/quick/) | BI functionality under AWS Quick (formerly QuickSight). AI-agent-based natural language querying, dashboards, analytics. Also accessible via the Quick Desktop app |
-| Azure | [Power BI](https://powerbi.microsoft.com/) | Widest user base, Excel-friendly, Copilot integration |
-| Google Cloud | [Looker / Looker Studio](https://cloud.google.com/looker) | LookML-based semantic layer; Looker Studio is free |
-| OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) | Oracle-native, self-service visualization |
+| Azure | [Power BI](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview) | Excel connectivity, Copilot integration, the BI workload in Microsoft Fabric |
+| Google Cloud | [Looker](https://cloud.google.com/looker) / [Data Studio](https://docs.cloud.google.com/data-studio/welcome) | LookML-based semantic layer. Data Studio (formerly Looker Studio) offers a no-cost version |
+| OCI | [Oracle Analytics Cloud](https://docs.oracle.com/en/cloud/paas/analytics-cloud/) | Oracle-native. Interactive visualizations, reports, and dashboards |
 | 3rd party | Tableau, Metabase, Apache Superset | Vendor-neutral, useful in multi-cloud environments |
 
 Why BI tools matter:
@@ -98,14 +98,14 @@ Why BI tools matter:
 | Minimize infrastructure management + query-based billing | BigQuery |
 | Integrating with an existing AWS data lake (S3) | Redshift + Spectrum |
 | Unified SQL + Spark + BI platform | Synapse / Microsoft Fabric |
-| Oracle DB workload + auto-tuning | OCI Autonomous DW |
+| Oracle DB workload + auto-tuning | OCI Autonomous AI Lakehouse |
 | Cost predictability (fixed capacity) | Redshift cluster / BigQuery reserved slots |
 | Intermittent analytics (minimize cost) | BigQuery on-demand / Redshift Serverless / Synapse serverless |
 
 ## Common mistakes
 
 - **Running analytical queries directly against the operational DB** — Without separating OLTP and OLAP, analytical queries degrade transaction processing performance. Always split off a dedicated analytics platform.
-- **Overusing `SELECT *` under scan-based billing** — In scan-volume-based billing models like BigQuery, not specifying only the needed columns can increase cost by tens of times.
+- **Overusing `SELECT *` under scan-based billing** — In scan-volume-based billing models like BigQuery, not specifying only the needed columns increases the amount scanned and raises cost.
 - **Loading data into a data lake without governance** — Piling up data with no schema management, access control, or data catalog turns it into a "data swamp."
 
 ## Checklist
@@ -125,6 +125,7 @@ Why BI tools matter:
 ### Azure
 
 - [Azure Synapse Analytics documentation](https://learn.microsoft.com/azure/synapse-analytics/)
+- [Microsoft Fabric documentation](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview)
 
 ### Google Cloud
 
@@ -132,7 +133,7 @@ Why BI tools matter:
 
 ### OCI
 
-- [OCI Autonomous Data Warehouse documentation](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html)
+- [Oracle Autonomous AI Lakehouse](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html)
 
 ### Standards and community
 

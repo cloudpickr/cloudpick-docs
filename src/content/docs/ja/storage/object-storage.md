@@ -9,7 +9,7 @@ description: "オブジェクトストレージサービス、ストレージク
 
 自社の情報センターでファイルを保存するには、NASやSANを購入し、容量が不足すればディスクを追加する必要があります。容量計画を誤ると、容量不足や過剰投資につながります。
 
-**オブジェクトストレージ**は容量制限なくファイルを保存できるクラウドストレージです。あらかじめ容量を決める必要はなく、保存した分だけ料金を支払います。画像、動画、バックアップ、ログ、データレイクなど、ほぼすべての非構造化データを保存するために使用されます。
+**オブジェクトストレージ** はデータをオブジェクトとして保存するクラウドストレージです。容量を事前にプロビジョニングする必要がなく、画像、動画、バックアップ、ログ、データレイクなどに使います。
 
 :::note
 AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud Storage、OCIはObject Storageです。
@@ -17,56 +17,56 @@ AWS S3に相当するサービス: AzureはBlob Storage、Google CloudはCloud S
 
 ### なぜオブジェクトストレージなのか
 
-- **非常に安価** — GBあたり月$0.02–0.03程度で、ブロックストレージ(GBあたり$0.08–0.10)やファイルストレージよりもはるかに安価です。アーカイブクラスを使用すればGBあたり$0.001以下まで下げられます。ただし、アーカイブクラスはデータ復元(retrieval)時に別途料金と待機時間が発生します。
-- **無制限の容量** — 保存容量に上限がありません。1KBから数PBまで同じ方式で保存します。
-- **耐久性**(Durability) — どのベンダーも**99.999999999%(イレブンナイン)** の耐久性を提供します。これは1,000万個のオブジェクトを保存した場合、1万年に1個を失う確率です。複数のAZに自動複製され、データ損失の可能性は事実上ありません。
-- **HTTP APIアクセス** — ファイルシステム(フォルダ/パス)ではなくキーバリュー(Key-Value)構造で、REST APIを通じてどこからでもアクセスします。
-- **S3互換API** — AWS S3が事実上の標準APIとなり、ほとんどのベンダーとツールがS3互換APIをサポートしています。
+- **アクセス頻度に応じたコスト管理** — アーカイブクラスで保存コストを抑えられます。取得・復元・リクエスト料金と最低保存期間も比較してください。
+- **容量の拡張** — オブジェクトサイズやバケット・アカウント単位の上限を確認してください。
+- **耐久性** (Durability) — ストレージクラスと複製構成ごとに、耐久性の目標とゾーン・リージョン障害への保護範囲を確認してください。
+- **HTTP APIアクセス** — キーでオブジェクトを識別し、REST APIでアクセスします。
+- **S3互換API** — S3互換ツールを再利用する場合は、必要なAPI操作や動作に対応しているか確認してください。
 
 ## 製品比較
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | S3(Simple Storage Service) | 事実上の業界標準。多様なストレージクラス(Standard、IA、Glacierなど) |
+| AWS | S3 (Simple Storage Service) | Standard、Standard-IA、Glacierなど |
 | Azure | Blob Storage | Hot/Cool/Cold/Archiveティア。Turboティア(Public Preview、SSDベースのブロックBlob、適格アカウントの申請が必要)。Data Lake Storage Gen2統合 |
-| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive。Multi-region/Dual-region自動複製 |
+| Google Cloud | Cloud Storage | Standard/Nearline/Coldline/Archive。Multi-region/Dual-region自動複製。ゾーン単位のRapid Bucket (GA) |
 | OCI | OCI Object Storage | Standard/Infrequent Access/Archiveティア。S3互換APIに対応 |
 
 ### ストレージクラス(アクセス頻度別のコスト最適化)
 
-データは時間が経つにつれてアクセス頻度が下がります。どのベンダーもアクセス頻度に応じて保存コストを下げられるストレージクラスを提供しています。保存コストは下がりますが取得コストは上がるため、アクセスパターンに合ったクラスを選択する必要があります。
+アクセスパターンに合うクラスを選び、保存・取得・リクエストの料金を比較してください。
 
 | アクセス頻度 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | 頻繁にアクセス | S3 Standard | Hot | Standard | Standard |
 | たまにアクセス | S3 Standard-IA | Cool | Nearline(30日) | Infrequent Access |
-| まれにアクセス | S3 Glacier Instant | Cold | Coldline(90日) | — |
+| まれにアクセス | S3 Glacier Instant Retrieval | Cold | Coldline (90日) | — |
 | アーカイブ | S3 Glacier Deep Archive | Archive | Archive(365日) | Archive |
-| **自動切り替え** | S3 Intelligent-Tiering | — | Autoclass | Auto-Tiering |
+| **自動切り替え** | S3 Intelligent-Tiering | Smart tier | Autoclass | Auto-Tiering |
 
-AWS S3 Intelligent-TieringとGoogle Cloud Autoclass、OCI Auto-Tieringは、アクセスパターンを自動的に分析し、最適なクラスへ移動させます。手動でライフサイクルポリシーを設定する必要がなく、運用負担が軽減されます。S3では汎用バケットごとにIntelligent-Tieringをデフォルトのストレージクラスとして**オプトイン**指定できます(設定しない場合のデフォルトはS3 Standardで、リクエストでクラスを明示した場合はそちらが優先されます)。このバケット既定クラス設定自体に追加料金はありません。
+AWS S3 Intelligent-Tiering、Azure Blob Storage Smart tier、Google Cloud Autoclass、OCI Auto-Tieringはアクセスパターンに応じて階層を自動で切り替えます。S3の汎用バケットではIntelligent-Tieringを既定のストレージクラスに指定できます。未設定の場合はS3 Standardが既定で、アップロードリクエストの指定が優先されます。このバケット設定自体に追加料金はありません。
 
 :::note
-確信が持てない場合は標準クラスから始め、アクセスパターンを分析した後にライフサイクルポリシー(Lifecycle Policy)で自動切り替えしてください。自動切り替えサービスを使用すれば、手動でのポリシー設定は不要です。
+判断が難しい場合は標準クラスから始めてください。アクセスパターンを分析した後、自動切り替えやライフサイクルポリシーを検討してください。
 :::
 
 :::caution
-**アーカイブクラスの注意点:** 保存コストは非常に安価ですが、復元時に別途料金と待機時間(数時間～12時間)が発生します。また、最低保管期間(90～365日)があり、早期削除時には手数料が課されます。頻繁にアクセスする可能性のあるデータはアーカイブに入れないでください。
+**アーカイブクラスの注意点** — 復元時間、取得料金、最低保存期間はクラスによって異なります。Google Cloud Archiveは別途復元せずに読み取れます。復旧時間の目標と早期削除の費用を確認してからクラスを選んでください。
 :::
 
 ## 主な違い
 
-**AWS S3** — 2006年にリリースされたパブリッククラウド初期のオブジェクトストレージサービスで、S3 APIが業界互換の標準として広く採用されました。ほとんどのサードパーティツール、他のクラウドベンダー、オンプレミスストレージがS3互換APIをサポートしています。
+**AWS S3** — S3 APIを使うツールやアプリケーションと連携できます。
 
 S3 Tables、S3 Metadata、S3 Vectors、**S3 Annotations**など、ストレージ自体に分析・AI機能を内蔵する方向へ進化しています。S3 TablesはPutRows APIでIcebergテーブルへ行を直接ストリーミング取り込みでき、汎用バケットではGetPartでマルチパートアップロードの個々のパートをアップロード完了前にも読み取れます。
 
-S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブジェクト超過分の月次維持料金が撤廃されました。S3 Annotationsはオブジェクトに最大1GBのクエリ可能なコンテキスト(メタデータ)を直接付与でき、AIエージェントが別途のメタデータシステムなしにデータを発見・理解・処理できます。
+S3 Metadataでは、10億オブジェクトを超えるバケットに適用されていたlive inventoryの月次維持料金が廃止されました。S3 Annotationsはオブジェクトのバージョンにカスタムメタデータを付与します。S3 Metadataのannotationテーブルを有効にすると、Athenaなどからクエリできます。
 
 **Azure Blob Storage** — Blob StorageとData Lake Storage Gen2が同一のストレージアカウントで統合されます。階層的な名前空間(フォルダ構造)をサポートし、ビッグデータワークロードでのファイル管理が容易です。Microsoft Fabricとの統合により、分析パイプラインの構成が簡単になります。
 
-**Google Cloud Cloud Storage** — Multi-regionとDual-regionオプションにより、別途の複製設定なしに複数のリージョンへ自動複製されます。Autoclassでストレージクラスの自動切り替えをサポートし、BigLakeを通じてBigQueryから直接クエリできます。
+**Google Cloud Cloud Storage** — Multi-regionとDual-regionでは複数のリージョンに自動で複製されます。Autoclassでストレージクラスを自動切り替えでき、Google Cloud Lakehouse（旧BigLake）のテーブルをBigQueryからクエリできます。
 
-**OCI Object Storage** — S3互換APIをサポートし、Auto-Tieringによりアクセスパターンに応じてStandard/Infrequent Access間を自動的に切り替えます。イグレス10TB/月無料のポリシーにより、大量データ転送時のコスト面で大きなメリットがあります。
+**OCI Object Storage** — S3互換APIに対応し、Auto-Tieringでアクセスパターンに応じてStandardとInfrequent Accessを自動で切り替えます。OCIのパブリックインターネットへのデータ送信は、月間最初の10 TBが無料です。
 
 ## 何を選ぶべきか
 
@@ -75,27 +75,25 @@ S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブ�
 | S3互換APIのエコシステムを最大限活用したいとき | AWS S3 |
 | ビッグデータ + 階層的な名前空間(フォルダ構造)が必要なとき | Azure Data Lake Storage Gen2 |
 | 別途の設定なしにマルチリージョン自動複製を望むとき | Google Cloud Cloud Storage(Multi-region) |
-| ストレージクラスの自動切り替えを望むとき | AWS S3 Intelligent-Tiering(バケット既定クラスとしてオプトイン指定可能)、Google Cloud Autoclass、OCI Auto-Tiering |
-| 大量のイグレスコストを削減したいとき | OCI Object Storage(10TB/月無料) |
+| ストレージクラスの自動切り替えを望むとき | AWS S3 Intelligent-Tiering、Azure Blob Storage Smart tier、Google Cloud Autoclass、OCI Auto-Tiering |
+| 大量のインターネット向けデータ送信のコストを比較するとき | OCI Object Storageなどの無料枠と超過料金を確認 |
 | オブジェクトストレージから直接SQL分析をしたいとき | AWS Athena + S3またはGoogle Cloud BigQuery External Tables |
 
 :::caution
-**イグレスコストを必ず確認してください。** オブジェクトストレージにデータを入れるのは無料ですが、取り出す(イグレス)ときに料金が発生します。大量データを外部へ転送するワークロードでは、ベンダー選定における中核的なTCO要素です。
-- AWS/Azure/Google Cloud: イグレス$0.08～0.12/GB(リージョンにより異なる)
-- OCI: **10TB/月無料**、以降$0.0085/GB
+**転送とリクエストの料金を確認してください。** アップロードにも書き込みリクエスト料金がかかる場合があります。インターネットへの送信費用は、転送経路、送信元リージョン、月間使用量から見積もってください。
 
-上記の数値は文書作成時点のものであり、変動する可能性があります。最新価格は各ベンダーの公式価格表を確認してください。
+最新の料金は各ベンダーの公式価格表を確認してください。
 :::
 
 ## 活用パターン
 
 | ユースケース | 説明 | なぜオブジェクトストレージなのか |
 | --- | --- | --- |
-| 静的Webホスティング | SPA、静的サイトの配信 | CDN連携、サーバーレス、無限にスケール |
+| 静的Webホスティング | SPA、静的サイトの配信 | CDNオリジンとして利用 |
 | データレイク | 原本データの保存場所 | スキーマ不要、低コストな大容量、多様なフォーマット |
-| ログ/イベントアーカイブ | 監査ログ、イベントストリームの保存 | append-only、ライフサイクルポリシーによる自動アーカイブ |
+| ログ/イベントアーカイブ | 監査ログ、イベントストリームの保存 | ライフサイクルポリシーによる自動アーカイブ |
 | ML学習データ | 画像、テキスト、特徴量ストア | 大容量の非構造化データ、並列読み取り |
-| バックアップ/DR | DBスナップショット、システムイメージ | 耐久性99.999999999%、クロスリージョン複製 |
+| バックアップ/DR | DBスナップショット、システムイメージ | 複製オプションで別リージョンにコピーを保持 |
 | メディア保存/ストリーミング | 動画、画像の原本 | 大容量、CDNオリジン、トランスコーディングパイプラインの入力 |
 
 :::note
@@ -104,7 +102,7 @@ S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブ�
 
 ## オブジェクトストレージの進化
 
-オブジェクトストレージは単純なファイル保存場所を超え、**データレイクの基本ストレージ**として定着しました。かつてはデータ分析のために別途のデータウェアハウスへデータをコピーする必要がありましたが、今ではオブジェクトストレージにデータをそのまま置いて直接分析する**レイクハウス**(Lakehouse)アーキテクチャが標準になりつつあります。
+レイクハウスではオブジェクトストレージ上のテーブルをクエリできます。
 
 ### レイクハウスパターン
 
@@ -122,30 +120,30 @@ S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブ�
 
 | ベンダー | トリガー | 処理 |
 | --- | --- | --- |
-| AWS | S3 Event Notification | Lambda、Step Functions、EventBridge |
-| Azure | Blob Trigger | Functions、Data Factory |
-| Google Cloud | Cloud Storage Trigger | Cloud Functions、Dataflow |
-| OCI | OCI Events | OCI Functions、Data Flow |
+| AWS | S3 Event Notifications | Lambda、EventBridge経由のStep Functions |
+| Azure | Blob Storageイベント (Event Grid) | Functions、Data Factory |
+| Google Cloud | Cloud Storageイベント (Eventarc) | Cloud Run functions |
+| OCI | OCI Events | OCI Functions |
 
 ### ベンダー別データプラットフォームサービス
 
 | 機能 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **データレイク** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + BigLake | OCI Object Storage + Data Lake |
-| **テーブル保存(Iceberg)** | S3 Tables (PutRowsによる直接ストリーミング取り込み) | Data Lake Storage + Synapse | BigLake(Icebergネイティブ) | — |
-| **メタデータ自動管理** | S3 Metadata (live inventoryの10億超過月次維持料金撤廃、2026-12-01から) | Blob Index Tags | — | — |
-| **ベクトル保存/検索** | S3 Vectors(GA) | AI Search + Blob連携 | BigQuery Vector Index | AI Vector Search(Autonomous DB) |
-| **SQL直接クエリ** | S3 Select、Athena | Query Acceleration、Synapse | BigQuery External Tables | OCI Data Flow(Spark) |
+| **データレイク** | S3 + Lake Formation | Data Lake Storage Gen2 + Fabric | Cloud Storage + Google Cloud Lakehouse | OCI Object Storage + Oracle AI Data Platform |
+| **テーブル保存 (Iceberg)** | S3 Tables (PutRowsによる直接ストリーミング取り込み) | Fabric OneLake (Icebergテーブルへのショートカット) | Google Cloud Lakehouse (Iceberg) | Oracle AI Data Platform (OCI Object Storageを利用) |
+| **メタデータ管理** | S3 Metadata (live inventory) | Blob Index Tags (ユーザー定義) | Storage Insightsインベントリレポート | — |
+| **ベクトル保存/検索** | S3 Vectors(GA) | AI Search + Blob連携 | BigQuery Vector Index | Autonomous AI Vector Database |
+| **SQL直接クエリ** | Athena | Synapse、Query Acceleration | BigQuery External Tables | OCI Data Flow (Spark) |
 
 :::note
-どのベンダーも「ストレージからデータプラットフォームへ」という方向性を追求しています。AWSはS3自体に機能を内蔵する方向であり、AzureはData Lake Storage + Fabric統合、Google CloudはBigLake + BigQuery統合というアプローチを取っています。
+クエリエンジンが対応する形式とアクセス方法を確認してください。
 :::
 
 ## よくある間違い
 
 - **ライフサイクルポリシー未設定** — ライフサイクルポリシーなしで運用すると、古いデータが高コストなストレージクラスに留まり続け、不要なコストが積み上がります。
 - **パブリックアクセスの放置** — バケット/コンテナのパブリックアクセスをブロックしないと、機密データがインターネットに露出する可能性があります。
-- **バージョニング未有効化** — バージョニングを有効化していないと、誤って上書き/削除したデータを復旧できません。
+- **復旧設定の確認漏れ** — バージョン管理、ソフト削除、バックアップの復旧範囲を確認してください。
 
 ## チェックリスト
 
@@ -162,7 +160,7 @@ S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブ�
 - [Amazon S3ストレージクラス](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/storage-class-intro.html)
 - [S3 Intelligent-Tiering](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/intelligent-tiering.html)
 - [S3 Tablesドキュメント](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-tables.html)
-- [S3 Metadataドキュメント](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/s3-metadata.html)
+- [S3 Metadataドキュメント](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html)
 - [AWS Lake Formationドキュメント](https://docs.aws.amazon.com/ko_kr/lake-formation/)
 - [Amazon Athenaドキュメント](https://docs.aws.amazon.com/ko_kr/athena/)
 
@@ -179,7 +177,7 @@ S3 Metadataのlive inventoryテーブルは、2026年12月1日から10億オブ�
 - [Google Cloud Storageドキュメント](https://cloud.google.com/storage/docs)
 - [Cloud Storageクラス](https://cloud.google.com/storage/docs/storage-classes)
 - [Autoclassドキュメント](https://cloud.google.com/storage/docs/autoclass)
-- [BigLakeドキュメント](https://cloud.google.com/biglake)
+- [Google Cloud Lakehouseドキュメント](https://docs.cloud.google.com/lakehouse/docs)
 - [BigQuery External Tables](https://cloud.google.com/bigquery/docs/external-data-cloud-storage)
 
 ### OCI

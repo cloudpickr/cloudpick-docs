@@ -15,10 +15,10 @@ description: "CSP技術サポートプラン、MSPパートナーの役割、ア
 
 | ベンダー | プラン体系 | 備考 |
 | --- | --- | --- |
-| AWS | Basic → Business Support+ → Enterprise → Unified Operations | [2027年1月から新体系適用](https://aws.amazon.com/premiumsupport/plans/) |
-| Azure | Basic → Developer → Standard → Professional Direct → Unified | |
+| AWS | Basic → Business Support+ → Enterprise Support → Unified Operations | [従来のDeveloper・Business・Enterprise On-Rampは2027年1月1日サポート終了](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html) |
+| Azure | Basic → Developer → Standard → Professional Direct → Unified Enterprise | Unified EnterpriseはMicrosoft 365・Dynamics 365を含む |
 | Google Cloud | Basic → Standard → Enhanced → Premium | |
-| OCI | Basic → Paid (Premier) | Premierは専任CSMを配置 |
+| OCI | Free Tier(コミュニティ) → 有料アカウント(Oracle Cloud Support付帯) | 専任支援はCustomer Success Servicesを別途契約 |
 
 本番ワークロードを運用している場合は、有料プランへの加入を推奨します。障害発生時の応答時間が大きく変わるほか、アーキテクチャレビューやコスト最適化のアドバイスも受けられます。
 
@@ -36,10 +36,10 @@ description: "CSP技術サポートプラン、MSPパートナーの役割、ア
 
 | ベンダー | TAM配置プラン | 名称 |
 | --- | --- | --- |
-| AWS | Enterprise / Unified Operations | Technical Account Manager |
-| Azure | Unified(旧Premier) | Designated Support Engineer |
+| AWS | Enterprise Support / Unified Operations | Technical Account Manager |
+| Azure | Unified Enterprise | Customer Success Account Manager (CSAM) |
 | Google Cloud | Premium | Technical Account Manager |
-| OCI | Premier | Customer Success Manager (CSM) |
+| OCI | Customer Success Services (別途契約) | Technical Account Manager (TAM) |
 
 :::note
 TAMはベンダー内部組織との連携チャネルとしての役割を果たします。大規模導入や規制市場への参入時にTAMがいれば、ベンダー内部のリソース(セキュリティチーム、コンプライアンスチーム、サービスチーム)に迅速にアクセスできます。
@@ -49,15 +49,15 @@ TAMはベンダー内部組織との連携チャネルとしての役割を果�
 
 有料プランの最も大きな違いは、障害発生時の応答時間です。
 
-| 深刻度 | 説明 | AWS Enterprise | Azure Professional Direct | Google Cloud Enhanced | OCI Premier |
+| 深刻度 | 説明 | AWS Enterprise Support | Azure Professional Direct | Google Cloud Enhanced | OCI Cloud Support (有料アカウント付帯) |
 | --- | --- | --- | --- | --- | --- |
-| **重大 (Critical)** | 本番停止 | < 15分 | < 1時間 | < 1時間 | < 1時間 |
-| **緊急 (Urgent)** | 本番の一部影響 | < 4時間 | < 4時間 | < 4時間 | < 2時間 |
-| **通常 (Normal)** | 非本番影響 | < 12時間 | < 8時間 | < 8時間 | < 6時間 |
-| **問い合わせ (Low)** | 一般的な質問 | < 24時間 | < 24時間 | < 24時間 | < 24時間 |
+| **重大 (Critical)** | 本番停止 | < 15分 (ビジネスクリティカル) / < 1時間 (本番) | < 1時間 (Sev A) | 1時間以内 (P1) | 15分以内 (Sev 1、24x7) |
+| **緊急 (Urgent)** | 本番の一部影響 | < 4時間 | < 2時間 (Sev B) | 4時間以内 (P2) | 2時間以内 (Sev 2、営業時間) |
+| **通常 (Normal)** | 非本番影響 | < 12時間 | < 4営業時間 (Sev C) | 8時間以内 (P3) | 3時間以内 (Sev 3、営業時間) |
+| **問い合わせ (Low)** | 一般的な質問 | < 24時間 | — (3段階体系) | 8時間以内 (P4) | 8時間以内 (Sev 4、営業時間) |
 
 :::note
-表の値はベンダー公式SLA基準であり、プラン・契約によって異なる場合があります。最新の数値は各ベンダーの公式Supportページでご確認ください。
+表の値はベンダー公式の初回応答目標(合理的努力基準を含む)であり、プラン・契約によって異なる場合があります。最上位プランではより迅速な応答が提供されます(例: AWS Unified Operations < 5分、Azure Unified Enterprise Sev 1 < 15分、Google Cloud Premium P1 15分)。
 :::
 
 ## アドバイザー/推奨事項サービス
@@ -66,15 +66,15 @@ TAMはベンダー内部組織との連携チャネルとしての役割を果�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | Trusted Advisor | コスト、セキュリティ、パフォーマンス、耐障害性、サービス制限のチェック。全項目チェックはBusiness Support以上で利用可能 |
+| AWS | Trusted Advisor | コスト最適化、パフォーマンス、セキュリティ、耐障害性、サービス制限、運用の優秀性のチェック。全項目チェックはBusiness Support+以上で利用可能 |
 | Azure | Azure Advisor | コスト、セキュリティ、信頼性、運用の卓越性、パフォーマンスに関する推奨事項。全プランで利用可能 |
-| Google Cloud | Recommender / Active Assist | コスト、セキュリティ、パフォーマンス、管理効率性に関する推奨事項。全プランで利用可能 |
-| OCI | Cloud Advisor | コスト最適化、セキュリティ、パフォーマンスに関する推奨事項。全テナンシーで利用可能 |
+| Google Cloud | Recommender / Active Assist | コスト、セキュリティ、パフォーマンス、信頼性、管理効率性、持続可能性に関する推奨事項。大半は無料で利用可能(一部プレミアム機能・BigQueryエクスポートは別途条件あり) |
+| OCI | Cloud Advisor | コスト最適化、セキュリティ、パフォーマンス、可用性に関する推奨事項。全テナンシーで利用可能 |
 
 これらのサービスを定期的に確認し推奨事項を適用すれば、コストとセキュリティの両方を改善できます。
 
 :::caution
-一部の推奨事項は、有料サポートプランでのみすべて表示されます。例: AWS Trusted AdvisorはBasicプランではコアチェックのみを提供し、全項目チェック(コスト最適化など)はBusiness Support以上で有効化されます。
+一部の推奨事項は、有料サポートプランでのみすべて表示されます。例: AWS Trusted AdvisorはBasicプランではコアチェックのみを提供し、全項目チェック(コスト最適化など)はBusiness Support+以上で有効化されます。
 :::
 
 ## MSP (Managed Service Provider) パートナー
@@ -110,13 +110,13 @@ MSPは一般的に**クラウド使用料に対して追加マージンを取り
 
 | ベンダー | コミュニティ | 備考 |
 | --- | --- | --- |
-| AWS | [re:Post](https://repost.aws/) | Q&Aコミュニティ。未回答の質問はAWSエンジニアにエスカレーション |
+| AWS | [re:Post](https://repost.aws/) | Q&Aコミュニティ。有料サポートプラン加入時は優先応答・サポートケース連携 |
 | AWS | [re:Post Knowledge Center](https://repost.aws/knowledge-center) | よくある質問集 |
-| Azure | [Microsoft Q&A](https://learn.microsoft.com/ko-kr/answers/) | 製品別Q&A |
+| Azure | [Microsoft Q&A](https://learn.microsoft.com/answers/) | 製品別Q&A |
 | Azure | [Tech Community](https://techcommunity.microsoft.com/) | ブログ、フォーラム、イベント |
-| Google Cloud | [Google Cloud Community](https://www.googlecloudcommunity.com/) | ディスカッションフォーラム |
+| Google Cloud | [Google Developer Forums (Google Cloud)](https://discuss.google.dev/) | 公式開発者ディスカッションフォーラム |
 | Google Cloud | [Stack Overflow (google-cloudタグ)](https://stackoverflow.com/questions/tagged/google-cloud-platform) | 開発関連Q&A |
-| OCI | [Oracle Cloud Community](https://community.oracle.com/mosc/categories/oci) | Oracle公式フォーラム |
+| OCI | [Cloud Customer Connect](https://community.oracle.com/customerconnect/) | Oracle公式コミュニティフォーラム |
 
 :::note
 上記のリストは代表的なコミュニティのみを選別したものです。この他にもベンダー別・トピック別・地域別のコミュニティが数多く存在します。
@@ -145,21 +145,21 @@ MSPは一般的に**クラウド使用料に対して追加マージンを取り
 
 ### AWS
 
-- [AWS Supportプラン](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/aws-support-plans.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/ko_kr/awssupport/latest/user/trusted-advisor.html)
-- [AWSパートナープログラム](https://aws.amazon.com/ko/partners/)
+- [AWS Supportプラン](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
+- [AWSパートナープログラム](https://aws.amazon.com/partners/)
 
 ### Azure
 
-- [Azureサポートプラン](https://learn.microsoft.com/ko-kr/azure/azure-portal/supportability/how-to-create-azure-support-request)
-- [Azure Advisor](https://learn.microsoft.com/ko-kr/azure/advisor/)
-- [Azureパートナー](https://partner.microsoft.com/ko-kr/)
+- [Azureサポートプラン](https://azure.microsoft.com/support/plans/)
+- [Azure Advisor](https://learn.microsoft.com/azure/advisor/)
+- [Azureパートナー](https://partner.microsoft.com/)
 
 ### Google Cloud
 
-- [Google Cloudサポート](https://cloud.google.com/support/docs)
-- [Recommender](https://cloud.google.com/recommender/docs)
-- [Google Cloudパートナー](https://cloud.google.com/find-a-partner)
+- [Google Cloudサポート](https://docs.cloud.google.com/support/docs)
+- [Recommender](https://docs.cloud.google.com/recommender/docs)
+- [Google Cloudパートナー](https://cloud.google.com/find-a-partner/)
 
 ### OCI
 

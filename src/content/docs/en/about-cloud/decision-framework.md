@@ -41,7 +41,7 @@ The tendency for compute to follow wherever large volumes of data already reside
 
 ### 4. Team Capability and Ecosystem
 
-- If you already have a Microsoft stack (AD, Office 365), Azure is a natural fit
+- If you already have a Microsoft stack (AD, Microsoft 365), Azure is a natural fit
 - If your team is familiar with AWS, initial productivity is higher
 - Also consider official local-language documentation and community support for key services
 
@@ -60,7 +60,7 @@ Each vendor has different strengths. See [Comparing Vendors](../../about-cloud/c
 
 - On-demand vs. committed pricing
 - Egress cost (especially important in multicloud environments)
-- Local-region pricing is typically higher than US-region pricing (often 10–30%)
+- Regional pricing can differ by vendor and region
 - Managed-service premiums
 - See [Understanding the Cost Structure](../../about-cloud/pricing-model/) for details
 
@@ -95,11 +95,11 @@ Rather than putting every workload on the same vendor, you can place workloads d
 | **Core operational systems** | Reliability, team capability, support SLA | Organization's primary vendor |
 | **AI/ML training** | GPU availability, ML tooling, price | Google Cloud, AWS |
 | **AI/ML inference** | Latency, model hosting cost | Region near users |
-| **Data analytics** | Warehouse features, BI integration | Google Cloud BigQuery, Azure Synapse |
+| **Data analytics** | Warehouse features, BI integration | Google Cloud BigQuery, Fabric Data Warehouse / Synapse |
 | **Microsoft workloads** | Entra ID integration, licensing benefits | Azure |
 | **Oracle DB** | Licensing, performance optimization | OCI |
 | **DR site** | Region diversity, cost | Different region/vendor from the primary |
-| **Dev/test** | Cost, fast provisioning | Consider vendors with an Always Free tier |
+| **Dev/test** | Cost, fast provisioning | Consider vendors that offer a free tier |
 
 ## Multicloud vs. Single-Vendor Decision
 
@@ -143,7 +143,7 @@ Flawed decision-making patterns that occur frequently in practice.
 
 ### 4. Ignoring Team Capability
 
-- Even the best technology slows down incident response if the team doesn't know how to use it.
+- Technology the team cannot use slows down incident response.
 - Plan training/hiring alongside any new adoption.
 
 ### 5. Looking Only at Strengths, Ignoring Weaknesses
@@ -193,6 +193,6 @@ Steps you can actually verify before making a decision:
 
 ### Standards and Community
 
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services)
-- [CNCF Annual Survey](https://www.cncf.io/reports/)
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services)
+- [CNCF Annual Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/)
 - [FinOps Foundation](https://www.finops.org/)

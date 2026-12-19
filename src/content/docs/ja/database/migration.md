@@ -26,22 +26,22 @@ DBの種類選択は、[マネージドRDB](../../database/managed-rdb/)、[NoSQ
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | DMS (Database Migration Service) | 同種/異種マイグレーション。CDC(Change Data Capture)による継続的レプリケーション |
-| AWS | SCT (Schema Conversion Tool) | 異種マイグレーション時のスキーマ自動変換 |
-| Azure | Azure Database Migration Service | オンライン/オフラインマイグレーション。Azure SQLへの移行に最適化 |
-| Azure | Azure Migrate | DBを含む全ワークロードのマイグレーション評価/実行 |
-| Google Cloud | Database Migration Service | MySQL, PostgreSQL, SQL Server → Cloud SQL/AlloyDB |
+| AWS | DMS Schema Conversion / SCT | 異種マイグレーション時のスキーマ自動変換(マネージド・インストール型) |
+| Azure | Azure Database Migration Service | オンライン/オフラインマイグレーション。SQL Server → Azure SQLモダナイゼーション対応 |
+| Azure | Azure Catalyst (旧Azure Migrate) | DBを含む全ワークロードのマイグレーション評価/実行 |
+| Google Cloud | Database Migration Service | MySQL・PostgreSQL・SQL Server・Oracle → Cloud SQL/AlloyDB(異種変換を含む) |
 | Google Cloud | Datastream | CDCベースのリアルタイムレプリケーション。BigQueryへのストリーミングが可能 |
-| OCI | OCI Database Migration | Oracle/MySQL → OCI DB。オンラインマイグレーション(Zero Downtime)対応 |
+| OCI | OCI Database Migration | Oracle/MySQL同種移行 → OCI DB。GoldenGateベースのオンライン移行(OracleはZDMエンジン)対応 |
 
 ## 主な違い
 
-**AWS DMS** — 最も多くのソース/ターゲットエンジンの組み合わせをサポートします。Oracle、SQL Server、MongoDB、S3など多様なソースからAWS DBへ移行できます。SCTと併用すると、異種マイグレーションのスキーマ変換を自動化できます。
+**AWS DMS** — 多様なソース/ターゲットエンジンの組み合わせをサポートします。Oracle、SQL Server、MongoDB、S3など様々なソースからAWS DBへ移行できます。DMS Schema ConversionやSCTと併用すると、異種マイグレーションのスキーマ変換を自動化できます。
 
-**Azure** — Azure SQLへのマイグレーションに特化しており、SQL Serverワークロードの移行が最もスムーズです。Azure Migrateでマイグレーション前の評価(互換性、コスト見積もり)を実施できます。
+**Azure** — Azure Database Migration ServiceはSQL ServerワークロードのAzure SQLへのモダナイゼーションに焦点を当てています。Azure Catalyst(旧Azure Migrate)でマイグレーション前の評価(互換性、コスト見積もり)を実施できます。
 
 **Google Cloud Datastream** — CDCベースのリアルタイムレプリケーションを提供し、BigQueryへ直接ストリーミングして分析パイプラインを構築できます。
 
-**OCI Database Migration** — Oracle/MySQL DBをOCIへオンラインマイグレーション(Zero Downtime)でき、GoldenGateベースのリアルタイムレプリケーションをサポートします。
+**OCI Database Migration** — Oracle/MySQL DBをOCIへ最小ダウンタイムでオンラインマイグレーションでき、GoldenGateベースのリアルタイムレプリケーション(OracleはZero Downtime Migrationエンジン)をサポートします。
 
 ## マイグレーション戦略
 
@@ -142,13 +142,13 @@ DBマイグレーションは一回限りのデータ移動ではなく、複数
 
 ### AWS
 
-- [AWS Database Migration Service (DMS) 文書](https://docs.aws.amazon.com/ko_kr/dms/)
-- [AWS Schema Conversion Tool (SCT) 文書](https://docs.aws.amazon.com/ko_kr/SchemaConversionTool/)
+- [AWS Database Migration Service (DMS) 文書](https://docs.aws.amazon.com/dms/)
+- [AWS Schema Conversion Tool (SCT) 文書](https://docs.aws.amazon.com/SchemaConversionTool/)
 
 ### Azure
 
-- [Azure Database Migration Service 文書](https://learn.microsoft.com/ko-kr/azure/dms/)
-- [Azure Migrate 文書](https://learn.microsoft.com/ko-kr/azure/migrate/)
+- [Azure Database Migration Service 文書](https://learn.microsoft.com/azure/dms/)
+- [Azure Catalyst(旧Azure Migrate) 文書](https://learn.microsoft.com/azure/migrate/)
 
 ### Google Cloud
 

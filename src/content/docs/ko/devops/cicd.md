@@ -61,7 +61,7 @@ flowchart LR
 | --- | --- | --- |
 | AWS | CodeBuild | 완전 관리형. 분 단위 과금. Docker 이미지 빌드 지원 |
 | Azure | Azure Pipelines | GitHub/Azure Repos 연동. 무료 티어 (월 1,800분) |
-| Google Cloud | Cloud Build | 컨테이너 기반. 120분/일 무료 |
+| Google Cloud | Cloud Build | 컨테이너 기반. 월 2,500분 무료(기본 풀 e2-standard-2 기준) |
 | OCI | OCI DevOps Build Pipelines | 관리형 빌드. OCI 서비스 네이티브 연동 |
 
 ### 배포 (CD)
@@ -80,7 +80,7 @@ flowchart LR
 | --- | --- | --- |
 | AWS | CodeCommit | 2025년 11월 신규 가입 재개(GA 복귀). 기존 Git 호스팅 |
 | Azure | Azure Repos | Git 기반. Azure DevOps에 포함 |
-| Google Cloud | Cloud Source Repositories | 2024년 신규 생성 중단. Secure Source Manager 또는 GitHub/GitLab 사용 권장 |
+| Google Cloud | Cloud Source Repositories | 2024년 6월 신규 고객 제공 중단. Secure Source Manager 또는 GitHub/GitLab 사용 권장 |
 | OCI | OCI DevOps Code Repositories | Git 기반. OCI DevOps에 포함 |
 
 ### 아티팩트 저장소
@@ -90,7 +90,7 @@ flowchart LR
 | AWS | CodeArtifact | Maven, npm, PyPI, NuGet 패키지 |
 | Azure | Azure Artifacts | Azure DevOps에 포함 |
 | Google Cloud | Artifact Registry | 컨테이너 이미지 + 언어별 패키지 통합 |
-| OCI | OCI Artifact Registry | 컨테이너 이미지 + 일반 아티팩트 |
+| OCI | OCI Artifact Registry / Container Registry | 일반 아티팩트(Artifact Registry) + 컨테이너 이미지(Container Registry) |
 
 ## 핵심 차이점
 
@@ -167,7 +167,7 @@ flowchart LR
 
 ## AI 에이전트와 CI/CD — GitHub Agentic Workflows
 
-2026년, CI/CD 파이프라인에 **AI 코딩 에이전트**를 통합하는 패턴이 등장했습니다. [GitHub Agentic Workflows](https://github.github.com/gh-aw/)(2026.02 Technical Preview → 2026.06 Public Preview)는 기존의 결정론적 CI/CD에 "Continuous AI" 능력을 추가합니다.
+2026년, CI/CD 파이프라인에 **AI 코딩 에이전트**를 통합하는 패턴이 등장했습니다. [GitHub Agentic Workflows](https://github.github.com/gh-aw/)(2026년 10월 GA)는 기존의 결정론적 CI/CD에 "Continuous AI" 능력을 추가합니다.
 
 ### 개념
 
@@ -178,7 +178,7 @@ flowchart LR
 
 ### 동작 방식
 
-GitHub Actions 워크플로에서 AI 에이전트(Copilot, Claude Code, OpenAI Codex)를 **이벤트 트리거** 또는 **스케줄**로 실행합니다. 에이전트는 전용 임시 환경(GitHub Actions runner)에서 코드를 분석·수정하고 PR을 생성합니다.
+GitHub Actions 워크플로에서 AI 에이전트(GitHub Copilot, Claude Code, OpenAI Codex, Google Gemini 등)를 **이벤트 트리거** 또는 **스케줄**로 실행합니다. 에이전트는 전용 임시 환경(GitHub Actions runner)에서 코드를 분석·수정하고 PR을 생성합니다.
 
 ```yaml
 # 예시: 매일 아침 에이전트가 이슈를 분류하고 테스트를 개선
@@ -194,7 +194,7 @@ on:
 - **이슈 자동 분류** — 새 이슈가 열리면 에이전트가 라벨링·우선순위 지정
 - **CI 실패 자동 분석** — 빌드 실패 시 에이전트가 원인을 분석하고 수정 PR 생성
 - **문서 자동 유지** — 코드 변경 시 관련 문서를 자동 업데이트
-- **Copilot Code Review** — PR에 대해 에이전트가 자동 리뷰 (6/1부터 Actions minutes 소비)
+- **Copilot Code Review** — PR에 대해 에이전트가 자동 리뷰(GitHub 호스팅 러너 사용 시 Actions minutes 및 AI 크레딧 소비)
 
 :::caution
 **보안 주의:** AI 에이전트가 CI/CD에서 비신뢰 입력(이슈 본문, PR 설명)을 처리하면 **간접 프롬프트 인젝션**으로 시크릿이 유출될 수 있습니다. 에이전트에 최소 권한만 부여하고, 비신뢰 입력을 정화(Sanitize)하세요. 상세는 [AI 보안 — CI/CD 에이전트 보안](../../security/ai-security/)을 참고하세요.
@@ -209,20 +209,20 @@ on:
 
 ### AWS
 
-- [AWS CodeBuild 문서](https://docs.aws.amazon.com/ko_kr/codebuild/)
-- [AWS CodeDeploy 문서](https://docs.aws.amazon.com/ko_kr/codedeploy/)
-- [AWS CodePipeline 문서](https://docs.aws.amazon.com/ko_kr/codepipeline/)
+- [AWS CodeBuild 문서](https://docs.aws.amazon.com/codebuild/)
+- [AWS CodeDeploy 문서](https://docs.aws.amazon.com/codedeploy/)
+- [AWS CodePipeline 문서](https://docs.aws.amazon.com/codepipeline/)
 
 ### Azure
 
-- [Azure Pipelines 문서](https://learn.microsoft.com/ko-kr/azure/devops/pipelines/)
-- [Azure DevOps 문서](https://learn.microsoft.com/ko-kr/azure/devops/)
+- [Azure Pipelines 문서](https://learn.microsoft.com/azure/devops/pipelines/)
+- [Azure DevOps 문서](https://learn.microsoft.com/azure/devops/)
 
 ### Google Cloud
 
-- [Cloud Build 문서](https://cloud.google.com/build/docs)
-- [Cloud Deploy 문서](https://cloud.google.com/deploy/docs)
-- [Artifact Registry 문서](https://cloud.google.com/artifact-registry/docs)
+- [Cloud Build 문서](https://docs.cloud.google.com/build/docs)
+- [Cloud Deploy 문서](https://docs.cloud.google.com/deploy/docs)
+- [Artifact Registry 문서](https://docs.cloud.google.com/artifact-registry/docs)
 
 ### OCI
 

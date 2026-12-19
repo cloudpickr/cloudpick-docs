@@ -66,12 +66,12 @@ Microsoft Fabric의 서버리스 PostgreSQL인 [Fabric HorizonDB](https://techco
 
 | 벤더 | 레이크하우스 접근 |
 | --- | --- |
-| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg 지원). Redshift Iceberg·서드파티 카탈로그 탐색 정식 제공, DuckDB 기반 Athena 프리뷰(2026.12, 워크그룹 선택), EMR·Redshift DuckDB 계획 단계. |
-| Azure | ADLS Gen2 + Synapse + Delta Lake (Microsoft Fabric으로 통합) |
-| Google Cloud | GCS + BigQuery (BigLake로 외부 테이블 통합) |
-| OCI | Object Storage + Autonomous DW + OCI Data Flow (Spark) |
+| AWS | S3 + Glue Catalog + Redshift Spectrum + Athena (Apache Iceberg 지원). Redshift Iceberg 기능과 Glue의 Snowflake·Databricks 카탈로그 연동은 2026.11 발표. DuckDB 기반 Athena는 프리뷰(2026.12, 워크그룹 선택). EMR·Redshift DuckDB는 예정. |
+| Azure | ADLS Gen2 + Synapse + Delta Lake. 신규 레이크하우스는 Microsoft Fabric OneLake |
+| Google Cloud | GCS + BigQuery. 외부 테이블은 BigLake 테이블(제품명 BigLake는 Google Cloud Lakehouse로 변경) |
+| OCI | Object Storage + Autonomous AI Lakehouse + OCI Data Flow (Spark) |
 
-- **AWS** — Redshift의 Iceberg 트랜잭션과 타임 트래블은 정식 제공됩니다. Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog의 데이터셋 탐색을 정식 지원합니다.
+- **AWS** — Redshift는 Iceberg 다중 문장 트랜잭션과 타임 트래블을 지원합니다(2026.11). Glue Data Catalog는 Snowflake Horizon Catalog와 Databricks Unity Catalog 연동을 발표했습니다(2026.11).
 - **AWS** — [DuckDB 기반 Athena](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)는 워크그룹에서 선택할 수 있는 프리뷰입니다(2026.12). EMR·Redshift에 DuckDB를 도입하는 것은 [계획 단계](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)입니다.
 
 ## BI 시각화 도구
@@ -81,9 +81,9 @@ Microsoft Fabric의 서버리스 PostgreSQL인 [Fabric HorizonDB](https://techco
 | 벤더 | BI 도구 | 특징 |
 | --- | --- | --- |
 | AWS | [AWS Quick Sight](https://aws.amazon.com/quick/) | AWS Quick 산하 BI 기능 (구 QuickSight). AI 에이전트 기반 자연어 질의, 대시보드, 분석. Quick Desktop 앱에서도 접근 가능 |
-| Azure | [Power BI](https://powerbi.microsoft.com/) | 가장 넓은 사용자 기반, Excel 친화적, Copilot 통합 |
-| Google Cloud | [Looker / Looker Studio](https://cloud.google.com/looker) | LookML 기반 시맨틱 레이어, Looker Studio는 무료 |
-| OCI | [OCI Analytics Cloud](https://docs.oracle.com/en-us/iaas/analytics-cloud/index.html) | Oracle 네이티브, 셀프서비스 시각화 |
+| Azure | [Power BI](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview) | Excel 연동, Copilot 통합, Microsoft Fabric의 BI 워크로드 |
+| Google Cloud | [Looker](https://cloud.google.com/looker) / [Data Studio](https://docs.cloud.google.com/data-studio/welcome) | LookML 기반 시맨틱 레이어. Data Studio(구 Looker Studio)는 무료 버전을 제공 |
+| OCI | [Oracle Analytics Cloud](https://docs.oracle.com/en/cloud/paas/analytics-cloud/) | Oracle 네이티브. 대화형 시각화와 리포트·대시보드 |
 | 3rd party | Tableau, Metabase, Apache Superset | 벤더 중립, 멀티클라우드 환경에서 유용 |
 
 BI 도구가 중요한 이유:
@@ -98,14 +98,14 @@ BI 도구가 중요한 이유:
 | 인프라 관리 최소화 + 쿼리 기반 과금 | BigQuery |
 | 기존 AWS 데이터 레이크(S3)와 통합 | Redshift + Spectrum |
 | SQL + Spark + BI 통합 플랫폼 | Synapse / Microsoft Fabric |
-| Oracle DB 워크로드 + 자동 튜닝 | OCI Autonomous DW |
+| Oracle DB 워크로드 + 자동 튜닝 | OCI Autonomous AI Lakehouse |
 | 비용 예측 가능성 (고정 용량) | Redshift 클러스터 / BigQuery 슬롯 예약 |
 | 간헐적 분석 (비용 최소화) | BigQuery 온디맨드 / Redshift Serverless / Synapse 서버리스 |
 
 ## 자주 하는 실수
 
 - **운영 DB에서 직접 분석 쿼리 실행** — OLTP와 OLAP을 분리하지 않으면 분석 쿼리가 트랜잭션 처리 성능을 저하시킵니다. 반드시 분석 전용 플랫폼으로 분리하세요.
-- **쿼리 스캔량 기반 과금에서 SELECT * 남용** — BigQuery 등 스캔량 과금 모델에서 필요한 컬럼만 지정하지 않으면 비용이 수십 배 증가합니다.
+- **쿼리 스캔량 기반 과금에서 SELECT * 남용** — BigQuery 등 스캔량 과금 모델에서 필요한 컬럼만 지정하지 않으면 스캔량이 늘어 비용이 커집니다.
 - **데이터 레이크에 거버넌스 없이 데이터 적재** — 스키마 관리, 접근 제어, 데이터 카탈로그 없이 쌓으면 "데이터 늪(Data Swamp)"이 됩니다.
 
 ## 체크리스트
@@ -125,6 +125,7 @@ BI 도구가 중요한 이유:
 ### Azure
 
 - [Azure Synapse Analytics 문서](https://learn.microsoft.com/azure/synapse-analytics/)
+- [Microsoft Fabric 문서](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview)
 
 ### Google Cloud
 
@@ -132,7 +133,7 @@ BI 도구가 중요한 이유:
 
 ### OCI
 
-- [OCI Autonomous Data Warehouse 문서](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html)
+- [Oracle Autonomous AI Lakehouse](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html)
 
 ### 표준 및 커뮤니티
 

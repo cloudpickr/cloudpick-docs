@@ -41,7 +41,7 @@ description: "クラウドベンダーとサービスを選定する際に考慮
 
 ### 4. チームの力量とエコシステム
 
-- 既存のMicrosoftスタック（AD、Office 365）があれば、Azureが自然な選択です。
+- 既存のMicrosoftスタック（AD、Microsoft 365）があれば、Azureが自然な選択です。
 - チームがAWSに慣れていれば、初期の生産性が高くなります。
 - 主要サービスの公式な現地語ドキュメントとコミュニティサポートも考慮します。
 
@@ -60,7 +60,7 @@ description: "クラウドベンダーとサービスを選定する際に考慮
 
 - オンデマンド vs 契約価格
 - イグレスコスト（特にマルチクラウド環境で重要）
-- ローカルリージョンの価格は米国リージョンに比べて高いのが一般的（しばしば10〜30%）
+- リージョン別の価格はベンダーとリージョンによって異なる場合がある
 - マネージドサービスのプレミアム
 - 詳細は[コスト構造を理解する](../../about-cloud/pricing-model/)を参照
 
@@ -95,11 +95,11 @@ description: "クラウドベンダーとサービスを選定する際に考慮
 | **コア運用システム** | 安定性、チームの力量、サポートSLA | 組織の主力ベンダー |
 | **AI/ML学習** | GPUの可用性、MLツール、価格 | Google Cloud、AWS |
 | **AI/ML推論** | レイテンシ、モデルホスティングコスト | ユーザー近傍のリージョン |
-| **データ分析** | ウェアハウス機能、BI統合 | Google Cloud BigQuery、Azure Synapse |
+| **データ分析** | ウェアハウス機能、BI統合 | Google Cloud BigQuery、Fabric Data Warehouse / Synapse |
 | **Microsoftワークロード** | Entra ID統合、ライセンス特典 | Azure |
 | **Oracle DB** | ライセンス、性能最適化 | OCI |
 | **DRサイト** | リージョンの多様性、コスト | 主力ベンダーと異なる地域/ベンダー |
-| **開発/テスト** | コスト、迅速なプロビジョニング | Always Free提供ベンダーを検討 |
+| **開発/テスト** | コスト、迅速なプロビジョニング | 無料枠を提供するベンダーを検討 |
 
 ## マルチクラウド vs 単一ベンダーの意思決定
 
@@ -143,7 +143,7 @@ graph TD
 
 ### 4. チームの力量を無視
 
-- 最高の技術であっても、チームが使いこなせなければ障害対応の速度が落ちます。
+- チームが使いこなせない技術は、障害対応の速度が落ちます。
 - 新規導入時は教育/採用計画を併せて立てます。
 
 ### 5. 強みだけを見て弱みを無視
@@ -193,6 +193,6 @@ graph TD
 
 ### 標準およびコミュニティ
 
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services)
-- [CNCF Annual Survey](https://www.cncf.io/reports/)
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services)
+- [CNCF Annual Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/)
 - [FinOps Foundation](https://www.finops.org/)

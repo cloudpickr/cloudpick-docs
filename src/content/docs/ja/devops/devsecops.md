@@ -31,7 +31,7 @@ graph LR
 
 セキュリティ検証を左（開発初期）に移動させるほど:
 
-- **修正コストの削減** — プロダクションで発見された脆弱性は、開発段階に比べて10〜100倍のコストがかかる
+- **修正コストの削減** — デプロイ後のプロダクションで発見された脆弱性は、開発初期段階に比べて修正コストが大きく増加
 - **デプロイ速度の維持** — 自動化されたセキュリティゲートが手動レビューのボトルネックを排除
 - **開発者のスキル向上** — 即座のフィードバックによりセキュリティ意識が向上
 
@@ -53,7 +53,7 @@ graph LR
 
 | ベンダー/ツール | サービス | 特徴 |
 | --- | --- | --- |
-| AWS | [Amazon Inspector（コードスキャン）](https://docs.aws.amazon.com/inspector/latest/user/scanning-code.html) | Lambda/ECRコード脆弱性の自動スキャン。Python、Java、JavaScriptなど |
+| AWS | [Amazon Inspector（コードセキュリティ・スキャン）](https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html) | コードリポジトリ（SAST/SCA/IaC）およびLambdaカスタムコードの脆弱性を自動スキャン |
 | Azure | [Microsoft Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + GitHub Advanced Security | CodeQLベース。GitHub/Azure DevOpsネイティブ統合 |
 | Google Cloud | ネイティブSASTなし — Cloud Buildに[Semgrep](https://semgrep.dev/)または[SonarQube](https://www.sonarsource.com/products/sonarqube/)を統合 | サードパーティツールをパイプラインに連携 |
 | ベンダー中立 | [SonarQube](https://www.sonarsource.com/products/sonarqube/)、[Semgrep](https://semgrep.dev/)、[Snyk Code](https://snyk.io/product/snyk-code/) | マルチクラウド環境で一貫した分析 |
@@ -66,9 +66,9 @@ graph LR
 | --- | --- |
 | [OWASP ZAP](https://www.zaproxy.org/) | オープンソース。CI/CDパイプラインに統合可能 |
 | [Burp Suite](https://portswigger.net/burp) | 商用。手動侵入テスト＋自動スキャン |
-| [Nuclei](https://nuclei.projectdiscovery.io/) | オープンソース。テンプレートベースの脆弱性スキャン。CI統合が容易 |
+| [Nuclei](https://docs.projectdiscovery.io/opensource/nuclei/overview) | オープンソース。テンプレートベースの脆弱性スキャン。CI統合が容易 |
 
-各CSPにはネイティブなDASTツールがないため、上記のベンダー中立ツールをステージング環境で実行するのが一般的です。
+Google CloudはSecurity Command Centerの[Web Security Scanner](https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview)でWebアプリの脆弱性を検査できますが、マルチクラウドやCI/CDステージングパイプラインでは上記のベンダー中立ツールを実行するのが一般的です。
 
 ## SCA（Software Composition Analysis）
 
@@ -77,9 +77,9 @@ graph LR
 | ベンダー/ツール | サービス | 特徴 |
 | --- | --- | --- |
 | AWS | [Inspector SBOM](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html) | SBOM生成＋CVEマッチング |
-| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) | Defender for DevOpsでAzure DevOps/GitHubを統合。DependabotはGitHub機能 |
-| Google Cloud | [Artifact Analysis](https://cloud.google.com/artifact-analysis/docs) | コンテナイメージ＋言語パッケージスキャン |
-| ベンダー中立 | [Snyk Open Source](https://snyk.io/product/snyk-open-source/)、[Trivy](https://trivy.dev/)、[Grype](https://github.com/anchore/grype) | マルチレジストリ、マルチ言語対応 |
+| Azure | [Defender for DevOps](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction) + [GitHub Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain) | Defender for DevOpsでAzure DevOps/GitHubを統合。DependabotはGitHub機能 |
+| Google Cloud | [Artifact Analysis](https://docs.cloud.google.com/artifact-analysis/docs) | コンテナイメージ＋言語パッケージスキャン |
+| ベンダー中立 | [Snyk Open Source](https://snyk.io/product/open-source-security-management/)、[Trivy](https://trivy.dev/)、[Grype](https://github.com/anchore/grype) | マルチレジストリ、マルチ言語対応 |
 
 ## IaCセキュリティ検証
 
@@ -91,7 +91,7 @@ Terraform、CloudFormation、Bicepなどの[インフラコード](../../devops/
 | [tfsec](https://aquasecurity.github.io/tfsec/)（現Trivy） | Terraform | Trivyに統合。HCLネイティブ分析 |
 | [KICS](https://kics.io/) | Terraform、CloudFormation、Ansible、Docker | オープンソース。マルチIaC対応 |
 | [cfn-nag](https://github.com/stelligent/cfn_nag) | CloudFormation | AWS特化 |
-| [Azure Policy（DeployIfNotExists）](https://learn.microsoft.com/azure/governance/policy/concepts/effects#deployifnotexists) | ARM/Bicep | デプロイ時のポリシー強制 |
+| [Azure Policy（Deny / DeployIfNotExists）](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) | ARM/Bicep | デプロイ時に拒否（Deny）またはデプロイ後に自動是正（DeployIfNotExists） |
 
 ### IaCセキュリティ検証パイプラインの例
 
@@ -112,10 +112,10 @@ graph LR
 | --- | --- | --- |
 | [AWS SCP（Service Control Policies）](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) | AWS | Organizationレベルで許可/拒否アクションを強制 |
 | [Azure Policy](https://learn.microsoft.com/azure/governance/policy/overview) | Azure | リソース作成／変更時にポリシーを評価。拒否／監査／自動是正 |
-| [Google Cloud Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview) | Google Cloud | 組織レベルの制約条件（リージョン制限、サービス制限など） |
-| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/security-zone/home.htm) | OCI | コンパートメントにセキュリティポリシーを付与。違反操作を拒否（予防的ポリシー強制） |
+| [Google Cloud Organization Policy](https://docs.cloud.google.com/organization-policy/overview) | Google Cloud | 組織レベルの制約条件（リージョン制限、サービス制限など） |
+| [OCI Security Zones](https://docs.oracle.com/en-us/iaas/Content/security-zone/home.htm) | OCI | コンパートメントにセキュリティポリシーを付与。違反操作を拒否（予防的ポリシー強制） |
 | [OPA（Open Policy Agent）](https://www.openpolicyagent.org/) | ベンダー中立 | Rego言語で汎用ポリシーを定義。Kubernetes、Terraform、APIゲートウェイなど |
-| [HashiCorp Sentinel](https://www.hashicorp.com/sentinel) | ベンダー中立 | Terraform Enterprise/Cloudでポリシーを強制 |
+| [HashiCorp Sentinel](https://developer.hashicorp.com/sentinel) | ベンダー中立 | HCP Terraform / Terraform Enterpriseでポリシーを強制 |
 
 ### ポリシーコード化の適用例
 
@@ -123,7 +123,7 @@ graph LR
 | --- | --- |
 | 「すべてのS3バケットは暗号化必須」 | AWS Config Rule＋自動是正Lambda |
 | 「プロダクションリソースは特定リージョンのみ許可」 | SCP / Organization Policy / Azure Policy |
-| 「タグのないリソースの作成を拒否」 | Azure Policy（Deny）/ AWS Tag Policy |
+| 「タグのないリソースの作成を拒否」 | Azure Policy（Deny）/ AWS SCP（タグ条件） |
 | 「コンテナイメージは承認済みレジストリのみ」 | OPA Gatekeeper（Kubernetes Admission） |
 | 「Terraform planでパブリックIP割り当て時に拒否」 | Sentinel / Checkov CIゲート |
 
@@ -133,10 +133,10 @@ graph LR
 
 | ツール | 特徴 |
 | --- | --- |
-| [GitHub Secret Scanning](https://docs.github.com/en/code-security/secret-scanning) | Push時に自動検出。パートナープログラムによりベンダーへ自動通知 |
+| [GitHub Secret Scanning](https://docs.github.com/en/code-security/how-tos/secure-your-secrets) | Push時に自動検出。パートナープログラムによりベンダーへ自動通知 |
 | [GitLeaks](https://gitleaks.io/) | オープンソース。Pre-commit hook＋CI統合 |
-| [TruffleHog](https://trufflesecurity.com/trufflehog) | Gitヒストリー全体をスキャン。600以上のシークレットパターン |
-| [Amazon Q Developer（コードスキャン）](https://aws.amazon.com/q/developer/) | コード内のシークレット・脆弱性検出（旧CodeGuru Security）。IDEプラグインは[Kiro](https://kiro.dev/)へ移行完了。Q Developer IDEプラグインは保守モード（EOS 2027.04） |
+| [TruffleHog](https://trufflesecurity.com/trufflehog) | Gitヒストリー全体をスキャン。800以上のシークレットパターン |
+| [Amazon Q Developer（コードスキャン）](https://aws.amazon.com/q/developer/) | コード内のシークレット・脆弱性検出（旧CodeGuru Security）。Q Developer IDEプラグインは2027年4月30日にサポート終了予定で、[Kiro](https://kiro.dev/)への移行を案内 |
 
 :::caution
 **Pre-commit hookでシークレットのコミットを未然に防いでください。** 一度Gitヒストリーに入ったシークレットは、force pushで削除してもキャッシュに残る可能性があります。予防が最善です。
@@ -180,6 +180,6 @@ graph LR
 ### 標準とコミュニティ
 
 - [OWASP DevSecOps Guideline](https://devsecops.owasp.org/)
-- [NIST SP 800-218（Secure Software Development Framework）](https://csrc.nist.gov/publications/detail/sp/800-218/final)
+- [NIST SP 800-218（Secure Software Development Framework）](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [CIS Software Supply Chain Security Guide](https://www.cisecurity.org/cis-benchmarks)
 - [SLSA（Supply-chain Levels for Software Artifacts）](https://slsa.dev/)

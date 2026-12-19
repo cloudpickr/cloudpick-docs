@@ -7,50 +7,50 @@ description: "Compares integrated backup services, RPO/RTO trade-offs, the 3-2-1
 
 ## Overview
 
-On-premises, you install backup software and back up data to a tape library or separate storage. Each backup target (VM, DB, file) requires a different tool, and retention policy management is manual.
+On-premises teams can use backup software with tape libraries or separate storage to run backups and enforce retention policies.
 
-In the cloud, an **integrated backup service** lets you manage backups for multiple services (VMs, block storage, files, databases, etc.) under a single policy. You configure schedules, retention periods, and cross-region replication centrally, and perform recovery from the console.
+An **integrated backup service** centrally manages backup schedules and retention for supported VMs, block storage, file systems, and databases. Restore locations and cross-region backup copy support vary by workload.
 
 ## Product Comparison
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | AWS Backup | Integrates EBS, EFS, RDS, DynamoDB, S3, and more. Supports cross-region/cross-account backup. On-premises and self-managed workloads (Cohesity-based, usage-based pricing) |
-| Azure | Azure Backup | Integrates VMs, Disks, Files, SQL, Blob, and more. Managed via Recovery Services Vault |
-| Google Cloud | Backup and DR Service | Integrates Compute Engine, GKE, Cloud SQL, and more |
-| OCI | OCI Backup | Backs up Block Volume, Boot Volume, and DB systems. Policy-based automatic backup |
+| AWS | AWS Backup | EBS, EFS, RDS, DynamoDB, S3, and more. Cross-region and cross-account copies vary by resource. Hybrid backup uses Cohesity technology |
+| Azure | Azure Backup | Recovery Services vault (VMs, Files, SQL Server on VMs), Backup vault (Disks, Blob, AKS, and others) |
+| Google Cloud | Backup and DR Service | Compute Engine, Cloud SQL, AlloyDB, Filestore, and more. GKE uses the separate Backup for GKE service |
+| OCI | Block Volume backups / Autonomous Recovery Service | Policy-based volume backups through Block Volume. Oracle databases use Recovery Service |
 
 ### Individual Service Backups
 
-Beyond integrated services, each storage/DB service also has built-in backup capabilities.
+Beyond integrated services, individual services offer options such as snapshots, images, and automated backups. Object versioning and replication can support a backup design.
 
 | Target | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Block disk** | EBS snapshot | Managed Disk snapshot | Persistent Disk snapshot | Block Volume backup |
-| **Entire VM** | AMI | VM Image / Restore Point | Machine Image | Custom Image |
-| **Managed DB** | RDS automated backup + snapshot | Azure SQL automated backup | Cloud SQL automated backup | DB System automated backup |
-| **Object storage** | S3 versioning + Replication | Blob versioning + Replication | Object Versioning | Object Storage versioning + Replication |
+| **VM recovery** | AMI | VM Restore Point | Machine Image | Boot volume backup, with data volumes protected separately |
+| **Managed DB** | RDS automated backup + snapshot | Azure SQL Database automated backup | Cloud SQL automated backup | Base Database Service automated backup |
+| **Object storage** | S3 versioning + Replication | Blob versioning + Replication | Object Versioning | Source versioning, replication excludes older versions |
 
 ## Key Differences
 
-**AWS Backup** — Supports the widest range of AWS services and allows cross-account backup to isolate backups in a dedicated security account. Backup Vault Lock also provides WORM (Write Once Read Many) functionality to prevent backup deletion. Using Cohesity data protection technology, it can also centrally protect on-premises resources and self-managed workloads, with usage-based pricing.
+**AWS Backup** — Copy recovery points for supported resources to a separate account. After the grace period, compliance-mode Vault Lock prevents deletion during retention. A Cohesity-based appliance protects supported on-premises and self-managed resources. Vault Lock applies to recovery points copied to a cloud vault.
 
-**Azure Backup** — A single Recovery Services Vault manages VMs, disks, files, and SQL in an integrated way. Combined with Azure Site Recovery, you can operate backup and DR under one system. Azure VMs can also be backed up to a Recovery Services vault in another subscription within the same tenant and region (GA). Confidential VMs are excluded from cross-subscription backup. [Support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) Existing backup data cannot be moved between vaults. [Azure Backup support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix)
+**Azure Backup** — Use a Recovery Services vault or Backup vault depending on the workload. Azure Site Recovery separately handles replication and failover. Azure VMs can also be backed up to a Recovery Services vault in another subscription within the same tenant and region (GA). Confidential VMs are excluded from cross-subscription backup. [Support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix-iaas) Existing backup data cannot be moved between vaults. [Azure Backup support matrix](https://learn.microsoft.com/azure/backup/backup-support-matrix)
 
-**Google Cloud Backup and DR** — Define backup plans in the management console and restore to the original or a different location during recovery.
+**Google Cloud Backup and DR** — Backup plans manage supported workloads. A backup plan in a central administration project can protect resources across service projects.
 
-**OCI Backup** — Supports policy-based automatic backup for Block Volume, Boot Volume, and DB systems, and DR can be configured through cross-region replication.
+**OCI** — Block Volume offers policy-based block and boot volume backups and cross-region backup copies. Base Database Service can use Autonomous Recovery Service for managed automated backups.
 
 ## Backup Frequency and Cost
 
-Shorter backup intervals reduce data loss but increase storage cost. Choose the appropriate interval per workload.
+Set backup intervals based on the recovery point objective and the amount of changed data. Check cost drivers such as storage, transfers, and restore requests.
 
-| Strategy | Frequency | Cost | Suitable Workload |
+| Strategy | Frequency | Main cost drivers | Example workloads |
 | --- | --- | --- | --- |
-| Daily snapshot | 24 hours | Low | Dev/test environments |
-| Hourly snapshot | 1 hour | Medium | General business systems |
-| Real-time replication (synchronous) | Continuous | High | Mission-critical, e.g. finance, payments |
-| Archive backup | Weekly/monthly | Very low | Long-term retention for compliance |
+| Daily snapshot | 24 hours | Stored data and retention | Dev/test environments |
+| Hourly snapshot | 1 hour | Stored changed blocks and retention | General business systems |
+| Synchronous replication (supplements backup) | Continuous | Replica infrastructure and transfers | Systems that require a low RPO |
+| Archive backup | Set by retention policy | Long-term storage and retrieval | Data kept for long-term retention |
 
 :::note
 Backup frequency is derived from the Recovery Point Objective (RPO). For details on aligning RPO/RTO with business needs, see [Disaster Recovery](../../governance/dr/).
@@ -65,36 +65,36 @@ Choose a backup method based on the trade-off between data volume and restore ti
 | **Full Backup** | Copies all data every time | Complete restore from a single backup | Requires significant storage space and time |
 | **Incremental Backup** | Stores only changes since the last backup | Saves storage space/time | Restore requires the full backup plus all incrementals |
 | **Differential Backup** | Stores changes since the last full backup | Restore requires only the full backup plus the most recent differential | Uses more space than incremental |
-| **Snapshot** | Stores disk state at a point in time incrementally | Fast creation/restore, block-level increments | Some vendors store only within the same region |
+| **Snapshot** | Records disk state at a point in time | Can store changes at block level | Storage location and restore options vary by service |
 
-Cloud environments mostly use **snapshot-based incremental backup**. The first backup is a full copy, but subsequent backups store only the changed blocks, making it efficient.
+For example, the first EBS snapshot stores the blocks written to the volume. Later snapshots store changed blocks incrementally. EBS manages the blocks needed to restore the point-in-time volume from each snapshot.
 
 :::note
-**Snapshot ≠ backup.** If a snapshot exists only in the same account/region, recovery becomes impossible in the event of account compromise or a regional outage. Apply the 3-2-1 rule and keep at least one copy in a separate account or a different region.
+Keeping snapshots only in the same account and region can make the recovery copy inaccessible during an account compromise or regional outage. Separate administrative permissions and a copy in another region address different risks.
 :::
 
 ## The 3-2-1 Backup Rule
 
-An industry-standard backup principle.
+This backup rule spreads recovery copies across media and locations.
 
 - **3** copies: the original plus 2 backups
 - **2** types of media: different storage media or services
-- **1** copy offsite: kept in a different region or a different account/subscription
+- **1** copy offsite: keep it in a location geographically separate from production, such as another region
 
-Example of implementing 3-2-1 in the cloud:
-- Original: an EBS volume in the production account
+Example of applying 3-2-1 to a cloud workload:
+- Original: a database on an EBS volume in the production account
 - Copy 1: an EBS snapshot in the same region
-- Copy 2: a snapshot in a different region or an isolated backup account (cross-region/cross-account replication)
+- Copy 2: a database export written to offline tape and kept at a separate facility
 
 ## Ransomware Preparedness
 
-Backups themselves can become a ransomware target. Immutable backups are essential.
+Backups can also be targeted by ransomware. Consider immutable copies and separate administrative privileges.
 
 | Feature | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Immutable backup** | Backup Vault Lock (WORM) | Recovery Services Vault Immutability | Backup Vault Immutability | Immutable Backup |
-| **MFA delete protection** | Backup Vault Lock | Soft Delete + MFA | Bucket Lock | Resource Lock |
-| **Cross-account isolation** | Separate Backup Account + Vault replication | Cross-tenant Backup | Cross-Project Backup | Cross-Tenancy Backup |
+| **Immutable backup** | AWS Backup Vault Lock (compliance), logically air-gapped vault | Locked immutable vault | Backup vault with enforced retention | Block Volume Retention Lock (Compliance) |
+| **Protection for critical operations** | Multi-party approval for restore access to a logically air-gapped vault | Multiuser authorization through Resource Guard | PAM multi-party approval to remove the project deletion lien | Block Volume deletion prevention (Governance) |
+| **Isolation and recovery boundary** | Copy to a separate backup account | Cross-subscription VM backup (same tenant), cross-tenant restore (Preview, vaulted recovery points only) | Protect service projects from a central backup project | Autonomous Recovery Service in an Oracle-managed tenancy |
 
 ## Relationship to DR
 
@@ -104,8 +104,8 @@ Backup is the **material** for DR (disaster recovery), not DR **itself**.
 
 | Limitation | Description |
 | --- | --- |
-| **RPO gap** | Snapshots are periodic (hourly/daily). Changes since the last snapshot are lost |
-| **RTO delay** | Restoring a volume from a snapshot, attaching the instance, and starting the service can take tens of minutes to hours |
+| **RPO gap** | A snapshot cannot recover changes made after it was taken |
+| **RTO delay** | Account for the time to restore volumes, attach them to instances, and start services |
 | **Infrastructure not included** | Snapshots cover disk data only. The entire infrastructure — network, LB, DNS, IAM, etc. — must be restored for the service to come up |
 | **Dependency consistency** | Taking snapshots of DB + app + cache at different points in time can cause data inconsistency |
 | **Lack of testing** | Even with snapshots, recovery may fail during an actual incident if the recovery procedure is never tested |
@@ -114,12 +114,12 @@ Backup is the **material** for DR (disaster recovery), not DR **itself**.
 
 | Aspect | Backup (Snapshot) | DR (Disaster Recovery) |
 | --- | --- | --- |
-| Purpose | Prevent data loss | Ensure service continuity |
+| Purpose | Recover data from a point-in-time copy | Restore service and maintain continuity after a disruption |
 | Recovery target | Individual files/volumes/DB | Entire service (infrastructure + data + configuration) |
-| RPO | Hours to days | Seconds to minutes (real-time replication) |
-| RTO | Tens of minutes to hours | Seconds to minutes (automatic failover) |
-| Method | Snapshot + cross-region copy | Pilot Light / Warm Standby / Active-Active |
-| Cost | Low (storage cost only) | Incurs standby infrastructure cost |
+| RPO | Depends on the latest usable snapshot | Depends on the strategy, including backup frequency or replication lag |
+| RTO | Depends on how long data recovery takes | Includes time for infrastructure startup, failover, and validation |
+| Method | Snapshots with cross-region copies as needed | Backup and restore / Pilot Light / Warm Standby / Active-Active |
+| Cost | Backup management, storage, and restore charges | May add replication and standby infrastructure costs, depending on the strategy |
 
 :::note
 See [Disaster Recovery](../../governance/dr/) for actual DR strategies and implementation methods.
@@ -132,13 +132,13 @@ See [Disaster Recovery](../../governance/dr/) for actual DR strategies and imple
 
 ## Common Mistakes
 
-- **Keeping snapshots only in the same account/region** — Backups are lost together with the account/region in the event of account compromise or a regional outage. Replicate to a separate account/region per the 3-2-1 rule
+- **Keeping snapshots only in the same account and region** — Maintain an offsite copy with separate permissions to prepare for account compromise and regional outages.
 - **Creating backups without recovery testing** — Discovering too late, during an actual incident, that the recovery procedure doesn't work or that data is corrupted
-- **Not configuring immutable backups** — Ransomware can encrypt or delete backups too, making recovery impossible
+- **Skipping immutable backups** — Ransomware can delete or encrypt backups. Configure immutable copies that meet retention requirements.
 
 ## Checklist
 
-- [ ] Does the 3-2-1 rule apply, keeping at least one backup in a separate account or different region?
+- [ ] Do you keep a backup copy offsite, such as in another region, in line with the 3-2-1 rule?
 - [ ] Is an actual recovery test performed at least once per quarter, with results documented?
 - [ ] Is Backup Vault Lock / Immutability configured to prevent backup deletion?
 
@@ -156,8 +156,8 @@ See [Disaster Recovery](../../governance/dr/) for actual DR strategies and imple
 
 ### Google Cloud
 
-- [Backup and DR Service documentation](https://cloud.google.com/backup-disaster-recovery/docs)
-- [Persistent Disk snapshots](https://cloud.google.com/compute/docs/disks/create-snapshots)
+- [Backup and DR Service documentation](https://docs.cloud.google.com/backup-disaster-recovery/docs)
+- [Persistent Disk snapshots](https://docs.cloud.google.com/compute/docs/disks/create-snapshots)
 
 ### OCI
 

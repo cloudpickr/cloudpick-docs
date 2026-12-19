@@ -15,20 +15,20 @@ The title "FDE" varies across organizations (Deployment Engineer, Field Engineer
 
 ---
 
-## Origin and Spread of the Role
+## The Role and Its Spread
 
-Palantir created this role in the mid-2000s while deploying Gotham to U.S. intelligence agencies. Classified data, undocumented schemas, and failures of conventional deployment approaches led to a model in which engineers are dispatched directly to the customer site to solve problems.
+Palantir describes the focus of a Forward Deployed Software Engineer (Delta) as "one customer, many capabilities." A Delta's work includes building the solution that fits the partner mission, designing AI systems that work in practice, and expanding the core platform as new problems are discovered.
 
-Since 2024, AI products have faced the same problem, causing the role to spread explosively. For a powerful but general-purpose product (LLMs, agents) to create real value in a customer's complex legacy environment, someone needs to write code on-site.
+In 2026, OpenAI and AWS officially announced organizations that embed FDEs inside customer organizations to deploy production AI systems.
 
-### Major Events, 2025–2026
+### Major Events in 2026
 
 | Time | Event | Scale |
 | --- | --- | --- |
-| May 2026 | OpenAI Deployment Company founded (TPG-led investment) | ~$4B |
-| May 2026 | Anthropic enterprise services JV "Ode" (Blackstone, Goldman Sachs) | ~$1.5B |
-| June 2026 | AWS Forward Deployed Engineering organization established | ~$1B |
-| 2025–2026 | FDE job postings up 800%–1,000%+ year over year | 39+ companies, 220+ open positions |
+| May 4, 2026 | Anthropic announced an AI services company with Blackstone, Hellman & Friedman, and Goldman Sachs. The official name Ode with Anthropic was published on July 15 | No investment amount in the official announcement |
+| May 11, 2026 | OpenAI Deployment Company launched. The partnership is led by TPG | More than $4 billion of initial investment |
+| June 30, 2026 | AWS announced the Forward Deployed Engineering organization | $1 billion investment |
+| November 17, 2026 | AWS FDE expanded to 15 countries | Commercial and public sector customers |
 
 ---
 
@@ -44,7 +44,6 @@ FDEs and SAs (Solutions Architects) both connect customers with technology, but 
 | **Customer relationship** | Advisory | Embedded |
 | **Deliverables** | Architecture diagrams, proposals, integration guides | Production code, custom integrations, deployment scripts |
 | **Success metrics** | Sales conversion rate, platform adoption rate | Deployment success rate, system stability, TTV (Time-to-Value) |
-| **Compensation (2026)** | $160K–$270K+ TC | $180K–$550K+ TC (frontier AI labs: $1M+) |
 
 ### Who Gets Hired, and When
 
@@ -62,9 +61,9 @@ FDEs and SIs (System Integrators) both write code on-site at the customer, but t
 | **Affiliation** | Product company (model company, SaaS vendor) | Separate consulting/SI firm |
 | **Purpose** | Land the company's own product in the customer's environment and feed product feedback back to headquarters | Build and deliver a system within the SOW (statement of work) scope on schedule |
 | **Code ownership** | Can contribute to the product core; reusable patterns feed back into the product | Owned by the customer; transitions to a maintenance contract after project completion |
-| **Duration** | Until the product lands (weeks to months, recurring) | SOW duration (months to years, clearly ending) |
+| **Duration** | Recurring until the product lands | Ends when the SOW period ends |
 | **Success metrics** | Product adoption rate, TTV, contribution to product improvement | Meeting deadlines, passing acceptance tests, sign-off |
-| **Staffing model** | Small elite team (1–3 people) | Large-scale staffing (dozens to hundreds) |
+| **Staffing model** | Small team | Larger staffing |
 | **Playbook** | None (works where a playbook doesn't yet exist) | Exists (methodology, deliverable templates) |
 | **Product feedback** | Core role — reflects field problems into the product roadmap | Limited — separate organization from the vendor |
 
@@ -73,7 +72,7 @@ In large public-sector and financial projects, a local SI commonly builds the ov
 :::
 
 :::caution
-In the 2025–2026 market, about 40% of postings labeled "FDE" are reportedly just rebranded SE (Sales Engineer) or PS (Professional Services) roles. You can distinguish them by code ownership, production responsibility, and whether there's a quota/OTE component.
+A title alone does not distinguish an FDE from an SE (Sales Engineer) or PS (Professional Services) role. Check production code ownership, operational responsibility, and whether a sales quota applies.
 :::
 
 ---
@@ -86,7 +85,7 @@ The realities you encounter when first entering a customer environment. This is 
 
 | Challenge | Description | Related documentation |
 | --- | --- | --- |
-| Working in someone else's account | Operating with least privilege in the customer's AWS/Azure/GCP account | [Account and Organization Structure](../../about-cloud/accounts-and-organizations/) |
+| Working in someone else's account | Operating with least privilege in the customer's AWS/Azure/Google Cloud/OCI account | [Account and Organization Structure](../../about-cloud/accounts-and-organizations/) |
 | Negotiated IAM | Restricted access permissions coordinated with the customer's security team | [IAM Overview](../../about-cloud/iam-overview/) |
 | Air-gapped environments | Air gaps, proxy-only access, restricted internet access | [Network Isolation](../../security/network-isolation/) |
 | Remote access constraints | Customer-specific VPNs, bastion hosts, zero-trust access | [Remote Access Management](../../devops/remote-access/) |
@@ -103,7 +102,7 @@ An FDE must be able to work with whichever cloud the customer environment uses.
 
 ### Security and Governance
 
-The customer's security team is often an FDE's toughest stakeholder.
+The customer's security team is a primary stakeholder an FDE must coordinate with.
 
 - [IAM in Depth](../../security/iam/) — cross-account access, temporary credentials
 - [Secrets Management](../../security/secrets/) — accessing secrets in a customer environment
@@ -130,7 +129,7 @@ Understanding and connecting the customer's data is at the core of FDE work.
 
 ### AI/Agent Deployment
 
-The direct driver behind the surge in FDE demand in 2025–2026.
+Official 2026 announcements describe FDEs as engineers embedded in customer environments to deploy AI systems to production.
 
 - [Getting Started with AI](../../ai/getting-started/) — understanding AI products
 - [Advanced RAG Patterns](../../ai/rag-patterns/) — building RAG on customer data
@@ -150,7 +149,7 @@ Every customer environment differs, but these are the tools FDEs commonly work w
 | Backend | FastAPI, NestJS, Spring Boot |
 | Frontend | React, Next.js (ops dashboards, customer portals) |
 | Data | PostgreSQL, Spark, dbt, Airflow, Kafka |
-| Cloud | AWS, Azure, GCP (EC2, K8s, Lambda, S3, etc.) |
+| Cloud | AWS, Azure, Google Cloud, OCI |
 | Containers | Docker, Kubernetes, Helm |
 | IaC | Terraform, Pulumi, CloudFormation |
 | CI/CD | GitHub Actions, GitLab CI, Argo CD |
@@ -159,16 +158,9 @@ Every customer environment differs, but these are the tools FDEs commonly work w
 
 ---
 
-## The Shift to Agentic Delivery
+## Agentic Delivery
 
-As of 2026, how FDEs work is changing.
-
-**Before**: Writing glue code by hand on-site, manual integration, taking weeks to months
-
-**Now**: A small human team combined with AI agents
-- Agents handle scaffolding, evaluation, and long-running workflows
-- Humans (FDEs) focus on discovery, governance, and go-live decisions
-- AWS's AI-Driven Development Lifecycle formalizes this pattern
+On June 30, 2026, AWS announced that AWS FDE uses agentic deployment technology and the AI-Driven Development Lifecycle. AI-DLC pairs AI-powered execution with human oversight: AI creates a plan and defers critical decisions to humans.
 
 For agent architecture patterns and the specific deployment/operations considerations (tool permissions, guardrails, human-in-the-loop), see [AI Agents](../../ai/agents/) for more detail.
 
@@ -181,16 +173,18 @@ For agent architecture patterns and the specific deployment/operations considera
 | Path | Description |
 | --- | --- |
 | IC track | FDE → Senior → Staff/Principal FDE |
-| Product transition | Field feedback → PM/TPM (the person who best understands product gaps) |
+| Product transition | Field feedback → PM/TPM |
 | GTM leadership | Leading a technical sales/deployment organization |
-| Founding a company | Many founders are former Palantir FDEs — the position that understands customer problems most deeply |
+| Founding a company | Understanding field problems → founding a product or service company |
 
 ---
 
 ## References
 
-- [The Palantir Forward Deployed Engineering Model](https://fde.academy/blog/how-palantir-invented-the-forward-deployed-engineer-model)
-- [Pragmatic Engineer: Forward Deployed Engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
-- [FDE vs Solutions Architect (2026)](https://fde.academy/blog/forward-deployed-engineer-vs-solutions-architect)
-- [Forbes: AI Giants Bet Billions On FDE (2026)](https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/)
-- [AWS Forward Deployed Engineering Announcement](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [Palantir Careers: Delta role](https://www.palantir.com/careers/)
+- [Palantir: Software Engineer and Forward Deployed Software Engineer](https://www.palantir.com/careers/students-and-early-talent/)
+- [OpenAI Deployment Company announcement](https://openai.com/index/openai-launches-the-deployment-company/)
+- [Anthropic enterprise AI services company announcement](https://www.anthropic.com/news/enterprise-ai-services-company)
+- [Ode with Anthropic official announcement](https://www.ode.com/press/anthropic-blackstone-and-hellman-friedman-introduce-ode-with-anthropic-an-enterprise-ai-services-firm)
+- [AWS Forward Deployed Engineering announcement](https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)
+- [AWS AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)

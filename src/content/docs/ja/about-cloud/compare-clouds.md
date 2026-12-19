@@ -10,15 +10,15 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **運営会社** | Amazon | Microsoft | Google | Oracle |
-| **リリース** | 2006年 | 2010年 | 2008年 | 2016年（Gen2） |
-| **市場シェア** | 28% | 20% | 15% | 非公開 |
+| **リリース** | 2006年 | 2010年 | 2008年 | 2016年 |
+| **市場シェア** | 26% | 19% | 16% | 非公開 |
 | **サービスポートフォリオ** | 非常に広い | 非常に広い | 広い | コア領域に集中 |
-| **リージョン数** | [39](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [70+](https://azure.microsoft.com/explore/global-infrastructure/geographies) | [43](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
+| **リージョン数** | [40](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | [80+](https://azure.microsoft.com/explore/global-infrastructure) | [43](https://cloud.google.com/about/locations) | [50+](https://www.oracle.com/cloud/public-cloud-regions/) |
 | **強み** | 広いサービスポートフォリオ | エンタープライズ統合（M365、AD） | AI/MLとデータ分析 | データベースと価格競争力 |
 | **コンソール** | [Console](https://console.aws.amazon.com) | [Portal](https://portal.azure.com) | [Console](https://console.cloud.google.com) | [Console](https://cloud.oracle.com) |
 
 :::note
-市場シェアの出典: [Synergy Research Group — Q2 2026](https://www.srgresearch.com/articles/q2-cloud-market-passes-143-billion-highest-growth-rate-in-eight-years)（AWS 28%、Azure 20%、Google Cloud 15%）。リージョン数、サービス数などは急速に変化するため、各ベンダーの公式ページで最新状況を確認してください。国別のローカルリージョンは[韓国](../../korea/)、[米国](../../us/)、[EU](../../eu/)、[日本](../../japan/)、[シンガポール](../../singapore/)ガイドを参照してください。
+市場シェアの出典: [Synergy Research Group — Q3 2026](https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion)（AWS 26%、Azure 19%、Google Cloud 16%）。リージョン数、サービス数などは急速に変化するため、各ベンダーの公式ページで最新状況を確認してください。国別のローカルリージョンは[韓国](../../korea/)、[米国](../../us/)、[EU](../../eu/)、[日本](../../japan/)、[シンガポール](../../singapore/)ガイドを参照してください。
 :::
 
 ## 主要サービスマッピング
@@ -29,33 +29,33 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 | --- | --- | --- | --- | --- |
 | **仮想マシン** | EC2 | Virtual Machines | Compute Engine | Compute |
 | **マネージドK8s** | EKS | AKS | GKE | OKE |
-| **サーバーレス関数** | Lambda | Functions | Cloud Functions | OCI Functions |
+| **サーバーレス関数** | Lambda | Functions | Cloud Run functions | OCI Functions |
 | **サーバーレスコンテナ** | Fargate | Container Apps | Cloud Run | Container Instances |
 | **オブジェクトストレージ** | S3 | Blob Storage | Cloud Storage | Object Storage |
-| **ブロックストレージ** | EBS | Managed Disks | Persistent Disk | Block Volume |
-| **マネージドRDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous DB |
-| **NoSQL（ドキュメント）** | DynamoDB | Cosmos DB | Firestore / Bigtable | NoSQL Database |
-| **データウェアハウス** | Redshift | Synapse Analytics | BigQuery | Autonomous DW |
+| **ブロックストレージ** | EBS | Managed Disks | Persistent Disk / Hyperdisk | Block Volume |
+| **マネージドRDB** | RDS / Aurora | Azure SQL / Flexible Server | Cloud SQL / AlloyDB | Autonomous AI Database |
+| **NoSQL（ドキュメント）** | DynamoDB | Cosmos DB | Firestore | NoSQL Database |
+| **データウェアハウス** | Redshift | Fabric Data Warehouse / Synapse | BigQuery | Autonomous AI Lakehouse |
 | **VPC** | VPC | VNet | VPC（グローバル） | VCN |
 | **ロードバランサー（L7）** | ALB | Application Gateway | Cloud Load Balancing | Load Balancer |
 | **DNS** | Route 53 | Azure DNS | Cloud DNS | OCI DNS |
-| **CDN** | CloudFront | Front Door / CDN | Cloud CDN | — |
+| **CDN** | CloudFront | Front Door | Cloud CDN | — |
 | **IAM** | IAM + Identity Center | Entra ID | Cloud IAM | IAM with Identity Domains |
 | **シークレット管理** | Secrets Manager | Key Vault | Secret Manager | Vault |
 | **脅威検知** | GuardDuty | Defender for Cloud | Security Command Center | Cloud Guard |
-| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager / Deployment Manager | Resource Manager |
+| **IaC** | CloudFormation / CDK | Bicep / ARM | Infrastructure Manager | Resource Manager |
 | **CI/CD** | CodePipeline / CodeBuild | Azure DevOps | Cloud Build | DevOps Service |
-| **データ移行（大容量）** | Snowball / DataSync | Data Box / Data Factory | Transfer Appliance / Storage Transfer | OCI Data Transfer |
+| **データ移行（大容量）** | DataSync / Data Transfer Terminal | Data Box / Data Factory | Transfer Appliance / Storage Transfer | Roving Edge Data Transfer Gateway |
 | **DBマイグレーション** | Database Migration Service (DMS) | Azure Database Migration Service | Database Migration Service | OCI Database Migration |
 | **メッセージキュー** | SQS | Service Bus | Cloud Tasks / Pub/Sub | OCI Queue |
 | **イベントストリーミング** | MSK（Kafka） | Event Hubs | Pub/Sub | Streaming（Kafka互換） |
-| **検索** | OpenSearch Service | Azure AI Search | Vertex AI Search | OCI Search with OpenSearch |
-| **データパイプライン（ETL）** | Glue / MWAA | Data Factory / Synapse Pipelines | Dataflow / Cloud Composer | OCI Data Integration |
+| **検索** | OpenSearch Service | Foundry IQ (Azure AI Search) | Agent search | OCI Search with OpenSearch |
+| **データパイプライン（ETL）** | Glue / MWAA | Data Factory | Dataflow / Managed Service for Apache Airflow | OCI Data Integration |
 | **モニタリング** | CloudWatch | Azure Monitor | Cloud Monitoring | OCI Monitoring |
-| **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini Enterprise Agent Platform | OCI Enterprise AI |
+| **AI/LLMプラットフォーム** | Amazon Bedrock | Microsoft Foundry | Gemini platform | OCI Enterprise AI |
 
 :::note
-サービス名は急速に変更される可能性があります。Google Cloudは自社基準でAWS/Azureサービスをマッピングした[比較文書](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)を別途管理しています。
+サービス名は急速に変更される可能性があります。Google Cloudは自社基準でAWS/Azureサービスをマッピングした[比較文書](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)を別途管理しています。
 :::
 
 ## ベンダー別の特徴
@@ -65,15 +65,15 @@ description: "主要ベンダーの特徴、強み、マルチクラウド連携
 Amazonのeコマースインフラから出発したAWSは、成熟したサービスポートフォリオを保有しています。新しいサービスカテゴリを早期にリリースするケースが多く、グローバルなコミュニティとパートナーエコシステムが広範です。
 
 - **主な強み:** サービスの多様性、グローバルリージョン数、豊富なコミュニティ/ドキュメント
-- **差別化ポイント:** Amazon Bedrock（AI OSへ進化）、Nova 2モデルのリリース、きめ細かいIAM
-- **注意点:** サービス数が200以上と多く、初期選定に時間が必要。イグレスコスト構造を事前に確認すること
+- **差別化ポイント:** Amazon Bedrock、Nova 2モデル、きめ細かいIAM
+- **注意点:** サービス数が240以上と多く、初期選定に時間が必要。イグレスコスト構造を事前に確認すること
 
-### Azure — エンタープライズ統合の強者
+### Azure — エンタープライズ統合
 
 Microsoftのエンタープライズソフトウェアエコシステム（Microsoft 365、Active Directory、Dynamics 365）と緊密に統合されます。既存のMicrosoft環境を利用する企業にとって、導入経路が比較的明確です。
 
-- **主な強み:** Microsoft 365/AD統合、ハイブリッド（Azure Arc、Azure Stack）、エンタープライズ契約（EA）
-- **差別化ポイント:** Microsoft Foundry（旧Azure AI Foundry）、同一国内のリージョンペアで in-country DR が可能な場合、GitHub/VS Code統合
+- **主な強み:** Microsoft 365/AD統合、ハイブリッド（Azure Arc、Azure Local）、エンタープライズ契約（EA）
+- **差別化ポイント:** Microsoft Foundry（旧Azure AI Foundry）、同一地理内のリージョンペア（一部例外あり）で DR を設計できる場合、GitHub/VS Code統合
 - **注意点:** サービスのリブランディングが頻繁なため、最新名称を公式ドキュメントで確認すること。リージョンごとにサービス可用性が異なる場合がある
 
 ### Google Cloud — AI/MLとデータ分析
@@ -81,15 +81,15 @@ Microsoftのエンタープライズソフトウェアエコシステム（Micro
 Googleの検索・データ処理インフラから発展したGoogle Cloudは、AI/MLと大規模データ分析で差別化されています。グローバルVPC、SUD（自動割引）など独自の設計思想を持っています。
 
 - **主な強み:** AI/ML（Gemini Enterprise、TPU）、データ分析（BigQuery）、コンテナ（GKE）
-- **差別化ポイント:** Gemini Enterprise Agent Platform（旧Vertex AI）、グローバルVPC（リージョン非依存）、Shared Fateセキュリティモデル
+- **差別化ポイント:** Gemini platform（旧Vertex AI）、グローバルVPC（リージョン非依存）、Shared Fateセキュリティモデル
 - **注意点:** エンタープライズ導入時はサポートプランと現地語リソースの可用性を事前に確認すること
 
 ### OCI — データベースと価格競争力
 
 Oracleのデータベース技術力をクラウドに拡張したOCIは、Oracle DBワークロードに強みがあります。イグレスコストポリシーがマルチクラウド構成に有利な場合があり、専用ベアメタルインスタンスを提供します。
 
-- **主な強み:** Autonomous Database、Oracle DB最適化、イグレス無料枠（10TB/月）
-- **差別化ポイント:** OCI Enterprise AI（旧OCI Generative AI）、イグレス10TB/月無料、Dedicated Region（顧客DCへのOCI設置）
+- **主な強み:** Autonomous AI Database、Oracle DB最適化、イグレス無料枠（10TB/月）
+- **差別化ポイント:** OCI Enterprise AI（文書名 OCI Generative AI）、イグレス10TB/月無料、Dedicated Region（顧客DCへのOCI設置）
 - **注意点:** Oracle DB以外のワークロードはサービスカタログとサードパーティエコシステムの規模を事前に確認すること
 
 ## ベンダー間マルチクラウド連携サービス
@@ -109,34 +109,33 @@ Oracleのデータベース技術力をクラウドに拡張したOCIは、Oracl
 | サービス | ベンダー | 説明 |
 | --- | --- | --- |
 | **[Azure Arc](https://azure.microsoft.com/products/azure-arc/)** | Azure | AWS/Google Cloud/オンプレミスのサーバー、Kubernetes、DBをAzure Portalで統合管理 |
-| **[GKE Enterprise（旧Anthos）](https://cloud.google.com/kubernetes-engine/enterprise/docs)** | Google Cloud | AWS/Azure/オンプレミスのKubernetesをGoogle Cloudで統合管理 |
-| **[OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html)** | OCI | Azure/AWS/Google Cloudとの連携のための統合ソリューション |
+| **[GKE fleet](https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview)** | Google Cloud | Google Cloud内外のKubernetesクラスターをfleetとしてまとめて管理 |
+| **[Oracle Multicloud Hub](https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm)** | OCI | OCIコンソールでAWS、Azure、Google Cloudに接続されたOracleリソースとネットワーク対応を確認 |
 
 ## ベンダーが提供する公式比較資料
 
 ### Microsoft Azure
 
-Azureは、AWSおよびGoogle Cloudユーザー向けの移行ガイドを最も体系的に提供しています。
+Azureは、AWSおよびGoogle Cloudユーザー向けの移行ガイドを提供しています。
 
-- [AWSエキスパート向けAzure](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/)
-  - [AWSとAzureのサービス比較](https://learn.microsoft.com/ko-kr/azure/architecture/aws-professional/services)
-- [Google Cloudエキスパート向けAzure](https://learn.microsoft.com/ko-kr/azure/architecture/gcp-professional/)
+- [AWSエキスパート向けAzure](https://learn.microsoft.com/ja-jp/azure/architecture/aws-professional/)
+- [Google Cloudエキスパート向けAzure](https://learn.microsoft.com/ja-jp/azure/architecture/gcp-professional/)
 
 ### Google Cloud
 
-- [AWSおよびAzureサービスをGoogle Cloudと比較](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [AWSおよびAzureサービスをGoogle Cloudと比較](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
 
 ### Oracle Cloud
 
-- [OCI Migration Hub（オンプレミスおよび他クラウドからOCIへ）](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
+- [OracleオンプレミスアプリケーションをOCIへ移行](https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/)
 - [OCI Cloud Adoption Framework](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/home.htm)
 
 ### AWS
 
 AWSは他社と異なり直接的なサービス比較ページを提供していませんが、他ベンダーから移行するユーザー向けのガイドを提供しています。
 
-- [AWSへのクラウド移行](https://aws.amazon.com/ko/cloud-migration/)
-- [AWSサービス概要（全サービス一覧）](https://aws.amazon.com/ko/products/)
+- [AWSへのクラウド移行](https://aws.amazon.com/jp/migration-and-modernization/)
+- [AWSサービス概要（全サービス一覧）](https://aws.amazon.com/jp/products/)
 
 ## 性能比較の際の注意点
 
@@ -149,16 +148,15 @@ AWSは他社と異なり直接的なサービス比較ページを提供して�
 
 ### ベンダー公式ネットワーク性能資料
 
-- [AWS — Network Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
+- [AWS — Network Synthetic Monitor](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html)
 - [Azure — ネットワーク往復遅延時間統計](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
-- [Google Cloud — Performance Dashboard](https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
+- [Google Cloud — Performance Dashboard](https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview)
 
 ### 参考用測定ツール
 
 以下のツールは参考用であり、特定時点の測定結果がベンダーの全般的な性能を代表するものではありません。
 
-- [GCPing](https://gcping.com) — Google Cloudリージョン別レイテンシ測定
-- [Azure Speed Test 2.0](https://azurespeedtest.azurewebsites.net) — Azureリージョン別レイテンシ測定
+- [Azure Speed Test](https://www.azurespeed.com/Azure/Latency) — Azureリージョン別レイテンシ測定
 - [Kentik Cloud Latency Map](https://clm.kentik.com/) — マルチベンダーリージョン間レイテンシ
 - [Cloud Ping Test](https://cloudping.me) — マルチベンダー同時比較
 
@@ -179,6 +177,6 @@ AWSは他社と異なり直接的なサービス比較ページを提供して�
 ### コミュニティおよびリサーチ
 
 - [Synergy Research Group](https://www.srgresearch.com/) — クラウド市場シェアの四半期レポート
-- [Gartner Magic Quadrant for Cloud Infrastructure](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — クラウドベンダー評価
-- [CNCF Cloud Native Survey](https://www.cncf.io/reports/cncf-annual-survey-2024/) — クラウド採用状況統計
+- [Gartner Peer Insights: Strategic Cloud Platform Services](https://www.gartner.com/reviews/market/cloud-infrastructure-and-platform-services) — クラウドプラットフォームサービスのユーザー評価
+- [CNCF Cloud Native Survey](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/) — クラウドネイティブ採用状況統計
 - [Public Cloud Services Comparison](https://comparecloud.in) — コミュニティベースのサービス比較

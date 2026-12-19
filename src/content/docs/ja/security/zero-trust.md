@@ -43,11 +43,11 @@ graph LR
 
 | 領域 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **ネットワークアクセス (ZTNA)** | [Verified Access](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) — HTTP(S) + **TCP/SSH/RDP/DB** (TCPプロトコル対応 2024年12月GA)でVPNを代替可能 | [Entra Private Access](https://learn.microsoft.com/entra/global-secure-access/concept-private-access) | [BeyondCorp Enterprise](https://cloud.google.com/beyondcorp-enterprise/docs) | [Zero Trust Packet Routing](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm) |
+| **ネットワークアクセス (ZTNA)** | [Verified Access](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) — HTTP(S) + **TCP/SSH/RDP/DB** (TCPプロトコル対応 2025年2月GA)でVPNを代替可能 | [Entra Private Access](https://learn.microsoft.com/entra/global-secure-access/concept-private-access) | [Chrome Enterprise Premium](https://docs.cloud.google.com/chrome-enterprise-premium/docs) (旧BeyondCorp Enterprise) | [Zero Trust Packet Routing](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm) |
 | **IDベースのアクセス** | IAM + Identity Center | Entra ID + Conditional Access | IAM + Workload Identity Federation | Identity Domains + 動的グループ |
 | **マイクロセグメンテーション** | Security Groups + PrivateLink | NSG + Private Endpoints | VPC Service Controls + Firewall Rules | NSG + Network Path Analyzer |
-| **デバイス信頼** | Verified Accessデバイスポリシー | Intune + Conditional Access | BeyondCorpデバイス証明書 | — (サードパーティ連携) |
-| **ワークロード間認証** | IAM Role + STS、IAM for agents（Preview、SPIFFE準拠） | Managed Identity | Workload Identity Federation、Agent Identity（GA） | Instance Principal |
+| **デバイス信頼** | Verified Accessデバイスポリシー | Intune + Conditional Access | Chrome Enterprise Premiumデバイス証明書 | — (サードパーティ連携) |
+| **ワークロード間認証** | IAM Role + STS、IAM for agents（Preview、SPIFFE準拠） | Managed Identity、Entra Agent ID（GA） | Workload Identity Federation、Agent Identity（GA） | Instance Principal |
 
 ## 既存のVPCモデルとの関係
 
@@ -178,7 +178,7 @@ Zero Trustは**セキュリティモデル**(哲学)であり、IAMは**実装�
 
 ### Google Cloud
 
-- [Google BeyondCorp Enterprise](https://cloud.google.com/beyondcorp-enterprise/docs)
+- [Google Chrome Enterprise Premium (旧BeyondCorp Enterprise)](https://docs.cloud.google.com/chrome-enterprise-premium/docs)
 
 ### OCI
 

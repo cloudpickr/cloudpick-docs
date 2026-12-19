@@ -43,11 +43,11 @@ graph LR
 
 | 영역 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **네트워크 접근 (ZTNA)** | [Verified Access](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) — HTTP(S) + **TCP/SSH/RDP/DB** (TCP 프로토콜 지원 2024.12 GA)로 VPN 대체 가능 | [Entra Private Access](https://learn.microsoft.com/entra/global-secure-access/concept-private-access) | [BeyondCorp Enterprise](https://cloud.google.com/beyondcorp-enterprise/docs) | [Zero Trust Packet Routing](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm) |
+| **네트워크 접근 (ZTNA)** | [Verified Access](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) — HTTP(S) + **TCP/SSH/RDP/DB** (TCP 프로토콜 지원 2025.02 GA)로 VPN 대체 가능 | [Entra Private Access](https://learn.microsoft.com/entra/global-secure-access/concept-private-access) | [Chrome Enterprise Premium](https://docs.cloud.google.com/chrome-enterprise-premium/docs) (구 BeyondCorp Enterprise) | [Zero Trust Packet Routing](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm) |
 | **ID 기반 접근** | IAM + Identity Center | Entra ID + Conditional Access | IAM + Workload Identity Federation | Identity Domains + 동적 그룹 |
 | **마이크로세그멘테이션** | Security Groups + PrivateLink | NSG + Private Endpoints | VPC Service Controls + Firewall Rules | NSG + Network Path Analyzer |
-| **디바이스 신뢰** | Verified Access 디바이스 정책 | Intune + Conditional Access | BeyondCorp 디바이스 인증서 | — (서드파티 연동) |
-| **워크로드 간 인증** | IAM Role + STS, IAM for agents (Preview, SPIFFE 호환) | Managed Identity | Workload Identity Federation, Agent Identity (GA) | Instance Principal |
+| **디바이스 신뢰** | Verified Access 디바이스 정책 | Intune + Conditional Access | Chrome Enterprise Premium 디바이스 인증서 | — (서드파티 연동) |
+| **워크로드 간 인증** | IAM Role + STS, IAM for agents (Preview, SPIFFE 호환) | Managed Identity, Entra Agent ID (GA) | Workload Identity Federation, Agent Identity (GA) | Instance Principal |
 
 ## 기존 VPC 모델과의 관계
 
@@ -178,7 +178,7 @@ Zero Trust는 **보안 모델**(철학)이고, IAM은 **구현 수단**입니다
 
 ### Google Cloud
 
-- [Google BeyondCorp Enterprise](https://cloud.google.com/beyondcorp-enterprise/docs)
+- [Google Chrome Enterprise Premium (구 BeyondCorp Enterprise)](https://docs.cloud.google.com/chrome-enterprise-premium/docs)
 
 ### OCI
 

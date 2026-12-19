@@ -43,11 +43,11 @@ graph LR
 
 | Area | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| **Network access (ZTNA)** | [Verified Access](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) — supports HTTP(S) plus **TCP/SSH/RDP/DB** (TCP protocol support reached GA in December 2024), can replace VPN | [Entra Private Access](https://learn.microsoft.com/entra/global-secure-access/concept-private-access) | [BeyondCorp Enterprise](https://cloud.google.com/beyondcorp-enterprise/docs) | [Zero Trust Packet Routing](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm) |
+| **Network access (ZTNA)** | [Verified Access](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) — supports HTTP(S) plus **TCP/SSH/RDP/DB** (TCP protocol support reached GA in February 2025), can replace VPN | [Entra Private Access](https://learn.microsoft.com/entra/global-secure-access/concept-private-access) | [Chrome Enterprise Premium](https://docs.cloud.google.com/chrome-enterprise-premium/docs) (formerly BeyondCorp Enterprise) | [Zero Trust Packet Routing](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm) |
 | **Identity-based access** | IAM + Identity Center | Entra ID + Conditional Access | IAM + Workload Identity Federation | Identity Domains + dynamic groups |
 | **Microsegmentation** | Security Groups + PrivateLink | NSG + Private Endpoints | VPC Service Controls + Firewall Rules | NSG + Network Path Analyzer |
-| **Device trust** | Verified Access device policies | Intune + Conditional Access | BeyondCorp device certificates | — (third-party integration) |
-| **Workload-to-workload authentication** | IAM Role + STS, IAM for agents (Preview, SPIFFE-compliant) | Managed Identity | Workload Identity Federation, Agent Identity (GA) | Instance Principal |
+| **Device trust** | Verified Access device policies | Intune + Conditional Access | Chrome Enterprise Premium device certificates | — (third-party integration) |
+| **Workload-to-workload authentication** | IAM Role + STS, IAM for agents (Preview, SPIFFE-compliant) | Managed Identity, Entra Agent ID (GA) | Workload Identity Federation, Agent Identity (GA) | Instance Principal |
 
 ## Relationship to the Existing VPC Model
 
@@ -178,7 +178,7 @@ Zero Trust is a **security model** (a philosophy), and IAM is the **implementati
 
 ### Google Cloud
 
-- [Google BeyondCorp Enterprise](https://cloud.google.com/beyondcorp-enterprise/docs)
+- [Google Chrome Enterprise Premium (formerly BeyondCorp Enterprise)](https://docs.cloud.google.com/chrome-enterprise-premium/docs)
 
 ### OCI
 

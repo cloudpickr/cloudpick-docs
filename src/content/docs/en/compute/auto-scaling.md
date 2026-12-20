@@ -3,7 +3,7 @@ title: "Auto Scaling"
 description: "Compares VM auto scaling, predictive scaling, and application-level scaling across vendors."
 ---
 
-> Last reviewed: September 2026
+> Last reviewed: December 2026
 
 ## Overview
 

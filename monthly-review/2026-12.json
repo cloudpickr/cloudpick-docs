@@ -44707,6 +44707,369 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "96699e39feebd9c473ce52b9",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog now supports built-in lineage for data and AI assets (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4c9ed6682663b8e0804da252",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog now supports built-in lineage for data and AI assets (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3328bb427828b40ea822e83e",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Amazon S3 Files now supports mounting from agents outside your VPC (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "eed5e3e858996f7bc0fc1ca7",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Amazon S3 Files now supports mounting from agents outside your VPC (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "de5fdfcc0210f364f0a7f292",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon SageMaker AI announces SageMaker AI optimizer, an agent-guided experience to evaluate, improve, and monitor models (https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6dd22a043c3c67be03ed5000",
+      "path": "src/content/docs/ko/about-cloud/decision-framework.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog adds Snowflake and Databricks integrations for search and query (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c5bcf83775edc4be43713888",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS simplifies trusted identity propagation (TIP) and extends it to IAM federation across analytics and storage (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-for-analytics-and-storage)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-for-analytics-and-storage",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5ce7433503b9ad946e8e9a47",
+      "path": "src/content/docs/ko/about-cloud/decision-framework.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog now supports automatic metadata ingestion, annotation, and semantic search for your datasets (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "65aa0b8d7edb91283de5abd8",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS simplifies trusted identity propagation (TIP) and extends it to IAM federation across analytics and storage (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-analytics-and-storage/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-analytics-and-storage/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2cd9aed6bc641c0faba9a49e",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer helps agents resolve cases faster with AI-powered case assistance (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-ai-case-assistance/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-ai-case-assistance/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5f590f9a0206e9894f4c7ae6",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Virtual Private Cloud (Amazon VPC) SSE connect helps secure network access (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "afc7c48225d9eff036773756",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Amazon Virtual Private Cloud (Amazon VPC) SSE connect helps secure network access (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b67620a19743642c7676d263",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "AWS announces gated preview of Amazon EC2 at the edge (https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3b89584fd91602477943834c",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "AWS announces gated preview of Amazon EC2 at the edge (https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "709e4fb678ebd3272fce04f3",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer now offers an AI-driven experience in the agent workspace (https://aws.amazon.com/about-aws/whats-new/2026/11/connect-customer-ai-agent-workspace/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/connect-customer-ai-agent-workspace/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "dde947bcfcb58453480cc3b3",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer agent workspace now supports real-time data integration (https://aws.amazon.com/about-aws/whats-new/2026/11/connect-realtime-data-integration/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/connect-realtime-data-integration/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2f760ebcb305055b782ffa79",
+      "path": "src/content/docs/ko/about-cloud/why-multicloud.md",
+      "axis": 2,
+      "reason": "AWS announces the Multicloud Placement Advisor (https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "aebed226161ffe7562c56fa3",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "Amazon SageMaker AI now supports automatic cataloging of AI assets in AWS Glue Data Catalog (https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c7146b6da4f46af5e2a27969",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon SageMaker AI now supports automatic cataloging of AI assets in AWS Glue Data Catalog (https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "242d367134da8e466404ab3a",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS announces the public preview of AWS IAM Credential Broker (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "464735a952300298955faba5",
+      "path": "src/content/docs/ko/about-cloud/iam-overview.md",
+      "axis": 2,
+      "reason": "AWS announces the public preview of AWS IAM Credential Broker (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ffaa09a7f559b8a67b791d6f",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "AWS Backup now protects on-premises and self-managed workloads (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "241565f72956121411155b08",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "AWS Systems Manager Cloud Extensions is now generally available (https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e5cfc4975428a61e2f8f8b2f",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "AWS Systems Manager Cloud Extensions is now generally available (https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a83a5680bc00af66e8786b3d",
+      "path": "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
+      "axis": 2,
+      "reason": "Security Command Center (https://docs.cloud.google.com/release-notes#December_12_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_12_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1f9ab9839845d5289c1bce10",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 2,
+      "reason": "Security Command Center (https://docs.cloud.google.com/release-notes#December_12_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_12_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2e6fab23e84f97840ef18130",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "Security Command Center (https://docs.cloud.google.com/release-notes#December_12_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_12_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "78bcb83f9065a7dc05e2826c",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_13_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_13_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5cbcc91d1e3e3ccfd13d6570",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_13_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_13_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5e3f76667d6349b1f66aaad8",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Agent Platform Workbench (https://docs.cloud.google.com/release-notes#December_13_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_13_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a8fa8865c33ace5a93432473",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Spark (https://docs.cloud.google.com/release-notes#December_13_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_13_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5d41bfd3b254b321256575e9",
+      "path": null,
+      "axis": 3,
+      "reason": "AgentCore payments introduces agentic commerce capabilities, with Stripe, PayPal and Amazon Pay (https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9c960923c99b61b140a3e3fb",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Bedrock AgentCore runtime adds x86 support (https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -45303,7 +45666,7 @@
       "2026-12-11": {
         "aws": "complete",
         "gcp": "complete",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "complete"
       },
       "2026-10-24": {
@@ -45314,9 +45677,9 @@
       },
       "2026-12-12": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-10-25": {
         "aws": "complete",
@@ -45325,10 +45688,10 @@
         "oci": "complete"
       },
       "2026-12-13": {
-        "aws": "provisional",
-        "gcp": "provisional",
+        "aws": "complete",
+        "gcp": "complete",
         "azure": "provisional",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-26": {
         "aws": "complete",
@@ -45379,6 +45742,12 @@
         "oci": "provisional"
       },
       "2026-12-19": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-20": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -45825,7 +46194,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-11-30T08:32:48.870Z",
+        "aws": "2026-12-20T05:10:27.183Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -45965,7 +46334,7 @@
       "2026-12-11": {
         "aws": "2026-12-18T05:29:46.650Z",
         "gcp": "2026-12-19T05:21:10.263Z",
-        "azure": "2026-12-12T14:52:30.474Z",
+        "azure": "2026-12-20T05:10:27.183Z",
         "oci": "2026-12-19T05:21:10.263Z"
       },
       "2026-10-24": {
@@ -45976,9 +46345,9 @@
       },
       "2026-12-12": {
         "aws": "2026-12-19T05:21:10.263Z",
-        "gcp": "2026-12-13T13:32:26.960Z",
-        "azure": "2026-12-13T13:32:26.960Z",
-        "oci": "2026-12-13T13:32:26.960Z"
+        "gcp": "2026-12-20T05:10:27.183Z",
+        "azure": "2026-12-20T05:10:27.183Z",
+        "oci": "2026-12-20T05:10:27.183Z"
       },
       "2026-10-25": {
         "aws": "2026-12-13T13:32:26.960Z",
@@ -45987,10 +46356,10 @@
         "oci": "2026-12-13T13:32:26.960Z"
       },
       "2026-12-13": {
-        "aws": "2026-12-14T14:18:46.276Z",
-        "gcp": "2026-12-14T14:18:46.276Z",
+        "aws": "2026-12-20T05:10:27.183Z",
+        "gcp": "2026-12-20T05:10:27.183Z",
         "azure": "2026-12-14T14:18:46.276Z",
-        "oci": "2026-12-14T14:18:46.276Z"
+        "oci": "2026-12-20T05:10:27.183Z"
       },
       "2026-10-26": {
         "aws": "2026-12-14T14:18:46.276Z",
@@ -46041,10 +46410,16 @@
         "oci": "2026-12-19T05:21:10.263Z"
       },
       "2026-12-19": {
-        "aws": "2026-12-19T05:21:10.263Z",
-        "gcp": "2026-12-19T05:21:10.263Z",
-        "azure": "2026-12-19T05:21:10.263Z",
-        "oci": "2026-12-19T05:21:10.263Z"
+        "aws": "2026-12-20T05:10:27.183Z",
+        "gcp": "2026-12-20T05:10:27.183Z",
+        "azure": "2026-12-20T05:10:27.183Z",
+        "oci": "2026-12-20T05:10:27.183Z"
+      },
+      "2026-12-20": {
+        "aws": "2026-12-20T05:10:27.183Z",
+        "gcp": "2026-12-20T05:10:27.183Z",
+        "azure": "2026-12-20T05:10:27.183Z",
+        "oci": "2026-12-20T05:10:27.183Z"
       }
     }
   },

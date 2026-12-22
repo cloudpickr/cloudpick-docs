@@ -47959,7 +47959,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -47969,7 +47969,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -47979,7 +47979,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -47989,7 +47989,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -48054,7 +48054,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -48084,7 +48084,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -48174,7 +48174,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-21T05:47:56Z",
+        "checked_at": "2026-12-22T06:48:08Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -54307,7 +54307,12 @@
         "paths": [
           "src/content/docs/ko/about-cloud/iam-overview.md",
           "src/content/docs/ko/ai/agent-adoption.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "ef2a4c4c9d2da70ba2f01851fa6741450e11d49c61a28bbc6b30803e42ca0737",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/iam/docs"
       },
       "https://docs.cloud.google.com/iam/docs/release-notes": {
         "paths": [
@@ -54322,7 +54327,10 @@
       "https://docs.cloud.google.com/iap/docs/using-tcp-forwarding": {
         "paths": [
           "src/content/docs/ko/devops/remote-access.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "unverified",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://docs.cloud.google.com/kubernetes-engine/docs": {
         "paths": [
@@ -54337,22 +54345,40 @@
       "https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "602803bbd00809105f11394018a1d20708dabc59901faa082521c4fa0f94dbef",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/kubernetes-engine/docs/add-on/slurm-on-gke/concepts/overview"
       },
       "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips": {
         "paths": [
           "src/content/docs/ko/devops/kubernetes-operations.mdx"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "55d9665f6920a192344b922d9b6e2fb5262edd0369f97490ff897e0a7bede4ea",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips"
       },
       "https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview": {
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "f2c0a2868b3ec909d014535cadc7a00a642c275c012dc31ad882e5022db3581a",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview"
       },
       "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "unverified",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features": {
         "paths": [
@@ -54365,58 +54391,111 @@
       "https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs": {
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "7dbe8d684ce79974c557d188126261e5f990180e93ace9727cc3414a0c1e43f6",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs"
       },
       "https://docs.cloud.google.com/lakehouse/docs": {
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "94117fbbd640ff7d1351f5afb7efdbc546755a9444da4df6877001c22a81ad3e",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/lakehouse/docs"
       },
       "https://docs.cloud.google.com/load-balancing/docs/agent-gateway": {
         "paths": [
           "src/content/docs/ko/networking/api-gateway.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "1b47aaf4f33c2b8843457c32c725596a6d38703f38ad7bdb53fbafb46757466d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/load-balancing/docs/agent-gateway"
       },
       "https://docs.cloud.google.com/logging/docs": {
         "paths": [
           "src/content/docs/ko/devops/monitoring.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "adf426542349ac216ecdaee8eaafb832ae74cb466bc31955bc6eded9c3ac7b03",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/logging/docs"
       },
       "https://docs.cloud.google.com/mainframe-assessment-tool/docs/overview": {
         "paths": [
           "src/content/docs/ko/compute/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "f2f36977507956fb8419a8f7e908963a4af4daa7266abdaf7ecc64a94badcc5c",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/mainframe-assessment-tool/docs/overview"
       },
       "https://docs.cloud.google.com/mainframe-dual-run/docs/dual-run-overview": {
         "paths": [
           "src/content/docs/ko/compute/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "b277f55504dc32178a0d8a528b483a218e25a9a17688606a235b66f0a96ee8ea",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/mainframe-dual-run/docs/dual-run-overview"
       },
       "https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview": {
         "paths": [
           "src/content/docs/ko/database/messaging.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "8255155d8f83e7b1435835c532e3fb88c03cebe2af48ae0ae065c1137f0dc5ca",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview"
       },
       "https://docs.cloud.google.com/managed-spark/docs/release-notes": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "unverified",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://docs.cloud.google.com/migrate/containers/docs": {
         "paths": [
           "src/content/docs/ko/compute/migration.md",
           "src/content/docs/ko/compute/modernization.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "1b8a2af255826a800c1107fa8f9768688b52bed307ac449adf8c492d2b6c675b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/migrate/containers/docs"
       },
       "https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0": {
         "paths": [
           "src/content/docs/ko/compute/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "e5c5bad0234ff3eb89be5b4e21e9f3dc83e731d20bdc3f89f43661a8107572ef",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0"
       },
       "https://docs.cloud.google.com/migration-center/docs": {
         "paths": [
           "src/content/docs/ko/compute/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "c410a39026122f6225d9af55b3f927085e73bf62be5d950fc39a0a2547c0c279",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/migration-center/docs"
       },
       "https://docs.cloud.google.com/model-armor/release-notes": {
         "paths": [
@@ -54431,7 +54510,12 @@
       "https://docs.cloud.google.com/monitoring/docs": {
         "paths": [
           "src/content/docs/ko/devops/monitoring.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "609efc7acde6b2e1a7db79c4e2533173aa8dfe1f123c4bd34f7e1dae50e7e128",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/monitoring/docs"
       },
       "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview": {
         "paths": [
@@ -54456,93 +54540,181 @@
       "https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview": {
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "d863e35274deea350f8e2933a679b81c006b8c4e88093d6285b0e5312cf1fc83",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview"
       },
       "https://docs.cloud.google.com/organization-policy/overview": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "0d393b0032f5ea68fa9b88a7b7377dfe704790155c04413eec90948bf0d3e97a",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/organization-policy/overview"
       },
       "https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview": {
         "paths": [
           "src/content/docs/ko/security/iam.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "cd5e6031e04578a3a65575a1c848aac90e2823817f2fc6621b6d42fbae3d636e",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview"
       },
       "https://docs.cloud.google.com/recommender/docs": {
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "a21e97cf3adf1e499a1191c93347bb955dfa7437fa3429115596c40fd8d81f60",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/recommender/docs"
       },
       "https://docs.cloud.google.com/run/docs": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md",
           "src/content/docs/ko/compute/serverless.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "8f75ba6cccd35c686560cf6acabf98b24a71af93e27cd8c4cf644810ce3f4728",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/run/docs"
       },
       "https://docs.cloud.google.com/sdk/docs/install-sdk": {
         "paths": [
           "src/content/docs/ko/about-cloud/console-cli-sdk.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "b9006bbbb90f72e55b61035ac1dbf302d163974df7176fb1c5b1aad35f1d122d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/sdk/docs/install-sdk"
       },
       "https://docs.cloud.google.com/security-command-center/docs": {
         "paths": [
           "src/content/docs/ko/devops/patch-and-vulnerability.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "532fd9afd072587f87a96ddaef9500a77403941642f30188737248bc1cf2eb33",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/security-command-center/docs"
       },
       "https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "5f4ac6daa6fd050dd7341db632f29b57cb322d8b1104edadb0f2f9fcebd8ee7d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/security-command-center/docs/concepts-web-security-scanner-overview"
       },
       "https://docs.cloud.google.com/service-mesh/docs": {
         "paths": [
           "src/content/docs/ko/compute/service-mesh.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "74c6dbedcbf35435e393e8efbf5876b6c4e2c44fad05ae00129a4dde181b217b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/service-mesh/docs"
       },
       "https://docs.cloud.google.com/shell/docs": {
         "paths": [
           "src/content/docs/ko/about-cloud/console-cli-sdk.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "d3d4adc1e18cf95ce0bead2de65a07d6aa6625eb676dfa9cf0729a61fc4ae789",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/shell/docs"
       },
       "https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "d3b21a735e9519f52fe26fcd3d8c026521f926b97e0233e795a9d9218a8384d2",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud"
       },
       "https://docs.cloud.google.com/support/docs": {
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "d03759c3e2edd836d41d700568ccb0d648fb64033ac9a8f3a9e790333b3b7259",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/support/docs"
       },
       "https://docs.cloud.google.com/trace/docs": {
         "paths": [
           "src/content/docs/ko/devops/monitoring.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "024151b50494deb1252e50aa0eb6deb7f4901c518017af85c8aaf4ea6ffdc29b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/trace/docs"
       },
       "https://docs.cloud.google.com/transfer-appliance/docs/4.0/overview": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "dace5f59a06a10beb45c22a143ee487ec8d62c58f96b91982ad7f2a5791c332e",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/transfer-appliance/docs/4.0/overview"
       },
       "https://docs.cloud.google.com/workflows/docs": {
         "paths": [
           "src/content/docs/ko/compute/serverless.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "008626e3e498d75a13e06d2c0040d067d40a6589905a4b6acd5d0ec345f686d7",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/workflows/docs"
       },
       "https://docs.cohere.com/docs/crafting-effective-prompts": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "59304061df15fa7f37572dea1702226c23414b09490aad520ff14e770f85d2f6",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cohere.com/docs/crafting-effective-prompts"
       },
       "https://docs.cohere.com/docs/tool-use-overview": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "909687adc8a34d1608fde60e5bdafb2a5a13bdf750d04009629a6af4fbe5e60f",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cohere.com/docs/tool-use-overview"
       },
       "https://docs.crossplane.io/latest/": {
         "paths": [
           "src/content/docs/ko/devops/platform-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "unverified",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://docs.datadoghq.com/llm_observability/": {
         "paths": [
@@ -54555,17 +54727,32 @@
       "https://docs.github.com/en/code-security/how-tos/secure-your-secrets": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "9ccaa11c5bb84516637834cdbdf77fe8921f9484f0a78debe422afa9ad1058ab",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.github.com/en/code-security/how-tos/secure-your-secrets"
       },
       "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "df4cb7ac46a141201c4f50c8b3bbd8f68217099559401450b29dcc0c1123b044",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain"
       },
       "https://docs.grok.com/developers/models": {
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "71f8c74c24f3c55add4e4dd1a85372b7bf17daf4d6eec1975a240f95148db608",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.grok.com/developers/models"
       },
       "https://docs.mistral.ai/": {
         "paths": [
@@ -54672,7 +54859,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/Bastion/Reference/bastionpolicyreference.htm": {
         "paths": [
           "src/content/docs/ko/devops/remote-access.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "0991f7a939b7ef54e89cc724c0a8e8d27986b4ada1dbf1bf369ff2ee33107ba0",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/Bastion/Reference/bastionpolicyreference.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm": {
         "paths": [
@@ -54717,7 +54909,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/oracle-cloud-universal-credits-subscriptions.htm": {
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "f9c3587be81061389404be8ce2c6beed7bef003eb9ce730d99e76c2bc738659a",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/oracle-cloud-universal-credits-subscriptions.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/Billing/home.htm": {
         "paths": [
@@ -54835,7 +55032,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/Compute/gpu-quick-start/amd/MI300X/README-MI300X.htm": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "cdc526b833eb1e2981c91140e6921fce1f0bb5496abb8b54678ce04038669773",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/Compute/gpu-quick-start/amd/MI300X/README-MI300X.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm": {
         "paths": [
@@ -54934,7 +55136,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/General/organization/organization_management_overview.htm": {
         "paths": [
           "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "84b5a36234426ecd636ab7040f713565ea22105549dfe24237bf1851d7cc4c31",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/General/organization/organization_management_overview.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcompartments.htm": {
         "paths": [
@@ -55067,7 +55274,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/Object/data-migration.htm": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "60eefa12ee7eab8e5c1c13e926030fc05fa77cbfa423486fec566209d80271c6",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/Object/data-migration.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/Object/home.htm": {
         "paths": [
@@ -55217,7 +55429,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/cloud-guard/home.htm": {
         "paths": [
           "src/content/docs/ko/ai/agent-adoption.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "0a2d2720f0d63cdd71518c0090f658963e8c1b1a634db4ec678b85290324da82",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/cloud-guard/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/cloud-migration/home.htm": {
         "paths": [
@@ -55313,17 +55530,32 @@
       "https://docs.oracle.com/en-us/iaas/Content/kafka/home.htm": {
         "paths": [
           "src/content/docs/ko/database/messaging.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "b1a17e638ffcbd4717a203128d0623c7ea32ae286bed1065f420140d30315f4d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/kafka/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm": {
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "e9e9fce0d405cf7970a13932b7a6d9cd91fd71500556d15dc0000023f8e8df51",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/multicloud-hub/overview.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm": {
         "paths": [
           "src/content/docs/ko/database/cache.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "1113d4bbe1da564c0c62f4031e6617d0451c652d5d9414ff74b14e0f1ae79c01",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/queue/home.htm": {
         "paths": [
@@ -55338,7 +55570,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/scanning/home.htm": {
         "paths": [
           "src/content/docs/ko/devops/patch-and-vulnerability.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "e748b8f0bec67d26ea7d7e3e702128bd43a8ab263ae757ee401857cc9d89d9d3",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/scanning/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/search-opensearch/home.htm": {
         "paths": [
@@ -55353,7 +55590,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/secret-management/home.htm": {
         "paths": [
           "src/content/docs/ko/security/secrets.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "e2e13320bf5dd75389d9b7ee26c6b847e1085b1becc1c56425f1a9ab946d984c",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/secret-management/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/security-zone/home.htm": {
         "paths": [
@@ -55369,7 +55611,12 @@
       "https://docs.oracle.com/en-us/iaas/Content/service-mesh/home.htm": {
         "paths": [
           "src/content/docs/ko/compute/service-mesh.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "e15e47a9917bca50c5d125c72a612b9f242bc51c116f718efcc6beaac4fe7b25",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/service-mesh/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/home.htm": {
         "paths": [
@@ -55394,7 +55641,12 @@
       "https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm": {
         "paths": [
           "src/content/docs/ko/devops/monitoring.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "c7b02b6231bc2660ed5bda612f60941279558c1b7abf31570398f6facd32120d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/application-performance-monitoring/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-data-guard.html": {
         "paths": [
@@ -55409,7 +55661,12 @@
       "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-intro-adb.html": {
         "paths": [
           "src/content/docs/ko/database/operations.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "061bbb2679420115ddf32abfbfa07cc85c9a1f7ab9b9de4c7ee61e76edfa7cc4",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-intro-adb.html"
       },
       "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html": {
         "paths": [
@@ -55424,7 +55681,12 @@
       "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/use-vectors-autonomous-database.html": {
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "c0c239c9e4a6db2e5acc0a8715736d4d4f1bff48e56276e8ca73ca8552d2d37a",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/use-vectors-autonomous-database.html"
       },
       "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html": {
         "paths": [
@@ -55501,7 +55763,12 @@
         "paths": [
           "src/content/docs/ko/database/search.md",
           "src/content/docs/ko/security/security-posture.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "6a46970cf45b8e4bce15102f155b26850fd785824330adc6675845d01bcb1e08",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/log-analytics/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/mysql-database/index.html": {
         "paths": [
@@ -55536,42 +55803,82 @@
       "https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm": {
         "paths": [
           "src/content/docs/ko/ai/agents.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "7565c1838a1f28eac261ce68c0d15877ac988726f397ca5fedb23db130a6b6ff",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm"
       },
       "https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "4ade0e712e75ee86751c6139cf70d5134cff9eed82e34a260367d9d3102f25e4",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm"
       },
       "https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "90c985f19a1a2ff4d4bbeb6e0f70aa7991221a24a39c54373ecd3aebcef8d114",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm"
       },
       "https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm": {
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "97dc266c36132bf8146010d39c3fe9002388239c31e3e19984280d1ee893572c",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm"
       },
       "https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/os/object/sync.html": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "6d9fff9cf4fd47e036fb9f187fd7d4bb5f494f8b1a0ea0ec08fc2063d35404a7",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/os/object/sync.html"
       },
       "https://docs.oracle.com/en/cloud/paas/analytics-cloud/": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "2b6787a2f9e1a4dbac8cc05556469aaf5cba654d396c1d335e4651e7f5738a0d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en/cloud/paas/analytics-cloud/"
       },
       "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "a9cc6d99049d28ebfbac89d5d2964d5b897de24c75b0d695b43c49581ef28595",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/about-autonomous-database-workloads.html"
       },
       "https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html": {
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "8507c6b46ba5fdd14c00f74a212177e432d13ee809ee621bf447e62c9f7e3e95",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html"
       },
       "https://docs.oracle.com/en/solutions/cis-oci-benchmark/": {
         "paths": [
@@ -55710,17 +56017,30 @@
       "https://docs.projectdiscovery.io/opensource/nuclei/overview": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "7fadb326c54469485cef06e0a88536a1aaa90b9813c40dad3fab064c5d397c55",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.projectdiscovery.io/opensource/nuclei/overview"
       },
       "https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/distributed-training.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "unverified",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://docs.ragas.io/en/stable/": {
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "7e175da8388caa73b21344d2e4f0df41379c6469008388759ae0035b865fc7b7",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.ragas.io/en/stable/"
       },
       "https://dodcio.defense.gov/cmmc/": {
         "paths": [
@@ -55741,7 +56061,12 @@
       "https://dora.dev/guides/dora-metrics/": {
         "paths": [
           "src/content/docs/ko/devops/slo.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "bff4016709dd7f782a97406f9d631b95470e3639b2b08044a6a964491e1dd773",
+        "hash_kind": "visible-v1",
+        "final_url": "https://dora.dev/guides/dora-metrics/"
       },
       "https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916": {
         "paths": [
@@ -56138,7 +56463,12 @@
       "https://github.com/vibrantlabsai/ragas": {
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
-        ]
+        ],
+        "checked_at": "2026-12-22T06:48:08Z",
+        "status": "observed",
+        "hash": "819abb70fd2b5f0a6d7bbd51988f8ee4872122219f0cdaf9672baed3a47b4ac9",
+        "hash_kind": "visible-v1",
+        "final_url": "https://github.com/vibrantlabsai/ragas"
       },
       "https://github.github.com/gh-aw/": {
         "paths": [

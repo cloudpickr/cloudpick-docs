@@ -45653,6 +45653,908 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "c9e21e590a711d3ecd7a1141",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "AWS HealthOmics private workflows now support Requester Pays for Amazon S3 buckets (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cf13e6878361b16c0a8e3cf7",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS HealthOmics private workflows now support Requester Pays for Amazon S3 buckets (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9cfc17aaa8519be3a187a062",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer now provides APIs to manage agent time-off requests and balances (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9c2c5cb30ab5098248e60e80",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer now provides an event stream for agent time-off events (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a8b9608236f5a2f9b08f9b22",
+      "path": "src/content/docs/ko/security/iam.md",
+      "axis": 2,
+      "reason": "AWS Quick extends trusted identity propagation to IAM-federated users (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e78341672961db542bc3015f",
+      "path": "src/content/docs/ko/security/zero-trust.md",
+      "axis": 2,
+      "reason": "AWS Quick extends trusted identity propagation to IAM-federated users (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4b448dcd54905b53a1e3c1fe",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS Quick extends trusted identity propagation to IAM-federated users (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "83910e519a3ae60e63cdb371",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now supports multi-region fleets (https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-multi-region-fleets/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-multi-region-fleets/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "63ed7a5eba03849a04f1982d",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Amazon VPC Flow Logs adds support for AWS Transit Gateway NAT, routing policy, and firewall context (https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b70ad34fd96d9f2788d6bc36",
+      "path": "src/content/docs/ko/us/fedramp.md",
+      "axis": 2,
+      "reason": "Amazon OpenSearch Service multi-region failover expands to the AWS GovCloud (US) Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "025aaa8345f95a44a2b4c001",
+      "path": "src/content/docs/ko/us/itar.md",
+      "axis": 2,
+      "reason": "Amazon OpenSearch Service multi-region failover expands to the AWS GovCloud (US) Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "74f23d2d19fdcd211a61e3e3",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS Service Availability Updates (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-service-availability-updates/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-service-availability-updates/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d81735b52cc45d4dcc7dd7a4",
+      "path": "src/content/docs/ko/security/zero-trust.md",
+      "axis": 2,
+      "reason": "Amazon VPC now supports custom rule limits for individual security groups (https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5032a9f117fd105c49dc16ad",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon VPC now supports custom rule limits for individual security groups (https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "aa833de60ef78c77d8337a33",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Amazon VPC now supports custom rule limits for individual security groups (https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "72fe9af8ad403ecea5bd4a7d",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager (https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9cb3fe60b2d2ec505835e327",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager (https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "fa775fbf884526a2fb4d89e4",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager (https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6e8b883610bafcec9410a758",
+      "path": "src/content/docs/ko/us/fedramp.md",
+      "axis": 2,
+      "reason": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US) (https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "11e2fcc927ae02ecbc51e7d3",
+      "path": "src/content/docs/ko/us/itar.md",
+      "axis": 2,
+      "reason": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US) (https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "59c360f2a8450e19e2ca4a01",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "OpenAI Voyager program is now available to AWS customers in gated preview (https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "173dc225da7b5c6e38696383",
+      "path": "src/content/docs/ko/storage/object-storage.md",
+      "axis": 2,
+      "reason": "AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway (https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a83d85dbe2b7bdc0bd378dc7",
+      "path": "src/content/docs/ko/storage/block-and-file.md",
+      "axis": 2,
+      "reason": "AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway (https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4f1904f5cb81df0bf1082722",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway (https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "eaf482ba638de03824628121",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 2,
+      "reason": "Amazon WorkSpaces Applications adds AWS PrivateLink for Windows Desktop OS (https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5ef43504a9619fc17558e643",
+      "path": "src/content/docs/ko/compute/virtual-machines.md",
+      "axis": 2,
+      "reason": "Amazon WorkSpaces Applications adds AWS PrivateLink for Windows Desktop OS (https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7187d94d41f476752b3a228a",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Spark (https://docs.cloud.google.com/release-notes#December_16_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_16_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1ba7b6d069949d3899446861",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#December_16_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_16_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "46ad63bfb5235616277d7839",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#December_16_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_16_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2f82f1bdde4192a78e9d5daa",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#December_16_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_16_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "dac3498f0120f803d15187fc",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_16_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_16_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8f12973a5b9237e5c3ede722",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Airflow (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e787fa3e20397144878047c7",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Agent Assist (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e5127b3a994a115b049d2436",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for VMware (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "518eb4eb6f4c98729e646b75",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for bare metal (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5189ec733f547217940583fa",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Private Cloud (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "edf8efe6c3bd3374328c6601",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Private Cloud (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "13c68d2544ae176d679bde9a",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Cloud Database Migration Service (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "cee94f580f7e8ea6e97a9453",
+      "path": "src/content/docs/ko/database/analytics.md",
+      "axis": 2,
+      "reason": "Cloud Database Migration Service (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "021d00c52fe2f8852468e9aa",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ae5db00c85a5a036ac87cfe8",
+      "path": "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
+      "axis": 2,
+      "reason": "Security Command Center (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5cc67138f4561e02b5b27fbb",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "Security Command Center (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4941df36d6b77ad01c4739d3",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Cloud Run (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7b62ffef39f9502548f328af",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "Cloud Run functions (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "580f97656f32f76427c6130b",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "afa24a579d2de088c32369f0",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "502989c973a87d31046b7bd8",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7c192017284eb9643a334355",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "Backup and DR (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e64a712cc24dd1bae0466568",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "Backup and DR (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6bbe66ff66d753a6692e2f9b",
+      "path": "src/content/docs/ko/ai/vector-store.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Vector data type support in mssql-python (https://azure.microsoft.com/updates?id=583697)",
+      "source_url": "https://azure.microsoft.com/updates?id=583697",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1330ac479dad40b5cd0a5bc6",
+      "path": "src/content/docs/ko/ai/ai-ml.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Vector data type support in mssql-python (https://azure.microsoft.com/updates?id=583697)",
+      "source_url": "https://azure.microsoft.com/updates?id=583697",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9e22e03c31ace85234180cfd",
+      "path": "src/content/docs/ko/ai/getting-started.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Vector data type support in mssql-python (https://azure.microsoft.com/updates?id=583697)",
+      "source_url": "https://azure.microsoft.com/updates?id=583697",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ce3e857c37d30c703d6b651f",
+      "path": "src/content/docs/ko/ai/vector-store.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Vector data type support in tedious for Node.js (https://azure.microsoft.com/updates?id=583702)",
+      "source_url": "https://azure.microsoft.com/updates?id=583702",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1b8a2713ae504cfe4b9e0c80",
+      "path": "src/content/docs/ko/ai/ai-ml.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Vector data type support in tedious for Node.js (https://azure.microsoft.com/updates?id=583702)",
+      "source_url": "https://azure.microsoft.com/updates?id=583702",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7105060d81685d72958c06e5",
+      "path": "src/content/docs/ko/ai/getting-started.md",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Vector data type support in tedious for Node.js (https://azure.microsoft.com/updates?id=583702)",
+      "source_url": "https://azure.microsoft.com/updates?id=583702",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "785c4874ce4d9acdb601915f",
+      "path": "src/content/docs/ko/mcp.md",
+      "axis": 2,
+      "reason": "New tutorial: Use Cursor with LiteLLM on OCI Generative AI (https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5402537df3862d735c9b0108",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "New tutorial: Use Cursor with LiteLLM on OCI Generative AI (https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "27a41174e47516ac149f2c6b",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "New tutorial: Use Cursor with LiteLLM on OCI Generative AI (https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "50edae00119152e3874d9c70",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Support for Kubernetes version 1.36.6 (https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-36-6-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-36-6-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9784a14a53dbd3b38f4aa1f4",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Support for Kubernetes version 1.36.6 (https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-36-6-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-36-6-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5de2b89ebd333b2703e90aae",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Support for Kubernetes version 1.36.6 (https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-36-6-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-36-6-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f9a8add4b6e071f649d5cabe",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Support for Kubernetes version 1.35.10 (https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-35-10-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-35-10-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a8c859d328f4061f8ec1fc28",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Support for Kubernetes version 1.35.10 (https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-35-10-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-35-10-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "051cc704a427937eb928468c",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Support for Kubernetes version 1.35.10 (https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-35-10-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/conteng/conteng-K8s-1-35-10-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "33c4532bf20b84c6c85337a3",
+      "path": "src/content/docs/ko/database/cache.md",
+      "axis": 2,
+      "reason": "OCI Cache Supports Valkey 9.2 Cache Engine Version (https://docs.oracle.com/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "574a25ccdf855d66833f38cf",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "OCI Cache Supports Valkey 9.2 Cache Engine Version (https://docs.oracle.com/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "db296a9b0fa7a31e6559bf8d",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Connect Customer adds 50 new voices for agentic self-service (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-50-new-voices/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-50-new-voices/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6be2290620bb6d80cb85cc21",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Connect Customer Profiles now supports Amazon Connect Customer Global Resiliency (https://aws.amazon.com/about-aws/whats-new/2026/12/connect-profiles-global-resiliency/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-profiles-global-resiliency/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c9c9c70b268975c2fab5b894",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Connect Customer now supports four new locales for agentic voice experiences (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-4-new-locales/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-4-new-locales/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d97585eeb13a7701482c333e",
+      "path": null,
+      "axis": 3,
+      "reason": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock (https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "30e23bbf869ee6ab918511da",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Connect Customer simplifies Cases APIs for faster integration (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-simplifies-cases-apis)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-simplifies-cases-apis",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2820d4f2fd7ae4af3ad5b096",
+      "path": null,
+      "axis": 3,
+      "reason": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS (https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a03372150887b763ceb27f89",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon SQS now supports up to 100 message attributes (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "db8b9a7ddd2c46903251ce62",
+      "path": null,
+      "axis": 3,
+      "reason": "Unified Maintenance (https://docs.cloud.google.com/release-notes#December_16_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_16_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2fcf0183f8696a71f841d6b1",
+      "path": null,
+      "axis": 3,
+      "reason": "Container Optimized OS (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "05c4de81076b7a9846276e43",
+      "path": null,
+      "axis": 3,
+      "reason": "App Engine flexible environment Node.js (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bf7cc3eda2bc7903a7f982d3",
+      "path": null,
+      "axis": 3,
+      "reason": "App Engine standard environment Node.js (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "59c85f5117c8e9812708b2a5",
+      "path": null,
+      "axis": 3,
+      "reason": "Buildpacks (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ec34c8e4bf8b644c96e86c71",
+      "path": null,
+      "axis": 3,
+      "reason": "AlloyDB for PostgreSQL (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5491e88ee8ebcfa52e23bf2d",
+      "path": null,
+      "axis": 3,
+      "reason": "Knowledge Catalog (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2b5c1ec0d9a77804e908226d",
+      "path": null,
+      "axis": 3,
+      "reason": "Vertex AI Search (https://docs.cloud.google.com/release-notes#December_21_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_21_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "aab6c58febf5d2a037061e79",
+      "path": null,
+      "axis": 3,
+      "reason": "Device Data FHIR Service adds conditional updates, collection Bundles, and resource validation (https://docs.oracle.com/iaas/releasenotes/device-data-fhir/conditional-updates-collection-bundles.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/device-data-fhir/conditional-updates-collection-bundles.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -45989,7 +46891,7 @@
         "oci": "complete"
       },
       "2026-11-19": {
-        "aws": "failed",
+        "aws": "complete",
         "gcp": "complete",
         "azure": "complete",
         "oci": "complete"
@@ -46295,9 +47197,9 @@
         "oci": "complete"
       },
       "2026-12-15": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
-        "azure": "provisional",
+        "azure": "complete",
         "oci": "provisional"
       },
       "2026-10-28": {
@@ -46337,6 +47239,12 @@
         "oci": "provisional"
       },
       "2026-12-21": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-22": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -46663,7 +47571,7 @@
         "oci": "2026-11-19T07:32:08.092Z"
       },
       "2026-11-19": {
-        "aws": "2026-12-18T05:29:46.650Z",
+        "aws": "2026-12-22T06:47:58.602Z",
         "gcp": "2026-11-29T07:35:16.677Z",
         "azure": "2026-11-28T07:56:00.417Z",
         "oci": "2026-11-29T07:35:16.677Z"
@@ -46969,9 +47877,9 @@
         "oci": "2026-12-15T19:36:21.323Z"
       },
       "2026-12-15": {
-        "aws": "2026-12-16T11:46:19.930Z",
+        "aws": "2026-12-22T06:47:58.602Z",
         "gcp": "2026-12-21T05:47:45.751Z",
-        "azure": "2026-12-16T11:46:19.930Z",
+        "azure": "2026-12-22T06:47:58.602Z",
         "oci": "2026-12-21T05:47:45.751Z"
       },
       "2026-10-28": {
@@ -46982,15 +47890,15 @@
       },
       "2026-12-16": {
         "aws": "2026-12-17T05:59:01.691Z",
-        "gcp": "2026-12-17T05:59:01.691Z",
-        "azure": "2026-12-17T05:59:01.691Z",
-        "oci": "2026-12-17T05:59:01.691Z"
+        "gcp": "2026-12-22T06:47:58.602Z",
+        "azure": "2026-12-22T06:47:58.602Z",
+        "oci": "2026-12-22T06:47:58.602Z"
       },
       "2026-12-17": {
         "aws": "2026-12-18T05:29:46.650Z",
-        "gcp": "2026-12-18T05:29:46.650Z",
+        "gcp": "2026-12-22T06:47:58.602Z",
         "azure": "2026-12-18T05:29:46.650Z",
-        "oci": "2026-12-18T05:29:46.650Z"
+        "oci": "2026-12-22T06:47:58.602Z"
       },
       "2026-12-18": {
         "aws": "2026-12-19T05:21:10.263Z",
@@ -47011,10 +47919,16 @@
         "oci": "2026-12-21T05:47:45.751Z"
       },
       "2026-12-21": {
-        "aws": "2026-12-21T05:47:45.751Z",
-        "gcp": "2026-12-21T05:47:45.751Z",
-        "azure": "2026-12-21T05:47:45.751Z",
-        "oci": "2026-12-21T05:47:45.751Z"
+        "aws": "2026-12-22T06:47:58.602Z",
+        "gcp": "2026-12-22T06:47:58.602Z",
+        "azure": "2026-12-22T06:47:58.602Z",
+        "oci": "2026-12-22T06:47:58.602Z"
+      },
+      "2026-12-22": {
+        "aws": "2026-12-22T06:47:58.602Z",
+        "gcp": "2026-12-22T06:47:58.602Z",
+        "azure": "2026-12-22T06:47:58.602Z",
+        "oci": "2026-12-22T06:47:58.602Z"
       }
     }
   },

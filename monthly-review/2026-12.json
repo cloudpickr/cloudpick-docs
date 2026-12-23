@@ -46555,6 +46555,567 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "aba4dc6afe05e25ba560841a",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "Amazon EC2 High Memory U7i instances now available in AWS Asia Pacific (Thailand) region (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-thailand/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-thailand/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c52dcfd55f6e6e32642d434a",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Amazon EC2 High Memory U7i instances now available in AWS Asia Pacific (Thailand) region (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-thailand/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-thailand/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7e2631ace80f606da104cadc",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Amazon MSK Replicator is now available in AWS European Sovereign Cloud (Germany) region (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e4112f308be54cb95c7db218",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Amazon MSK Replicator is now available in AWS European Sovereign Cloud (Germany) region (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ad46a45393d6922376efd6fd",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "Amazon MSK Replicator is now available in AWS European Sovereign Cloud (Germany) region (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2e84c776c1b16187304b2fd8",
+      "path": "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
+      "axis": 2,
+      "reason": "AWS Security Hub now includes core capabilities at no additional charge (https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "41d9fcb086984e341ae936bc",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS IAM Identity Center now supports multiple external identity providers (https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9be189eda6a1561598e48ebe",
+      "path": "src/content/docs/ko/storage/object-storage.md",
+      "axis": 2,
+      "reason": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "905c2e58acf96e9d2f52fb50",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "989614ab08785aadfb58b090",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f8c80de40114ddb591a01f69",
+      "path": "src/content/docs/ko/storage/object-storage.md",
+      "axis": 2,
+      "reason": "Amazon S3 Files is now available in the AWS European Sovereign Cloud (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "19970351f451ecec4d0f3ad8",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "Amazon S3 Files is now available in the AWS European Sovereign Cloud (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ddd4fff5de51360bac29d52f",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Amazon S3 Files is now available in the AWS European Sovereign Cloud (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "aba584b6ddbdc742c62879ec",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS Organizations now protects primary email with multi-party approval (https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a11e5442ef8cc1ad224da884",
+      "path": "src/content/docs/ko/ai/prompt-engineering.md",
+      "axis": 2,
+      "reason": "AWS Organizations now protects primary email with multi-party approval (https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2dedf1997530f773ca894cea",
+      "path": "src/content/docs/ko/devops/cicd.md",
+      "axis": 2,
+      "reason": "AWS Organizations now protects primary email with multi-party approval (https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e21dbace5a21717beed0cdc6",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS Account Management now supports self-service account reopening (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0665814e5f1cbdae414c1b11",
+      "path": "src/content/docs/ko/security/secrets.md",
+      "axis": 2,
+      "reason": "AWS Account Management now supports self-service account reopening (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f90388aa7fdff580f62d52e7",
+      "path": "src/content/docs/ko/compute/serverless.md",
+      "axis": 2,
+      "reason": "AWS Account Management now supports self-service account reopening (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "386bf078ae0549d8073ba550",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Cloud SQL for PostgreSQL (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "54ac45cf2bee5f0eb0e26970",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "Backup and DR (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c2318a472c5ea6f22b4ec460",
+      "path": "src/content/docs/ko/storage/backup.md",
+      "axis": 2,
+      "reason": "Backup and DR (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "beda99c5f50eb468c3f287a2",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Cloud SQL for MySQL (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c8fee5ddb06d78eeaa9cb78e",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1669e0630816ecdc17ac2092",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "VPC Service Controls (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2d28b8a3ea5a0c9696fbd962",
+      "path": "src/content/docs/ko/governance/landing-zone.md",
+      "axis": 2,
+      "reason": "VPC Service Controls (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bed3c4bf5741af81d80acc8d",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b75cbf90dd4a89e3906a8e1d",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for VMware (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "afd2fcb897573412a5788762",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for bare metal (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8adf9d075ac2db0536939711",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Agent Assist (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a3786803b0f0dcdcb571de20",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3ce3e0b2deadc20cd89c4832",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b37b3fdbf7a86b692ccb7c60",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "98a758cd033edb8d03bae2a7",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "6ab7bea8cea592190b7548f3",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "aeb99391001137ec922786a1",
+      "path": "src/content/docs/ko/governance/exit-strategy.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4385147139b0979ea6fa9944",
+      "path": "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
+      "axis": 2,
+      "reason": "[Launched] Generally Available: Service Tags for Inbound Access Rules in network security perimeter (https://azure.microsoft.com/updates?id=583641)",
+      "source_url": "https://azure.microsoft.com/updates?id=583641",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e0f880ebd6e01f1b47e82f8d",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters (https://azure.microsoft.com/updates?id=571509)",
+      "source_url": "https://azure.microsoft.com/updates?id=571509",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f3c5a848c0ac840c5ce2adbc",
+      "path": "src/content/docs/ko/about-cloud/decision-framework.md",
+      "axis": 2,
+      "reason": "[In preview] Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters (https://azure.microsoft.com/updates?id=571509)",
+      "source_url": "https://azure.microsoft.com/updates?id=571509",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bc6e27ad0d4e89a438e6607b",
+      "path": null,
+      "axis": 3,
+      "reason": "AWS Clean Rooms supports larger worker types up to 32 vCPU for PySpark (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-clean-rooms-32-vcpu-worker-types-pyspark)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-clean-rooms-32-vcpu-worker-types-pyspark",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0946a51f7cfe27149af52a4c",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EMR on EC2 is now available in Middle East (Saudi Arabia) and South America (Chile) (https://aws.amazon.com/about-aws/whats-new/2026/12/emr-ec2-saudi-arabia-chile/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/emr-ec2-saudi-arabia-chile/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5eb840f5eb97689876825654",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Cognito now supports shared managed login branding (https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-shared-branding/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-shared-branding/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "117a8f4867f24d994f5498c0",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon RDS for PostgreSQL announces Extended Support minor versions 13.23-rds.20261112 ,12.22-rds.20261113, and 11.22-rds.20261202 (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-postgresql-extended-support/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-postgresql-extended-support/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e3e2a8772b973e9991165c44",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon RDS Custom now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7a2c4ab7db5bab0d477eea43",
+      "path": null,
+      "axis": 3,
+      "reason": "Vertex AI Search (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "da3531668620ac7da2f49617",
+      "path": null,
+      "axis": 3,
+      "reason": "Knowledge Catalog (https://docs.cloud.google.com/release-notes#December_18_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_18_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a562e1c3404569875610ef08",
+      "path": null,
+      "axis": 3,
+      "reason": "Dataproc Metastore (https://docs.cloud.google.com/release-notes#December_19_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_19_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "169df109195add5478ced197",
+      "path": null,
+      "axis": 3,
+      "reason": "AlloyDB for PostgreSQL (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f5c73dd7c495a7a35c619f36",
+      "path": null,
+      "axis": 3,
+      "reason": "Resource Manager (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f3d12051331ab12b6375ff1b",
+      "path": null,
+      "axis": 3,
+      "reason": "Deliver messages in order with FIFO queues (https://docs.oracle.com/iaas/releasenotes/queue/fifo-queues.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/queue/fifo-queues.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2eb7cb1cd9add9f38208eaec",
+      "path": null,
+      "axis": 3,
+      "reason": "Advanced URL Filtering for Network Firewall (https://docs.oracle.com/iaas/releasenotes/network-firewall/advanced-url-filtering.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/network-firewall/advanced-url-filtering.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -46903,7 +47464,7 @@
         "oci": "complete"
       },
       "2026-11-20": {
-        "aws": "failed",
+        "aws": "complete",
         "gcp": "complete",
         "azure": "complete",
         "oci": "complete"
@@ -47209,7 +47770,7 @@
         "oci": "complete"
       },
       "2026-12-16": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -47245,6 +47806,12 @@
         "oci": "provisional"
       },
       "2026-12-22": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-23": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -47583,7 +48150,7 @@
         "oci": "2026-11-20T07:24:19.896Z"
       },
       "2026-11-20": {
-        "aws": "2026-12-19T05:21:10.263Z",
+        "aws": "2026-12-23T06:08:14.535Z",
         "gcp": "2026-11-30T08:32:48.870Z",
         "azure": "2026-11-29T07:35:16.677Z",
         "oci": "2026-11-30T08:32:48.870Z"
@@ -47889,7 +48456,7 @@
         "oci": "2026-12-16T11:46:19.930Z"
       },
       "2026-12-16": {
-        "aws": "2026-12-17T05:59:01.691Z",
+        "aws": "2026-12-23T06:08:14.535Z",
         "gcp": "2026-12-22T06:47:58.602Z",
         "azure": "2026-12-22T06:47:58.602Z",
         "oci": "2026-12-22T06:47:58.602Z"
@@ -47897,20 +48464,20 @@
       "2026-12-17": {
         "aws": "2026-12-18T05:29:46.650Z",
         "gcp": "2026-12-22T06:47:58.602Z",
-        "azure": "2026-12-18T05:29:46.650Z",
+        "azure": "2026-12-23T06:08:14.535Z",
         "oci": "2026-12-22T06:47:58.602Z"
       },
       "2026-12-18": {
         "aws": "2026-12-19T05:21:10.263Z",
-        "gcp": "2026-12-19T05:21:10.263Z",
-        "azure": "2026-12-19T05:21:10.263Z",
-        "oci": "2026-12-19T05:21:10.263Z"
+        "gcp": "2026-12-23T06:08:14.535Z",
+        "azure": "2026-12-23T06:08:14.535Z",
+        "oci": "2026-12-23T06:08:14.535Z"
       },
       "2026-12-19": {
         "aws": "2026-12-20T05:10:27.183Z",
-        "gcp": "2026-12-20T05:10:27.183Z",
+        "gcp": "2026-12-23T06:08:14.535Z",
         "azure": "2026-12-20T05:10:27.183Z",
-        "oci": "2026-12-20T05:10:27.183Z"
+        "oci": "2026-12-23T06:08:14.535Z"
       },
       "2026-12-20": {
         "aws": "2026-12-21T05:47:45.751Z",
@@ -47925,10 +48492,16 @@
         "oci": "2026-12-22T06:47:58.602Z"
       },
       "2026-12-22": {
-        "aws": "2026-12-22T06:47:58.602Z",
-        "gcp": "2026-12-22T06:47:58.602Z",
-        "azure": "2026-12-22T06:47:58.602Z",
-        "oci": "2026-12-22T06:47:58.602Z"
+        "aws": "2026-12-23T06:08:14.535Z",
+        "gcp": "2026-12-23T06:08:14.535Z",
+        "azure": "2026-12-23T06:08:14.535Z",
+        "oci": "2026-12-23T06:08:14.535Z"
+      },
+      "2026-12-23": {
+        "aws": "2026-12-23T06:08:14.535Z",
+        "gcp": "2026-12-23T06:08:14.535Z",
+        "azure": "2026-12-23T06:08:14.535Z",
+        "oci": "2026-12-23T06:08:14.535Z"
       }
     }
   },

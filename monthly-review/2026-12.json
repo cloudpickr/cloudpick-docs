@@ -48532,7 +48532,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -48542,7 +48542,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -48552,7 +48552,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -48562,7 +48562,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -48627,7 +48627,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -48657,7 +48657,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -48747,7 +48747,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-23T06:08:26Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -57250,7 +57250,12 @@
       "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "b8c7110ab072717b27fbc9577ed5dfc534c4fc47dbc77067889c56b1b08295c7",
+        "hash_kind": "visible-v1",
+        "final_url": "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/"
       },
       "https://kubernetes.io/docs/concepts/security/": {
         "paths": [
@@ -57328,17 +57333,32 @@
       "https://learn.microsoft.com/answers/": {
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "ab9c3bc60eba6f74db0402f6ec1b62e7cdc0ba14528a5d99e0e249eb3f4880aa",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/answers/"
       },
       "https://learn.microsoft.com/assessments/azure-architecture-review/": {
         "paths": [
           "src/content/docs/ko/about-cloud/well-architected.mdx"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "52202ac0d18f9516e59f2e4233e34da0e3e53b760f827099bf3ac5a3ac4248b6",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/assessments/azure-architecture-review/"
       },
       "https://learn.microsoft.com/azure/advisor/": {
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "d76032e11dc799dba381cb67f219a31d13c4db33df63ab94a5c4f94ebed02c8d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/advisor/"
       },
       "https://learn.microsoft.com/azure/ai-foundry/": {
         "paths": [
@@ -57413,7 +57433,12 @@
       "https://learn.microsoft.com/azure/aks/use-nvidia-gpu": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "6eacef550b1596f56df6d8e1d7dc59e81848149d9862b93e8fee65c18cab5703",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/aks/use-nvidia-gpu"
       },
       "https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase": {
         "paths": [
@@ -57498,7 +57523,12 @@
       "https://learn.microsoft.com/azure/azure-local/small-form-factor/small-form-factor-overview": {
         "paths": [
           "src/content/docs/ko/ai/physical-ai/overview.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "2a94fe8372f218b264787cf224c742178053b051684750fb2aac2abf4e6442a5",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/azure-local/small-form-factor/small-form-factor-overview?view=azloc-2611"
       },
       "https://learn.microsoft.com/azure/azure-monitor/": {
         "paths": [
@@ -57533,7 +57563,12 @@
       "https://learn.microsoft.com/azure/azure-monitor/autoscale/autoscale-overview": {
         "paths": [
           "src/content/docs/ko/compute/auto-scaling.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "300a2662dd2d0c43a9039c1f356d6bcf41c799798bb4fbc3125b205d8359ef42",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview"
       },
       "https://learn.microsoft.com/azure/azure-monitor/essentials/activity-log": {
         "paths": [
@@ -57568,7 +57603,12 @@
       "https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla-local-zone-redundancy?view=azuresql": {
         "paths": [
           "src/content/docs/ko/database/operations.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "e0567168733d083a010a8da824ea35bd2941218c4b004998d3737e6dfe259693",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/high-availability-sla-local-zone-redundancy?view=azuresql"
       },
       "https://learn.microsoft.com/azure/azure-sql/database/read-scale-out": {
         "paths": [
@@ -57636,7 +57676,12 @@
       "https://learn.microsoft.com/azure/cloud-adoption-framework/migration/readiness-discovery-inventory": {
         "paths": [
           "src/content/docs/ko/compute/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "6a6862763f6fbc43ef8011ff422e9020a2c17c05c7501ad2c6887a9f0a145666",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/readiness-discovery-inventory"
       },
       "https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/": {
         "paths": [
@@ -57651,7 +57696,12 @@
       "https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "54ce05b3f2c6d50321da1869b3bcc61f69e5390eb6b8e8b976f36e85342eca88",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization"
       },
       "https://learn.microsoft.com/azure/compliance/": {
         "paths": [
@@ -57717,7 +57767,12 @@
       "https://learn.microsoft.com/azure/cosmos-db/": {
         "paths": [
           "src/content/docs/ko/database/nosql.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "47a57037100e4a626650b2ac1179525feb06166feafb81a0ef1fc33b66c5b313",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/"
       },
       "https://learn.microsoft.com/azure/cosmos-db/vector-search": {
         "paths": [
@@ -57772,7 +57827,12 @@
       "https://learn.microsoft.com/azure/cyclecloud/how-to/healthcheck?view=cyclecloud-8": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "4dd4aa25a072c5a276aee96b2d5bef279fab166168024a1bb2399cd1db018dc9",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/cyclecloud/how-to/healthcheck?view=cyclecloud-8"
       },
       "https://learn.microsoft.com/azure/cyclecloud/overview-ccws": {
         "paths": [
@@ -57807,7 +57867,12 @@
       "https://learn.microsoft.com/azure/databox/data-box-overview": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "3db6115492ccd8e29325ae0f17f15b744288274b394715175b0512c113c2a3f8",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/databox/data-box-overview"
       },
       "https://learn.microsoft.com/azure/defender-for-cloud/": {
         "paths": [
@@ -57863,12 +57928,22 @@
       "https://learn.microsoft.com/azure/devops/": {
         "paths": [
           "src/content/docs/ko/devops/cicd.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "0183941ee49827725cc2138430ee194f75442084d117939c93d3b8de5a2aa329",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/devops/?view=azure-devops"
       },
       "https://learn.microsoft.com/azure/devops/pipelines/": {
         "paths": [
           "src/content/docs/ko/devops/cicd.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "a7a7526c64cef9ece3475d978a1501cfd8e2b6e88fefb43e5543e37879a499d0",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/?view=azure-devops"
       },
       "https://learn.microsoft.com/azure/digital-twins/": {
         "paths": [
@@ -57883,17 +57958,32 @@
       "https://learn.microsoft.com/azure/dms/": {
         "paths": [
           "src/content/docs/ko/database/migration.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "40f2d4ac674437a2ce5ef0b5aa32d3a6ec033970da43c49ad9e776047cc93e19",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/dms/"
       },
       "https://learn.microsoft.com/azure/documentdb/overview": {
         "paths": [
           "src/content/docs/ko/database/nosql.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "2ce88884a93968118a065fef1c31afcb5980c20411d6419df80d7687b6cb779d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/documentdb/overview"
       },
       "https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-overview": {
         "paths": [
           "src/content/docs/ko/compute/serverless.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "f68bcefec4b81d8ff024be36860f6cece3f9a668bd0a71e98262b3c1892bd0f2",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview"
       },
       "https://learn.microsoft.com/azure/event-grid/": {
         "paths": [
@@ -57939,17 +58029,32 @@
       "https://learn.microsoft.com/azure/extended-zones/overview": {
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "43cd36c4c3aa31fad9eebb4ab5128cb564d92c4236311b18e41a41d5a18a8bac",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/extended-zones/overview"
       },
       "https://learn.microsoft.com/azure/foundry-classic/how-to/develop/evaluate-sdk": {
         "paths": [
           "src/content/docs/ko/ai/rag-patterns.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "44d08b2423865df44ca4c93b9e4823d43f75f62c005bbf41da9e0c49f7799621",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/develop/evaluate-sdk"
       },
       "https://learn.microsoft.com/azure/foundry/": {
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "19324ad68612fb9c672d0001a217c25e5596d55b7de0b223ee7c411a017cb897",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/"
       },
       "https://learn.microsoft.com/azure/foundry/agents/overview": {
         "paths": [
@@ -57974,12 +58079,22 @@
       "https://learn.microsoft.com/azure/foundry/concepts/observability": {
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "95e50b52751971cc45c1fd51d979677983d82ac2b10bebc1c3bf502c3b77dc3b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability"
       },
       "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure": {
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "ab8b67d81b90ff9543d3579a55cb84509072eeb1a1b174eb891ecc0c77ee9cd9",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
       },
       "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image": {
         "paths": [
@@ -57994,22 +58109,42 @@
       "https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app": {
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "29de7b6d623616a8e9dbe4f9fb9ef82997be8c03cb8027042500a2f2c1918bdb",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluate-generative-ai-app"
       },
       "https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "6a71230ec5a4d7c5a60c1f16b1363105c68f6b05de9256085507deb7b7718cfe",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
       },
       "https://learn.microsoft.com/azure/foundry/openai/how-to/structured-outputs": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "d3d2d19bcb86c0863888561f59fc15d143259c9f34139eb2550f688b2d5e74e1",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs"
       },
       "https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "572a5ed82bbde4b5d469e901b93a7a0eaff8609788b48d4f55144c33b1af6a91",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
       },
       "https://learn.microsoft.com/azure/governance/policy/overview": {
         "paths": [
@@ -58055,17 +58190,32 @@
       "https://learn.microsoft.com/azure/key-vault/": {
         "paths": [
           "src/content/docs/ko/security/secrets.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "8903923b9bfc3d831b7d97bcdca7000602abdb520cca3f0e031699f1bab4d124",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/key-vault/"
       },
       "https://learn.microsoft.com/azure/key-vault/certificates/": {
         "paths": [
           "src/content/docs/ko/security/secrets.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "f7b17319dc6076bb17150f2ab5241e423f64a566ae94660638c18929ec772876",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/key-vault/certificates/"
       },
       "https://learn.microsoft.com/azure/key-vault/secrets/": {
         "paths": [
           "src/content/docs/ko/security/secrets.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "a53c1ae54a259699d4c840bf6b30a31839cf3ef75f795078481294745d36b4d4",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/key-vault/secrets/"
       },
       "https://learn.microsoft.com/azure/machine-learning/concept-distributed-training": {
         "paths": [
@@ -58111,7 +58261,12 @@
       "https://learn.microsoft.com/azure/migrate/migrate-services-overview?view=migrate": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "0062fa36fbbc9dfc61ec054eef1d92ec01f62bd6e459b285ae937551b1acfa04",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview?view=migrate"
       },
       "https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes": {
         "paths": [
@@ -58126,7 +58281,12 @@
       "https://learn.microsoft.com/azure/migrate/tutorial-app-containerization-aspnet-kubernetes?view=migrate": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "70f877a6fefc998971e3ba573be4ba221f8d604f6e9ade458402b25e1b390cc5",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/migrate/tutorial-app-containerization-aspnet-kubernetes?view=migrate"
       },
       "https://learn.microsoft.com/azure/multicloud-interconnect/overview": {
         "paths": [
@@ -58151,7 +58311,12 @@
       "https://learn.microsoft.com/azure/reliability/reliability-dns-public": {
         "paths": [
           "src/content/docs/ko/networking/dns.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "a9c8ddab9467922adca541c8da71c19195887bc11a0057e23b74d21ea46a8c3c",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-dns-public"
       },
       "https://learn.microsoft.com/azure/search/": {
         "paths": [
@@ -58237,7 +58402,12 @@
       "https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility": {
         "paths": [
           "src/content/docs/ko/about-cloud/shared-responsibility.mdx"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "417c355ab514f3a9bf414b0e7378880d0f4b6d957339f75793f27cce30034273",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
       },
       "https://learn.microsoft.com/azure/sentinel/": {
         "paths": [
@@ -58282,7 +58452,12 @@
       "https://learn.microsoft.com/azure/service-fabric/service-fabric-overview": {
         "paths": [
           "src/content/docs/ko/compute/modernization.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "45dad49cc9d91947aa011fb0ddd3eb750c889f88e80df861ccf0d48ce5e4e8bd",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview"
       },
       "https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-introduction": {
         "paths": [
@@ -58297,7 +58472,12 @@
       "https://learn.microsoft.com/azure/storage/common/storage-ipv6-endpoints": {
         "paths": [
           "src/content/docs/ko/storage/object-storage.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "96cb35d12f2bc10bc9fd52e94edc2cee09ce3348d1cb2536bef471928c590bec",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-ipv6-endpoints"
       },
       "https://learn.microsoft.com/azure/storage/common/storage-migration-overview": {
         "paths": [
@@ -58363,7 +58543,12 @@
       "https://learn.microsoft.com/azure/virtual-machine-scale-sets/": {
         "paths": [
           "src/content/docs/ko/compute/auto-scaling.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "68ff22438d080ab1d1502965603d33c88cfa877cfb9e6c708bc94337bb84ff11",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/"
       },
       "https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview": {
         "paths": [
@@ -58388,12 +58573,22 @@
       "https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "f96f361e6089a7edb4c941f4569038724028f04011981cf1940b02ae4d486dff",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series"
       },
       "https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-mi300x-v5-series": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "082935ea216d3d0908d18f221cc1c02011ab44a55d713becf65f5505c41fea31",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ndmi300xv5-series"
       },
       "https://learn.microsoft.com/azure/virtual-machines/spot-vms": {
         "paths": [
@@ -58408,7 +58603,12 @@
       "https://learn.microsoft.com/azure/virtual-machines/virtual-machines-create-restore-points": {
         "paths": [
           "src/content/docs/ko/storage/backup.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "6ff47371d6976ce624c2a813576acbcd86897046e4e9966e06423a3476394e8b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/virtual-machines-create-restore-points"
       },
       "https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset": {
         "paths": [
@@ -58433,7 +58633,12 @@
       "https://learn.microsoft.com/azure/well-architected/": {
         "paths": [
           "src/content/docs/ko/about-cloud/well-architected.mdx"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "3aa9601e73d55118a95a647b3eb4d32ade9e39065cd19c2afb343e5560c9c3a7",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/well-architected/"
       },
       "https://learn.microsoft.com/azure/well-architected/sustainability/": {
         "paths": [
@@ -58468,7 +58673,12 @@
       "https://learn.microsoft.com/devops/what-is-devops": {
         "paths": [
           "src/content/docs/ko/devops/getting-started.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "a46f90f950d9bfad323b00a185af051747cbf2b8dd0d0134b3b5b022159acd6c",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/devops/what-is-devops"
       },
       "https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes": {
         "paths": [
@@ -58483,7 +58693,12 @@
       "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq": {
         "paths": [
           "src/content/docs/ko/database/cache.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "cd20d7e3cfbe6cac30a76189a23b06f786803755b3aae44ae82ce53b6b6a75ce",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq"
       },
       "https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview": {
         "paths": [
@@ -58558,7 +58773,12 @@
       "https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "5c7beaa6634ce663c32ffbe55319ecc9fae532172043d5c3429fc42745314f6f",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway"
       },
       "https://learn.microsoft.com/en-us/azure/foundry/": {
         "paths": [
@@ -58603,12 +58823,22 @@
       "https://learn.microsoft.com/en-us/azure/redis/overview": {
         "paths": [
           "src/content/docs/ko/database/cache.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "b33705b5af8ec9934b34d23ac45565deddbc83c8d182bca9f2d7ae7edf5ecf45",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/redis/overview"
       },
       "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview": {
         "paths": [
           "src/content/docs/ko/about-cloud/iam-overview.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "5a91089ed56bf174529cb849bfa46a3e62026777ee0532be25f4101a05e5627a",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
       },
       "https://learn.microsoft.com/en-us/azure/site-recovery/": {
         "paths": [
@@ -58643,7 +58873,12 @@
       "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access": {
         "paths": [
           "src/content/docs/ko/networking/vpc-subnet.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "22216293a216b5d7ad0f7245e3614b4941efc08c7df13485b542e51e6572ffb7",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"
       },
       "https://learn.microsoft.com/en-us/compliance/dora/dora-what-is-dora": {
         "paths": [
@@ -58678,12 +58913,22 @@
       "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra": {
         "paths": [
           "src/content/docs/ko/about-cloud/iam-overview.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "8bf08e280051d04b5a69fa36c775decf070eb10e7bb13915c4322b6612abdb6d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra"
       },
       "https://learn.microsoft.com/en-us/fabric/apps/overview": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "90ea3105336230945cd060813ce177a5d76e6cb6a2e1087dd77617c60c6263fe",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/fabric/apps/overview"
       },
       "https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new": {
         "paths": [
@@ -58719,12 +58964,22 @@
       "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "59aad0f8d75403ea85ee1a4827d202a3ce0c56a20d41cb8f719b1b43eb965e7e",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
       },
       "https://learn.microsoft.com/entra/agent-id/": {
         "paths": [
           "src/content/docs/ko/security/zero-trust.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "3a6c0e4741d76c378ef0d0b60b8236e84a0ea99f801941066a2a0ad4b5a3a596",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/entra/agent-id/"
       },
       "https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry": {
         "paths": [
@@ -58739,7 +58994,12 @@
       "https://learn.microsoft.com/entra/agent-id/what-are-agent-identities": {
         "paths": [
           "src/content/docs/ko/ai/agent-adoption.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "c05c06e48fa73ab6a6d2a71e0fce88690f6d0b31909462f8d8acaba30ece0486",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities"
       },
       "https://learn.microsoft.com/entra/global-secure-access/concept-private-access": {
         "paths": [
@@ -58764,7 +59024,12 @@
       "https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "106a46d47760ea96e86168fa8343485a253ad35413abbac4a0522bf5287d0399",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview"
       },
       "https://learn.microsoft.com/industry/sovereignty/": {
         "paths": [
@@ -59391,7 +59656,12 @@
       "https://linkerd.io/docs/overview/": {
         "paths": [
           "src/content/docs/ko/compute/service-mesh.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "e6e00bbf82c2f7dc9c9307979361776dc7ba3bcf6a9427c149c7da7a8c471144",
+        "hash_kind": "visible-v1",
+        "final_url": "https://linkerd.io/docs/overview/"
       },
       "https://m.boannews.com/html/detail.html?idx=142634": {
         "paths": [
@@ -59540,7 +59810,12 @@
       "https://open-policy-agent.github.io/gatekeeper/website/docs/": {
         "paths": [
           "src/content/docs/ko/devops/kubernetes-operations.mdx"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "4ab22cb09be1301f24d16ca02d6ce29c95fff3c65f78aacdf203b4513ab68a8f",
+        "hash_kind": "visible-v1",
+        "final_url": "https://open-policy-agent.github.io/gatekeeper/website/docs/"
       },
       "https://openai.com/business/pricing/": {
         "paths": [
@@ -59586,7 +59861,12 @@
       "https://openai.com/index/openai-launches-the-deployment-company/": {
         "paths": [
           "src/content/docs/ko/about-cloud/field-deployment.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "7c64db4300f82ca5d9836ff8e35bd113bf8605a0bbb613dfaa3b0e6ace1563c4",
+        "hash_kind": "visible-v1",
+        "final_url": "https://openai.com/index/openai-launches-the-deployment-company/"
       },
       "https://opencode.ai/": {
         "paths": [
@@ -59629,7 +59909,12 @@
       "https://openslo.com/specification/": {
         "paths": [
           "src/content/docs/ko/devops/slo.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "365f2dc98d7861f4100e18a388567b271bb81fe6c71cbf6186fa09ab9423a15e",
+        "hash_kind": "visible-v1",
+        "final_url": "https://openslo.com/specification/"
       },
       "https://opentelemetry.io/": {
         "paths": [
@@ -59682,7 +59967,10 @@
       "https://partner.microsoft.com/": {
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "unverified",
+        "error": "URLError"
       },
       "https://platform.claude.com/": {
         "paths": [
@@ -59707,7 +59995,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "12c656e40316227552e7e527575e81eab61d09d3bea6298f652f5a46387d5f86",
+        "hash_kind": "visible-v1",
+        "final_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
       },
       "https://platform.claude.com/docs/en/api/rate-limits": {
         "paths": [
@@ -59732,12 +60025,22 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview": {
         "paths": [
           "src/content/docs/ko/ai/prompt-engineering.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "0579a13250e930adb75bf884f7927ff0b5a37a6bedecc008422acc8cd19a1ed1",
+        "hash_kind": "visible-v1",
+        "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
       },
       "https://platform.claude.com/docs/en/home": {
         "paths": [
           "src/content/docs/ko/ai/1p-vs-3p.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "b4d4c3cad3e9577383e01472d182e6b090090705c9e0a7ac1abf919441ba2616",
+        "hash_kind": "visible-v1",
+        "final_url": "https://platform.claude.com/docs/en/home"
       },
       "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2": {
         "paths": [
@@ -59752,7 +60055,12 @@
       "https://platform.kimi.ai/": {
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "0eca23bd06629cf2d8927966499bb109a39e062ba8f2104ee54f96a4d3b00a9d",
+        "hash_kind": "visible-v1",
+        "final_url": "https://platform.kimi.ai/"
       },
       "https://platform.openai.com/": {
         "paths": [
@@ -59941,7 +60249,12 @@
       "https://snyk.io/product/open-source-security-management/": {
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "4fd034bbeb3f70c1fd9ebb30e8e85eb6e1b4f9fa3b41b36fc77c8558c817556f",
+        "hash_kind": "visible-v1",
+        "final_url": "https://snyk.io/product/open-source-security-management/"
       },
       "https://snyk.io/product/snyk-code/": {
         "paths": [
@@ -60227,7 +60540,12 @@
       "https://www.anthropic.com/news/enterprise-ai-services-company": {
         "paths": [
           "src/content/docs/ko/about-cloud/field-deployment.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "82b5d44490298ca68e2a60daff405693f1277b768c5ba8735f6d31972a04b050",
+        "hash_kind": "visible-v1",
+        "final_url": "https://www.anthropic.com/news/enterprise-ai-services-company"
       },
       "https://www.anthropic.com/news/model-hardware-standard-research-preview": {
         "paths": [
@@ -60260,7 +60578,12 @@
       "https://www.azurespeed.com/Azure/Latency": {
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "289beef84f09613a0a2f864a9c74d0d6e013385738efb34cb6a9ee253ad2a8d9",
+        "hash_kind": "visible-v1",
+        "final_url": "https://www.azurespeed.com/Azure/Latency"
       },
       "https://www.bis.gov/": {
         "paths": [
@@ -60417,7 +60740,12 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md",
           "src/content/docs/ko/about-cloud/decision-framework.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "eb4571601fba6ce2ffaf5dd6cea9b6cdcf931c368958a2cc8c854cb2c0010a60",
+        "hash_kind": "visible-v1",
+        "final_url": "https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/"
       },
       "https://www.congress.gov/bill/118th-congress/house-bill/8818/all-info": {
         "paths": [
@@ -60615,7 +60943,12 @@
       "https://www.equinix.com/product-solutions/connectivity/fabric": {
         "paths": [
           "src/content/docs/ko/networking/multicloud-networking.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "observed",
+        "hash": "f3ea9b003be3fffa67ad611e11da2b2c6a8bfeae96d10f5f24dc61315907a8a8",
+        "hash_kind": "visible-v1",
+        "final_url": "https://www.equinix.com/product-solutions/connectivity/fabric"
       },
       "https://www.esma.europa.eu/dora-oversight": {
         "paths": [
@@ -60678,7 +61011,10 @@
       "https://www.finops.org/framework/": {
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
-        ]
+        ],
+        "checked_at": "2026-12-23T06:08:26Z",
+        "status": "unverified",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.finops.org/framework/capabilities/allocation/": {
         "paths": [

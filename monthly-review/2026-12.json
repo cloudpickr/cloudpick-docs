@@ -47116,6 +47116,490 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "81151c40a70ae91dec5e61f7",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM (https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0f63c2794ab8e222c38afb25",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now supports ComfyUI (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "15730be1c6fba213e7fbedf5",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now supports ComfyUI (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "182e62d46f69de68885de5d6",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "AWS Deadline Cloud now supports ComfyUI (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2efa0989c838d75e02ca6fc7",
+      "path": "src/content/docs/ko/about-cloud/well-architected.mdx",
+      "axis": 2,
+      "reason": "AWS WAF now detects Agentic Offensive Framework infrastructure (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c3eb008a2a8a380a51636ca0",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog now supports built-in lineage for data and AI assets (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d680e2c70ed6033cf17c6d5a",
+      "path": "src/content/docs/ko/about-cloud/decision-framework.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog now supports built-in lineage for data and AI assets (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "48235dcf213b9a5122d5b136",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog adds Snowflake and Databricks integrations for search and query (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b3692b8a963bfa902c66ed57",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 2,
+      "reason": "AWS Glue Data Catalog now supports automatic metadata ingestion, annotation, and semantic search for your datasets (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "37ff6851417287952ab844a0",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "Amazon SageMaker AI now supports automatic cataloging of AI assets in AWS Glue Data Catalog (https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3117a0a3e7ebb16c78514c25",
+      "path": "src/content/docs/ko/about-cloud/decision-framework.md",
+      "axis": 2,
+      "reason": "Amazon SageMaker AI now supports automatic cataloging of AI assets in AWS Glue Data Catalog (https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ebcb8ccdadca0b4f4d06ae91",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS Systems Manager Cloud Extensions is now generally available (https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1d414454d4bbe01e2d3a1778",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "AWS Systems Manager Cloud Extensions is now generally available (https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "40840de0ed1b963551727a8c",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Amazon ECS Service Connect now supports FIPS mode for service-to-service communication (https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e38dafd76510d6c2c6eee51d",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Amazon ECS Service Connect now supports FIPS mode for service-to-service communication (https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3cb03ad692f0142b6ac16620",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Amazon ECS Service Connect now supports FIPS mode for service-to-service communication (https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a04982cce50a429ac64bd499",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "New AWS experience now places builders in four additional AWS Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-experience-four-new-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-experience-four-new-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ec7248263f19d3bd3e0bb9e0",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "07a074ef32fe0a0fbf731af5",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "92e853afa66e5439e4f76d4b",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Airflow (https://docs.cloud.google.com/release-notes#December_15_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_15_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3e3cd37765e4420f71dc41a8",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_15_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_15_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "398fb58286bbf55dc31486b3",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_15_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_15_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1cd267f6727830c59f4aa006",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_15_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_15_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "f8c6e9c84bf9946ff98d6b27",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for VMware (https://docs.cloud.google.com/release-notes#December_15_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_15_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "b606afe8c22152b82dddf6c0",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for bare metal (https://docs.cloud.google.com/release-notes#December_15_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_15_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1c92ca741a4dfc4f99acc275",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c14fe8f09ecdd64f1407e526",
+      "path": "src/content/docs/ko/devops/kubernetes-operations.mdx",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "02dcc2eb50ca93f6eea260ba",
+      "path": "src/content/docs/ko/compute/containers.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "c98d54c7fb58ebe284397c7d",
+      "path": "src/content/docs/ko/ai/gpu-infra/kubernetes-and-scheduling.md",
+      "axis": 2,
+      "reason": "Google Kubernetes Engine (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "64985e356c3e325e289e14ab",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "Cloud SDK (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "383a1e1b78dce93b10df9e74",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "01a4147fc3458ad16510e601",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d262c226ee8bc4c513dc4b10",
+      "path": "src/content/docs/ko/ai/llmops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "db2d3771194b0d5add45799e",
+      "path": "src/content/docs/ko/about-cloud/decision-framework.md",
+      "axis": 2,
+      "reason": "Cloud Data Fusion (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3222ce49c2859280cef860d0",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "Cloud Data Fusion (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "461f97e379a208c9ff7e0218",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 2,
+      "reason": "Cloud Data Fusion (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "38a507a1bb7cf1995b51cfb9",
+      "path": null,
+      "axis": 3,
+      "reason": "Upgrade Bring Your Own License (BYOL) WorkSpaces in place (https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9ebef3d78e613e5daebf2285",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon Aurora now supports PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "74751f243b147ebf40efc9c9",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 M9g instances are now available in additional regions (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bcc9560195b366d93b817883",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 C9g instances are now available in additional regions (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "122d7c51652cea892cbd5f88",
+      "path": null,
+      "axis": 3,
+      "reason": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference (https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1aeb37d93e16f9641482a497",
+      "path": null,
+      "axis": 3,
+      "reason": "Cluster Toolkit (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5dc1fccae5f616c3763a4806",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "df2b7465654ae1c8ac5e8e59",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps Marketplace (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -47759,9 +48243,9 @@
       },
       "2026-12-15": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "complete",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-10-28": {
         "aws": "complete",
@@ -47776,7 +48260,7 @@
         "oci": "provisional"
       },
       "2026-12-17": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -47812,6 +48296,12 @@
         "oci": "provisional"
       },
       "2026-12-23": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-24": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -48258,7 +48748,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-12-20T05:10:27.183Z",
+        "aws": "2026-12-24T06:15:08.930Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -48445,9 +48935,9 @@
       },
       "2026-12-15": {
         "aws": "2026-12-22T06:47:58.602Z",
-        "gcp": "2026-12-21T05:47:45.751Z",
+        "gcp": "2026-12-24T06:15:08.930Z",
         "azure": "2026-12-22T06:47:58.602Z",
-        "oci": "2026-12-21T05:47:45.751Z"
+        "oci": "2026-12-24T06:15:08.930Z"
       },
       "2026-10-28": {
         "aws": "2026-12-16T11:46:19.930Z",
@@ -48462,7 +48952,7 @@
         "oci": "2026-12-22T06:47:58.602Z"
       },
       "2026-12-17": {
-        "aws": "2026-12-18T05:29:46.650Z",
+        "aws": "2026-12-24T06:15:08.930Z",
         "gcp": "2026-12-22T06:47:58.602Z",
         "azure": "2026-12-23T06:08:14.535Z",
         "oci": "2026-12-22T06:47:58.602Z"
@@ -48476,14 +48966,14 @@
       "2026-12-19": {
         "aws": "2026-12-20T05:10:27.183Z",
         "gcp": "2026-12-23T06:08:14.535Z",
-        "azure": "2026-12-20T05:10:27.183Z",
+        "azure": "2026-12-24T06:15:08.930Z",
         "oci": "2026-12-23T06:08:14.535Z"
       },
       "2026-12-20": {
         "aws": "2026-12-21T05:47:45.751Z",
-        "gcp": "2026-12-21T05:47:45.751Z",
-        "azure": "2026-12-21T05:47:45.751Z",
-        "oci": "2026-12-21T05:47:45.751Z"
+        "gcp": "2026-12-24T06:15:08.930Z",
+        "azure": "2026-12-24T06:15:08.930Z",
+        "oci": "2026-12-24T06:15:08.930Z"
       },
       "2026-12-21": {
         "aws": "2026-12-22T06:47:58.602Z",
@@ -48498,10 +48988,16 @@
         "oci": "2026-12-23T06:08:14.535Z"
       },
       "2026-12-23": {
-        "aws": "2026-12-23T06:08:14.535Z",
-        "gcp": "2026-12-23T06:08:14.535Z",
-        "azure": "2026-12-23T06:08:14.535Z",
-        "oci": "2026-12-23T06:08:14.535Z"
+        "aws": "2026-12-24T06:15:08.930Z",
+        "gcp": "2026-12-24T06:15:08.930Z",
+        "azure": "2026-12-24T06:15:08.930Z",
+        "oci": "2026-12-24T06:15:08.930Z"
+      },
+      "2026-12-24": {
+        "aws": "2026-12-24T06:15:08.930Z",
+        "gcp": "2026-12-24T06:15:08.930Z",
+        "azure": "2026-12-24T06:15:08.930Z",
+        "oci": "2026-12-24T06:15:08.930Z"
       }
     }
   },

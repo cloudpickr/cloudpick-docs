@@ -48020,6 +48020,138 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "0f3ea0c5208d9c3a0ee69f05",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "AWS Payment Cryptography now available in Asia Pacific (New Zealand) (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-payment-cryptography-asia/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-payment-cryptography-asia/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9b87fba30b592e44d72c3a86",
+      "path": "src/content/docs/ko/security/iam.md",
+      "axis": 2,
+      "reason": "AWS IAM Identity Center now supports disabling and enabling users through the Identity Store API (https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "671abe5b26a30958b03e398d",
+      "path": "src/content/docs/ko/security/zero-trust.md",
+      "axis": 2,
+      "reason": "AWS IAM Identity Center now supports disabling and enabling users through the Identity Store API (https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "8e53379f1bdb6bc0e9671821",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "AWS IAM Identity Center now supports disabling and enabling users through the Identity Store API (https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "df77def936ae5d10365a42cb",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for VMware (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "389ea6881dda49aca134e05b",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "Google Distributed Cloud (software only) for bare metal (https://docs.cloud.google.com/release-notes#December_17_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_17_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "d61509f208c926cb39702cc1",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "New tutorial: Use Cursor with LiteLLM on OCI Generative AI (https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "bbc70cff03d0df627082fc5d",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "New tutorial: Use Cursor with LiteLLM on OCI Generative AI (https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0656bcc4b5f0815c1a3fb0f3",
+      "path": "src/content/docs/ko/ai/vector-store.md",
+      "axis": 2,
+      "reason": "HeatWave: MySQL Log Export to OCI Log Analytics Now Supported on DB Systems with Read         Replicas (https://docs.oracle.com/iaas/releasenotes/mysql-database/heatwave-logs-oci-loganalytics-read-replica.htm)",
+      "source_url": "https://docs.oracle.com/iaas/releasenotes/mysql-database/heatwave-logs-oci-loganalytics-read-replica.htm",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "332d597fcbe3b0d54330dbea",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon WorkSpaces Personal now supports restore and rebuild from multiple snapshots (https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-restore-rebuild-snapshots/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-restore-rebuild-snapshots/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2e971a19f5e2bd6bf0abb7aa",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 M8a instances now available in the Europe (London) Region (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "4d0257c9411783864f958195",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -48675,18 +48807,18 @@
       },
       "2026-12-16": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-12-17": {
         "aws": "complete",
-        "gcp": "provisional",
+        "gcp": "complete",
         "azure": "provisional",
-        "oci": "provisional"
+        "oci": "complete"
       },
       "2026-12-18": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -48722,6 +48854,12 @@
         "oci": "provisional"
       },
       "2026-12-24": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-25": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -49168,7 +49306,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-12-24T06:15:08.930Z",
+        "aws": "2026-12-25T06:13:24.422Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -49367,18 +49505,18 @@
       },
       "2026-12-16": {
         "aws": "2026-12-23T06:08:14.535Z",
-        "gcp": "2026-12-22T06:47:58.602Z",
-        "azure": "2026-12-22T06:47:58.602Z",
-        "oci": "2026-12-22T06:47:58.602Z"
+        "gcp": "2026-12-25T06:13:24.422Z",
+        "azure": "2026-12-25T06:13:24.422Z",
+        "oci": "2026-12-25T06:13:24.422Z"
       },
       "2026-12-17": {
         "aws": "2026-12-24T06:15:08.930Z",
-        "gcp": "2026-12-22T06:47:58.602Z",
+        "gcp": "2026-12-25T06:13:24.422Z",
         "azure": "2026-12-23T06:08:14.535Z",
-        "oci": "2026-12-22T06:47:58.602Z"
+        "oci": "2026-12-25T06:13:24.422Z"
       },
       "2026-12-18": {
-        "aws": "2026-12-19T05:21:10.263Z",
+        "aws": "2026-12-25T06:13:24.422Z",
         "gcp": "2026-12-23T06:08:14.535Z",
         "azure": "2026-12-23T06:08:14.535Z",
         "oci": "2026-12-23T06:08:14.535Z"
@@ -49398,7 +49536,7 @@
       "2026-12-21": {
         "aws": "2026-12-22T06:47:58.602Z",
         "gcp": "2026-12-22T06:47:58.602Z",
-        "azure": "2026-12-22T06:47:58.602Z",
+        "azure": "2026-12-25T06:13:24.422Z",
         "oci": "2026-12-22T06:47:58.602Z"
       },
       "2026-12-22": {
@@ -49414,10 +49552,16 @@
         "oci": "2026-12-24T06:15:08.930Z"
       },
       "2026-12-24": {
-        "aws": "2026-12-24T06:15:08.930Z",
-        "gcp": "2026-12-24T06:15:08.930Z",
-        "azure": "2026-12-24T06:15:08.930Z",
-        "oci": "2026-12-24T06:15:08.930Z"
+        "aws": "2026-12-25T06:13:24.422Z",
+        "gcp": "2026-12-25T06:13:24.422Z",
+        "azure": "2026-12-25T06:13:24.422Z",
+        "oci": "2026-12-25T06:13:24.422Z"
+      },
+      "2026-12-25": {
+        "aws": "2026-12-25T06:13:24.422Z",
+        "gcp": "2026-12-25T06:13:24.422Z",
+        "azure": "2026-12-25T06:13:24.422Z",
+        "oci": "2026-12-25T06:13:24.422Z"
       }
     }
   },

@@ -31002,7 +31002,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.itmedia.co.jp/aiplus/article/2603/06/1260306097/",
-      "change_digest": "5896374f62c4b52bef81b1316b2ed4a58684bbfb201fd836cfcf20d14b237242",
+      "change_digest": "b92c35aff1acecb1ba2de2a95d024b8ae1a2c5ba9af366d417494b434f7529d7",
       "source_url": "https://www.itmedia.co.jp/aiplus/article/2603/06/1260306097/",
       "source_status": "unverified",
       "status": "open",
@@ -31016,7 +31016,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination",
-      "change_digest": "2f95f78376d7484b7e85c483f4697286633bf1cfa5c920d61881e5e5fd118836",
+      "change_digest": "010c2763e81f85587d47898255448caa9a7e67c564bc69ca84f8ef837c55d38c",
       "source_url": "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination",
       "source_status": "unverified",
       "status": "open",
@@ -32438,7 +32438,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.mas.gov.sg/news/media-releases/2021/mas-enhances-guidelines-to-combat-heightened-cyber-risks",
-      "change_digest": "30643f3f453039a4a4a56523dc02fa5d8f6b3c1ccbc4247b0aca7b8d83eac267",
+      "change_digest": "0f421d1737de5500a6e10ea53f85ce565b5ff509a5e75539fed2c8082104309c",
       "source_url": "https://www.mas.gov.sg/news/media-releases/2021/mas-enhances-guidelines-to-combat-heightened-cyber-risks",
       "source_status": "unverified",
       "status": "open",
@@ -32480,7 +32480,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/",
-      "change_digest": "3c7ee82445c7821bc758cc205035fad0ab85812c8890c691a80f171bbf997022",
+      "change_digest": "2a0cc4c66fd075ffc38f483ce755fab8b9bcaa953fd00fd240edaaf3043cf775",
       "source_url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/",
       "source_status": "unverified",
       "status": "open",
@@ -32494,7 +32494,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
-      "change_digest": "7bbf213e655a98b6525c2cfd7514504bc322b969fa6839d991d756e7e551c85d",
+      "change_digest": "03022c6971d31a95db5b1448dda749e78b652a40e2a0c0d4d1e256c2c960d052",
       "source_url": "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
       "source_status": "unverified",
       "status": "open",
@@ -32508,7 +32508,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/",
-      "change_digest": "11e41bc58fa252cff9a44c0f508e10e2dd001dcd47a6012de95db091c4081d19",
+      "change_digest": "b4a23aa5e698f86268385f38f02b71dbf0af20cb5d3689e1c38a06dfe3653cfa",
       "source_url": "https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/",
       "source_status": "unverified",
       "status": "open",
@@ -32522,7 +32522,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/",
-      "change_digest": "52eb934a39e4990998da5195e6d6845886fd4389251bec7feb45f33b9f804c0c",
+      "change_digest": "73012bfda2f006a7255bb4ab581e260ae6264cb4f4555fd9a9fdb308ea521a2a",
       "source_url": "https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/",
       "source_status": "unverified",
       "status": "open",
@@ -32536,7 +32536,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.nist.gov/publications/nist-cloud-computing-reference-architecture",
-      "change_digest": "21cd59538e83206d6ca092b9436c709be9f4a21e04a00935ee60b9239d269098",
+      "change_digest": "bc0ce32e59438acffc75ea44e3312b5d141e4c3a0ea6ccea1e8fa3ff07d0100a",
       "source_url": "https://www.nist.gov/publications/nist-cloud-computing-reference-architecture",
       "source_status": "unverified",
       "status": "open",
@@ -48453,6 +48453,34 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "c09db3b5fa4808c460e5de21",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/",
+      "change_digest": "c7bb4ac235c3cd3896cf3c3fc17c22bc7c43fc4cd34407ff4e7ba4d1a1eeb539",
+      "source_url": "https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "116fe26fe666d774737c17b6",
+      "path": "src/content/docs/ko/compute/modernization.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/",
+      "change_digest": "c7bb4ac235c3cd3896cf3c3fc17c22bc7c43fc4cd34407ff4e7ba4d1a1eeb539",
+      "source_url": "https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -49917,7 +49945,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -49927,17 +49955,17 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "URLError"
       },
       "https://ag2.ai/": {
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -49947,7 +49975,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -50012,7 +50040,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -50042,7 +50070,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -50132,7 +50160,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-26T06:00:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -62577,7 +62605,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62585,7 +62613,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62601,7 +62629,7 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62610,7 +62638,7 @@
           "src/content/docs/ko/about-cloud/getting-started.md",
           "src/content/docs/ko/about-cloud/why-multicloud.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62626,9 +62654,9 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "ff6fe996dd02f98dbce20b5fd533fd032e556e94e4aaac0434de835c5c3b1ba3",
+        "hash": "a52c1d04ee151cec109a468ab43805969ef70daac445c943dce0ab872e173edc",
         "hash_kind": "visible-v1",
         "final_url": "https://www.itmedia.co.jp/aiplus/article/2603/06/1260306097/"
       },
@@ -62636,7 +62664,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "6a9c810a93c22334759fa46f06e24dad19aedd3ad84a7e9c439d6fc6e3613cf7",
         "hash_kind": "visible-v1",
@@ -62646,7 +62674,7 @@
         "paths": [
           "src/content/docs/ko/japan/government-cloud.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "5d5449d539111ad85ebbfd3ae8ec6034b4d6144034e4f4daa0d51ea44558cf16",
         "hash_kind": "visible-v1",
@@ -62656,9 +62684,9 @@
         "paths": [
           "src/content/docs/ko/us/ai-policy.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "73ec77f8d3d8556e26238bc980a756ffb800586d6c59a40e32cf633729f6bb66",
+        "hash": "bd9847068f1e3291d26a4fa5367ecb2efba9678c73c4e8f75ac8123240bd1437",
         "hash_kind": "visible-v1",
         "final_url": "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination"
       },
@@ -62666,27 +62694,29 @@
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
-        "status": "observed",
+        "checked_at": "2026-12-27T05:53:14Z",
+        "status": "unverified",
         "hash": "26492674391fa5db1621750505d58f9fabdcf714f4533c1e761eaf31d23e23dd",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.kakaocorp.com/page/detail/11904"
+        "final_url": "https://www.kakaocorp.com/page/detail/11904",
+        "error": "URLError"
       },
       "https://www.kakaocorp.com/page/detail/12089": {
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
-        "status": "observed",
+        "checked_at": "2026-12-27T05:53:14Z",
+        "status": "unverified",
         "hash": "e4a5fa2cbb60f7b20a8dae53fa11a7a588245c3b5e8927e6d8d16686b8d8d704",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.kakaocorp.com/page/detail/12089"
+        "final_url": "https://www.kakaocorp.com/page/detail/12089",
+        "error": "URLError"
       },
       "https://www.kantei.go.jp/jp/103/actions/202509/12jinkoutchinou.html": {
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "45acdcefd14e1f559840750a6f1631368b1f968cbf33995d1d684162fedc7aab",
         "hash_kind": "visible-v1",
@@ -62696,7 +62726,7 @@
         "paths": [
           "src/content/docs/ko/korea/index.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "89383cee18d1d874f3fa708c5e650265e6d00611608283aef39916a2a21b0765",
         "hash_kind": "visible-v1",
@@ -62706,7 +62736,7 @@
         "paths": [
           "src/content/docs/ko/korea/security/csap.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "5daaaf7b3a8e310905c8399391e108be7bb02f5fbc21738a536f6f7fd203d2b4",
         "hash_kind": "visible-v1",
@@ -62726,15 +62756,15 @@
         "paths": [
           "src/content/docs/ko/korea/security/network-isolation.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "URLError"
       },
       "https://www.lexology.com/library/detail.aspx?g=b3331558-10d0-4936-b215-4cfb1c2b33d6": {
         "paths": [
           "src/content/docs/ko/eu/dora.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62742,7 +62772,7 @@
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-01T16:11:40Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -62750,7 +62780,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "6961715cbe0ceb53982bfb6b6b293b01ba49522bdddfc9ec4fbf0dc993b20f1e",
         "hash_kind": "visible-v1",
@@ -62760,9 +62790,9 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "a8e4af210b34c9d8c6b1a07f58c1e81b11c049c92e0c0b69ff74c0e3f1f5a7e9",
+        "hash": "3f38a10f7dbaddfb0fc85c9898a63ebc151e355c215a95c707d2fedb41b5da3f",
         "hash_kind": "visible-v1",
         "final_url": "https://www.mas.gov.sg/news/media-releases/2021/mas-enhances-guidelines-to-combat-heightened-cyber-risks"
       },
@@ -62770,7 +62800,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "52e5b6116b967331eae4d0b336fbf04c64b30b6d2cb438f19042ccc1532aa38c",
         "hash_kind": "visible-v1",
@@ -62781,7 +62811,7 @@
           "src/content/docs/ko/networking/multicloud-connectivity.md",
           "src/content/docs/ko/networking/multicloud-networking.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "46b59918edbce4adee8e69346a0e8894ce31c4e7c492165d0c6249576c86dc14",
         "hash_kind": "visible-v1",
@@ -62791,7 +62821,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62799,7 +62829,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62807,7 +62837,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -62815,9 +62845,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "4bfc46f5a057475c7dd1e31f43463f50264ce5cfe5794ad7482869a34f863219",
+        "hash": "1291fa0cafaae5bb1033f44c82ac54bf68168cc6c741edb7e5bd649407fb6d59",
         "hash_kind": "visible-v1",
         "final_url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/"
       },
@@ -62825,9 +62855,9 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "c6164bfd8e2a878d8dd768b0f11c05bacabbcb8b05f7e42b55402b9da1f4bdc1",
+        "hash": "5bebb44b2adfaf846ec804e7fd44ee652c17e4ef720c4db9d42c6df701e63f9c",
         "hash_kind": "visible-v1",
         "final_url": "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/"
       },
@@ -62835,9 +62865,9 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "66666e37f3a12b9091934668375f8595d67fd1bc852cfd3ae68c1f62f66aab21",
+        "hash": "daa447765c6a9b147ca6584fa47a354decaae9a4ba189222038aba168b5b7c1c",
         "hash_kind": "visible-v1",
         "final_url": "https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/"
       },
@@ -62845,7 +62875,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -62853,7 +62883,7 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "52bf7b4a95be6f043468d0d95ba5b7a1776fc7e0e33fb891e56b78bbab96d9dd",
         "hash_kind": "visible-v1",
@@ -62863,15 +62893,15 @@
         "paths": [
           "src/content/docs/ko/korea/ai/sovereign-fm-policy.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "URLError"
       },
       "https://www.navercloudcorp.com/ko/media/pressrelease/view/?seq=33058": {
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -62880,17 +62910,17 @@
           "src/content/docs/ko/korea/governance/compliance.md",
           "src/content/docs/ko/korea/security/network-isolation.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
-        "error": "URLError"
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/": {
         "paths": [
           "src/content/docs/ko/japan/government-cloud.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "44c73675e92e2d093c2c44ddae44153b6dbc30871ddb489029ce351022e031d8",
+        "hash": "707fde9c4e333295752d626006ac35ed2591cdc9df4d39e86eea60aaed2e1643",
         "hash_kind": "visible-v1",
         "final_url": "https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/"
       },
@@ -62898,7 +62928,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -62907,7 +62937,7 @@
           "src/content/docs/ko/security/getting-started.md",
           "src/content/docs/ko/security/security-posture.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -62915,7 +62945,7 @@
         "paths": [
           "src/content/docs/ko/us/ai-policy.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "d8b66a1c924d8007f5116ebef3c0b33573933e74bb08fd676586063f950558c9",
         "hash_kind": "visible-v1",
@@ -62933,9 +62963,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/why-multicloud.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "bdc6cd712b9ae703b236115736d1e14490956ba6c5d98c851b2d7d0a73c68cdb",
+        "hash": "052177151aa9d9877b9ca7e549ad19b8a9c030be27717e07a8640bf2cd96803f",
         "hash_kind": "visible-v1",
         "final_url": "https://www.nist.gov/publications/nist-cloud-computing-reference-architecture"
       },
@@ -62943,7 +62973,7 @@
         "paths": [
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "94a9b1b87133a7268c0c0a3f318ea4f8a4a08efa7f6b627a0918fd56ca1d3c87",
         "hash_kind": "visible-v1",
@@ -62965,7 +62995,7 @@
           "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md",
           "src/content/docs/ko/ai/physical-ai/overview.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "86bbf2ff52e336dc34fd5e08a0e5cd4415404b96d50f8cb02f7759dc07283cbf",
         "hash_kind": "visible-v1",
@@ -62975,7 +63005,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/deploy-and-operate.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "202e67430ddd66e091527f6a7a7509eff0f55ee37246b9a0a2f8eb8d82fa14c3",
         "hash_kind": "visible-v1",
@@ -62985,7 +63015,7 @@
         "paths": [
           "src/content/docs/ko/us/state-privacy.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63003,7 +63033,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63012,7 +63042,7 @@
           "src/content/docs/ko/ai/ai-ml.md",
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63020,7 +63050,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63044,7 +63074,7 @@
         "paths": [
           "src/content/docs/ko/ai/vector-store.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63052,7 +63082,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63060,7 +63090,7 @@
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "0bac8f64f1d1a6661c8ef39171125158df73bba7c7c1b6d72ffc9a84d7192f29",
         "hash_kind": "visible-v1",
@@ -63070,7 +63100,7 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63078,7 +63108,7 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "1fd0a6a81c09e752b30f2325c7cc088c46db601f983ef6f0f77c350f549bf45b",
         "hash_kind": "visible-v1",
@@ -63088,7 +63118,7 @@
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63096,7 +63126,7 @@
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63104,7 +63134,7 @@
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/workload-and-architecture.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63112,7 +63142,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63120,7 +63150,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/regions-and-zones.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "6f445d9880bdf4adb44861c1d507717d6a38dafd90500abdc3a3a6a151508f01",
         "hash_kind": "visible-v1",
@@ -63130,7 +63160,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63138,7 +63168,7 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63147,9 +63177,9 @@
           "src/content/docs/ko/about-cloud/compare-clouds.md",
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
-        "hash": "8e8e1cbb6f3db95663e72f6489af92226e3c4b8406bd1e544f2d16939c8edb4c",
+        "hash": "f8d355ab34f7df85932756a19abc59c59ac738eb4cad2a51a388d2888a048372",
         "hash_kind": "visible-v1",
         "final_url": "https://www.oracle.com/cloud/migrate-applications-to-oracle-cloud/"
       },
@@ -63157,7 +63187,7 @@
         "paths": [
           "src/content/docs/ko/compute/migration.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63167,7 +63197,7 @@
           "src/content/docs/ko/about-cloud/getting-started.md",
           "src/content/docs/ko/about-cloud/regions-and-zones.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "28dec284cf6d01e35d73b3d2660bd8259091ffe6f526070b1c6b7f45b4449461",
         "hash_kind": "visible-v1",
@@ -63177,7 +63207,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "f9a019493efe41ebb27d98155a77f662a3f6fc3b064241e155171ecdbc4c151b",
         "hash_kind": "visible-v1",
@@ -63187,7 +63217,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63195,7 +63225,7 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "25e961f7a5c0cabb2f0f8ad31eb4243068ae095e22684e93aacfc21384760394",
         "hash_kind": "visible-v1",
@@ -63205,7 +63235,7 @@
         "paths": [
           "src/content/docs/ko/governance/sustainability.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "a6a31ec47b3d90aa980de455279e236713a5002221cca47547c7d85a729214ce",
         "hash_kind": "visible-v1",
@@ -63218,7 +63248,7 @@
           "src/content/docs/ko/governance/compliance.md",
           "src/content/docs/ko/korea/governance/compliance.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "e0bfdbd4f183969a0a0b07180322125457258c77d714059d15e19d6b04ea4d85",
         "hash_kind": "visible-v1",
@@ -63228,7 +63258,7 @@
         "paths": [
           "src/content/docs/ko/governance/exit-strategy.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "observed",
         "hash": "2231fe56b2c9affee0b2d489290b2772b61b106c3df0f6b648da77b60e0cdb2e",
         "hash_kind": "visible-v1",
@@ -63238,7 +63268,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63246,7 +63276,7 @@
         "paths": [
           "src/content/docs/ko/japan/ismap.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63255,7 +63285,7 @@
           "src/content/docs/ko/about-cloud/getting-started.md",
           "src/content/docs/ko/introduction.mdx"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63263,7 +63293,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-27T05:53:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },

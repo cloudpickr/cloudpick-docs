@@ -48376,6 +48376,83 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "53abc50e592fca97aab8083b",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "930ddeaace7e01dea50d63e6",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "a8919bdf1e3f4bb917dee5d1",
+      "path": "src/content/docs/ko/about-cloud/regions-and-zones.md",
+      "axis": 2,
+      "reason": "Apigee Edge for Public Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3189996ac2013f69b8f513cd",
+      "path": "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1caa690703405e08fe2f44e2",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "fecf9fd56288b07815162b07",
+      "path": "src/content/docs/ko/about-cloud/console-cli-sdk.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2bbcb085efeea1c06b6fa1e9",
+      "path": null,
+      "axis": 3,
+      "reason": "Cloud Asset Inventory (https://docs.cloud.google.com/release-notes#December_22_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -49049,12 +49126,12 @@
       },
       "2026-12-19": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-12-20": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -49090,6 +49167,12 @@
         "oci": "provisional"
       },
       "2026-12-26": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-27": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -49536,7 +49619,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-12-26T06:00:36.728Z",
+        "aws": "2026-12-27T05:53:03.586Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -49753,12 +49836,12 @@
       },
       "2026-12-19": {
         "aws": "2026-12-26T06:00:36.728Z",
-        "gcp": "2026-12-23T06:08:14.535Z",
-        "azure": "2026-12-24T06:15:08.930Z",
-        "oci": "2026-12-23T06:08:14.535Z"
+        "gcp": "2026-12-27T05:53:03.586Z",
+        "azure": "2026-12-27T05:53:03.586Z",
+        "oci": "2026-12-27T05:53:03.586Z"
       },
       "2026-12-20": {
-        "aws": "2026-12-21T05:47:45.751Z",
+        "aws": "2026-12-27T05:53:03.586Z",
         "gcp": "2026-12-24T06:15:08.930Z",
         "azure": "2026-12-24T06:15:08.930Z",
         "oci": "2026-12-24T06:15:08.930Z"
@@ -49771,9 +49854,9 @@
       },
       "2026-12-22": {
         "aws": "2026-12-23T06:08:14.535Z",
-        "gcp": "2026-12-23T06:08:14.535Z",
-        "azure": "2026-12-23T06:08:14.535Z",
-        "oci": "2026-12-23T06:08:14.535Z"
+        "gcp": "2026-12-27T05:53:03.586Z",
+        "azure": "2026-12-27T05:53:03.586Z",
+        "oci": "2026-12-27T05:53:03.586Z"
       },
       "2026-12-23": {
         "aws": "2026-12-24T06:15:08.930Z",
@@ -49794,10 +49877,16 @@
         "oci": "2026-12-26T06:00:36.728Z"
       },
       "2026-12-26": {
-        "aws": "2026-12-26T06:00:36.728Z",
-        "gcp": "2026-12-26T06:00:36.728Z",
-        "azure": "2026-12-26T06:00:36.728Z",
-        "oci": "2026-12-26T06:00:36.728Z"
+        "aws": "2026-12-27T05:53:03.586Z",
+        "gcp": "2026-12-27T05:53:03.586Z",
+        "azure": "2026-12-27T05:53:03.586Z",
+        "oci": "2026-12-27T05:53:03.586Z"
+      },
+      "2026-12-27": {
+        "aws": "2026-12-27T05:53:03.586Z",
+        "gcp": "2026-12-27T05:53:03.586Z",
+        "azure": "2026-12-27T05:53:03.586Z",
+        "oci": "2026-12-27T05:53:03.586Z"
       }
     }
   },

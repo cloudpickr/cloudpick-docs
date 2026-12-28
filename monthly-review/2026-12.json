@@ -10681,13 +10681,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/ko/controltower/",
-      "change_digest": "dd9a0307c367a855b28038b63af269b3fddbbce4421756c9cf8f576ef4cfd50d",
+      "change_digest": "231c1f57c23681de7e36d3f46a789a2f8aad7aaa5967f37b4c37a53de0e1ba70",
       "source_url": "https://aws.amazon.com/ko/controltower/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -10696,13 +10696,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/ko/directconnect/",
-      "change_digest": "3418dfc48533827d5b57eb8a0b865def353548ef1a7f9bd73375146f4ac6be15",
+      "change_digest": "887ae2833a42356cdf297a2998a63cfc7b86ca94d1af6651cff9daf2ea16c1df",
       "source_url": "https://aws.amazon.com/ko/directconnect/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -10726,13 +10726,13 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/ko/what-is-aws/",
-      "change_digest": "364cddf9a50bbaef3595755082b949f2c4a36987eb4a4e41c991c6795a421acb",
+      "change_digest": "70708d5d2ee59afbe03d2d33133c9355b0258f4403a7201b8c0da2f6ca6cb625",
       "source_url": "https://aws.amazon.com/ko/what-is-aws/",
       "source_status": "unverified",
       "status": "open",
       "evidence": [],
       "pr": null,
-      "last_seen": "2026-11",
+      "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
     {
@@ -10816,7 +10816,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/s3/",
-      "change_digest": "defdbf0b0e952acafa99411cdca57da4e5f6661a6b1de95fb4ad6771f664ef20",
+      "change_digest": "e31e5aa27a3ccae3cb07cb338d8d4e3dab37bda93dff99049cf3579a7ec71f9a",
       "source_url": "https://aws.amazon.com/s3/",
       "source_status": "unverified",
       "status": "open",
@@ -32662,7 +32662,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.pcisecuritystandards.org/",
-      "change_digest": "5e0211a325a2d513a05b022e2cb904e5b442d6db96d39dbe7b44e4c855066f37",
+      "change_digest": "f4acd693d8d2a29b3ac64debb0a601857f0782fffdcd8f37e654fdbb26a2707e",
       "source_url": "https://www.pcisecuritystandards.org/",
       "source_status": "unverified",
       "status": "open",
@@ -32676,7 +32676,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.pcisecuritystandards.org/",
-      "change_digest": "5e0211a325a2d513a05b022e2cb904e5b442d6db96d39dbe7b44e4c855066f37",
+      "change_digest": "f4acd693d8d2a29b3ac64debb0a601857f0782fffdcd8f37e654fdbb26a2707e",
       "source_url": "https://www.pcisecuritystandards.org/",
       "source_status": "unverified",
       "status": "open",
@@ -33042,7 +33042,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.ppc.go.jp/",
-      "change_digest": "335c57b6e1aae08cbbdf77435cd746f7b72e4429681cc67f541e4cad553e2fe6",
+      "change_digest": "616ed00c9169fc88fe2016d1c22f4e27925331c48e41befe66de49a843fcffa9",
       "source_url": "https://www.ppc.go.jp/",
       "source_status": "unverified",
       "status": "open",
@@ -33056,7 +33056,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.ppc.go.jp/",
-      "change_digest": "335c57b6e1aae08cbbdf77435cd746f7b72e4429681cc67f541e4cad553e2fe6",
+      "change_digest": "616ed00c9169fc88fe2016d1c22f4e27925331c48e41befe66de49a843fcffa9",
       "source_url": "https://www.ppc.go.jp/",
       "source_status": "unverified",
       "status": "open",
@@ -33070,7 +33070,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.pulumi.com/",
-      "change_digest": "0ea5f5e09acfec9b4330042ddff0a0a63dc34e87f58cec9210c8dfd6b1e3aaa5",
+      "change_digest": "e83ee445df6c6fb0080bdc3df57ea1fb1af0d33981aaeaa1a70fb3bbc408b63c",
       "source_url": "https://www.pulumi.com/",
       "source_status": "unverified",
       "status": "open",
@@ -33084,7 +33084,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.pulumi.com/docs/",
-      "change_digest": "6fb83677b0627f7135ee7a9729db24cb717e7af4a31e3731dd13a073b06e3d72",
+      "change_digest": "42569a75e5103886289403dc3fff8b9ba016d67732bba1f1f0901f715b007b16",
       "source_url": "https://www.pulumi.com/docs/",
       "source_status": "unverified",
       "status": "open",
@@ -33098,7 +33098,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.rfc-editor.org/rfc/rfc1918",
-      "change_digest": "88789f97e6434fe5e6246321e8a7570790ab6f170fdf3287ab7e752524f0321d",
+      "change_digest": "12fa499b70ac5709a6fb75e3e1d24a8b9d9bcb37017fa2337722ebadc63a5a41",
       "source_url": "https://www.rfc-editor.org/rfc/rfc1918",
       "source_status": "unverified",
       "status": "open",
@@ -33112,7 +33112,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.rsupport.com/blog/ai-security-network-separation-finance/",
-      "change_digest": "657e62b968b3ff382370fa0b749135acc575f3a38d3da9bedf8e9a059e3beef8",
+      "change_digest": "fb1952fd884ff008b2074eccb78950106f249c5c68136733c0316eedac7c4ab5",
       "source_url": "https://www.rsupport.com/blog/ai-security-network-separation-finance/",
       "source_status": "unverified",
       "status": "open",
@@ -33126,7 +33126,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.sans.org/white-papers/33901/",
-      "change_digest": "a83e27649d43c1428c3fe9dcbd465b9cf3f326c93f1cbec9f89dbb4af569a59b",
+      "change_digest": "877d58029b83469c90df62ee6fef69bb736df148bcec8f44efcbd3e7c2f612ec",
       "source_url": "https://www.sans.org/white-papers/33901/",
       "source_status": "unverified",
       "status": "open",
@@ -33140,7 +33140,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.sonarsource.com/products/sonarqube/",
-      "change_digest": "cff54e6d1b8d6f3dcbe782a1b32044d08310260dff77bb0b507864b45a36c68d",
+      "change_digest": "8b55f96de749dee724bb1c069706aba105de1c3374c5b448b9e73bfad9326cc3",
       "source_url": "https://www.sonarsource.com/products/sonarqube/",
       "source_status": "unverified",
       "status": "open",
@@ -33154,7 +33154,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://www.upstage.ai/blog/en/solar-pro-4",
-      "change_digest": "3d4084d0aa98f95dfeccacfd76468748286936ff82a8e74c2a02c15ab2e3cdb6",
+      "change_digest": "e7a4a96603e462399102d7a4cfba643e31bf7c3971812245ccf562c65cebd457",
       "source_url": "https://www.upstage.ai/blog/en/solar-pro-4",
       "source_status": "unverified",
       "status": "open",
@@ -33182,7 +33182,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/ko/bedrock/",
-      "change_digest": "2e5fce7c4816920900edd82149f886f4edb07dea47ac3b3b109e5a004ac0ecd1",
+      "change_digest": "ba89960fc7746d0312393b21f93f231620a94e1889ac3e8a406d5d1d4b9b81a3",
       "source_url": "https://aws.amazon.com/ko/bedrock/",
       "source_status": "unverified",
       "status": "open",
@@ -48536,6 +48536,104 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "0a2bf1a954bdf10ee15dd621",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://www.oracle.com/kr/cloud/what-is-cloud-computing/",
+      "change_digest": "cda092a4d306f7ec7c4e0b9307e94a9044772e528059705cac8347058a38a0b7",
+      "source_url": "https://www.oracle.com/kr/cloud/what-is-cloud-computing/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "859821c4c97816dd8d3a0ffa",
+      "path": "src/content/docs/ko/about-cloud/getting-started.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/ko/about-aws/global-infrastructure/",
+      "change_digest": "9fa678c35b395962d7dffb3ddd3f75c7ecc4db169b354f14396a8ac88ee2a82c",
+      "source_url": "https://aws.amazon.com/ko/about-aws/global-infrastructure/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "8f448984d9fd1f531ddc374f",
+      "path": "src/content/docs/ko/about-cloud/pricing-model.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/ko/free/",
+      "change_digest": "f92fe54b691f676dd96cf0df6d9394f9d02807ec19aac186adbfa5636e510a61",
+      "source_url": "https://aws.amazon.com/ko/free/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "30ec7f27a203700c23a73f2c",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/ko/products/",
+      "change_digest": "65c5fa0f2a11ed01d68943b71ee86461db1cfbaa5178dc4a0a2d1a56d67542e6",
+      "source_url": "https://aws.amazon.com/ko/products/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "ca7e69875d703cd0735cb20f",
+      "path": "src/content/docs/ko/about-cloud/compare-clouds.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://www.srgresearch.com/",
+      "change_digest": "68c09f61d08699f273f4bfec80206cafd5e2b3974846bb4c19fc39c103d27b0d",
+      "source_url": "https://www.srgresearch.com/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "0a44ba8024a994a581cd44bf",
+      "path": "src/content/docs/ko/korea/ai/fm-providers.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://www.upstage.ai/blog/ko/solar-pro-2-launch",
+      "change_digest": "b7866c18c7a31635052a1ca9a086dc997c8b7339261105b6ad3469f7846fce23",
+      "source_url": "https://www.upstage.ai/blog/ko/solar-pro-2-launch",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "7ce5cd8cbbf62989d88a8c62",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://antigravity.google/docs/swarm/",
+      "change_digest": "51d61770ec62941f4a887492e663d65bf38775781f95718e6152eb958857dd46",
+      "source_url": "https://antigravity.google/docs/swarm/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -50012,7 +50110,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -50022,7 +50120,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -50032,7 +50130,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -50042,7 +50140,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -50107,7 +50205,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -50127,9 +50225,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "b3e9c16fbf7e90ce75797e417d41367b0bb18648a10d6f437250bbde40c9c58e",
+        "hash": "ddb4905ff6222472ce80555023c8c9e58ceb51c7eaae31ed8bf71cad737060b9",
         "hash_kind": "visible-v1",
         "final_url": "https://antigravity.google/docs/swarm/"
       },
@@ -50137,7 +50235,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -50219,7 +50317,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "FetchError"
       },
@@ -50227,7 +50325,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-27T05:53:14Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -50268,7 +50366,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "aa38c002f4d7cf1f7f29099d0052a31468541dbbe2eeab8c15b218b5987ce2c2",
         "hash_kind": "visible-v1",
@@ -51188,9 +51286,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "0c4a787e7e40fadc54465c858c3175595d4b671852334043df7b2cd61cca434c",
+        "hash": "92fc2e92f6b875348a7edff6ca2e0f6a2674fbb7587f8593991e0960c32716f8",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/about-aws/global-infrastructure/"
       },
@@ -51198,7 +51296,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "f7828e93c417ffdee17f92055157fe0103867abfbe64807fc1f4f9a9e40045c9",
         "hash_kind": "visible-v1",
@@ -51208,9 +51306,9 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "cf942650cb9f77aa36f5d2d4d7379e1bd3a476abd35b61f78fa89f7317882dcc",
+        "hash": "b9ee232f2bd71927279a1fbce99e81b554ba0a77f30187294c3b7ceb9d152b7e",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/bedrock/"
       },
@@ -51218,7 +51316,7 @@
         "paths": [
           "src/content/docs/ko/korea/security/network-isolation.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "71955f34710f5393bf13a7664b114433b995509e0fc1589daf6cba38d9894fc4",
         "hash_kind": "visible-v1",
@@ -51228,9 +51326,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "53c99afbfd82fd1cc6f1a57c9042ecfe37315e6b9054a6460743536fd1561add",
+        "hash": "0bb2a526db550f8bd6cb6b247d5284249170c28c45e0aa677f18a3e2e17ca64b",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/controltower/"
       },
@@ -51238,9 +51336,9 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "c864d4210dbe7fe3764cdd8026598732e7acf830ab3d629ba13321642ca95d85",
+        "hash": "ac20482b6b63d2d1dc3a2a46d0f8f882196014a1aae6a9d9ff558b1600396bf0",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/directconnect/"
       },
@@ -51248,9 +51346,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "947f63f4d6fcb0ca3dafd3d3373fde9ff8d89b2de1c0b589106532de2db05a91",
+        "hash": "630895b8317946d7376e0326a5357b144a70b3c49c49fe480354261174b56512",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/free/"
       },
@@ -51268,7 +51366,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/accounts-and-organizations.mdx"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "61ae2fbf75fec8f84973e1c94d63891739bc67036acc32ca0fcb27fb19d9e9c1",
         "hash_kind": "visible-v1",
@@ -51278,7 +51376,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/pricing-model.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "7621f0ab02b716800afb1de4491d993752f0b14730be832bacba530a25f9e340",
         "hash_kind": "visible-v1",
@@ -51288,9 +51386,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "6f4d372e4d3f2979313e2d8a869ddea0ab0b9facaa47988d2bac9b4f3a2fd58e",
+        "hash": "943931b5619606c117b2d19bd5c0039946e90486722765bfe25d56b8b067289e",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/products/"
       },
@@ -51298,9 +51396,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "e9558fe4d2e75c9961d68c455fe0e1a534f515b1f6600d3299d8aea2d54232c2",
+        "hash": "a76141e068212d7d4f9e6d1e32215e45246af052fc3b745004a93c7c0ec68300",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ko/what-is-aws/"
       },
@@ -51308,7 +51406,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "7e4cfaf265a7cc6d4379004db26217533d3cce489b05a8de32f4ec152b8c261d",
         "hash_kind": "visible-v1",
@@ -51338,7 +51436,7 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "7d20b4d861cb3d97ad33886016e3c66d997d0889d72bcf25c569ad3ba3b2ee6d",
         "hash_kind": "visible-v1",
@@ -51348,7 +51446,7 @@
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "fa2269f3fbc00d55ec336f00101dad334f6d0d73e6bec2d84fafae35c94c5fa9",
         "hash_kind": "visible-v1",
@@ -51368,7 +51466,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "443fc148be1f527a5696e372cd049ccb10ded7ec3ded1441a1be6aeda6040388",
         "hash_kind": "visible-v1",
@@ -51378,7 +51476,7 @@
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "031cab1ca32abe21a55264620c3c6c072df63bb42ad1a95678ce7dfc4b5b76b2",
         "hash_kind": "visible-v1",
@@ -51388,7 +51486,7 @@
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "a38b2ce675fd07ffadb4e07cbd1f4dca9e1ef12bdde99529d9989cae1c336971",
         "hash_kind": "visible-v1",
@@ -51398,9 +51496,9 @@
         "paths": [
           "src/content/docs/ko/ai/physical-ai/data-and-training.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "bd0ce66b46f7368ebaf374998e64d8dd9a7cae073d15292573a3656d32278c3c",
+        "hash": "47fa38e41c0be3b82badcc96f1ea1769b8c2952000b83f507f17709664df99b6",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/s3/"
       },
@@ -63368,9 +63466,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/getting-started.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "8865edb2ca60e80e844de05cb44e41d41df6ba9b7f8c57713e408e8952a0bc12",
+        "hash": "4d8b263b3de6bfa0140c7735261ca3fdc46a1babcd57ccf8590ad032fc19654d",
         "hash_kind": "visible-v1",
         "final_url": "https://www.oracle.com/kr/cloud/what-is-cloud-computing/"
       },
@@ -63398,7 +63496,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63406,7 +63504,7 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "b87b6e5e548f1f44df57a5aac2503d0d3d01351e47d4008f19af6d6e3febec45",
         "hash_kind": "visible-v1",
@@ -63416,7 +63514,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/support-plans.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "7857ac2127682c7ea17fd3f21f6d7275b82a77660fe6fe39c8d0a7b3e5c4bc3c",
         "hash_kind": "visible-v1",
@@ -63443,9 +63541,9 @@
           "src/content/docs/ko/governance/compliance.md",
           "src/content/docs/ko/security/network-isolation.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "a314d2b72ac434df082f0af45d00279bf0601c2842069e2aea8bc92dbebf75fd",
+        "hash": "71c06331103245d02d3cddf6ee113bdb923ad9eeac5da8bacbac3285855f0a8a",
         "hash_kind": "visible-v1",
         "final_url": "https://www.pcisecuritystandards.org/"
       },
@@ -63453,67 +63551,73 @@
         "paths": [
           "src/content/docs/ko/singapore/pdpa.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
-        "status": "observed",
+        "checked_at": "2026-12-28T06:47:14Z",
+        "status": "unverified",
         "hash": "d9acb564bd55bf42739f28be1bcd6743fec279e1a5f614bf1c65d568daa6919d",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.pdpc.gov.sg/page-not-found"
+        "final_url": "https://www.pdpc.gov.sg/page-not-found",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.pdpc.gov.sg/about/do-not-call-registry/do-not-call-registry-for-organisations/organisations-guide-to-singapores-do-not-call-dnc-provisions": {
         "paths": [
           "src/content/docs/ko/singapore/pdpa.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
-        "status": "observed",
+        "checked_at": "2026-12-28T06:47:14Z",
+        "status": "unverified",
         "hash": "fa13a33b8b8b692f62014a27ea9af47db0e213401b536bb3b215f9a7999f6c1c",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.pdpc.gov.sg/about/do-not-call-registry/do-not-call-registry-for-organisations/organisations-guide-to-singapores-do-not-call-dnc-provisions"
+        "final_url": "https://www.pdpc.gov.sg/about/do-not-call-registry/do-not-call-registry-for-organisations/organisations-guide-to-singapores-do-not-call-dnc-provisions",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.pdpc.gov.sg/help-and-resources/2021/09/accountability/accountability-within-industry": {
         "paths": [
           "src/content/docs/ko/singapore/pdpa.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
-        "status": "observed",
+        "checked_at": "2026-12-28T06:47:14Z",
+        "status": "unverified",
         "hash": "b889ca03ebbda57a62add61bf1559c1bc4e753efe12e31f0aed897c933a5e518",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/accountability-within-industry"
+        "final_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/accountability-within-industry",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.pdpc.gov.sg/individuals/e-services/how-to-register-with-the-do-not-call-dnc-registry-for-individuals/individuals-guide-to-the-do-not-call-dnc-registry": {
         "paths": [
           "src/content/docs/ko/singapore/pdpa.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
-        "status": "observed",
+        "checked_at": "2026-12-28T06:47:14Z",
+        "status": "unverified",
         "hash": "684c2fe170a50669d8d5883d4c9d4c149b7c532b539d100106e5de38bfbdad60",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.pdpc.gov.sg/individuals/e-services/how-to-register-with-the-do-not-call-dnc-registry-for-individuals/individuals-guide-to-the-do-not-call-dnc-registry"
+        "final_url": "https://www.pdpc.gov.sg/individuals/e-services/how-to-register-with-the-do-not-call-dnc-registry-for-individuals/individuals-guide-to-the-do-not-call-dnc-registry",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems": {
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
-        "status": "observed",
+        "checked_at": "2026-12-28T06:47:14Z",
+        "status": "unverified",
         "hash": "c1112788c79375cce862f4ccc228fc1ef703a6d14f1d9bea3cb6896a38a713f8",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems"
+        "final_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance": {
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
-        "status": "observed",
+        "checked_at": "2026-12-28T06:47:14Z",
+        "status": "unverified",
         "hash": "63a6ba5480e8ca6a81f716cef766de2ab5f387ce8551710e68f626f2947d0908",
         "hash_kind": "visible-v1",
-        "final_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance"
+        "final_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance",
+        "error": "unsupported-or-insufficient-visible-content"
       },
       "https://www.pentasecurity.co.kr/insight/from-physical-isolation-to-custom-security-n2sf/": {
         "paths": [
           "src/content/docs/ko/korea/security/network-isolation.md"
         ],
-        "checked_at": "2026-12-02T21:39:47Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "fcee17b36b93e43c278593a7d9e10628ccb9d32825030d8db3cbdb6f30d50725",
         "hash_kind": "visible-v1",
@@ -63523,7 +63627,7 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63531,7 +63635,7 @@
         "paths": [
           "src/content/docs/ko/korea/governance/compliance.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63540,7 +63644,7 @@
           "src/content/docs/ko/us/index.md",
           "src/content/docs/ko/us/itar.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63548,7 +63652,7 @@
         "paths": [
           "src/content/docs/ko/eu/national-schemes.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "744003cdda717a56036bc9f9f11bd9d5988bafa60702ba85fc0d08588d9907ac",
         "hash_kind": "visible-v1",
@@ -63558,7 +63662,7 @@
         "paths": [
           "src/content/docs/ko/database/operations.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63567,9 +63671,9 @@
           "src/content/docs/ko/japan/appi.md",
           "src/content/docs/ko/japan/index.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "bd48a91a9ab6136057a52da1f708181e91c245f650263fdf486f883de53625c6",
+        "hash": "bd4bb0801bc863ac527cd05c8fe9f61db15169bb071c194df9afa8b49e7e4dcf",
         "hash_kind": "visible-v1",
         "final_url": "https://www.ppc.go.jp/"
       },
@@ -63577,7 +63681,7 @@
         "paths": [
           "src/content/docs/ko/japan/appi.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "2622bf7aba751bba1e96792d19b105ccbf094c420d7fb644795c313d700f3187",
         "hash_kind": "visible-v1",
@@ -63587,7 +63691,7 @@
         "paths": [
           "src/content/docs/ko/japan/appi.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "90e29973c9a9f8fc539cbcc851e28f6143891d76c40a11063436b24e73875e07",
         "hash_kind": "visible-v1",
@@ -63597,7 +63701,7 @@
         "paths": [
           "src/content/docs/ko/japan/appi.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63605,7 +63709,7 @@
         "paths": [
           "src/content/docs/ko/japan/appi.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "cab4feef663ea6f69b129e4be101ee753ce6219f6bdd12f16e682809fc031670",
         "hash_kind": "visible-v1",
@@ -63615,7 +63719,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "94faaa472788492525f594d99f6967283d3d742de93ecc073b39d7da0f889fda",
         "hash_kind": "visible-v1",
@@ -63625,7 +63729,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "f423398f64476dffe5700fbc743a074508f92f5f058fd3410a381f9957d05d6e",
         "hash_kind": "visible-v1",
@@ -63635,7 +63739,7 @@
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "6449d2024f37a45fd46bb5d14f3eac4ae24886fd698e8a8131f53d5983d99237",
         "hash_kind": "visible-v1",
@@ -63645,9 +63749,9 @@
         "paths": [
           "src/content/docs/ko/governance/exit-strategy.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "b9e91468882f8987fd6e35f3e9732bba7748832c16631e6fe4377cba60b61bad",
+        "hash": "71561004cfcf497e92a715406374e15ebcb940e84fff1855ef1d519b10217dfd",
         "hash_kind": "visible-v1",
         "final_url": "https://www.pulumi.com/"
       },
@@ -63655,9 +63759,9 @@
         "paths": [
           "src/content/docs/ko/devops/iac.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "c8a99cf829dae6a19ea56c2bd713caa2c0d33233ba2d9d19a40d934f48116d3a",
+        "hash": "5deb1460243f4fa9c1c11b04e40f36ae3f11f611fb762b929a4097a1a35e5b0a",
         "hash_kind": "visible-v1",
         "final_url": "https://www.pulumi.com/docs/"
       },
@@ -63665,9 +63769,9 @@
         "paths": [
           "src/content/docs/ko/networking/multicloud-connectivity.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "fc416af20b72d98f18ba6f8cb0e0a7092105929e3bb72113522da7be5f2ea24f",
+        "hash": "d82ab4a6d01ffd956061af291ce56cbc820a15f4119f1ce5592efa7c05f44513",
         "hash_kind": "visible-v1",
         "final_url": "https://www.rfc-editor.org/info/rfc1918/"
       },
@@ -63675,9 +63779,9 @@
         "paths": [
           "src/content/docs/ko/korea/security/network-isolation.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "ffe91e882f3d89ee194a3f44fccb0c62e82bb04f5d285d1e341be5b1d614ca4e",
+        "hash": "90af4279700ab4750d3b54a2342ca835d47348ca76f38d0e66798dc949ac1aa6",
         "hash_kind": "visible-v1",
         "final_url": "https://www.rsupport.com/blog/ai-security-network-separation-finance/"
       },
@@ -63685,7 +63789,7 @@
         "paths": [
           "src/content/docs/ko/japan/government-cloud.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "da9065d0ad9f2d7bed564a83c987f953beaae7de77bfaab90a85483baff8f948",
         "hash_kind": "visible-v1",
@@ -63695,9 +63799,9 @@
         "paths": [
           "src/content/docs/ko/security/incident-response.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "8d2cb2969c092121fb978a178dcb0eda31d7cb27b578d48c12d665842145a440",
+        "hash": "6b8d7c6d04186e4b39da2010796bfff05e3a99632dfd999ce46c20a02c857a46",
         "hash_kind": "visible-v1",
         "final_url": "https://www.sans.org/white-papers/33901"
       },
@@ -63705,7 +63809,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "HTTP 403"
       },
@@ -63713,7 +63817,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "54d1e6202241087f9cc42bbea8fbb7dd1c7a16ef814d5fb8bb1c305329a56da6",
         "hash_kind": "visible-v1",
@@ -63723,9 +63827,9 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "ad9be6ff5f44a4539a10aa5cd43e5b0743e75fb99505340acd65881b68fecbb5",
+        "hash": "158c283bc21420549872fe2f08f5c6aff32d296c53c1bf7f188833f57f1c9fa2",
         "hash_kind": "visible-v1",
         "final_url": "https://www.sonarsource.com/products/sonarqube/"
       },
@@ -63733,7 +63837,7 @@
         "paths": [
           "src/content/docs/ko/japan/ai-landscape.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "FetchError"
       },
@@ -63741,7 +63845,7 @@
         "paths": [
           "src/content/docs/ko/japan/government-cloud.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "FetchError"
       },
@@ -63749,7 +63853,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63765,9 +63869,9 @@
         "paths": [
           "src/content/docs/ko/about-cloud/compare-clouds.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "65779555b4caf34a120e9fae052e5296d4923b5f86cdabf74839b3d26bb5b44c",
+        "hash": "829534bb55cee4ba39229f295b65999438a8723814ad868f55e3cdc15068b29e",
         "hash_kind": "visible-v1",
         "final_url": "https://www.srgresearch.com/"
       },
@@ -63785,7 +63889,7 @@
         "paths": [
           "src/content/docs/ko/singapore/government-cloud.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "17537f81c8f5927af3657e6429d65905e8845d40cc9f62c88d90f1ca56350cf0",
         "hash_kind": "visible-v1",
@@ -63795,7 +63899,7 @@
         "paths": [
           "src/content/docs/ko/singapore/government-cloud.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "bd62a4ff03ba6f6bdcb9c5fa3f449be849eede615b6ac5c2c31dab9ea7335dd1",
         "hash_kind": "visible-v1",
@@ -63805,7 +63909,7 @@
         "paths": [
           "src/content/docs/ko/singapore/government-cloud.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "443d12eba6a84e32e70c6bd9c565fa65d52993272335573fe5abf38e45d4caf1",
         "hash_kind": "visible-v1",
@@ -63815,7 +63919,7 @@
         "paths": [
           "src/content/docs/ko/governance/exit-strategy.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
         "hash": "bd0abcf2b9cd544e09a74492e8ecf4dc5df402be8907db2eb062723a5eaa3da9",
         "hash_kind": "visible-v1",
@@ -63826,7 +63930,7 @@
           "src/content/docs/ko/us/ai-policy.md",
           "src/content/docs/ko/us/state-privacy.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -63835,17 +63939,17 @@
           "src/content/docs/ko/eu/national-schemes.md",
           "src/content/docs/ko/eu/sovereign-ai.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
-        "error": "unsupported-or-insufficient-visible-content"
+        "error": "HTTP 403"
       },
       "https://www.upstage.ai/blog/en/solar-pro-4": {
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "fd26a6f4005a45c4005a8cb92201ecc3bf2505b5dfb0cfd22affaf65f1deee37",
+        "hash": "47bc167256c858f204b1b9ddc905ee6cb267a69701749d03a7a4e018452aae21",
         "hash_kind": "visible-v1",
         "final_url": "https://www.upstage.ai/blog/en/solar-pro-4"
       },
@@ -63853,9 +63957,9 @@
         "paths": [
           "src/content/docs/ko/korea/ai/fm-providers.md"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "observed",
-        "hash": "51edceabd5110234e35a629e819feb5b169af4e8bb1685beb68bd374f991b362",
+        "hash": "4ced95c6d645eb366947ce12419b302ed0aa1538fcce2bae3939d3ed6d35bca1",
         "hash_kind": "visible-v1",
         "final_url": "https://www.upstage.ai/blog/ko/solar-pro-2-launch"
       },
@@ -63863,7 +63967,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/well-architected.mdx"
         ],
-        "checked_at": "2026-12-04T01:10:22Z",
+        "checked_at": "2026-12-28T06:47:14Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },

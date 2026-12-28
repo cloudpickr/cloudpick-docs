@@ -126,7 +126,7 @@ VPC/サブネット設計の基礎（CIDR計画、パブリック/プライベ�
 
 <Tabs>
 <TabItem label="AWS EKS">
-- AWS がコントロールプレーンを管理します。コンピュートには Managed Node Groups、Fargate、EKS Auto Mode などを選択できます。
+- AWS がコントロールプレーンを管理します。コンピュートには Managed Node Groups、Fargate、EKS Auto Mode などを選択でき、クラスターの作成・更新・削除やプラットフォームバージョン更新・自動アップグレードなどの[ライフサイクルイベントを Amazon EventBridge へ](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/)追加料金なしで自動発行します。
 - IRSA または EKS Pod Identity で Pod に IAM 権限を付与します。IAM for agents のエージェント・ワークロード ID はプレビューで、EKS で SPIFFE 互換の ID を発行できます。
 - Amazon VPC CNI は Pod に VPC IP を割り当てます。
 - AWS Load Balancer Controller が Ingress または Gateway 用の ALB を構成します。
@@ -150,7 +150,7 @@ VPC/サブネット設計の基礎（CIDR計画、パブリック/プライベ�
 - Basic クラスターにクラスター管理料金はかかりません。Enhanced クラスターには別途料金がかかります。
 - Enhanced クラスターでは Virtual Nodes（サーバーレスノード）を利用できます。
 - Enhanced クラスターでは、OKE workload identity で Kubernetes サービスアカウントに OCI IAM 権限を付与します。
-- FlannelまたはOCI VCN-Native Pod Networking
+- Flannel または OCI VCN-Native Pod Networking を使用でき、Kubernetes 1.34 以降では `LoadBalancer` サービス向けに[デフォルトのパブリック・プライベートロードバランサーサブネットを分離設定](https://docs.oracle.com/en-us/iaas/releasenotes/conteng/conteng_Portable-subnet-selection.htm)できます（明示的なサブネットアノテーションがデフォルトより優先）。
 </TabItem>
 </Tabs>
 

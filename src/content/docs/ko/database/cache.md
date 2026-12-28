@@ -32,10 +32,10 @@ description: "인메모리 캐시의 개념, 캐시 패턴, 벤더별 관리형 
 | Azure | [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) | Redis Enterprise | Azure Cache for Redis 후속. Enterprise는 2027-03-31, Basic·Standard·Premium은 2028-09-30 종료 |
 | Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | Cluster Mode Enabled/Disabled. 복제본과 자동 장애 조치 |
 | Google Cloud | [Memorystore for Redis](https://cloud.google.com/memorystore/docs) | Redis | 기존 호환용 |
-| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 8.1 권장. Valkey 7.2, Redis 7.0 | 관리형 캐시 클러스터 |
+| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 9.2 (콘솔 기본값, 2026.12). Valkey 8.1·7.2, Redis 7.0 | 관리형 캐시 클러스터 |
 
 :::note
-**Valkey란?** Redis가 2024년 라이선스를 변경(BSD → RSALv2/SSPL)하면서, Linux Foundation 산하에서 BSD 라이선스 오픈소스 포크로 나온 프로젝트입니다. 기존 Redis 클라이언트와 호환됩니다. AWS는 신규 ElastiCache 클러스터의 기본 엔진을 Valkey로 두고, OCI Cache는 신규 배포에 Valkey 8.1을 권장합니다.
+**Valkey란?** Redis가 2024년 라이선스를 변경(BSD → RSALv2/SSPL)하면서, Linux Foundation 산하에서 BSD 라이선스 오픈소스 포크로 나온 프로젝트입니다. 기존 Redis 클라이언트와 호환됩니다. AWS는 신규 ElastiCache 클러스터의 기본 엔진으로 Valkey를 사용합니다. OCI Cache 콘솔은 신규 클러스터에 Valkey 9.2를 기본 선택합니다. Redis 7.0 또는 Valkey 7.2 클러스터를 9.2로 업그레이드하려면 먼저 [Valkey 8.1](https://docs.oracle.com/en-us/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm)로 업그레이드해야 합니다.
 :::
 
 ## Valkey/Redis vs Memcached

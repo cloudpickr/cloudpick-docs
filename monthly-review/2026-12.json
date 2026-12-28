@@ -48481,6 +48481,61 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "2a20bc4437db7e73c71bf6ea",
+      "path": "src/content/docs/ko/security/network-isolation.md",
+      "axis": 2,
+      "reason": "AWS Network Security Manager is now available in AWS GovCloud (US) Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9f0a05e61f9cd096045f022d",
+      "path": "src/content/docs/ko/about-cloud/shared-responsibility.mdx",
+      "axis": 2,
+      "reason": "AWS Network Security Manager is now available in AWS GovCloud (US) Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "fda1b6dfda9adf513ffe3b66",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 2,
+      "reason": "AWS Network Security Manager is now available in AWS GovCloud (US) Regions (https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "e296ad07dc11b8aac5d1be0e",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7656c6c3ee7b151343f49e26",
+      "path": "src/content/docs/ko/database/data-pipeline.md",
+      "axis": 2,
+      "reason": "Cloud Data Fusion (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -49160,12 +49215,12 @@
       },
       "2026-12-20": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-12-21": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -49201,6 +49256,12 @@
         "oci": "provisional"
       },
       "2026-12-27": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-28": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -49647,7 +49708,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-12-27T05:53:03.586Z",
+        "aws": "2026-12-28T06:47:04.498Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -49870,12 +49931,12 @@
       },
       "2026-12-20": {
         "aws": "2026-12-27T05:53:03.586Z",
-        "gcp": "2026-12-24T06:15:08.930Z",
-        "azure": "2026-12-24T06:15:08.930Z",
-        "oci": "2026-12-24T06:15:08.930Z"
+        "gcp": "2026-12-28T06:47:04.498Z",
+        "azure": "2026-12-28T06:47:04.498Z",
+        "oci": "2026-12-28T06:47:04.498Z"
       },
       "2026-12-21": {
-        "aws": "2026-12-22T06:47:58.602Z",
+        "aws": "2026-12-28T06:47:04.498Z",
         "gcp": "2026-12-26T06:00:36.728Z",
         "azure": "2026-12-25T06:13:24.422Z",
         "oci": "2026-12-26T06:00:36.728Z"
@@ -49888,9 +49949,9 @@
       },
       "2026-12-23": {
         "aws": "2026-12-24T06:15:08.930Z",
-        "gcp": "2026-12-24T06:15:08.930Z",
-        "azure": "2026-12-24T06:15:08.930Z",
-        "oci": "2026-12-24T06:15:08.930Z"
+        "gcp": "2026-12-28T06:47:04.498Z",
+        "azure": "2026-12-28T06:47:04.498Z",
+        "oci": "2026-12-28T06:47:04.498Z"
       },
       "2026-12-24": {
         "aws": "2026-12-25T06:13:24.422Z",
@@ -49911,10 +49972,16 @@
         "oci": "2026-12-27T05:53:03.586Z"
       },
       "2026-12-27": {
-        "aws": "2026-12-27T05:53:03.586Z",
-        "gcp": "2026-12-27T05:53:03.586Z",
-        "azure": "2026-12-27T05:53:03.586Z",
-        "oci": "2026-12-27T05:53:03.586Z"
+        "aws": "2026-12-28T06:47:04.498Z",
+        "gcp": "2026-12-28T06:47:04.498Z",
+        "azure": "2026-12-28T06:47:04.498Z",
+        "oci": "2026-12-28T06:47:04.498Z"
+      },
+      "2026-12-28": {
+        "aws": "2026-12-28T06:47:04.498Z",
+        "gcp": "2026-12-28T06:47:04.498Z",
+        "azure": "2026-12-28T06:47:04.498Z",
+        "oci": "2026-12-28T06:47:04.498Z"
       }
     }
   },

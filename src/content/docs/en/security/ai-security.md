@@ -115,9 +115,9 @@ Automated Reasoning checks currently support **English (US) only**, detect mode 
 
 | Model | Approach | Availability |
 | --- | --- | --- |
-| [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | Safeguards apply to cybersecurity and biology requests | GA (November 9, 2026) |
+| [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | Safeguards apply to cybersecurity and biology requests | GA (November 9, 2026). Amazon Bedrock supports [inference profiles that route only to EU Regions](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) (December 23, 2026) |
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Uses different safeguards from Fable | Limited to organizations approved through Anthropic verification programs. Preview on Amazon Bedrock |
-| [OpenAI GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) | Limited to approved OpenAI Daybreak Red customers | Restricted availability through Trusted Access on Amazon Bedrock since December 1, 2026 |
+| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | Requires OpenAI Daybreak Red approval and an additional OpenAI policy check | Restricted availability on Amazon Bedrock since December 21, 2026. Its predecessor, [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html), has had restricted availability through Trusted Access since December 1 |
 
 **Operational implications:**
 

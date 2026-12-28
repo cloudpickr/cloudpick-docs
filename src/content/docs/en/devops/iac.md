@@ -58,7 +58,7 @@ When using the AWSCC provider with Terraform, check whether Cloud Control API su
 
 ## Key Differences
 
-**AWS CloudFormation / CDK** — CDK uses language features such as conditionals, loops, and abstractions to generate CloudFormation templates. CDK Mixins became generally available in March 2026 and let you compose reusable configurations. CDK v2 ships the Construct Library and CLI as separate packages.
+**AWS CloudFormation / CDK** — CDK uses language features such as conditionals, loops, and abstractions to generate CloudFormation templates. CDK Mixins became generally available in March 2026 and let you compose reusable configurations. CDK v2 ships the Construct Library and CLI as separate packages. A CloudFormation [stack alias](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html) (December 2026) gives an existing stack one new name without recreating the stack or its resources. The original name keeps working, but you can't use an alias for stack creation or StackSets operations.
 
 **Azure Bicep** — Replaces the complex JSON of ARM Templates with a concise DSL. The VS Code extension provides autocomplete and validation.
 

@@ -91,7 +91,7 @@ graph LR
 | AWS | Bedrock 리랭커(Amazon Rerank 1.0, Cohere Rerank 3.5) | [Reranker 가이드](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html) |
 | Azure | Azure AI Search Semantic Ranker | [Semantic Ranker](https://learn.microsoft.com/azure/search/semantic-search-overview) |
 | Google Cloud | Agent Search Ranking API | [Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) |
-| OCI | Cohere Rerank 4(OCI Generative AI). Cohere Rerank 3.5는 Deprecated | [OCI Generative AI 모델](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
+| OCI | Cohere Rerank 4(OCI Generative AI). Cohere Rerank 3.5는 Deprecated. [Qwen3-Reranker-8B](https://docs.oracle.com/iaas/releasenotes/generative-ai/qwen3-reranker-8b.htm)는 임포트해 전용 AI 클러스터에서 호스팅(2026.12) | [OCI Generative AI 모델](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
 
 ## 하이브리드 검색
 
@@ -101,7 +101,7 @@ graph LR
 | --- | --- | --- |
 | AWS | OpenSearch Serverless 하이브리드 검색, 또는 S3 Vectors 하이브리드 검색(RRF, `ENHANCED` 인덱스) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Search 하이브리드 쿼리(전문 검색과 벡터 검색, RRF) | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
-| Google Cloud | Agent Search(키워드 검색과 시맨틱 검색 결합) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
+| Google Cloud | Agent Search(키워드 검색과 시맨틱 검색 결합). [필터의 접두사·부분 일치](https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes)(`STARTS_WITH`·`CONTAINS`)는 GA(2026.12) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
 | OCI | Oracle AI Vector Search 하이브리드 검색(전문 검색과 벡터 검색) | [하이브리드 검색](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html) |
 
 ## 엔터프라이즈 접근 제어(ACL-aware 검색)

@@ -40,12 +40,12 @@ On-premises AI/ML requires purchasing GPU servers, installing frameworks, and bu
 
 | Type | Input → Output | Representative Services | Use Cases |
 | --- | --- | --- | --- |
-| **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.5, Gemini 4 class | Chatbots, summarization, code generation |
+| **Text (LLM)** | Text → Text | GPT-6 class, Claude Opus 5.6, Gemini 4 class | Chatbots, summarization, code generation |
 | **Image Generation** | Text → Image | GPT Image family, MAI-Image, Gemini image models (Nano Banana 3 GA, etc.) | Marketing, design |
 | **Speech (TTS/STT)** | Text ↔ Speech | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | Transcription, IVR, accessibility, voice agents |
 | **Video Generation** | Text → Video | Nova Reel (EOL 2026-09-30), Veo 3.1, Gemini Omni 1.2 Flash | Ads, short-form content |
 | **Video Understanding** | Video → Text | Bedrock (TwelveLabs Pegasus), Gemini platform (Gemini), Azure Content Understanding, OCI Generative AI (Video Understanding) | Video search, scene analysis, captioning/summarization |
-| **Multimodal** | Text+Image (+speech etc. varies by model) → Text | GPT-6 class, Gemini 4 class, Claude Opus 5.5 | Document understanding, image analysis |
+| **Multimodal** | Text+Image (+speech etc. varies by model) → Text | GPT-6 class, Gemini 4 class, Claude Opus 5.6 | Document understanding, image analysis |
 | **Embeddings** | Text/Image → Vector | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG, similarity search |
 
 :::note
@@ -79,7 +79,7 @@ Instead of training models yourself, you call vendor-hosted large language model
 | Provider | Key Models | 1P (Direct) | 3P (Cloud-hosted) |
 | --- | --- | --- | --- |
 | **OpenAI** | GPT-6 family (GPT-6.3 Astra flagship / GPT-6.2 Sol general / GPT-6.1 Terra visual & computer use / GPT-6 Luna low-cost), GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
-| **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
+| **Anthropic** | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
 | **Google** | Gemini 4 family (Carbon/Neon/Hydrogen/Argon), Gemini Helium, and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
 | **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [docs.grok.com](https://docs.grok.com/developers/models) | OCI, Vertex AI, Bedrock, Azure |
 | **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI (import), self-host |
@@ -95,7 +95,7 @@ Instead of training models yourself, you call vendor-hosted large language model
 :::
 
 :::note
-**Anthropic tiers and version numbers** — Claude Fable 5.2 is a higher (harder) tier than Opus 5.5. Tiers revise on different cadences, so a higher tier's minor version can lead a lower one (e.g., Fable 5.2 > Opus 5.5). Don't infer recency from the number alone. Claude Mythos 5.2 is excluded from this table because it is offered only to organizations in a verification program.
+**Anthropic tiers and version numbers** — Claude Fable 5.2 is a higher (harder) tier than Opus 5.6. Tiers revise on different cadences, so a lower tier can carry a larger version number than a higher one (e.g., Opus 5.6 and Fable 5.2). Don't infer tier or recency from the number alone. Opus 5.6 and Sonnet 5.6 launched on December 21, 2026. Opus 5.6 requires 30-day data retention for organizations that aren't eligible for ZDR (zero data retention), so check the [data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) before you switch. Claude Mythos 5.2 is excluded from this table because it is offered only to organizations in a verification program.
 :::
 
 ### Cloud Platform Strengths

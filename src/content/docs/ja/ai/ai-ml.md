@@ -40,12 +40,12 @@ description: "ベンダー別のAIプラットフォーム、モデルカタロ�
 
 | 種類 | 入力 → 出力 | 代表的サービス | ユースケース |
 | --- | --- | --- | --- |
-| **テキスト (LLM)** | テキスト → テキスト | GPT-6系, Claude Opus 5.5, Gemini 4系 | チャットボット、要約、コード生成 |
+| **テキスト (LLM)** | テキスト → テキスト | GPT-6系, Claude Opus 5.6, Gemini 4系 | チャットボット、要約、コード生成 |
 | **画像生成** | テキスト → 画像 | GPT Image系, MAI-Image, Gemini画像モデル(Nano Banana 3 GA等) | マーケティング、デザイン |
 | **音声 (TTS/STT)** | テキスト ↔ 音声 | Polly, Nova Sonic, MAI-Voice, Azure Speech, Cloud TTS | 議事録、ARS、アクセシビリティ、音声エージェント |
 | **動画生成** | テキスト → 動画 | Nova Reel（2026-09-30 EOL）, Veo 3.1, Gemini Omni 1.2 Flash | 広告、ショート動画 |
 | **動画理解** | 動画 → テキスト | Bedrock（TwelveLabs Pegasus）、Gemini platform（Gemini）、Azure Content Understanding、OCI Generative AI（Video Understanding） | 動画検索、シーン分析、字幕・要約 |
-| **マルチモーダル** | テキスト+画像(+音声等はモデルごと) → テキスト | GPT-6系, Gemini 4系, Claude Opus 5.5 | 文書理解、画像分析 |
+| **マルチモーダル** | テキスト+画像(+音声等はモデルごと) → テキスト | GPT-6系, Gemini 4系, Claude Opus 5.6 | 文書理解、画像分析 |
 | **エンベディング** | テキスト/画像 → ベクトル | Titan Embeddings, Gemini Embedding, Cohere Embed | RAG、類似度検索 |
 
 :::note
@@ -79,7 +79,7 @@ Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、�
 | モデル提供社 | 主要モデル | 1P (直接) | 3P (クラウド提供) |
 | --- | --- | --- | --- |
 | **OpenAI** | GPT-6系(GPT-6.3 Astraフラッグシップ / GPT-6.2 Sol汎用 / GPT-6.1 Terra視覚・コンピュータ操作 / GPT-6 Luna低コスト)、GPT-5.6 | [api.openai.com](https://platform.openai.com/) | Azure Foundry, Bedrock |
-| **Anthropic** | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
+| **Anthropic** | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
 | **Google** | Gemini 4系(Carbon/Neon/Hydrogen/Argon)・Gemini HeliumとGemini 3.x Flash系 (世代・バリアント・Preview/GAは[公式文書](https://ai.google.dev/)で確認)、Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (ネイティブ) |
 | **SpaceXAI (旧xAI)** | Grok 4.7, Grok Imagine | [docs.grok.com](https://docs.grok.com/developers/models) | OCI, Vertex AI, Bedrock, Azure |
 | **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(オープンウェイト)、マルチモーダル | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI(インポート), セルフホスティング |
@@ -95,7 +95,7 @@ Strands Decider 2BはQwen3.5-2Bデコーダから生成ヘッドを除去し、�
 :::
 
 :::note
-**Anthropicのティアとバージョン番号** — Claude Fable 5.2はOpus 5.5より上位(高難度)のティアです。ティアごとに改訂周期が異なるため、上位ティアのマイナーバージョンが下位ティアを上回ることがあります(例: Fable 5.2 > Opus 5.5)。数字だけで世代の新旧を判断しないでください。Claude Mythos 5.2は検証プログラムに参加した組織にのみ提供されるため、この表から除外しています。
+**Anthropicのティアとバージョン番号** — Claude Fable 5.2はOpus 5.6より上位(高難度)のティアです。ティアごとに改訂周期が異なるため、下位ティアのバージョン番号が上位ティアより大きくなることがあります(例: Opus 5.6とFable 5.2)。数字だけでティアや世代の新旧を判断しないでください。Opus 5.6とSonnet 5.6は2026年12月21日に提供が始まりました。Opus 5.6は、ZDR(zero data retention)の利用資格がない組織に30日間のデータ保持を求めるため、切り替え前に[データ保持の要件](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)を確認してください。Claude Mythos 5.2は検証プログラムに参加した組織にのみ提供されるため、この表から除外しています。
 :::
 
 ### クラウドプラットフォーム別の特徴

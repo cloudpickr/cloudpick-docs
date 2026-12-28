@@ -143,6 +143,7 @@ Already supported by AgentCore Gateway and Claude products.
 - Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, charges apply only to model and AWS resource usage).
 - Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
 - Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
+- Gemini Enterprise Agent Platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls; by default, an AI model still checks calls that pass a CEL policy against user intent).
 
 ### Agent registry and gateway
 

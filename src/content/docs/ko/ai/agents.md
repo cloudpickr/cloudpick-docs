@@ -145,6 +145,7 @@ AgentCore Gateway, Claude 제품군에서 이미 지원 중입니다.
 - Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, 사용한 모델과 AWS 리소스에만 과금).
 - Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, 에이전트 자체 ID로 외부 서비스 및 Cloud Run·GKE 워크로드 인증). [리전·멀티리전 엔드포인트](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026)는 GA(2026-12-08).
 - Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid 채널).
+- Gemini Enterprise Agent Platform: [CEL 정책](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, MCP 도구 호출의 인수를 규칙으로 검사해 허용·거부. 기본 설정에서는 CEL 정책을 통과한 호출도 AI 모델이 사용자 의도와 대조).
 
 ### 에이전트 레지스트리와 게이트웨이
 

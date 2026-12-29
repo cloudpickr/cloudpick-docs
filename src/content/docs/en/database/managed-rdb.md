@@ -71,7 +71,7 @@ A DB that distributes data worldwide across regions and allows reads/writes in e
 | Type | Vendor | Product | Multi-region writes | Consistency |
 | --- | --- | --- | --- | --- |
 | **RDB** | AWS | Aurora Global Database | — (reads distributed only; writes single-region) | Strong consistency (primary) |
-| **RDB** | AWS | Aurora DSQL | Supported (active-active multi-region) | Strong consistency (distributed transactions) |
+| **RDB** | AWS | Aurora DSQL | Supported (active-active multi-region; three-active configuration with reads and writes in all three Regions) | Strong consistency (distributed transactions) |
 | **RDB** | Google Cloud | Spanner (GoogleSQL / PostgreSQL interface) | Supported | Strong consistency (global transactions) |
 | **NoSQL** | Azure | Cosmos DB | Supported | 5 selectable consistency levels |
 | **NoSQL** | AWS | DynamoDB Global Tables | Supported | Eventual consistency (MREC) or strong consistency (MRSC) |

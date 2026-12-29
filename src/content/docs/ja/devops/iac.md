@@ -58,7 +58,7 @@ Terraform で AWSCC プロバイダーを使う場合は、そのリソース型
 
 ## 主な違い
 
-**AWS CloudFormation / CDK** — CDK は条件分岐、反復、抽象化などの言語機能を用いて CloudFormation テンプレートを生成します。2026年3月に一般提供された CDK Mixins で再利用可能な構成を合成できます。CDK v2 の Construct Library と CLI は別パッケージです。
+**AWS CloudFormation / CDK** — CDK は条件分岐、反復、抽象化などの言語機能を用いて CloudFormation テンプレートを生成します。2026年3月に一般提供された CDK Mixins で再利用可能な構成を合成できます。CDK v2 の Construct Library と CLI は別パッケージです。CloudFormation の[スタックエイリアス](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html)（2026年12月）を使うと、スタックやリソースを作り直さずに、既存のスタックへ新しい名前を1つ付けられます。元の名前も引き続き使えますが、スタックの作成と StackSets の操作ではエイリアスを使えません。
 
 **Azure Bicep** — ARM Templateの複雑なJSONを簡潔なDSLに置き換えます。VS Code拡張機能によりオートコンプリートと検証を提供します。
 

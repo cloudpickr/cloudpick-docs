@@ -91,7 +91,7 @@ graph LR
 | AWS | Bedrockリランカー(Amazon Rerank 1.0、Cohere Rerank 3.5) | [Rerankerガイド](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html) |
 | Azure | Azure AI Search Semantic Ranker | [Semantic Ranker](https://learn.microsoft.com/azure/search/semantic-search-overview) |
 | Google Cloud | Agent Search Ranking API | [Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) |
-| OCI | Cohere Rerank 4(OCI Generative AI)。Cohere Rerank 3.5はDeprecated | [OCI Generative AIモデル](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
+| OCI | Cohere Rerank 4(OCI Generative AI)。Cohere Rerank 3.5はDeprecated。[Qwen3-Reranker-8B](https://docs.oracle.com/iaas/releasenotes/generative-ai/qwen3-reranker-8b.htm)はインポートして専用AIクラスターでホスト(2026.12) | [OCI Generative AIモデル](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
 
 ## ハイブリッド検索
 
@@ -101,7 +101,7 @@ graph LR
 | --- | --- | --- |
 | AWS | OpenSearch Serverlessのハイブリッド検索、またはS3 Vectorsのハイブリッド検索(RRF、`ENHANCED` インデックス) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Searchハイブリッドクエリ(全文検索とベクトル検索、RRF) | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
-| Google Cloud | Agent Search(キーワード検索とセマンティック検索を組み合わせ) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
+| Google Cloud | Agent Search(キーワード検索とセマンティック検索を組み合わせ)。[フィルターの前方一致・部分一致](https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes)(`STARTS_WITH`・`CONTAINS`)はGA(2026.12) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
 | OCI | Oracle AI Vector Searchのハイブリッド検索(全文検索とベクトル検索) | [ハイブリッド検索](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html) |
 
 ## エンタープライズアクセス制御(ACL-aware検索)

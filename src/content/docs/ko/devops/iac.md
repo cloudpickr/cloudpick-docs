@@ -58,7 +58,7 @@ Terraform에서 AWSCC 프로바이더를 사용할 때는 해당 리소스 유�
 
 ## 핵심 차이점
 
-**AWS CloudFormation / CDK** — CDK는 프로그래밍 언어의 조건문, 반복문, 추상화를 활용해 CloudFormation 템플릿을 생성합니다. CDK Mixins는 2026년 3월 정식 출시되어 재사용 가능한 구성을 합성할 수 있습니다. CDK v2의 Construct Library와 CLI는 별도 패키지입니다.
+**AWS CloudFormation / CDK** — CDK는 프로그래밍 언어의 조건문, 반복문, 추상화를 활용해 CloudFormation 템플릿을 생성합니다. CDK Mixins는 2026년 3월 정식 출시되어 재사용 가능한 구성을 합성할 수 있습니다. CDK v2의 Construct Library와 CLI는 별도 패키지입니다. CloudFormation [스택 별칭](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html)(2026년 12월)을 쓰면 스택과 리소스를 다시 만들지 않고 기존 스택에 새 이름을 하나 붙일 수 있습니다. 원래 이름도 계속 쓸 수 있지만, 스택 생성과 StackSets 작업에는 별칭을 쓸 수 없습니다.
 
 **Azure Bicep** — ARM Template의 복잡한 JSON을 간결한 DSL로 대체합니다. VS Code 확장으로 자동 완성과 검증을 제공합니다.
 

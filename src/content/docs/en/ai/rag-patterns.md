@@ -91,7 +91,7 @@ graph LR
 | AWS | Bedrock reranker (Amazon Rerank 1.0, Cohere Rerank 3.5) | [Reranker Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html) |
 | Azure | Azure AI Search Semantic Ranker | [Semantic Ranker](https://learn.microsoft.com/azure/search/semantic-search-overview) |
 | Google Cloud | Agent Search Ranking API | [Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) |
-| OCI | Cohere Rerank 4 (OCI Generative AI). Cohere Rerank 3.5 is Deprecated | [OCI Generative AI Models](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
+| OCI | Cohere Rerank 4 (OCI Generative AI). Cohere Rerank 3.5 is Deprecated. [Qwen3-Reranker-8B](https://docs.oracle.com/iaas/releasenotes/generative-ai/qwen3-reranker-8b.htm) can be imported and hosted on a dedicated AI cluster (Dec 2026) | [OCI Generative AI Models](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) |
 
 ## Hybrid Search
 
@@ -101,7 +101,7 @@ Vector search is weak at exact string matching (product codes like `SKU-12345`, 
 | --- | --- | --- |
 | AWS | OpenSearch Serverless hybrid search, or S3 Vectors hybrid search (RRF, `ENHANCED` index) | [OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html) · [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html) |
 | Azure | Azure AI Search hybrid query (full-text and vector search, RRF) | [Hybrid Search](https://learn.microsoft.com/azure/search/hybrid-search-overview) |
-| Google Cloud | Agent Search (combines keyword and semantic search) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
+| Google Cloud | Agent Search (combines keyword and semantic search). [Prefix and partial matching in filters](https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes) (`STARTS_WITH`, `CONTAINS`) is GA (Dec 2026) | [Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/about-generic-search) |
 | OCI | Oracle AI Vector Search hybrid search (full-text and vector search) | [Hybrid search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html) |
 
 ## Enterprise Access Control (ACL-aware Retrieval)

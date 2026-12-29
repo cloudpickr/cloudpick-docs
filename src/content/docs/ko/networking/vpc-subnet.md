@@ -83,9 +83,9 @@ CIDR 설계는 나중에 바꾸기 가장 어려운 아키텍처 결정입니다
 
 | 계층 | AWS | Azure | Google Cloud | OCI | 역할 |
 | --- | --- | --- | --- | --- | --- |
-| **인스턴스** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | 인바운드/아웃바운드 규칙 |
+| **인스턴스** | Security Groups ([보안 그룹별 규칙 한도 사용자 지정](https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/) 무료 지원, CLI/SDK로 설정하며 ENI당 최대 16개 연결 가능) | NSG | Firewall Rules | Security Lists / NSG | 인바운드/아웃바운드 규칙 |
 | **서브넷** | Network ACL | NSG (서브넷 연결) | — | Security Lists | 서브넷 경계 필터링 |
-| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall | IDS/IPS, 도메인 필터링 |
+| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall ([URL 필터링 프로필](https://docs.oracle.com/en-us/iaas/releasenotes/network-firewall/advanced-url-filtering.htm) 지원 — 사전 정의 카테고리·커스텀 목록 및 복호화 규칙 조건 활용, 일부 리전 우선 제공) | IDS/IPS, 도메인 필터링 |
 | **DDoS** | Shield | DDoS Protection. Custom Policy(GA)로 지원되는 공용 IP 엔드포인트의 프로토콜별 탐지 임계값을 고정할 수 있습니다. | Cloud Armor | OCI 기본 L3/L4 완화 | L3/L4 자동 완화 |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | L7 공격 차단 |
 
@@ -157,7 +157,7 @@ flowchart TD
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | VPC Endpoint (Gateway/Interface) / PrivateLink | Gateway(S3, DynamoDB)는 무료 |
-| Azure | Private Endpoint / Private Link | 서비스별 Private Endpoint 생성 |
+| Azure | Private Endpoint / Private Link | 서비스별 Private Endpoint 생성. Network Security Perimeter 인바운드 액세스 규칙에서 [Service Tag 지원](https://learn.microsoft.com/azure/private-link/configure-network-security-perimeter-service-tag)(GA, 2026.12; 엄격한 격리에는 IP 범위·구독 단위 제어 권장) |
 | Google Cloud | Private Service Connect / Private Google Access | Private Google Access는 설정만으로 활성화 |
 | OCI | Service Gateway / Private Endpoint | Service Gateway는 Oracle 서비스 접근용 |
 

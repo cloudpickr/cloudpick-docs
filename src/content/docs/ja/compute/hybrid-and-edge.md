@@ -16,7 +16,7 @@ description: "ハイブリッドクラウド、エッジコンピューティン
 | AWS | [Outposts](https://aws.amazon.com/outposts/) (ラック/サーバー) | [Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)、[Wavelength](https://aws.amazon.com/wavelength/) | EKS Hybrid Nodes、EKS Anywhere、ECS Anywhere |
 | Azure | [Azure Local](https://learn.microsoft.com/azure/azure-local/) (旧Azure Stack HCI、切断運用サポート) | [Azure Extended Zones](https://learn.microsoft.com/azure/extended-zones/overview) | [Azure Arc](https://azure.microsoft.com/products/azure-arc/) |
 | Google Cloud | [Google Distributed Cloud](https://docs.cloud.google.com/distributed-cloud/docs) (Connected/Air-gapped/Software only) | GDC Connected (旧GDC Edge) | [GKE Multi-Cloud](https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs) (旧GKE Enterprise機能を統合) |
-| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/)、[Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) (Isolated含む) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm) | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
+| OCI | [Dedicated Region](https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/)、[Compute Cloud@Customer](https://www.oracle.com/cloud/cloud-at-customer/) (Isolated含む) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) | [OCI Multicloud](https://docs.oracle.com/en/solutions/oci-best-practices/deploy-multicloud-oci-oracle-database-services1.html) |
 
 ## ユースケース
 

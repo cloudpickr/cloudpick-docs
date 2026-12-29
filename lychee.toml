@@ -68,6 +68,9 @@ exclude = [
   "^https?://cloud\\.google\\.com",
   "^https?://docs\\.cloud\\.google\\.com",
   "google\\.com/sorry",
+  # ABS(싱가포르 은행협회) 가이드라인 PDF — CI(GitHub Actions IP)에서만 타임아웃이 반복되어
+  # 관계없는 문서 PR까지 BLOCKED된다(로컬·브라우저에서는 200). 실제 유효성은 브라우저에서 확인.
+  "^https?://abs\\.org\\.sg",
   # KISA(한국 정보보호 인증) — CI IP에서 연결 차단이 고질적.
   "isms\\.kisa\\.or\\.kr",
   # ai.google.dev — 접속 시 OAuth 로그인(oauth2authorize)으로 302 리다이렉트되어

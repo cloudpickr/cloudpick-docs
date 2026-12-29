@@ -32,10 +32,10 @@ For anti-patterns to watch for when operating a cache (using it as permanent sto
 | Azure | [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) | Redis Enterprise | Successor to Azure Cache for Redis. Enterprise retires on 2027-03-31; Basic, Standard, and Premium retire on 2028-09-30 |
 | Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | Cluster Mode Enabled/Disabled. Replicas and automatic failover |
 | Google Cloud | [Memorystore for Redis](https://cloud.google.com/memorystore/docs) | Redis | For existing compatibility |
-| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 8.1 recommended. Valkey 7.2, Redis 7.0 | Managed cache cluster |
+| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 9.2 (Console default, Dec 2026). Valkey 8.1 and 7.2, Redis 7.0 | Managed cache cluster |
 
 :::note
-**What is Valkey?** When Redis changed its license in 2024 (BSD → RSALv2/SSPL), Valkey emerged as a BSD-licensed open-source fork under the Linux Foundation. It is compatible with existing Redis clients. AWS uses Valkey as the default engine for new ElastiCache clusters, and OCI Cache recommends Valkey 8.1 for new deployments.
+**What is Valkey?** When Redis changed its license in 2024 (BSD → RSALv2/SSPL), Valkey emerged as a BSD-licensed open-source fork under the Linux Foundation. It is compatible with existing Redis clients. AWS uses Valkey as the default engine for new ElastiCache clusters. The OCI Cache Console defaults to Valkey 9.2 for new clusters. To upgrade a Redis 7.0 or Valkey 7.2 cluster to 9.2, upgrade to [Valkey 8.1](https://docs.oracle.com/en-us/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm) first.
 :::
 
 ## Valkey/Redis vs. Memcached

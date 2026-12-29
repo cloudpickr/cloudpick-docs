@@ -32,10 +32,10 @@ description: "インメモリキャッシュの概念、キャッシュパター
 | Azure | [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) | Redis Enterprise | Azure Cache for Redisの後継。Enterpriseは2027-03-31、Basic・Standard・Premiumは2028-09-30に終了 |
 | Google Cloud | [Memorystore for Valkey](https://cloud.google.com/memorystore/docs) | Valkey | Cluster Mode Enabled/Disabled。レプリカと自動フェイルオーバー |
 | Google Cloud | [Memorystore for Redis](https://cloud.google.com/memorystore/docs) | Redis | 既存互換用 |
-| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 8.1を推奨。Valkey 7.2、Redis 7.0 | マネージドキャッシュクラスタ |
+| OCI | [OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm) | Valkey 9.2（コンソールの既定値、2026.12）。Valkey 8.1・7.2、Redis 7.0 | マネージドキャッシュクラスタ |
 
 :::note
-**Valkeyとは?** Redisが2024年にライセンスを変更(BSD → RSALv2/SSPL)したことで、Linux Foundation傘下でBSDライセンスのオープンソースフォークとして登場したプロジェクトです。既存のRedisクライアントと互換性があります。AWSは新規ElastiCacheクラスタの既定エンジンをValkeyとし、OCI Cacheは新規デプロイにValkey 8.1を推奨します。
+**Valkeyとは?** Redisが2024年にライセンスを変更(BSD → RSALv2/SSPL)したことで、Linux Foundation傘下でBSDライセンスのオープンソースフォークとして登場したプロジェクトです。既存のRedisクライアントと互換性があります。AWSは新規ElastiCacheクラスタの既定エンジンとしてValkeyを使用します。OCI Cacheコンソールは新規クラスタでValkey 9.2を既定で選択します。Redis 7.0またはValkey 7.2のクラスタを9.2にアップグレードするには、先に[Valkey 8.1](https://docs.oracle.com/en-us/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm)にアップグレードする必要があります。
 :::
 
 ## Valkey/Redis vs Memcached

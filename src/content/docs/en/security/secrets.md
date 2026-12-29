@@ -43,7 +43,7 @@ Services that manage the keys used to encrypt secrets.
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | ACM (Certificate Manager) | Free public certificate issuance. Automatic integration with ALB/CloudFront |
+| AWS | ACM (Certificate Manager) | Free public certificate issuance (including exportable certificates). Automatic integration with ALB/CloudFront. [ACM plans (Essentials and Pro)](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/) provide centralized multi-account and multi-Region management via AWS Organizations (GA; Pro adds AWS Private CA certificates and CA actions). AWS Private CA supports [synchronous issuance](https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/) (single `IssueCertificate` call) and higher request rates with a quota increase at no additional charge |
 | Azure | App Service Certificates / Key Vault | Certificate lifecycle managed in Key Vault |
 | Google Cloud | Certificate Manager | Google-managed certificates (first 100 per project/month free). Automatic integration with Load Balancer |
 | OCI | OCI Certificates | Certificate issuance and lifecycle management. Load Balancer integration |

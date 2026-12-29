@@ -83,9 +83,9 @@ CIDR設計は、後から変更するのが最も難しいアーキテクチャ�
 
 | 階層 | AWS | Azure | Google Cloud | OCI | 役割 |
 | --- | --- | --- | --- | --- | --- |
-| **インスタンス** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | インバウンド/アウトバウンドルール |
+| **インスタンス** | Security Groups（[セキュリティグループごとのルール上限カスタマイズ](https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/)に無料対応、CLI/SDKで設定できネットワークインターフェースあたり最大16個を関連付け可能） | NSG | Firewall Rules | Security Lists / NSG | インバウンド/アウトバウンドルール |
 | **サブネット** | Network ACL | NSG（サブネット接続） | — | Security Lists | サブネット境界のフィルタリング |
-| **VPC（L7）** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall | IDS/IPS、ドメインフィルタリング |
+| **VPC（L7）** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall（事前定義カテゴリ・カスタムリストや復号ルール条件に対応する[URLフィルタリングプロファイル](https://docs.oracle.com/en-us/iaas/releasenotes/network-firewall/advanced-url-filtering.htm)をサポート、一部リージョンで先行提供） | IDS/IPS、ドメインフィルタリング |
 | **DDoS** | Shield | DDoS Protection. Custom Policy（GA）で、対応するパブリック IP エンドポイントにプロトコル別の固定検出しきい値を設定できます。 | Cloud Armor | OCI標準のL3/L4緩和 | L3/L4自動緩和 |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | L7攻撃のブロック |
 
@@ -157,7 +157,7 @@ flowchart TD
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | VPC Endpoint（Gateway/Interface） / PrivateLink | Gateway（S3、DynamoDB）は無料 |
-| Azure | Private Endpoint / Private Link | サービスごとにPrivate Endpointを作成 |
+| Azure | Private Endpoint / Private Link | サービスごとにPrivate Endpointを作成。Network Security Perimeterの受信アクセス規則で[サービスタグに対応](https://learn.microsoft.com/azure/private-link/configure-network-security-perimeter-service-tag)（GA、2026年12月。より厳格な分離にはIP範囲やサブスクリプション指定を推奨） |
 | Google Cloud | Private Service Connect / Private Google Access | Private Google Accessは設定のみで有効化 |
 | OCI | Service Gateway / Private Endpoint | Service GatewayはOracleサービスアクセス用 |
 

@@ -43,7 +43,7 @@ description: "シークレット管理、KMS、証明書管理サービスをベ
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | ACM (Certificate Manager) | 無料の公的証明書発行。ALB/CloudFront自動連携 |
+| AWS | ACM (Certificate Manager) | 無料の公的証明書発行（エクスポート可能な証明書を含む）。ALB/CloudFront自動連携。[ACMプラン（Essentials・Pro）](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/)によりAWS Organizationsベースでマルチアカウント・マルチリージョンを一元管理（GA、ProはAWS Private CA証明書とCA操作を含む）。AWS Private CAは追加料金なしで[同期発行](https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/)（単一の `IssueCertificate` 呼び出し）とクォータ引き上げ時の高リクエストレートに対応 |
 | Azure | App Service Certificates / Key Vault | Key Vaultで証明書のライフサイクル管理 |
 | Google Cloud | Certificate Manager | Googleマネージド証明書 (プロジェクトあたり月100件まで無料)。Load Balancer自動連携 |
 | OCI | OCI Certificates | 証明書発行およびライフサイクル管理。Load Balancer連携 |

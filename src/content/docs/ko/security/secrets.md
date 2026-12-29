@@ -43,7 +43,7 @@ description: "시크릿 관리, KMS, 인증서 관리 서비스를 벤더별로 
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | ACM (Certificate Manager) | 무료 공인 인증서 발급. ALB/CloudFront 자동 연동 |
+| AWS | ACM (Certificate Manager) | 무료 공인 인증서 발급(내보내기 가능 인증서 포함). ALB/CloudFront 자동 연동. [ACM 플랜(Essentials·Pro)](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/)으로 AWS Organizations 기반 멀티계정·멀티리전 중앙 관리(GA, Pro는 AWS Private CA 인증서·CA 작업 포함). AWS Private CA는 추가 요금 없이 [동기 발급](https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/)(`IssueCertificate` 단일 호출)과 할당량 상향 시 높은 요청률 지원 |
 | Azure | App Service Certificates / Key Vault | Key Vault에서 인증서 수명 주기 관리 |
 | Google Cloud | Certificate Manager | Google 관리형 인증서 (프로젝트당 월 100개까지 무료). Load Balancer 자동 연동 |
 | OCI | OCI Certificates | 인증서 발급 및 수명 주기 관리. Load Balancer 연동 |

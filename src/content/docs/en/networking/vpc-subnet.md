@@ -83,9 +83,9 @@ For multicloud CIDR splitting principles, see [Multicloud Network Design Foundat
 
 | Layer | AWS | Azure | Google Cloud | OCI | Role |
 | --- | --- | --- | --- | --- | --- |
-| **Instance** | Security Groups | NSG | Firewall Rules | Security Lists / NSG | Inbound/outbound rules |
+| **Instance** | Security Groups (supports [custom rule limits per security group](https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/) at no charge via CLI/SDK, enabling up to 16 security groups per network interface) | NSG | Firewall Rules | Security Lists / NSG | Inbound/outbound rules |
 | **Subnet** | Network ACL | NSG (subnet association) | — | Security Lists | Subnet-boundary filtering |
-| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall | IDS/IPS, domain filtering |
+| **VPC (L7)** | Network Firewall | Azure Firewall | Cloud NGFW | OCI Network Firewall (supports [URL filtering profiles](https://docs.oracle.com/en-us/iaas/releasenotes/network-firewall/advanced-url-filtering.htm) using predefined categories or custom lists and decryption rule conditions; initially available in select regions) | IDS/IPS, domain filtering |
 | **DDoS** | Shield | DDoS Protection. Custom Policy (GA) can set fixed per-protocol detection thresholds for supported public IP endpoints. | Cloud Armor | OCI built-in L3/L4 mitigation | Automatic L3/L4 mitigation |
 | **WAF** | AWS WAF | Azure WAF | Cloud Armor WAF | OCI WAF | Blocks L7 attacks |
 
@@ -157,7 +157,7 @@ Cloud-managed services (storage, DB, and similar) can be reached with **private 
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | VPC Endpoint (Gateway/Interface) / PrivateLink | Gateway type (S3, DynamoDB) is free |
-| Azure | Private Endpoint / Private Link | A Private Endpoint is created per service |
+| Azure | Private Endpoint / Private Link | A Private Endpoint is created per service. Network Security Perimeter inbound access rules support [Service Tags](https://learn.microsoft.com/azure/private-link/configure-network-security-perimeter-service-tag) (GA, Dec 2026; use specific IP ranges or subscriptions for stricter isolation) |
 | Google Cloud | Private Service Connect / Private Google Access | Private Google Access is enabled with configuration only |
 | OCI | Service Gateway / Private Endpoint | Service Gateway is for accessing Oracle services |
 

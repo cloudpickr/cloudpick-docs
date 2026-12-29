@@ -11052,12 +11052,12 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/transform/",
-      "change_digest": "9d1e7b83185178fefe0f3def8d8136022200861edc3cc7a0bb3272b34d4ec7f9",
+      "change_digest": "1d4016d1649a1c89dd5c2d6e244a1a501c245904075892fb3bf5f2b84b17ba2b",
       "source_url": "https://aws.amazon.com/transform/",
       "source_status": "unverified",
-      "status": "done",
+      "status": "open",
       "evidence": [],
-      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
+      "pr": null,
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11067,12 +11067,12 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/transform/",
-      "change_digest": "9d1e7b83185178fefe0f3def8d8136022200861edc3cc7a0bb3272b34d4ec7f9",
+      "change_digest": "1d4016d1649a1c89dd5c2d6e244a1a501c245904075892fb3bf5f2b84b17ba2b",
       "source_url": "https://aws.amazon.com/transform/",
       "source_status": "unverified",
-      "status": "done",
+      "status": "open",
       "evidence": [],
-      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
+      "pr": null,
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -33785,7 +33785,7 @@
       "axis": 1,
       "origin": "source-watch",
       "reason": "출처 변경 신호: https://aws.amazon.com/security-hub/",
-      "change_digest": "801b19cc6493e23a3893fd3524954b18af333d5ce1e433a8f485acf51cea710a",
+      "change_digest": "5e890b3d4baec8864635c4e12644d9cdf3234037b710cd6cdd147c7afb9840af",
       "source_url": "https://aws.amazon.com/security-hub/",
       "source_status": "unverified",
       "status": "open",
@@ -49155,6 +49155,202 @@
       "status": "open",
       "evidence": [],
       "pr": null
+    },
+    {
+      "id": "f3dd97f831607d489b33e0f1",
+      "path": "src/content/docs/ko/ai/multicloud-ai.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/ec2/instance-types/p7/",
+      "change_digest": "68104484edadd3bd6a22349ecc6734f4ccd8ce369678b279b8187325008b3afa",
+      "source_url": "https://aws.amazon.com/ec2/instance-types/p7/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "f4fb02f3afc32f436430a5dc",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://aws.amazon.com/security/post-quantum-cryptography/",
+      "change_digest": "d94f6e33ed55b21fa24e22e52d15a19b0b787c6fc892b4a6e86e5aa666df49d4",
+      "source_url": "https://aws.amazon.com/security/post-quantum-cryptography/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "6541442623dfab262d43e3cf",
+      "path": "src/content/docs/ko/database/analytics.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/",
+      "change_digest": "3d8c7520521ff13369b514c1bc3de3f132ec59b781244eab0279c2ccce7b8212",
+      "source_url": "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "f15456290793f6347e79fb30",
+      "path": "src/content/docs/ko/compute/migration.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/catalyst/",
+      "change_digest": "214f92a3b6d51eb3f8ff48ef74a271868acde2ea59f23db83c4ad944a8052dae",
+      "source_url": "https://azure.microsoft.com/products/catalyst/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "36e748f2295cb3615f5bf6de",
+      "path": "src/content/docs/ko/compute/modernization.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://azure.microsoft.com/products/catalyst/",
+      "change_digest": "214f92a3b6d51eb3f8ff48ef74a271868acde2ea59f23db83c4ad944a8052dae",
+      "source_url": "https://azure.microsoft.com/products/catalyst/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "eab4d7a6f327933736fb488c",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html",
+      "change_digest": "7bfa7c525f10cab0145a6b9c37a9d75855b27524c4f1e3bb81ccbcb6b79599a6",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "70c195ae5ac5d81c31c7a4fc",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html",
+      "change_digest": "8a3721e0dc13e8ed774ff3edd9018e9e79f2d9f6c5a1e87de18393e78f749279",
+      "source_url": "https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "cfa8010c03004102c1dca51c",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations",
+      "change_digest": "5719b7f7dd5aea8ff009b105dafde64d228fb0a78f90c9b5f0456d3870c25d67",
+      "source_url": "https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "e84b226f2c9d2eec180f381a",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.cloud.google.com/iam/docs/release-notes",
+      "change_digest": "6f5858e2cc0372c33c2a08b9681b1906da6014dac0873f900965fe86f93f6fae",
+      "source_url": "https://docs.cloud.google.com/iam/docs/release-notes",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "44123cf3dbddacef2dd7e3da",
+      "path": "src/content/docs/ko/security/ai-security.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://docs.cloud.google.com/model-armor/release-notes",
+      "change_digest": "9a0a1e8a7eebea95e413f1dbfca2a4da5c3904336e1340b5fef1f2be211f11c5",
+      "source_url": "https://docs.cloud.google.com/model-armor/release-notes",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "ea61aa0b52246237cd3f365a",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://learn.microsoft.com/azure/foundry/concepts/cost-controls",
+      "change_digest": "5c0df1910e75836f93abdc1fcf45d0a59d9ddbb864863594a37d2637ffd489a4",
+      "source_url": "https://learn.microsoft.com/azure/foundry/concepts/cost-controls",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "ff26c791c41c9f9b71e70e9c",
+      "path": "src/content/docs/ko/ai/ai-ml.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image",
+      "change_digest": "dfc3e6f43808d846902a8a31f1895dfabb93071634d2e6831c0acf7b9ad68c67",
+      "source_url": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "1329ce6ac0cde1c410d42488",
+      "path": "src/content/docs/ko/database/managed-rdb.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://learn.microsoft.com/azure/horizondb/overview/overview",
+      "change_digest": "639e090e53bebb13dafa8188ead100ea0872ac8b6abf09a155fc7a91e8aecd04",
+      "source_url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
+    },
+    {
+      "id": "161f5e925be084025bfd110b",
+      "path": "src/content/docs/ko/database/messaging.md",
+      "axis": 1,
+      "origin": "source-watch",
+      "reason": "출처 변경 신호: https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication",
+      "change_digest": "2927a7414888e63705819a19b1c1f54c1bffef3b64621d240556b256d4bed072",
+      "source_url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null,
+      "last_seen": "2026-12"
     }
   ],
   "resolved_ids": [],
@@ -50643,7 +50839,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "dc7fc249911468c4dc00fc4eb92b1c0d611070787422d5a6d767fc3b925fee20",
         "final_url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
@@ -50653,7 +50849,7 @@
         "paths": [
           "src/content/docs/ko/singapore/mtcs.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "635b02875de69e3cc1de1579b70facd5f4c19edf127bd2e3769e8a92f70b360b",
         "final_url": "https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf",
@@ -50663,7 +50859,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "279273094623330fe250f2984391cac02002276942f6d2dbd8537e495fae1bdf",
         "final_url": "https://www.ag2.ai/",
@@ -50673,7 +50869,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "ae0f8a0945b3d1cf6945ebf983706906940024c6f02864250619be546f2c10a2",
         "final_url": "https://ai.azure.com/",
@@ -50738,7 +50934,7 @@
         "paths": [
           "src/content/docs/ko/singapore/ai-governance.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "861c9baae1bb9420d984be6abe0a5a19d6b07730363337bf8a901ea68a37c87d",
         "final_url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
@@ -50768,7 +50964,7 @@
         "paths": [
           "src/content/docs/ko/devops/devsecops.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "6ce84a59d0c606ad8c2c2b3d3703944b3097b677f6a9c36c22154de4e3295152",
         "final_url": "https://aquasecurity.github.io/tfsec/",
@@ -50858,7 +51054,7 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-28T06:47:14Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "hash": "b472569757f991e0df0919150abea62828a7651cc991dfcabea1158bc12ba1fe",
         "final_url": "https://aws-otel.github.io/",
@@ -50939,7 +51135,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "f459c1edc728230bbe0cdc8d3dd477e0c59c31df0c3f4762576943760f705d1f",
         "hash_kind": "visible-v1",
@@ -50949,7 +51145,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "fef2f4598226e0c96bf274eab29304631f9081f3787140f57ca2cd3f97394e96",
         "hash_kind": "visible-v1",
@@ -50959,7 +51155,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "8648bb6b9b463fb11ed7d96ffe16d16bee71e57a2430063f1c8ae60eec65b1bb",
         "hash_kind": "visible-v1",
@@ -50969,11 +51165,31 @@
         "paths": [
           "src/content/docs/ko/devops/observability.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "76a7dc05e228f8dafc164ff3cc1487925216cba1a7f88367566b7da8b7367ea9",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/"
+      },
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ecr-public-premium-content/": {
+        "paths": [
+          "src/content/docs/ko/compute/containers.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "064745befd6b5eaa31fe217361835a745f581fc8421a46863c628a881aeb48ce",
+        "hash_kind": "visible-v1",
+        "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ecr-public-premium-content/"
+      },
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/": {
+        "paths": [
+          "src/content/docs/ko/security/secrets.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "0dab8dc2accd1937289ba9a7ce3361c23ad091ad941a55ec3b3ffbd215082894",
+        "hash_kind": "visible-v1",
+        "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/"
       },
       "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-devops-agent-slack-code-channels-teams-two-way/": {
         "paths": [
@@ -50989,7 +51205,7 @@
         "paths": [
           "src/content/docs/ko/database/data-pipeline.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "744681e691a628fcd0b0646d0709251ea28c8b252c67e462774b20b7f034e3dc",
         "hash_kind": "visible-v1",
@@ -50999,7 +51215,7 @@
         "paths": [
           "src/content/docs/ko/database/data-pipeline.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "ef68a205c306ab34ebcee905611847ae4650934973ca1fffb85122a760e9e496",
         "hash_kind": "visible-v1",
@@ -51029,7 +51245,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "bf3b135565dfc708a248a68c8afe06bbe53d25a947571717778d301c44413175",
         "hash_kind": "visible-v1",
@@ -51039,7 +51255,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "fad89c555296b29980403f08c69fdad6b9251df8ff484c09ef3da7f0525578cb",
         "hash_kind": "visible-v1",
@@ -51049,7 +51265,7 @@
         "paths": [
           "src/content/docs/ko/about-cloud/decision-framework.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "b8b042b03b670937fc7f75e3603970aaed60d963f94a683eaba49d4be2579fc8",
         "hash_kind": "visible-v1",
@@ -51059,7 +51275,7 @@
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "17ab8d14e19806641ef1716fe413f6749b722fcf142c1f8acdcd966c79f2f463",
         "hash_kind": "visible-v1",
@@ -51070,7 +51286,7 @@
           "src/content/docs/ko/ai/agents.md",
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "4658c719a648744a8bcfaad0ea390c0b9862c3d97640365fce215134889a4e1d",
         "hash_kind": "visible-v1",
@@ -51080,7 +51296,7 @@
         "paths": [
           "src/content/docs/ko/eu/sovereign-ai.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "26cc6975d1676af1c7b8246b82065362b5073159d9302f7c5066196d79937e97",
         "hash_kind": "visible-v1",
@@ -51090,7 +51306,7 @@
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "b6612b16166a6c7ed5a249a6e812a7ce91e381432287545bf5a9b2f03cbb7485",
         "hash_kind": "visible-v1",
@@ -51100,17 +51316,27 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "b67f26a1282a32ee366be2f4c6fe4fed6330db0fe1d99ae118b0d15e9dab2942",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"
       },
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/": {
+        "paths": [
+          "src/content/docs/ko/devops/kubernetes-operations.mdx"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "6de593b255edbb049ab44c3b760cfb33657b166de145a579c0877a573929071e",
+        "hash_kind": "visible-v1",
+        "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/"
+      },
       "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/": {
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "7e44c21d841fc245aa8543c48f40eecdac10c2ca1a23f0bafee54f16d0d2f194",
         "hash_kind": "visible-v1",
@@ -51120,7 +51346,7 @@
         "paths": [
           "src/content/docs/ko/database/data-pipeline.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "c055b476378cc2fa178749b136c219c4f5a06b36c4787fa7f21c054d3a8e8462",
         "hash_kind": "visible-v1",
@@ -51130,7 +51356,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "2ea7275c36b26e8ac8735017fc02c39a7bfc81f85d76f63b6ff32c6100d7e37b",
         "hash_kind": "visible-v1",
@@ -51161,7 +51387,7 @@
           "src/content/docs/ko/ai/agents.md",
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "0f11edc4be77b116fd0d1b206e4961fecc4de57a804dcfd46c15fed22729d2d1",
         "hash_kind": "visible-v1",
@@ -51171,7 +51397,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "d7a2555aa2b5b42d742fabda5cec0ffa91b8dae835e802f624cc62faf8db2975",
         "hash_kind": "visible-v1",
@@ -51182,7 +51408,7 @@
           "src/content/docs/ko/ai/agents.md",
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "69881ea1a6424f44e97798000aa3248a2140830f91ef1c302d049ac12da625fb",
         "hash_kind": "visible-v1",
@@ -51212,7 +51438,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "3397bbfb2bbd462c52589a84bb6317071861787989d9f2b612a865a3dc607fe2",
         "hash_kind": "visible-v1",
@@ -51222,7 +51448,7 @@
         "paths": [
           "src/content/docs/ko/ai/llmops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "6f391a7e83e22bf511fb6ca3fcffdcd51d66bc016821a67d6bf84d32df6fe8ca",
         "hash_kind": "visible-v1",
@@ -51232,11 +51458,21 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "47baa9f5264330b062c899b77817d8a655b4e75597b81e8163ecc935b7125355",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/"
+      },
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/": {
+        "paths": [
+          "src/content/docs/ko/networking/vpc-subnet.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "e027e8e96326f88a6e28333f805a0ee28d8ac1b4006eda0f4f61f63296bad512",
+        "hash_kind": "visible-v1",
+        "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/"
       },
       "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/": {
         "paths": [
@@ -51272,17 +51508,27 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "12fe53fe0a4aaeac490212187d27fa59294a25d3855d6ddf83f496f68788c385",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/"
       },
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/": {
+        "paths": [
+          "src/content/docs/ko/security/secrets.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "eafa0578dbc9401c3959093e6e0219e2672dd8b6a59daf3e1f4c853857aed113",
+        "hash_kind": "visible-v1",
+        "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/"
+      },
       "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/": {
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "ba46d94dd55fe62e9b1aa2119d942d0136bca1bbb8d47e9bfc0a502a035d7cca",
         "hash_kind": "visible-v1",
@@ -51387,7 +51633,7 @@
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "e43b303fe392d00aecb1d0e0e9623eef0e747f9ae1fda1d65072de43561f731c",
         "hash_kind": "visible-v1",
@@ -51397,7 +51643,7 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "d2f6f8b63447bfd6012ab4ed7c04f3d239944a97df7278bfea123c28010ec26a",
         "hash_kind": "visible-v1",
@@ -51679,9 +51925,9 @@
         "paths": [
           "src/content/docs/ko/ai/multicloud-ai.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "9fd86c71849e1a512809f939558debcdda73458ea038e1fb7927df5bb8c3c147",
+        "hash": "36d472714934de467db22b172faab1119ffa5f1ae73e314ac7996d132dd0cd63",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/ec2/instance-types/p7/"
       },
@@ -52049,9 +52295,9 @@
         "paths": [
           "src/content/docs/ko/governance/compliance.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "7fdfa3da116564a8d962b6d44f87e6e486d61c03e59a0466a28cba02f72d18a4",
+        "hash": "a2efb364cd36257a501e8d11660b30a3f82671b81b18a9426163352e599b0807",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/security-hub/"
       },
@@ -52059,7 +52305,7 @@
         "paths": [
           "src/content/docs/ko/security/incident-response.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "5f8c7f704ac0cc6d19ed619acd3b07127455755bc546a9b4b5fe0220a441a077",
         "hash_kind": "visible-v1",
@@ -52079,9 +52325,9 @@
         "paths": [
           "src/content/docs/ko/security/data-protection.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "7b52ddfb502057c6251efe7916369319fe349202d369d0e761e6b40005f6debe",
+        "hash": "4b1aeeb76ad2ec6e7f90c84eeef0213088110673e606aa76000faf929e3e0f44",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/security/post-quantum-cryptography/"
       },
@@ -52099,7 +52345,7 @@
         "paths": [
           "src/content/docs/ko/storage/migration.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "3a66f495bf58095e346cf600325ad39785b40b62f3427592c859c2430dff3cde",
         "hash_kind": "visible-v1",
@@ -52110,9 +52356,9 @@
           "src/content/docs/ko/compute/migration.md",
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "3a2e25564b91d665e9b2ba5ef69bb3f0480271daec5228711e740d4de20fa6e0",
+        "hash": "7eb24db32e715bdb724db410e76719cf5f72014ae9809f9f7a4df26b924f9d00",
         "hash_kind": "visible-v1",
         "final_url": "https://aws.amazon.com/transform/"
       },
@@ -52120,7 +52366,7 @@
         "paths": [
           "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "c685ee14398b6f5025aa78aea3482f942fe87d2c89debce74f6ed1cd04cca1cb",
         "hash_kind": "visible-v1",
@@ -52140,7 +52386,7 @@
         "paths": [
           "src/content/docs/ko/ai/getting-started.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "fc121bf5b53b7ae0d22808db13139165a4b3e9d580d5e27253a1bd034f7499ac",
         "hash_kind": "visible-v1",
@@ -52160,9 +52406,9 @@
         "paths": [
           "src/content/docs/ko/database/analytics.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "16cf4759e6b483d6a6b879ce873b32a0663e9a24dca60c4e487dd37f221d5524",
+        "hash": "239026f217d8530e9f678e39be5845b622d07872343c682ccffdce56dcdff7cf",
         "hash_kind": "visible-v1",
         "final_url": "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/"
       },
@@ -52170,7 +52416,7 @@
         "paths": [
           "src/content/docs/ko/us/fedramp.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "e02536057d09846dc2668ac505e39d906305ebc65f6798a18c14051f2ca88be9",
         "hash_kind": "visible-v1",
@@ -52211,7 +52457,7 @@
         "paths": [
           "src/content/docs/ko/governance/dr.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "6ef473458020298d02a092626f6558f8d3f62aa68feee224f2159715d4eb183d",
         "hash_kind": "visible-v1",
@@ -52371,9 +52617,9 @@
           "src/content/docs/ko/compute/migration.md",
           "src/content/docs/ko/compute/modernization.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "8a668720661d63960e18bcc0d3a2d06d09b55ce5814408e216cc7e95f5fe48c7",
+        "hash": "c51a98b0921e19508e011c746931b7ac8815298d8a8a2afb7913c92d1e125b03",
         "hash_kind": "visible-v1",
         "final_url": "https://azure.microsoft.com/en-us/products/catalyst/"
       },
@@ -54471,6 +54717,16 @@
         "hash_kind": "visible-v1",
         "final_url": "https://discuss.google.dev/"
       },
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html": {
+        "paths": [
+          "src/content/docs/ko/devops/iac.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "f92cc93ee613f09c216c9c87cc3308bd39748c61831f8faf3a0bb7db959629cf",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html"
+      },
       "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html": {
         "paths": [
           "src/content/docs/ko/ai/gpu-infra/serving-reliability-cost.md"
@@ -54887,9 +55143,9 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "3e690028819f60c0b6d40292955511347248b39b40ea545d0151bf56dc5aa456",
+        "hash": "dcf3ac16f21fdebd1aaa73b384da52c884bb36b850db3ce40a7d843f62ef0b3d",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html"
       },
@@ -56346,9 +56602,9 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "d7434ab0bcb917feca16b210d28b6ffb1eaa33662446b5afc642dfe687caa674",
+        "hash": "013e5a80106f3dbc44e16f275653186a6b37af9ac31e1ff4e415d0bbba39937a",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html"
       },
@@ -56485,6 +56741,16 @@
         "checked_at": "2026-12-21T05:47:56Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
+      },
+      "https://docs.cloud.google.com/alloydb/docs/release-notes": {
+        "paths": [
+          "src/content/docs/ko/database/managed-rdb.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "d48e10f6b0f00230368e047ca0226b5b8ca9147ad12b4cc33bd4a4774391aa7b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/alloydb/docs/release-notes"
       },
       "https://docs.cloud.google.com/apis/docs/cloud-client-libraries": {
         "paths": [
@@ -56635,9 +56901,9 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "ce473a4adc898da5011bd374b9abc388aabf80209bb62e7c359c6602a1b95df3",
+        "hash": "ab05e906572fbf27996922a30a33e84867174b7d0129099c90b5fb3779e93379",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations"
       },
@@ -56729,7 +56995,7 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -56987,6 +57253,16 @@
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking"
       },
+      "https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes": {
+        "paths": [
+          "src/content/docs/ko/ai/rag-patterns.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "70358f40088bea2390a43d51de06395e898060dd459e691135e49e6887650008",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes"
+      },
       "https://docs.cloud.google.com/iam/docs": {
         "paths": [
           "src/content/docs/ko/about-cloud/iam-overview.md",
@@ -57002,9 +57278,9 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "c35c8dcaf75e18d95e052f51ca16f30ecf6547759197d80b4caf136d366ce642",
+        "hash": "060304cacdbffeeedec9a2f430c606b46c1dce3761804e46c67ef69979fd3ca2",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/iam/docs/release-notes"
       },
@@ -57068,7 +57344,7 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "unverified",
         "error": "unsupported-or-insufficient-visible-content"
       },
@@ -57185,9 +57461,9 @@
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "60c0325d79fe685529670442cf529d12743ee8cff39006598e8545f9cac6a729",
+        "hash": "baec7e33af2b15ea27844ed9f7a513b1dc1bba33768f108afa01579990e2ebef",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.cloud.google.com/model-armor/release-notes"
       },
@@ -58007,7 +58283,8 @@
       },
       "https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm": {
         "paths": [
-          "src/content/docs/ko/ai/physical-ai/data-and-training.md"
+          "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+          "src/content/docs/ko/compute/hybrid-and-edge.md"
         ],
         "checked_at": "2026-12-15T19:36:33Z",
         "status": "observed",
@@ -58240,6 +58517,16 @@
         "hash": "1113d4bbe1da564c0c62f4031e6617d0451c652d5d9414ff74b14e0f1ae79c01",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.oracle.com/en-us/iaas/Content/ocicache/overview.htm"
+      },
+      "https://docs.oracle.com/en-us/iaas/Content/queue/fifo-queues.htm": {
+        "paths": [
+          "src/content/docs/ko/database/messaging.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "29a32d322e10e113099fbd9252084545ba058f13140912271c4d3f3589d9100c",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/Content/queue/fifo-queues.htm"
       },
       "https://docs.oracle.com/en-us/iaas/Content/queue/home.htm": {
         "paths": [
@@ -58504,6 +58791,16 @@
         "hash_kind": "visible-v1",
         "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/changes/d67506ea-eb9b-4eeb-8c2b-e05e2dea70a4/index.htm"
       },
+      "https://docs.oracle.com/en-us/iaas/releasenotes/conteng/conteng_Portable-subnet-selection.htm": {
+        "paths": [
+          "src/content/docs/ko/devops/kubernetes-operations.mdx"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "b2d8cdd436c91866e92e0858e9392e821d527377f89dc1d72e6874edade39f81",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/conteng/conteng_Portable-subnet-selection.htm"
+      },
       "https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm": {
         "paths": [
           "src/content/docs/ko/storage/migration.md"
@@ -58514,15 +58811,25 @@
         "hash_kind": "visible-v1",
         "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/datatransfer/eol.htm"
       },
-      "https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm": {
+      "https://docs.oracle.com/en-us/iaas/releasenotes/network-firewall/advanced-url-filtering.htm": {
         "paths": [
-          "src/content/docs/ko/compute/hybrid-and-edge.md"
+          "src/content/docs/ko/networking/vpc-subnet.md"
         ],
-        "checked_at": "2026-12-22T06:48:08Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "97dc266c36132bf8146010d39c3fe9002388239c31e3e19984280d1ee893572c",
+        "hash": "80abeebad1a415987158b7e1c0fd61210785218a81067d3fbff8e06366b84038",
         "hash_kind": "visible-v1",
-        "final_url": "https://docs.oracle.com/en-us/iaas/roving-edge-infrastructure/rvr/home.htm"
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/network-firewall/advanced-url-filtering.htm"
+      },
+      "https://docs.oracle.com/en-us/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm": {
+        "paths": [
+          "src/content/docs/ko/database/cache.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "49a92c4963a157d06c4e6d7c270b80a6bd441f836568ca011f06c1af593286c0",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm"
       },
       "https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/os/object/sync.html": {
         "paths": [
@@ -58692,11 +58999,21 @@
         "paths": [
           "src/content/docs/ko/ai/agents.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
         "hash": "e44f78b4cccdf8197ef6b3f7606d4fdacd2a93f67a55a75a2ff89d3460d5de2b",
         "hash_kind": "visible-v1",
         "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm"
+      },
+      "https://docs.oracle.com/iaas/releasenotes/generative-ai/qwen3-reranker-8b.htm": {
+        "paths": [
+          "src/content/docs/ko/ai/rag-patterns.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "73147c8b2d7e9d2a4f6660bca20ac11834c73bfaf9f0dc51069734c802de8d4b",
+        "hash_kind": "visible-v1",
+        "final_url": "https://docs.oracle.com/en-us/iaas/releasenotes/generative-ai/qwen3-reranker-8b.htm"
       },
       "https://docs.projectdiscovery.io/opensource/nuclei/overview": {
         "paths": [
@@ -60181,9 +60498,9 @@
         "paths": [
           "src/content/docs/ko/governance/finops.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "7b445556eb4858c03d72edd7f1dc03cf71dbb016c7f01a983a96a0876d0f6f8e",
+        "hash": "e5553e6e8a38580bfa2c7274754ca92d917591dcd56237281afe232707ae7790",
         "hash_kind": "visible-v1",
         "final_url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls"
       },
@@ -60211,9 +60528,9 @@
         "paths": [
           "src/content/docs/ko/ai/ai-ml.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "10e6daf89bbe6b61fc3ff76ccbb97e100dd7ccd5fd4644863c574fae282579e3",
+        "hash": "96f7b6e0755a416b078da7725bb3f97684ddf9ec3f145c4c869887ff14c59a84",
         "hash_kind": "visible-v1",
         "final_url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image"
       },
@@ -60272,9 +60589,9 @@
         "paths": [
           "src/content/docs/ko/database/managed-rdb.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "89cc2065880f2866c998c0522382adf03dce95a77648eeb0111ab6e95fc49266",
+        "hash": "785069319a0d382cb6a8d6173f828122579494b594ea4dcdacd630c133d0a0cf",
         "hash_kind": "visible-v1",
         "final_url": "https://learn.microsoft.com/en-us/azure/horizondb/overview/overview"
       },
@@ -60419,6 +60736,16 @@
         "hash_kind": "visible-v1",
         "final_url": "https://learn.microsoft.com/en-us/azure/postgresql/"
       },
+      "https://learn.microsoft.com/azure/private-link/configure-network-security-perimeter-service-tag": {
+        "paths": [
+          "src/content/docs/ko/networking/vpc-subnet.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "a4308494157a18cad4deeaaa5d373910f89486d018fffdd33aeb2e58d898d2d3",
+        "hash_kind": "visible-v1",
+        "final_url": "https://learn.microsoft.com/en-us/azure/private-link/configure-network-security-perimeter-service-tag"
+      },
       "https://learn.microsoft.com/azure/reliability/reliability-dns-public": {
         "paths": [
           "src/content/docs/ko/networking/dns.md"
@@ -60554,9 +60881,9 @@
         "paths": [
           "src/content/docs/ko/database/messaging.md"
         ],
-        "checked_at": "2026-12-05T07:55:43Z",
+        "checked_at": "2026-12-29T07:16:05Z",
         "status": "observed",
-        "hash": "879d825bc7eff9914936bf947e1e2d279db983db46c3cf602a4b6c9dc6ad1a51",
+        "hash": "c0733a9f07cbaf3a5857b1be1ddba67b648a514e2493378d7fc0f27c57a874ba",
         "hash_kind": "visible-v1",
         "final_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-replication"
       },
@@ -62153,6 +62480,16 @@
         "hash_kind": "visible-v1",
         "final_url": "https://platform.claude.com/docs/en/home"
       },
+      "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention": {
+        "paths": [
+          "src/content/docs/ko/ai/ai-ml.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "e7b67215716ea8cb9b7aafc081d0f6ceb6c6275a77f83db95449b276ae2de4c8",
+        "hash_kind": "visible-v1",
+        "final_url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+      },
       "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2": {
         "paths": [
           "src/content/docs/ko/security/ai-security.md"
@@ -62515,6 +62852,26 @@
         "hash": "45cabac68cdda643652d1cf71eafd839db90b26f84137ce36c990ab19755e773",
         "hash_kind": "visible-v1",
         "final_url": "https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751"
+      },
+      "https://techcommunity.microsoft.com/blog/sqlserver/mssql-python-1-19-and-1-20-native-vectors-table-valued-parameters-retries-and-ca/4583441": {
+        "paths": [
+          "src/content/docs/ko/database/managed-rdb.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "b5136c3a9dee31e7cae142a4860875f22a6460903d5c29b0fec4fb9bf42d6243",
+        "hash_kind": "visible-v1",
+        "final_url": "https://techcommunity.microsoft.com/blog/sqlserver/mssql-python-1-19-and-1-20-native-vectors-table-valued-parameters-retries-and-ca/4583441"
+      },
+      "https://techcommunity.microsoft.com/blog/sqlserver/native-vector-support-in-tedious-for-node-js/4583440": {
+        "paths": [
+          "src/content/docs/ko/database/managed-rdb.md"
+        ],
+        "checked_at": "2026-12-29T07:16:05Z",
+        "status": "observed",
+        "hash": "e1f65b41b6d58c7942ab6e5722e5646c6b68342edca6f276116f224564aebf65",
+        "hash_kind": "visible-v1",
+        "final_url": "https://techcommunity.microsoft.com/blog/sqlserver/native-vector-support-in-tedious-for-node-js/4583440"
       },
       "https://thanos.io/": {
         "paths": [

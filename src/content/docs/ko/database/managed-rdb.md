@@ -71,7 +71,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 | 유형 | 벤더 | 제품 | 멀티 리전 쓰기 | 일관성 |
 | --- | --- | --- | --- | --- |
 | **RDB** | AWS | Aurora Global Database | — (읽기만 분산, 쓰기는 단일 리전) | 강한 일관성 (프라이머리) |
-| **RDB** | AWS | Aurora DSQL | 지원 (액티브-액티브 멀티 리전) | 강한 일관성 (분산 트랜잭션) |
+| **RDB** | AWS | Aurora DSQL | 지원 (액티브-액티브 멀티 리전, 3개 리전 모두 읽기·쓰기하는 three-active 구성 지원) | 강한 일관성 (분산 트랜잭션) |
 | **RDB** | Google Cloud | Spanner (GoogleSQL / PostgreSQL 인터페이스) | 지원 | 강한 일관성 (글로벌 트랜잭션) |
 | **NoSQL** | Azure | Cosmos DB | 지원 | 5가지 수준 선택 가능 |
 | **NoSQL** | AWS | DynamoDB Global Tables | 지원 | 최종 일관성(MREC) 또는 강한 일관성(MRSC) |

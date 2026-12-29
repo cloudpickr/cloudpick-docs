@@ -71,7 +71,7 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 | タイプ | ベンダー | 製品 | マルチリージョン書き込み | 一貫性 |
 | --- | --- | --- | --- | --- |
 | **RDB** | AWS | Aurora Global Database | — (読み取りのみ分散、書き込みは単一リージョン) | 強い一貫性(プライマリ) |
-| **RDB** | AWS | Aurora DSQL | サポート（アクティブ-アクティブ マルチリージョン） | 強い一貫性（分散トランザクション） |
+| **RDB** | AWS | Aurora DSQL | サポート（アクティブ-アクティブ マルチリージョン） (3つのリージョンすべてで読み書きできる three-active 構成に対応) | 強い一貫性（分散トランザクション） |
 | **RDB** | Google Cloud | Spanner（GoogleSQL / PostgreSQLインターフェース） | サポート | 強い一貫性(グローバルトランザクション) |
 | **NoSQL** | Azure | Cosmos DB | サポート | 5段階のレベル選択可能 |
 | **NoSQL** | AWS | DynamoDB Global Tables | サポート | 結果整合性（MREC）または強い一貫性（MRSC） |

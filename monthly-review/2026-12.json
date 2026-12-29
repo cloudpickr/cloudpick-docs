@@ -49012,6 +49012,149 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "8779ea6a2f176e537e38b92d",
+      "path": "src/content/docs/ko/security/data-protection.md",
+      "axis": 2,
+      "reason": "Amazon SES now supports hybrid post-quantum TLS key exchange (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "03f218b1794fc6e208a24bcd",
+      "path": "src/content/docs/ko/ai/physical-ai/data-and-training.md",
+      "axis": 2,
+      "reason": "AWS IoT Core now supports P-384 server certificates for custom domains (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "512e64015c5d3a1ad415120a",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West) (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3afff003b802c4be0788ee57",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West) (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "02268b9245ef51b2a35ccaba",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West) (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "629de931463a5d9e30c283a8",
+      "path": "src/content/docs/ko/about-cloud/support-plans.md",
+      "axis": 2,
+      "reason": "Managed Service for Apache Spark (https://docs.cloud.google.com/release-notes#December_24_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_24_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "ac0028c96dc2f0dd08144b4c",
+      "path": "src/content/docs/ko/networking/api-gateway.md",
+      "axis": 2,
+      "reason": "Apigee hybrid (https://docs.cloud.google.com/release-notes#December_28_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_28_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0abcd06d09c47309f70aaf26",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 C9gd instances are now available in Europe (Stockholm) (https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9c5324ab1402187adf19b98a",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 M8gd instances are now available in additional regions (https://aws.amazon.com/about-aws/whats-new/2026/12/m8gd-in-additional-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/m8gd-in-additional-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "1d854821b1e5db8dd5e9214e",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 M9gd instances are now available in Europe (Stockholm) (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5ed27914c90272101dc1f8ef",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 C8id instances now available in Europe (Ireland) and Europe (London) (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8id-instances-europe-regions/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8id-instances-europe-regions/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "928bb7b9873baf8df5c2ad7b",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 C8gd instances now available in Europe (Paris) Region (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8gd-instances-europe-paris/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8gd-instances-europe-paris/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "da0f4f3cf27c5e1293ac53fa",
+      "path": null,
+      "axis": 3,
+      "reason": "[In preview] Public Preview: One click upgrade to Hyperscale (https://azure.microsoft.com/updates?id=583246)",
+      "source_url": "https://azure.microsoft.com/updates?id=583246",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -49697,12 +49840,12 @@
       },
       "2026-12-21": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-12-22": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -49738,6 +49881,12 @@
         "oci": "provisional"
       },
       "2026-12-28": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-29": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -50184,7 +50333,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-12-28T06:47:04.498Z",
+        "aws": "2026-12-29T07:15:54.971Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -50413,12 +50562,12 @@
       },
       "2026-12-21": {
         "aws": "2026-12-28T06:47:04.498Z",
-        "gcp": "2026-12-26T06:00:36.728Z",
-        "azure": "2026-12-25T06:13:24.422Z",
-        "oci": "2026-12-26T06:00:36.728Z"
+        "gcp": "2026-12-29T07:15:54.971Z",
+        "azure": "2026-12-29T07:15:54.971Z",
+        "oci": "2026-12-29T07:15:54.971Z"
       },
       "2026-12-22": {
-        "aws": "2026-12-23T06:08:14.535Z",
+        "aws": "2026-12-29T07:15:54.971Z",
         "gcp": "2026-12-27T05:53:03.586Z",
         "azure": "2026-12-27T05:53:03.586Z",
         "oci": "2026-12-27T05:53:03.586Z"
@@ -50431,9 +50580,9 @@
       },
       "2026-12-24": {
         "aws": "2026-12-25T06:13:24.422Z",
-        "gcp": "2026-12-25T06:13:24.422Z",
-        "azure": "2026-12-25T06:13:24.422Z",
-        "oci": "2026-12-25T06:13:24.422Z"
+        "gcp": "2026-12-29T07:15:54.971Z",
+        "azure": "2026-12-29T07:15:54.971Z",
+        "oci": "2026-12-29T07:15:54.971Z"
       },
       "2026-12-25": {
         "aws": "2026-12-26T06:00:36.728Z",
@@ -50454,10 +50603,16 @@
         "oci": "2026-12-28T06:47:04.498Z"
       },
       "2026-12-28": {
-        "aws": "2026-12-28T06:47:04.498Z",
-        "gcp": "2026-12-28T06:47:04.498Z",
-        "azure": "2026-12-28T06:47:04.498Z",
-        "oci": "2026-12-28T06:47:04.498Z"
+        "aws": "2026-12-29T07:15:54.971Z",
+        "gcp": "2026-12-29T07:15:54.971Z",
+        "azure": "2026-12-29T07:15:54.971Z",
+        "oci": "2026-12-29T07:15:54.971Z"
+      },
+      "2026-12-29": {
+        "aws": "2026-12-29T07:15:54.971Z",
+        "gcp": "2026-12-29T07:15:54.971Z",
+        "azure": "2026-12-29T07:15:54.971Z",
+        "oci": "2026-12-29T07:15:54.971Z"
       }
     }
   },

@@ -3,7 +3,7 @@ title: "コンテナサービス"
 description: "マネージドKubernetes、サーバーレスコンテナ、コンテナレジストリをベンダー別に比較し、コントロール/データプレーンを解説します。"
 ---
 
-> 文書基準: 2026年10月
+> 文書基準: 2026年12月
 
 ## 概要
 
@@ -43,7 +43,7 @@ EKSをご存知の方向け: AzureはAKS、Google CloudはGKE、OCIはOKEです�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | ECR (Elastic Container Registry) | |
+| AWS | ECR (Elastic Container Registry) | [ECR Public プレミアムコンテンツ](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ecr-public-premium-content/)により AWS Marketplace 経由の有料イメージ購入・プルに対応（ギャラリーでの Amazon Inspector 脆弱性スキャン公開、IAM によるプル制御、プルスルーキャッシュ同期、プルごとのサブスクリプション権限検証） |
 | Azure | ACR (Azure Container Registry) | |
 | Google Cloud | Artifact Registry | コンテナ以外のパッケージもサポート |
 | OCI | OCI Container Registry (OCIR) | |

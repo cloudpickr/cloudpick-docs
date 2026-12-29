@@ -126,7 +126,7 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 
 <Tabs>
 <TabItem label="AWS EKS">
-- AWS manages the control plane. Compute options include managed node groups, Fargate, and EKS Auto Mode.
+- AWS manages the control plane. Compute options include managed node groups, Fargate, and EKS Auto Mode, and EKS automatically publishes [cluster lifecycle events to Amazon EventBridge](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/) (create, update, delete, platform version updates, and automatic upgrades) at no additional cost.
 - Grant Pods IAM permissions through IRSA or EKS Pod Identity. IAM for agents offers agent and workload identities in preview and can issue SPIFFE-compatible identities on EKS.
 - Amazon VPC CNI assigns VPC IPs to Pods.
 - AWS Load Balancer Controller provisions ALBs for Ingress or Gateway resources.
@@ -150,7 +150,7 @@ For VPC/subnet design fundamentals (CIDR planning, public/private separation, Tr
 - Basic clusters have no cluster management fee. Enhanced clusters are billed separately.
 - Virtual nodes (serverless nodes) are available on enhanced clusters.
 - On enhanced clusters, OKE workload identity grants OCI IAM permissions to Kubernetes service accounts.
-- Flannel or OCI VCN-Native Pod Networking
+- Uses Flannel or OCI VCN-Native Pod Networking, and on Kubernetes 1.34 or later supports [separate default public and private load balancer subnets](https://docs.oracle.com/en-us/iaas/releasenotes/conteng/conteng_Portable-subnet-selection.htm) for `LoadBalancer` services (explicit subnet annotations override defaults).
 </TabItem>
 </Tabs>
 

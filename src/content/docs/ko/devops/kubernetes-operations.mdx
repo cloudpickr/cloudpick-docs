@@ -126,7 +126,7 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 
 <Tabs>
 <TabItem label="AWS EKS">
-- AWS는 컨트롤 플레인을 관리합니다. 컴퓨팅은 Managed Node Groups, Fargate, EKS Auto Mode 등으로 운영할 수 있습니다.
+- AWS는 컨트롤 플레인을 관리합니다. 컴퓨팅은 Managed Node Groups, Fargate, EKS Auto Mode 등으로 운영할 수 있으며, 클러스터 생성·수정·삭제와 플랫폼 버전 업데이트·자동 업그레이드 같은 [수명주기 이벤트를 Amazon EventBridge로](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/) 추가 비용 없이 자동 발행합니다.
 - IRSA 또는 EKS Pod Identity로 Pod에 IAM 권한을 부여합니다. IAM for agents의 에이전트·워크로드 ID는 Preview이며 EKS에서 SPIFFE 호환 ID를 발급할 수 있습니다.
 - Amazon VPC CNI에서는 Pod에 VPC IP를 할당합니다.
 - AWS Load Balancer Controller가 Ingress 또는 Gateway에 대해 ALB를 구성합니다.
@@ -150,7 +150,7 @@ VPC/서브넷 설계 기초(CIDR 계획, 퍼블릭/프라이빗 분리, Transit 
 - Basic 클러스터에는 클러스터 관리 요금이 없으며 Enhanced 클러스터는 별도 과금됩니다.
 - Enhanced 클러스터에서 Virtual Nodes(서버리스 노드)를 사용할 수 있습니다.
 - Enhanced 클러스터의 OKE workload identity로 Kubernetes 서비스 계정에 OCI IAM 권한을 부여합니다.
-- Flannel 또는 OCI VCN-Native Pod Networking
+- Flannel 또는 OCI VCN-Native Pod Networking을 사용하며, Kubernetes 1.34 이상에서는 `LoadBalancer` 서비스용 [기본 공용·사설 로드밸런서 서브넷을 분리 설정](https://docs.oracle.com/en-us/iaas/releasenotes/conteng/conteng_Portable-subnet-selection.htm)할 수 있습니다(명시적 서브넷 어노테이션이 기본값보다 우선).
 </TabItem>
 </Tabs>
 

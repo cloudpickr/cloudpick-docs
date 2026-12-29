@@ -270,7 +270,7 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 
 | 벤더 | 서비스 |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · 비용 데이터 조기 제공 옵션(Prioritize timeliness, 2026-12: 일반적으로 비용의 95%가 사용 후 14시간 내 CUR·FOCUS 내보내기에 도착) |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
 | Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
 | OCI | [OCI Monitoring 알람 기반 구성](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |

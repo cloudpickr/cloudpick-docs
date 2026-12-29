@@ -271,7 +271,7 @@ A capability that uses machine learning to automatically detect abnormal cost in
 
 | Vendor | Service |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · early cost data delivery option (Prioritize timeliness, December 2026: 95% of typical costs arrive in CUR and FOCUS exports within 14 hours of usage) |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
 | Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
 | OCI | [OCI Monitoring alarm-based configuration](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |

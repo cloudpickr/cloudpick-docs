@@ -270,7 +270,7 @@ Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマ
 
 | ベンダー | サービス |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) ・コストデータの早期提供オプション（Prioritize timeliness、2026年12月: 通常コストの95%が利用後14時間以内にCUR・FOCUSエクスポートへ到着） |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
 | Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
 | OCI | [OCI Monitoring アラームベースの構成](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |

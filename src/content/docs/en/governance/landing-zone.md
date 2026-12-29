@@ -48,7 +48,7 @@ graph TB
 | Account structure | AWS Organizations + OU | Management Group + Subscription. [Azure Service Groups](https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751) group resources logically without changing the existing hierarchy. Group creation and hierarchy and membership management are GA. | Organization + Folder + Project | Tenancy + Compartment |
 | Guardrails | Controls (preventive/detective/proactive) | Azure Policy + Deployment Stacks. | Organization Policy | CIS Benchmark-based policies |
 | Default network structure | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
-| IaC support | AWS CloudFormation (built-in) | Bicep / Terraform modules | Terraform modules | Terraform modules |
+| IaC support | AWS CloudFormation (built-in), [Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html) (AFT) | Bicep / Terraform modules | Terraform modules | Terraform modules |
 | Logging | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
 
 - **guardrails** — Public previews include Azure Baseline Security Mode (initially for Azure Storage and Key Vault), Azure Policy Enrollments (for assignments in Enroll mode), IP filtering (based on the request's IP address or CIDR range), and Custom Policy Versioning (for custom policy definitions and initiatives).

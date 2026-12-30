@@ -49351,6 +49351,116 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "33376a795877fc6632cbd165",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer now lets you disable after contact work for individual agents (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "199c34fccc018b9cc67762a9",
+      "path": "src/content/docs/ko/mcp.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer now lets you disable after contact work for individual agents (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "3dbd3e5d420703eb9b4f627c",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Amazon Connect Customer now lets you disable after contact work for individual agents (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "22dc255ec8424f640509118b",
+      "path": "src/content/docs/ko/governance/compliance.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_29_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_29_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "28eaf10dfa7270a0de46b111",
+      "path": "src/content/docs/ko/governance/dr.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_29_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_29_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "0d097d75980e27a7f5992e43",
+      "path": "src/content/docs/ko/governance/exit-strategy.md",
+      "axis": 2,
+      "reason": "SAP on Google Cloud (https://docs.cloud.google.com/release-notes#December_29_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_29_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "607b9a76c7104ee75a7d50ff",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Firestore in Datastore mode (https://docs.cloud.google.com/release-notes#December_29_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_29_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "19022f902487838676bc048c",
+      "path": "src/content/docs/ko/database/nosql.md",
+      "axis": 2,
+      "reason": "Firestore with MongoDB compatibility (https://docs.cloud.google.com/release-notes#December_29_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_29_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "17be97eff68ebbe3e2bbc513",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon EC2 supports Organizations and OUs in Allowed AMIs (https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "37585fc88e7b8145ef24fb4e",
+      "path": null,
+      "axis": 3,
+      "reason": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/)",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -49807,7 +49917,7 @@
         "oci": "complete"
       },
       "2026-11-29": {
-        "aws": "failed",
+        "aws": "complete",
         "gcp": "complete",
         "azure": "complete",
         "oci": "complete"
@@ -50042,12 +50152,12 @@
       },
       "2026-12-22": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-12-23": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -50083,6 +50193,12 @@
         "oci": "provisional"
       },
       "2026-12-29": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-30": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -50529,7 +50645,7 @@
         "oci": "2026-11-29T07:35:16.677Z"
       },
       "2026-11-29": {
-        "aws": "2026-12-29T07:15:54.971Z",
+        "aws": "2026-12-30T06:38:54.831Z",
         "gcp": "2026-12-10T14:32:21.316Z",
         "azure": "2026-12-09T11:33:55.662Z",
         "oci": "2026-12-10T14:32:21.316Z"
@@ -50764,12 +50880,12 @@
       },
       "2026-12-22": {
         "aws": "2026-12-29T07:15:54.971Z",
-        "gcp": "2026-12-27T05:53:03.586Z",
-        "azure": "2026-12-27T05:53:03.586Z",
-        "oci": "2026-12-27T05:53:03.586Z"
+        "gcp": "2026-12-30T06:38:54.831Z",
+        "azure": "2026-12-30T06:38:54.831Z",
+        "oci": "2026-12-30T06:38:54.831Z"
       },
       "2026-12-23": {
-        "aws": "2026-12-24T06:15:08.930Z",
+        "aws": "2026-12-30T06:38:54.831Z",
         "gcp": "2026-12-28T06:47:04.498Z",
         "azure": "2026-12-28T06:47:04.498Z",
         "oci": "2026-12-28T06:47:04.498Z"
@@ -50782,9 +50898,9 @@
       },
       "2026-12-25": {
         "aws": "2026-12-26T06:00:36.728Z",
-        "gcp": "2026-12-26T06:00:36.728Z",
-        "azure": "2026-12-26T06:00:36.728Z",
-        "oci": "2026-12-26T06:00:36.728Z"
+        "gcp": "2026-12-30T06:38:54.831Z",
+        "azure": "2026-12-30T06:38:54.831Z",
+        "oci": "2026-12-30T06:38:54.831Z"
       },
       "2026-12-26": {
         "aws": "2026-12-27T05:53:03.586Z",
@@ -50805,10 +50921,16 @@
         "oci": "2026-12-29T07:15:54.971Z"
       },
       "2026-12-29": {
-        "aws": "2026-12-29T07:15:54.971Z",
-        "gcp": "2026-12-29T07:15:54.971Z",
-        "azure": "2026-12-29T07:15:54.971Z",
-        "oci": "2026-12-29T07:15:54.971Z"
+        "aws": "2026-12-30T06:38:54.831Z",
+        "gcp": "2026-12-30T06:38:54.831Z",
+        "azure": "2026-12-30T06:38:54.831Z",
+        "oci": "2026-12-30T06:38:54.831Z"
+      },
+      "2026-12-30": {
+        "aws": "2026-12-30T06:38:54.831Z",
+        "gcp": "2026-12-30T06:38:54.831Z",
+        "azure": "2026-12-30T06:38:54.831Z",
+        "oci": "2026-12-30T06:38:54.831Z"
       }
     }
   },

@@ -37,7 +37,7 @@ For operations after choosing a DB — scaling patterns, query performance, cach
 
 | Vendor | Product | Type | Supported engines |
 | --- | --- | --- | --- |
-| AWS | RDS | Managed | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2 |
+| AWS | RDS | Managed | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2. [Blue/Green Deployments](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/) support encrypting unencrypted databases and changing KMS keys with minimal downtime for MySQL, PostgreSQL, and MariaDB (including Aurora, excluding Global Databases) (Dec 2026) |
 | AWS | Aurora | **Native** | MySQL/PostgreSQL compatible. In-house designed distributed storage. Supports Aurora PostgreSQL Limitless Database (automated horizontal sharding, GA) |
 | AWS | Aurora DSQL | **Native** | PostgreSQL-compatible distributed SQL. Serverless. Designed for 99.99% single-Region / 99.999% multi-Region availability. GA (May 2025). CDC support GA (Jul 2026). Audit logging GA (Nov 2026) |
 | Azure | Azure SQL Database / SQL Managed Instance | Managed | Based on SQL Server. Database Agents in Preview (Fabric Database Hub; manual response required) |

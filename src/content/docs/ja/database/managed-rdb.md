@@ -37,7 +37,7 @@ DB選択後の運用 — スケーリングパターン、クエリ性能、キ�
 
 | ベンダー | 製品 | タイプ | サポートエンジン |
 | --- | --- | --- | --- |
-| AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server、IBM Db2 |
+| AWS | RDS | 管理型 | MySQL、PostgreSQL、MariaDB、Oracle、SQL Server、IBM Db2。[Blue/Greenデプロイ](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/)によりMySQL・PostgreSQL・MariaDB（Aurora含む、Global Database除く）の未暗号化DB暗号化およびKMSキーの最小ダウンタイム変更に対応（2026.12） |
 | AWS | Aurora | **ネイティブ** | MySQL/PostgreSQL互換。独自設計の分散ストレージ。Aurora PostgreSQL Limitless Database（自動水平シャーディング、GA）対応 |
 | AWS | Aurora DSQL | **ネイティブ** | PostgreSQL互換の分散SQL。サーバーレス。単一リージョン99.99%・マルチリージョン99.999%の可用性設計。GA（2025.05）。CDC対応GA（2026.07）。監査ロギングGA（2026.11） |
 | Azure | Azure SQL Database / SQL Managed Instance | 管理型 | SQL Serverベース。Database AgentsはPreview（Fabric Database Hub、手動対応が必要） |

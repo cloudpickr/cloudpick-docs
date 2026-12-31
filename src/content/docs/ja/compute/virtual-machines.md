@@ -50,7 +50,7 @@ description: "汎用、Arm、GPU仮想マシン製品とイメージ(OSテンプ
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | AMI (Amazon Machine Image) | Marketplaceでサードパーティイメージを提供 |
+| AWS | AMI (Amazon Machine Image) | Marketplaceでサードパーティイメージを提供。[Allowed AMIs](https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/)で組織パススタンピングによる組織・OU単位の許可制御に対応（2026.12、有効化前に作成したAMIには遡及適用されない） |
 | Azure | VM Image / Azure Compute Gallery | |
 | Google Cloud | Image / Image Family | |
 | OCI | Custom Image / Platform Image | Marketplaceでサードパーティイメージを提供 |

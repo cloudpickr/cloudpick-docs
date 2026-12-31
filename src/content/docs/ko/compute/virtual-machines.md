@@ -50,7 +50,7 @@ description: "범용, Arm, GPU 가상머신 제품과 이미지(OS 템플릿)를
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | AMI (Amazon Machine Image) | Marketplace에서 3rd party 이미지 제공 |
+| AWS | AMI (Amazon Machine Image) | Marketplace에서 3rd party 이미지 제공. [Allowed AMIs](https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/)에서 조직 경로 스탬핑 기반 조직·OU 단위 허용 통제 지원 (2026.12, 활성화 전 생성 AMI에는 소급 미적용) |
 | Azure | VM Image / Azure Compute Gallery | |
 | Google Cloud | Image / Image Family | |
 | OCI | Custom Image / Platform Image | Marketplace에서 3rd party 이미지 제공 |

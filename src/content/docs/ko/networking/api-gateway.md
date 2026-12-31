@@ -72,7 +72,7 @@ Microsoft는 2026년 10월 14일부터 AI Gateway 리소스 유형을 `Microsoft
 
 새 게이트웨이의 런타임 URL에 키로 연결할 때는 `Authorization: Bearer` 헤더를 사용합니다. 이전 리소스에 키로 연결할 때는 `api-key` 헤더를 사용합니다. 이 변경은 APIM의 다른 SKU에는 적용되지 않습니다. [Azure AI Gateway 마이그레이션 가이드](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. API Hub는 플러그인을 통해 타사 게이트웨이의 API 메타데이터를 수집할 수 있습니다. Google Cloud는 리전 외부 또는 리전 내부 Application Load Balancer를 [Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway)로 쓰는 구성을 Preview로 제공합니다. 핵심 게이트웨이 리소스는 동일한 프로젝트와 지원 리전에 배치해야 합니다.
+**Google Cloud Apigee** — 사용량 분석, 수익화(monetization), 파트너 관리 기능을 제공하는 API 관리 플랫폼입니다. Gemini Code Assist로 자연어 기반 API 스펙을 생성하는 기능은 GA입니다. Apigee X의 LLM API 프록시(GA)는 모델 트래픽에 보안·쿼터·분석 정책을 적용합니다. API Hub는 A2A 에이전트 카드 등록을 공개 프리뷰로 지원합니다. API Hub는 플러그인을 통해 타사 게이트웨이의 API 메타데이터를 수집할 수 있습니다. Google Cloud는 리전 외부 또는 리전 내부 Application Load Balancer를 [Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway)로 쓰는 구성을 Preview로 제공합니다. 핵심 게이트웨이 리소스는 동일한 프로젝트와 지원 리전에 배치해야 합니다. Apigee의 [DecisionCallout 정책](https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/decision-callout-policy)(Preview, 2026년 12월)은 요청·응답 텍스트를 Gemini platform Decisions API로 판정하고, 그 결과를 라우팅과 가드레일 조건에 쓸 수 있게 합니다. Preview에서는 global 엔드포인트만 지원합니다. Apigee에서는 [한 호스트 이름에 여러 MCP 서버](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/multiple-mcp-servers)를 서로 다른 기본 경로로 배포할 수 있고, Apigee hybrid는 호스트 이름당 하나만 지원합니다.
 
 **OCI API Gateway** — OCI Functions와 네이티브 연동되며, 인증(JWT 검증), 속도 제한, 요청 변환을 정책 기반으로 설정할 수 있습니다. OAuth 2.0 로그인 백엔드는 ID 공급자의 OpenID Connect 콜백을 처리합니다.
 
@@ -107,7 +107,7 @@ Amazon API Gateway의 REST API Canary는 새 API 배포로 트래픽 일부를 �
 
 온프레미스에서 Swagger로 API 스펙을 정의하던 팀은 클라우드에서도 동일한 워크플로우를 유지할 수 있습니다.
 
-- **Import**: AWS API Gateway, Azure APIM, Apigee에서 OpenAPI 스펙으로 API를 구성합니다. Google Cloud API Gateway는 OpenAPI 2.0, 3.0.x, 3.1.x를 지원합니다. OCI API Gateway는 OpenAPI 2.0 또는 3.0 스펙으로 배포 명세의 일부를 채웁니다.
+- **Import**: AWS API Gateway, Azure APIM, Apigee에서 OpenAPI 스펙으로 API를 구성합니다. Apigee는 API 프록시나 공유 흐름을 업로드할 때 [OpenAPI 3.1 스펙도 검증](https://docs.cloud.google.com/apigee/docs/release/release-notes)하며, 오류나 경고가 있으면 기본적으로 업로드를 거부합니다(2026년 12월, `northamerica-northeast1` 조직 제외). Google Cloud API Gateway는 OpenAPI 2.0, 3.0.x, 3.1.x를 지원합니다. OCI API Gateway는 OpenAPI 2.0 또는 3.0 스펙으로 배포 명세의 일부를 채웁니다.
 - **Export**: API Gateway에서 OpenAPI 스펙을 추출하여 문서화
 - **IaC 연동**: CloudFormation/Terraform에서 OpenAPI 스펙을 인라인으로 정의하여 API 구성을 코드로 관리
 - **개발자 포털**: Azure APIM, Apigee는 OpenAPI 스펙 기반으로 인터랙티브 API 문서를 자동 생성

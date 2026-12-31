@@ -72,7 +72,7 @@ Microsoftは2026年10月14日からAI Gatewayをリソースタイプ `Microsoft
 
 新しいゲートウェイのランタイム URL にキーで接続する場合は、`Authorization: Bearer` ヘッダーを使用します。旧リソースにキーで接続する場合は、`api-key` ヘッダーを使用します。他のAPIM SKUには影響しません。 [Azure AI Gateway 移行ガイド](https://learn.microsoft.com/azure/ai-gateway/ai-gateway-resource)
 
-**Google Cloud Apigee** — 使用量分析、収益化、パートナー管理を備えた API 管理プラットフォームです。Gemini Code Assist による自然言語での API 仕様生成は GA です。Apigee X の LLM API プロキシ（GA）はモデルのトラフィックにセキュリティ・割り当て・分析ポリシーを適用します。API Hub は A2A エージェントカードによる登録をパブリックプレビューでサポートします。API Hub はプラグインを通じてサードパーティのゲートウェイから API メタデータを収集できます。 Google Cloud では、リージョン外部またはリージョン内部の Application Load Balancer を [Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway) として使う構成を Preview で提供しています。ゲートウェイの主要リソースは、同じプロジェクトと対応リージョンに配置する必要があります。
+**Google Cloud Apigee** — 使用量分析、収益化、パートナー管理を備えた API 管理プラットフォームです。Gemini Code Assist による自然言語での API 仕様生成は GA です。Apigee X の LLM API プロキシ（GA）はモデルのトラフィックにセキュリティ・割り当て・分析ポリシーを適用します。API Hub は A2A エージェントカードによる登録をパブリックプレビューでサポートします。API Hub はプラグインを通じてサードパーティのゲートウェイから API メタデータを収集できます。 Google Cloud では、リージョン外部またはリージョン内部の Application Load Balancer を [Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway) として使う構成を Preview で提供しています。ゲートウェイの主要リソースは、同じプロジェクトと対応リージョンに配置する必要があります。Apigee の [DecisionCallout ポリシー](https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/decision-callout-policy)（Preview、2026年12月）は、リクエストやレスポンスのテキストを Gemini platform の Decisions API で判定し、その結果をルーティングやガードレールの条件に使えるようにします。Preview では global エンドポイントのみに対応します。Apigee では [1つのホスト名に複数の MCP サーバー](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/multiple-mcp-servers)を異なるベースパスでデプロイでき、Apigee hybrid はホスト名ごとに1つのみ対応します。
 
 **OCI API Gateway** — OCI Functions とネイティブ連携し、認証（JWT 検証）、レート制限、リクエスト変換をポリシーで設定できます。OAuth 2.0 ログインバックエンドは ID プロバイダーからの OpenID Connect コールバックを処理します。
 
@@ -107,7 +107,7 @@ Amazon API Gateway の REST API カナリアは、新しい API デプロイに�
 
 オンプレミスでSwaggerによりAPIスペックを定義していたチームは、クラウドでも同じワークフローを維持できます。
 
-- **Import**: AWS API Gateway、Azure APIM、Apigee では OpenAPI 仕様から API を構成できます。Google Cloud API Gateway は OpenAPI 2.0、3.0.x、3.1.x に対応します。OCI API Gateway は OpenAPI 2.0 または 3.0 の仕様を使ってデプロイメント仕様の一部を設定します。
+- **Import**: AWS API Gateway、Azure APIM、Apigee では OpenAPI 仕様から API を構成できます。Apigee は API プロキシや共有フローのアップロード時に [OpenAPI 3.1 仕様も検証](https://docs.cloud.google.com/apigee/docs/release/release-notes)し、エラーや警告があれば既定でアップロードを拒否します（2026年12月、`northamerica-northeast1` の組織を除く）。Google Cloud API Gateway は OpenAPI 2.0、3.0.x、3.1.x に対応します。OCI API Gateway は OpenAPI 2.0 または 3.0 の仕様を使ってデプロイメント仕様の一部を設定します。
 - **Export**: API GatewayからOpenAPIスペックを抽出してドキュメント化
 - **IaC連携**: CloudFormation/TerraformでOpenAPIスペックをインラインで定義し、API構成をコードとして管理
 - **開発者ポータル**: Azure APIM、ApigeeはOpenAPIスペックベースでインタラクティブなAPIドキュメントを自動生成

@@ -125,6 +125,50 @@ jobs:
             exit 1
           fi
           echo "패킷 불변 검사 통과."
+      # 문서 기준 마커는 전체 검토를 마친 문서만 marker-refresh PR로 승격한다(AGENTS.md).
+      # 일반 사실 수정 PR에 마커 변경 커밋이 섞여 검증 없이 승격된 사례(#481)를 막는다.
+      - name: Marker change only via marker-refresh packet
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          base, head = os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
+          git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True)
+          refresh = False
+          for line in git("diff", "--name-status", "--no-renames", base, head).stdout.splitlines():
+              st, path = line.split("\t", 1)
+              if st == "A" and re.fullmatch(r"\.editorial/packets/[^/]+\.json", path):
+                  try:
+                      refresh |= json.loads(git("show", f"{head}:{path}").stdout).get("policy_action") == "marker-refresh"
+                  except ValueError:
+                      pass
+          marker = re.compile(r"^> (문서 기준:|Last reviewed:|文書基準:).*$", re.M)
+          doc = re.compile(r"src/content/docs/(ko|en|ja)/.+\.mdx?")
+          def mk(rev, path):
+              m = marker.search(git("show", f"{rev}:{path}").stdout)
+              return m.group(0) if m else None
+          changed = []
+          # 이름 변경(R)은 원래 경로의 base 마커와 새 경로의 head 마커를 비교한다(이동하며 승격하는 우회 차단).
+          for line in git("diff", "--name-status", "-M", base, head).stdout.splitlines():
+              parts = line.split("\t")
+              st = parts[0]
+              if st == "M" and doc.fullmatch(parts[1]):
+                  old, new = parts[1], parts[1]
+              elif st.startswith("R") and (doc.fullmatch(parts[1]) or doc.fullmatch(parts[2])):
+                  old, new = parts[1], parts[2]
+              else:
+                  continue
+              if mk(base, old) != mk(head, new):
+                  changed.append(new if old == new else f"{old} -> {new}")
+          if changed and not refresh:
+              print("❌ 문서 기준 마커는 marker-refresh 패킷이 있는 PR에서만 바꿀 수 있습니다(전체 검토 후 별도 PR):")
+              print("\n".join(changed))
+              raise SystemExit(1)
+          print(f"마커 변경 검사 통과 (변경 {len(changed)}건, marker-refresh={refresh}).")
+          PY
       - name: Run leveling guard on changed docs (axis-4-leveling label only)
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

@@ -191,12 +191,12 @@ python3 scripts/lint-strikethrough.py
   ```
   `MISS`가 하나도 없어야 합니다.
 
-## Deploy Preview는 필요할 때만 빌드
+## Deploy Preview는 만들지 않음
 
-Netlify 무료 요금제는 월 300 빌드 분이며 한도를 넘으면 빌드가 차단됩니다. PR 검증(빌드·린트·링크 검사)은 GitHub Actions가 담당하므로 Deploy Preview는 기본적으로 건너뜁니다(`netlify.toml`의 `[context.deploy-preview]`).
+Netlify 무료 요금제는 팀 전체가 월 300 빌드 분을 나눠 쓰며 한도를 넘으면 빌드가 차단됩니다. PR 검증(빌드·린트·링크 검사)은 GitHub Actions가 담당하므로 Netlify 사이트 설정에서 PR 빌드를 끕니다(`build_settings.skip_prs`). 건너뛰도록 설정한 빌드도 Netlify에서 시작·취소되는 과정이 반복되므로, 설정 수준에서 PR 빌드 자체를 만들지 않습니다. `netlify.toml`의 `[context.deploy-preview]` ignore 설정은 보조 안전장치로 남깁니다.
 
-- 미리보기가 필요하면 PR 브랜치의 마지막 커밋 메시지에 `[preview]`를 넣어 푸시합니다. 예: `git commit --allow-empty -m "미리보기 요청 [preview]"`. 푸시 이후 새 커밋이 생기면 다시 건너뛰므로, 필요할 때마다 `[preview]` 커밋을 추가합니다.
-- 빌드 분을 쓰지 않는 방법: 로컬에서 `npm run build && npx netlify deploy --dir=dist --alias=preview-<이름>`으로 초안 배포를 올릴 수 있습니다(Netlify 빌드 분을 쓰지 않음). 이 경우 빌드 플러그인(`llms-full.txt` 제거)이 실행되지 않으므로 공개 전용 확인 용도로만 씁니다.
+- 미리보기가 필요하면 로컬에서 `npm run build && npx netlify deploy --dir=dist --alias=preview-<이름>`으로 초안 배포를 올립니다(Netlify 빌드 분을 쓰지 않음). 빌드 플러그인(`llms-full.txt` 제거)이 실행되지 않으므로 확인 용도로만 씁니다.
+- PR 빌드를 다시 켜려면 Netlify 사이트 설정의 Deploy Previews를 켜거나 `netlify api updateSite`로 `build_settings.skip_prs`를 `false`로 바꿉니다.
 - 현재 사용량은 `netlify api getAccountBuildStatus --data '{"account_id":"<계정 ID>"}'`로 확인합니다.
 
 ## 외부 링크(참고하기) 관리
@@ -228,12 +228,13 @@ Netlify 무료 요금제는 월 300 빌드 분이며 한도를 넘으면 빌드�
 
 주말마다 새 소식 반영과 문서 검토를 한 번에 처리할 때는 C등급 `/approve` 횟수와 Netlify 빌드 분(무료 요금제 월 300분)을 줄이도록 아래 순서를 따릅니다. 이 절차는 위 운영 모델의 사람 문서 머지 승인을 바꾸지 않습니다.
 
-1. **후보 수집** — 월간 이슈의 일일 코멘트와 원장에서 지난 주말 이후 후보를 모읍니다. 후보는 문서·영역별로 나눠 에이전트에게 맡기고, 같은 파일을 동시에 고치지 않도록 담당 문서를 겹치지 않게 배정합니다.
+1. **후보 수집** — 작업 시작 시 월간 이슈에 `ops-in-progress` 라벨을 붙이고(끝나면 제거), 월간 이슈의 일일 코멘트와 원장에서 지난 주말 이후 후보를 모읍니다. 후보는 문서·영역별로 나눠 에이전트에게 맡기고, 같은 파일을 동시에 고치지 않도록 담당 문서를 겹치지 않게 배정합니다.
 2. **B등급 PR은 사람의 머지 승인 후 순차 머지** — 국가 경로(`eu/`, `us/`, `japan/`, `korea/`, `singapore/`)와 규제 문서(`governance/compliance`, `security/network-isolation`, `.editorial/classify_change.py` 기준)를 제외한 사실 갱신은 근거 패킷이 있으면 B이며, C등급 `/approve`는 필요 없습니다. 다만 `src/content/docs/**` 변경이므로 AGENTS.md에 따라 사람의 머지 승인이 필요합니다. 주말 작업에서는 담당자가 그 주말의 작업 범위와 머지를 명시적으로 승인하고, 에이전트는 승인된 범위의 PR만 머지합니다. 같은 파일을 고치는 PR은 한 번에 하나씩, master에 맞춰 업데이트한 뒤 순서대로 머지합니다(브랜치 보호가 최신 상태를 요구).
-3. **중간 머지는 배포하지 않음** — 중간 PR은 squash 커밋 제목에 `[skip netlify]`를 붙여 머지합니다. 변경은 master에 쌓이고 사이트 배포는 마지막 머지 한 번에서만 일어납니다. Deploy Preview는 기본적으로 건너뜁니다(위 "Deploy Preview는 필요할 때만 빌드").
+3. **중간 머지는 배포하지 않음** — 중간 PR은 squash 커밋 제목에 `[skip netlify]`를 붙여 머지합니다. 변경은 master에 쌓이고 사이트 배포는 마지막 머지 한 번에서만 일어납니다. Deploy Preview는 만들지 않습니다(위 "Deploy Preview는 만들지 않음").
 4. **승인이 필요한 PR은 마지막에 모아서** — C등급(국가·규제 경로, 마커 승격)은 주말 작업 끝에 올립니다. `/approve`는 PR의 base·head와 근거 패킷에 묶이므로, 승인 요청은 그 PR의 검사가 끝나고 다른 머지가 더 없을 때 합니다. 승인 뒤 다른 PR을 먼저 머지하면 승인이 무효가 됩니다. 승인이 필요한 PR이 여러 개면 한 PR로 합치거나 다음 주말로 넘깁니다.
 5. **마커 승격** — 문장·표 셀 단위로 공식 출처와 대조하고 현행 대표 제품 누락까지 점검한 문서만 `marker-refresh` PR 하나로 승격합니다. 이 PR의 머지(배포 포함)를 그 주말의 마지막 단계로 둡니다.
-6. **원장 기록** — 머지가 끝나면 `monthly-review-state` 원장에 근거 검토를 마친 문서를 `verified`(근거 PR URL), 처리한 후보를 `done`(PR URL)으로 기록합니다. 최신 원장을 다시 읽은 뒤 덮어쓰지 않게 커밋합니다.
+6. **수집 실패 날짜 대조** — 월간 이슈 요약의 "벤더·날짜 미확인" 항목은 자동 수집이 끝나지 않은 날짜입니다. 해당 벤더의 공식 새 소식 페이지를 직접 확인해 놓친 발표가 있는지 봅니다.
+7. **원장 기록** — 머지가 끝나면 `monthly-review-state` 원장에 근거 검토를 마친 문서를 `verified`(근거 PR URL), 처리한 후보를 `done`(PR URL)으로 기록합니다. 최신 원장을 다시 읽은 뒤 덮어쓰지 않게 커밋합니다.
 
 운영에서 반복된 실수와 대응:
 

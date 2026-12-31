@@ -50,7 +50,7 @@ To combine multiple GPU instances into one cluster for large-scale training/infe
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | AMI (Amazon Machine Image) | 3rd-party images available on Marketplace |
+| AWS | AMI (Amazon Machine Image) | 3rd-party images available on Marketplace. [Allowed AMIs](https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/) supports allowlisting by organization or OU using organization path stamping (Dec 2026; not backfilled for AMIs created before enabling) |
 | Azure | VM Image / Azure Compute Gallery | |
 | Google Cloud | Image / Image Family | |
 | OCI | Custom Image / Platform Image | 3rd-party images available on Marketplace |

@@ -137,9 +137,8 @@ jobs:
           import json, os, re, subprocess
           base, head = os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
           git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True)
-          names = git("diff", "--name-status", "--no-renames", base, head).stdout.splitlines()
           refresh = False
-          for line in names:
+          for line in git("diff", "--name-status", "--no-renames", base, head).stdout.splitlines():
               st, path = line.split("\t", 1)
               if st == "A" and re.fullmatch(r"\.editorial/packets/[^/]+\.json", path):
                   try:
@@ -147,15 +146,23 @@ jobs:
                   except ValueError:
                       pass
           marker = re.compile(r"^> (문서 기준:|Last reviewed:|文書基準:).*$", re.M)
+          doc = re.compile(r"src/content/docs/(ko|en|ja)/.+\.mdx?")
+          def mk(rev, path):
+              m = marker.search(git("show", f"{rev}:{path}").stdout)
+              return m.group(0) if m else None
           changed = []
-          for line in names:
-              st, path = line.split("\t", 1)
-              if st != "M" or not re.fullmatch(r"src/content/docs/(ko|en|ja)/.+\.mdx?", path):
+          # 이름 변경(R)은 원래 경로의 base 마커와 새 경로의 head 마커를 비교한다(이동하며 승격하는 우회 차단).
+          for line in git("diff", "--name-status", "-M", base, head).stdout.splitlines():
+              parts = line.split("\t")
+              st = parts[0]
+              if st == "M" and doc.fullmatch(parts[1]):
+                  old, new = parts[1], parts[1]
+              elif st.startswith("R") and (doc.fullmatch(parts[1]) or doc.fullmatch(parts[2])):
+                  old, new = parts[1], parts[2]
+              else:
                   continue
-              b = marker.findall(git("show", f"{base}:{path}").stdout) and marker.search(git("show", f"{base}:{path}").stdout).group(0)
-              h = marker.findall(git("show", f"{head}:{path}").stdout) and marker.search(git("show", f"{head}:{path}").stdout).group(0)
-              if b != h:
-                  changed.append(path)
+              if mk(base, old) != mk(head, new):
+                  changed.append(new if old == new else f"{old} -> {new}")
           if changed and not refresh:
               print("❌ 문서 기준 마커는 marker-refresh 패킷이 있는 PR에서만 바꿀 수 있습니다(전체 검토 후 별도 PR):")
               print("\n".join(changed))

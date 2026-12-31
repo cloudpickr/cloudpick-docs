@@ -115,9 +115,9 @@ Automated Reasoning checksは現在**英語(US)専用**で、detectモードの�
 
 | モデル | アプローチ | 対象 |
 | --- | --- | --- |
-| [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | サイバーセキュリティと生物学に関するリクエストに安全対策を適用 | GA（2026年11月9日） |
+| [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | サイバーセキュリティと生物学に関するリクエストに安全対策を適用 | GA（2026年11月9日）。Amazon Bedrock は [EU リージョン内だけで処理する推論プロファイル](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) に対応（2026年12月23日） |
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Fable とは異なる安全対策を適用 | Anthropic の検証プログラムで承認された組織に限定。Amazon Bedrock では Preview |
-| [OpenAI GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) | OpenAI Daybreak Red で承認された顧客に限定 | Amazon Bedrock では2026年12月1日から Trusted Access で限定提供 |
+| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | OpenAI Daybreak Red の承認と OpenAI の追加ポリシー審査が必要 | Amazon Bedrock では2026年12月21日から限定提供。前モデルの [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) は12月1日から Trusted Access で限定提供 |
 
 **運用上の示唆:**
 

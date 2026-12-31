@@ -49587,6 +49587,72 @@
       "evidence": [],
       "pr": null,
       "last_seen": "2026-12"
+    },
+    {
+      "id": "0e768355e10809ad4d2ff60d",
+      "path": "src/content/docs/ko/governance/finops.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_26_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_26_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "5268432de6f99a5d8bfe03ae",
+      "path": "src/content/docs/ko/ai/agent-adoption.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_26_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_26_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "7dc8eb6942dd0e81b22f073e",
+      "path": "src/content/docs/ko/ai/agents.md",
+      "axis": 2,
+      "reason": "Gemini Enterprise Agent Platform (https://docs.cloud.google.com/release-notes#December_26_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_26_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "26101daebc32e31956c086cb",
+      "path": null,
+      "axis": 3,
+      "reason": "Dataflow (https://docs.cloud.google.com/release-notes#December_23_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "2432ef0fd72abc2fc1a80b66",
+      "path": null,
+      "axis": 3,
+      "reason": "Google SecOps (https://docs.cloud.google.com/release-notes#December_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
+    },
+    {
+      "id": "9e72ac915a23dbc92e33478d",
+      "path": null,
+      "axis": 3,
+      "reason": "Knowledge Catalog (https://docs.cloud.google.com/release-notes#December_30_2026)",
+      "source_url": "https://docs.cloud.google.com/release-notes#December_30_2026",
+      "source_status": "unverified",
+      "status": "open",
+      "evidence": [],
+      "pr": null
     }
   ],
   "resolved_ids": [],
@@ -50284,12 +50350,12 @@
       },
       "2026-12-23": {
         "aws": "complete",
-        "gcp": "provisional",
-        "azure": "provisional",
-        "oci": "provisional"
+        "gcp": "complete",
+        "azure": "complete",
+        "oci": "complete"
       },
       "2026-12-24": {
-        "aws": "provisional",
+        "aws": "complete",
         "gcp": "provisional",
         "azure": "provisional",
         "oci": "provisional"
@@ -50325,6 +50391,12 @@
         "oci": "provisional"
       },
       "2026-12-30": {
+        "aws": "provisional",
+        "gcp": "provisional",
+        "azure": "provisional",
+        "oci": "provisional"
+      },
+      "2026-12-31": {
         "aws": "provisional",
         "gcp": "provisional",
         "azure": "provisional",
@@ -51012,27 +51084,27 @@
       },
       "2026-12-23": {
         "aws": "2026-12-30T06:38:54.831Z",
-        "gcp": "2026-12-28T06:47:04.498Z",
-        "azure": "2026-12-28T06:47:04.498Z",
-        "oci": "2026-12-28T06:47:04.498Z"
+        "gcp": "2026-12-31T06:34:15.724Z",
+        "azure": "2026-12-31T06:34:15.724Z",
+        "oci": "2026-12-31T06:34:15.724Z"
       },
       "2026-12-24": {
-        "aws": "2026-12-25T06:13:24.422Z",
+        "aws": "2026-12-31T06:34:15.724Z",
         "gcp": "2026-12-29T07:15:54.971Z",
         "azure": "2026-12-29T07:15:54.971Z",
         "oci": "2026-12-29T07:15:54.971Z"
       },
       "2026-12-25": {
-        "aws": "2026-12-26T06:00:36.728Z",
+        "aws": "2026-12-31T06:34:15.724Z",
         "gcp": "2026-12-30T06:38:54.831Z",
         "azure": "2026-12-30T06:38:54.831Z",
         "oci": "2026-12-30T06:38:54.831Z"
       },
       "2026-12-26": {
         "aws": "2026-12-27T05:53:03.586Z",
-        "gcp": "2026-12-27T05:53:03.586Z",
-        "azure": "2026-12-27T05:53:03.586Z",
-        "oci": "2026-12-27T05:53:03.586Z"
+        "gcp": "2026-12-31T06:34:15.724Z",
+        "azure": "2026-12-31T06:34:15.724Z",
+        "oci": "2026-12-31T06:34:15.724Z"
       },
       "2026-12-27": {
         "aws": "2026-12-28T06:47:04.498Z",
@@ -51053,10 +51125,16 @@
         "oci": "2026-12-30T06:38:54.831Z"
       },
       "2026-12-30": {
-        "aws": "2026-12-30T06:38:54.831Z",
-        "gcp": "2026-12-30T06:38:54.831Z",
-        "azure": "2026-12-30T06:38:54.831Z",
-        "oci": "2026-12-30T06:38:54.831Z"
+        "aws": "2026-12-31T06:34:15.724Z",
+        "gcp": "2026-12-31T06:34:15.724Z",
+        "azure": "2026-12-31T06:34:15.724Z",
+        "oci": "2026-12-31T06:34:15.724Z"
+      },
+      "2026-12-31": {
+        "aws": "2026-12-31T06:34:15.724Z",
+        "gcp": "2026-12-31T06:34:15.724Z",
+        "azure": "2026-12-31T06:34:15.724Z",
+        "oci": "2026-12-31T06:34:15.724Z"
       }
     }
   },

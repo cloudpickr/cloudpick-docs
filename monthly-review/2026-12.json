@@ -340,9 +340,12 @@
     },
     {
       "path": "src/content/docs/ko/compute/containers.md",
-      "status": "unreviewed",
-      "evidence": [],
-      "pr": null,
+      "status": "verified",
+      "evidence": [
+        "https://github.com/cloudpickr/cloudpick-docs/pull/323",
+        "https://github.com/cloudpickr/cloudpick-docs/pull/481"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "previous_status": "unreviewed",
       "overdue_months": 2
     },
@@ -560,7 +563,8 @@
       "status": "verified",
       "evidence": [
         "https://github.com/cloudpickr/cloudpick-docs/pull/326",
-        "https://github.com/cloudpickr/cloudpick-docs/pull/462"
+        "https://github.com/cloudpickr/cloudpick-docs/pull/462",
+        "https://github.com/cloudpickr/cloudpick-docs/pull/481"
       ],
       "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "previous_status": "unreviewed",
@@ -11055,9 +11059,9 @@
       "change_digest": "1d4016d1649a1c89dd5c2d6e244a1a501c245904075892fb3bf5f2b84b17ba2b",
       "source_url": "https://aws.amazon.com/transform/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11070,9 +11074,9 @@
       "change_digest": "1d4016d1649a1c89dd5c2d6e244a1a501c245904075892fb3bf5f2b84b17ba2b",
       "source_url": "https://aws.amazon.com/transform/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11085,9 +11089,9 @@
       "change_digest": "f0b0805c9370be85c66af16f5e352f6997332f8c08c1583f367bcdc3182b8f11",
       "source_url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11100,9 +11104,9 @@
       "change_digest": "f0b0805c9370be85c66af16f5e352f6997332f8c08c1583f367bcdc3182b8f11",
       "source_url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11673,9 +11677,9 @@
       "change_digest": "c0258c1b7c3d75569d1c3e7507dfd4227c85eb1a2a8980dc696b34c7a114d0dd",
       "source_url": "https://aws.amazon.com/ec2/instance-types/p6/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/371",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11718,9 +11722,9 @@
       "change_digest": "4f4ffddd169e1fb7b3b3581b99de263b43350f76adf1dff2988e2ca8216dceb9",
       "source_url": "https://claude.com/pricing",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11733,9 +11737,9 @@
       "change_digest": "4f4ffddd169e1fb7b3b3581b99de263b43350f76adf1dff2988e2ca8216dceb9",
       "source_url": "https://claude.com/pricing",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11763,9 +11767,9 @@
       "change_digest": "32e880ecdc8193ab8bb33284e1c24cddaa10036a258696bf1445d0f0c23bc0f5",
       "source_url": "https://cloud.google.com/about/locations",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11808,9 +11812,9 @@
       "change_digest": "d8aa40cce5a34e746b5ed7b269c7e9b29b938cc7c8abbd5a60d2082809414b72",
       "source_url": "https://cloud.google.com/alloydb/docs",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/365",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11838,9 +11842,9 @@
       "change_digest": "986d19ae2362388448fafc472b0c31758d498547b1723038545474fb8f204f30",
       "source_url": "https://cloud.google.com/api-gateway/docs",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/371",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11853,9 +11857,9 @@
       "change_digest": "f0096af39114c1a8e7e2a17a1345a564f2e310fa8e9ee7f2b8306678d7417b49",
       "source_url": "https://cloud.google.com/apigee/docs",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/371",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -11958,9 +11962,9 @@
       "change_digest": "79a6131d70a2d0cd2f72770657478e29fcefebccd4c6889385aca1338e11d5db",
       "source_url": "https://cloud.google.com/artifact-registry/docs",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -16772,9 +16776,9 @@
       "change_digest": "8f9e1fda8b1eb3e05f17a7521260f0e729c6f4afd240c0940fc9aa271c74522e",
       "source_url": "https://cloud.google.com/kubernetes-engine/versioning",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -17132,9 +17136,9 @@
       "change_digest": "ac7a009d1a5dc81f446b2e98cb5a1d8ed8ab98beb014f8729edd35856bb0c192",
       "source_url": "https://cloud.google.com/run/docs",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -22832,9 +22836,9 @@
       "change_digest": "b2e7bc644191f251274e99567ff2fcc43cf812402c9ff5798c2a527af28ff157",
       "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -23642,9 +23646,9 @@
       "change_digest": "6962c4dfbbece70157af1e2239f3661f8da23f902f1d5f50fca68c1a98ad514a",
       "source_url": "https://docs.cloud.google.com/kubernetes-engine/docs",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12",
       "carried_from": "2026-11"
     },
@@ -34008,9 +34012,9 @@
       "change_digest": "e6470f84dc32006db34460e74f00802fe15ebc067a8cc6149b914d4869ebfdb2",
       "source_url": "https://aws.amazon.com/architecture/well-architected/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -34022,9 +34026,9 @@
       "change_digest": "e7304b82a4b0e2497f3bab7fb1146ca3ed32ef39daca2e436cda2196ef7f5160",
       "source_url": "https://aws.amazon.com/bedrock/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/372",
       "last_seen": "2026-12"
     },
     {
@@ -34198,9 +34202,9 @@
       "change_digest": "e9dc20c9e47172b18d59540a51acc93db96be00192d4f5ecd02aed2e63b902e4",
       "source_url": "https://aws.amazon.com/eks/pricing/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12"
     },
     {
@@ -37376,9 +37380,9 @@
       "change_digest": "df1663f68f6ca6b0d0a1f066680fd1a32b1460f2b316648d27a9d6a52d3e2e01",
       "source_url": "https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/userguide/AWS_Fargate.html",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12"
     },
     {
@@ -37937,10 +37941,12 @@
       "axis": 2,
       "reason": "AWS Billing and Cost Management now delivers your cost and usage data sooner (https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "2c8910683d83c156889e2e62",
@@ -37948,10 +37954,12 @@
       "axis": 2,
       "reason": "AWS Billing and Cost Management now delivers your cost and usage data sooner (https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "8f4f880a2262198d32ca4c98",
@@ -37959,10 +37967,12 @@
       "axis": 2,
       "reason": "AWS Billing and Cost Management now delivers your cost and usage data sooner (https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "023646b27e843ba321b1659e",
@@ -38245,10 +38255,12 @@
       "axis": 2,
       "reason": "AWS Cost Categories now supports Amazon Bedrock product attributes (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "274051375f9f5bb977c2c6c2",
@@ -38256,10 +38268,12 @@
       "axis": 2,
       "reason": "AWS Cost Categories now supports Amazon Bedrock product attributes (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "2df98440db92da63a0b5af7e",
@@ -38267,10 +38281,12 @@
       "axis": 2,
       "reason": "AWS Cost Categories now supports Amazon Bedrock product attributes (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "0609448bd8615ef2f29c0e0e",
@@ -43339,10 +43355,12 @@
       "axis": 2,
       "reason": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "8b73128362b983e26474a92b",
@@ -43350,10 +43368,12 @@
       "axis": 2,
       "reason": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "571a74672e1a1da79f8da5b3",
@@ -43361,10 +43381,12 @@
       "axis": 2,
       "reason": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls (https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/485"
     },
     {
       "id": "a9b56b3458445b6607c907a7",
@@ -44747,9 +44769,9 @@
       "change_digest": "362683d0d2d39820e1fd50e4761d5aecaa6c51f3b15ccf39fcee8337e4d880e6",
       "source_url": "https://learn.microsoft.com/ko-kr/azure/aks/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12"
     },
     {
@@ -44971,9 +44993,9 @@
       "change_digest": "0f88e2261b06eb072cfece8983b1d160b30c1ee807e4ca0a6b48d8fe88438272",
       "source_url": "https://learn.microsoft.com/ko-kr/azure/container-apps/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12"
     },
     {
@@ -44985,9 +45007,9 @@
       "change_digest": "a7771e467b7ee2b7091fc3f0d43f89dd821d9a52b4c476995f91fb05b8effde3",
       "source_url": "https://learn.microsoft.com/ko-kr/azure/container-instances/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
       "last_seen": "2026-12"
     },
     {
@@ -45453,10 +45475,12 @@
       "axis": 2,
       "reason": "Amazon EKS now publishes cluster lifecycle events to Amazon EventBridge (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481"
     },
     {
       "id": "6a7c2eea4a8a1b7dc3a96b26",
@@ -45464,10 +45488,12 @@
       "axis": 2,
       "reason": "Amazon EKS now publishes cluster lifecycle events to Amazon EventBridge (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481"
     },
     {
       "id": "128db96c71cbc88ddf91b08f",
@@ -45475,10 +45501,12 @@
       "axis": 2,
       "reason": "Amazon EKS now publishes cluster lifecycle events to Amazon EventBridge (https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/)",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/",
-      "source_status": "unverified",
-      "status": "open",
-      "evidence": [],
-      "pr": null
+      "source_status": "verified",
+      "status": "done",
+      "evidence": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge/"
+      ],
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481"
     },
     {
       "id": "b36110941ee17994ddeaf1e8",
@@ -49165,9 +49193,9 @@
       "change_digest": "68104484edadd3bd6a22349ecc6734f4ccd8ce369678b279b8187325008b3afa",
       "source_url": "https://aws.amazon.com/ec2/instance-types/p7/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/371",
       "last_seen": "2026-12"
     },
     {
@@ -49193,9 +49221,9 @@
       "change_digest": "3d8c7520521ff13369b514c1bc3de3f132ec59b781244eab0279c2ccce7b8212",
       "source_url": "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49207,9 +49235,9 @@
       "change_digest": "214f92a3b6d51eb3f8ff48ef74a271868acde2ea59f23db83c4ad944a8052dae",
       "source_url": "https://azure.microsoft.com/products/catalyst/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49221,9 +49249,9 @@
       "change_digest": "214f92a3b6d51eb3f8ff48ef74a271868acde2ea59f23db83c4ad944a8052dae",
       "source_url": "https://azure.microsoft.com/products/catalyst/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49319,9 +49347,9 @@
       "change_digest": "dfc3e6f43808d846902a8a31f1895dfabb93071634d2e6831c0acf7b9ad68c67",
       "source_url": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/372",
       "last_seen": "2026-12"
     },
     {
@@ -49333,9 +49361,9 @@
       "change_digest": "639e090e53bebb13dafa8188ead100ea0872ac8b6abf09a155fc7a91e8aecd04",
       "source_url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/365",
       "last_seen": "2026-12"
     },
     {
@@ -49347,9 +49375,9 @@
       "change_digest": "2927a7414888e63705819a19b1c1f54c1bffef3b64621d240556b256d4bed072",
       "source_url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-geo-replication",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49499,9 +49527,9 @@
       "change_digest": "182a4944f98062a6e56848e238d7226cd1cf5508624ccd0378ebddb1df07448d",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49513,9 +49541,9 @@
       "change_digest": "182a4944f98062a6e56848e238d7226cd1cf5508624ccd0378ebddb1df07448d",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49555,9 +49583,9 @@
       "change_digest": "b99a90636671cfc07a8f027a291a7a41e2b128774b1ce34586efb80d532ba0ca",
       "source_url": "https://ai.google.dev/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/372",
       "last_seen": "2026-12"
     },
     {
@@ -49569,9 +49597,9 @@
       "change_digest": "0d79327a98e1095280ffcabeb414faa5e26fe6e2af37ede5215c8576629ab091",
       "source_url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49583,9 +49611,9 @@
       "change_digest": "e6470f84dc32006db34460e74f00802fe15ebc067a8cc6149b914d4869ebfdb2",
       "source_url": "https://aws.amazon.com/architecture/well-architected/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49663,9 +49691,9 @@
       "change_digest": "2aaa793e59bb92f1ec327c78eb87d27a68bf573e96c677f1567d8e237c0ccce1",
       "source_url": "https://aws.amazon.com/directconnect/locations/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49691,9 +49719,9 @@
       "change_digest": "60e4dcae2a37268d2ebb8790443e5756419a2fb20c92161e49070ae915665f27",
       "source_url": "https://azure.microsoft.com/ko-kr/pricing/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49705,9 +49733,9 @@
       "change_digest": "72391f43253fade142d8071ee553d962115622aff412c8da9193c3eb09829b2c",
       "source_url": "https://azure.microsoft.com/ko-kr/products/cost-management/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/462",
       "last_seen": "2026-12"
     },
     {
@@ -49719,9 +49747,9 @@
       "change_digest": "e00348556b1a18e79902a728958770f35e77c1e448baf11a969da1b80d3960d9",
       "source_url": "https://azure.microsoft.com/ko-kr/products/expressroute/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/365",
       "last_seen": "2026-12"
     },
     {
@@ -49733,9 +49761,9 @@
       "change_digest": "4210335eb4a987ef10dbea77a9f6591ecb350519ffcb1dc8883c09578eeefdf6",
       "source_url": "https://azure.microsoft.com/pricing/details/bandwidth/",
       "source_status": "unverified",
-      "status": "open",
+      "status": "done",
       "evidence": [],
-      "pr": null,
+      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/365",
       "last_seen": "2026-12"
     }
   ],

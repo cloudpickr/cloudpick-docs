@@ -110,6 +110,21 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # 머지된 근거 패킷은 다른 PR의 감사 기록이므로 수정·삭제를 막는다(키 충돌로 다른
+      # 문서의 근거를 덮어쓴 사례 방지). 새 근거는 새 jira_key 파일로 추가한다.
+      - name: Packet immutability (existing .editorial/packets/*.json must not change)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          CHANGED=$(git diff --name-status --no-renames "$BASE_SHA" "$HEAD_SHA" -- '.editorial/packets/*.json' | awk '$1!="A"{print}')
+          if [ -n "$CHANGED" ]; then
+            echo "❌ 기존 근거 패킷을 수정·삭제할 수 없습니다. 새 jira_key로 패킷을 추가하세요:"
+            echo "$CHANGED"
+            exit 1
+          fi
+          echo "패킷 불변 검사 통과."
       - name: Run leveling guard on changed docs (axis-4-leveling label only)
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

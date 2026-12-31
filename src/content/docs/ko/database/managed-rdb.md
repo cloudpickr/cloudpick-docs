@@ -37,7 +37,7 @@ DB 선택 후의 운영 — 확장 패턴, 쿼리 성능, 캐시, HA, 백업 —
 
 | 벤더 | 제품 | 유형 | 지원 엔진 |
 | --- | --- | --- | --- |
-| AWS | RDS | 관리형 | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2 |
+| AWS | RDS | 관리형 | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2. [Blue/Green 배포](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/)로 MySQL·PostgreSQL·MariaDB(Aurora 포함, Global Database 제외)의 미암호화 DB 암호화 및 KMS 키 최소 다운타임 변경 지원 (2026.12) |
 | AWS | Aurora | **네이티브** | MySQL/PostgreSQL 호환. 자체 설계 분산 스토리지. Aurora PostgreSQL Limitless Database(자동 수평 샤딩, GA) 지원 |
 | AWS | Aurora DSQL | **네이티브** | PostgreSQL 호환 분산 SQL. 서버리스. 단일 리전 99.99%·멀티 리전 99.999% 가용성 설계. GA (2025.05). CDC 지원 GA (2026.07). 감사 로깅 GA (2026.11) |
 | Azure | Azure SQL Database / SQL Managed Instance | 관리형 | SQL Server 기반. Database Agents Preview (Fabric Database Hub, 수동 조치 필요) |

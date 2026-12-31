@@ -340,12 +340,9 @@
     },
     {
       "path": "src/content/docs/ko/compute/containers.md",
-      "status": "verified",
-      "evidence": [
-        "https://github.com/cloudpickr/cloudpick-docs/pull/323",
-        "https://github.com/cloudpickr/cloudpick-docs/pull/481"
-      ],
-      "pr": "https://github.com/cloudpickr/cloudpick-docs/pull/481",
+      "status": "unreviewed",
+      "evidence": [],
+      "pr": null,
       "previous_status": "unreviewed",
       "overdue_months": 2
     },

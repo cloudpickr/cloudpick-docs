@@ -14,7 +14,7 @@ on:
   # 없는 경로만 바꾸는 PR에서 트리거조차 안 돼 required인데 영원히 pending(머지 불가)에
   # 빠진다. 대신 job은 모든 PR에서 돌되, src/content/docs 변경이 없는 PR은 외부 링크
   # 검사 스텝을 건너뛰어 관계없는 PR이 외부 사이트 장애로 막히지 않게 한다. 문서를
-  # 바꾼 PR은 기존처럼 전체 문서 링크를 검사한다.
+  # 바꾼 PR은 바뀐 문서의 링크만 검사하고, 전체 문서는 push·주간 스케줄이 검사한다.
   pull_request:
   # 주기 점검 — 콘텐츠 변경이 없어도 외부 링크가 죽는 link-rot을 잡음
   schedule:
@@ -51,6 +51,12 @@ jobs:
             echo "No docs changes in this PR; skipping external link check."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            # PR에서는 바뀐 문서의 링크만 검사한다. 바꾸지 않은 문서의 외부 사이트 일시 장애
+            # (예: CI IP에서만 나는 timeout)로 관계없는 PR이 막히지 않게 하기 위함이다.
+            # 전체 문서는 push(master)와 주간 스케줄 실행이 계속 검사한다.
+            FILES=$(git diff --name-only --diff-filter=AMR FETCH_HEAD HEAD -- 'src/content/docs/**/*.md' 'src/content/docs/**/*.mdx' | tr '\n' ' ')
+            echo "files=$FILES" >> "$GITHUB_OUTPUT"
+            echo "Checking links in changed docs only: $FILES"
           fi
 
       - name: Test Korean link checker adapter
@@ -86,8 +92,7 @@ jobs:
             --config lychee.toml
             --max-cache-age ${{ github.event_name == 'schedule' && '0s' || '3d' }}
             --root-dir "${{ github.workspace }}/src/content/docs"
-            "src/content/docs/**/*.md"
-            "src/content/docs/**/*.mdx"
+            ${{ github.event_name == 'pull_request' && steps.docs-changed.outputs.files || '"src/content/docs/**/*.md" "src/content/docs/**/*.mdx"' }}
           # push/PR에서는 깨진 링크 발견 시 워크플로를 실패시켜 커밋 단계에서 차단.
           # 스케줄 실행에서는 실패 대신 이슈만 생성(link-rot 추적).
           fail: ${{ github.event_name != 'schedule' }}

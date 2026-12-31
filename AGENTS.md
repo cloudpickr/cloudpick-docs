@@ -78,6 +78,15 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 **사람 문서 승인 게이트의 범위는 `src/content/docs/**` 변경에 한정합니다.** 코드·스크립트·GitHub Actions·루트 운영 지침만 바꾸는 PR은 `feature-only`로 문서 승인 대상에서 제외하며, 필요한 테스트와 필수 CI를 통과하면 별도 사람 문서 승인 없이 진행합니다. 혼합 PR은 문서 변경 부분에 기존 A/B/C 정책을 적용합니다. 이 구분은 필수 CI나 브랜치 보호를 우회할 권한을 부여하지 않습니다.
 
+### 동시 작업 규칙
+
+여러 에이전트·자동화가 같은 저장소를 고칠 때 서로의 작업을 깨지 않도록 다음을 지킵니다.
+
+- **주말 정기 운영 중에는 개입하지 않음** — 월간 이슈에 `ops-in-progress` 라벨이 붙어 있으면 운영 담당 외의 에이전트는 문서 PR 머지, 남의 PR 브랜치 수정·업데이트, 마커 변경을 하지 않고 제안만 남깁니다. 운영 담당은 작업 시작 시 라벨을 붙이고 끝나면 뗍니다.
+- **남의 PR에 커밋하지 않음** — 리뷰 지적을 반영할 때도 PR 작성자에게 맡기거나 별도 PR을 엽니다.
+- **리뷰 봇 지적은 원문으로 확인한 뒤 반영** — 사실 지적은 공식 페이지를 직접 열어 확인합니다. 원문과 다르면 인용으로 답하고 고치지 않습니다. 마커를 올리라는 지적은 문서 전체를 검토한 경우가 아니면 따르지 않습니다(마커 변경은 `marker-refresh` 패킷이 있는 PR에서만 CI를 통과합니다).
+- **근거 패킷 키는 새로 정함** — 이미 있는 `.editorial/packets/*.json`을 수정·삭제하는 PR은 CI가 차단합니다.
+
 ### 자율성 경계 (불변 규칙)
 
 - **봇은 제보만 합니다.** 자동 스캔·검증 도구(`scripts/scan-stale-candidates.py`, `scripts/verify-stale-candidates.py`)는 `auto_edit:false`·`exit 0`·`status:advisory`이며, 문서를 스스로 수정하지 않고 required check로 승격하지 않습니다.

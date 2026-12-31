@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "jira_key": "DOCS-31801",
+  "policy_action": "marker-refresh",
+  "tier_hint": "C",
+  "tier_reasons": [
+    "#481에 문서 전체 검토 없이 compute/containers.md 마커를 2026년 10월→12월로 올린 커밋(f6f84f28)이 포함돼 머지됐다. 새 소식 2건(EKS 이벤트, ECR Public)만 반영한 부분 수정이므로 CONTRIBUTING 월간 검토 4항에 따라 기존 기준월 2026년 10월로 되돌린다. 마커 라인의 월 토큰만 바뀐다.",
+    "모든 marker-refresh는 C다. Refs #306."
+  ],
+  "target_path": "src/content/docs/ko/compute/containers.md",
+  "changed_paths": [
+    "src/content/docs/ko/compute/containers.md",
+    "src/content/docs/en/compute/containers.md",
+    "src/content/docs/ja/compute/containers.md"
+  ],
+  "generated_by_llm": false,
+  "claim_ledger": [],
+  "marker_refresh": {
+    "from_month": {
+      "ko": "2026년 12월",
+      "en": "December 2026",
+      "ja": "2026年12月"
+    },
+    "to_month": {
+      "ko": "2026년 10월",
+      "en": "October 2026",
+      "ja": "2026年10月"
+    },
+    "manifest_sha256": "4be5aa93c0d00b345e581c27fc140673624051c2455fa4240b9750c6b1a167bf",
+    "changed_paths_count": 3
+  }
+}

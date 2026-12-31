@@ -229,7 +229,12 @@ def run(args) -> dict:
         return _out(tier, "error",
                     ["independent source fetch failed/blocked — hold"] + source_reasons + reasons,
                     args, packet_sha)
-    review = rr.run_review(config, packet, diff_text, source_evidence=source_evidence)
+    # 신뢰된 파일 목록(name-status, GitHub API 순서)으로 패킷 segment를 식별한다(diff 본문 위조 방지).
+    trusted_files = [ln.split("\t")[-1] for ln in
+                     Path(args.name_status).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    review = rr.run_review(config, packet, diff_text, source_evidence=source_evidence,
+                           trusted_files=trusted_files,
+                           packet_path=(args.packet_repo_path or "").strip() or None)
     reasons += [f"review:{review.verdict}"] + review.reasons + source_reasons
 
     # 레벨링(legal-B) 전용: 의미 보존 검사 추가. 결정론 가드(leveling-guard)는 사실 불변을

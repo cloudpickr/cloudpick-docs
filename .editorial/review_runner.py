@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -39,10 +40,18 @@ MAX_REPAIR_ROUNDS = 1
 # 예산을 독식하지 못하게 하고, 전체 상한으로 프롬프트 크기를 예측 가능하게 유지한다.
 MAX_DIFF_CHARS = 48_000          # diff 전체(≈12K 토큰) — MAX_INPUT_TOKENS 여유 내
 MAX_DIFF_CHARS_PER_FILE = 8_000  # 파일당(≈2K 토큰)
+# 근거 패킷은 EVIDENCE_PACKET으로 전문이 비절단 전달되므로 diff에서는 자리표시로 대체하고
+# 문서 diff 예산(파일당·합계)에서 제외한다(5에이전트 의결 2026-12-31, 안건 A). 대신 패킷
+# 자체에 별도 상한을 두고 초과 시 fail-closed한다.
+MAX_PACKET_CHARS = 24_000
+_PACKET_PATH_RE = re.compile(r"\.editorial/packets/[^/]+\.json")
+PACKET_PLACEHOLDER = "(evidence packet patch omitted here; full packet is provided as EVIDENCE_PACKET)"
 
 
 def condense_diff(diff_text: str, *, max_total: int = MAX_DIFF_CHARS,
-                  max_per_file: int = MAX_DIFF_CHARS_PER_FILE) -> tuple[str, bool]:
+                  max_per_file: int = MAX_DIFF_CHARS_PER_FILE,
+                  trusted_files: list[str] | None = None,
+                  packet_path: str | None = None) -> tuple[str, bool]:
     """변경분 문맥만 유지하도록 diff를 압축한다. (압축된_텍스트, 절단됨?) 튜플 반환.
 
     입력은 워크플로가 GitHub compare API의 파일별 patch를 '--- <파일명>\\n<patch>'로
@@ -62,12 +71,24 @@ def condense_diff(diff_text: str, *, max_total: int = MAX_DIFF_CHARS,
         return head[:nl] if nl > 0 else head
 
     segments = diff_text.split("\n--- ")
+    # 패킷 segment 식별은 신뢰된 파일 목록(trusted_files, GitHub API 순서)과 segment 헤더가
+    # 개수·순서까지 정확히 일치할 때만 한다. diff 본문에 '--- <패킷 경로>'를 넣어 구분자를
+    # 위조하면 개수가 어긋나므로 대체를 하지 않는다(fail-closed: 모두 일반 파일로 처리).
+    packet_index = None
+    if (trusted_files and packet_path and _PACKET_PATH_RE.fullmatch(packet_path)
+            and len(segments) == len(trusted_files)):
+        headers = [(seg[4:] if i == 0 and seg.startswith("--- ") else seg).split("\n", 1)[0]
+                   for i, seg in enumerate(segments)]
+        if headers == list(trusted_files) and trusted_files.count(packet_path) == 1:
+            packet_index = trusted_files.index(packet_path)
     truncated = False
     out: list[str] = []
     used = 0
     for i, seg in enumerate(segments):
         # split로 사라진 구분자 복원(첫 조각 제외).
         seg = seg if i == 0 else "--- " + seg
+        if i == packet_index:
+            seg = f"--- {packet_path}\n{PACKET_PLACEHOLDER}"
         if len(seg) > max_per_file:
             seg = _cut_on_line(seg, max_per_file) + \
                 "\n… [truncated: file diff exceeds per-file limit]"
@@ -292,8 +313,14 @@ def build_prompt(packet: dict, diff_text: str, source_evidence: dict | None = No
 
 
 def _estimate_tokens(messages: list[dict]) -> int:
-    # 대략 4 chars/token. 상한 사전 검사용(정확한 토크나이저 아님).
-    return sum(len(m["content"]) for m in messages) // 4
+    # 상한 사전 검사용 근사(정확한 토크나이저 아님). ASCII는 약 4 chars/token,
+    # 한국어·일본어 등 비ASCII는 토큰 밀도가 높아 약 2 chars/token으로 보수적으로 센다.
+    total = 0
+    for m in messages:
+        c = m["content"]
+        non_ascii = sum(1 for ch in c if ord(ch) > 127)
+        total += (len(c) - non_ascii) // 4 + (non_ascii + 1) // 2
+    return total
 
 
 def run_review(
@@ -303,6 +330,8 @@ def run_review(
     *,
     call_fn=None,
     source_evidence: dict | None = None,
+    trusted_files: list[str] | None = None,
+    packet_path: str | None = None,
 ) -> ReviewResult:
     """
     call_fn(messages, model, max_output_tokens) -> dict(text 응답) 을 주입받아 호출.
@@ -323,7 +352,16 @@ def run_review(
 
     # 변경분 문맥만 리뷰에 담되, 절단이 발생했는지 추적한다. 절단된 diff는 리뷰어가
     # 전체 변경을 보지 못한 것이므로 자동 승인(approve)으로 이어지면 안 된다(fail-closed).
-    condensed, was_truncated = condense_diff(diff_text)
+    packet_chars = len(json.dumps(packet, ensure_ascii=False))
+    if packet_chars > MAX_PACKET_CHARS:
+        # 패킷은 절단하지 않는다. 상한 초과는 승인 경로가 아니라 보류(fail-closed).
+        return ReviewResult("changes_requested",
+                            [f"evidence packet {packet_chars} chars exceeds review budget "
+                             f"{MAX_PACKET_CHARS}; split the PR or reduce claims"], 0,
+                            cacheable=False,
+                            selected_model=sel_model, selected_provider=sel_provider)
+    condensed, was_truncated = condense_diff(diff_text, trusted_files=trusted_files,
+                                             packet_path=packet_path)
     messages = build_prompt(packet, condensed, source_evidence)
     if _estimate_tokens(messages) > MAX_INPUT_TOKENS:
         return ReviewResult("error",

@@ -3,7 +3,7 @@ title: "Container Services"
 description: "Compares managed Kubernetes, serverless containers, and container registries across vendors, and explains control/data plane concepts."
 ---
 
-> Last reviewed: October 2026
+> Last reviewed: December 2026
 
 ## Overview
 
@@ -43,7 +43,7 @@ Services that run containers without you managing the server (node) directly. Ex
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | ECR (Elastic Container Registry) | |
+| AWS | ECR (Elastic Container Registry) | [ECR Public premium content](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ecr-public-premium-content/) supports purchasing and pulling paid container images via AWS Marketplace (Amazon Inspector vulnerability findings on gallery, IAM pull control, pull through cache sync, and entitlement verification on every pull) |
 | Azure | ACR (Azure Container Registry) | |
 | Google Cloud | Artifact Registry | Also supports non-container packages |
 | OCI | OCI Container Registry (OCIR) | |

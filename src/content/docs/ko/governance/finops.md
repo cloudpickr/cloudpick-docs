@@ -58,6 +58,7 @@ AI 워크로드(LLM API 호출, GPU 학습/추론)는 전통적 클라우드 비
 - **모델 계층화** — 간단한 분류는 경량 모델(GPT-6 Luna, Haiku), 복잡한 추론은 고성능 모델
 - **프롬프트 캐싱** — 반복되는 시스템 프롬프트를 캐싱하여 입력 토큰 절감
 - **비용 태그** — AI 워크로드를 별도 태그(`ai:true`, `model:claude-fable-5`)로 분리 추적
+- **모델별 비용 배분** — AWS Cost Categories 규칙에서 Amazon Bedrock의 모델·모델 제공사·추론 유형·기능 속성으로 비용을 팀별로 배분(2026-12, 추가 요금 없음)
 - **플랫폼 내장 비용 제어** — [Microsoft Foundry 비용 제어](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)(Public Preview)처럼 프로젝트·모델 배포·에이전트·호스팅 에이전트 세션 단위로 지출·토큰 예산을 설정하고 임계치 도달 시 알림 또는 요청 차단을 적용(Preview 범위는 GPT·OpenAI o-시리즈 모델의 모델 토큰으로 한정되며, 타사 모델·PTU·도구/컴퓨트 비용은 제외)
 
 :::note
@@ -269,7 +270,7 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 
 | 벤더 | 서비스 |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · 비용 데이터 조기 제공 옵션(Prioritize timeliness, 2026-12: 일반적으로 비용의 95%가 사용 후 14시간 내 CUR·FOCUS 내보내기에 도착) |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
 | Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
 | OCI | [OCI Monitoring 알람 기반 구성](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |

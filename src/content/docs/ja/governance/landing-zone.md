@@ -48,7 +48,7 @@ graph TB
 | アカウント構造 | AWS Organizations + OU | Management Group + Subscription。[Azure Service Groups](https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751) は既存の階層を維持しながらリソースを論理的にグループ化します。グループの作成と階層・メンバーシップの管理はGAです。 | Organization + Folder + Project | Tenancy + Compartment |
 | ガードレール | Controls（予防的/検知的/事前予防的） | Azure Policy + Deployment Stacks. | Organization Policy | CIS Benchmarkベースのポリシー |
 | ネットワーク基本構造 | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
-| IaC提供 | AWS CloudFormation（標準搭載） | Bicep / Terraformモジュール | Terraformモジュール | Terraformモジュール |
+| IaC提供 | AWS CloudFormation（標準搭載）、[Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html)（AFT） | Bicep / Terraformモジュール | Terraformモジュール | Terraformモジュール |
 | ロギング | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
 
 - **ガードレール** — Azure Baseline Security Mode（当初はAzure StorageとKey Vaultが対象）、Azure Policy Enrollments（Enrollモードのポリシー割り当てに適用）、IPフィルタリング（リクエストのIPアドレスまたはCIDR範囲に基づく）、Custom Policy Versioning（カスタムポリシー定義とイニシアチブが対象）はパブリックプレビューです。

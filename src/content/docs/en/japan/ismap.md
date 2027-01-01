@@ -1,5 +1,5 @@
 ---
-title: "ISMAP (Japan Government Cloud Procurement Certification)"
+title: "ISMAP (Japan Government Cloud Security Assessment)"
 description: "Covers the overview, registration process, the distinction between ISMAP and ISMAP-LIU, hyperscaler registration status, and implications for foreign companies of Japan's cloud security assessment program for government information systems (ISMAP)."
 ---
 
@@ -7,12 +7,12 @@ description: "Covers the overview, registration process, the distinction between
 
 ## Overview
 
-ISMAP (Information system Security Management and Assessment Program, 政府情報システムのためのセキュリティ評価制度) is a program under which the security level required when Japanese government agencies procure cloud services is assessed and registered in advance. It began operating in June 2020. The National Cybersecurity Office (国家サイバー統括室, NCO — the organization created by reorganizing NISC in July 2025), the Digital Agency (デジタル庁), the Ministry of Internal Affairs and Communications, and the Ministry of Economy, Trade and Industry participate as the responsible ministries, while the Information-technology Promotion Agency (IPA) serves as the operating support body that assists with registration review.
+ISMAP (Information system Security Management and Assessment Program, 政府情報システムのためのセキュリティ評価制度) assesses and registers cloud services in advance for procurement by Japanese government agencies and other covered bodies. It began operating in June 2020. The National Cybersecurity Office (国家サイバー統括室, NCO), Digital Agency, Ministry of Internal Affairs and Communications, and Ministry of Economy, Trade and Industry oversee it jointly. The Information-technology Promotion Agency (IPA) supports its operation. The NCO was launched in July 2025 following the reorganization of NISC.
 
-The Japanese government has adopted a cloud-by-default principle (クラウド・バイ・デフォルト原則) through its "Basic Policy on the Appropriate Use of Cloud Services in Government Information Systems," and the Digital Agency's Government Cloud (ガバメントクラウド) — the shared cloud infrastructure for the government — also lists ISMAP registration as a condition of use. In other words, similar to other government cloud security certifications (such as the US FedRAMP or Korea's CSAP), ISMAP functions as the **de facto entry gate** for public-sector cloud procurement in Japan.
+Japan's basic policy for government cloud use adopts a cloud-by-default principle (クラウド・バイ・デフォルト原則). The Digital Agency's FY2026 Government Cloud procurement specification requires offered services to be on the ISMAP list.
 
 :::note
-ISMAP is a Japan-specific program, separate from international certifications such as ISO 27001 and SOC 2. Even a vendor holding international certifications is, in principle, unable to supply cloud services to Japanese government agencies without ISMAP registration.
+ISMAP registration requires an audit by a registered audit organization and a decision by the ISMAP Steering Committee. See the section below for the procurement rule and exceptions for unlisted services.
 :::
 
 ## Registration Process
@@ -20,13 +20,13 @@ ISMAP is a Japan-specific program, separate from international certifications su
 ISMAP registration generally proceeds in the following order.
 
 1. **Determine the target service** — finalize the cloud service (including region and service scope) for which registration will be sought.
-2. **Build and operate an internal control framework** — build an in-house security framework aligned with the ISMAP management standards (information security management standards, governance standards, management standards, etc.) and actually operate it.
+2. **Build and operate an internal control framework** — build an in-house security framework aligned with the ISMAP management standards (governance, management, and control criteria) and actually operate it.
 3. **External audit** — undergo an external audit by an ISMAP-registered auditing body to assess compliance with the management standards.
 4. **Registration application** — submit documentation, including the audit results, to IPA.
 5. **Technical review** — IPA technically reviews the content of the audit results.
 6. **Registration decision** — the ISMAP Steering Committee (the highest decision-making body of the ISMAP system) makes the final registration decision. The program aims, in principle, to reach a registration decision within six months of accepting the application.
 
-Even after registration, a renewal review is conducted at least once a year, so this is not a one-time certification but a framework that must be maintained continuously.
+Providers must apply for renewal by the registration expiry date. A timely application keeps registration valid until the Steering Committee decides on the renewal.
 
 ### ISMAP and ISMAP-LIU
 

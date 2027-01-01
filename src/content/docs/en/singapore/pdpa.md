@@ -19,15 +19,16 @@ For a contravention of the data protection obligations, the PDPC may impose a fi
 
 ## Transfer Limitation Obligation
 
-The Transfer Limitation Obligation, set out in Part 4 of the PDPA, prohibits an organization from transferring personal data outside Singapore unless it takes **appropriate steps to ensure that the recipient will provide a standard of protection comparable to the PDPA**. In other words, the core principle is "comparable protection" — the same level of protection as the original must be maintained even once the data crosses a border.
+The Transfer Limitation Obligation in section 26 of the PDPA prohibits an organisation from transferring personal data outside Singapore unless it complies with requirements prescribed under the Act so that the recipient provides a standard of protection comparable to the PDPA. The core point is that protection comparable to the PDPA must continue after the data crosses a border.
 
-The transfer mechanisms traditionally recognized include:
+The PDPC guide of 14 April 2026 sets out the following methods for meeting the Transfer Limitation Obligation:
 
-- The individual's consent to the transfer
-- Contractual clauses
+- Contracts: contractual terms that impose protection comparable to the PDPA on the recipient
+- Specified Certifications: where the recipient organisation holds a certification recognised by the PDPA
+- Laws: ascertaining that the recipient is bound by comparable data protection laws
 - Binding Corporate Rules (BCRs)
-- Statutory exceptions, such as transfers necessary to perform a contract with the individual
-- Transfer to a country or territory that the Minister has prescribed as providing a standard of protection comparable to the PDPA
+
+The Personal Data Protection Regulations 2021 and the advisory guidelines revised on 29 April 2026 also state that the transferring organisation is taken to have satisfied the Transfer Limitation Obligation in certain circumstances, including the individual's consent, a transfer reasonably necessary for concluding or performing a contract with the individual, a transfer necessary for the vital interests of individuals or the national interest, data in transit, and personal data that is publicly available in Singapore. The advisory guidelines recommend relying on these circumstances only if legally enforceable obligations or specified certifications cannot be used. The 2026 guide does not present a ministerial list of prescribed countries as a current transfer method.
 
 ### April 2026 Guide Revision — Streamlining the CBPR/PRP Certification Pathway
 
@@ -64,11 +65,11 @@ The DNC check obligation is a practical item frequently overlooked by foreign co
 
 ## Demonstrating Accountability — DPTM (Data Protection Trustmark) Certification
 
-**DPTM (Data Protection Trustmark)**, jointly developed by the PDPC and IMDA, is a voluntary certification scheme under which a third party verifies an organization's level of PDPA compliance and the maturity of its personal data governance. In 2025 it was incorporated into Singapore Standard **SS 714:2025**, reinforcing its standing as a national standard.
+**DPTM (Data Protection Trustmark)**, developed by the PDPC and IMDA, is a voluntary certification for demonstrating an organisation's accountable personal-data protection practices. IMDA describes it as an **enterprise-wide certification**. In 2025 it was incorporated into Singapore Standard **SS 714:2025**.
 
-- Although not a statutory requirement, certification allows an organization to demonstrate its governance, accountability, and customer-response framework externally, and it often serves as **a credit factor in B2B contracting or government-procurement vendor due diligence**.
-- A foreign company with a local subsidiary in Singapore that operates consumer-facing services may consider obtaining DPTM as one way of fulfilling the PDPA's Accountability obligation.
-- Certification is performed by certifying bodies accredited by the PDPC and IMDA, and organizations may choose to scope it enterprise-wide or to a specific business unit.
+- It is not a statutory requirement. The PDPC states that DPTM can be an accountability tool for showing responsible practices to customers, business partners, and the regulator, and that it may serve as a mitigating factor in enforcement after a data breach.
+- An organisation that processes personal data in Singapore may consider obtaining DPTM as one way of meeting the PDPA Accountability obligation.
+- Certification is carried out by certification bodies appointed by IMDA, and those bodies are overseen by the Singapore Accreditation Council (SAC). Annual surveillance audits apply to maintain certification. The current IMDA guidance does not offer an option to scope certification to a specific business unit only.
 
 ## References
 

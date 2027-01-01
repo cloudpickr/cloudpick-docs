@@ -57,14 +57,14 @@ Mistral AIはフランスのパリを拠点とするファンデーションモ�
 - **データセンター投資** — MistralとEcoDataCenterは2026年2月、スウェーデンのボルレンゲにAIデータセンターを建設するための12億ユーロ規模の提携を発表しました。
 - MistralはEUリージョン推論エンドポイントを提供します。推論場所を指定する場合も、アカウント・請求などの運用メタデータの処理場所は別途確認してください。
 
-### Aleph Alpha — ソブリンAIの象徴からカナダとの合弁へ
+### Aleph Alpha — Cohereとの経営統合
 
-ドイツ・ハイデルベルクに本社を置くAleph Alpha(2019年設立)は、欧州の政府・規制機関が米国ビッグテックにデータ統制権を渡すことなく高性能AIを運用できるようにすることを目標に成長してきた、代表的な「ソブリンAI」企業でした。PhariaAIプラットフォームは、ドイツ連邦省庁の機密等級業務環境でも使用されています。
+ドイツのAleph Alphaは欧州の公共部門や規制業種の顧客にAIを提供してきました。
 
 :::caution
-**2026年4月、カナダのAI企業CohereとAleph Alphaが結合のための取引("join forces")を発表しました。** 公式資料は2026年10月時点でもこれを完結した買収ではなく計画中の取引として説明しており、報道されている約200億ドルという金額も、公開された買収価格ではなく取引後の合算企業価値とされています。ドイツ・カナダ両国のデジタル担当大臣が発表イベントに参加し、これは2026年初頭のミュンヘン安全保障会議を契機に発足した**独加ソブリンテクノロジー同盟(Sovereign Technology Alliance)** の延長線上にある、両国政府の支持を受けた取引として報じられました。ドイツデジタル省はこの取引を「地政学的・経済的に重要な価値」を持つと評価しました。
+CohereとAleph Alphaは2026年4月に経営統合計画を発表しました。Cohereは2026年12月23日、必要な規制当局の承認を経て取引が完了し、統合会社をCohereブランドで運営すると発表しました。
 
-ただしこの事例は、**「欧州ソブリンAI」の定義自体が流動的であることを示しています。** Aleph Alphaは依然としてドイツに本社と人員を置き政府ワークロードにサービスを提供していますが、支配構造上はカナダ企業との合併体となりました。「ソブリン」が地理的なデータ処理場所を意味するのか、資本・支配構造まで含むのかは、フランスのSecNumCloudのように国ごとに基準が異なり([EU加盟国別クラウドセキュリティスキーム](../national-schemes/)参照)、Aleph Alphaの事例に見られるように市場状況に応じてその境界は絶えず再定義されています。
+ソブリンAIを調達する際は、データ処理場所、契約相手、提供者の支配構造、適用される資格要件をそれぞれ確認してください。フランスのSecNumCloudにおける資本・支配構造の要件は[EU加盟国別クラウドセキュリティ制度](../../eu/national-schemes/)を参照してください。
 :::
 
 ### EuroLLM・OpenEuroLLM — 公開型多言語モデルプロジェクト
@@ -90,9 +90,9 @@ Mistral AIはフランスのパリを拠点とするファンデーションモ�
 
 ## ソブリンAI政策のアプローチ比較（分散生態系型 vs 集中選抜型）
 
-ソブリン・ファウンデーションモデル（FM）育成政策は、国や地域によってアプローチが分かれます。EUは**分散・開放型のエコシステム育成方式**を採用しています。Mistral AIのような民間商業企業に対するハイパースケーラーの提携・投資を促す一方、OpenEuroLLMのような多国籍・多機関のオープン協業プロジェクトを並行させています。さらに、AI Factoriesを通じて少数のチャンピオンではなく多数のスタートアップや研究機関へ計算資源へのアクセスを広げています。
+EUはAI Factoriesによってスタートアップや研究機関の計算資源へのアクセスを広げ、OpenEuroLLMのように複数国の機関が参加する公開モデル開発を支援しています。
 
-対照的に、韓国の[独自AIファウンデーションモデルプロジェクト](../../korea/ai/sovereign-fm-policy/)のように、政府が少数の精鋭チームを選抜して予算やGPUを集中的に支援する**トーナメント型の国家代表選抜構造**を採用する国もあります。ただしAleph AlphaのCohere合併事例が示すように、分散エコシステムモデルであれ国家代表支援モデルであれ、長期的なガバナンスや資本構造の変動リスクに直面します。そのため、アーキテクチャの観点からは単一モデルに依存しないマルチモデル戦略が推奨されます。
+政府が一部のチームを選び、予算と計算資源を集中的に支援する方式もあります。支援方式にかかわらず、モデル提供者の支配構造は変わる可能性があります。モデルを交換できるインターフェースをワークロードに設けてください。
 
 ## 実務上の示唆
 
@@ -111,7 +111,7 @@ Mistral AIはフランスのパリを拠点とするファンデーションモ�
 - [Mistral — モデルカタログ](https://docs.mistral.ai/models)
 - [Mistral — リージョン推論](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — CohereによるAleph Alpha買収発表 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
-- [OpenEuroLLM 公式サイト](https://openeurollm.eu/)
+- [Cohere — Aleph Alphaとの経営統合完了（2026年12月）](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
 - [OpenEuroLLM — 1年目の進捗報告](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
 - [AWS — European Sovereign Cloudリリース発表 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [AWS — AI FactoriesでのAnthropic・OpenAIモデルのオンプレミス推論提供 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)

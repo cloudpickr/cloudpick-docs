@@ -57,14 +57,14 @@ Mistral AI is a foundation model provider based in Paris, France.
 - **Data centre investment** — In February 2026, Mistral and EcoDataCenter announced a €1.2 billion partnership to build an AI data centre in Borlänge, Sweden.
 - Mistral offers an EU regional inference endpoint. Even when selecting an inference location, check where operational metadata such as account and billing information is processed.
 
-### Aleph Alpha — From Sovereign-AI Icon to a Canadian Joint Venture
+### Aleph Alpha — Business Combination with Cohere
 
-Headquartered in Heidelberg, Germany, Aleph Alpha (founded 2019) grew into a flagship "sovereign AI" company with the goal of enabling European governments and regulators to operate high-performance AI without ceding data control to US big tech. Its PhariaAI platform is used in classified-level work environments within German federal ministries.
+Germany-based Aleph Alpha has supplied AI to European public-sector and regulated industry customers.
 
 :::caution
-**In April 2026, Canadian AI company Cohere and Aleph Alpha announced a deal to "join forces."** As of October 2026, official materials still describe this as a planned transaction rather than a completed acquisition, and the widely reported figure of roughly $20 billion is understood to be the combined enterprise value following the deal rather than a disclosed acquisition price. Digital ministers from both Germany and Canada attended the announcement event, and the deal was reported as having the backing of both governments, following on from the **Germany-Canada Sovereign Technology Alliance** launched around the Munich Security Conference in early 2026. Germany's digital ministry characterized the deal as holding "geopolitically and economically significant value."
+Cohere and Aleph Alpha announced plans to combine in April 2026. On December 23, 2026, Cohere announced that the transaction had closed following regulatory approvals and that the combined company would operate under the Cohere brand.
 
-However, this case also **shows that the definition of "European sovereign AI" itself is fluid.** Aleph Alpha still maintains its headquarters and workforce in Germany and continues to serve government workloads, but in governance terms it has become part of a merged entity with a Canadian company. Whether "sovereign" refers to the geographic location of data processing or extends to capital and governance structure varies by country, just as it does for France's SecNumCloud (see [EU Member-State Cloud Security Schemes](../national-schemes/)), and as the Aleph Alpha case shows, that boundary continues to be redefined by market conditions.
+When buying sovereign AI services, check data processing locations, the contracting party, provider control and applicable qualification requirements. See [EU National Cloud Security Schemes](../../eu/national-schemes/) for SecNumCloud ownership and control rules.
 :::
 
 ### EuroLLM/OpenEuroLLM — Open Multilingual Model Projects
@@ -90,9 +90,9 @@ The **scope of AI services available under sovereign regions and partnerships is
 
 ## Comparing Sovereign AI Policy Approaches (Distributed Ecosystem vs. Concentrated Selection)
 
-Approaches to fostering sovereign foundation models (FMs) diverge significantly across jurisdictions. The EU takes a **distributed, open-ecosystem approach**. It encourages hyperscaler partnerships and private investment in commercial companies such as Mistral AI, while simultaneously running multi-country open collaboration projects such as OpenEuroLLM. It also broadens compute access through AI Factories to many startups and research institutions.
+The EU expands compute access for startups and researchers through AI Factories and supports open model development by institutions in several countries through projects such as OpenEuroLLM.
 
-In contrast, some nations operate a **tournament-style champion selection structure** where governments concentrate budget and GPU access on a small group of teams (as seen in Korea's [Independent AI Foundation Model Project](../../korea/ai/sovereign-fm-policy/)). However, as the Cohere–Aleph Alpha merger demonstrated, whether pursuing a distributed ecosystem or a national-champion model, enterprises face long-term governance and capital structure volatility risks. Therefore, a vendor-agnostic multi-model architecture is essential.
+Some governments concentrate funding and compute on a selected group of teams. Model provider ownership can change under either approach. Design workload interfaces that allow models to be replaced.
 
 ## Practical Implications
 
@@ -111,7 +111,7 @@ In contrast, some nations operate a **tournament-style champion selection struct
 - [Mistral — Model catalogue](https://docs.mistral.ai/models)
 - [Mistral — Regional inference](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — Cohere Announces Aleph Alpha Acquisition (April 2026)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
-- [OpenEuroLLM Official Site](https://openeurollm.eu/)
+- [Cohere — Completion of Aleph Alpha business combination (December 2026)](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
 - [OpenEuroLLM — Year One Progress Report](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
 - [AWS — European Sovereign Cloud Launch Announcement (January 2026)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [AWS — AI Factories bring Anthropic and OpenAI models on-premises (December 2026)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)

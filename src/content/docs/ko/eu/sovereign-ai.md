@@ -11,7 +11,7 @@ description: "EU AI Continent Action Plan·AI Factories, Mistral AI·Aleph Alpha
 EU 클라우드 규제 전반은 [EU 가이드](../../eu/), GDPR·데이터 주권 배경은 [GDPR과 데이터 주권](../../eu/gdpr-sovereignty/)을 먼저 참고하세요. 이 문서는 EU의 AI 주권 정책과 유럽 FM 생태계에 초점을 둡니다.
 :::
 
-EU는 클라우드 인프라의 데이터 주권을 넘어, **AI 모델·컴퓨팅 역량 자체의 역내 확보**를 정책 목표로 명시하고 있습니다. 미국·중국계 파운데이션 모델(FM)에 대한 의존을 낮추고 유럽산 AI 생태계를 육성하려는 이 흐름은 정부 주도 인프라 투자(AI Factories/Gigafactories)와 민간 FM 제공사 육성(Mistral AI, Aleph Alpha 등)이 병행되는 구조입니다. 이 문서는 2026년 10월 현재 EU AI 전략의 진행 상황과 유럽 FM 생태계, 하이퍼스케일러 소버린 클라우드의 AI 서비스 범위를 정리합니다.
+EU의 AI Continent Action Plan은 AI 학습에 필요한 컴퓨팅과 데이터에 대한 접근을 확대하는 계획입니다. EuroHPC의 AI Factories·Gigafactories와 함께 유럽에서 개발되는 모델과 이를 배포할 수 있는 클라우드 옵션을 살펴봅니다.
 
 ## EU AI 전략 — AI Continent Action Plan
 
@@ -20,8 +20,8 @@ EU는 클라우드 인프라의 데이터 주권을 넘어, **AI 모델·컴퓨�
 ### InvestAI — 재정 동원 체계
 
 - 2025년 2월 파리 AI 액션 서밋에서 폰데어라이엔 EU 집행위원장이 **InvestAI 이니셔티브를 통해 총 2,000억 유로 규모의 AI 투자를 동원**하겠다는 목표를 발표했습니다. 이 안에는 AI Gigafactories 조성을 위한 신규 EU 기금 **200억 유로**가 포함됩니다.
-- InvestAI는 EU 예산이 설비투자(CapEx)의 최대 17%를 지원하고, 회원국이 최소 동일 금액을 매칭하는 민관 협력 구조입니다.
-- 2025년 6월 제안 공모에는 **16개 회원국에서 77건의 제안서(60개 후보 부지)** 가 접수되어 당초 예상을 크게 웃돌았습니다.
+- 2026년 7월 EuroHPC는 EU·회원국의 공동 재원으로 컴퓨팅 이용 시간을 확보하고 민간 설비 투자를 유도하는 조달 방식을 발표했습니다. 공동 부담은 사업별로 달라집니다.
+- 2025년에는 정식 입찰에 앞서 AI Gigafactories에 대한 관심 표명 절차를 진행했습니다.
 
 ### AI Factories·Gigafactories — EuroHPC 기반 컴퓨팅 인프라
 
@@ -31,15 +31,15 @@ EU는 클라우드 인프라의 데이터 주권을 넘어, **AI 모델·컴퓨�
 | --- | --- |
 | 2024년 12월 | 1차 AI Factories 7곳 선정(핀란드·독일·그리스·이탈리아·룩셈부르크·스페인·스웨덴) |
 | 2025년 3월 | 2차 6곳 추가(오스트리아·불가리아·프랑스·독일·폴란드·슬로베니아) |
-| 2025년 10월 | 3차 6곳 추가 + AI Factory Antenna 13곳 신설 |
-| 2026년 10월 기준 | **19개 AI Factories + 13개 Antenna**가 15개 이상 회원국·준회원국에서 가동 중 |
+| 2025년 10월 | 3차 AI Factories 6곳 및 AI Factory Antenna 13곳 선정 |
+| 전체 선정 규모 | **AI Factories 19곳과 Antenna 13곳**. 거점별 운영·조달 단계 상이 |
 
-EuroHPC는 2025–2026년 사이 최소 9기의 AI 특화 슈퍼컴퓨터를 신규 조달해 기존 AI 컴퓨팅 역량을 3배 이상으로 확대할 계획이며, EU와 참여국은 AI Factories·Antenna에 26억 유로 이상을 공동 투입했습니다.
+EuroHPC는 AI에 최적화된 슈퍼컴퓨터의 설치·조달을 지원합니다. 사용할 수 있는 시스템과 신청 절차는 거점이나 EuroHPC 공고에서 확인하세요.
 
-이보다 상위 등급인 **AI Gigafactories**는 시설당 10만 개 이상의 AI 가속기를 갖춘 초대형 프런티어 모델 학습 거점입니다. EU 집행위원회는 AI Gigafactory 전용 기금을 통해 총 **200억 유로** 규모의 투자를 동원하는 것을 목표로 합니다(공공·민간 자금의 정확한 분담 비율은 공식 발표 기준 별도 확인 필요). 2026년 1월 EU 이사회가 EuroHPC 규정을 개정해 Gigafactories의 개발·운영까지 EuroHPC 임무에 포함시켰으며, **첫 Gigafactory 착공은 2027년으로 예상**됩니다.
+**AI Gigafactories** 는 대규모 AI 모델을 학습시키기 위한 컴퓨팅 시설입니다. 2026년 1월 개정으로 EuroHPC 임무에 Gigafactories가 포함됐습니다. EuroHPC는 2026년 7월 구축·운영 컨소시엄 입찰을 개시했습니다. Lot 1 제출 기한은 2026년 12월 30일이었으며, Lot 2 제출 기한은 2027년 2월 4일로 연장됐습니다.
 
 :::note
-AI Factories(다수·중간 규모, 이미 19곳 가동)와 AI Gigafactories(소수·초대형, 아직 착공 전)는 **별개 등급의 사업**입니다. 두 용어를 혼동하지 않아야 합니다.
+AI Factories는 기업·연구기관 등에 컴퓨팅 자원과 지원을 제공하는 거점입니다. AI Gigafactories는 대규모 학습 인프라를 조달하는 별도 사업입니다.
 :::
 
 :::note
@@ -106,7 +106,7 @@ AI Factories(다수·중간 규모, 이미 19곳 가동)와 AI Gigafactories(소
 
 - [EU 집행위원회 — AI Continent](https://commission.europa.eu/topics/competitiveness/ai-continent_en)
 - [EU 집행위원회 — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
-- [EU 집행위원회 — AI Gigafactories](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)
+- [EuroHPC — AI Gigafactories 입찰 및 제출 기한](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
 - [Microsoft — Mistral 파트너십 확대 발표 (2026.7)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
 - [Cohere — Aleph Alpha와의 결합 거래 공식 발표 (2026.4)](https://cohere.com/blog/cohere-alephalpha-join-forces)
 - [CNBC — Cohere의 Aleph Alpha 결합 거래 보도 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)

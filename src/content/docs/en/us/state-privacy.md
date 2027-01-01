@@ -7,16 +7,17 @@ description: "Covers the absence of a federal comprehensive privacy law in the U
 
 ## Overview
 
-The United States has **no federal comprehensive personal-data-protection law** comparable to the EU's GDPR. Instead, while sector-specific federal laws such as HIPAA (healthcare), GLBA (finance), and COPPA (children) operate individually, regulation of general consumer personal data has been left to each state to legislate independently. As a result, as of 2026, more than 20 states are enforcing their own (though substantially similar) privacy laws, leaving companies in a "patchwork" structure where requirements must be checked individually for every state in which they do business. This document summarizes the background to this structure, the common requirements shared across the major state laws currently in effect, and the implications for designing a multi-state compliance architecture.
+The United States has **no federal comprehensive personal-data-protection law** comparable to the EU's GDPR. Instead, while sector-specific federal laws such as HIPAA (healthcare), GLBA (finance), and COPPA (children) operate individually, regulation of general consumer personal data has been left to each state to legislate independently. As a result, as of January 2027, more than 20 states are enforcing their own (though substantially similar) privacy laws, leaving companies in a "patchwork" structure where requirements must be checked individually for every state in which they do business. This document summarizes the background to this structure, the common requirements shared across the major state laws currently in effect, and the implications for designing a multi-state compliance architecture.
 
 ## The Absence of a Federal Comprehensive Law
 
-Several attempts have been made to enact a federal comprehensive privacy law, but all have failed to pass.
+Several attempts have been made to enact a federal comprehensive privacy law, but none has been enacted.
 
 - **ADPPA (American Data Privacy and Protection Act, H.R.8152, introduced in the 117th Congress in 2022)**: passed the House Energy and Commerce Committee by a vote of 53–2 but was never brought to a floor vote, and died with the end of the 117th Congress.
-- **APRA (American Privacy Rights Act, H.R.8818, introduced in the 118th Congress in 2024)**: a joint House-Senate draft was introduced, and a House Energy and Commerce subcommittee reviewed a discussion draft, but amid disagreement over whether it would preempt strong state laws like California's and over the scope of any private right of action, it never reached a formal committee vote or passage and remains pending.
+- **APRA (American Privacy Rights Act, H.R.8818, introduced in the 118th Congress in 2024)**: was referred to the House Energy and Commerce Committee and died with the end of the 118th Congress without a committee vote.
+- **SECURE Data Act (H.R.8413, introduced in the 119th Congress in April 2026)**: contains a provision preempting state laws that relate to its provisions, and was referred to the House Energy and Commerce and Judiciary Committees. It dies if not enacted before the 119th Congress ends on January 3, 2027.
 
-As of September 2026, no new federal legislation has been enacted to replace these efforts, and state legislation and enforcement by state Attorneys General effectively remain the center of US privacy regulation.
+As of January 1, 2027, no federal comprehensive law has been enacted, and state legislation and enforcement by state Attorneys General effectively remain the center of US privacy regulation.
 
 :::note
 The absence of a federal comprehensive law does not mean a regulatory vacuum. Sector-specific federal laws — healthcare ([HIPAA](../hipaa/)), finance (GLBA), children's online information (COPPA), and credit information (FCRA) — remain in effect and apply alongside state laws.

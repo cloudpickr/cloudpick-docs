@@ -48,14 +48,14 @@ AI Factoriesは企業や研究機関などに計算資源と支援を提供す�
 
 ## 欧州ファウンデーションモデル提供企業
 
-### Mistral AI — 欧州最大の商用FM提供企業
+### Mistral AI — 商用ファンデーションモデル
 
-フランス・パリに本社を置くMistral AIは、欧州で最も先進的な商用FM提供企業とされています。
+Mistral AIはフランスのパリを拠点とするファンデーションモデル提供企業です。
 
-- **最新モデル**: Mistral Medium 3.5、OCR 4などを公開しており、Microsoft Foundry・Copilot Studioなどハイパースケーラーのチャネルを通じても配信されています。
-- **Microsoftとのパートナーシップ拡大**: 2026年7月21日、Microsoftとの戦略的パートナーシップ拡大を発表し、**数十億ドル規模のAIインフラ投資**に合意しました。Azureを通じてクラウド、クラウド接続型、**完全隔離(fully disconnected)環境**まで多様な展開形態でMistralモデルを提供し、規制産業・公共部門顧客のデータ統制要求に対応しています。
-- **独自インフラ投資**: 2026年2月、EcoDataCenterと共に**12億ユーロ規模のAIデータセンター投資**を発表し、Nvidia GB300 GPU 13,800基を搭載した施設を通じて2027年末までに欧州全域で合計200MWのコンピューティング容量確保を目指しています。
-- Mistralは規制産業・公共部門顧客向けに、欧州管轄区域内でのみ実行される「ソブリン推論(Sovereign Inference)」サービスも別途提供しています。
+- **代表モデル** — マルチモーダル推論向けのMistral Large 4と文書処理向けのOCR 4.1が一般提供（GA）されています。MistralはMedium 3.5を非推奨とし、新規連携にはLarge 4を推奨しています。
+- **Microsoftとの提携** — 2026年7月にMicrosoftとMistralが提携拡大を発表しました。MicrosoftはAzureとAzure Localを通じてクラウド、クラウド接続型、完全分離型の展開方式を提示しました。
+- **データセンター投資** — MistralとEcoDataCenterは2026年2月、スウェーデンのボルレンゲにAIデータセンターを建設するための12億ユーロ規模の提携を発表しました。
+- MistralはEUリージョン推論エンドポイントを提供します。推論場所を指定する場合も、アカウント・請求などの運用メタデータの処理場所は別途確認してください。
 
 ### Aleph Alpha — ソブリンAIの象徴からカナダとの合弁へ
 
@@ -107,7 +107,9 @@ AI Factoriesは企業や研究機関などに計算資源と支援を提供す�
 - [EU欧州委員会 — AI Continent](https://commission.europa.eu/topics/competitiveness/ai-continent_en)
 - [EU欧州委員会 — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
 - [EuroHPC — AI Gigafactoriesの入札と提出期限](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
-- [Microsoft — Mistralパートナーシップ拡大発表 (2026.7)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Microsoft — Mistralとの提携拡大（2026年7月）](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Mistral — モデルカタログ](https://docs.mistral.ai/models)
+- [Mistral — リージョン推論](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — CohereによるAleph Alpha買収発表 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
 - [OpenEuroLLM 公式サイト](https://openeurollm.eu/)
 - [OpenEuroLLM — 1年目の進捗報告](https://openeurollm.eu/blog/first-year-progress-and-next-steps)

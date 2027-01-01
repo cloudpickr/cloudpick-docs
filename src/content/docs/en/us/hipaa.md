@@ -21,7 +21,7 @@ On November 16, 2026, HHS OCR issued a Privacy Rule final rule. The Privacy Rule
 
 PHI is individually identifiable health information held or transmitted by a covered entity or business associate, in electronic, paper, or oral form.
 
-- It relates to past, present, or future health, care, or payment for care.
+- It relates to a person's past, present, or future physical or mental health or condition, the provision of care, or payment for care.
 - It identifies the person or can reasonably be used to identify the person.
 - Employer-held employment records and FERPA education records are excluded from PHI.
 
@@ -48,7 +48,7 @@ Major cloud vendors offer a BAA, but **a BAA does not automatically allow every 
 - **Azure**: The HIPAA BAA is in the Microsoft Product Terms (formerly Online Services Terms) for in-scope services.
 - **Google Cloud**: The BAA includes the entire Google Cloud infrastructure. Disable unsupported services when working with PHI.
 
-Check each vendor's latest official scope page. A BAA covers vendor duties; configuration, access limits, and encryption remain the customer's responsibility.
+Check each vendor's latest official scope page. HHS says a cloud provider that is a business associate must safeguard ePHI under the Security Rule. Encryption and access-control duties depend on the service and the BAA, and the customer must still perform its own risk analysis and configuration.
 
 ## Relationship with HITRUST CSF
 

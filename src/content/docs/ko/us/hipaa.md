@@ -48,7 +48,7 @@ Covered Entity가 PHI 처리를 외부에 위탁할 때는 **BAA(Business Associ
 - **Azure**: HIPAA BAA는 Microsoft Product Terms(이전 명칭 Online Services Terms)에 포함되며, 적용 범위 안의 서비스에 대해 제공됩니다.
 - **Google Cloud**: BAA는 Google Cloud 인프라 전체를 포함합니다. PHI를 다룰 때는 BAA가 지원하지 않는 서비스를 비활성화해야 합니다.
 
-설계 시 각 벤더의 최신 공식 범위 페이지를 확인해야 합니다. BAA는 벤더 측 의무를 다루며, 서비스 구성·접근 제한·암호화는 고객 책임으로 남습니다.
+설계 시 각 벤더의 최신 공식 범위 페이지를 확인해야 합니다. HHS는 업무 위탁 대상자인 클라우드 사업자도 Security Rule에 따라 ePHI를 보호해야 한다고 설명합니다. 암호화와 접근 통제의 분담은 서비스와 BAA 조건에 따라 달라지며, 고객은 자체 위험 분석과 구성을 수행해야 합니다.
 
 ## HITRUST CSF와의 관계
 

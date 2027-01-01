@@ -65,12 +65,14 @@ AI Verify 테스팅 프레임워크는 다음 **11대 AI 거버넌스 원칙**�
 싱가포르 AI 거버넌스의 특징은 **강제적 단일 입법 대신 자율 프레임워크와 실무 도구를 축적하는 방식**입니다. IMDA는 AI를 규율하는 별도의 포괄적 법률을 제정하지 않고, 기존 법(PDPA, 부문별 규제)에 더해 Model AI Governance Framework(자발적 참고 문서)와 AI Verify(자발적 테스트 도구)를 통해 기업이 스스로 신뢰할 수 있는 AI를 구축하도록 유도합니다.
 
 :::caution
-"규제가 없다"는 것과 "법적 의무가 없다"는 것은 다릅니다. AI 시스템이 개인정보를 처리한다면 PDPA상 의무(동의·목적 제한·이전 제한 등)는 그대로 적용되며, 금융권 등 규제 산업에서는 MAS(통화청)의 기존 기술 리스크 관리 규제가 AI 활용에도 적용됩니다. "AI 전용 법률이 없다"를 "AI에 규제가 적용되지 않는다"로 오해해서는 안 됩니다.
+"규제가 없다"는 것과 "법적 의무가 없다"는 것은 다릅니다. AI 시스템이 개인정보를 처리한다면 PDPA상 의무(동의·목적 제한·이전 제한 등)는 그대로 적용되며, 금융권 등 규제 산업에서는 MAS(통화청)의 기존 기술 리스크 관리 규제가 AI 활용에도 적용됩니다. MAS는 모든 금융기관을 대상으로 하는 「Guidelines on AI Risk Management」를 2026년 10월 7일 발표했습니다. 이 가이드라인은 **2027년 10월 7일부터** 적용되며, 일부 조항은 2028년 10월 7일까지 단계적으로 이행할 수 있습니다. "AI 전용 법률이 없다"를 "AI에 규제가 적용되지 않는다"로 오해해서는 안 됩니다.
 :::
 
 ## PDPA와 AI의 관계
 
-PDPC는 **2024년 3월 1일**, 「AI 추천·의사결정 시스템에서의 개인정보 활용에 관한 자문 가이드라인(Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems)」을 발표했습니다. 이 가이드라인은 새로운 의무를 신설하는 것이 아니라, **기존 PDPA 의무(동의, 고지, 정확성, 책임성 등)가 AI를 활용한 추천·의사결정 시스템에 어떻게 적용되는지**를 구체적으로 해설하는 문서입니다. 개인정보를 학습·추론에 활용하는 AI 시스템을 운영하는 조직은 PDPA상 목적 제한·고지 의무를 AI 파이프라인 설계 단계에서부터 반영해야 한다는 점을 명확히 했습니다.
+PDPC는 **2024년 3월 1일**, 「AI 추천·의사결정 시스템에서의 개인정보 활용에 관한 자문 가이드라인(Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems)」을 발표했습니다. 이 가이드라인은 새로운 의무를 신설하는 것이 아니라, **기존 PDPA 의무(동의, 고지, 정확성, 책임성 등)가 AI를 활용한 추천·의사결정 시스템에 어떻게 적용되는지**를 구체적으로 해설하는 문서입니다. 개인정보를 학습·추론에 활용하는 AI 시스템을 운영하는 조직은 PDPA상 목적 제한·고지 의무를 AI 파이프라인 설계 단계에서부터 반영하는 것이 좋습니다.
+
+**2026년 7월 20일**에는 「생성형 AI에서의 개인정보 활용에 관한 자문 가이드라인(Advisory Guidelines on Use of Personal Data in Generative AI)」이 추가되었습니다. 공개된 개인정보를 학습에 쓸 때의 동의 예외, 모델 제공자·시스템 제공자·시스템 배포자의 책임, 정보주체 요청 대응을 다룹니다.
 
 즉 싱가포르에서 AI 거버넌스와 개인정보 보호는 별도 트랙이 아니라, **PDPA가 AI 시스템에도 그대로 적용되는 기반 법제**이고 Model AI Governance Framework·AI Verify는 그 위에 얹히는 자발적 보완 장치라는 구조로 이해해야 합니다.
 
@@ -102,6 +104,8 @@ SEA-LION은 서구권에서 개발된 범용 LLM에 전적으로 의존하지 �
 - [AI Verify Foundation — 소개 및 테스팅 프레임워크](https://aiverifyfoundation.sg/)
 - [Singapore's Approach to AI Governance — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance)
 - [Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems)
+- [Advisory Guidelines on Use of Personal Data in Generative AI — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai)
+- [Guidelines on AI Risk Management — MAS](https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions)
 - [ASEAN Working Group on AI Governance — IMDA](https://www.imda.gov.sg/about-imda/international-relations/asean-working-group-on-ai-governance)
 - [ASEAN Guide on AI Governance and Ethics — ASEAN](https://asean.org/book/asean-guide-on-ai-governance-and-ethics/)
 - [SEA-LION — AI Singapore](https://sea-lion.ai/)

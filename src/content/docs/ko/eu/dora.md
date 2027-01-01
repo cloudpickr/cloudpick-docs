@@ -13,7 +13,7 @@ description: "DORA의 적용 대상, CTPP 지정 현황, ICT 리스크 관리·�
 
 DORA는 2023년 1월 16일 발효되었고, **2025년 1월 17일부터 적용**되었습니다.
 
-- **대상 금융기관**: 은행, 보험사, 투자회사, 결제기관, 암호자산 서비스 제공자 등 20개 유형(EU 집행위 2026년 검토 문서 기준), 약 2만여 개로 추산되는 EU 규제 금융기관. 감독은 EBA(유럽은행감독청)·EIOPA(유럽보험연금감독청)·ESMA(유럽증권시장감독청), 즉 **ESAs(European Supervisory Authorities)** 가 유형별로 분담합니다.
+- **대상 금융기관**: 은행, 보험사, 투자회사, 결제기관, 암호자산 서비스 제공자 등 20개 유형(DORA 제2조 기준), 약 2만 2천여 개로 추산되는 EU 규제 금융기관. 감독은 EBA(유럽은행감독청)·EIOPA(유럽보험연금감독청)·ESMA(유럽증권시장감독청), 즉 **ESAs(European Supervisory Authorities)** 가 유형별로 분담합니다.
 - **대상 ICT 제3자 제공자**: 위 금융기관에 "중요하거나 필수적인 기능"을 지원하는 ICT 서비스 제공자(클라우드, 데이터센터, 소프트웨어 벤더 등)도 간접적으로 DORA 요건의 적용을 받습니다. 금융기관이 이들과 맺는 계약에 DORA가 요구하는 조항(접근권, 감사권, 종료 조항 등)을 반영해야 하기 때문입니다.
 
 :::note
@@ -24,7 +24,7 @@ DORA는 벤더의 본사 소재지와 무관하게, **EU 금융기관과 계약 
 
 DORA는 시스템적으로 중요한 ICT 제3자 제공자를 **CTPP(Critical ICT Third-Party Provider, 핵심 ICT 제3자 제공자)** 로 지정해 직접 감독(oversight)하는 체계를 도입했습니다.
 
-**2025년 11월 18일**, ESAs가 최초의 CTPP 명단을 발표했습니다. 총 **19개** 기관이 지정되었으며, **AWS, Google Cloud, Microsoft** 등 하이퍼스케일러 3사와 데이터센터 운영사, 통신사, 핀테크 전문 기업들이 포함되었습니다.
+**2025년 11월 18일** ESAs가 최초의 CTPP 명단(19개 기관)을 발표한 데 이어, **2026년 12월 16일** 두 번째 연례 지정 명단을 공개했습니다. 총 **19개** 기관이 지정되어 **AWS, Google Cloud, Microsoft, Oracle** 등 주요 클라우드 벤더와 데이터센터 운영사, 통신사, IT·금융 인프라 기업들이 포함되었으며, EBA가 주감독기관(Lead Overseer)으로 공동 감독(Joint DORA Oversight)을 수행합니다. 2026년 연례 지정에서는 2027년부터 적용되는 동일 그룹 내 법인 조정 2건(Oracle Nederland B.V. → Oracle EMEA Holdings Limited, InterXion HeadQuarters B.V. → Digital Realty Trust L.P.)이 반영되었습니다.
 
 지정 기준은 다음을 종합 평가합니다.
 
@@ -37,8 +37,8 @@ DORA는 시스템적으로 중요한 ICT 제3자 제공자를 **CTPP(Critical IC
 
 - EU 역외에 본사를 둔 CTPP는 지정 후 12개월 이내에 EU 자회사 설립 의무 (EU 내 조정 창구 역할)
 - ESAs에 연간 감독 수수료 납부
-- 리스크 평가, 인시던트 보고 등 금융기관에 준하는 수준의 규제 감독 대상화
-- 위반 시 제재 가능성 노출 (기존에는 금융기관만 직접 규제 대상이었으나, DORA 이후 벤더도 직접 감독 대상이 됨)
+- 주감독기관의 ICT 리스크 관리·거버넌스 평가, 자료 요구, 일반 조사·현장 검사 및 권고 대상화 (DORA 제33–35조)
+- 감독 조치 불이행 시 이행강제금(전년도 전 세계 일평균 매출의 1%를 상한으로 하루 단위로 부과, 준수 시까지 최대 6개월) 부과 가능 (기존에는 금융기관만 직접 규제 대상이었으나, DORA 이후 벤더도 직접 감독 대상이 됨)
 
 ## ICT 리스크 관리 핵심 요건
 
@@ -76,6 +76,7 @@ DORA에서 클라우드 아키텍처와 가장 직접적으로 연결되는 부�
 - [EUR-Lex — DORA (Regulation (EU) 2022/2554)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj)
 - [EIOPA — Digital Operational Resilience Act](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESMA — Digital Operational Resilience Act](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora)
-- [ESAs — 핵심 ICT 제3자 제공자(CTPP) 지정 발표 (2025.11)](https://www.lexology.com/library/detail.aspx?g=b3331558-10d0-4936-b215-4cfb1c2b33d6)
-- [AWS Security Blog — DORA CTPP 지정 관련](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation)
+- [EIOPA — ESAs 최초 핵심 ICT 제3자 제공자(CTPP) 지정 발표 (2025.11)](https://www.eiopa.europa.eu/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital-2025-11-18_en)
+- [EBA — ESAs 2026년 연례 CTPP 19개 기관 지정 발표 (2026.12)](https://www.eba.europa.eu/publications-and-media/press-releases/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation)
+- [AWS Security Blog — DORA CTPP 지정 관련](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation/)
 - [Microsoft — DORA란 무엇인가](https://learn.microsoft.com/en-us/compliance/dora/dora-what-is-dora)

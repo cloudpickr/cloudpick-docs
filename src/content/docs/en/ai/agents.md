@@ -136,16 +136,16 @@ AgentCore Gateway supports the 2026-07-28 revision. Verify the versions and exte
 | Vendor | Platform | Strengths |
 | --- | --- | --- |
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). The MCP server supports [external IdP sign-in](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm) (2026-12-10). |
+| Azure | [Microsoft Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview) | Prompt, voice, and hosted agents, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
+| Google | [Gemini platform](https://cloud.google.com/gemini/platform) (formerly Gemini Enterprise Agent Platform) | Open-source ADK, A2A support, Agent runtime |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | Responses API, hosted agents, and MCP tools. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). The MCP server supports [external IdP sign-in](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm) (2026-12-10). |
 
 - Bedrock AgentCore: [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (GA on 2026-08-18), [e-commerce checkout added on 2026-11-29](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/).
 - Bedrock AgentCore: [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview, external tool integration for Harness), [agent and fleet cost visibility](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview).
-- Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, charges apply only to model and AWS resource usage).
-- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
-- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
-- Gemini Enterprise Agent Platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls; by default, an AI model still checks calls that pass a CEL policy against user intent).
+- Amazon Bedrock: [Claude Managed Agents](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, tools run in the customer's AWS account) and [Managed Agents for OpenAI](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html) (Preview, local tools can run in customer compute).
+- Gemini platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
+- Gemini platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA, GKE Standard), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
+- Gemini platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls).
 
 ### Agent registry and gateway
 
@@ -154,7 +154,7 @@ As agents and tools multiply in an organization, teams rebuild the same capabili
 | Aspect | Agent registry | Agent gateway |
 | --- | --- | --- |
 | Role | Discovery, metadata catalog, governance | Tool-call relay, protocol translation, runtime auth |
-| What it holds | Records for agents, tools, skills, MCP servers (owner, protocol, exposed functions, how to invoke) | Converts REST, Lambda, Smithy, MCP into invocable MCP tools |
+| Handles | Records for agents, tools, skills, and MCP servers (owner, protocol, capabilities, invocation) | Tool endpoints and protocol adapters (e.g., REST to MCP) |
 | Main work | Search, publish approval (curation), ownership tracking | Ingress/egress auth, routing, audit logging |
 
 :::note
@@ -165,9 +165,9 @@ Major vendors offer registry/directory services, and many extend their scope bey
 
 | Vendor | Service | Status & focus |
 | --- | --- | --- |
-| AWS | [Agent Registry](https://aws.amazon.com/bedrock/agentcore/) (Bedrock AgentCore) | GA 2026.08. Catalog of agents, tools, skills, MCP servers; curator approval; IAM & OAuth (JWT) |
-| Google Cloud | [Agent Registry](https://docs.cloud.google.com/agent-registry/overview) (Gemini Enterprise Agent Platform) | GA. Catalog of MCP servers, tools, agents; runtime auto-registration (parts in Preview) |
-| Microsoft | [Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry) (Entra Agent ID) | Preview. Identity/directory angle — inventory visibility across third-party builders and multi-platform agents |
+| AWS | [AWS Agent Registry](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/) | GA since 2026.08. Agent, tool, skill, and MCP server catalog. Approval workflows and IAM or OAuth (JWT) |
+| Google Cloud | [Agent Registry](https://docs.cloud.google.com/agent-registry/overview) | MCP server, tool, and agent catalog. Auto-registration on supported runtimes |
+| Microsoft | [Agent Registry in Microsoft Agent 365](https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview) | Microsoft and third-party inventory. Entra manages identities |
 
 :::note[Who it fits]
 - **Agent creators (developers and non-developers)** — search for an existing capability to reuse, and inspect what an agent or tool does from its record before installing. Registering your own makes it a discoverable, reusable asset in the organization. Where curation is on, a publication is reviewed before it appears in search.
@@ -182,7 +182,7 @@ Major vendors offer registry/directory services, and many extend their scope bey
 | [CrewAI](https://github.com/crewAIInc/crewAI) | Role-based collaboration |
 | [Strands Agents](https://strandsagents.com/) | AWS open-source, model-agnostic. SDK (assemble parts yourself) + harness (composition layer; `create_harness()` returns a finished agent, released 2026-09-21) |
 | [AG2](https://ag2.ai/) (formerly AutoGen) | Community fork, open-source AgentOS |
-| [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | AutoGen successor, GA 2026.04 |
+| [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | SDK unifying Semantic Kernel and AutoGen. .NET and Python v1.0 (2026.04) |
 
 :::note[The three Strands layers]
 - **SDK** — a library for assembling agent building blocks yourself.
@@ -199,15 +199,15 @@ The harness runs locally or on any cloud.
 | Product | Provider | Characteristics |
 | --- | --- | --- |
 | [Kiro](https://kiro.dev/) | AWS | Spec-driven, Hooks, IDE/CLI/Web |
-| [Claude Code](https://github.com/anthropics/claude-code) | Anthropic | Agent Teams, 29 hooks, plugins |
+| [Claude Code](https://github.com/anthropics/claude-code) | Anthropic | Agent teams, lifecycle hooks, plugins |
 | [Codex](https://openai.com/codex/) | OpenAI | Parallel agents, Computer Use |
-| [Grok Build](https://x.ai/news/grok-build-cli) | xAI | 8 parallel sub-agents, Git worktree isolation |
-| [GitHub Copilot](https://github.com/features/copilot) | Microsoft | Agent Mode, Agent Merge, Cloud Sessions |
+| [Grok Build](https://grok.com/news/grok-build-cli) | xAI | Parallel subagents, Git worktree isolation |
+| [GitHub Copilot](https://github.com/features/copilot) | Microsoft | IDE and CLI, cloud agent |
 | [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents, [`/swarm`](https://antigravity.google/docs/swarm/) (Preview, multiple agents divide the work from a single prompt) |
 | [OpenCode](https://opencode.ai/) | Anomaly | Open-source, model-agnostic |
 
 :::note
-Claude Code supports a 1M-token context window (GA in March 2026). On the Max, Team, and Enterprise plans it can work across an entire large codebase in a single session; check the [official docs](https://claude.com/blog/1m-context-ga) for supported models and conditions.
+[Claude Code 1M-token context availability](https://claude.com/resources/articles/1m-context-ga) varies by model and plan.
 :::
 
 ---
@@ -216,8 +216,8 @@ Claude Code supports a 1M-token context window (GA in March 2026). On the Max, T
 
 | Area | Details |
 | --- | --- |
-| **Cost** | Loop execution consumes 10–100× tokens. Per-task budgets, loop limits, model tiering required |
-| **Evaluation** | Task success rate, tool selection accuracy, hallucination rate |
+| **Cost** | Measure per-task costs and set budgets and iteration limits for repeated model and tool calls |
+| **Evaluation** | Task success rate, tool selection accuracy, hallucination rate. Use provider evaluation tools |
 | **Observability** | OpenTelemetry-based tracing. Agent-specific metrics in [LLMOps](../../ai/llmops/) |
 | **Security** | Prompt injection, privilege escalation, data exfiltration, infinite loops. Details in [AI Security](../../security/ai-security/) |
 
@@ -255,7 +255,7 @@ Claude Code supports a 1M-token context window (GA in March 2026). On the Max, T
 ## References
 
 - [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/)
-- [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry)
+- [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Agent 365 Agent Registry](https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview)
 - [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/)
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
 - [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/)

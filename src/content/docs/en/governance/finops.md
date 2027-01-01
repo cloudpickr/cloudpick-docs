@@ -222,16 +222,16 @@ VPC-related costs are often hidden, making unexpected bills easy to incur.
 
 | Cost item | Description | Response |
 | --- | --- | --- |
-| **NAT Gateway** | Hourly cost + per-GB processing cost. Can reach hundreds to thousands of dollars per month with heavy outbound traffic | Use VPC Endpoints to bypass NAT for access to AWS services |
-| **Cross-AZ traffic** | Even within the same region, inter-AZ communication is billed per GB | Keep communication within the same AZ where possible, use AZ-aware routing |
+| **NAT Gateway** | Hourly charge plus a per-GB processing charge | Bypass NAT with VPC endpoints for supported services |
+| **Cross-AZ traffic** | Inter-AZ transfer charges depend on the service and path | Use AZ-aware routing where it meets availability requirements |
 | **VPC Endpoint vs. internet routing** | Accessing S3 and similar services via NAT Gateway incurs processing costs | Gateway Endpoints (S3, DynamoDB) are free |
 | **Transit Gateway** | Hourly cost + per-GB data processing cost | Compare against VPC peering (billed for data transfer only) |
 
 **Vendor differences:**
 
-- **AWS** — cross-AZ traffic is $0.01/GB bidirectional. NAT Gateway is $0.045/hour + $0.045/GB
-- **Google Cloud** — free within the same zone. $0.01/GB for different zones within the same region
-- **Azure** — free within the same VNet. VNet peering is billed separately for inbound/outbound
+- **AWS** — [NAT Gateway pricing](https://aws.amazon.com/vpc/pricing/) varies by Region. The AWS US East (Ohio) example is $0.045 per hour and $0.045 per GB processed.
+- **Google Cloud** — [VM-to-VM transfers](https://cloud.google.com/vpc/network-pricing) using internal IPs are free within a zone. Transfers to another zone in the same region cost $0.01/GiB. Internet transfer pricing can apply depending on the path.
+- **Azure** — [VNet peering](https://azure.microsoft.com/pricing/details/virtual-network/) charges for both inbound and outbound data transfers.
 
 > The figures above reflect pricing at the time of writing and are subject to change. Check each vendor's official pricing page for the latest rates.
 
@@ -239,16 +239,16 @@ Related: [VPC and Subnets](../../networking/vpc-subnet/)
 
 ### Commitment Discount Strategy
 
-Each vendor offers discounts of up to 70–72% for 1-year or 3-year commitments. However, committing to more than you actually use wastes money.
+Commitment terms and discounts vary by provider, offering, and usage conditions. Low utilization reduces the savings.
 
 ### Types of Commitment Offerings
 
 | Type | Characteristics | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **Instance reservation** | Fixed to a specific instance type | Reserved Instances | Reserved VM Instances | Hardware resource-based CUD + on-demand reservation | — |
-| **Spend commitment (flexible)** | Commit to hourly spend, instance type can change | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
+| **Instance or capacity reservation** | Rate discounts and capacity guarantees vary by offering | Reserved Instances / On-Demand Capacity Reservations | Azure Reservations / On-demand Capacity Reservation | Resource-based CUD / on-demand reservation | Capacity Reservations (capacity guarantee) |
+| **Spend commitment** | Commit to spend, with coverage that varies by offering | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits (annual credits) |
 | **Automatic discount** | Automatic discount based on usage, no commitment | — | — | SUD (Sustained Use Discount) | — |
-| **Spot/Preemptible** | 60–90% discount in exchange for interruptibility | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+| **Spot/Preemptible** | Use interruptible capacity at a discount | Spot Instances | Spot VMs | Spot VMs / Preemptible VMs | Preemptible Instances (50% below on-demand) |
 
 In Google Cloud, when creating a Compute Engine on-demand reservation in the Google Cloud console, you can [purchase and attach a matching hardware resource-based CUD](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations) sized to the reserved resource counts and types (GA, 2026-11-25, [release notes](https://docs.cloud.google.com/compute/docs/release-notes)).
 

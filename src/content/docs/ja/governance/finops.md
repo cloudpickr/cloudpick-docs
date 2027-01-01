@@ -221,16 +221,16 @@ VPC関連のコストは見えにくいため、予期しない請求が発生�
 
 | コスト項目 | 説明 | 対応 |
 | --- | --- | --- |
-| **NAT Gateway** | 時間当たりのコスト＋GB当たりの処理コスト。大量のアウトバウンド時は月数百〜数千ドル | VPC EndpointでAWSサービスにアクセスする際にNATを迂回 |
-| **クロスAZトラフィック** | 同一リージョンでもAZ間通信はGB当たりで課金 | 可能な限り同一AZ内の通信を維持、AZ-awareルーティング |
+| **NAT Gateway** | 時間料金とGB単位の処理料金 | 対応サービスのVPCエンドポイントでNATを迂回 |
+| **クロスAZトラフィック** | AZ間転送料金はサービスと経路によって異なる | 可用性要件の範囲内でAZを考慮したルーティングを適用 |
 | **VPC Endpoint vs インターネット経由** | S3等へのアクセス時にNAT Gateway経由だと処理コストが発生 | Gateway Endpoint（S3、DynamoDB）は無料 |
 | **Transit Gateway** | 時間当たり＋GB当たりのデータ処理コスト | VPCピアリング（データ転送のみ課金）と比較検討 |
 
 **ベンダー別の違い:**
 
-- **AWS** — クロスAZトラフィック $0.01/GB（双方向）。NAT Gateway $0.045/時間 + $0.045/GB
-- **Google Cloud** — 同一ゾーン内は無料。同一リージョン内の別ゾーンは$0.01/GB
-- **Azure** — 同一VNet内は無料。VNetピアリングはインバウンド/アウトバウンドそれぞれ課金
+- **AWS** — [NAT Gateway料金](https://aws.amazon.com/vpc/pricing/)はリージョンによって異なります。AWSの米国東部（オハイオ）の例では、1時間あたり$0.045、処理量1GBあたり$0.045です。
+- **Google Cloud** — [VM間の転送](https://cloud.google.com/vpc/network-pricing)は同一ゾーン内の内部IP通信なら無料で、同一リージョン内の別ゾーンへの転送は$0.01/GiBです。経路によってはインターネット転送料金が適用されます。
+- **Azure** — [VNetピアリング](https://azure.microsoft.com/pricing/details/virtual-network/)では受信と送信の転送にそれぞれ課金されます。
 
 > 上記の数値は文書作成時点のものであり、変動する可能性があります。最新の価格は各ベンダーの公式価格表を確認してください。
 
@@ -238,16 +238,16 @@ VPC関連のコストは見えにくいため、予期しない請求が発生�
 
 ### コミット割引戦略
 
-各ベンダーは1年または3年のコミットにより最大70〜72%の割引を提供します。ただし、コミットした分を使い切れない場合はコストの浪費になります。
+コミットメント期間と割引率は、プロバイダー、商品、利用条件によって異なります。コミットメントの使用率が低いと節約効果が小さくなります。
 
 ### コミット商品のタイプ
 
 | タイプ | 特徴 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **インスタンスリザーブド** | 特定のインスタンスタイプを固定 | Reserved Instances | Reserved VM Instances | ハードウェアリソースベースCUD + オンデマンド予約 | — |
-| **使用金額コミット（柔軟）** | 時間当たりの支出金額をコミット、インスタンスタイプの変更可能 | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
+| **インスタンス・容量予約** | 料金割引と容量確保の有無は商品によって異なる | Reserved Instances / On-Demand Capacity Reservations | Azure Reservations / On-demand Capacity Reservation | リソースベースのCUD / オンデマンド予約 | Capacity Reservations（容量確保） |
+| **使用金額コミットメント** | 支出額をコミットし、適用範囲は商品によって異なる | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits（年間クレジット） |
 | **自動割引** | コミットなしで使用量に応じて自動割引 | — | — | SUD (Sustained Use Discount) | — |
-| **スポット/Preemptible** | 中断される可能性がある代わりに60〜90%割引 | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+| **スポット/Preemptible** | 中断可能な容量を割引料金で利用 | Spot Instances | Spot VMs | Spot VMs / Preemptible VMs | Preemptible Instances（オンデマンド比50%割引） |
 
 Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマンド予約を作成する際に、予約リソースの数量・種類に合致する[ハードウェアリソースベースCUDを同時に購入・関連付け](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)できます（GA、2026-11-25、[リリースノート](https://docs.cloud.google.com/compute/docs/release-notes)）。
 

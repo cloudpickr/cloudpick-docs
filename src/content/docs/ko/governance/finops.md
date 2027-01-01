@@ -221,16 +221,16 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 
 | 비용 항목 | 설명 | 대응 |
 | --- | --- | --- |
-| **NAT Gateway** | 시간당 비용 + GB당 처리 비용. 대량 아웃바운드 시 월 수백–수천 달러 | VPC Endpoint로 AWS 서비스 접근 시 NAT 우회 |
-| **크로스 AZ 트래픽** | 같은 리전이라도 AZ 간 통신은 GB당 과금 | 가능하면 같은 AZ 내 통신 유지, AZ-aware 라우팅 |
+| **NAT Gateway** | 시간당 요금 + GB당 처리 요금 | 지원 서비스의 VPC 엔드포인트로 NAT 우회 |
+| **크로스 AZ 트래픽** | AZ 간 전송 요금은 서비스와 경로에 따라 다름 | 가용성 요건을 충족하는 범위에서 AZ-aware 라우팅 적용 |
 | **VPC Endpoint vs 인터넷 경유** | S3 등 접근 시 NAT Gateway 경유하면 처리 비용 발생 | Gateway Endpoint(S3, DynamoDB)는 무료 |
 | **Transit Gateway** | 시간당 + GB당 데이터 처리 비용 | VPC 피어링(데이터 전송만 과금)과 비교 검토 |
 
 **벤더별 차이:**
 
-- **AWS** — 크로스 AZ 트래픽 $0.01/GB 양방향. NAT Gateway $0.045/시간 + $0.045/GB
-- **Google Cloud** — 같은 존(Zone) 내 무료. 같은 리전 내 다른 존은 $0.01/GB
-- **Azure** — 같은 VNet 내 무료. VNet 피어링은 인바운드/아웃바운드 각각 과금
+- **AWS** — [NAT Gateway 요금](https://aws.amazon.com/vpc/pricing/)은 리전에 따라 다릅니다. AWS의 미국 동부(오하이오) 예시에서는 시간당 $0.045, 처리량 GB당 $0.045입니다.
+- **Google Cloud** — [VM 간 전송 요금](https://cloud.google.com/vpc/network-pricing) 기준, 같은 존 내 내부 IP 전송은 무료이며 같은 리전의 다른 존으로 전송하면 $0.01/GiB가 적용됩니다. 경로에 따라 인터넷 전송 요금이 적용될 수 있습니다.
+- **Azure** — [VNet 피어링](https://azure.microsoft.com/pricing/details/virtual-network/)은 인바운드와 아웃바운드 전송에 각각 요금을 부과합니다.
 
 > 위 수치는 문서 작성 시점 기준이며 변동될 수 있습니다. 최신 가격은 각 벤더 공식 가격표를 확인하세요.
 
@@ -238,16 +238,16 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 
 ### 약정 할인 전략
 
-각 벤더는 1년 또는 3년 약정 시 최대 70–72% 할인을 제공합니다. 하지만 약정한 만큼 사용하지 못하면 비용 낭비가 됩니다.
+약정 할인율과 기간은 벤더, 상품, 사용 조건에 따라 달라집니다. 약정 사용률이 낮으면 절감 효과가 줄어듭니다.
 
 ### 약정 상품 유형
 
 | 유형 | 특징 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **인스턴스 예약** | 특정 인스턴스 타입 고정 | Reserved Instances | Reserved VM Instances | 하드웨어 리소스 기반 CUD + 온디맨드 예약 | — |
-| **사용 금액 약정 (유연)** | 시간당 지출 금액 약정, 인스턴스 유형 변경 가능 | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
+| **인스턴스·용량 예약** | 요금 할인과 용량 확보 여부는 상품별로 다름 | Reserved Instances / On-Demand Capacity Reservations | Azure Reservations / On-demand Capacity Reservation | 리소스 기반 CUD / 온디맨드 예약 | Capacity Reservations (용량 확보) |
+| **사용 금액 약정** | 일정 금액을 약정하며 적용 범위는 상품에 따라 다름 | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits (연간 크레딧) |
 | **자동 할인** | 약정 없이 사용량에 따라 자동 할인 | — | — | SUD (Sustained Use Discount) | — |
-| **스팟/Preemptible** | 중단 가능 대신 60–90% 할인 | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+| **스팟/Preemptible** | 중단 가능한 용량을 할인 요금으로 사용 | Spot Instances | Spot VMs | Spot VMs / Preemptible VMs | Preemptible Instances (온디맨드 대비 50% 할인) |
 
 Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예약을 생성할 때 예약 리소스 수량·유형에 맞는 [하드웨어 리소스 기반 CUD를 결합 구매·연결](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)할 수 있습니다(GA, 2026-11-25, [릴리스 노트](https://docs.cloud.google.com/compute/docs/release-notes)).
 

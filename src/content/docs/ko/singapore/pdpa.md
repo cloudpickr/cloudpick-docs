@@ -7,15 +7,15 @@ description: "싱가포르 PDPA의 개요, 국경 간 이전 제한과 2026년 4
 
 ## 개요
 
-PDPA(Personal Data Protection Act, 개인정보보호법)는 2012년 제정된 싱가포르의 개인정보 보호 일반법입니다. 개인정보보호위원회(Personal Data Protection Commission, PDPC)가 집행 기관 역할을 수행하며, 법률상으로는 정보통신미디어개발청(IMDA)이 PDPC로 지정되어 개인정보 보호 기능을 수행하는 구조입니다.
+PDPA(Personal Data Protection Act, 개인정보보호법)는 2012년 제정된 싱가포르의 개인정보 보호 일반법입니다. 개인정보보호위원회(Personal Data Protection Commission, PDPC)가 이 법의 집행·운영을 담당하며, 법률상 정보통신미디어개발청(IMDA)이 PDPC로 지정되어 있습니다.
 
-PDPA는 동의(Consent), 목적 제한(Purpose Limitation), 고지(Notification), 열람·정정(Access & Correction), 정확성(Accuracy), 보호(Protection), 보유기간 제한(Retention Limitation), **이전 제한(Transfer Limitation)**, 책임성(Accountability), 유출 통지(Breach Notification) 등의 의무를 규정합니다. 2020년 개정법으로 도입된 **데이터 이동성 의무(Data Portability Obligation, Part 6B)** 는 아직 시행령이 마련되지 않아 발효되지 않은 상태이므로, 현재는 준수 의무 대상이 아닙니다.
+PDPA는 동의(Consent), 목적 제한(Purpose Limitation), 고지(Notification), 열람·정정(Access & Correction), 정확성(Accuracy), 보호(Protection), 보유기간 제한(Retention Limitation), **이전 제한(Transfer Limitation)**, 책임성(Accountability), 유출 통지(Breach Notification) 등의 의무를 규정합니다. 2020년 개정으로 도입된 **데이터 이동성 의무(Data Portability Obligation)** 는 PDPC 안내상 관련 규정이 발행될 때 시행되므로, 2027년 1월 1일 기준 아직 준수 의무로 시행되지 않았습니다.
 
 :::note
-유출 통지 의무의 신고 기준은 (1) 개인에게 중대한 피해(재산상 손실, 신원 도용, 신체적 피해, 명예훼손 등)를 초래하거나 초래할 우려가 있는 경우, (2) 영향받는 개인이 500명 이상인 경우 중 하나만 충족해도 적용됩니다. PDPC는 평가 완료 시점부터 늦어도 3일(영업일 기준이 아닌 역일) 이내 신고를 기대한다고 안내하고 있습니다.
+유출 통지 의무는 다음 중 하나에 해당하면 적용됩니다. (1) 개인에게 중대한 피해를 초래할 가능성이 있는 경우, (2) 영향받는 개인이 500명 이상인 경우. PDPC에는 유출이 통지 대상이라고 판단한 때부터 늦어도 3역일 이내에 신고해야 합니다. 영향받는 개인에게는 PDPC 신고와 동시에 또는 그 이후에 통지합니다.
 :::
 
-위반 시 PDPC는 최대 **100만 싱가포르달러(S$1M)** 또는 연매출 1,000만 싱가포르달러(S$10M)를 초과하는 기업의 경우 **연간 싱가포르 매출의 10%** 중 더 큰 금액을 과징금으로 부과할 수 있습니다.
+데이터 보호 의무 위반 시 PDPC는 조직에 과징금을 부과할 수 있습니다. 싱가포르 연매출이 1,000만 싱가포르달러를 초과하는 조직은 싱가포르 연매출의 최대 10%, 그 밖의 조직은 최대 100만 싱가포르달러가 상한입니다. PDPC는 이를 최대 100만 싱가포르달러 또는 연매출 10% 중 더 큰 금액으로 안내합니다.
 
 ## 국경 간 이전 제한 (Transfer Limitation Obligation)
 

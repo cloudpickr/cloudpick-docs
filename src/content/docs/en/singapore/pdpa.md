@@ -7,15 +7,15 @@ description: "Covers the overview of Singapore's PDPA, the Transfer Limitation O
 
 ## Overview
 
-The PDPA (Personal Data Protection Act) is Singapore's general personal data protection law, enacted in 2012. The Personal Data Protection Commission (PDPC) serves as the enforcement authority; under the law, the Infocomm Media Development Authority (IMDA) is designated as the PDPC and performs the personal data protection function.
+The PDPA (Personal Data Protection Act) is Singapore's general personal data protection law, enacted in 2012. The Personal Data Protection Commission (PDPC) is responsible for administering the Act; under the law, the Infocomm Media Development Authority (IMDA) is designated as the PDPC.
 
-The PDPA sets out obligations including Consent, Purpose Limitation, Notification, Access & Correction, Accuracy, Protection, Retention Limitation, the **Transfer Limitation Obligation**, Accountability, and Breach Notification. The **Data Portability Obligation (Part 6B)**, introduced by a 2020 amendment, has not yet taken effect because its implementing regulations have not been issued, so it is not currently a compliance obligation.
+The PDPA sets out obligations including Consent, Purpose Limitation, Notification, Access and Correction, Accuracy, Protection, Retention Limitation, the **Transfer Limitation Obligation**, Accountability, and Breach Notification. The **Data Portability Obligation**, introduced by the 2020 amendments, takes effect when the relevant regulations are issued, according to PDPC guidance, and as of 1 January 2027 it is not yet in force as a compliance obligation.
 
 :::note
-The threshold for breach notification is met if either of the following applies: (1) the breach results in, or is likely to result in, significant harm to affected individuals (financial loss, identity theft, physical harm, reputational damage, etc.), or (2) the number of affected individuals is 500 or more. The PDPC advises that it expects notification within three days (calendar days, not business days) of completing the assessment.
+The breach notification obligation applies if either of the following is met: (1) the breach is likely to result in significant harm to individuals, or (2) the breach affects 500 or more individuals. Notification to the PDPC must be made no later than three calendar days after determining that the breach is notifiable. Affected individuals are notified at the same time as, or after, the PDPC notification.
 :::
 
-For violations, the PDPC may impose a financial penalty of up to **S$1 million**, or, for organizations with annual turnover in Singapore exceeding S$10 million, **10% of their annual turnover in Singapore**, whichever is higher.
+For a contravention of the data protection obligations, the PDPC may impose a financial penalty on an organisation. The maximum is 10% of annual turnover in Singapore for an organisation whose annual turnover in Singapore exceeds S$10 million, and S$1 million in any other case. The PDPC describes this as up to S$1 million or 10% of annual turnover, whichever is higher.
 
 ## Transfer Limitation Obligation
 

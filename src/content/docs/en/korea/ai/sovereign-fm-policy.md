@@ -9,7 +9,7 @@ description: "Covers the Korean government's sovereign AI policy, the selection 
 
 Sovereign AI refers to a country securing, through its own technology, AI models and infrastructure optimized for its own data, language, culture, and industrial context. Concerned about technological, economic, and cultural dependence on global AI models, the Korean government has made "becoming one of the world's top three AI powers" a core national goal, pursuing the development of an independent foundation model alongside the buildout of national AI infrastructure.
 
-This document covers the progress of that policy initiative as of September 2026, and the implications for enterprise architects to consider.
+This document covers the progress of that policy initiative as of January 2027, and the implications for enterprise architects to consider.
 
 ## The Independent AI Foundation Model Project
 
@@ -20,7 +20,7 @@ The Independent AI Foundation Model project, led jointly by the Ministry of Scie
 Under the first supplementary budget, the GPU lease support budget is approximately **KRW 157.6 billion** (data and talent support are separate line items). The overall project budget is not officially confirmed — media reports vary widely, ranging from roughly KRW 200 billion to KRW 530 billion (phase-by-phase budgets may also be adjusted during the funding review process).
 
 :::note
-Korea's AI capability was ranked around 6th in the world as of 2024, and the government frames this project as the first gateway to becoming one of the "top three AI powers," after the United States and China.
+The government frames this project as a core initiative for becoming one of the "top three AI powers" after the United States and China, reporting that as of January 14, 2026, eight Korean models were listed among Epoch AI's Notable AI Models for 2025 — ranking third behind the United States (43) and China (30).
 :::
 
 ### Selection Method — Phased Narrowing Through Competition
@@ -51,10 +51,10 @@ Under the restructuring plan approved on December 30, 2026, the existing Dokpamo
 
 Separately from the independent model development effort, the government is building national AI computing infrastructure to supply GPUs.
 
-- The government has announced a roadmap targeting **more than 50,000 GPUs**, supplying them to K-LLM development teams on a lease basis.
-- On August 3, 2026, a groundbreaking ceremony for the **National AI Computing Center** was held at the Solasido Data Center Park site in Haenam County, South Jeolla Province, formally starting construction. The first-phase buildout is reported at roughly 15,000 chips.
-- As of September 2026, the GPU model has reportedly not yet been finalized ("B200 not confirmed"), with the latest AI chips under consideration.
-- In February 2026, the government codified sovereign-AI-related policy as a pillar of national AI strategy through the "AI Basic Plan (2026–2028)."
+- The government is pursuing **more than 50,000 advanced GPUs by 2028**, and under the Government GPU Allocation Plan approved on December 30, 2026, will allocate **33,000 B200-equivalent GPUs in 2027** (8,000 for Frontier AI, 5,000 for independent AI models, 10,000 for government AI projects, and 10,000 for industry, academia, and research).
+- On August 3, 2026, a groundbreaking ceremony for the **National AI Computing Center** was held at the Solasido Data Center Park site in Haenam County, South Jeolla Province. Targeting **completion in 2028** with **15,000 advanced AI chips**, construction and operation are led by **KOACC (Korea AI Computing Center Co., Ltd.)**, a public–private joint venture established in June 2026 by MSIT, the FSC National Growth Fund, and the Samsung SDS consortium. Ahead of completion, **early service for part of the AI computing capacity is planned via Samsung SDS data centers in 2027**.
+- Government-procured GPUs include next-generation chips such as **B300 and Vera Rubin**, and the National AI Computing Center will also include an R&D Zone for validating domestic AI semiconductors.
+- In February 2026, the government codified sovereign-AI-related policy as a pillar of national AI strategy through the "Korea AI Action Plan (AI Basic Plan 2026–2028)."
 
 ## Implications for Enterprise Architects
 

@@ -62,29 +62,29 @@ Purpose-built for vector search. Use for large-scale/high-performance needs.
 
 | Vendor | Product | Characteristics |
 | --- | --- | --- |
-| AWS | [OpenSearch Serverless Vector Engine](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | Large-scale vector search |
+| AWS | [OpenSearch Serverless Vector Engine](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | Scalable vector search. NextGen collections are GA. |
 | AWS | [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html) | S3 durability + low cost (GA 2025.12; broad regional coverage — see [official region list](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html)) |
 | Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) | Vector + keyword + semantic ranking integrated |
-| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector Search provides ANN indexes. Agent Retrieval (formerly Vector Search 2.0) stores and searches data and vectors together. |
-| OCI | [Oracle AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html) | Built into Autonomous AI Database, queried with SQL |
+| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector Search provides ANN indexes. Agent Retrieval (GA, formerly Vector Search 2.0) stores and searches data and vectors together. |
+| OCI | [Autonomous AI Vector Database](https://docs.oracle.com/en/cloud/paas/autonomous-vector-database/vecdb/autonomous-ai-vector-database.html) | Managed database for vector workloads, with SDK, REST, and SQL interfaces |
 
 S3 Vectors hybrid search requires an `ENHANCED` index. [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
 
 ### 2. Vector Extensions for Existing DBs
 
-Add vector capability to your current database. Start without extra infrastructure.
+You can add vector search to an existing database after checking supported versions and index types.
 
 | Vendor | Product | Characteristics |
 | --- | --- | --- |
 | AWS | [Aurora PostgreSQL (pgvector)](https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-aurora-postgresql-pgvector-vector-storage-similarity-search/) | Relational + vector in one DB |
 | AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html) | Vector search on node-based Valkey 8.2 and later and on supported Serverless versions |
 | Azure | [Cosmos DB Vector Search](https://learn.microsoft.com/azure/cosmos-db/vector-search) | Global distribution + vector |
-| Google Cloud | [AlloyDB (Vector Search)](https://docs.cloud.google.com/alloydb/docs/ai) | PostgreSQL-compatible + high performance |
+| Google Cloud | [AlloyDB (Vector Search)](https://docs.cloud.google.com/alloydb/docs/ai/vector-search-landing) | PostgreSQL-compatible, supports pgvector and ScaNN indexes |
 | Google Cloud | [Cloud SQL (pgvector)](https://docs.cloud.google.com/sql/docs/postgres/extensions#pgvector) | Simple start |
 
 ### 3. Managed RAG Pipelines
 
-"Upload documents and auto-vectorize" — managed services handling the full pipeline.
+Managed RAG pipelines support document ingestion, indexing, and retrieval. Embedding model and retrieval configuration depend on the service.
 
 | Vendor | Product | Characteristics |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ An exhaustive scan needs more comparisons as the dataset grows. Approximate near
 
 ### Embedding Dimensions and Storage
 
-Embedding model output dimensions determine storage and search speed.
+More dimensions increase raw vector storage for a fixed data type. Compression and index settings also affect actual index size and query time.
 
 Simple calculation: 1,000,000 × 1536 dimensions × 4 bytes = **~6GB**
 
@@ -133,13 +133,13 @@ Simple calculation: 1,000,000 × 1536 dimensions × 4 bytes = **~6GB**
 | Azure | text-embedding-3-large | 3072 by default, configurable to fewer | OpenAI text embeddings |
 | Google | Gemini Embedding 2 | 3072 by default, configurable to fewer (MRL) | Gemini platform multimodal embeddings |
 | Cohere | Embed 4 | 256, 512, 1024, 1536 | Multimodal, multilingual, OCI/Bedrock |
-| Open-source | BGE-M3, E5, etc. | 768–1024 | Self-hostable |
+| Open-source | BGE-M3, multilingual-e5-large | 1024 for both | Self-hostable |
 
 **Selection criteria:** Evaluate models on your retrieval languages and data, then choose a dimension that meets your quality targets. When moving to an incompatible model, embed documents and queries with the new model and rebuild the document index.
 
 ### Hybrid Search
 
-Vector search excels at semantics but is weak on **exact strings** such as product codes (`SKU-12345`). **Hybrid search** combines vector search with traditional keyword search (BM25) to improve precision.
+Hybrid search combines vector similarity with keyword search such as BM25. It can find semantically similar results alongside exact terms such as product codes (`SKU-12345`).
 
 :::note
 For details on vendor-specific support, implementation patterns, and the RRF algorithm for hybrid search, see [Advanced RAG Patterns](../../ai/rag-patterns/).

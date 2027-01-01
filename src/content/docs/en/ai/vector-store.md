@@ -30,7 +30,7 @@ Think of a librarian. Ask "Do you have any books on machine learning?" and even 
 
 | Method | Search Basis | Example |
 | --- | --- | --- |
-| **Keyword search** (traditional DB) | Exact word match | "affordable lodging" → only docs containing "affordable" |
+| **Keyword search** | Matches analyzed query terms against document tokens | "affordable lodging" → documents matching terms such as "affordable" |
 | **Vector search** (vector store) | Semantic similarity | "affordable lodging" → also finds "budget hotel," "value inn" |
 
 ## How It Works
@@ -49,7 +49,7 @@ graph LR
 3. Convert the query the same way and find the **most similar vectors** to return the original data.
 
 :::note
-Why number arrays? For a computer to calculate "similar meaning," it must quantify meaning. Representing a word as 1536 numbers means semantically similar words have similar number combinations.
+An embedding model represents input as a fixed-length array of numbers. Search ranks results by vector distance or a similarity score.
 :::
 
 ## Options
@@ -111,14 +111,14 @@ Add vector capability to your current database. Start without extra infrastructu
 
 ### ANN Algorithms
 
-Finding the "closest" vector among millions via exact comparison is slow. **ANN** (Approximate Nearest Neighbor) algorithms trade slight accuracy for major speed gains.
+An exhaustive scan needs more comparisons as the dataset grows. Approximate nearest neighbor (ANN) algorithms reduce latency by narrowing the search, at the risk of missing some nearest neighbors.
 
 | Algorithm | Characteristics | Used By |
 | --- | --- | --- |
-| **HNSW** | Graph-based. Good accuracy/speed balance | pgvector, OpenSearch, Azure AI Search |
-| **IVF** | Cluster-based. Memory efficient | pgvector, FAISS |
-| **IVFPQ** | IVF + vector compression for memory savings | Neptune Analytics, FAISS |
-| **ScaNN** | Google-developed. TPU-optimized | Vertex AI Vector Search |
+| **HNSW** | Hierarchical graph | pgvector, OpenSearch, Azure AI Search, Neptune Analytics |
+| **IVF** | Partitions vectors into clusters and searches a subset | pgvector (IVFFlat), FAISS |
+| **IVFPQ** | IVF with product quantization for vector compression | FAISS |
+| **ScaNN** | Approximate search using quantization, developed by Google | Vector Search, AlloyDB |
 
 ### Embedding Dimensions and Storage
 
@@ -128,14 +128,14 @@ Simple calculation: 1,000,000 × 1536 dimensions × 4 bytes = **~6GB**
 
 | Vendor | Model | Dimensions | Characteristics |
 | --- | --- | --- | --- |
-| AWS | Titan Embeddings V2 | 256–1024 | Variable dimension, Bedrock native |
+| AWS | Titan Text Embeddings V2 | 256, 512, 1024 | Text embeddings on Amazon Bedrock |
 | AWS | TwelveLabs Marengo 3.0 | 512 | Multimodal (video/audio/image), Bedrock Managed KB, returns segment timestamps |
-| Azure | text-embedding-3-large | 256–3072 | OpenAI, variable dimension |
-| Google | Gemini Embedding 2 | 3072 (MRL 768/1536 reducible) | Vertex AI native |
-| Cohere | Embed 4 | 1024 | Multimodal, multilingual, OCI/Bedrock |
+| Azure | text-embedding-3-large | 3072 by default, configurable to fewer | OpenAI text embeddings |
+| Google | Gemini Embedding 2 | 3072 by default, configurable to fewer (MRL) | Gemini platform multimodal embeddings |
+| Cohere | Embed 4 | 256, 512, 1024, 1536 | Multimodal, multilingual, OCI/Bedrock |
 | Open-source | BGE-M3, E5, etc. | 768–1024 | Self-hostable |
 
-**Selection criteria:** Multilingual performance needed → Cohere, BGE-M3. Cost priority → lower dimensions. Accuracy priority → higher dimensions. Changing models requires full vector re-indexing.
+**Selection criteria:** Evaluate models on your retrieval languages and data, then choose a dimension that meets your quality targets. When moving to an incompatible model, embed documents and queries with the new model and rebuild the document index.
 
 ### Hybrid Search
 
@@ -148,7 +148,7 @@ For details on vendor-specific support, implementation patterns, and the RRF alg
 ## Common Mistakes
 
 - **Deploying a dedicated vector store from day one** — First measure whether pgvector or managed RAG meets your requirements.
-- **Changing embedding model without regenerating existing vectors** — Different models produce different vector spaces; full re-indexing is mandatory.
+- **Mismatched index and query embeddings during a model migration** — Validate the new document index before switching the query model and index together.
 - **Not designing metadata filtering** — Without permission-based or category filters, searches return irrelevant results across the entire vector space.
 
 ## Checklist

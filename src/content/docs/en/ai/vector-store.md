@@ -89,9 +89,9 @@ Add vector capability to your current database. Start without extra infrastructu
 | Vendor | Product | Characteristics |
 | --- | --- | --- |
 | AWS | [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) | Document → embedding → store → RAG automatic |
-| Azure | [Azure AI Search + Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/) | Managed RAG (legacy OpenAI "On Your Data" retired 2026-10-14; migrate to Foundry Agent Service) |
-| Google Cloud | [Vertex AI RAG Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview) | Document → embedding → retrieval unified |
-| OCI | [OCI Enterprise AI Agents](https://www.oracle.com/artificial-intelligence/generative-ai/agents/) | OCI Search integrated RAG |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/agentic-retrieval-overview) | Knowledge base retrieval. Azure OpenAI On Your Data retired on 2026-10-14. |
+| Google Cloud | [RAG Engine](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | Integrated document ingestion, embedding, and retrieval |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/en-us/iaas/Content/generative-ai/agents.htm) | File Search and managed vector stores through the OCI Responses API |
 
 ## When to Choose What
 
@@ -166,7 +166,7 @@ For details on vendor-specific support, implementation patterns, and the RRF alg
 
 ### Azure
 - [Azure AI Search Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview)
-- [Microsoft Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/)
+- [Foundry IQ knowledge base retrieval](https://learn.microsoft.com/azure/search/agentic-retrieval-overview)
 
 ### Google Cloud
 - [Vector Search documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview)

@@ -21,9 +21,9 @@ description: "네이버, LG AI연구원, 카카오, KT, 업스테이지, NC AI, 
 | LG AI연구원 | EXAONE | K-EXAONE 2.0(750B-A37B MoE, 2026.7), EXAONE 4.5(33B VLM, 2026.4), EXAONE 4.0(하이브리드 추론, 2025.7) | K-EXAONE 2.0은 **Apache 2.0**(상업적 이용 허용), EXAONE 4.0·4.5는 연구·교육용(NC)으로 **상업적 이용 시 별도 라이선스 계약 필요** | Hugging Face 모델 공개, LG AI Research 자체 API |
 | 카카오 | Kanana | Kanana-2 시리즈(30B-A3B MoE 2026.1 업데이트, 1.3B/3B SLM 2026.7, 임베딩·오디오·비전·옴니 2026.10–12 공개) | Kanana-2는 Kanana License(자체 서비스 상업 이용 가능, 제3자 API·SI·온디바이스 재판매 및 MAU 1,000만 초과 시 별도 계약 필요); Kanana 1.5는 Apache 2.0 | Hugging Face 오픈소스 배포. 온디바이스 구동 최적화 |
 | KT | 믿:음(Mi:dm) | 믿:음 K 2.5 Pro(32B·128K 컨텍스트, 2026.2 MWC26 공개). 이전 Mi:dm 2.0(2025.7)은 Base 11.5B + 온디바이스 Mini 2.3B 구성 | Mi:dm 2.0은 **MIT 라이선스**(상업적 이용 허용), 믿:음 K 2.5 Pro는 엔터프라이즈 B2B·B2G 공급 | Hugging Face(Mi:dm 2.0), KT 엔터프라이즈 AI 플랫폼·구축형(Self-host/VPC/On-Premise) B2B·B2G 공급 |
-| 업스테이지 | Solar | Solar Pro 4(에이전트 워크로드 특화, 512K 컨텍스트, 2026.8 발표)가 현행 플래그십. 이전 Solar Pro 3(2026.1), Solar Pro 2(2025.7). 경량 Solar Mini 4(2026.9), 오픈웨이트 Solar Open 2 병행 | Pro 계열은 폐쇄형 API, Open 계열은 오픈웨이트 | Upstage Console API, OpenRouter, Amazon Bedrock Marketplace, AWS SageMaker JumpStart, AWS Marketplace |
-| NC AI | VARCO | VARCO-VISION 2.0(2025.7, 멀티모달 4종 오픈소스), VARCO 3D 2.0, VARCO Voice(다국어 음성) | 오픈소스 공개(모델별 상이) | Hugging Face, AWS SageMaker 기반 인프라. AWS Private Cloud를 통한 도메인 데이터 커스터마이징 지원 예정 |
-| SK텔레콤 | A.X | A.X 4.0(2025.4.30 오픈소스 공개). Qwen2.5 기반에 한국어 데이터를 대규모 추가 학습 | 오픈소스 공개 | GitHub/Hugging Face, SKT 자체 서비스('에이닷') 연동 |
+| 업스테이지 | Solar | Solar Pro 4(에이전트 특화, 512K 컨텍스트, 2026.8)가 현행 플래그십. 경량 Solar Mini 4.5(34B-A3B, 512K, 2026.12 Mini 4 대체) 및 오픈웨이트 Solar Open 2(250B-A15B MoE, 2026.7) 병행. 이전 Solar Pro 3(2026.1·3)는 2026.10 지원 중단 | Pro·Mini 계열은 폐쇄형 API, Solar Open 2는 Upstage Solar License(Apache 2.0 기반, 상업적 이용 허용·파생 모델 'Solar' 표기 의무) | Upstage Console API, OpenRouter, AWS Marketplace, Azure Marketplace, Snowflake Marketplace, 온프레미스 |
+| NC AI | VARCO | VARCO-VISION 2.0(2025.7, 멀티모달 14B/1.7B/OCR·임베딩 공개), VARCO 3D 2.0, VARCO Sound(오디오·음향 생성) | VARCO-VISION 2.0은 **CC-BY-NC-4.0**(비상업적 이용 전용), 상업·버티컬 제품은 별도 계약 | Hugging Face(비상업 공개), AWS SageMaker JumpStart·자체 플랫폼(VARCO 3D·Sound) |
+| SK텔레콤 | A.X | A.X K2(688B-A33B MoE, 2026.8), A.X K1(519B-A33B MoE, 2026.1), A.X 4.0(72B/7B, 2025.4 출시·7월 오픈소스 공개, Qwen2.5 기반 한국어 추가 학습) | A.X K2·K1·4.0 Light·3.1은 **Apache 2.0**(상업적 이용 허용), A.X 4.0(72B)은 Qwen License | GitHub/Hugging Face, SKT 자체 서비스('에이닷') 연동 |
 
 ## 한국어 성능과 벤치마크
 

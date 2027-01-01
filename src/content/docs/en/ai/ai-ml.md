@@ -82,7 +82,7 @@ Instead of training models yourself, you call vendor-hosted large language model
 | **Anthropic** | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
 | **Google** | Gemini 4 family (Carbon/Neon/Hydrogen/Argon), Gemini Helium, and Gemini 3.x Flash class (check [official docs](https://ai.google.dev/) for generation/variant and Preview/GA status), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (native) |
 | **SpaceXAI (formerly xAI)** | Grok 4.7, Grok Imagine | [docs.grok.com](https://docs.grok.com/developers/models) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3 (open-weight), multimodal | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI (import), self-host |
+| **Moonshot AI** | Kimi K3.1 Pro, [Kimi K3.2 Flash](https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/) (open-weight, native multimodal, 1M-token context, explicit prompt caching, commercial Bedrock Regions via cross-Region inference, Dec 2026), Kimi K3 (open-weight) | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI (import), self-host |
 | **Meta** | Llama 4 (open-weight), Muse family | [dev.meta.ai](https://dev.meta.ai/) | Bedrock, Vertex, Azure, OCI |
 | **Amazon** | Nova 1 (Premier/Pro/Lite/Micro/Sonic, etc.) + **Nova 2** (Lite, 2 Sonic, 2.5 Sonic speech, etc.; Active on Bedrock), **Amazon Ergo-1.0** (open-weight MoE, GA December 2026) | — (Bedrock only) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry only) | Azure Foundry |

@@ -50,11 +50,11 @@ Covered EntityがPHI処理を外部に委託する場合は、**BAA(Business Ass
 
 ## HITRUST CSFとの関係
 
-HITRUST CSFは、政府ではなく民間組織(HITRUST Alliance)が運営するセキュリティフレームワークであり、HIPAAを含む40以上のセキュリティ・規制標準を一つに統合して提供します。
+HITRUST CSFは、民間組織HITRUSTが運営するセキュリティフレームワークであり、60を超える権威ある情報源を一つの認証可能なフレームワークに統合します。
 
 - HIPAAは法律であり、HITRUST CSFはその法律を含む複数の標準を遵守するための実務的なフレームワークです。
-- HITRUST CSF認証を取得したからといって自動的に「HIPAA準拠」になるわけではありません(そもそもHIPAAには公式な認証制度が存在しません)が、第三者監査を経たHITRUST認証は、HIPAA要件を満たしていることの強力な状況証拠として広く活用されています。
-- 米国の病院の相当数と多くの健康保険会社がHITRUSTをベンダー評価・自己準拠証明の手段として採用しており、米国のエンタープライズ顧客にヘルスケアSaaSを販売しようとする場合、HITRUST CSF認証が事実上の市場要求事項として機能することが多くあります。
+- HITRUST CSF認証が自動的にHIPAA準拠を意味するわけではありません。HIPAAには公式な認証制度がありません。
+- 顧客がHITRUST認証を求める場合があるため、販売前に対象顧客の要求を確認します。
 
 ## 暗号化・監査ログ要件
 
@@ -76,10 +76,10 @@ HITRUST CSFは、政府ではなく民間組織(HITRUST Alliance)が運営する
 
 ## ヘルスケアSaaSアーキテクチャへの示唆
 
-- **適格サービスのみを使用**: PHIが流れるすべてのサービスが、ベンダーのBAA適格リストに含まれているかを設計段階から確認します。
-- **暗号化のデフォルト化**: 現行規定が「推奨」に分類していても、保存・伝送区間の暗号化を基本アーキテクチャ要件として採用します。今後の義務化に備えることができます。
-- **アクセス統制と監査ログ**: PHIアクセスの最小権限の原則、MFA、一元化された監査ログ(SIEM連携)および長期保管ポリシーを備えます。関連アーキテクチャは[データ保護とワークロードセキュリティ](../../security/data-protection/)および[セキュリティインシデント対応](../../security/incident-response/)を参照してください。
-- **HITRUST認証の検討**: 米国のヘルスケアエンタープライズ顧客向けの営業において、HITRUST CSF認証が事実上必要条件となる場合が多いため、初期段階から認証取得のロードマップを検討します。
+- **ベンダー別BAA範囲の確認**: PHIを扱うサービスが各ベンダーの公式BAA範囲に入るかを設計段階から確認します。AWSはHIPAA適格サービス、Azureは適用範囲のサービス、Google CloudはBAAのインフラ範囲とサポートされないサービスの無効化を確認します。
+- **暗号化のデフォルト化**: 現行規則のaddressable仕様とは別に、保存・伝送区間の暗号化を基本アーキテクチャ要件として採用します。
+- **アクセス統制と監査ログ**: PHIアクセスの最小権限、MFA、SIEM連携の監査ログ、保管ポリシーを備えます。関連アーキテクチャは[データ保護とワークロードセキュリティ](../../security/data-protection/)および[セキュリティインシデント対応](../../security/incident-response/)を参照してください。
+- **HITRUST認証の検討**: 対象顧客がHITRUST CSF認証を求めるかを初期段階から確認します。
 - **下位ベンダーBAAチェーンの管理**: 自社が使用するすべての下位クラウド・SaaSベンダーとのBAA締結状況を、契約管理の観点から追跡します。
 
 ## 参考資料
@@ -89,5 +89,5 @@ HITRUST CSFは、政府ではなく民間組織(HITRUST Alliance)が運営する
 - [HHS HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html)
 - [AWS HIPAAコンプライアンス](https://aws.amazon.com/compliance/hipaa-compliance/)
 - [Microsoft Azure HIPAA/HITECH](https://learn.microsoft.com/azure/compliance/offerings/offering-hipaa-us)
-- [Google Cloud HIPAAコンプライアンス](https://cloud.google.com/security/compliance/hipaa)
-- [HITRUST Alliance](https://hitrustalliance.net/)
+- [Google Cloud HIPAAコンプライアンス](https://docs.cloud.google.com/docs/security/compliance/hipaa)
+- [HITRUST規制準拠](https://hitrustalliance.net/regulatory-compliance)

@@ -50,11 +50,11 @@ Check each vendor's latest official scope page. A BAA covers vendor duties; conf
 
 ## Relationship with HITRUST CSF
 
-HITRUST CSF is a security framework operated not by a government body but by a private organization (the HITRUST Alliance), consolidating over 40 security and regulatory standards, including HIPAA, into a single framework.
+HITRUST CSF is a security framework operated by HITRUST. It harmonizes 60+ authoritative sources into one certifiable framework.
 
 - HIPAA is a law, while HITRUST CSF is a practical framework for complying with that law along with several other standards.
-- Obtaining HITRUST CSF certification does not automatically mean "HIPAA compliance" (since HIPAA has no official certification program to begin with), but HITRUST certification, which involves a third-party audit, is widely used as strong circumstantial evidence of meeting HIPAA requirements.
-- A significant portion of US hospitals and many health insurers have adopted HITRUST as a means of vendor evaluation and self-compliance demonstration, so for companies seeking to sell healthcare SaaS to US enterprise customers, HITRUST CSF certification often functions as a de facto market requirement.
+- HITRUST CSF certification does not automatically mean HIPAA compliance. HIPAA has no official certification program.
+- Customers may require HITRUST certification, so confirm the target customer's requirements before selling.
 
 ## Encryption and Audit Log Requirements
 
@@ -76,10 +76,10 @@ Regardless of whether the proposed rule is finalized, encryption at rest and in 
 
 ## Implications for Healthcare SaaS Architecture
 
-- **Use only eligible services**: Confirm at the design stage that every service through which PHI flows is included on the vendor's BAA-eligible services list.
-- **Make encryption the default**: Adopt encryption at rest and in transit as a baseline architectural requirement even where current rules classify it as "addressable." This prepares you for future mandatory requirements.
-- **Access control and audit logging**: Implement least-privilege access to PHI, MFA, centralized audit logging (integrated with a SIEM), and a long-term retention policy. For related architecture, see [Data Protection and Workload Security](../../security/data-protection/) and [Security Incident Response](../../security/incident-response/).
-- **Consider HITRUST certification**: Since HITRUST CSF certification often becomes a de facto requirement when selling to US healthcare enterprise customers, build a certification roadmap in from the start.
+- **Check vendor BAA scope**: Confirm that each service handling PHI is in that vendor's official BAA scope. For AWS, check HIPAA-eligible services; for Azure, in-scope services; for Google Cloud, the BAA infrastructure scope and disable unsupported services.
+- **Make encryption the default**: Adopt encryption at rest and in transit as a baseline requirement, separately from the current rule's addressable specifications.
+- **Access control and audit logging**: Implement least-privilege PHI access, MFA, centralized audit logging with a SIEM, and a retention policy. See [Data Protection and Workload Security](../../security/data-protection/) and [Security Incident Response](../../security/incident-response/).
+- **Consider HITRUST certification**: Confirm early whether the target customer requires HITRUST CSF certification.
 - **Manage the subcontractor BAA chain**: Track, as part of contract management, whether a BAA has been executed with every downstream cloud/SaaS vendor your company uses.
 
 ## References
@@ -89,5 +89,5 @@ Regardless of whether the proposed rule is finalized, encryption at rest and in 
 - [HHS HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html)
 - [AWS HIPAA compliance](https://aws.amazon.com/compliance/hipaa-compliance/)
 - [Microsoft Azure HIPAA/HITECH](https://learn.microsoft.com/azure/compliance/offerings/offering-hipaa-us)
-- [Google Cloud HIPAA compliance](https://cloud.google.com/security/compliance/hipaa)
-- [HITRUST Alliance](https://hitrustalliance.net/)
+- [Google Cloud HIPAA compliance](https://docs.cloud.google.com/docs/security/compliance/hipaa)
+- [HITRUST regulatory compliance](https://hitrustalliance.net/regulatory-compliance)

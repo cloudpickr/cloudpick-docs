@@ -16,8 +16,8 @@ description: "ISMS-P, CSAP, 금융권 규제 등 한국의 클라우드 규정 �
 ## ISMS-P (정보보호 및 개인정보보호 관리체계 인증)
 
 - **근거 법률**: 정보통신망법, 개인정보 보호법
-- **운영**: [KISA (한국인터넷진흥원)](https://isms.kisa.or.kr/)
-- **대상**: 정보통신서비스 부문 매출액 100억 원 이상 또는 일평균 이용자 100만 명 이상인 정보통신서비스 제공자 등 (매출액 1,500억 원 기준은 상급종합병원·대학 등 별도 유형에 적용)
+- **운영**: [KISA (한국인터넷진흥원) ISMS-P 누리집](https://www.isms-p.or.kr/)
+- **대상**: 정보통신서비스 부문 매출액 100억 원 이상 또는 일평균 이용자 100만 명 이상인 정보통신서비스 제공자 등 (매출액·세입 1,500억 원 기준은 상급종합병원·재학생 1만 명 이상 대학 등 별도 유형에 적용; 의무대상자는 ISMS·ISMS-P 중 선택 취득 가능)
 - **유효 기간**: 3년, 연 1회 사후 심사
 - **클라우드 영향**: 클라우드에 민감 정보를 저장·처리하는 경우, 벤더의 ISMS-P 인증 범위 내 리전을 사용해야 함
 
@@ -26,15 +26,15 @@ description: "ISMS-P, CSAP, 금융권 규제 등 한국의 클라우드 규정 �
 - [AWS K-ISMS](https://aws.amazon.com/compliance/k-isms/)
 - [Azure K-ISMS](https://learn.microsoft.com/azure/compliance/offerings/offering-korea-k-isms)
 - [Google Cloud K-ISMS](https://cloud.google.com/security/compliance/k-isms)
-- OCI: 공식 컴플라이언스 페이지에서 인증 현황 확인
+- OCI: [Oracle 컴플라이언스 페이지](https://www.oracle.com/corporate/cloud-compliance/)에서 한국 ISMS(구 K-ISMS) 및 최신 인증 현황 확인
 
 ### ISMS-P vs ISO 27001 핵심 차이
 
 | 구분 | ISMS-P | ISO 27001 |
 | --- | --- | --- |
-| **적용 범위** | 80+22개 기준 전체 충족 필수 | 적용 범위를 조직이 선택 가능 (SoA로 "해당 없음" 가능) |
-| **개인정보보호** | 포함 (개인정보 처리 단계별 요구사항) | 미포함 (별도 ISO 27701 필요) |
-| **성격** | 한국법 의무 대상 있음 (정보통신서비스 제공자 등) | 국제 자율 인증 |
+| **적용 범위** | 80+21개(총 101개) 기준 전체 충족 필수 | 적용 범위를 조직이 선택 가능 (SoA로 "해당 없음" 가능) |
+| **개인정보보호** | 포함 (개인정보 처리 단계별 요구사항 21개) | 미포함 (별도 ISO 27701 필요) |
+| **성격** | 한국법 의무 대상 있음 (ISMS·ISMS-P 중 선택 취득) | 국제 자율 인증 |
 | **공통점** | 기술뿐 아니라 업무 프로세스(정책, 인력, 변경 관리)를 심사 | ← 동일 |
 
 ## CSAP (클라우드 보안 인증제)
@@ -82,9 +82,9 @@ CSAP 등급별 상세 요건, 하이퍼스케일러·국내 CSP 인증 현황, 2
 
 ## 참고하기
 
-- [KISA 인증 · 인정](https://isms.kisa.or.kr/)
+- [KISA ISMS-P · CSAP 누리집](https://www.isms-p.or.kr/) / [KISA 클라우드서비스 보안인증 안내](https://www.kisa.or.kr/1050603)
 - [개인정보보호위원회](https://www.pipc.go.kr/)
 - [금융보안원](https://www.fsec.or.kr/)
 - [AWS K-ISMS](https://aws.amazon.com/compliance/k-isms/) / [AWS CSAP](https://aws.amazon.com/compliance/csap/)
 - [Azure K-ISMS](https://learn.microsoft.com/azure/compliance/offerings/offering-korea-k-isms) / [Azure CSAP](https://learn.microsoft.com/azure/compliance/offerings/offering-korea-csap)
-- [Google Cloud K-ISMS](https://cloud.google.com/security/compliance/k-isms)
+- [Google Cloud K-ISMS](https://cloud.google.com/security/compliance/k-isms) / [Google Cloud CSAP](https://cloud.google.com/security/compliance/csap)

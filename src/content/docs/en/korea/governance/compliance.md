@@ -16,8 +16,8 @@ Adopting cloud in Korea requires meeting Korea-specific certifications and regul
 ## ISMS-P (Personal Information & Information Security Management System)
 
 - **Legal basis**: Network Act, Personal Information Protection Act
-- **Operated by**: [KISA (Korea Internet & Security Agency)](https://isms.kisa.or.kr/)
-- **Scope**: Information and communications service providers with annual ICT-sector revenue of KRW 10 billion or more, or an average of 1 million or more daily users, among other criteria (the KRW 150 billion revenue threshold applies separately to categories such as tertiary general hospitals and universities)
+- **Operated by**: [KISA (Korea Internet & Security Agency) ISMS-P Portal](https://www.isms-p.or.kr/)
+- **Scope**: Information and communications service providers with annual ICT-sector revenue of KRW 10 billion or more, or an average of 1 million or more daily users, among other criteria (the KRW 150 billion revenue or revenue-equivalent threshold applies separately to categories such as tertiary general hospitals and universities with 10,000 or more students; mandatory entities may choose between ISMS and ISMS-P)
 - **Validity**: 3 years, with annual follow-up audits
 - **Cloud impact**: When storing or processing sensitive information in the cloud, organizations must use regions within the vendor's ISMS-P certification scope
 
@@ -26,15 +26,15 @@ Official vendor pages:
 - [AWS K-ISMS](https://aws.amazon.com/compliance/k-isms/)
 - [Azure K-ISMS](https://learn.microsoft.com/azure/compliance/offerings/offering-korea-k-isms)
 - [Google Cloud K-ISMS](https://cloud.google.com/security/compliance/k-isms)
-- OCI: check certification status on the official compliance page
+- OCI: check Korea ISMS (formerly K-ISMS) and current certification status on the [Oracle Compliance page](https://www.oracle.com/corporate/cloud-compliance/)
 
 ### Key differences: ISMS-P vs. ISO 27001
 
 | Category | ISMS-P | ISO 27001 |
 | --- | --- | --- |
-| **Scope** | Must fully satisfy all 80+22 criteria | Organizations can choose their scope (Statement of Applicability allows "not applicable") |
-| **Privacy** | Included (requirements at each stage of personal data processing) | Not included (requires separate ISO 27701) |
-| **Nature** | Legally mandatory in Korea for certain entities (information and communications service providers, etc.) | Voluntary international certification |
+| **Scope** | Must fully satisfy all 80+21 (101 total) criteria | Organizations can choose their scope (Statement of Applicability allows "not applicable") |
+| **Privacy** | Included (21 requirements across personal data processing stages) | Not included (requires separate ISO 27701) |
+| **Nature** | Legally mandatory in Korea for certain entities (may choose ISMS or ISMS-P) | Voluntary international certification |
 | **Common ground** | Both audit business processes (policy, personnel, change management), not just technology | ← Same |
 
 ## CSAP (Cloud Security Assurance Program)
@@ -82,9 +82,9 @@ Official resources:
 
 ## References
 
-- [KISA Certification & Accreditation](https://isms.kisa.or.kr/)
+- [KISA ISMS-P & CSAP Portal](https://www.isms-p.or.kr/) / [KISA CSAP Overview](https://www.kisa.or.kr/1050603)
 - [Personal Information Protection Commission](https://www.pipc.go.kr/)
 - [Financial Security Institute](https://www.fsec.or.kr/)
 - [AWS K-ISMS](https://aws.amazon.com/compliance/k-isms/) / [AWS CSAP](https://aws.amazon.com/compliance/csap/)
 - [Azure K-ISMS](https://learn.microsoft.com/azure/compliance/offerings/offering-korea-k-isms) / [Azure CSAP](https://learn.microsoft.com/azure/compliance/offerings/offering-korea-csap)
-- [Google Cloud K-ISMS](https://cloud.google.com/security/compliance/k-isms)
+- [Google Cloud K-ISMS](https://cloud.google.com/security/compliance/k-isms) / [Google Cloud CSAP](https://cloud.google.com/security/compliance/csap)

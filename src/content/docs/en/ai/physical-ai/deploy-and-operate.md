@@ -26,7 +26,7 @@ Just as LLMs generalized language, **robot foundation models** that aim to gener
 | Item | Status |
 | --- | --- |
 | Representative stack | [NVIDIA Isaac GR00T](https://developer.nvidia.com/isaac/gr00t) — an open foundation model (VLA) for robots, with Omniverse/Cosmos-based simulation and synthetic data, and Jetson Thor on-device inference |
-| Major clouds | Their own general-purpose robot foundation models remain limited — they generally run the NVIDIA stack on GPU infrastructure or offer it through partnerships |
+| Major clouds | Google Cloud offers [Gemini Robotics ER 2](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2), an embodied reasoning VLM, in Preview on the Gemini platform (with VLA models under [Gemini Robotics](https://deepmind.google/models/gemini-robotics/)). Other major clouds largely run the NVIDIA stack on GPU infrastructure or offer robotics models through partnerships |
 | National policy | Japan adopted robotics foundation model development as a national project under GENIAC (see [Japan AI Landscape](../../../japan/ai-landscape/)) |
 
 ### Connecting the Physical World and Agents
@@ -49,10 +49,10 @@ Designs that place a large model directly inside the control loop are a common f
 
 #### Agent-to-Hardware Connection Standards
 
-After MCP established itself as the standard connecting agents to data and software tools, **standards connecting agents to physical equipment** have begun to appear as well. In August 2026 Anthropic published a research preview of the **[Model Hardware Standard (MHS)](https://www.anthropic.com/news/model-hardware-standard-research-preview)**. Instead of building a custom adapter per device, it exposes devices through a common driver so that a single agent can operate multiple devices in parallel. Safety limits are **enforced at the driver level**, below the agent, so a model cannot talk its way past a hard limit.
+After MCP established itself as the standard connecting agents to data and software tools, **standards connecting agents to physical equipment** have begun to appear as well. In August 2026 Anthropic published a research preview of the **[Model Hardware Standard (MHS)](https://www.anthropic.com/news/model-hardware-standard-research-preview)**, and in December 2026 it [announced Arm as a leading co-developer](https://www.anthropic.com/news/model-hardware-standard-arm) to expand networking features and device coverage from sensors to robots. Instead of building a custom adapter per device, it exposes devices through a common driver so that a single agent can operate multiple devices in parallel. Safety limits are **enforced at the driver level**, below the agent, so a model cannot talk its way past a hard limit.
 
 :::caution
-As of September 2026, MHS is a **research preview**, and its scope centers on scientific research instruments and advanced manufacturing equipment. It does not replace existing standards for industrial robot control (fieldbus, safety PLC, robot middleware), and it is separate from functional safety certification regimes. Rather than treating it as an architectural premise, read it as a signal that **the agent-to-hardware connection layer is moving toward standardization**.
+As of December 2026, MHS remains a **research preview**. It does not replace existing standards for industrial robot control (fieldbus, safety PLC, robot middleware), and it is separate from functional safety certification regimes. Rather than treating it as an architectural premise, read it as a signal that **the agent-to-hardware connection layer is moving toward standardization**.
 :::
 
 :::caution
@@ -60,7 +60,7 @@ When allowing an agent to call physical actuators (motors, valves, vehicle contr
 :::
 
 :::caution
-Robot foundation models and **world models** are an early, rapidly developing area as of September 2026. Model names, versions, and performance figures change substantially with each vendor announcement, so this document covers only the range where mature comparison is possible and defers details to official source links.
+Robot foundation models and **world models** remain an early, rapidly developing area. Model names, versions, and performance figures change substantially with each vendor announcement, so this document covers only the range where mature comparison is possible and defers details to official source links.
 :::
 
 ## Safety Layer — Autonomous Driving and Robotics
@@ -192,3 +192,5 @@ Fleet deployment services often have **quotas that cannot be adjusted** (targets
 - [NVIDIA Omniverse](https://www.nvidia.com/en-us/omniverse/)
 - [NVIDIA autonomous vehicle (DRIVE, Halos) solutions](https://www.nvidia.com/en-us/solutions/autonomous-vehicles/)
 - [Anthropic Model Hardware Standard (research preview)](https://www.anthropic.com/news/model-hardware-standard-research-preview)
+- [Anthropic Model Hardware Standard — Advancing with Arm (December 2026)](https://www.anthropic.com/news/model-hardware-standard-arm)
+- [Google Cloud Gemini Robotics ER 2](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2)

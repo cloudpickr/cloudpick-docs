@@ -26,7 +26,7 @@ LLMが言語を一般化したように、ロボットの認識・計画・動�
 | 項目 | 現況 |
 | --- | --- |
 | 代表スタック | [NVIDIA Isaac GR00T](https://developer.nvidia.com/isaac/gr00t) — ロボット向けオープン基盤モデル(VLA)、Omniverse・Cosmosベースのシミュレーション・合成データ、Jetson Thorのオンデバイス推論 |
-| 主要クラウド | 自社の汎用ロボット基盤モデルはまだ限定的 — 概ねNVIDIAスタックをGPUインフラ上で実行するか、パートナーシップで提供 |
+| 主要クラウド | Google CloudはGemini platformで身体化推論VLMの[Gemini Robotics ER 2](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2)をPreview提供(VLA製品群は[Gemini Robotics](https://deepmind.google/models/gemini-robotics/))。その他の主要クラウドは自社の汎用ロボット基盤モデルより、GPUインフラ上でNVIDIAスタックを実行するかパートナーシップで提供するのが中心 |
 | 国家政策 | 日本はGENIACでロボティクス基盤モデル開発を国家プロジェクトとして採択([日本のAI動向](../../../japan/ai-landscape/)参照) |
 
 ### 物理世界とエージェントの接続
@@ -49,10 +49,10 @@ LLMが言語を一般化したように、ロボットの認識・計画・動�
 
 #### エージェント-ハードウェア接続の標準
 
-MCPがエージェントとデータ・ソフトウェアツールをつなぐ標準として定着したのに続き、**エージェントと物理機器をつなぐ標準**も現れ始めています。Anthropicは2026年8月に**[Model Hardware Standard(MHS)](https://www.anthropic.com/news/model-hardware-standard-research-preview)** のリサーチプレビューを公開しました。機器ごとにカスタムアダプタを作る代わりに共通ドライバで機器を公開し、1つのエージェントが複数機器を並列に扱えるようにすることが狙いです。安全上の限界はエージェントより下の**ドライバレベルで強制**され、モデルがプロンプトで限界を越えられないよう設計されています。
+MCPがエージェントとデータ・ソフトウェアツールをつなぐ標準として定着したのに続き、**エージェントと物理機器をつなぐ標準**も現れ始めています。Anthropicは2026年8月に**[Model Hardware Standard(MHS)](https://www.anthropic.com/news/model-hardware-standard-research-preview)** のリサーチプレビューを公開し、2026年12月には[Armを共同開発パートナーに迎えて](https://www.anthropic.com/news/model-hardware-standard-arm)センサーからロボットまで対象機器とネットワーキング機能を拡張しました。機器ごとにカスタムアダプタを作る代わりに共通ドライバで機器を公開し、1つのエージェントが複数機器を並列に扱えるようにすることが狙いです。安全上の限界はエージェントより下の**ドライバレベルで強制**され、モデルがプロンプトで限界を越えられないよう設計されています。
 
 :::caution
-MHSは2026年9月時点で**リサーチプレビュー**であり、適用対象も科学実験機器・先端製造設備が中心です。産業用ロボット制御の既存標準(フィールドバス・安全PLC・ロボットミドルウェア)を置き換えるものではなく、機能安全の認証体系とも別です。アーキテクチャの前提とするよりも、**エージェント-ハードウェア接続層が標準化へ向かう方向**を示すシグナルとして読むのが適切です。
+MHSは2026年12月時点でも**リサーチプレビュー**であり、産業用ロボット制御の既存標準(フィールドバス・安全PLC・ロボットミドルウェア)を置き換えるものではなく、機能安全の認証体系とも別です。アーキテクチャの前提とするよりも、**エージェント-ハードウェア接続層が標準化へ向かう方向**を示すシグナルとして読むのが適切です。
 :::
 
 :::caution
@@ -60,7 +60,7 @@ MHSは2026年9月時点で**リサーチプレビュー**であり、適用対�
 :::
 
 :::caution
-ロボット基盤モデルと**ワールドモデル(world model)** は2026年9月時点で急速に発展中の初期領域です。モデル名・バージョン・性能数値はベンダー発表ごとに大きく変わるため、この文書は成熟した比較が可能な範囲のみを扱い、詳細な数値は公式ソースへのリンクで代えます。
+ロボット基盤モデルと**ワールドモデル(world model)** は現在も急速に発展中の初期領域です。モデル名・バージョン・性能数値はベンダー発表ごとに大きく変わるため、この文書は成熟した比較が可能な範囲のみを扱い、詳細な数値は公式ソースへのリンクで代えます。
 :::
 
 ## 安全レイヤー — 自動運転とロボティクス
@@ -192,3 +192,5 @@ Physical AIは一度デプロイして終わりではなく、現場データが
 - [NVIDIA Omniverse](https://www.nvidia.com/en-us/omniverse/)
 - [NVIDIA 自動運転(DRIVE・Halos)ソリューション](https://www.nvidia.com/en-us/solutions/autonomous-vehicles/)
 - [Anthropic Model Hardware Standard (リサーチプレビュー)](https://www.anthropic.com/news/model-hardware-standard-research-preview)
+- [Anthropic Model Hardware Standard — Armとの共同開発 (2026年12月)](https://www.anthropic.com/news/model-hardware-standard-arm)
+- [Google Cloud Gemini Robotics ER 2](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2)

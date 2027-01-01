@@ -402,22 +402,44 @@ _MONTHS = {m: i + 1 for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august",
      "september", "october", "november", "december"])}
 _MONTHS.update({k[:3]: v for k, v in list(_MONTHS.items())})
+_MON = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_DATE_RES = [  # (정규식, 그룹 순서 y,m,d) — 인용문 전체가 날짜 하나일 때만 일치
+    (re.compile(r"(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})\.?"), (1, 2, 3)),
+    (re.compile(r"(\d{4})\s*[년年]\s*(\d{1,2})\s*[월月]\s*(\d{1,2})\s*[일日]"), (1, 2, 3)),
+    (re.compile(r"(" + _MON + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})"), (3, 1, 2)),
+    (re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+(" + _MON + r")\.?,?\s+(\d{4})"), (3, 2, 1)),
+    (re.compile(r"(\d{4})\s*[년年]\s*(\d{1,2})\s*[월月]"), (1, 2, None)),
+    (re.compile(r"(\d{4})\s*[-./]\s*(\d{1,2})"), (1, 2, None)),
+    (re.compile(r"(" + _MON + r")\.?,?\s+(\d{4})"), (2, 1, None)),
+]
 
 
-def _values(text: str) -> list[int]:
-    """인용문의 수치(영문 월 이름 포함)를 정수 다중집합으로. 로케일 표기 차이를 없앤다."""
-    t = str(text).lower()
-    out = [int(n) for n in re.findall(r"\d+", t.replace(",", ""))]
-    out += [v for w, v in _MONTHS.items() if len(w) > 3 and re.search(r"\b" + w + r"\b", t)]
-    if not any(len(w) > 3 and re.search(r"\b" + w + r"\b", t) for w in _MONTHS):
-        out += [v for w, v in _MONTHS.items() if len(w) == 3 and re.search(r"\b" + w + r"\.?\b", t)]
-    return sorted(out)
+def _as_date(text: str):
+    """인용문 전체가 하나의 날짜면 (연, 월, 일|None)을, 아니면 None을 돌려준다."""
+    t = _norm_ws(text).lower().strip(" .,")
+    for rx, order in _DATE_RES:
+        m = rx.fullmatch(t)
+        if not m:
+            continue
+        out = []
+        for g in order:
+            if g is None:
+                out.append(None)
+                continue
+            v = m.group(g)
+            out.append(_MONTHS[v] if v in _MONTHS else int(v))
+        return tuple(out)
+    return None
 
 
 def _same_values(quotes) -> bool:
-    """모든 인용의 수치 다중집합이 같고 비어 있지 않으면 표기만 다른 것으로 본다."""
-    vals = [_values(q) for q in quotes]
-    return bool(vals) and bool(vals[0]) and all(v == vals[0] for v in vals)
+    """모든 인용이 각각 완전한 날짜이고 (연, 월, 일)이 같을 때만 표기 차이로 본다.
+
+    단위·버전·숫자 등은 표기 동치를 증명할 수 없으므로 여기서 다루지 않는다(32GB 대 32TB,
+    2025.8.2 대 2025-02-08 같은 실제 불일치를 숨기지 않는다).
+    """
+    dates = [_as_date(q) for q in quotes]
+    return bool(dates) and dates[0] is not None and all(d == dates[0] for d in dates)
 
 
 def _verify_integration_findings(parsed: dict, grouped: dict) -> tuple[list[str], list[str]]:

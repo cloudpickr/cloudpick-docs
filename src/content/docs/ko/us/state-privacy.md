@@ -44,16 +44,16 @@ description: "미국 연방 포괄적 프라이버시법 부재 구조와 20여 
 
 ## CCPA/CPRA — 사실상의 기준선
 
-캘리포니아는 미국에서 가장 먼저(2018년) 소비자 프라이버시법을 제정했고, 2023년 CPRA 개정으로 GDPR에 가까운 요건(권리 확대, 감독기구 신설)을 갖추면서 다른 주법 입법의 참고 모델 역할을 해 왔습니다. 집행기구는 **CPPA(California Privacy Protection Agency)** 로, 미국 주 단위로는 드문 전담 개인정보 감독기구입니다.
+캘리포니아는 미국에서 가장 먼저(2018년) 소비자 프라이버시법을 제정했고, 2023년 CPRA 개정으로 GDPR에 가까운 요건(권리 확대, 감독기구 신설)을 갖추면서 다른 주법 입법의 참고 모델 역할을 해 왔습니다. 집행기구는 **CPPA(California Privacy Protection Agency, 대외 명칭 CalPrivacy)** 로, 미국 주 단위로는 드문 전담 개인정보 감독기구입니다.
 
 2026년 1월 1일 발효된 최신 개정 규정은 다음을 포함하되, 의무별로 시행 유예(phase-in) 기간이 다르므로 유의해야 합니다.
 
-- **민감정보(Sensitive Personal Information) 범위 확장**: 신경데이터(neural data)가 새로 포함되었으나, 이는 2025년 1월 1일 발효된 법률 개정에 따른 것입니다.
-- **자동화 의사결정 기술(ADMT, Automated Decision-Making Technology) 규제**: 고용·대출·의료 등 중대한 영향을 미치는 자동화 결정에 대한 투명성·옵트아웃 요건이 규정되었으나, 실제 준수 의무 시행일은 **2027년 1월 1일**입니다.
-- **사이버보안 감사 및 리스크 평가 의무화**: 리스크 평가 의무는 2026년부터 단계적으로 적용되며, 사이버보안 감사 인증 의무는 사업자 규모에 따라 **2028–2030년** 사이 순차 시행됩니다.
-- **서비스 제공자 계약 요건 강화**: 목적 외 사용 금지, ADMT 준수 지원, 하위 벤더(subcontractor) 승계 조항 등을 계약에 명시
+- **민감정보(Sensitive Personal Information) 범위 확장**: 신경데이터(neural data)가 포함됩니다. 이는 2026년 규정이 아니라 **2025년 1월 1일 발효된 법률 개정**에 따른 것입니다.
+- **자동화 의사결정 기술(ADMT, Automated Decision-Making Technology) 규제**: 금융·대출, 주거, 교육, 고용, 의료에 관한 중대한 결정에 ADMT를 쓰는 사업자는 **2027년 1월 1일**부터 사전 고지, 옵트아웃, 접근 요건을 준수해야 합니다(일부 예외 있음).
+- **사이버보안 감사 및 리스크 평가 의무화**: 리스크 평가 의무는 2026년 1월 1일부터 적용되며, 그 이전에 시작해 계속 중인 처리는 2027년 12월 31일까지 평가를 마쳐야 합니다. 사이버보안 감사 인증은 매출 규모에 따라 **2028년, 2029년, 2030년** 중 해당 연도의 4월 1일에 첫 제출 기한이 도래합니다.
+- **서비스 제공자 계약 요건 강화**: 목적 외 사용 금지와 CCPA 준수 의무 등을 계약에 명시. 규정은 감사·리스크 평가·ADMT 요건 이행 지원을 계약에 담을 수 있는 예로 제시
 
-캘리포니아는 최근 공격적인 프라이버시 집행 기조를 보이고 있습니다. 2026년 2월 **캘리포니아 법무장관(Attorney General, Rob Bonta)** 이 Disney/ABC와 275만 달러 합의를 발표했습니다(CCPA 관련 역대 최대 규모 합의로 보도됨). CPPA도 별도로 같은 해 3월 PlayOn Sports 등을 상대로 약 110만 달러 제재를 발표하는 등, 법무장관과 CPPA가 각자의 집행 트랙에서 활동하고 있습니다.
+2026년에는 캘리포니아의 대형 집행이 이어졌습니다. 5월 **캘리포니아 법무장관(Attorney General, Rob Bonta)** 은 지방검사들과 함께 운전자 위치·주행 데이터를 판매한 GM과 1,275만 달러 합의를 발표했으며, 발표 당시 CCPA 관련 최대 제재금이었습니다. CPPA는 3월 PlayOn Sports에 110만 달러, 11월 FedEx에 297만 5천 달러의 제재금을 부과했습니다. 12월에는 두 기관이 7개 주 법무장관과 함께 GPC 등 옵트아웃 신호 미준수에 대한 합동 조사를 시작했습니다.
 
 ## 공통 요건
 
@@ -115,10 +115,10 @@ MHMDA는 "건강데이터"를 HIPAA보다 넓게 정의하기 때문에, 헬스�
 - [Colorado Attorney General — Colorado Privacy Act](https://coag.gov/resources/colorado-privacy-act/)
 - [Virginia Attorney General — VCDPA 개요](https://www.oag.state.va.us/consumer-protection/files/tips-and-info/Virginia-Consumer-Data-Protection-Act-Summary-2-2-23.pdf)
 - [Washington State Attorney General — My Health My Data Act](https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy)
-- [Texas Attorney General — Data Privacy and Security Initiative](https://www.texasattorneygeneral.gov/)
+- [Texas Attorney General — Texas Data Privacy and Security Act](https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act)
 - [IAPP — US State Privacy Legislation Tracker](https://iapp.org/resources/article/us-state-privacy-legislation-tracker/)
 - [미 의회 — ADPPA(H.R.8152) 위원회 보고서](https://www.congress.gov/committee-report/117th-congress/house-report/669/1)
 - [미 의회 — APRA(H.R.8818) 법안 현황](https://www.congress.gov/bill/118th-congress/house-bill/8818/all-info)
 - [California Privacy Protection Agency — 2026년 규정 확정 발표](https://cppa.ca.gov/announcements/2025/20250923.html)
-- [California Attorney General — Disney/ABC 합의 발표(2026년 2월)](https://oag.ca.gov/news/press-releases/california-wont-let-it-go-attorney-general-bonta-announces-275-million)
+- [California Attorney General — GM 합의 발표(2026년 5월)](https://oag.ca.gov/news/press-releases/when-it-comes-data-privacy-consumers-must-be-driver%E2%80%99s-seat-attorney-general)
 - [CPPA — PlayOn Sports 제재 발표(2026년 3월)](https://privacy.ca.gov/2026/03/youth-sports-media-company-to-pay-1-1-million-fine-change-practices-over-privacy-violations/)

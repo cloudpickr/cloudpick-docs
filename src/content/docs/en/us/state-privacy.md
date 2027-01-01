@@ -44,16 +44,16 @@ The exact number and list of states in effect varies slightly across law-firm tr
 
 ## CCPA/CPRA — The De Facto Baseline
 
-California was the first US state to enact a consumer privacy law (2018), and the 2023 CPRA amendment brought it requirements close to the GDPR (expanded rights, a new regulator), making it a reference model for other states' legislation. Its enforcement body, the **CPPA (California Privacy Protection Agency)**, is a dedicated privacy regulator — a rarity among US states.
+California was the first US state to enact a consumer privacy law (2018), and the 2023 CPRA amendment brought it requirements close to the GDPR (expanded rights, a new regulator), making it a reference model for other states' legislation. Its enforcement body, the **CPPA (California Privacy Protection Agency, publicly branded CalPrivacy)**, is a dedicated privacy regulator — a rarity among US states.
 
 The latest amended regulations, effective January 1, 2026, include the following.
 
-- **Expanded scope of Sensitive Personal Information**: now includes neural data — though this addition stems not from the 2026 regulations but from a **statutory amendment effective January 1, 2025**
-- **Regulation of Automated Decision-Making Technology (ADMT)**: transparency and opt-out requirements for automated decisions that have a significant effect, such as in employment, lending, or healthcare, though the actual compliance deadline is **January 1, 2027**
-- **Cybersecurity audits and risk assessments**: risk-assessment obligations are being phased in starting in 2026, while mandatory cybersecurity audit certification is phased in between **2028 and 2030** depending on business size
-- **Strengthened service-provider contract requirements**: contracts must specify prohibitions on use beyond the stated purpose, support for ADMT compliance, and subcontractor succession clauses
+- **Expanded scope of Sensitive Personal Information**: includes neural data — though this addition stems not from the 2026 regulations but from a **statutory amendment effective January 1, 2025**
+- **Regulation of Automated Decision-Making Technology (ADMT)**: since **January 1, 2027**, businesses that use ADMT for significant decisions about financial or lending services, housing, education, employment, or healthcare must comply with pre-use notice, opt-out, and access requirements (with certain exceptions)
+- **Cybersecurity audits and risk assessments**: risk-assessment obligations apply from January 1, 2026, and ongoing processing that began earlier must be assessed by December 31, 2027. Cybersecurity audit certifications first fall due on April 1 of **2028, 2029, or 2030**, depending on revenue
+- **Strengthened service-provider contract requirements**: contracts must prohibit use beyond the specified purpose and require CCPA compliance; the regulations cite assistance with audits, risk assessments, and ADMT requirements as examples of what a contract may require
 
-California has recently shown an aggressive privacy enforcement posture. In February 2026, the **California Attorney General (Rob Bonta)** announced a **$2.75 million settlement with Disney/ABC** (reported as the largest CCPA-related settlement to date). Separately, the CPPA announced roughly **$1.1 million in penalties against PlayOn Sports** in March of the same year — with the Attorney General and the CPPA each operating along their own separate enforcement tracks.
+California brought a series of large enforcement actions in 2026. In May, the **California Attorney General (Rob Bonta)**, together with several district attorneys, announced a **$12.75 million settlement with GM** over the sale of drivers' location and driving data, the largest CCPA penalty at the time of the announcement. The CPPA fined PlayOn Sports $1.10 million in March and FedEx $2.975 million in November. In December, the two agencies and seven other state Attorneys General launched a joint sweep targeting noncompliance with opt-out signals such as the GPC.
 
 ## Common Requirements
 
@@ -115,10 +115,10 @@ For organizations operating in multiple states simultaneously, it is more practi
 - [Colorado Attorney General — Colorado Privacy Act](https://coag.gov/resources/colorado-privacy-act/)
 - [Virginia Attorney General — VCDPA Summary](https://www.oag.state.va.us/consumer-protection/files/tips-and-info/Virginia-Consumer-Data-Protection-Act-Summary-2-2-23.pdf)
 - [Washington State Attorney General — My Health My Data Act](https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy)
-- [Texas Attorney General — Data Privacy and Security Initiative](https://www.texasattorneygeneral.gov/)
+- [Texas Attorney General — Texas Data Privacy and Security Act](https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act)
 - [IAPP — US State Privacy Legislation Tracker](https://iapp.org/resources/article/us-state-privacy-legislation-tracker/)
 - [US Congress — ADPPA (H.R.8152) Committee Report](https://www.congress.gov/committee-report/117th-congress/house-report/669/1)
 - [US Congress — APRA (H.R.8818) Bill Status](https://www.congress.gov/bill/118th-congress/house-bill/8818/all-info)
 - [California Privacy Protection Agency — Announcement of Finalized 2026 Regulations](https://cppa.ca.gov/announcements/2025/20250923.html)
-- [California Attorney General — Disney/ABC Settlement Announcement (February 2026)](https://oag.ca.gov/news/press-releases/california-wont-let-it-go-attorney-general-bonta-announces-275-million)
+- [California Attorney General — GM Settlement Announcement (May 2026)](https://oag.ca.gov/news/press-releases/when-it-comes-data-privacy-consumers-must-be-driver%E2%80%99s-seat-attorney-general)
 - [CPPA — PlayOn Sports Penalty Announcement (March 2026)](https://privacy.ca.gov/2026/03/youth-sports-media-company-to-pay-1-1-million-fine-change-practices-over-privacy-violations/)

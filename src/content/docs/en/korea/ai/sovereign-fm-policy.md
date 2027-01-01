@@ -27,7 +27,7 @@ Korea's AI capability was ranked around 6th in the world as of 2024, and the gov
 
 The project was designed as a **tournament-style competitive structure**: it selects multiple teams up front, then runs a phase evaluation every six months to progressively narrow the field, ultimately leaving just two teams standing.
 
-### Selection Timeline (July 2025 – August 2026)
+### Selection Timeline (July 2025 – December 2026)
 
 | Date | Development |
 | --- | --- |
@@ -39,12 +39,12 @@ The project was designed as a **tournament-style competitive structure**: it sel
 | January 15, 2026 | Government announces an additional open call for one elite team to fill the gap left by the eliminated teams |
 | February 12, 2026 | Additional application deadline (two consortia applied: Motif Technologies and Trillion Labs) |
 | February 20, 2026 | **Motif Technologies** is selected and joins as the 4th elite team |
-| August 8–11, 2026 | **Second phase evaluation** conducted, covering 4 teams — LG AI Research, SK Telecom, Upstage, and Motif Technologies. Combining global benchmarks, expert review, and evaluation by a 200-person citizen panel |
-| August 18, 2026 | **Second phase evaluation results announced** — **Upstage, SK Telecom, and LG AI Research** advance to the third phase; **Motif Technologies eliminated**. Motif scored 47 points on the global AAII (the only Korean model in the global top 10) but scored only 14.1 points in user evaluations (usability and applicability), resulting in an overall score of 65.8 and elimination. Third-phase teams will receive approximately 1,000 B200 GPUs each (roughly ₩40 billion per team, ₩120 billion total) |
-| August 18, 2026 | Government announces review of strategic restructuring beyond "Dokpamo" toward **frontier-level AI model development**. Acknowledging the limits of the existing distributed competition model, the government is exploring plans to link and integrate related projects (including Dokpamo and Mitos-level frontier AI development). Both an SPC (special-purpose company) involving multiple firms and a single-company-led approach remain under consideration |
+| August 8–11, 2026 | **Second phase evaluation** conducted, covering 4 teams — LG AI Research, SK Telecom, Upstage, and Motif Technologies. Combining benchmarks (AAII and NIA, 40 points), expert review (35 points), and user evaluation (25 points, including 185 citizens) |
+| August 18, 2026 | **Second phase evaluation results announced** — **Upstage, SK Telecom, and LG AI Research** advance to the next phase; **Motif Technologies eliminated**. Motif Technologies' "Motif 3" achieved the top non-US/China score on AAII and entered the global top 10, but was eliminated in the overall evaluation. Advancing teams receive expanded GPU support of roughly 1,000 B200-equivalent GPUs per team |
+| August–December 2026 | Following the August 18 review of a frontier-level AI support framework, the **17th Ministerial Meeting on Science and Technology on December 30, 2026 approved the Frontier AI Project Implementation Plan** and opened a private consortium call on December 31. The government plans to invest **KRW 4.645 trillion** in 2027 (KRW 4.625 trillion for Frontier AI + KRW 20 billion for AGI) under a structure with under 30% public and over 70% private equity, targeting the **launch of a private-led Frontier AI company in July 2027**. The existing Dokpamo project is restructured into **two tracks** (Track 1: 4th-round development focused on field adoption by existing elite teams; Track 2: new open call supporting 2 SME/startup teams with 500 GPUs each for lightweight/specialized models) |
 
 :::caution
-Following the second phase evaluation results, objection and appeal procedures for Motif Technologies are expected to proceed. The third phase evaluation will commence after those procedures conclude, selecting the final two teams. The specific direction of the government's frontier AI strategy restructuring (including whether the Dokpamo initiative will continue) is to be announced separately.
+Under the restructuring plan approved on December 30, 2026, the existing Dokpamo program is reorganized into two tracks — Track 1 for field-ready development (initial round through July 2027) and Track 2 for lightweight/specialized SME and startup models (open call after April 2027) — alongside a newly established public–private Frontier AI company (consortium applications through March 2027, launch targeted for July 2027). If a Track 1 team becomes the lead entity of the Frontier AI company, its Dokpamo GPU allocation will be reclaimed upon launch.
 :::
 
 ## National AI Infrastructure — The National AI Computing Center

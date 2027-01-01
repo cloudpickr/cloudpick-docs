@@ -106,7 +106,7 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | 콘텐츠 모더레이션(이미지 포함), PII 탐지, 프롬프트 인젝션 탐지, 토픽 관리 |
 
 :::caution[Bedrock Automated Reasoning 제약]
-Automated Reasoning checks는 현재 **영어(US) 전용**이며, 스트리밍 API는 지원하지 않아 완성된 응답을 검증해야 합니다. 영어(US) 외 워크로드에서는 다른 환각 탐지 방법(RAG 기반 검증 등)을 병행하세요.
+Automated Reasoning checks는 현재 **영어(US) 전용**이며, 스트리밍 API는 지원하지 않아 완성된 응답을 검증해야 합니다. Automated Reasoning checks는 탐지(detect) 모드로만 동작하여 응답을 차단하지 않고 findings와 피드백만 반환합니다. 애플리케이션이 findings를 확인해 응답 제공, 피드백을 반영한 재작성, 사용자 확인 요청 중 하나를 직접 처리해야 합니다. 영어(US) 외 워크로드에서는 다른 환각 탐지 방법(RAG 기반 검증 등)을 병행하세요.
 :::
 
 ### 모델 수준 가드레일과 접근 제어

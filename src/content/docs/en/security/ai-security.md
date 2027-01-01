@@ -106,7 +106,7 @@ From a multicloud standpoint, the agent runtime (a managed agent platform or sel
 | OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | Content moderation (including images), PII detection, prompt injection detection, topic management |
 
 :::caution[Bedrock Automated Reasoning limitations]
-Automated Reasoning checks currently support **English (US) only** and do not support streaming APIs, so complete responses must be validated. For workloads in languages other than English (US), pair it with other hallucination detection methods (e.g., RAG-based verification).
+Automated Reasoning checks currently support **English (US) only** and do not support streaming APIs, so complete responses must be validated. Automated Reasoning checks operate in detect mode only. They return findings and feedback instead of blocking content, so the application must inspect the findings and decide whether to serve the response, rewrite it using the feedback, or ask the user for clarification. For workloads in languages other than English (US), pair it with other hallucination detection methods (e.g., RAG-based verification).
 :::
 
 ### Model-Level Guardrails and Access Controls

@@ -106,7 +106,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 | OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | コンテンツモデレーション（画像を含む）、PII検知、プロンプトインジェクション検知、トピック管理 |
 
 :::caution[Bedrock Automated Reasoningの制約]
-Automated Reasoning checksは現在**英語(US)専用**で、ストリーミングAPIに対応しないため完成した応答を検証する必要があります。英語(US)以外のワークロードでは他の幻覚検知手法(RAGベースの検証など)を併用してください。
+Automated Reasoning checksは現在**英語(US)専用**で、ストリーミングAPIに対応しないため完成した応答を検証する必要があります。Automated Reasoning checksは検知(detect)モードのみで動作し、コンテンツをブロックせずfindingsとフィードバックを返します。アプリケーション側でfindingsを確認し、応答の提供、フィードバックを用いた書き換え、ユーザーへの確認依頼のいずれかを判断する必要があります。英語(US)以外のワークロードでは他の幻覚検知手法(RAGベースの検証など)を併用してください。
 :::
 
 ### モデルレベルのガードレールとアクセス制御

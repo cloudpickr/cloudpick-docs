@@ -12,7 +12,7 @@ The Singapore government has been moving mainly its less sensitive systems to th
 GCC is one pillar of a broader strategic project called **CODEX (Core Operations, Development Environment, and eXchange)**. CODEX is designated as a core national project under the Smart Nation strategy, and alongside GCC (the infrastructure layer) it also encompasses SG Tech Stack (SGTS, the development layer) and the Government Data Architecture (the data layer).
 
 :::note
-GCC is an **internal platform used directly by government agencies**, similar in spirit to government dedicated cloud centers or public-sector IT resource consolidation initiatives in various countries. It is not a structure where private vendors "list" themselves on GCC — rather, government agencies operate systems on top of AWS, Azure, and GCP wrapped in the security and governance layer that GovTech provides. Private companies seeking to participate in business targeting the Singapore government must go through separate tracks, such as registering on the GeBIZ procurement portal and obtaining MTCS certification.
+GCC is an **internal platform used directly by government agencies**, similar in spirit to government dedicated cloud centers or public-sector IT resource consolidation initiatives in various countries. It is not a structure where private vendors "list" themselves on GCC — rather, government agencies operate systems on top of AWS, Azure, and GCP wrapped in the security and governance layer that GovTech provides. Private companies take part in government business through notices on the GeBIZ procurement portal; depending on the notice, supplier registration or MTCS certification may be required.
 :::
 
 ## The Structure of GCC (Government Commercial Cloud)
@@ -66,14 +66,14 @@ The reform's stated goal is officially described as "simplifying ICT&SS policy s
 - **System-specific tailoring** — system owners assess risks and adapt the templates to their operational and technical context to determine the controls they need
 
 :::caution
-As of September 2026, the IM8 reform remains an **ongoing policy transition**. Details such as the scope of permission for hosting low-risk SaaS outside GCC and the final confirmation date for the reorganized Control Catalog continue to be updated on GovTech's official policy portal (info.standards.tech.gov.sg), so the latest notices should be checked directly for actual procurement and compliance work.
+The SSP templates and Control Catalog are public, but they are **continually updated** on GovTech's official policy portal (info.standards.tech.gov.sg). For actual procurement and compliance work, check the latest templates on the portal and the tender notice directly.
 :::
 
 ## SGTS (Singapore Government Tech Stack)
 
 SGTS is the **development-layer** counterpart to GCC (the infrastructure layer) — a collection of reusable platforms, APIs, and common services provided by GovTech. It enables agencies to build digital services quickly by reusing common functions such as identity verification, payments, and data exchange, rather than building infrastructure from scratch. GovTech describes its strategy for scaling SGTS around three pillars: **People, Platform, and Practice**.
 
-More than 40 government agencies use SGTS, and more than 200 cloud-based systems have been built on it. A representative example is **MyInfo**, the national digital identity verification service, which used SGTS to cut its development timeline from a typical one year down to four months. SGTS also includes **SHIP-HATS** (Secure Hybrid Integration Pipeline – Hive Agile Testing Solutions), a multi-tenant SaaS-style CI/CD toolset for government developers.
+More than 40 government agencies use SGTS, and more than 200 cloud-based systems have been built on it. A representative example is the bank pilot of **MyInfo**, a personal-data pre-filling service, which used SGTS to cut its development timeline from a typical one year down to four months. SGTS also includes **SHIP-HATS** (Secure Hybrid Integration Pipeline – Hive Agile Testing Solutions), a multi-tenant SaaS-style CI/CD toolset for government developers.
 
 ## Government Procurement Requirements and the Relationship with MTCS
 
@@ -86,7 +86,7 @@ While GCC, IM8, and SGTS are internal frameworks for government agencies, separa
 ## Practical Implications
 
 - **GCC is a "government-only private platform," not a separate certification program.** For global companies considering business targeting the Singapore government (SI, SaaS supply, etc.), the goal is not to be certified on GCC itself — registering on GeBIZ and securing MTCS certification (as required by tenders) is the actual entry procedure.
-- **The IM8 reform is worth watching closely.** Policy is loosening in the direction of allowing low-risk SaaS to be hosted outside GCC, which may reduce dependence on GCC-internal infrastructure for future SaaS sales targeting government agencies. However, since the reform is not yet complete, the requirements of each individual procurement notice should be checked as they are issued.
+- **The IM8 reform is worth watching closely.** Companies planning to supply SaaS to government agencies can use the low- and medium-risk SaaS SSP templates to check the control level and hosting location of their service in advance. Because the templates continue to be updated, also check the requirements of each procurement notice.
 - **Understand the hierarchy among CODEX, GCC, and SGTS.** Because GCC (infrastructure), SGTS (development platform), and the Government Data Architecture (data) each address a different layer, proposals aimed at government agencies should make clear which layer the proposed solution addresses.
 - **Compliance runs on a separate track from the private market.** Private-sector cloud regulation (PDPA, MTCS) and internal government policy (IM8, GCC) have different operating bodies and different scopes of application, so the two tracks should not be conflated — a single certification does not satisfy both.
 

@@ -80,9 +80,9 @@ AI 시스템의 도입 방식은 문제의 성격뿐 아니라 **대상 사용�
 | 도입 방식 | 대상 사용자 (페르소나) | 제어권 및 책임 경계 | UI/UX 접점 형태 | 대표 벤더 솔루션 | 적합한 엔터프라이즈 유스케이스 |
 | --- | --- | --- | --- | --- | --- |
 | **Tier 1<br/>(Buy)** | **비기술직 일반 임직원**<br/>(영업, 인사, 마케팅, 일반 사무) | • **공급자 전담 (Turnkey SaaS)**<br/>• 모델 가중치·인프라 벤더 운영<br/>• 고객은 프롬프트/업무 데이터만 관리 | • 업무 도구 내장형 코파일럿<br/>• 독립형 전사 웹 챗봇 | • Microsoft 365 Copilot<br/>• Google Workspace Gemini<br/>• Salesforce Agentforce<br/>• ChatGPT Enterprise | • 전사 문서·이메일 초안 작성<br/>• 회의 요약 및 일정 추출<br/>• CRM 고객 접점 자동 브리핑 |
-| **Tier 2<br/>(Assemble)** | **시민 개발자 / 현업 기획자**<br/>(비즈니스 도메인 전문가) | • **공동 책임 (Managed Assemble)**<br/>• 모델 호스팅·엔진 벤더 운영<br/>• 고객은 지식DB·워크플로·연동 관리 | • 드래그앤드롭 비주얼 스튜디오<br/>• 사내 메신저(Teams/Slack) 봇 | • Microsoft Copilot Studio<br/>• Amazon Bedrock IDE (SageMaker Unified Studio)<br/>• Vertex AI Agent Builder<br/>• Dify, Flowise | • 인사팀 사내 취업규칙 질의 봇<br/>• 고객지원팀 1차 FAQ 자동 응대<br/>• 부서별 비즈니스 데이터 수집 봇 |
-| **Tier 3<br/>(Build)** | **소프트웨어 엔지니어**<br/>(앱·백엔드 개발팀) | • **고객 주도 개발 (Custom Orchestration)**<br/>• 기본 모델 API 활용<br/>• 커스텀 코드·LoRA 튜닝·가드레일 통제 | • 자체 웹/모바일 앱 UI<br/>• 백그라운드 헤드리스 에이전트<br/>• 백엔드 REST/gRPC API | • Amazon Bedrock API + AgentCore<br/>• Microsoft Foundry SDK<br/>• Gemini Enterprise API<br/>• LangChain / Semantic Kernel | • 사내 ERP 연동 맞춤형 재고 에이전트<br/>• 고객용 모바일 앱 내 AI 검색/추천<br/>• 시스템 장애 자동 트리아지 에이전트 |
-| **Tier 4<br/>(Train & Ops)** | **ML 엔지니어 / 데이터 과학자**<br/>(인프라 & 모델 전문가) | • **고객 완전 통제 (Weights & Infra)**<br/>• GPU 클러스터·모델 가중치 소유<br/>• 자체 MLOps 파이프라인 전담 운영 | • Jupyter/VS Code IDE<br/>• MLOps 오케스트레이션 파이프라인<br/>• 전용 추론 엔드포인트 | • AWS SageMaker AI<br/>• Azure Machine Learning<br/>• Google Vertex AI Pipelines<br/>• OCI Data Science | • 금융 사기 탐지(FDS), 신용 평가<br/>• 대규모 물류 수요 시계열 예측<br/>• 특수 도메인 전용 온프레미스 파인튜닝 |
+| **Tier 2<br/>(Assemble)** | **시민 개발자 / 현업 기획자**<br/>(비즈니스 도메인 전문가) | • **공동 책임 (Managed Assemble)**<br/>• 모델 호스팅·엔진 벤더 운영<br/>• 고객은 지식DB·워크플로·연동 관리 | • 드래그앤드롭 비주얼 스튜디오<br/>• 사내 메신저(Teams/Slack) 봇 | • Microsoft Copilot Studio<br/>• Amazon SageMaker Unified Studio (Bedrock)<br/>• Gemini Enterprise Agent Platform (구 Vertex AI Agent Builder)<br/>• Dify, Flowise | • 인사팀 사내 취업규칙 질의 봇<br/>• 고객지원팀 1차 FAQ 자동 응대<br/>• 부서별 비즈니스 데이터 수집 봇 |
+| **Tier 3<br/>(Build)** | **소프트웨어 엔지니어**<br/>(앱·백엔드 개발팀) | • **고객 주도 개발 (Custom Orchestration)**<br/>• 기본 모델 API 활용<br/>• 커스텀 코드·LoRA 튜닝·가드레일 통제 | • 자체 웹/모바일 앱 UI<br/>• 백그라운드 헤드리스 에이전트<br/>• 백엔드 REST/gRPC API | • Amazon Bedrock API + AgentCore<br/>• Microsoft Foundry SDK<br/>• Gemini platform API + ADK<br/>• LangChain / Microsoft Agent Framework (구 Semantic Kernel) | • 사내 ERP 연동 맞춤형 재고 에이전트<br/>• 고객용 모바일 앱 내 AI 검색/추천<br/>• 시스템 장애 자동 트리아지 에이전트 |
+| **Tier 4<br/>(Train & Ops)** | **ML 엔지니어 / 데이터 과학자**<br/>(인프라 & 모델 전문가) | • **고객 완전 통제 (Weights & Infra)**<br/>• GPU 클러스터·모델 가중치 소유<br/>• 자체 MLOps 파이프라인 전담 운영 | • Jupyter/VS Code IDE<br/>• MLOps 오케스트레이션 파이프라인<br/>• 전용 추론 엔드포인트 | • Amazon SageMaker AI<br/>• Azure Machine Learning<br/>• Gemini Enterprise Agent Platform Pipelines (구 Vertex AI)<br/>• OCI Data Science | • 금융 사기 탐지(FDS), 신용 평가<br/>• 대규모 물류 수요 시계열 예측<br/>• 특수 도메인 전용 온프레미스 파인튜닝 |
 
 :::note[Tier 선택의 본질: 성숙도 사다리가 아닌 책임과 제어권의 트레이드오프]
 위 4단계는 모든 조직이 순서대로 올라가야 하는 성숙도 사다리가 아닙니다. **조직이 감당할 수 있는 운영 부담(TCO)과 필요한 제어권(IP 보호, 정밀 튜닝) 간의 최적 균형점**을 찾는 축입니다. 대부분의 글로벌 엔터프라이즈는 일반 생산성 향상에는 Tier 1/2를 신속히 도입하고, 고유 경쟁력 창출 영역에 Tier 3/4를 집중하는 하이브리드 포트폴리오를 채택합니다.
@@ -112,7 +112,7 @@ AI 시스템의 도입 방식은 문제의 성격뿐 아니라 **대상 사용�
 | 멀티스텝 자율 업무 자동화 | AI 에이전트 (도구 호출 + 계획) | [AI 에이전트](../../ai/agents/), [에이전트 도입 가이드](../../ai/agent-adoption/) |
 | 특정 도메인 말투·형식 고정 | Fine-tuning 또는 LoRA 어댑터 | 파운데이션 모델 미세 조정 |
 | 이미지/객체 인식, OCR | 사전 학습 비전 모델 또는 Computer Vision API | Document AI, Amazon Rekognition 등 |
-| 시계열 예측, 수치 이상 탐지 | 전통 ML 알고리즘 | SageMaker AI, Vertex AI 등 전통 ML 플랫폼 |
+| 시계열 예측, 수치 이상 탐지 | 전통 ML 알고리즘 | SageMaker AI, Gemini platform(구 Vertex AI) 등 전통 ML 플랫폼 |
 | 초경량 엣지·온디바이스 배포 | 경량 오픈 모델 + 양자화(Quantization) | ONNX Runtime, TensorRT-LLM, vLLM |
 
 ---
@@ -137,7 +137,7 @@ graph TD
 | **반복 주기** | 수 주–수 개월 단위의 모델 재학습 | 수 분 단위 프롬프트 튜닝, 수 시간 단위 RAG 갱신 |
 | **품질 평가** | F1-Score, RMSE, AUC-ROC 등 통계 지표 | Golden Set, LLM-as-a-Judge, 환각률, 안전 가드레일 |
 | **비용 특성** | 주로 학습 시점 GPU 비용(CAPEX 성격) | 호출당 토큰 소모량 기반 지속적 운영 비용(OPEX 성격) |
-| **주요 도구** | Kubeflow, MLflow, SageMaker Pipelines | LangSmith, Arize Phoenix, Promptflow, AgentOps |
+| **주요 도구** | Kubeflow, MLflow, SageMaker Pipelines | LangSmith, Arize Phoenix, AgentOps (Prompt flow는 2027년 4월 은퇴 예정) |
 
 상세한 LLMOps 아키텍처와 트레이싱 기법은 [LLMOps](../../ai/llmops/) 문서를 참고하세요.
 

@@ -11,13 +11,13 @@ description: "AIエージェントの概念、アーキテクチャ、プロト�
 AIが初めての場合は、[AIを始める](../../ai/getting-started/)と[プロンプトエンジニアリング](../../ai/prompt-engineering/)を先にお読みください。本ドキュメントは、その上で動作する自律エージェントの概念・アーキテクチャ・ベンダープラットフォームに焦点を当てます。組織導入戦略は[エージェント導入ガイド](../../ai/agent-adoption/)を参照してください。
 :::
 
-従来のLLMは**1回のプロンプト → 1回の応答**という構造です。AIエージェントは**目標を受け取ると自ら計画を立て、ツールを呼び出し、結果を検証し、必要であれば再試行する**自律的な実行ループを持ちます。
+単発の対話では、モデルはプロンプトに応答します。AIエージェントは目標に向けてツールを呼び出し、その結果に基づいて次の手順を決められます。
 
 | 区分 | LLMプロンプティング | AIエージェント |
 | --- | --- | --- |
 | 実行方式 | 単一リクエスト-レスポンス | 多段階ループ(観察→思考→行動→繰り返し) |
 | 外部連携 | 限定的 | ツール呼び出し(API、DB、ファイルシステム) |
-| 自律性 | ユーザーが各ステップを指示 | 目標だけ与えれば自ら分解・実行 |
+| 自律性 | 次の要求は利用者が指定 | 権限と承認ポリシーの範囲内で次の作業を選択 |
 
 **エージェントが不要な場合:** 単純な質疑応答、定型化されたパイプライン(Step Functionsなど)、リアルタイム応答が必要な場合。
 
@@ -29,33 +29,33 @@ AIが初めての場合は、[AIを始める](../../ai/getting-started/)と[プ�
 | --- | --- | --- | --- |
 | **Desktop Agent** (業務) | 全社員 | Claude Cowork、AWS Quick、ChatGPT Work、M365 Copilot、Gemini | ローカルファイル・アプリへのアクセス、Computer Use、MCPコネクタ |
 | **Coding Agent** (開発) | エンジニアリング | Kiro、Claude Code、Codex、Grok Build、Copilot、Antigravity、OpenCode | ターミナル/IDE/Git、コード生成・修正・テスト・PR |
-| **自律運用エージェント** | DevOps/セキュリティ/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps、Security Copilot、Google SecOps Agents | 数時間～数日の自律実行、常時の人的監督なし |
+| **自律運用エージェント** | DevOps/セキュリティ/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps、Security Copilot、Google SecOps Agents | 実行時間と承認の条件は製品や作業によって異なる |
 
 ### Desktop Agent — なぜ登場したのか
 
-LLMチャットはブラウザの中に閉じ込められていました。Desktop Agentは、ローカルファイルへのアクセス、OS操作(Computer Use)、外部ツール連携(MCP)、長時間の自律実行によってこの限界を超えます。
+Desktop Agentは製品によってローカルのファイルやアプリ、ブラウザ、外部コネクタを使い、複数手順の作業を実行します。
 
 | 区分 | セルフホスティング (OpenClaw、Hermesなど) | マネージド (Claude Cowork、Quick、Copilot) |
 | --- | --- | --- |
-| デプロイ | ユーザーが直接インストール | ITがMDM/SSOで一括デプロイ |
+| 展開 | インストールと更新を自分で管理 | 製品に応じてMDMやSSOで一元管理 |
 | モデル | ローカル/個人APIキー | ベンダーホスティング(フロンティアモデル) |
-| データ統制 | ローカル制御(組織ポリシーの適用が困難) | DLP、コネクタ許可リスト、監査ログ |
-| メリット | プライバシー、カスタマイズ性 | ガバナンス、フロンティアモデル、企業ツール統合 |
+| データ制御 | ローカルデータと連携サービスのポリシーを自分で設定 | DLP、コネクタ制限、監査ログは製品・プランによる |
+| 利点 | 実行環境とツール構成の柔軟性 | 管理機能や企業向けツール連携を利用できる |
 
-**Claude Cowork現況(2026.09):** macOS/Windows GA(4月) → Web・iOS・Android + クラウドリモートセッション(7月) → デスクトップアプリのサイドパネル内蔵ブラウザ(8月末発表、Pro/Max/Teamへ順次ロールアウト)。デバイス間セッション連続性とArtifacts共有をサポート。
+[Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) はWeb・デスクトップ・モバイルからクラウドセッションを利用できます。連携したローカルファイルを扱うには、その端末でClaude Desktopアプリを開いておく必要があります。
 
 :::note
-エンタープライズDesktop Agentの満足度は、**モデル性能よりもITによるデータソース接続範囲**に左右されます。この設定を組織単位で体系的に行うのがAXです — [エージェント導入ガイド](../../ai/agent-adoption/)参照。
+導入評価ではモデルに加えて、データソースの連携範囲、ファイルのアクセス権限、承認・監査機能を確認してください。組織への展開は [エージェント導入ガイド](../../ai/agent-adoption/) を参照してください。
 :::
 
 ### 自律運用エージェント
 
-各クラウドベンダーがドメイン特化型の自律エージェントをリリースしています。AWSは「Frontier Agent」、Microsoftは「Copilot Agents」、Googleは「AI Agents」としてブランディングしています。
+ドメインや製品ごとに、対応する業務範囲と実行権限を確認してください。
 
 | ドメイン | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
-| セキュリティ | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (一部GA・新規は一部プレビュー) |
-| DevOps/SRE | AWS Ops Agent (GA, 旧称 AWS DevOps Agent) | Azure Copilot | — |
+| セキュリティ | AWS Security Agent (GA) | Security Copilot Phishing Triage (GA) | Google SecOps Triage and Investigation (GA) |
+| DevOps/SRE | AWS Ops Agent (GA、旧AWS DevOps Agent) | Azure Copilot Troubleshooting Agent (GA) | Gemini Cloud Assist investigations (Preview、サポート契約か利用承認が必要) |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot コスト最適化 | — |
 | コーディング | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
@@ -66,28 +66,28 @@ LLMチャットはブラウザの中に閉じ込められていました。Deskt
 
 ### 常時稼働プロアクティブエージェントへの移行
 
-2026年に入り、主要ベンダーが一斉に同じ方向へ製品を移しました — **リクエストに応答するチャットボット**から、ユーザーの指示を待たず**自ら先回りして動く(プロアクティブ)常時稼働(always-on)エージェント**への移行です。ここで「常時稼働」とはアプリを閉じても背景で動き続けること、「プロアクティブ」とは命令を待たずに先にやるべきことを提案・実行することを指します。
+常時稼働エージェントはバックグラウンドで作業を続けられます。プロアクティブエージェントはスケジュールやイベントに応じて作業を提案・実行できます。
 
-これらの製品には4つの共通点があります。
+製品を比較する際は、次の機能と制約を確認してください。
 
-- **背景実行** — ユーザーが離席しても作業を続ける。
-- **専用の実行環境** — 各エージェントが専用のクラウドコンピューターやVMで動作する。
-- **先回りの点検** — 接続されたアプリ(メール・カレンダーなど)を定期的に確認し、先に提案する。
-- **機微な操作の制御** — 送信・決済・削除などの操作について、人の承認と監査証跡をサポートする(承認を必須とするかは製品・組織の設定による)。
+- **バックグラウンド実行** — アプリを閉じたり端末の電源を切ったりしても作業を継続できるか確認します。
+- **実行環境** — クラウド実行やローカル端末へのアクセスに必要な条件を確認します。
+- **先回りの確認** — 連携アプリのイベントやスケジュールから実行を開始できるか確認します。
+- **機微な操作の制御** — 送信・決済・削除に対する承認・監査機能を確認します。
 
 以下は各ベンダーの代表的な製品です。「区分」はコンシューマー向けか企業向けかを示します。
 
 | 製品 | ベンダー | 公開 | 区分 | ガバナンス・セキュリティの特徴 |
 | --- | --- | --- | --- | --- |
 | [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) | Meta | 2026.09 | コンシューマー | 専用Secure VMで動作。別個のSentinelエージェントが外部送信を承認し、認証情報を露出せずに利用 |
-| [Scout / Autopilot](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) | Microsoft | 2026.06～09 | 企業 | 「Autopilots」という新区分。エージェント別Entra ID、認証情報のログからの削除、Purview DLPの即時適用。機微な操作の承認は組織の設定に従う |
+| [Autopilot](https://learn.microsoft.com/copilot/autopilot/requirements) (旧Scout) | Microsoft | 2026.06～09 | 企業 | エージェント専用IDと承認制御。Frontier Previewで提供 |
 | [Quick 常時稼働エージェント](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) | AWS | 2026.09 | 企業 | スケジュール・モニタリングエージェントがクラウドで常時実行。管理者制御(MDM・権限)、Purview DLP連携 |
-| [Gemini Spark / Daily Brief](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) | Google | 2026.05 (I/O) | コンシューマー | 24/7プロアクティブ、デイリーブリーフ。macOSアプリがローカルマシンで動作 |
-| [dots](https://openai.com/devday/2026/) | OpenAI | 2026.09 (DevDay) | コンシューマー | DevDay 2026で公開された常時稼働エージェント |
-| [Claude Duet](https://claude.com/resources/articles/claude-duet) | Anthropic | 2026.10 | コンシューマー/プロ | Opus 5.5ベース、デイリーブリーフ。機微な操作の前にユーザー確認。米国Pro/Maxのリサーチプレビュー(ウェイトリスト) |
+| [Gemini Spark / Daily Brief](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) | Google | 2026.05 (I/O) | 消費者 | クラウドでバックグラウンド実行。Macアプリで許可したローカルファイルを利用可能 |
+| [dots](https://openai.com/index/introducing-dots/) | OpenAI | 2026.09 (DevDay) | 消費者/企業 | クラウドで常時稼働。ChatGPT Plus・Pro・Business・Enterpriseに対応 |
+| [Claude Duet](https://claude.com/resources/articles/claude-duet) | Anthropic | 2026.10 | 消費者/チーム | 機微な操作の前に利用者に確認。対象国のPro・Max・Ultra・Teamで待機リストなしで提供 |
 
 :::note
-この移行の核心はモデル性能ではなく、**行動境界とガバナンス**です。企業向け製品(Scout/Autopilot、Quick)はいずれもガバナンスドID、DLPの即時適用、機微な操作の承認構成を強調します。組織導入時に適用する行動境界・承認ポリシー・監査は[エージェント導入ガイド](../../ai/agent-adoption/)を、非人間IDの管理は同ドキュメントの「エージェントID」項目を参照してください。
+組織に導入する際は、エージェントID、DLPの適用箇所、機微な操作の承認、監査ログを確認してください。導入ポリシーと非人間IDの管理は [エージェント導入ガイド](../../ai/agent-adoption/) を参照してください。
 :::
 
 :::caution
@@ -111,23 +111,23 @@ LLMチャットはブラウザの中に閉じ込められていました。Deskt
 
 | プロトコル | 役割 | 要点 |
 | --- | --- | --- |
-| [MCP](https://modelcontextprotocol.io/) | エージェント → ツール/データ | **2026-07-28スペック**: ステートレスコア、Extensionsフレームワーク、Tasks、MCP Apps。月4億+SDKダウンロード |
-| [A2A](https://github.com/google-a2a/A2A) | エージェント → エージェント(クロスベンダー) | v1.0(2026年3月GA)。マルチプロトコルバインディング、署名付きAgent Card、150+参加組織。IBMのACPは2025年8月にA2Aへ統合(Linux Foundation) |
+| [MCP](https://modelcontextprotocol.io/) | エージェント → ツール/データ | 2026-07-28仕様。ステートレスコアと拡張フレームワーク |
+| [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/) | エージェント → エージェント (ベンダー間) | v1.0 (2026年3月の安定版)。複数プロトコルバインディングと署名付きAgent Card |
 
-2つのプロトコルはいずれも[AAIF (Linux Foundation)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)のガバナンス下にあります。
+MCPとA2Aは [Agentic AI Foundation](https://aaif.io/blog/where-a2a-fits-in-the-open-agent-ecosystem) のプロジェクトです。
 
 ### MCP 2026-07-28の主な変更
 
-MCPリリース以来最大規模の改訂です。主な変更点:
+2026-07-28改訂の主な変更点です。
 
 - **ステートレスコア** — プロトコルレベルのセッション(`Mcp-Session-Id`)と`initialize`ハンドシェイクを廃止。サーバーレス/エッジへのデプロイが可能に
-- **Extensionsフレームワーク** — 逆引きDNS識別子による独立バージョン管理。TasksとMCP Appsが公式Extensionとして正式化
-- **Tasks** — 非同期の長時間実行タスク向け標準ライフサイクル
-- **MCP Apps** — サーバーレンダリングのインタラクティブUIをホストでサンドボックス実行
+- **Extensionsフレームワーク** — 逆順DNS識別子で拡張を識別し、コア仕様とは独立してバージョン管理
+- **Tasks** — コアの実験機能を公式拡張に移行し、長時間実行タスクの状態確認に対応
+- **MCP Apps** — ホストがサーバーから取得した対話型UIをサンドボックスでレンダリング
 - **認可の強化** — OAuth 2.1ベースの認可改善
 - **公式非推奨ポリシー** — Roots、Sampling、Loggingがdeprecated表示
 
-AgentCore GatewayおよびClaude製品群ですでにサポート中。
+AgentCore Gatewayは2026-07-28改訂に対応しています。導入前にクライアントとサーバーそれぞれの対応バージョンと拡張を確認してください。
 
 ---
 
@@ -258,6 +258,6 @@ Claude Codeは100万（1M）トークンのコンテキストをサポートし�
 - [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry)
 - [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/)
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
-- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://github.com/google-a2a/A2A)
+- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/)
 - [Kiro](https://kiro.dev/) · [Claude Code](https://github.com/anthropics/claude-code) · [Codex](https://openai.com/codex/)
 - プロアクティブエージェント: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home・Code・Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)

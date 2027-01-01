@@ -32,7 +32,7 @@ DSR (Direct Server Return), which was used on-premises to avoid LB bandwidth bot
 | --- | --- | --- |
 | AWS | ALB (Application Load Balancer) | Path/host-based routing, WebSocket, gRPC |
 | AWS | ELB for Envoy | Managed Envoy proxies with customer configuration and control plane support, running in the customer VPC |
-| Azure | Application Gateway | v2 (Standard_v2/WAF_v2; v1 retired April 2026). WAF integration available |
+| Azure | Application Gateway | v2 (Standard_v2/WAF_v2; v1 retired April 2026). WAF integration available. [WAF IPv6 inspection](https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-faq) on dual-stack (IPv4/IPv6) v2 is GA (Dec 2026; IPv6-only and converting existing IPv4-only gateways to dual-stack aren't supported, and IPv6 geo-based custom rules require feature registration) |
 | Google Cloud | Application Load Balancer (formerly HTTP(S) LB) | Global (single Anycast IP) or regional |
 | OCI | OCI Load Balancer | L7. Path/host-based routing, SSL termination |
 

@@ -26,7 +26,7 @@ LLM이 언어를 일반화했듯, 로봇의 인식·계획·동작을 일반화�
 | 항목 | 현황 |
 | --- | --- |
 | 대표 스택 | [NVIDIA Isaac GR00T](https://developer.nvidia.com/isaac/gr00t) — 로봇용 오픈 파운데이션 모델(VLA), Omniverse·Cosmos 기반 시뮬레이션·합성 데이터, Jetson Thor 온디바이스 추론 |
-| 주요 클라우드 | 자체 범용 로봇 파운데이션 모델은 아직 제한적 — 대체로 NVIDIA 스택을 GPU 인프라 위에서 실행하거나 파트너십으로 제공 |
+| 주요 클라우드 | Google Cloud는 Gemini platform에서 체화 추론 VLM인 [Gemini Robotics ER 2](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2)를 Preview로 제공(VLA 제품군은 [Gemini Robotics](https://deepmind.google/models/gemini-robotics/)). 그 외 주요 클라우드는 자체 범용 로봇 파운데이션 모델보다 GPU 인프라 위에서 NVIDIA 스택을 실행하거나 파트너십으로 제공 |
 | 국가 정책 | 일본은 GENIAC에서 로보틱스 파운데이션 모델 개발을 국책 과제로 채택 ([일본 AI 지형](../../../japan/ai-landscape/) 참고) |
 
 ### 물리 세계와 에이전트의 연결
@@ -49,10 +49,10 @@ LLM이 언어를 일반화했듯, 로봇의 인식·계획·동작을 일반화�
 
 #### 에이전트–하드웨어 연결 표준
 
-MCP가 에이전트와 데이터·소프트웨어 도구를 잇는 표준으로 자리 잡은 데 이어, **에이전트와 물리 장비를 잇는 표준**도 등장하기 시작했습니다. Anthropic은 2026년 8월 **[Model Hardware Standard(MHS)](https://www.anthropic.com/news/model-hardware-standard-research-preview)** 리서치 프리뷰를 공개했습니다. 장비마다 맞춤 어댑터를 만드는 대신 공통 드라이버로 장비를 노출해, 하나의 에이전트가 여러 장비를 병렬로 다루게 하는 것이 목표입니다. 안전 한계는 에이전트보다 아래인 **드라이버 수준에서 강제**되어, 모델이 프롬프트로 한계를 넘어설 수 없도록 설계되었습니다.
+MCP가 에이전트와 데이터·소프트웨어 도구를 잇는 표준으로 자리 잡은 데 이어, **에이전트와 물리 장비를 잇는 표준**도 등장하기 시작했습니다. Anthropic은 2026년 8월 **[Model Hardware Standard(MHS)](https://www.anthropic.com/news/model-hardware-standard-research-preview)** 리서치 프리뷰를 공개했고, 2026년 12월에는 [Arm을 공동 개발사로 참여시켜](https://www.anthropic.com/news/model-hardware-standard-arm) 센서부터 로봇까지 적용 범위와 네트워킹 기능을 확장했습니다. 장비마다 맞춤 어댑터를 만드는 대신 공통 드라이버로 장비를 노출해, 하나의 에이전트가 여러 장비를 병렬로 다루게 하는 것이 목표입니다. 안전 한계는 에이전트보다 아래인 **드라이버 수준에서 강제**되어, 모델이 프롬프트로 한계를 넘어설 수 없도록 설계되었습니다.
 
 :::caution
-MHS는 2026년 9월 기준 **리서치 프리뷰**이며 적용 대상도 과학 실험 장비·첨단 제조 설비 중심입니다. 산업용 로봇 제어의 기존 표준(필드버스·안전 PLC·로봇 미들웨어)을 대체하는 것이 아니고, 기능 안전 인증 체계와도 별개입니다. 아키텍처 전제로 삼기보다 **에이전트-하드웨어 연결 계층이 표준화되는 방향**을 보여주는 신호로 읽는 것이 적절합니다.
+MHS는 2026년 12월 기준 **리서치 프리뷰**이며 산업용 로봇 제어의 기존 표준(필드버스·안전 PLC·로봇 미들웨어)을 대체하는 것이 아니고, 기능 안전 인증 체계와도 별개입니다. 아키텍처 전제로 삼기보다 **에이전트-하드웨어 연결 계층이 표준화되는 방향**을 보여주는 신호로 읽는 것이 적절합니다.
 :::
 
 :::caution
@@ -60,7 +60,7 @@ MHS는 2026년 9월 기준 **리서치 프리뷰**이며 적용 대상도 과학
 :::
 
 :::caution
-로봇 파운데이션 모델과 **월드 모델(world model)** 은 2026년 9월 기준 빠르게 발전 중인 초기 영역입니다. 모델명·버전·성능 수치는 벤더 발표마다 크게 바뀌므로, 이 문서는 성숙한 비교가 가능한 범위만 다루고 세부 수치는 공식 출처 링크로 대신합니다.
+로봇 파운데이션 모델과 **월드 모델(world model)** 은 여전히 빠르게 발전 중인 초기 영역입니다. 모델명·버전·성능 수치는 벤더 발표마다 크게 바뀌므로, 이 문서는 성숙한 비교가 가능한 범위만 다루고 세부 수치는 공식 출처 링크로 대신합니다.
 :::
 
 ## 안전 레이어 — 자율주행과 로보틱스
@@ -192,3 +192,5 @@ Physical AI는 한 번 배포하고 끝나는 것이 아니라, 현장 데이터
 - [NVIDIA Omniverse](https://www.nvidia.com/en-us/omniverse/)
 - [NVIDIA 자율주행(DRIVE·Halos) 솔루션](https://www.nvidia.com/en-us/solutions/autonomous-vehicles/)
 - [Anthropic Model Hardware Standard (리서치 프리뷰)](https://www.anthropic.com/news/model-hardware-standard-research-preview)
+- [Anthropic Model Hardware Standard — Arm 공동 개발 (2026년 12월)](https://www.anthropic.com/news/model-hardware-standard-arm)
+- [Google Cloud Gemini Robotics ER 2](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2)

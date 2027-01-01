@@ -46,7 +46,7 @@ Representative implementations:
 
 | Vendor | Service | Based on | Characteristics |
 | --- | --- | --- | --- |
-| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (former [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) end of support) | Envoy | App Mesh reached end of support on September 30, 2026. ECS Service Connect for ECS; VPC Lattice or Istio for EKS/multi-service |
+| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (former [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) end of support) | Envoy | App Mesh reached end of support on September 30, 2026. ECS Service Connect for ECS; VPC Lattice or Istio for EKS/multi-service. [FIPS mode](https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/) enforces only FIPS-approved AES-GCM cipher suites over TLS 1.3 (Dec 2026; EC2 in all supported Regions, Fargate and Managed Instances in AWS GovCloud (US) only) |
 | AWS | [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | AWS native | Manages inter-service connectivity at the VPC level. No sidecar required |
 | Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | Native AKS integration. Managed control plane (Ambient mode not yet supported) |
 | Google Cloud | [Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs) | Istio-based | GKE integration. Managed control plane + data plane |

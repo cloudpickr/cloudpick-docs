@@ -46,7 +46,7 @@ description: "サービスメッシュの概念、サイドカー vs サイド�
 
 | ベンダー | サービス | 基盤 | 特徴 |
 | --- | --- | --- | --- |
-| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (旧[App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html)はサポート終了) | Envoy | App Meshは2026年9月30日にサポート終了。ECSはService Connect、EKS/マルチサービスはVPC LatticeまたはIstioを推奨 |
+| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (旧[App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html)はサポート終了) | Envoy | App Meshは2026年9月30日にサポート終了。ECSはService Connect、EKS/マルチサービスはVPC LatticeまたはIstioを推奨。[FIPSモード](https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/)はTLS 1.3でFIPS承認のAES-GCM暗号スイートのみを許可（2026.12；EC2は対応全リージョン、Fargate・Managed InstancesはAWS GovCloud (US)限定） |
 | AWS | [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | AWSネイティブ | サービス間接続をVPCレベルで管理。サイドカー不要 |
 | Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | AKSネイティブ統合。コントロールプレーンはマネージド(Ambientモード未対応) |
 | Google Cloud | [Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs) | Istioベース | GKE統合。マネージドコントロールプレーン + データプレーン |

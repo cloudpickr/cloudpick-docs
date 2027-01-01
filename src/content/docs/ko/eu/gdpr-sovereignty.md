@@ -63,15 +63,15 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국(2025년 12월 
 **EUCS(European Cybersecurity Certification Scheme for Cloud Services)** 는 ENISA가 주도하는 클라우드 서비스 공통 보안 인증 체계로, 원래 클라우드 벤더의 보안 수준을 EU 전역에서 상호 인정 가능한 등급(Basic/Substantial/High)으로 표준화하려는 목적이었습니다.
 
 :::caution
-**EUCS의 "주권성(Sovereignty) 요건"은 2026년 9월 현재까지 확정되지 않고 논쟁이 진행 중입니다.**
+**EUCS는 아직 최종 채택되지 않은 후보 스킴(candidate scheme)이며, "주권성(Sovereignty) 요건"의 처리 방향도 관련 입법 패키지와 연계해 진행 중입니다.**
 
 - 초기 초안은 최고 등급(High+) 인증에 EU 역외 기업의 지분·지배구조 배제(immunity) 요건을 포함했습니다.
 - 2023년 개정 초안은 이를 완화해 High+ 등급에서만 데이터 현지화를 요구하고, "신뢰할 수 있는 역외 클라우드 제공자" 인증 가능성을 열어두었습니다.
-- 2026년 1월 20일 EU 집행위원회가 발표한 **Cybersecurity Act 2(CSA2) 개정안**은 인증 체계를 기술적 기준 중심으로 재편하는 방향을 제시했으며, 이 흐름 속에서 EUCS·EU5G 스킴 작업이 재개될 것으로 예상됩니다.
-- EUCS 최종안은 여전히 확정되지 않았으며, "주권성 요건을 포함할 것인가"는 EU 회원국 간 이견이 남아있는 사안입니다. **최신 확정 여부는 ENISA·EU 집행위원회 공식 발표를 통해 별도 확인이 필요합니다.**
+- 2026년 1월 20일 EU 집행위원회가 발표한 **Cybersecurity Act 2(CSA2) 개정안**은 인증을 기술적 사이버보안 보증 수단으로 재정립하고, 주권성·비기술적 리스크는 ICT 공급망 보안 프레임워크 및 향후 **Cloud and AI Development Act(CADA)** 로 보완하는 방향을 제시했습니다. 이 입법 맥락 아래에서 EUCS·EU5G 스킴 작업이 재개될 예정입니다.
+- EUCS 최종 채택 시점과 세부 요건은 여전히 확정되지 않았으므로, **최신 확정 여부는 ENISA·EU 집행위원회 공식 발표를 통해 별도 확인이 필요합니다.**
 :::
 
-EUCS는 아직 자발적(voluntary) 인증이지만, NIS2와 Data Act(2024년 1월 발효, 2025년 9월부터 핵심 조항 적용 중)는 회원국·규제 당국이 공공기관·필수/중요 기관에게 EUCS 인증 벤더 사용을 의무화할 수 있는 권한을 부여하고 있어, 향후 조달 요건에 영향을 줄 가능성이 있습니다.
+EUCS는 현행 프레임워크상 자발적(voluntary) 인증이지만, **NIS2 지침 제24조**는 회원국과 EU 집행위원회가 필수·중요 기관에게 유럽 사이버보안 인증 스킴(향후 채택될 EUCS 등) 인증 ICT 서비스 사용을 의무화할 수 있는 권한을 부여합니다. 별도로 **Data Act(Regulation (EU) 2023/2854, 2024년 1월 발효·2025년 9월 12일 적용 개시)** 는 클라우드 전환과 비개인정보의 불법적 역외 정부 접근 방지 요건을 규정하고 있어, 두 법령 모두 향후 EU 클라우드 조달·계약 요건에 직접 영향을 미칩니다.
 
 ## 아키텍처 시사점
 
@@ -87,6 +87,7 @@ EUCS는 아직 자발적(voluntary) 인증이지만, NIS2와 Data Act(2024년 1�
 - [EU 집행위원회 — 적정성 결정 Q&A (한국)](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [EU 집행위원회 — 데이터 보호 적정성 결정 목록](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
 - [EDPB — 한국 적정성 결정 초안 의견 (Opinion 32/2021)](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
+- [EU 집행위원회 — Cybersecurity Package Q&A (2026.1)](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary 완성 발표 (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [Microsoft — 유럽 주권 솔루션 발표 (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)

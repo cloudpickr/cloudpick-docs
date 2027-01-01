@@ -63,15 +63,15 @@ EU欧州委員会は日本（2019年）、韓国（2021年12月）、英国（20
 **EUCS**（European Cybersecurity Certification Scheme for Cloud Services）は、ENISAが主導するクラウドサービス共通セキュリティ認証体系で、本来はクラウドベンダーのセキュリティ水準をEU全域で相互承認可能な等級（Basic/Substantial/High）に標準化することを目的としていました。
 
 :::caution
-**EUCSの「主権性（Sovereignty）要件」は2026年9月現在も確定しておらず、議論が進行中です。**
+**EUCSはまだ最終採択されていない候補スキーム（candidate scheme）であり、「主権性（Sovereignty）要件」の扱いも関連立法パッケージと連動して進行中です。**
 
 - 初期草案は、最高等級（High+）認証にEU域外企業の持分・支配構造の排除（immunity）要件を含んでいました。
 - 2023年の改訂草案はこれを緩和し、High+等級でのみデータローカライゼーションを要求し、「信頼できる域外クラウド提供者」認証の可能性を残しました。
-- 2026年1月20日にEU欧州委員会が発表した**Cybersecurity Act 2（CSA2）改正案**は、認証体系を技術的基準中心に再編する方向性を示しており、この流れの中でEUCS・EU5Gスキームの作業が再開されると見込まれています。
-- EUCSの最終案は依然として確定しておらず、「主権性要件を含めるかどうか」はEU加盟国間で意見の相違が残る事案です。**最新の確定状況はENISA・EU欧州委員会の公式発表を通じて別途確認が必要です。**
+- 2026年1月20日にEU欧州委員会が発表した**Cybersecurity Act 2（CSA2）改正案**は、認証を技術的サイバーセキュリティ保証の手段と位置づけ、主権性や非技術的リスクはICTサプライチェーンセキュリティ枠組みおよび今後の**Cloud and AI Development Act（CADA）** で補完する方向性を示しています。この立法文脈の下でEUCS・EU5Gスキームの作業が再開される見込みです。
+- EUCSの最終採択時期と詳細要件は依然として確定していないため、**最新の確定状況はENISA・EU欧州委員会の公式発表を通じて別途確認が必要です。**
 :::
 
-EUCSは現時点では任意（voluntary）の認証ですが、NIS2とData Act（2024年1月発効、2025年9月から主要条項適用中）は、加盟国・規制当局が公共機関・必須/重要機関に対してEUCS認証ベンダーの使用を義務化できる権限を付与しており、今後の調達要件に影響を与える可能性があります。
+EUCSは現行枠組みでは任意（voluntary）の認証ですが、**NIS2指令第24条**は加盟国およびEU欧州委員会に対し、必須・重要機関へ欧州サイバーセキュリティ認証スキーム（今後採択されるEUCSなど）の認証を受けたICTサービスの利用を義務づけられる権限を付与しています。別途、**Data Act（Regulation (EU) 2023/2854、2024年1月発効・2025年9月12日適用開始）** はクラウド切り替えおよび非個人データへの違法な域外政府アクセス防止要件を定めており、両法令とも今後のEUクラウド調達・契約要件に直接影響します。
 
 ## アーキテクチャへの示唆
 
@@ -87,6 +87,7 @@ EUCSは現時点では任意（voluntary）の認証ですが、NIS2とData Act�
 - [EU欧州委員会 — 十分性認定Q&A（韓国）](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [EU欧州委員会 — データ保護十分性認定リスト](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
 - [EDPB — 韓国十分性認定草案意見（Opinion 32/2021）](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
+- [EU欧州委員会 — Cybersecurity Package Q&A（2026.1）](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary完成発表（2025.2）](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloudリリース発表（2026.1）](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [Microsoft — 欧州主権ソリューション発表（2025.6）](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)

@@ -63,15 +63,15 @@ In response to demand to keep not just data storage location but also **operatin
 **EUCS (European Cybersecurity Certification Scheme for Cloud Services)** is a common security certification framework for cloud services led by ENISA, originally intended to standardize cloud vendors' security levels into EU-wide, mutually recognized tiers (Basic/Substantial/High).
 
 :::caution
-**As of September 2026, EUCS's "sovereignty requirements" remain unsettled and under debate.**
+**EUCS remains an unadopted candidate scheme, and how "sovereignty requirements" are handled is progressing alongside related legislative packages.**
 
 - Early drafts included an immunity requirement excluding non-EU ownership and governance for the highest tier (High+) certification.
 - The 2023 revised draft relaxed this, requiring data localization only for the High+ tier and leaving open the possibility of certifying "trusted non-EU cloud providers."
-- The **Cybersecurity Act 2 (CSA2) amendment** announced by the European Commission on January 20, 2026, proposed reorganizing the certification framework around technical criteria, and work on the EUCS and EU5G schemes is expected to resume within that process.
-- The final EUCS text remains unsettled, and whether it will include sovereignty requirements is still a matter of disagreement among EU member states. **The latest confirmed status must be verified separately through official ENISA and European Commission announcements.**
+- The **Cybersecurity Act 2 (CSA2) proposal** announced by the European Commission on January 20, 2026, reframes certification as technical cybersecurity assurance while complementing it with an ICT supply chain security framework and the upcoming **Cloud and AI Development Act (CADA)** to address sovereignty and non-technical risks. Work on the EUCS and EU5G schemes is expected to resume within that legislative context.
+- Because the final adoption timeline and detailed criteria for EUCS remain unsettled, **the latest confirmed status must be verified separately through official ENISA and European Commission announcements.**
 :::
 
-EUCS remains a voluntary certification for now, but NIS2 and the Data Act (in force since January 2024, with core provisions applicable since September 2025) give member states and regulators the authority to mandate the use of EUCS-certified vendors for public bodies and essential/important entities, which could affect future procurement requirements.
+EUCS remains a voluntary certification under the current framework, but **NIS2 Directive Article 24** empowers Member States and the European Commission to require essential and important entities to use ICT services certified under a European cybersecurity certification scheme (such as a future adopted EUCS). Separately, the **Data Act (Regulation (EU) 2023/2854, in force January 2024, applicable from September 12, 2025)** sets rules on cloud switching and safeguards against unlawful non-EU governmental access to non-personal data; together, both laws directly shape future EU cloud procurement and contractual requirements.
 
 ## Architectural Implications
 
@@ -87,6 +87,7 @@ EUCS remains a voluntary certification for now, but NIS2 and the Data Act (in fo
 - [European Commission — Adequacy Decision Q&A (Korea)](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [European Commission — List of Data Protection Adequacy Decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
 - [EDPB — Opinion on the Draft Korea Adequacy Decision (Opinion 32/2021)](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
+- [European Commission — Cybersecurity Package Q&A (2026.1)](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary Completion Announcement (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud Launch Announcement (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [Microsoft — Announcing European Sovereign Solutions (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)

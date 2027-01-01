@@ -67,13 +67,13 @@ Providers can apply to ACN for qualification of the individual cloud services th
 
 ## Relationship with EUCS — Harmonization Discussions Are Ongoing
 
-Although the four national schemes above operate independently, once the EU-wide **EUCS (European Cybersecurity Certification Scheme for Cloud Services)** is finalized, it is expected to form the basis for mutual recognition among them.
+The European Cybersecurity Certification Scheme for Cloud Services (EUCS) is an EU cloud cybersecurity certification scheme that remains at the pre-adoption stage.
 
-- C5:2020 has already been incorporated as foundational material in designing the requirements for the EUCS Substantial tier.
-- Work on EUCS stalled for years amid disagreement among member states over whether to include a "sovereignty requirement" at the highest (High+) tier, but it is being revived within the amendment process for the **Cybersecurity Act 2 (CSA2)**, announced January 20, 2026.
-- **As of September 2026, EUCS remains unfinalized, and whether it will include a sovereignty requirement is still under debate.** (For further detail, see [GDPR and Data Sovereignty — The Fluid State of the EUCS Certification Scheme](../gdpr-sovereignty/#the-fluid-state-of-the-eucs-certification-scheme).)
+- Article 57 of the current Cybersecurity Act provides that relevant national cybersecurity certification schemes cease to have effect for matters covered by the European scheme on the date set in its implementing act.
+- Cybersecurity Act 2 (CSA2), presented on January 20, 2026, proposes changes to the EU certification framework.
+- The proposed Cloud and AI Development Act (CADA) covers joint procurement by public bodies and sovereignty assurance. See [GDPR and Data Sovereignty](../../eu/gdpr-sovereignty/) for background on EUCS.
 
-Until then, national schemes function as "provisional but market-trusted evidence," with BSI C5 and SecNumCloud in particular serving as the de facto reference points during the transition to EUCS.
+For procurement, check which evidence the authority accepts under current national requirements.
 
 ## National Procurement Gates — Summary
 
@@ -105,5 +105,5 @@ National schemes share the common feature that certification itself is not the g
 - [Google Cloud — ENS Compliance](https://cloud.google.com/security/compliance/ens)
 - [Cloud Italia — Public cloud qualification and the ACN catalogue](https://cloud.italia.it/it/qualificazioni/)
 - [Polo Strategico Nazionale — PNRR migration results](https://www.polostrategiconazionale.it/media/news/centrato-il-target-pnrr-oltre-280-pubbliche-amministrazioni-migrate-al-cloud-sovrano-di-polo-strategico-nazionale/)
-- [ENISA — Candidate EUCS Scheme](https://certification.enisa.europa.eu/)
+- [European Parliamentary Research Service — CADA proposal and EUCS](https://research.europarl.europa.eu/EPRS_BRI%282026%29797046)
 - [ANSSI — SecNumCloud Certification and Qualification Catalogue](https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf)

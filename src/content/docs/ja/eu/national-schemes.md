@@ -67,13 +67,13 @@ ANSSIのカタログには、NumSpotとScaleway SecNumCloudのIaaSも資格取�
 
 ## EUCSとの関係 — 統合議論は進行中
 
-上記4つの国別スキームはそれぞれ独自に運用されていますが、EUレベルの**EUCS(European Cybersecurity Certification Scheme for Cloud Services)** が完成すれば、相互承認の基礎になると見込まれています。
+EUCS（European Cybersecurity Certification Scheme for Cloud Services）は採択前の段階にあるEUクラウドサイバーセキュリティ認証制度です。
 
-- C5:2020は、EUCS Substantial等級要件の設計基礎資料として既に反映されています。
-- EUCSの作業は、最高等級(High+)の「主権性要件」を含めるかどうかをめぐる加盟国間の意見対立で数年間停滞していましたが、2026年1月20日に発表された**Cybersecurity Act 2(CSA2)** 改正の流れの中で再開されつつあります。
-- **2026年9月現在、EUCSは依然として確定しておらず、主権性要件を含めるかどうかは議論が続いています。**(詳しい経緯は[GDPRとデータ主権 — EUCS認証スキームの流動性](../gdpr-sovereignty/#eucs認証スキームの流動性)を参照)
+- 現行Cybersecurity Act第57条は、EU制度が対象とする範囲で、関連する国内サイバーセキュリティ認証制度の効力が実施法令の指定日に終了することを定めています。
+- 2026年1月20日発表のCybersecurity Act 2（CSA2）は、EU認証枠組みの改正案です。
+- Cloud and AI Development Act（CADA）案は公共機関の共同調達と主権保証の枠組みを扱います。EUCSの背景は[GDPRとデータ主権](../../eu/gdpr-sovereignty/)を参照してください。
 
-それまでの間、国別スキームは「暫定的だが市場で信頼される証跡」として機能しており、特にBSI C5とSecNumCloudはEUCS移行期の事実上の基準として参照されています。
+調達時は現行の国内要件に基づいて機関が受理する証明を確認します。
 
 ## 国別調達ゲート — まとめ
 
@@ -105,5 +105,5 @@ ANSSIのカタログには、NumSpotとScaleway SecNumCloudのIaaSも資格取�
 - [Google Cloud — ENS準拠](https://cloud.google.com/security/compliance/ens)
 - [Cloud Italia — 公共部門クラウド資格手続とACNカタログ](https://cloud.italia.it/it/qualificazioni/)
 - [Polo Strategico Nazionale — PNRRの移行結果](https://www.polostrategiconazionale.it/media/news/centrato-il-target-pnrr-oltre-280-pubbliche-amministrazioni-migrate-al-cloud-sovrano-di-polo-strategico-nazionale/)
-- [ENISA — EUCS候補スキーム](https://certification.enisa.europa.eu/)
+- [欧州議会調査局 — CADA案とEUCS](https://research.europarl.europa.eu/EPRS_BRI%282026%29797046)
 - [ANSSI — SecNumCloud認証・資格カタログ](https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf)

@@ -69,11 +69,11 @@ CohereとAleph Alphaは2026年4月に経営統合計画を発表しました。C
 
 ### EuroLLM・OpenEuroLLM — 公開型多言語モデルプロジェクト
 
-民間の商用モデルとは別に、EUは学界・産業界・EuroHPCセンターが共同参加する**公開(open)FMプロジェクト**も支援しています。
+EUは公開多言語モデルの開発を支援しています。EuroLLMはEuroHPCの資源を利用し、EUの全24公用語をカバーするモデルを公開しました。
 
-- **OpenEuroLLM**: 3,740万ユーロ規模のプロジェクトで、チェコのカレル大学(Jan Hajič)が統括し、AMD Silo AIが共同主導する20機関のコンソーシアムが参加します。EUの公用語すべてに対応する完全公開型(データ・コード・重みを公開)LLMファミリーの開発を目標とし、LUMI・Leonardo・MareNostrumなどEuroHPCスーパーコンピュータの学習データを共同でキュレーションします。
-- 2026年3月に発表された1年目の進捗報告は、80億(8B)パラメータモデルを**2026年夏中**に公開する計画を示すとともに、最終モデルの学習用コンピューティング確保を残る課題（open challenge）として挙げています。**文書基準日(2026年10月)時点で、80億パラメータモデルの公開完了有無はプロジェクトの公式発表(openeurollm.eu)による別途確認が必要です。**
-- EU AI法の遵守、欧州の中小企業・スタートアップのアクセス性をプロジェクト設計の目標に明示的に含めている点が、商用モデルとの差別化点です。
+- **OpenEuroLLM** は3,740万ユーロ規模の別の多言語モデル事業です。チェコのカレル大学が統括し、AMD Silo AIが共同主導する20機関のコンソーシアムが参加します。
+- コンソーシアムは2026年12月、初の公式モデルとなる **Prelude 9B** を公開しました。Leonardoで学習したテキスト専用のベースモデルで、指示調整や安全性アラインメントは未実施です。
+- Apache 2.0で配布される範囲には、モデルの重み、学習コード、公開学習データが含まれます。事業は開放性とEU AI Actへの準拠を設計目標に掲げています。
 
 ## ハイパースケーラーEUソブリンクラウドのAIサービス範囲
 
@@ -112,8 +112,8 @@ EUはAI Factoriesによってスタートアップや研究機関の計算資源
 - [Mistral — リージョン推論](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — CohereによるAleph Alpha買収発表 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
 - [Cohere — Aleph Alphaとの経営統合完了（2026年12月）](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
-- [OpenEuroLLM — 1年目の進捗報告](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
-- [AWS — European Sovereign Cloudリリース発表 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [EuroHPC — EuroLLMプロジェクト](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
+- [OpenEuroLLM — Prelude 9B公開](https://openeurollm.eu/blog/prelude-announcement)
 - [AWS — AI FactoriesでのAnthropic・OpenAIモデルのオンプレミス推論提供 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
 - [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
 - [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)

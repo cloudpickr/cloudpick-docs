@@ -7,7 +7,7 @@ description: "Explains the definition of cloud, the IaaS/PaaS/SaaS service model
 
 ## Definition of Cloud
 
-Cloud computing is a service that provides computing resources (servers, storage, networking, and more) on demand over the internet. Used well, it offers advantages in infrastructure build speed, operational efficiency, and cost structure.
+Cloud computing provides on-demand network access to computing resources such as servers, storage, and networking. It can speed up infrastructure provisioning and change how you manage operations and costs.
 
 From an infrastructure provisioning perspective, the process of purchasing servers, installing them in racks, and configuring networks in your own data center can be replaced with API calls. However, preparatory work such as security review, verifying regulatory requirements, and designing access control is still necessary.
 
@@ -23,11 +23,11 @@ Here are the five core characteristics of cloud as defined by NIST.
 
 | Characteristic | Description | Compared to On-Premises |
 | --- | --- | --- |
-| **On-demand self-service** | Create resources within minutes via web console/API | Weeks to months to purchase and install → instant |
-| **Broad network access** | Access from anywhere over the internet using standard protocols | VPN/dedicated line required → not required |
-| **Resource pooling** | Dynamic allocation via multi-tenant model, region-level location assignment | Fixed allocation per department → shared pool |
-| **Rapid elasticity** | Automatic scale up/down based on traffic | Pre-provisioned for peak load → real-time adjustment |
-| **Measured service** | Usage-based pay-as-you-go (per second/hour/GB) | Fixed depreciation cost → variable cost |
+| **On-demand self-service** | Provision resources without contacting provider staff | Self-service requests replace hardware procurement and installation |
+| **Broad network access** | Access resources over a network through standard mechanisms from different client types | Access paths and controls depend on network design |
+| **Resource pooling** | Allocate shared resources dynamically based on demand. Some services allow country- or region-level placement | Can shift from dedicated capacity to a shared pool |
+| **Rapid elasticity** | Expand and shrink capacity quickly to match demand, with automation where supported | Can reduce the need to provision for peak load in advance |
+| **Measured service** | Meter, monitor, and report usage in units appropriate to the service | Metered usage can inform cost allocation |
 
 ## Why Use Cloud
 
@@ -35,15 +35,15 @@ Here are concrete scenarios, compared with on-premises, showing what practical v
 
 ### Elasticity — Instant response to traffic fluctuations
 
-On-premises, you must purchase additional servers weeks in advance before Black Friday or a new service launch. If your forecast is off, you either run short on servers (outage) or have excess (waste).
+If a large event will exceed existing on-premises capacity, secure additional equipment in advance. Forecast errors can leave you with too little or too much capacity.
 
-In the cloud, autoscaling adds or removes servers within minutes based on traffic. Once the event ends, capacity automatically scales down, reducing cost.
+In the cloud, an autoscaling policy can add servers as traffic rises and remove them as demand falls. Scaling speed depends in part on how long instances take to start and become ready.
 
 | Scenario | On-Premises | Cloud |
 | --- | --- | --- |
-| 10x increase in event traffic | Servers must be purchased and installed weeks in advance | Autoscaling responds within minutes |
-| After the event ends | Remaining servers sit idle (depreciation continues) | Automatic scale-down, cost drops immediately |
-| Forecast failure | Server shortage → outage or emergency purchase | Just adjust the limit for instant scaling |
+| 10x increase in event traffic | Use spare capacity or procure equipment in advance | Load-test and apply an autoscaling policy |
+| After the event | Extra equipment may sit idle | Scale-in can lower usage-based compute charges |
+| Forecast error | Capacity shortages can slow or interrupt service | Check quotas, scaling limits, and instance startup times |
 
 ### Scalability — Global service in minutes
 
@@ -136,7 +136,7 @@ CloudPick aims to help you make sound decisions in a multi-cloud environment, ce
 
 ### Standards and Frameworks
 
-- [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/publications/detail/sp/800-145/final) — Official definition of cloud computing
+- [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — Official definition of cloud computing
 - [ISO/IEC 17788 — Cloud computing: Overview and vocabulary](https://www.iso.org/standard/60544.html) — Cloud terminology standard
 - [ISO/IEC 22123 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — Latest standard including multi-cloud
 

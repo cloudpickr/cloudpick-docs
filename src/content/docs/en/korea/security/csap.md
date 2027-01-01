@@ -7,23 +7,23 @@ description: "An overview of Korea's CSAP (Cloud Security Assurance Program), it
 
 ## Overview
 
-CSAP (Cloud Security Assurance Program, 클라우드 서비스 보안인증제) is a mandatory certification that any provider seeking to supply cloud services to Korean government and public institutions must obtain. The Korea Internet & Security Agency (KISA) performs the assessment, evaluating the physical, technical, and administrative security controls of a cloud service.
+CSAP (Cloud Security Assurance Program, 클라우드서비스 보안인증제) is a certification program that verifies the security level of private cloud services supplied to Korean public institutions. The Korea Internet & Security Agency (KISA) is the certifying body, and assessments are performed by KISA and designated evaluation bodies. Under the National Cybersecurity Basic Guidelines as amended in May 2026, public institutions must use private cloud services registered on the National Intelligence Service's (NIS) list of cloud services eligible for adoption (schools excepted).
 
-Certification is categorized by service type — IaaS, SaaS (standard/simplified), and DaaS — and is valid for five years. Since February 2024, a **three-tier High/Medium/Low system** has fully replaced the prior single-standard scheme, with requirements now varying by system criticality.
+Certification is categorized by service type: IaaS, SaaS (standard/simplified), and DaaS. It is valid for five years, with a follow-up assessment every year. A January 2023 amendment to the MSIT notice introduced a **three-tier High/Medium/Low system**, but the current notice contains only the Low-tier criteria. Until the High and Medium tiers take effect, providers can still apply for the existing type-based certifications.
 
 :::caution
-In April 2026, the Ministry of Science and ICT (MSIT) and the National Intelligence Service (NIS) jointly announced that they would restructure the CSAP system into a unified, NIS-led verification framework. The tier system and certification status described below reflect this document's review date (September 2026); procedures will change following the restructuring, planned to take effect in July 2027. See [2026 Restructuring — Toward a Unified NIS Verification System](#2026-restructuring--toward-a-unified-nis-verification-system) for details.
+In April 2026, the Ministry of Science and ICT (MSIT) and the NIS jointly announced that they would restructure the CSAP system into a unified, NIS-led verification framework. The tier system and certification status below were checked on January 1, 2027. Procedures will change after full implementation, planned for the second half of 2027. See [2026 Restructuring — Toward a Unified NIS Verification System](#2026-restructuring--toward-a-unified-nis-verification-system) for details.
 :::
 
 ## Tier System (High/Medium/Low)
 
 | Tier | Target systems | Key requirements |
 | --- | --- | --- |
-| **High** | Systems directly tied to core national interests such as security and diplomacy, and internal administrative systems at government agencies | Blocks external networks (effectively mandating a private cloud), adds four requirements: integrated security audit log management, automated account/access rights management, and automated security patching |
-| **Medium** | General public-sector systems that process personal data or sensitive information | Carries forward the existing IaaS certification level. Clarifies requirements for system isolation and physical zone separation. Requires physical network separation and domestic residency of operating personnel |
-| **Low** | Systems handling public data that contains no personal information | Introduced in 2024. Reasonably relaxes requirements relative to the High/Medium tiers, serving as an entry point for foreign cloud providers |
+| **High** | Systems containing information on major national interests (security, defense, diplomacy) or sensitive information such as investigations and trials, and systems running internal administrative work | Physical zone separation. Certification criteria not yet in the notice |
+| **Medium** | Systems that contain or operate non-public work data | Physical zone separation. Certification criteria not yet in the notice |
+| **Low** | Systems operating open public data that contains no personal information | Physical or logical zone separation. Introduced in January 2023, 64 controls (30 for SaaS) |
 
-All three tiers commonly require **domestic data storage (localization)**, **support for Korean-developed encryption algorithms (ARIA, SEED, etc.)**, and **domestic residency of operating personnel**. The Medium and High tiers additionally require physical network separation, which has acted as a barrier to entry for hyperscalers that rely on their standard global regional infrastructure.
+The target systems and zone separation methods in the table follow the system criticality criteria (Annex 4) of the National Cybersecurity Basic Guidelines. For private clouds used by public institutions, **data and administrative personnel must be located in Korea** regardless of tier. CSAP also requires **validated national-standard cryptography** for encrypting important data. Because the High and Medium tiers need physical zone separation, a configuration that uses shared global region infrastructure as-is is unlikely to meet them.
 
 ## Vendor Certification Status
 

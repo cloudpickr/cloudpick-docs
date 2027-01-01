@@ -17,7 +17,7 @@ description: "クラウドベンダーへの依存を理解し、データ/ア�
 
 [AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud-fsi/vendor-lockin.html)も同様の立場を示しています——「*依存の防止は、技術的な決定よりも組織の人材・プロセスに大きく依存する*」。
 
-## 依存の4つの側面
+## 依存の5つの側面
 
 | 側面 | 説明 | 例 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ description: "クラウドベンダーへの依存を理解し、データ/ア�
 | --- | --- | --- |
 | コンテナオーケストレーション | Kubernetes (EKS/AKS/GKE/OKE) | ECS、Service Fabric |
 | リレーショナルDB | PostgreSQL/MySQL互換（Aurora PostgreSQL、Cloud SQL） | Cosmos DB独自API、DynamoDB |
-| キャッシュ | Valkey/Redis互換（ElastiCache、Cache for Redis） | ベンダー独自キャッシュ |
+| キャッシュ | Valkey/Redis互換（ElastiCache、Azure Managed Redis、Memorystore） | ベンダー独自キャッシュ |
 | メッセージキュー | Kafka互換（MSK、Event Hubs for Kafka） | SQS、Service Bus |
 | コンテナイメージ | OCI標準イメージ（ECR、ACR、Artifact Registry） | ベンダー専用デプロイフォーマット |
 | 認証 | OIDC/SAML | ベンダー専用SDK認証 |
@@ -101,7 +101,7 @@ graph LR
 
 - **標準フォーマット** — Parquet、Avro、JSON、CSV
 - **定期バックアップを中立的な場所に保存** — 別リージョン/ベンダー/オンプレミス
-- **イグレスコストの認識** — ペタバイト級のデータはイグレスコストが数万〜数十万ドル（USD）に達する場合があります。なお、AWS・Azure・Google Cloudはいずれも他クラウド／オンプレミスへ完全に移行する場合のイグレスコストを免除しています（AWS・Azureは2024年3月、Google Cloudは2024年1月）。Google Cloudは2025年9月にEU/UKのマルチクラウド環境向けにData Transfer Essentialsを提供し、常時のイグレスコストも免除しています（EU Data Act対応）
+- **イグレスコストの認識** — ペタバイト級のデータはイグレスコストが数万〜数十万ドル（USD）に達する場合があります。なお、AWS・Azure・Google Cloudはいずれも他クラウド／オンプレミスへ移行する場合のイグレスコストを免除しており（Google Cloudは2024年1月、AWS・Azureは2024年3月。AWS・Google Cloudは特定サービス単位の移行も対象）、EU Data Act（第29条）は2027年1月12日から切り替え手数料の課金を全面禁止します。並行マルチクラウド転送については、EU/UK（AzureはEEA・EFTA・UK）でGoogle CloudがData Transfer Essentialsにより要件を満たすトラフィックを当初無料で提供し（2025年9月開始）、Azureは実費ベース（at-cost）のデータ転送料金を提供しています
 - **オフライン転送の活用** — [ストレージマイグレーション](../../storage/migration/)を参照
 
 ## Exit実行計画
@@ -179,7 +179,7 @@ graph LR
 
 ### 標準および規制
 
-- [CNCF Cloud Native Trail Map](https://landscape.cncf.io/)
+- [CNCF Cloud Native Landscape](https://landscape.cncf.io/)
 - [EU DORA (Digital Operational Resilience Act)](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESAs CTPP指定および監督フレームワーク](https://www.esma.europa.eu/dora-oversight) — 2025年11月に最初のCTPP指定リストを公開
 - [Martin Fowler — Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)

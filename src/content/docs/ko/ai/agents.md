@@ -11,13 +11,13 @@ description: "AI 에이전트의 개념, 아키텍처, 프로토콜, 벤더 플�
 AI가 처음이라면 [AI 시작하기](../../ai/getting-started/)와 [프롬프트 엔지니어링](../../ai/prompt-engineering/)을 먼저 읽어보세요. 이 문서는 그 위에서 동작하는 자율 에이전트의 개념·아키텍처·벤더 플랫폼에 초점을 둡니다. 조직 도입 전략은 [에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
 :::
 
-기존 LLM은 **한 번의 프롬프트 → 한 번의 응답** 구조입니다. AI 에이전트는 **목표를 받으면 스스로 계획하고, 도구를 호출하며, 결과를 검증하고, 필요하면 재시도하는** 자율적 실행 루프를 갖습니다.
+단일 프롬프트로 답을 받는 방식과 달리, AI 에이전트는 목표를 달성하기 위해 도구를 호출하고 그 결과에 따라 다음 단계를 결정할 수 있습니다.
 
 | 구분 | LLM 프롬프팅 | AI 에이전트 |
 | --- | --- | --- |
 | 실행 방식 | 단일 요청-응답 | 다단계 루프 (관찰→사고→행동→반복) |
 | 외부 연동 | 제한적 | 도구 호출 (API, DB, 파일시스템) |
-| 자율성 | 사용자가 매 단계 지시 | 목표만 주면 스스로 분해·실행 |
+| 자율성 | 다음 요청은 사용자가 지정 | 허용 범위와 승인 정책 안에서 후속 작업 선택 |
 
 **에이전트가 불필요한 경우:** 단순 질의응답, 정형화된 파이프라인(Step Functions 등), 실시간 응답이 필요한 경우.
 
@@ -29,33 +29,33 @@ AI가 처음이라면 [AI 시작하기](../../ai/getting-started/)와 [프롬프
 | --- | --- | --- | --- |
 | **Desktop Agent** (업무) | 전 직원 | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | 로컬 파일·앱 접근, Computer Use, MCP 커넥터 |
 | **Coding Agent** (개발) | 엔지니어링 | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | 터미널/IDE/Git, 코드 생성·수정·테스트·PR |
-| **자율 운영 에이전트** | DevOps/보안/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | 수 시간–수 일 자율 실행, 사람 상시 감독 없음 |
+| **자율 운영 에이전트** | DevOps/보안/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | 실행 시간과 승인 조건은 제품 및 작업별로 다름 |
 
 ### Desktop Agent — 왜 등장했는가
 
-LLM 채팅은 브라우저 안에 갇혀 있었습니다. Desktop Agent는 로컬 파일 접근, OS 조작(Computer Use), 외부 도구 연결(MCP), 장시간 자율 실행으로 이 한계를 넘습니다.
+Desktop Agent는 제품에 따라 로컬 파일·앱, 브라우저, 외부 커넥터를 사용하고 여러 단계의 작업을 수행합니다.
 
 | 구분 | 셀프호스팅 (OpenClaw, Hermes 등) | 관리형 (Claude Cowork, Quick, Copilot) |
 | --- | --- | --- |
-| 배포 | 사용자 직접 설치 | IT가 MDM/SSO로 중앙 배포 |
+| 배포 | 설치·업데이트를 직접 관리 | 제품에 따라 MDM·SSO로 중앙 관리 |
 | 모델 | 로컬/개인 API 키 | 벤더 호스팅 (프론티어 모델) |
-| 데이터 통제 | 로컬 제어 (조직 정책 적용 어려움) | DLP, 커넥터 허용 목록, 감사 로그 |
-| 장점 | 프라이버시, 커스터마이징 | 거버넌스, 프론티어 모델, 기업 도구 통합 |
+| 데이터 통제 | 로컬과 연결 서비스의 정책을 직접 설정 | 제품·플랜에 따라 DLP, 커넥터 제한, 감사 로그 제공 |
+| 장점 | 실행 환경과 도구 구성의 유연성 | 관리 기능과 기업 도구 연동을 활용 가능 |
 
-**Claude Cowork 현황 (2026.09):** macOS/Windows GA(4월) → 웹·iOS·Android + 클라우드 리모트 세션(7월) → 데스크톱 앱 사이드 패널 내장 브라우저(8월 말 발표, Pro/Max/Team 순차 롤아웃). 디바이스 간 세션 연속성과 Artifacts 공유 지원.
+[Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)는 웹·데스크톱·모바일에서 쓸 수 있으며 세션은 클라우드에서 실행됩니다. 연결한 로컬 파일 작업에는 해당 컴퓨터의 Claude Desktop 앱이 열려 있어야 합니다.
 
 :::note
-엔터프라이즈 Desktop Agent의 만족도는 **모델 성능보다 IT의 데이터소스 연결 범위**에 좌우됩니다. 이 세팅을 조직 단위로 체계적으로 하는 것이 AX입니다 — [에이전트 도입 가이드](../../ai/agent-adoption/) 참고.
+도입 평가에서는 모델과 함께 데이터소스 연결 범위, 파일 접근 권한, 승인·감사 기능을 검토하세요. 조직 차원의 적용 절차는 [에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
 :::
 
 ### 자율 운영 에이전트
 
-각 클라우드 벤더가 도메인 특화 자율 에이전트를 출시하고 있습니다. AWS는 "Frontier Agent", Microsoft는 "Copilot Agents", Google은 "AI Agents"로 브랜딩합니다.
+에이전트의 업무 범위와 실행 권한은 도메인 및 제품별로 확인하세요.
 
 | 도메인 | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
-| 보안 | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (일부 GA·신규 일부 프리뷰) |
-| DevOps/SRE | AWS Ops Agent (GA, 이전 명칭 AWS DevOps Agent) | Azure Copilot | — |
+| 보안 | AWS Security Agent (GA) | Security Copilot Phishing Triage (GA) | Google SecOps Triage and Investigation (GA) |
+| DevOps/SRE | AWS Ops Agent (GA, 이전 AWS DevOps Agent) | Azure Copilot Troubleshooting Agent (GA) | Gemini Cloud Assist investigations (Preview, 지원 계약 또는 접근 승인 필요) |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot 비용 최적화 | — |
 | 코딩 | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
@@ -66,28 +66,28 @@ LLM 채팅은 브라우저 안에 갇혀 있었습니다. Desktop Agent는 로�
 
 ### 상시 가동 프로액티브 에이전트로의 전환
 
-2026년 들어 주요 벤더가 일제히 같은 방향으로 제품을 옮겼습니다 — **요청에 응답하는 챗봇**에서, 사용자가 지시하지 않아도 **스스로 먼저 움직이는(프로액티브) 상시 가동(always-on) 에이전트**로의 전환입니다. 여기서 "상시 가동"은 앱을 닫아도 백그라운드에서 계속 실행된다는 뜻이고, "프로액티브"는 사용자의 명령을 기다리지 않고 먼저 할 일을 제안·수행한다는 뜻입니다.
+상시 가동 에이전트는 백그라운드에서 작업을 이어갈 수 있습니다. 프로액티브 에이전트는 일정이나 이벤트에 따라 작업을 제안하거나 실행할 수 있습니다.
 
-이들 제품은 네 가지 공통 특징을 보입니다.
+제품을 비교할 때 다음 기능과 제약을 확인하세요.
 
-- **백그라운드 실행** — 사용자가 자리를 비워도 작업을 계속합니다.
-- **전용 실행 환경** — 각 에이전트가 전용 클라우드 컴퓨터나 VM에서 동작합니다.
-- **선제적 점검** — 연결된 앱(메일·캘린더 등)을 주기적으로 확인해 먼저 제안합니다.
-- **민감 행동 통제** — 발송·결제·삭제 같은 행동에 대해 사람의 승인과 감사 추적을 지원합니다(승인을 강제할지는 제품·조직 설정에 따라 다릅니다).
+- **백그라운드 실행** — 앱을 닫거나 기기가 꺼진 상태에서 계속 실행할 수 있는지 확인합니다.
+- **실행 환경** — 클라우드 실행과 로컬 기기 접근에 필요한 조건을 확인합니다.
+- **선제적 점검** — 연결 앱의 이벤트나 예약 일정으로 실행을 시작할 수 있는지 확인합니다.
+- **민감 행동 통제** — 발송·결제·삭제에 적용할 수 있는 승인 및 감사 기능을 확인합니다.
 
 아래는 각 벤더의 대표 제품입니다. "구분"은 소비자용인지 기업용인지를 나타냅니다.
 
 | 제품 | 벤더 | 공개 | 구분 | 거버넌스·보안 특징 |
 | --- | --- | --- | --- | --- |
 | [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) | Meta | 2026.09 | 소비자 | 전용 Secure VM에서 동작. 별도 Sentinel 에이전트가 외부 송신을 승인하고, 자격증명을 노출하지 않고 사용 |
-| [Scout / Autopilot](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) | Microsoft | 2026.06–09 | 기업 | "Autopilots" 신규 분류. 에이전트별 Entra ID, 자격증명 로그 삭제, Purview DLP 실시간 적용. 민감 행동 승인은 조직 설정에 따름 |
+| [Autopilot](https://learn.microsoft.com/copilot/autopilot/requirements) (이전 Scout) | Microsoft | 2026.06–09 | 기업 | 별도 에이전트 ID와 승인 제어. Frontier Preview에서 제공 |
 | [Quick 상시 에이전트](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) | AWS | 2026.09 | 기업 | 스케줄·모니터링 에이전트가 클라우드에서 상시 실행. 관리자 제어(MDM·권한), Purview DLP 연동 |
-| [Gemini Spark / Daily Brief](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) | Google | 2026.05 (I/O) | 소비자 | 24/7 프로액티브, 데일리 브리프. macOS 앱이 로컬 머신에서 동작 |
-| [dots](https://openai.com/devday/2026/) | OpenAI | 2026.09 (DevDay) | 소비자 | DevDay 2026에서 공개된 상시 가동 에이전트 |
-| [Claude Duet](https://claude.com/resources/articles/claude-duet) | Anthropic | 2026.10 | 소비자/프로 | Opus 5.5 기반, 데일리 브리프. 민감 행동 전 사용자 확인. 미국 Pro/Max 리서치 프리뷰(웨이트리스트) |
+| [Gemini Spark / Daily Brief](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) | Google | 2026.05 (I/O) | 소비자 | 클라우드 백그라운드 실행. Mac 앱에서 권한을 부여한 로컬 파일 사용 가능 |
+| [dots](https://openai.com/index/introducing-dots/) | OpenAI | 2026.09 (DevDay) | 소비자/기업 | 상시 가동 클라우드 실행. ChatGPT Plus·Pro·Business·Enterprise 지원 |
+| [Claude Duet](https://claude.com/resources/articles/claude-duet) | Anthropic | 2026.10 | 소비자/팀 | 민감 행동 전에 사용자 확인. 지원 국가의 Pro·Max·Ultra·Team에서 대기 명단 없이 제공 |
 
 :::note
-이 전환의 핵심은 모델 성능이 아니라 **행동 경계와 거버넌스**입니다. 기업용 제품(Scout/Autopilot, Quick)은 공통적으로 거버넌스 ID, DLP 실시간 적용, 민감 행동 승인 구성을 강조합니다. 조직 도입 시 적용할 행동 경계·승인 정책·감사는 [에이전트 도입 가이드](../../ai/agent-adoption/)를, 비인간 ID 관리는 같은 문서의 "에이전트 ID" 항목을 참고하세요.
+조직 도입 시 에이전트 ID, DLP 적용 지점, 민감 행동 승인, 감사 로그를 확인하세요. 적용할 정책과 비인간 ID 관리 방법은 [에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
 :::
 
 :::caution
@@ -111,23 +111,23 @@ LLM 채팅은 브라우저 안에 갇혀 있었습니다. Desktop Agent는 로�
 
 | 프로토콜 | 역할 | 핵심 |
 | --- | --- | --- |
-| [MCP](https://modelcontextprotocol.io/) | 에이전트 → 도구/데이터 | **2026-07-28 스펙**: 스테이트리스 코어, Extensions 프레임워크, Tasks, MCP Apps. 월 4억+ SDK 다운로드 |
-| [A2A](https://github.com/google-a2a/A2A) | 에이전트 → 에이전트 (크로스 벤더) | v1.0 (2026.03 GA). 멀티프로토콜 바인딩, 서명된 Agent Card, 150+ 참여 조직. IBM의 ACP가 2025년 8월 A2A로 통합됨(Linux Foundation) |
+| [MCP](https://modelcontextprotocol.io/) | 에이전트 → 도구/데이터 | 2026-07-28 스펙. 스테이트리스 코어와 확장 프레임워크 |
+| [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/) | 에이전트 → 에이전트 (크로스 벤더) | v1.0 (2026.03 안정판). 멀티프로토콜 바인딩과 서명된 Agent Card |
 
-두 프로토콜 모두 [AAIF (Linux Foundation)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) 거버넌스 하에 있습니다.
+MCP와 A2A는 [Agentic AI Foundation](https://aaif.io/blog/where-a2a-fits-in-the-open-agent-ecosystem)의 프로젝트입니다.
 
 ### MCP 2026-07-28 주요 변경
 
-MCP 출시 이래 최대 규모 개정입니다. 핵심 변경:
+2026-07-28 개정판의 주요 변경입니다.
 
 - **스테이트리스 코어** — 프로토콜 수준 세션(`Mcp-Session-Id`)과 `initialize` 핸드셰이크 제거. 서버리스/엣지 배포 가능
-- **Extensions 프레임워크** — 역방향 DNS 식별자로 독립 버전 관리. Tasks, MCP Apps가 공식 Extension으로 졸업
-- **Tasks** — 비동기 장기 실행 작업을 위한 표준 라이프사이클
-- **MCP Apps** — 서버 렌더링 인터랙티브 UI를 호스트에서 샌드박스 실행
+- **Extensions 프레임워크** — 역방향 DNS 식별자로 확장을 구분하고 코어 스펙과 독립적으로 버전 관리
+- **Tasks** — 실험 기능을 코어에서 공식 확장으로 이동. 장기 실행 작업의 상태 확인을 지원
+- **MCP Apps** — 호스트가 서버에서 받은 인터랙티브 UI를 샌드박스에서 렌더링
 - **인증 강화** — OAuth 2.1 기반 권한 부여 개선
 - **공식 폐기 정책** — Roots, Sampling, Logging이 deprecated 표시
 
-AgentCore Gateway, Claude 제품군에서 이미 지원 중입니다.
+AgentCore Gateway는 2026-07-28 개정판을 지원합니다. 도입 시 클라이언트·서버의 지원 버전과 확장을 각각 확인하세요.
 
 ---
 
@@ -258,6 +258,6 @@ Claude Code는 100만(1M) 토큰 컨텍스트를 지원합니다(2026년 3월 GA
 - [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry)
 - [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/)
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
-- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://github.com/google-a2a/A2A)
+- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/)
 - [Kiro](https://kiro.dev/) · [Claude Code](https://github.com/anthropics/claude-code) · [Codex](https://openai.com/codex/)
 - 프로액티브 에이전트: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home·Code·Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)

@@ -31,25 +31,25 @@ The target systems and zone separation methods in the table follow the system cr
 
 | Vendor | Certified tier | Date obtained | Notes |
 | --- | --- | --- | --- |
-| Microsoft Azure | Low | December 2024 | First of the three hyperscalers to obtain certification |
-| Google Cloud | Low | February 2025 | |
-| AWS | Low | March 28, 2025 | Covers compute, storage, networking, database, and security services in the Seoul region |
-| OCI (Oracle) | Preparing, targeting Medium tier | — | Reports indicate OCI is preparing to apply for Medium tier or higher, aiming at database-centric workloads, but official confirmation of completion is still needed |
+| Microsoft Azure | Low (IaaS) | November 20, 2024 | First global CSP to obtain certification |
+| Google Cloud | Low | January 22, 2025 | Covers IaaS and PaaS in the Seoul region |
+| AWS | Low | March 28, 2025 | Covers the Seoul region. Valid until March 27, 2030 |
+| OCI (Oracle) | No certification found | — | Not in KISA's list of issued certificates (checked January 1, 2027) |
 
-By the first half of 2025, all three of AWS, Azure, and Google Cloud had obtained CSAP Low-tier certification, opening a path for Korean public institutions to use hyperscalers for public data systems that do not handle personal information. Note, however, that the Low tier cannot be applied to systems handling sensitive information.
+AWS, Azure, and Google Cloud all obtained Low-tier certification between November 2024 and March 2025. The Low tier targets open data systems that contain no personal information. Note that it cannot be applied to systems handling non-public work data.
 
 ### Domestic CSPs
 
 | Vendor | Status |
 | --- | --- |
-| Naver Cloud | Holds CSAP certification for numerous IaaS/SaaS services. Continues to participate in government programs, including the public-sector SaaS development and verification program |
-| KT Cloud | KT G-Cloud (IaaS) has held CSAP certification from October 2021 through October 2026 |
-| NHN Cloud | Has obtained CSAP certification for its OpenStack-based infrastructure, expanding its share of the public cloud market |
-| Samsung SDS | The Samsung Cloud Platform holds CSAP certification and participates in public-sector projects linked with the National Information Resources Service (NIRS), among others |
-| Kakao Cloud | Previously held CSAP certification, but is reported not to have expressed intent to participate in the 2025 public-sector SaaS development and verification program |
+| Naver Cloud | Holds IaaS certification (valid until February 23, 2027), plus SaaS and DaaS certifications |
+| KT Cloud | Holds IaaS certification for public institutions (valid until October 19, 2031), plus DaaS certification |
+| NHN Cloud | Holds two IaaS certifications (valid until December 12, 2027 and February 26, 2030), plus DaaS certification |
+| Samsung SDS | Holds IaaS certification for Samsung Cloud Platform (valid until August 27, 2029), plus DaaS certification |
+| Kakao Cloud | Holds IaaS certification for public institutions (valid until June 8, 2031) |
 
 :::note
-Public-sector SaaS has faced a **duplicate certification problem**, requiring separate CSAP certification for each underlying IaaS environment it runs on. For example, offering a service across KT Cloud, NHN Cloud, and the NIRS Daegu center (Samsung SDS environment) has required obtaining three to four duplicate certifications — one of the factors behind the push to restructure the system.
+The status above reflects KISA's list of issued certificates as checked on January 1, 2027. CSAP certificates are issued **per service and certification scope**, not for a provider as a whole. Before signing a contract, check that the service you plan to use is in scope and whether the certificate expires during the contract term.
 :::
 
 ## 2026 Restructuring — Toward a Unified NIS Verification System

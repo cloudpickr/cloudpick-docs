@@ -20,7 +20,7 @@ description: "転送中/保存時の暗号化、WAF、ネットワークセキ�
 | 区間 | 方法 | 備考 |
 | --- | --- | --- |
 | **ユーザー ↔ サービス** | TLS/HTTPS | CDN、LBでTLS終端。無料証明書の提供 (ACM、Let's Encryptなど) |
-| **サービス ↔ サービス** | mTLS、VPC内部通信 | サービスメッシュ(Istio、App Mesh)による自動mTLS |
+| **サービス ↔ サービス** | mTLS、VPC内部通信 | サービスメッシュ(Istioなど)による自動mTLS。AWS App Meshは2026.09.30にサポートが終了 |
 | **リージョン ↔ リージョン** | ベンダーバックボーン暗号化 | AWS/Azure/Google Cloudいずれもリージョン間トラフィックを自動暗号化 |
 | **オンプレミス ↔ クラウド** | VPN (IPsec) / 専用線 | Direct Connect、ExpressRoute、Cloud Interconnect |
 
@@ -61,10 +61,10 @@ description: "転送中/保存時の暗号化、WAF、ネットワークセキ�
 
 | ベンダー | 状況 | 参考 |
 | --- | --- | --- |
-| AWS | KMS API接続でECDHとML-KEMを組み合わせたハイブリッドTLSに対応。S3エンドポイントもハイブリッドTLSに対応（一部エンドポイントを除く）。2026年10月からKMSのML-KEMキーで共有秘密をカプセル化・復元可能（UAE・バーレーン・中国リージョンを除く） | [AWS KMS ML-KEM発表](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [ハイブリッドTLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) |
-| Azure | Microsoft Quantum Safe Program。SymCryptライブラリにML-KEM/ML-DSAを実装。TLS 1.3ハイブリッド鍵交換に対応 | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
+| AWS | KMS API接続でECDHとML-KEMを組み合わせたハイブリッドTLSに対応。S3エンドポイントもハイブリッドTLSに対応（一部エンドポイントを除く）。2026年10月からKMSのML-KEMキーで共有秘密をカプセル化・復元可能（UAE・バーレーン・中国リージョンを除く）。2026年12月からAmazon SESエンドポイントもTLS 1.3ハイブリッド鍵交換(ML-KEM)に対応 | [AWS KMS ML-KEM発表](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [ハイブリッドTLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) · [SES PQ-TLS発表](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/) |
+| Azure | Microsoft Quantum Safe Program。SymCryptライブラリにML-KEM/ML-DSAを実装し、SymCrypt-OpenSSL 1.9.0でTLSハイブリッド鍵交換に対応。2033年の移行完了が目標。Azure Front Doorはクライアント↔エッジ間TLS 1.3のハイブリッド鍵交換がGA(2026年11月、[CDN](../../networking/cdn/)参照) | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
 | Google Cloud | Cloud KMSでPQCデジタル署名(ML-DSA・SLH-DSA)がGA、非対称PQCインサイトダッシュボードがGA。量子耐性鍵インポート(ML-KEM/X-Wing)はプレビュー。Chrome/BoringSSLへML-KEMハイブリッドの展開完了 | [Cloud KMSリリースノート](https://cloud.google.com/kms/docs/release-notes) |
-| OCI | OCI VaultなどでPQCアルゴリズムのロードマップを発表。Oracle Database TLSハイブリッドモードなどは公式ロードマップ・リリースノートに基づき確認 (具体的な製品ドキュメントが公開され次第リンクを差し替え) | [Oracle Security](https://www.oracle.com/security/) (総合ハブ。PQC専用ページは公式ドキュメントで確認) |
+| OCI | Oracle AI Database 26aiはTLS 1.3でML-KEMに対応(両端が対応する場合はハイブリッドML-KEM + ECDHEが既定)。19cはRU 19.32以降が必要。OCI Vaultなどインフラサービスのポスト量子暗号対応は公式ドキュメントで確認できない | [Oracle Database PQC](https://www.oracle.com/security/database-security/pqc/) |
 
 ### PQC移行戦略
 
@@ -84,8 +84,8 @@ PQC移行は数年単位のプロジェクトです。今すぐすべてのシ�
 | ベンダー | 製品 | GPU機密コンピューティング | 参考 |
 | --- | --- | --- | --- |
 | AWS | [Nitro Enclaves](https://aws.amazon.com/ec2/nitro/nitro-enclaves/) | — (Nitroアーキテクチャ自体がハイパーバイザー分離) | [AWS Nitro](https://aws.amazon.com/ec2/nitro/) |
-| Azure | [Confidential VMs (AMD SEV-SNP, Intel TDX)](https://learn.microsoft.com/azure/confidential-computing/) | **NCC H100 v5** — NVIDIA H100機密GPU | [Azure Confidential Computing](https://azure.microsoft.com/solutions/confidential-compute/) |
-| Google Cloud | [Confidential VMs (AMD SEV, Intel TDX)](https://cloud.google.com/confidential-computing) | **A3 Confidential VM** — H100機密GPU | [GCP Confidential Computing](https://cloud.google.com/confidential-computing/docs) |
+| Azure | [Confidential VMs (AMD SEV-SNP, Intel TDX)](https://learn.microsoft.com/azure/confidential-computing/) | **NCCadsH100v5** — NVIDIA H100機密GPU (AMD SEV-SNP) | [Azure Confidential Computing](https://azure.microsoft.com/solutions/confidential-compute/) |
+| Google Cloud | [Confidential VMs (AMD SEV, SEV-SNP, Intel TDX)](https://cloud.google.com/confidential-computing) | **A3 High** — H100機密GPU (Intel TDX)、**G4** — RTX PRO 6000 (AMD SEV) | [GCP Confidential Computing](https://cloud.google.com/confidential-computing/docs) |
 | OCI | [Confidential Computing (AMD SEV)](https://docs.oracle.com/en-us/iaas/Content/Compute/References/confidential_compute.htm) | — | [OCI Compute](https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm) |
 
 **主な活用事例:**
@@ -94,7 +94,7 @@ PQC移行は数年単位のプロジェクトです。今すぐすべてのシ�
 - データ主権が厳格なワークロード (ソブリンクラウド＋機密コンピューティングの組み合わせ)
 
 :::note
-機密コンピューティングを活用したAIワークロード保護については[AIセキュリティ — 機密AI推論](../../security/ai-security/)を、データ主権関連のソブリンクラウドについては[ランディングゾーン — ソブリンランディングゾーン](../../governance/landing-zone/#ソブリンランディングゾーン-sovereign-landing-zone)を参照してください。
+AIワークロード固有のセキュリティ脅威とガードレールについては[AIセキュリティ](../../security/ai-security/)を、データ主権関連のソブリンクラウドについては[ランディングゾーン — ソブリンランディングゾーン](../../governance/landing-zone/#ソブリンランディングゾーン-sovereign-landing-zone)を参照してください。
 :::
 
 ## ワークロードセキュリティ
@@ -114,7 +114,7 @@ Security Groups/NSG/Firewall Rulesなどネットワークファイアウォー�
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) | ALB/CloudFront/API Gatewayに接続。マネージドルール＋カスタムルール |
-| Azure | [Azure WAF](https://learn.microsoft.com/azure/web-application-firewall/overview) (Front Door / App Gateway) | OWASP CRS 3.2を標準提供。ポリシーベースの管理 |
+| Azure | [Azure WAF](https://learn.microsoft.com/azure/web-application-firewall/overview) (Front Door / App Gateway) | マネージドDRSを提供(最新2.2、OWASP CRS 3.3.4ベース)。ポリシーベースの管理。App Gateway v2 WAFのIPv6検査は[ロードバランサー](../../networking/load-balancer/)を参照 |
 | Google Cloud | [Cloud Armor](https://cloud.google.com/armor/docs) | DDoS＋WAF統合。事前構成済みWAFルール＋適応型保護(ML) |
 | OCI | [OCI WAF](https://docs.oracle.com/en-us/iaas/Content/WAF/home.htm) | Load Balancer/Edge連携。OWASPルールセットを提供 |
 
@@ -122,14 +122,14 @@ Security Groups/NSG/Firewall Rulesなどネットワークファイアウォー�
 
 [OWASP Top 10](https://owasp.org/Top10/)は、Webアプリケーションで最も一般的なセキュリティ脅威をまとめた業界標準です。各ベンダーのWAFは、これらの脅威に対応する**マネージドルールセット**を提供しています。
 
-以下は、OWASP Top 10のうち**WAFルールで緩和可能な主要項目**を抜粋したものです:
+以下は、OWASP Top 10:2025のうち**WAFルールで緩和可能な主要項目**を抜粋したものです:
 
 | OWASP Top 10脅威 | WAFルールでの対応 | ベンダー別マネージドルール |
 | --- | --- | --- |
-| A01 — Broken Access Control | パストラバーサル、強制ブラウジングの遮断 | AWS Managed Rules (Core)、Azure CRS、Cloud Armor事前構成ルール |
-| A03 — Injection (SQL/XSS) | SQL Injection、XSSパターンマッチング | AWS SQLi/XSS Rule Group、Azure CRS、Cloud Armor `sqli-v33-stable` |
-| A05 — Security Misconfiguration | 既知の脆弱な経路の遮断 | AWS Known Bad Inputs、Azure CRS |
-| A06 — Vulnerable Components | 既知のCVEエクスプロイトの遮断 | AWS Managed Rules (CVE)、Azure Bot Manager |
+| A01 — Broken Access Control | パストラバーサル、強制ブラウジングの遮断 | AWS Managed Rules (Core)、Azure DRS、Cloud Armor事前構成ルール |
+| A02 — Security Misconfiguration | 既知の脆弱な経路の遮断 | AWS Known Bad Inputs、Azure DRS |
+| A03 — Software Supply Chain Failures | 既知のCVEエクスプロイトの遮断 | AWS Known Bad Inputs(Log4jなど)、Azure DRS `MS-ThreatIntel-CVEs` |
+| A05 — Injection (SQL/XSS) | SQL Injection、XSSパターンマッチング | AWS SQLi/XSS Rule Group、Azure DRS、Cloud Armor `sqli-v33-stable` |
 | A07 — Authentication Failures | ブルートフォース、クレデンシャルスタッフィングの遮断 | AWS Account Takeover Prevention、Azure Rate Limiting |
 
 #### マネージドルール vs カスタムルール
@@ -139,7 +139,7 @@ Security Groups/NSG/Firewall Rulesなどネットワークファイアウォー�
 | **管理主体** | ベンダーまたはセキュリティパートナーが更新 | ユーザーが直接作成・維持 |
 | **適した場合** | OWASP Top 10の基本防御、迅速な適用 | アプリケーション特化のロジック、ビジネスルール |
 | **更新** | 新たな脅威発見時にベンダーが自動更新 | ユーザーが直接更新 |
-| **コスト** | ルールグループ単位で課金 (AWS)、標準で含まれる (Azure/Google Cloud/OCI) | ルール数に応じて課金 |
+| **コスト** | AWSは2027.02.01からルールグループ料金を廃止(保護リソース・リクエスト基準、プレミアムルールグループは追加料金)。その他のベンダーは料金プランにより異なる | AWSは2027.02.01からルール料金を廃止。その他のベンダーは料金プランにより異なる |
 
 **実務上の推奨:**
 

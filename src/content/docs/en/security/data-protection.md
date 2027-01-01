@@ -20,7 +20,7 @@ Protects against eavesdropping or tampering as data moves across the network.
 | Segment | Method | Notes |
 | --- | --- | --- |
 | **User ↔ service** | TLS/HTTPS | TLS terminated at the CDN or load balancer. Free certificates available (ACM, Let's Encrypt, etc.) |
-| **Service ↔ service** | mTLS, VPC-internal communication | A service mesh (Istio, App Mesh) can automate mTLS |
+| **Service ↔ service** | mTLS, VPC-internal communication | A service mesh (Istio and others) can automate mTLS. AWS App Mesh reached end of support on 2026.09.30 |
 | **Region ↔ region** | Vendor backbone encryption | AWS/Azure/Google Cloud all automatically encrypt inter-region traffic |
 | **On-premises ↔ cloud** | VPN (IPsec) / dedicated line | Direct Connect, ExpressRoute, Cloud Interconnect |
 
@@ -61,10 +61,10 @@ In response, NIST has finalized new cryptographic standards, and major cloud ven
 
 | Vendor | Status | Reference |
 | --- | --- | --- |
-| AWS | KMS API connections support hybrid TLS combining ECDH and ML-KEM. S3 endpoints also support hybrid TLS, with some endpoint exceptions. Since October 2026, KMS ML-KEM keys can encapsulate and recover shared secrets (excluding UAE, Bahrain, and China Regions) | [AWS KMS ML-KEM announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [Hybrid TLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) |
-| Azure | Microsoft Quantum Safe Program. ML-KEM/ML-DSA implemented in the SymCrypt library. TLS 1.3 hybrid key exchange supported | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
+| AWS | KMS API connections support hybrid TLS combining ECDH and ML-KEM. S3 endpoints also support hybrid TLS, with some endpoint exceptions. Since October 2026, KMS ML-KEM keys can encapsulate and recover shared secrets (excluding UAE, Bahrain, and China Regions). Since December 2026, Amazon SES endpoints also support hybrid TLS 1.3 key exchange (ML-KEM) | [AWS KMS ML-KEM announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [Hybrid TLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) · [SES PQ-TLS announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/) |
+| Azure | Microsoft Quantum Safe Program. ML-KEM/ML-DSA implemented in the SymCrypt library, with TLS hybrid key exchange in SymCrypt-OpenSSL 1.9.0. Targets completing the transition by 2033. Azure Front Door hybrid key exchange for client-to-edge TLS 1.3 is GA (November 2026, see [CDN](../../networking/cdn/)) | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
 | Google Cloud | Cloud KMS PQC digital signatures (ML-DSA, SLH-DSA) GA and the asymmetric PQC insights dashboard GA. Quantum-safe key import (ML-KEM/X-Wing) in preview. ML-KEM hybrid deployment completed in Chrome/BoringSSL | [Cloud KMS release notes](https://cloud.google.com/kms/docs/release-notes) |
-| OCI | Has announced a PQC algorithm roadmap for OCI Vault and other services. Confirm hybrid TLS mode for Oracle Database and similar items against the official roadmap/release notes (link to be updated once specific product documentation is published) | [Oracle Security](https://www.oracle.com/security/) (general hub; check official documentation for a dedicated PQC page) |
+| OCI | Oracle AI Database 26ai supports ML-KEM over TLS 1.3 (hybrid ML-KEM + ECDHE is the default when both endpoints support it). 19c requires RU 19.32 or later. PQC support for OCI infrastructure services such as OCI Vault is not confirmed in official documentation | [Oracle Database PQC](https://www.oracle.com/security/database-security/pqc/) |
 
 ### PQC Transition Strategy
 
@@ -84,8 +84,8 @@ While traditional encryption protects data "at rest" and "in transit," confident
 | Vendor | Product | GPU confidential computing | Reference |
 | --- | --- | --- | --- |
 | AWS | [Nitro Enclaves](https://aws.amazon.com/ec2/nitro/nitro-enclaves/) | — (the Nitro architecture itself provides hypervisor-level isolation) | [AWS Nitro](https://aws.amazon.com/ec2/nitro/) |
-| Azure | [Confidential VMs (AMD SEV-SNP, Intel TDX)](https://learn.microsoft.com/azure/confidential-computing/) | **NCC H100 v5** — NVIDIA H100 confidential GPU | [Azure Confidential Computing](https://azure.microsoft.com/solutions/confidential-compute/) |
-| Google Cloud | [Confidential VMs (AMD SEV, Intel TDX)](https://cloud.google.com/confidential-computing) | **A3 Confidential VM** — H100 confidential GPU | [GCP Confidential Computing](https://cloud.google.com/confidential-computing/docs) |
+| Azure | [Confidential VMs (AMD SEV-SNP, Intel TDX)](https://learn.microsoft.com/azure/confidential-computing/) | **NCCadsH100v5** — NVIDIA H100 confidential GPU (AMD SEV-SNP) | [Azure Confidential Computing](https://azure.microsoft.com/solutions/confidential-compute/) |
+| Google Cloud | [Confidential VMs (AMD SEV, SEV-SNP, Intel TDX)](https://cloud.google.com/confidential-computing) | **A3 High** — H100 confidential GPU (Intel TDX), **G4** — RTX PRO 6000 (AMD SEV) | [GCP Confidential Computing](https://cloud.google.com/confidential-computing/docs) |
 | OCI | [Confidential Computing (AMD SEV)](https://docs.oracle.com/en-us/iaas/Content/Compute/References/confidential_compute.htm) | — | [OCI Compute](https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm) |
 
 **Key use cases:**
@@ -94,7 +94,7 @@ While traditional encryption protects data "at rest" and "in transit," confident
 - Workloads with strict data sovereignty requirements (sovereign cloud combined with confidential computing)
 
 :::note
-For protecting AI workloads with confidential computing, see [AI Security — Confidential AI Inference](../../security/ai-security/); for sovereign cloud approaches to data sovereignty, see [Landing Zone — Sovereign Landing Zone](../../governance/landing-zone/#sovereign-landing-zone).
+For AI-specific security threats and guardrails, see [AI Security](../../security/ai-security/); for sovereign cloud approaches to data sovereignty, see [Landing Zone — Sovereign Landing Zone](../../governance/landing-zone/#sovereign-landing-zone).
 :::
 
 ## Workload Security
@@ -114,7 +114,7 @@ For a vendor comparison of network firewalls (Security Groups/NSG/Firewall Rules
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) | Attaches to ALB/CloudFront/API Gateway. Managed rules + custom rules |
-| Azure | [Azure WAF](https://learn.microsoft.com/azure/web-application-firewall/overview) (Front Door / App Gateway) | OWASP CRS 3.2 included by default. Policy-based management |
+| Azure | [Azure WAF](https://learn.microsoft.com/azure/web-application-firewall/overview) (Front Door / App Gateway) | Managed DRS (latest 2.2, based on OWASP CRS 3.3.4). Policy-based management. For IPv6 inspection on the App Gateway v2 WAF, see [Load Balancer](../../networking/load-balancer/) |
 | Google Cloud | [Cloud Armor](https://cloud.google.com/armor/docs) | Integrated DDoS + WAF. Preconfigured WAF rules + adaptive protection (ML) |
 | OCI | [OCI WAF](https://docs.oracle.com/en-us/iaas/Content/WAF/home.htm) | Integrates with Load Balancer/Edge. Provides OWASP rule sets |
 
@@ -122,14 +122,14 @@ For a vendor comparison of network firewalls (Security Groups/NSG/Firewall Rules
 
 The [OWASP Top 10](https://owasp.org/Top10/) is an industry-standard summary of the most common web application security threats. Each vendor's WAF provides **managed rule sets** that address these threats.
 
-Below is an excerpt of OWASP Top 10 items that **can be mitigated with WAF rules**:
+Below is an excerpt of OWASP Top 10:2025 items that **can be mitigated with WAF rules**:
 
 | OWASP Top 10 threat | WAF rule response | Vendor managed rules |
 | --- | --- | --- |
-| A01 — Broken Access Control | Blocks path traversal, forced browsing | AWS Managed Rules (Core), Azure CRS, Cloud Armor preconfigured rules |
-| A03 — Injection (SQL/XSS) | Pattern matching for SQL injection, XSS | AWS SQLi/XSS Rule Group, Azure CRS, Cloud Armor `sqli-v33-stable` |
-| A05 — Security Misconfiguration | Blocks known vulnerable paths | AWS Known Bad Inputs, Azure CRS |
-| A06 — Vulnerable Components | Blocks known CVE exploits | AWS Managed Rules (CVE), Azure Bot Manager |
+| A01 — Broken Access Control | Blocks path traversal, forced browsing | AWS Managed Rules (Core), Azure DRS, Cloud Armor preconfigured rules |
+| A02 — Security Misconfiguration | Blocks known vulnerable paths | AWS Known Bad Inputs, Azure DRS |
+| A03 — Software Supply Chain Failures | Blocks known CVE exploits | AWS Known Bad Inputs (Log4j and others), Azure DRS `MS-ThreatIntel-CVEs` |
+| A05 — Injection (SQL/XSS) | Pattern matching for SQL injection, XSS | AWS SQLi/XSS Rule Group, Azure DRS, Cloud Armor `sqli-v33-stable` |
 | A07 — Authentication Failures | Blocks brute force, credential stuffing | AWS Account Takeover Prevention, Azure Rate Limiting |
 
 #### Managed Rules vs. Custom Rules
@@ -139,7 +139,7 @@ Below is an excerpt of OWASP Top 10 items that **can be mitigated with WAF rules
 | **Ownership** | Updated by the vendor or a security partner | Written and maintained directly by the user |
 | **Best for** | Baseline OWASP Top 10 defense, rapid deployment | Application-specific logic, business rules |
 | **Updates** | Automatically updated by the vendor when new threats are found | Updated directly by the user |
-| **Cost** | Charged per rule group (AWS), included by default (Azure/Google Cloud/OCI) | Charged by rule count |
+| **Cost** | AWS removes rule group charges from 2027.02.01 (billed by protected resources and requests, with extra charges for premium rule groups). Other vendors vary by plan | AWS removes rule charges from 2027.02.01. Other vendors vary by plan |
 
 **Practical recommendations:**
 

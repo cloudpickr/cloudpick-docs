@@ -18,22 +18,22 @@ description: "韓国環境に特化したガイド — CSAP、網分離、ソブ
 | AWS | `ap-northeast-2`（ソウル） | 4つのAZ | 2016年 |
 | Azure | `koreacentral`（ソウル）、`koreasouth`（釜山） | 3つのAZ（Central） | 2017年 |
 | Google Cloud | `asia-northeast3`（ソウル） | 3つのZone | 2020年 |
-| OCI | `ap-seoul-1`、`ap-chuncheon-1` | 3 FD | 2020年 |
+| OCI | `ap-seoul-1`（ソウル）、`ap-chuncheon-1`（春川） | リージョンごとに1 AD（3 FD） | ソウル2019年、春川2020年 |
 
 :::note
-Azure（ソウル-釜山）とOCI（ソウル-春川）は国内に2つのリージョンを保有しているため、データが国外に出ないDR構成が可能です。AWS/Google Cloudは東京・大阪が最も近いDR候補です。リージョンの概念は[リージョンと可用性ゾーン](../about-cloud/regions-and-zones/)を参照してください。
+Azure（ソウル-釜山）とOCI（ソウル-春川）は国内に2つのリージョンを保有しているため、データが国外に出ないDR構成が可能です。ただし、Azureの`koreasouth`は可用性ゾーンに対応していません。AWS/Google Cloudは東京・大阪が最も近いDR候補です。リージョンの概念は[リージョンと可用性ゾーン](../about-cloud/regions-and-zones/)を参照してください。
 :::
 
 ### 韓国リージョン基準のDR構成
 
 | ベンダー | プライマリ | セカンダリ候補 | レイテンシ | 備考 |
 | --- | --- | --- | --- | --- |
-| AWS | `ap-northeast-2`（ソウル） | `ap-northeast-1`（東京）、`ap-northeast-3`（大阪） | 約30〜50ms | 国外移転 |
-| Azure | `koreacentral`（ソウル） | `koreasouth`（釜山） | 約5ms | **国内DR可能** |
-| Azure | `koreacentral`（ソウル） | `japaneast`（東京） | 約30ms | 国外移転 |
-| Google Cloud | `asia-northeast3`（ソウル） | `asia-northeast1`（東京）、`asia-northeast2`（大阪） | 約30〜50ms | 国外移転 |
-| OCI | `ap-seoul-1`（ソウル） | `ap-chuncheon-1`（春川） | 約5ms | **国内DR可能** |
-| OCI | `ap-seoul-1`（ソウル） | `ap-tokyo-1`（東京） | 約30ms | 国外移転 |
+| AWS | `ap-northeast-2`（ソウル） | `ap-northeast-1`（東京）、`ap-northeast-3`（大阪） | 実測が必要 | 国外移転 |
+| Azure | `koreacentral`（ソウル） | `koreasouth`（釜山） | 約8ms（P50） | **国内DR可能** |
+| Azure | `koreacentral`（ソウル） | `japaneast`（東京） | 約30ms（P50） | 国外移転 |
+| Google Cloud | `asia-northeast3`（ソウル） | `asia-northeast1`（東京）、`asia-northeast2`（大阪） | 実測が必要 | 国外移転 |
+| OCI | `ap-seoul-1`（ソウル） | `ap-chuncheon-1`（春川） | 実測が必要 | **国内DR可能** |
+| OCI | `ap-seoul-1`（ソウル） | `ap-tokyo-1`（東京） | 実測が必要 | 国外移転 |
 
 :::caution
 国外リージョンをDR対象として使用する場合、韓国の個人情報保護法・信用情報法に基づくデータの国外移転要件を満たす必要があります。DR戦略のタイプは[災害復旧（DR）](../governance/dr/)を参照してください。
@@ -41,19 +41,19 @@ Azure（ソウル-釜山）とOCI（ソウル-春川）は国内に2つのリー
 
 ### 韓国の専用接続・コミュニティ
 
-専用接続（Direct Connect / ExpressRoute / Interconnect / FastConnect）の韓国PoPはKINX、LG U+が代表的です。マルチクラウドのCloud Exchangeは[KINX Cloud Hub](https://www.kinx.net/service/cloud/)、Megaport（ソウルPoP）、Equinix Fabric（ソウルDC）を検討します。概念は[マルチクラウドネットワーキング](../networking/multicloud-networking/)を参照してください。
+専用接続（Direct Connect / ExpressRoute / Interconnect / FastConnect）の韓国内の接続拠点はベンダーごとに異なり、KINXとLG U+のデータセンターが複数のベンダーで使われています。マルチクラウドのCloud Exchangeは[KINX Cloud Hub](https://www.kinx.net/service/cloud/)、Equinix Fabric（ソウル）を検討します。概念は[マルチクラウドネットワーキング](../networking/multicloud-networking/)を参照してください。
 
 ローカルユーザーコミュニティ: [AWSKRUG](https://www.awskr.org/)、[GDG Cloud Korea](https://gdg.community.dev/gdg-cloud-korea/)。
 
-公共・金融の大型プロジェクトでは、サムスンSDS、LG CNS、SK C&Cなどの現地SIが全体システムを構築し、製品会社のFDEは自社AI/SaaS統合を担当する協業構造が一般的です。
+公共・金融の大型プロジェクトでは、サムスンSDS、LG CNS、SK AXなどの現地SIが全体システムを構築し、製品会社のFDEは自社AI/SaaS統合を担当する協業構造が一般的です。
 
 ## 取り扱うトピック
 
 ### セキュリティ・規制
 
 - **[コンプライアンス（韓国）](../korea/governance/compliance/)** — ISMS-P、CSAP、金融業界規制など、韓国固有の認証・規制体系を一覧で整理し、各詳細ドキュメントへ案内します。
-- **[CSAP（クラウドセキュリティ認証）](../korea/security/csap/)** — 公共機関のクラウド導入における必須要件であるCSAP制度の等級体系、ハイパースケーラー・国内CSPの認証状況、2027年に予定されている国家情報院の単一検証体系への改編を整理します。
-- **[網分離とネットワーク隔離](../korea/security/network-isolation/)** — 金融・公共分野の網分離規制、2024年以降進められている金融分野の網分離改善ロードマップ、そして国家網セキュリティ体系（N²SF）への移行がクラウド・SaaS・生成AI導入に与える影響を扱います。
+- **[CSAP（クラウドセキュリティ認証）](../korea/security/csap/)** — 公共機関に供給されるクラウドのセキュリティ認証であるCSAPの等級体系、ハイパースケーラー・国内CSPの認証状況、2027年下半期に予定されている国家情報院中心の単一検証体系への改編を整理します。
+- **[網分離とネットワーク隔離](../korea/security/network-isolation/)** — 金融業界の網分離規制の緩和と、2026年5月に国家サイバーセキュリティ基本指針へ反映された公共部門の国家網セキュリティ体系（N²SF）への移行が、クラウド・SaaS・生成AI導入に与える影響を扱います。
 
 ### AI・ソブリン政策
 

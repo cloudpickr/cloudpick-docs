@@ -79,10 +79,10 @@ The EU supports openly available multilingual models. EuroLLM used EuroHPC resou
 
 The sovereign cloud options covered in [GDPR and Data Sovereignty](../gdpr-sovereignty/#comparing-sovereign-cloud-options) are expanding their AI service offerings, but **the same AI service portfolio available in standard commercial regions is not necessarily offered as-is.**
 
-- **AWS European Sovereign Cloud**: at its GA announcement in January 2026, AWS stated that more than 90 service categories, including AI, would be available, but the announcement materials did not specify the exact availability of individual AI/ML services such as Bedrock and SageMaker.
-- **Microsoft EU Data Boundary / Bleu, Delos**: the EU Data Boundary guarantees EU-region processing of customer data for Microsoft 365, Dynamics 365, Power Platform, and most Azure services, but whether generative AI services such as Azure OpenAI are covered to the same extent needs to be checked on a per-service basis.
-- **Microsoft Foundry Local on Azure Local**: GA as of November 17, 2026. Supports local model inference in connected and disconnected environments. Foundry Agent Service is in Preview.
-- **S3NS (Google Cloud × Thales)**: PREMI3NS, which obtained SecNumCloud qualification in December 2025, launched with more than 20 IaaS, CaaS, and PaaS services, and the second-phase expansion review in the first half of 2026 included services such as Cloud Run, Dataproc, and Confidential VM. Whether generative AI services such as Vertex AI and Gemini will be brought within SecNumCloud certification requires official confirmation.
+- **AWS European Sovereign Cloud** launched in January 2026. Amazon Bedrock and Amazon SageMaker AI are available. The AWS compliance scope excludes Bedrock Marketplace.
+- **Microsoft EU Data Boundary** storage and processing commitments cover the EU and EFTA for in-scope Azure, Microsoft 365, Dynamics 365 and Power Platform services. Check inference locations by model and deployment type for generative AI workloads.
+- **Microsoft Foundry Local on Azure Local** — Agents and Tools with Foundry Local became generally available on Azure Arc-enabled Kubernetes in November 2026. Agent Service is in preview, as is disconnected operation.
+- **S3NS (Google Cloud × Thales)** announced managed inference for Google, Mistral and custom models on PREMI3NS in November 2026. Check service availability and the SecNumCloud qualification scope separately.
 
 :::caution
 The **scope of AI services available under sovereign regions and partnerships is continuing to expand and can change with each official announcement**. Don't assume that "using a sovereign cloud means access to all AI services on equal footing." Instead, verify, at the service level and through official vendor documentation, whether the specific AI service you intend to use is actually included in the target region's or partnership's certification and offering scope.
@@ -96,7 +96,7 @@ Some governments concentrate funding and compute on a selected group of teams. M
 
 ## Practical Implications
 
-- **Put a gateway layer in place that treats the FM as a swappable component.** Europe's FM landscape is reorganizing quickly, as seen in Mistral's absorption into hyperscaler channels and Aleph Alpha's change in governance structure. An abstraction layer is more advantageous for risk management than binding architecture directly to a specific vendor's API.
+- **Design for model replacement** — Use a gateway to handle differences in authentication and request formats across models.
 - **For regulated workloads requiring "fully disconnected deployment," consider on-premises/air-gapped options from providers like Mistral.** For workloads where data cannot leave the organization's control — such as those in the public sector or finance — an isolated-deployment option from a European FM provider may be more suitable than a hyperscaler API-based approach.
 - **Verify the AI service scope of sovereign clouds at the service level, per region and partnership.** Whether "sovereign" guarantees only the data storage location or covers the full AI service stack varies by vendor and point in time.
 - **Open projects (EuroLLM, etc.) may not yet offer the same commercial SLA and support structure as commercial models.** Licensing and support levels should be verified separately before production adoption.
@@ -114,8 +114,8 @@ Some governments concentrate funding and compute on a selected group of teams. M
 - [Cohere — Completion of Aleph Alpha business combination (December 2026)](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
 - [EuroHPC — EuroLLM project](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
 - [OpenEuroLLM — Prelude 9B release](https://openeurollm.eu/blog/prelude-announcement)
-- [AWS — AI Factories bring Anthropic and OpenAI models on-premises (December 2026)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+- [AWS — European Sovereign Cloud compliance scope](https://www.aws.eu/en/compliance/)
 - [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
-- [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)
+- [Microsoft Learn — EU Data Boundary](https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn)
 - [Thales — S3NS Announces SecNumCloud Qualification (December 2025)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
-- [Cohere — Official Announcement of the Aleph Alpha Deal (April 2026)](https://cohere.com/blog/cohere-alephalpha-join-forces)
+- [S3NS — Managed model deployment and inference on PREMI3NS](https://www.s3ns.io/actualite/IA-confiance-modeles)

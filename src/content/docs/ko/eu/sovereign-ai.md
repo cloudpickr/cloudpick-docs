@@ -79,10 +79,10 @@ EU는 공개 다국어 모델 개발을 지원합니다. EuroLLM은 EuroHPC 자�
 
 [GDPR과 데이터 주권](../../eu/gdpr-sovereignty/#소버린-클라우드-옵션-비교)에서 다룬 소버린 클라우드 옵션들은 AI 서비스 범위를 확대하는 중이지만, **일반 상용 리전과 동일한 AI 서비스 포트폴리오가 그대로 제공되는 것은 아닙니다.**
 
-- **AWS European Sovereign Cloud**: 2026년 1월 GA 발표 시점에 AI를 포함한 90개 이상의 서비스 카테고리 제공을 명시했으나, Bedrock·SageMaker 등 개별 AI/ML 서비스의 구체적 제공 범위는 발표 자료에 명시되지 않았습니다.
-- **Microsoft EU Data Boundary / Bleu·Delos**: EU Data Boundary는 Microsoft 365·Dynamics 365·Power Platform과 대부분의 Azure 서비스의 고객 데이터 EU 역내 처리를 보장하지만, Azure OpenAI 등 생성형 AI 서비스가 동일 범위로 포함되는지는 서비스별로 별도 확인이 필요합니다.
-- **Microsoft Foundry Local on Azure Local**: 2026년 11월 17일 GA. 연결·단절 환경에서 로컬 모델 추론을 지원합니다. Foundry Agent Service는 Preview입니다.
-- **S3NS(Google Cloud × Thales)**: 2025년 12월 SecNumCloud 자격을 취득한 PREMI3NS는 IaaS·CaaS·PaaS 20여 개 서비스로 시작했고, 2026년 상반기 2차 확장 심사에 Cloud Run·Dataproc·Confidential VM 등이 포함되었습니다. Vertex AI·Gemini 등 생성형 AI 서비스의 SecNumCloud 인증 편입 여부는 공식 확인이 필요합니다.
+- **AWS European Sovereign Cloud** — 2026년 1월 출시됐습니다. Amazon Bedrock과 Amazon SageMaker AI가 제공되며, AWS의 컴플라이언스 범위에서 Bedrock Marketplace는 제외됩니다.
+- **Microsoft EU Data Boundary** — 범위에 포함되는 Azure·Microsoft 365·Dynamics 365·Power Platform의 데이터 저장·처리 약정은 EU와 EFTA를 포괄합니다. 생성형 AI 워크로드의 추론 위치는 모델과 배포 유형별로 확인하세요.
+- **Microsoft Foundry Local on Azure Local** — 2026년 11월 Azure Arc 지원 Kubernetes에서 Agents and Tools with Foundry Local이 정식 제공됐습니다. Agent Service는 Preview이며, 단절 운영도 Preview 범위입니다.
+- **S3NS(Google Cloud × Thales)** — S3NS는 2026년 11월 PREMI3NS에서 Google·Mistral 모델 및 자체 모델의 관리형 추론을 공개했습니다. 서비스 가용 범위와 SecNumCloud 자격 범위는 각각 확인하세요.
 
 :::caution
 소버린 리전·파트너십의 **AI 서비스 가용 범위는 계속 확장되는 중이며 공식 발표 시점마다 달라질 수 있습니다**. "소버린 클라우드를 쓰면 모든 AI 서비스를 동일하게 쓸 수 있다"고 전제하지 마세요. 사용하려는 AI 서비스가 목표 리전·파트너십의 인증·제공 범위에 실제로 포함되는지 벤더 공식 문서로 서비스 단위까지 확인해야 합니다.
@@ -96,7 +96,7 @@ EU는 AI Factories를 통해 스타트업과 연구기관의 컴퓨팅 접근성
 
 ## 실무 시사점
 
-- **FM을 교체 가능한 구성 요소로 다루는 게이트웨이 계층을 두세요.** 유럽 FM 지형은 Mistral의 하이퍼스케일러 편입, Aleph Alpha의 지배구조 변경처럼 빠르게 재편되고 있습니다. 특정 벤더의 API에 아키텍처를 직접 결합하기보다 추상화 계층을 두는 것이 리스크 관리에 유리합니다.
+- **모델 교체 설계** — 공급자 API를 직접 연결하는 대신 게이트웨이에서 모델별 인증과 요청 형식의 차이를 처리하세요.
 - **"완전 격리 배포"가 필요한 규제 워크로드는 Mistral류의 온프레미스·에어갭 옵션을 검토하세요.** 공공부문·금융 등 데이터가 외부로 나갈 수 없는 워크로드는 하이퍼스케일러 API 호출형보다 격리 배포가 가능한 유럽 FM 제공사의 옵션이 적합할 수 있습니다.
 - **소버린 클라우드의 AI 서비스 범위를 리전·파트너십별로 서비스 단위까지 확인하세요.** "소버린"이 데이터 저장 위치만 보장하는지, AI 서비스 전체를 포함하는지는 벤더·시점마다 다릅니다.
 - **공개형 프로젝트(EuroLLM 등)는 아직 상업적 SLA·지원 체계가 상업 모델과 같지 않을 수 있습니다.** 프로덕션 도입 전 라이선스·지원 수준을 별도로 확인해야 합니다.
@@ -114,8 +114,8 @@ EU는 AI Factories를 통해 스타트업과 연구기관의 컴퓨팅 접근성
 - [Cohere — Aleph Alpha와의 기업 결합 완료 (2026.12)](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
 - [EuroHPC — EuroLLM 프로젝트](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
 - [OpenEuroLLM — Prelude 9B 공개](https://openeurollm.eu/blog/prelude-announcement)
-- [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS — European Sovereign Cloud 컴플라이언스 범위](https://www.aws.eu/en/compliance/)
 - [AWS — AI Factories에서 Anthropic·OpenAI 모델 온프레미스 추론 제공 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
-- [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
+- [Microsoft Learn — EU Data Boundary](https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn)
 - [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)
-- [Thales — S3NS SecNumCloud 자격 취득 발표 (2025.12)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
+- [S3NS — PREMI3NS 관리형 모델 배포 및 추론](https://www.s3ns.io/actualite/IA-confiance-modeles)

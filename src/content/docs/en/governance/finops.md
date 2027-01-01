@@ -7,7 +7,7 @@ description: "A vendor-by-vendor comparison of the FinOps lifecycle, cost manage
 
 ## What Is FinOps
 
-FinOps (Cloud Financial Operations) is a cloud cost management framework defined by the [FinOps Foundation](https://www.finops.org/). It aims to have engineering, finance, and business teams collaborate to gain visibility into cloud costs and optimize them.
+FinOps is an operating framework in which engineering, finance, and business teams collaborate to increase the business value of technology investments. This guide applies the [FinOps Foundation framework](https://www.finops.org/framework/) to cloud usage.
 
 The three-phase FinOps lifecycle:
 
@@ -37,10 +37,10 @@ Tracking unit economics lets you verify whether costs scale linearly with traffi
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| Cost analysis | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
-| Budgets/alerts | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
-| Recommendations/advisor | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [Recommender](https://cloud.google.com/recommender/docs/overview) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
-| Cost allocation | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Labels + Billing Account | Cost Tracking Tags + Compartments |
+| Cost analysis | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costanalysisoverview.htm) |
+| Budgets/alerts | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://docs.cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
+| Recommendations/advisor | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [FinOps hub](https://docs.cloud.google.com/billing/docs/how-to/finops-hub) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
+| Cost allocation | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Projects + Labels + Tags | Cost Tracking Tags + Compartments |
 
 ### AI Cost Governance
 
@@ -118,7 +118,7 @@ A vendor-neutral, recommended minimum tag set.
 | `project` / `workload` | `checkout-api`, `ml-pipeline` | Cost analysis by service unit |
 | `service-tier` | `critical`, `standard`, `low` | Linked to SLO/DR policy |
 | `data-classification` | `public`, `internal`, `confidential` | Security/audit requirements |
-| `compliance` | `pci`, `hipaa`, `isms-p` | Identify regulated resources |
+| `compliance` | `pci`, `hipaa` | Identify regulated resources |
 | `managed-by` | `terraform`, `manual` | Whether managed via IaC, drift detection |
 
 Organizations may add tags such as `business-unit`, `customer`, or `cost-allocation` depending on their needs.
@@ -137,7 +137,7 @@ Organizations may add tags such as `business-unit`, `customer`, or `cost-allocat
 | --- | --- | --- |
 | AWS | AWS Tag Policies, Resource Groups Tagging API, Cost Allocation Tags | Define tag policies at the Organization level, detect violations with Config Rules |
 | Azure | [Azure Policy tag enforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies), [Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Apply tag policies at the Management Group level, with inheritance policies |
-| Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource Tags are used for IAM and policy, Labels for cost analysis (separate purposes) |
+| Google Cloud | [Resource Tags](https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://docs.cloud.google.com/organization-policy/scope-policies) | Use Resource Tags for policy and cost allocation, and Labels for cost analysis |
 | OCI | Tag Namespaces, Tag Defaults, Cost Tracking Tags | Manage keys via Tag Namespace, auto-tag at the Compartment level via Tag Defaults |
 
 - **AWS** — enforcement and audit tool links: [policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [resource group tagging](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [cost allocation](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html).

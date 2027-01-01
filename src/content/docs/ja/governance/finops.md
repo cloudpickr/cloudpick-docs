@@ -7,7 +7,7 @@ description: "FinOpsのライフサイクル、コスト管理ツール、実務
 
 ## FinOpsとは
 
-FinOps（Cloud Financial Operations）は、[FinOps Foundation](https://www.finops.org/)が定義するクラウドコスト管理のフレームワークです。エンジニアリング、財務、ビジネスの各チームが協力し、クラウドコストの可視性を確保し最適化することを目標とします。
+FinOpsは、エンジニアリング、財務、ビジネスの各チームが連携し、技術投資のビジネス価値を高める運用フレームワークです。このガイドでは、[FinOps Foundationのフレームワーク](https://www.finops.org/framework/)をクラウドに適用する方法を説明します。
 
 FinOpsの3段階のライフサイクル:
 
@@ -37,10 +37,10 @@ FinOpsは単にコストを削減する活動ではありません。必要な�
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| コスト分析 | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
-| 予算/アラート | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
-| 推奨/アドバイザー | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [Recommender](https://cloud.google.com/recommender/docs/overview) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
-| コスト配分 | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Labels + Billing Account | Cost Tracking Tags + Compartments |
+| コスト分析 | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costanalysisoverview.htm) |
+| 予算/アラート | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://docs.cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
+| 推奨/アドバイザー | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [FinOps hub](https://docs.cloud.google.com/billing/docs/how-to/finops-hub) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
+| コスト配分 | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Projects + Labels + Tags | Cost Tracking Tags + Compartments |
 
 ### AIコストガバナンス
 
@@ -118,7 +118,7 @@ FinOpsの出発点は、**誰が、何に、いくら使ったか**を正確に�
 | `project` / `workload` | `checkout-api`、`ml-pipeline` | サービス単位のコスト分析 |
 | `service-tier` | `critical`、`standard`、`low` | SLO/DRポリシーとの連携 |
 | `data-classification` | `public`、`internal`、`confidential` | セキュリティ/監査要件 |
-| `compliance` | `pci`、`hipaa`、`isms-p` | 規制対象リソースの識別 |
+| `compliance` | `pci`、`hipaa` | 規制対象リソースの識別 |
 | `managed-by` | `terraform`、`manual` | IaC管理の有無、ドリフト検知 |
 
 組織によっては`business-unit`、`customer`、`cost-allocation`等を追加できます。
@@ -137,7 +137,7 @@ FinOpsの出発点は、**誰が、何に、いくら使ったか**を正確に�
 | --- | --- | --- |
 | AWS | AWS Tag Policies、Resource Groups Tagging API、Cost Allocation Tags | Organizationレベルでタグポリシーを定義、Config Ruleで違反を検知 |
 | Azure | [Azure Policy タグenforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies)、[Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Management Group単位でタグポリシーを適用、継承ポリシーを提供 |
-| Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview)、[Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels)、[Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource TagsはIAMとポリシーに、Labelsはコスト分析に使用（用途を分離） |
+| Google Cloud | [Resource Tags](https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview)、[Labels](https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels)、[Organization Policy](https://docs.cloud.google.com/organization-policy/scope-policies) | Resource Tagsはポリシーとコスト配分に、Labelsはコスト分析に使用 |
 | OCI | Tag Namespaces、Tag Defaults、Cost Tracking Tags | Tag Namespaceでキーを管理、Tag DefaultsでCompartmentレベルの自動タグ付け |
 
 - **AWS** — タグ強制・監査ツールのリンク: [タグポリシー](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)、[リソースグループのタグ付け](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html)、[コスト配分タグ](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)。

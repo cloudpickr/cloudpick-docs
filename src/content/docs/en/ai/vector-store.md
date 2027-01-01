@@ -54,6 +54,8 @@ Why number arrays? For a computer to calculate "similar meaning," it must quanti
 
 ## Options
 
+Options include dedicated search services, vector features in an existing database, and managed RAG pipelines.
+
 ### 1. Dedicated Vector Stores
 
 Purpose-built for vector search. Use for large-scale/high-performance needs.
@@ -63,8 +65,8 @@ Purpose-built for vector search. Use for large-scale/high-performance needs.
 | AWS | [OpenSearch Serverless Vector Engine](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | Large-scale vector search |
 | AWS | [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html) | S3 durability + low cost (GA 2025.12; broad regional coverage — see [official region list](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html)) |
 | Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) | Vector + keyword + semantic ranking integrated |
-| Google Cloud | [Vertex AI Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview) | Google ScaNN algorithm, high performance |
-| OCI | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) | Built into Autonomous Database, SQL-based |
+| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector Search provides ANN indexes. Agent Retrieval (formerly Vector Search 2.0) stores and searches data and vectors together. |
+| OCI | [Oracle AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html) | Built into Autonomous AI Database, queried with SQL |
 
 S3 Vectors hybrid search requires an `ENHANCED` index. [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
 
@@ -75,10 +77,10 @@ Add vector capability to your current database. Start without extra infrastructu
 | Vendor | Product | Characteristics |
 | --- | --- | --- |
 | AWS | [Aurora PostgreSQL (pgvector)](https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-aurora-postgresql-pgvector-vector-storage-similarity-search/) | Relational + vector in one DB |
-| AWS | [ElastiCache for Valkey](https://aws.amazon.com/elasticache/what-is-valkey/) | In-memory vector, ultra-low latency |
+| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html) | Vector search on node-based Valkey 8.2 and later and on supported Serverless versions |
 | Azure | [Cosmos DB Vector Search](https://learn.microsoft.com/azure/cosmos-db/vector-search) | Global distribution + vector |
-| Google Cloud | [AlloyDB (Vector Search)](https://cloud.google.com/alloydb/docs/ai) | PostgreSQL-compatible + high performance |
-| Google Cloud | [Cloud SQL (pgvector)](https://cloud.google.com/sql/docs/postgres/extensions#pgvector) | Simple start |
+| Google Cloud | [AlloyDB (Vector Search)](https://docs.cloud.google.com/alloydb/docs/ai) | PostgreSQL-compatible + high performance |
+| Google Cloud | [Cloud SQL (pgvector)](https://docs.cloud.google.com/sql/docs/postgres/extensions#pgvector) | Simple start |
 
 ### 3. Managed RAG Pipelines
 
@@ -97,12 +99,12 @@ Add vector capability to your current database. Start without extra infrastructu
 | --- | --- |
 | Just starting, want minimal setup | Managed RAG Pipeline (Bedrock Knowledge Bases, etc.) |
 | Already using PostgreSQL | DB vector extension (pgvector) |
-| Millions of vectors, performance critical | Dedicated vector store (OpenSearch, Vertex AI Vector Search) |
-| Already using Oracle DB | OCI AI Vector Search |
+| Large-scale search falls short of latency or recall targets | Dedicated vector store or search service (OpenSearch, Vector Search) |
+| Already using Oracle DB | Check support for Oracle AI Vector Search |
 | Ultra-low latency needed (real-time recommendations) | Valkey-based in-memory |
 
 :::note
-**Start simple.** Most workloads are well served by managed RAG pipelines or pgvector. Dedicated vector stores are needed only at millions-of-vectors scale.
+**Start simple.** Measure latency and recall with managed RAG or an existing database extension before deciding whether to use a dedicated search service.
 :::
 
 ## Deep Dive: Algorithms and Performance
@@ -145,7 +147,7 @@ For details on vendor-specific support, implementation patterns, and the RRF alg
 
 ## Common Mistakes
 
-- **Deploying a dedicated vector store from day one** — At tens-of-thousands scale, pgvector or managed RAG pipelines suffice. Over-engineering wastes cost.
+- **Deploying a dedicated vector store from day one** — First measure whether pgvector or managed RAG meets your requirements.
 - **Changing embedding model without regenerating existing vectors** — Different models produce different vector spaces; full re-indexing is mandatory.
 - **Not designing metadata filtering** — Without permission-based or category filters, searches return irrelevant results across the entire vector space.
 
@@ -167,8 +169,8 @@ For details on vendor-specific support, implementation patterns, and the RRF alg
 - [Microsoft Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/)
 
 ### Google Cloud
-- [Vertex AI Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview)
-- [AlloyDB AI](https://cloud.google.com/alloydb/docs/ai)
+- [Vector Search documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview)
+- [AlloyDB AI](https://docs.cloud.google.com/alloydb/docs/ai)
 
 ### OCI
-- [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html)
+- [Oracle AI Vector Search documentation](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html)

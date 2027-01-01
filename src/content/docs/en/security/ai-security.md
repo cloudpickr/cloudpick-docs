@@ -97,11 +97,11 @@ From a multicloud standpoint, the agent runtime (a managed agent platform or sel
 
 | Vendor | Service | Capabilities |
 | --- | --- | --- |
-| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | Content filters, PII detection/masking, topic blocking, word filters, prompt attack detection, hallucination detection (Automated Reasoning) |
+| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | Content filters, PII detection/masking, topic blocking, word filters, prompt attack detection, hallucination detection (Contextual grounding, Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | Harmful content detection (violence/hate/sexual/self-harm), prompt shields |
 | Azure | [Microsoft Defender runtime protection for local AI agents](https://news.microsoft.com/events/ignite/2026/book-of-news) | GA for supported Windows agents according to the Ignite 2026 announcement. Defender for Endpoint P2 provides Audit and Block modes. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) lists the feature as Preview |
-| Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | Configurable blocking thresholds per safety category |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | Screening for images embedded in supported documents (GA). Data residency enforcement in project-level floor settings is GA. Filter versions v1 and v2 are Retired (v1 remains Stable in one region). Existing templates that specify a retired version use the region’s Stable version |
+| Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | Configurable blocking thresholds per safety category |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | Prompt injection and jailbreak detection, responsible AI, and sensitive data filters. Screening for images embedded in supported documents (GA). Data residency enforcement in project-level floor settings is GA. Filter versions v1 and v2 are Retired (v1 remains Stable in one region). Existing templates that specify a retired version use the region’s Stable version |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **GA May 2026.** A Gemini-based autonomous security platform integrating Wiz, Mandiant, and Security Operations. Threat modeling, automated response, continuous monitoring |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Content moderation, PII detection, prompt injection defense |
 

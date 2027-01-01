@@ -104,9 +104,9 @@ CDNを通じて配信しながらもアクセスを制限する必要がある�
 
 | 方法 | 説明 | AWS | Azure | Google Cloud |
 | --- | --- | --- | --- | --- |
-| **Signed URL** | 時間制限付きの署名済みURL | CloudFront Signed URL | Front Door Private Link | Cloud CDN Signed URL |
-| **Signed Cookie** | Cookieベースの認証。複数ファイルへの同時適用 | CloudFront Signed Cookie | — | — |
-| **Token認証** | エッジでのトークン検証 | CloudFront Functions | Front Door Rules Engine | — |
+| **Signed URL** | 時間制限付きの署名済みURL | CloudFront Signed URL | —（オリジン側SASなど別途委任） | Cloud CDN Signed URL |
+| **Signed Cookie** | Cookieベースの認証。複数ファイルへの同時適用 | CloudFront Signed Cookie | — | Cloud CDN Signed Cookie |
+| **Token認証** | エッジでのトークン検証 | CloudFront Functions | Front Door Rules Engine（リクエスト条件一致） | Service Extensions / Media CDNトークン |
 | **地域制限** | 特定の国/地域の許可またはブロック | 対応 | 対応 | 対応 |
 | **WAF連携** | IP制限、レートリミット、ボットブロック | CloudFront + WAF | Front Door + WAF | Cloud Armor |
 
@@ -153,7 +153,7 @@ CDNはコンテンツを**キャッシュ**して高速に配信しますが、�
 | ベンダー | サービス | アクセラレーション対象 | 制約 |
 | --- | --- | --- | --- |
 | AWS | Global Accelerator | TCP/UDP | L4のみ。HTTPルーティングが必要な場合はALBと組み合わせ |
-| Azure | Front Door | HTTP + TCP | L7統合。TCPプロキシはPremium層 |
+| Azure | Front Door（L7） / Cross-region LB（L4） | HTTP/HTTPS（Front Door）、TCP/UDP（Cross-region LB） | Front DoorはHTTP/HTTPS・HTTP/2専用（Split TCP） |
 | Google Cloud | Cloud LB（Premium Tier） | HTTP/TCP/UDP | デフォルトでグローバル。Standard Tierはリージョン限定 |
 
 ### 選定基準
@@ -178,7 +178,7 @@ CDNエッジでコードを実行してリクエスト/レスポンスを変換�
 | AWS | CloudFront Functions | 軽量（リクエスト/レスポンスヘッダー変換、リダイレクト）。ミリ秒以内 |
 | AWS | Lambda@Edge | フル機能（オリジンリクエスト/レスポンス変換、認証）。数ミリ秒 |
 | Azure | Front Door Rules Engine | ルールベースのルーティング/変換 |
-| Google Cloud | Cloud CDN + Cloud Functions | 別途組み合わせ |
+| Google Cloud | Service Extensions（Wasmプラグイン） | Cloud CDN・ALBエッジ拡張（Media CDNはPreview） |
 
 ## よくある間違い
 

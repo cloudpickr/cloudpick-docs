@@ -104,9 +104,9 @@ For cases where access must be restricted while distributing via CDN (paid conte
 
 | Method | Description | AWS | Azure | Google Cloud |
 | --- | --- | --- | --- | --- |
-| **Signed URL** | A time-limited signed URL | CloudFront Signed URL | Front Door Private Link | Cloud CDN Signed URL |
-| **Signed Cookie** | Cookie-based auth. Applies to multiple files at once | CloudFront Signed Cookie | — | — |
-| **Token authentication** | Token validated at the edge | CloudFront Functions | Front Door Rules Engine | — |
+| **Signed URL** | A time-limited signed URL | CloudFront Signed URL | — (origin-side delegation such as SAS) | Cloud CDN Signed URL |
+| **Signed Cookie** | Cookie-based auth. Applies to multiple files at once | CloudFront Signed Cookie | — | Cloud CDN Signed Cookie |
+| **Token authentication** | Token validated at the edge | CloudFront Functions | Front Door Rules Engine (request-condition matching) | Service Extensions / Media CDN token |
 | **Geo-restriction** | Allow or block specific countries/regions | Supported | Supported | Supported |
 | **WAF integration** | IP restriction, rate limiting, bot blocking | CloudFront + WAF | Front Door + WAF | Cloud Armor |
 
@@ -153,7 +153,7 @@ A CDN **caches** content to deliver it quickly, but workloads that can't be cach
 | Vendor | Service | Acceleration target | Constraint |
 | --- | --- | --- | --- |
 | AWS | Global Accelerator | TCP/UDP | L4 only. Combine with an ALB for HTTP routing |
-| Azure | Front Door | HTTP + TCP | L7 integrated. TCP proxy requires the Premium tier |
+| Azure | Front Door (L7) / Cross-region LB (L4) | HTTP/HTTPS (Front Door), TCP/UDP (Cross-region LB) | Front Door supports HTTP/HTTPS and HTTP/2 only (Split TCP) |
 | Google Cloud | Cloud LB (Premium Tier) | HTTP/TCP/UDP | Global by default. Standard Tier is region-limited |
 
 ### Selection Criteria
@@ -178,7 +178,7 @@ You can run code at the CDN edge to transform requests/responses, or handle simp
 | AWS | CloudFront Functions | Lightweight (request/response header transformation, redirects). Sub-millisecond |
 | AWS | Lambda@Edge | Full-featured (origin request/response transformation, authentication). A few milliseconds |
 | Azure | Front Door Rules Engine | Rule-based routing/transformation |
-| Google Cloud | Cloud CDN + Cloud Functions | Separate combination |
+| Google Cloud | Service Extensions (Wasm plugins) | Edge extensions for Cloud CDN and ALB (Preview for Media CDN) |
 
 ## Common Mistakes
 

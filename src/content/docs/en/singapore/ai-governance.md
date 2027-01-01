@@ -7,28 +7,28 @@ description: "Covers Singapore's AI governance framework — the NAIS 2.0 nation
 
 ## Overview
 
-Singapore's approach to AI governance is designed **not around a single comprehensive AI law, but around layering a voluntary-compliance framework and practical tools on top of existing legislation (such as the PDPA)**. The Infocomm Media Development Authority (IMDA) and the Personal Data Protection Commission (PDPC) jointly lead policy, with three complementary layers working together: a national strategy (NAIS), a governance framework (the Model AI Governance Framework), and a testing tool (AI Verify).
+Singapore's approach to AI governance is designed **not around a single comprehensive AI law, but around layering a voluntary-compliance framework and practical tools on top of existing legislation (such as the PDPA)**. The Infocomm Media Development Authority (IMDA) and the Personal Data Protection Commission (PDPC) lead the development of governance frameworks, with three complementary layers working together: a national strategy (NAIS), a governance framework (the Model AI Governance Framework), and a testing tool (AI Verify).
 
 :::note
-Rather than imposing legal obligations tiered by risk level as the EU AI Act does, Singapore champions "tools over regulation." As of September 2026, there is no single law governing AI itself — the existing PDPA and sector-specific laws (such as financial regulation) apply to AI use instead.
+Rather than imposing legal obligations tiered by risk level as the EU AI Act does, Singapore combines existing laws with voluntary frameworks. As of January 2027, there is no single law governing AI as a whole; the PDPA and sector-specific regulation (such as financial regulation) also apply to AI use. The government continues to study the appropriate regulatory stance while assessing whether existing measures are adequate.
 :::
 
 ## NAIS and NAIS 2.0 — The National AI Strategy
 
 Singapore published its first National AI Strategy (NAIS) in 2019, and in **December 2023** it published **NAIS 2.0**, subtitled "AI for the Public Good, for Singapore and the World," substantially expanding its scope. Subsequently, on **May 20, 2026**, **10 refreshed priorities** were announced, building on progress made since NAIS 2.0.
 
-- Industry transformation through national AI missions (manufacturing, finance, telecommunications, healthcare) and mainstreaming AI adoption across all sectors
+- Industry transformation through national AI missions (advanced manufacturing, financial services, connectivity (the movement of people and goods), healthcare) and mainstreaming AI adoption across all sectors
 - Public-sector innovation through AI embedded across government
-- Building AI research capacity broadly, cultivating bilingual AI talent, and attracting overseas researchers
+- Building AI research capacity, attracting top-tier AI talent, and developing people with both domain expertise and AI capability ("AI bilingual talent")
 - Broadening basic AI literacy across the population for inclusive growth
-- Resource-efficient AI development and expanded access to compute infrastructure (such as **Kampong AI** in the one-north district and the national supercomputing center **ASPIRE 2B**)
+- Resource-efficient AI development and expanded access to compute infrastructure (such as the National Supercomputing Centre's **ASPIRE 2B**), plus ecosystem integration through **Kampong AI** in the one-north district
 - Promoting safe AI adoption through governance and social trust, and strengthening Singapore's position as an ASEAN AI hub (Singapore chairs ASEAN in 2027)
 
 **More than S$1 billion will be invested in public AI research and talent development from 2025 to 2030**, and in **February 2026** a **National AI Council (NAIC)**, chaired by Prime Minister Lawrence Wong, was established to oversee the strategic direction of the national AI agenda.
 
 ## The Model AI Governance Framework — The Generative AI Edition (2024)
 
-IMDA and the PDPC first published the **Model AI Governance Framework** (covering traditional AI, a voluntary reference document for responsible AI deployment by private companies) at the World Economic Forum in Davos in 2019, revising it in 2020. In response to the rapid spread of generative AI, IMDA and the **AI Verify Foundation** published a **proposed draft on January 16, 2024**, and, after gathering industry feedback, released the **final version on May 30, 2024** — the **Model AI Governance Framework for Generative AI**.
+IMDA and the PDPC first published the **Model AI Governance Framework** (covering traditional AI, a voluntary reference document for responsible AI deployment by private companies) in 2019, revising it in 2020. In response to the rapid spread of generative AI, IMDA and the **AI Verify Foundation** published a **proposed draft on January 16, 2024**, and, after gathering industry feedback, released the **final version on May 30, 2024** — the **Model AI Governance Framework for Generative AI**.
 
 This framework sets out **nine dimensions** for addressing risks specific to generative AI, such as hallucination, copyright, and deepfakes.
 
@@ -48,29 +48,31 @@ The framework is presented as an **early-stage implementation** step that can be
 
 ## The Model AI Governance Framework — The Agentic AI Edition (2026)
 
-In response to the growing spread of agentic AI following the release of the generative AI edition, IMDA published a new framework specific to agentic AI, the **Model AI Governance Framework for Agentic AI**, on **January 22, 2026**. It addresses governance issues around accountability, delegation of authority, and monitoring that arise in agentic workflows — where AI systems plan and execute actions on their own — and it complements the existing generative AI edition of the framework. As of this document's September 2026 review date, organizations seeking the most current governance framework should consult both the generative AI edition and the agentic AI edition together.
+In response to the growing spread of agentic AI following the release of the generative AI edition, IMDA published a new framework specific to agentic AI, the **Model AI Governance Framework for Agentic AI**, on **January 22, 2026**, and issued an updated edition (Version 1.5) on **May 20, 2026**. It addresses governance issues around accountability, delegation of authority, and monitoring that arise in agentic workflows — where AI systems plan and execute actions on their own — and it complements the existing generative AI edition of the framework. The updated edition adds risk management for multi-agent systems and third-party agents, ways to address automation bias, and real-world case studies. Organizations adopting agents should consult the generative AI edition together with the updated agentic AI edition.
 
 ## AI Verify — A Testing Framework and Foundation
 
-**AI Verify** is an AI governance testing framework and software toolkit that IMDA and the PDPC released as an MVP for international pilot use in **May 2022**, before it was open-sourced in **June 2023**. Alongside this, IMDA launched the independent non-profit **AI Verify Foundation** in **June 2023** to dedicate itself to running the open-source community (legally, it is a separate non-profit entity, not a subsidiary of IMDA).
+**AI Verify** is an AI governance testing framework and software toolkit that IMDA and the PDPC released as an MVP for international pilot use in **May 2022**, before it was open-sourced in **June 2023**. Alongside this, IMDA launched the non-profit **AI Verify Foundation** in **June 2023** to run the open-source community (the foundation is a wholly owned subsidiary of IMDA).
 
-The AI Verify testing framework evaluates AI systems against the following **11 AI governance principles**:
+The AI Verify testing framework evaluates AI systems against the following **11 AI governance principles**. Since its May 2025 update, it can be applied to generative AI as well as traditional AI.
 
 Transparency, explainability, repeatability, safety, security, robustness, fairness, data governance, accountability, human agency and oversight, and inclusive growth/societal and environmental well-being.
 
-This set of principles is mapped to major international frameworks — including the US NIST AI RMF, the Hiroshima Process International Code of Conduct, and ISO/IEC 42001 — from the EU, G7, OECD, and US, allowing for cross-referencing. The AI Verify Foundation counts AWS, Dell, Google, IBM, Microsoft, Red Hat, and Salesforce among its premier members. The foundation operates the following programs. They include **Project Moonshot** (a large language model evaluation toolkit), the **Global AI Assurance Sandbox** (a real-world generative AI testing environment), and the **AI Tester Accreditation Programme**, Asia's first third-party test-lab accreditation program.
+The framework is aligned with principles from ASEAN, the EU, the OECD, and the US, and is mapped to the US NIST AI RMF, the Hiroshima Process International Code of Conduct, ISO/IEC 42001, and others. The AI Verify Foundation counts AWS, Dell, Google, IBM, Microsoft, Red Hat, and Salesforce among its premier members. The foundation operates the following programs. They include **Project Moonshot** (a large language model evaluation toolkit), the **Global AI Assurance Sandbox** (a real-world generative AI testing environment), and the **AI Tester Accreditation Programme**, which accredits third-party testing providers.
 
 ## IMDA's Approach — Tools Over Regulation
 
 The defining feature of Singapore's AI governance is its approach of **building up a body of voluntary frameworks and practical tools instead of mandating a single comprehensive law**. Rather than enacting a separate comprehensive law to govern AI, IMDA builds on existing law (the PDPA, sector-specific regulation) with the Model AI Governance Framework (a voluntary reference document) and AI Verify (a voluntary testing tool), encouraging companies to build trustworthy AI on their own.
 
 :::caution
-"No dedicated regulation" is not the same as "no legal obligations." If an AI system processes personal data, PDPA obligations (consent, purpose limitation, transfer limitation, and so on) still apply in full, and in regulated industries such as finance, MAS's (Monetary Authority of Singapore) existing technology risk management regulations apply to AI use as well. "There is no AI-specific law" should not be misread as "AI is not regulated."
+"No dedicated regulation" is not the same as "no legal obligations." If an AI system processes personal data, PDPA obligations (consent, purpose limitation, transfer limitation, and so on) still apply in full, and in regulated industries such as finance, MAS's (Monetary Authority of Singapore) existing technology risk management regulations apply to AI use as well. On October 7, 2026, MAS issued its Guidelines on AI Risk Management, which cover all financial institutions. The guidelines take effect on **October 7, 2027**, and some sections may be phased in by October 7, 2028. "There is no AI-specific law" should not be misread as "AI is not regulated."
 :::
 
 ## The Relationship Between the PDPA and AI
 
-On **March 1, 2024**, the PDPC published the "Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems." Rather than creating new obligations, this document explains in detail **how existing PDPA obligations (consent, notification, accuracy, accountability, and so on) apply to AI-powered recommendation and decision-making systems**. It makes clear that organizations operating AI systems that use personal data for training or inference need to build the PDPA's purpose-limitation and notification obligations into their AI pipeline design from the outset.
+On **March 1, 2024**, the PDPC published the "Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems." Rather than creating new obligations, this document explains in detail **how existing PDPA obligations (consent, notification, accuracy, accountability, and so on) apply to AI-powered recommendation and decision-making systems**. Organizations operating AI systems that use personal data for training or inference should build the PDPA's purpose-limitation and notification obligations into their AI pipeline design from the outset.
+
+On **July 20, 2026**, the PDPC added the "Advisory Guidelines on Use of Personal Data in Generative AI." They cover the consent exception for training on publicly available personal data, the responsibilities of model providers, system providers, and system deployers, and the handling of individuals' requests.
 
 In other words, AI governance and personal data protection in Singapore should not be understood as separate tracks — the **PDPA is the foundational law that applies directly to AI systems**, and the Model AI Governance Framework and AI Verify are voluntary complements layered on top of it.
 
@@ -98,10 +100,12 @@ SEA-LION is regarded as a project symbolizing Singapore's national strategy of s
 - [National AI Strategy — Smart Nation Singapore](https://www.smartnation.gov.sg/initiatives/national-ai-strategy/)
 - [Update to Singapore's National AI Strategy: Refreshed Priorities to Harness AI for the Public Good — Ministry of Digital Development and Information (MDDI)](https://www.mddi.gov.sg/newsroom/update-to-singapore-s-national-ai-strategy--refreshed-priorities-to-harness-ai-for-the-public-good-factsheet/)
 - [Model AI Governance Framework for Generative AI — AI Verify Foundation](https://aiverifyfoundation.sg/resources/mgf-gen-ai/)
-- [New Model AI Governance Framework for Agentic AI — IMDA (January 22, 2026)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai)
+- [Updated Model AI Governance Framework for Agentic AI — IMDA (May 20, 2026)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai)
 - [AI Verify Foundation — Overview and Testing Framework](https://aiverifyfoundation.sg/)
 - [Singapore's Approach to AI Governance — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance)
 - [Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems)
+- [Advisory Guidelines on Use of Personal Data in Generative AI — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai)
+- [Guidelines on AI Risk Management — MAS](https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions)
 - [ASEAN Working Group on AI Governance — IMDA](https://www.imda.gov.sg/about-imda/international-relations/asean-working-group-on-ai-governance)
 - [ASEAN Guide on AI Governance and Ethics — ASEAN](https://asean.org/book/asean-guide-on-ai-governance-and-ethics/)
 - [SEA-LION — AI Singapore](https://sea-lion.ai/)

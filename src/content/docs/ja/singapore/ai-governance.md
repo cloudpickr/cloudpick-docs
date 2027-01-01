@@ -7,28 +7,28 @@ description: "シンガポールAIガバナンス体系 — NAIS 2.0国家AI戦�
 
 ## 概要
 
-シンガポールのAIガバナンスは、**単一の包括的AI法律を制定する代わりに、既存法制(PDPAなど)の上に自律遵守型フレームワークと実務ツールを重ねる方式**で設計されています。情報通信メディア開発庁(Infocomm Media Development Authority、IMDA)と個人情報保護委員会(PDPC)が共同で政策を主導しており、国家戦略(NAIS)・ガバナンスフレームワーク(Model AI Governance Framework)・テスティングツール(AI Verify)の3段階が相互補完的に機能しています。
+シンガポールのAIガバナンスは、**単一の包括的AI法律を制定する代わりに、既存法制(PDPAなど)の上に自律遵守型フレームワークと実務ツールを重ねる方式**で設計されています。情報通信メディア開発庁(Infocomm Media Development Authority、IMDA)と個人情報保護委員会(PDPC)がガバナンスフレームワークの策定を主導しており、国家戦略(NAIS)・ガバナンスフレームワーク(Model AI Governance Framework)・テスティングツール(AI Verify)の3段階が相互補完的に機能しています。
 
 :::note
-シンガポールはEU AI法のようにリスク等級別の法的義務を課す方式ではなく、「規制よりもツール(tools over regulation)」を標榜しています。AI自体を規律する単一の法律は2026年9月時点で存在せず、既存のPDPA・部門別法律(金融規制など)がAI活用にも適用される構造です。
+シンガポールはEU AI法のようにリスク等級別の法的義務を課す方式ではなく、既存の法律と自発的フレームワークを組み合わせて活用しています。2027年1月時点でAI全般を規律する単一の法律はなく、PDPA・部門別規制(金融など)がAI活用にも適用されます。政府は既存の措置が十分かを評価しながら、適切な規制のあり方を引き続き検討しています。
 :::
 
 ## NAIS・NAIS 2.0 — 国家AI戦略
 
 シンガポールは2019年に最初の国家AI戦略(National AI Strategy、NAIS)を発表し、**2023年12月**「AI for the Public Good, for Singapore and the World」を副題とした**NAIS 2.0**を発表して範囲を大きく拡大しました。その後**2026年5月20日**、NAIS 2.0以降の成果を踏まえた**10大更新優先課題**が発表されました。
 
-- 国家AIミッション(製造・金融・通信・ヘルスケア分野)を通じた産業転換と全分野でのAI導入の主流化
+- 国家AIミッション(先進製造・金融サービス・コネクティビティ(人と貨物の移動)・ヘルスケア)を通じた産業転換と全分野でのAI導入の主流化
 - 政府全体にわたるAI内在化を通じた公共部門イノベーション
-- AI研究能力全般の構築とバイリンガルAI人材の育成・海外研究者誘致
+- AI研究能力の構築、優秀なAI人材の誘致、ドメイン専門性とAI能力を併せ持つ人材(「AI bilingual talent」)の育成
 - 包摂的成長のための全国民の基礎AIリテラシー拡大
-- 資源効率的なAI開発とコンピューティングインフラアクセス性の拡大(ワンノース地区**Kampong AI**、国家スーパーコンピューティングセンター**ASPIRE 2B**など)
+- 資源効率的なAI開発とコンピューティングインフラへのアクセス拡大(国家スーパーコンピューティングセンターの**ASPIRE 2B**など)、ワンノース地区の**Kampong AI**を通じたエコシステム連携
 - ガバナンス・社会的信頼を通じた安全なAI導入の促進とASEAN域内AIハブとしての地位強化(シンガポールは2027年ASEAN議長国)
 
 **2025～2030年の公共AI研究・人材開発に総額10億シンガポールドル(S$1B)以上**が投入され、**2026年2月**にはローレンス・ウォン(Lawrence Wong)首相が議長を務める**国家AI委員会(National AI Council、NAIC)** が新設され、国家AIアジェンダの戦略的方向性を統括します。
 
 ## Model AI Governance Framework — 生成AI版(2024)
 
-IMDA・PDPCは2019年に**Model AI Governance Framework**(従来型AI対象、民間企業の責任あるAI展開のための自発的参考文書)を世界経済フォーラム(WEF)ダボス会議で初めて発表し、2020年に改訂しました。生成AI(Generative AI)の急速な普及に対応し、IMDAと**AI Verify Foundation**は**2024年1月16日に草案(提案版)** を公開し、業界の意見聴取を経て**2024年5月30日に最終版**である**Model AI Governance Framework for Generative AI**を発表しました。
+IMDA・PDPCは2019年に**Model AI Governance Framework**(従来型AI対象、民間企業の責任あるAI展開のための自発的参考文書)を初めて発表し、2020年に改訂しました。生成AI(Generative AI)の急速な普及に対応し、IMDAと**AI Verify Foundation**は**2024年1月16日に草案(提案版)** を公開し、業界の意見聴取を経て**2024年5月30日に最終版**である**Model AI Governance Framework for Generative AI**を発表しました。
 
 このフレームワークは、生成AI特有のリスク(幻覚、著作権、ディープフェイクなど)に対応するための**9つの次元(dimension)** を提示します。
 
@@ -48,29 +48,31 @@ IMDA・PDPCは2019年に**Model AI Governance Framework**(従来型AI対象、�
 
 ## Model AI Governance Framework — エージェンティックAI版(2026)
 
-生成AI版の発表以降、エージェンティック(Agentic)AIの普及に対応し、IMDAは**2026年1月22日**、エージェンティックAIに特化した**Model AI Governance Framework for Agentic AI**を新たに発表しました。これは、AIシステムが自ら計画を立てて行動を実行するエージェンティックワークフローで生じる責任所在・権限委譲・モニタリングに関するガバナンス課題を扱うもので、既存の生成AI版フレームワークを補完します。2026年9月の文書基準日時点で最新のガバナンスフレームワークを確認しようとする組織は、生成AI版とエージェンティックAI版を併せて参照する必要があります。
+生成AI版の発表以降、エージェンティック(Agentic)AIの普及に対応し、IMDAは**2026年1月22日**、エージェンティックAIに特化した**Model AI Governance Framework for Agentic AI**を新たに発表し、**2026年5月20日**に改訂版(バージョン1.5)を公開しました。これは、AIシステムが自ら計画を立てて行動を実行するエージェンティックワークフローで生じる責任所在・権限委譲・モニタリングに関するガバナンス課題を扱うもので、既存の生成AI版フレームワークを補完します。改訂版には、マルチエージェント・第三者エージェントのリスク管理、自動化バイアスへの対応、実際の適用事例が追加されました。エージェントを導入する組織は、生成AI版とエージェンティックAI版の改訂版を併せて参照することを推奨します。
 
 ## AI Verify — テスティングフレームワークと財団
 
-**AI Verify**は、IMDA・PDPCが**2022年5月**MVPとして国際パイロットに公開したAIガバナンステスティングフレームワーク・ソフトウェアツールキットで、**2023年6月**にオープンソースへ転換されました。これと併せてIMDAは**2023年6月**、オープンソースコミュニティ運営を専担する独立した非営利財団**AI Verify Foundation**を発足させました(法的にはIMDAの子会社ではなく、別個の非営利法人です)。
+**AI Verify**は、IMDA・PDPCが**2022年5月**MVPとして国際パイロットに公開したAIガバナンステスティングフレームワーク・ソフトウェアツールキットで、**2023年6月**にオープンソースへ転換されました。これと併せてIMDAは**2023年6月**、オープンソースコミュニティの運営を担う非営利財団**AI Verify Foundation**を発足させました(この財団はIMDAの完全子会社です)。
 
-AI Verifyテスティングフレームワークは、以下の**11のAIガバナンス原則**を基準にAIシステムを評価します。
+AI Verifyテスティングフレームワークは、以下の**11のAIガバナンス原則**を基準にAIシステムを評価します。2025年5月の改訂により、従来型AIだけでなく生成AIにも適用できます。
 
 透明性、説明可能性、反復可能性(Repeatability)、安全性、セキュリティ、堅牢性(Robustness)、公正性、データガバナンス、責任性、人間の関与と監督(Human Agency and Oversight)、包摂的成長・社会的・環境的ウェルビーイング。
 
-この原則体系は、EU・G7・OECD・米国など主要な国際フレームワーク(米国NIST AI RMF、広島プロセス国際行動規範、ISO/IEC 42001など)とマッピングされ、相互参照が可能なよう設計されています。AI Verify FoundationはAWS・Dell・Google・IBM・Microsoft・Red Hat・Salesforceなどをプレミアメンバーとして擁しています。この財団が運営するプログラムは次のとおりです。大規模言語モデル評価ツールキット**Project Moonshot**、実環境生成AIテスト環境である**Global AI Assurance Sandbox**、アジア初の第三者テスト機関認定プログラムである**AI Tester Accreditation Programme**などです。
+このフレームワークはASEAN・EU・OECD・米国の原則と整合しており、米国NIST AI RMF、広島プロセス国際行動規範、ISO/IEC 42001などとマッピングされています。AI Verify FoundationはAWS・Dell・Google・IBM・Microsoft・Red Hat・Salesforceなどをプレミアメンバーとして擁しています。この財団が運営するプログラムは次のとおりです。大規模言語モデル評価ツールキット**Project Moonshot**、実環境生成AIテスト環境である**Global AI Assurance Sandbox**、第三者テスト機関の認定プログラムである**AI Tester Accreditation Programme**などです。
 
 ## IMDAのアプローチ — 規制よりもツール
 
 シンガポールAIガバナンスの特徴は、**強制的な単一立法の代わりに自律フレームワークと実務ツールを積み上げる方式**です。IMDAはAIを規律する別途の包括的法律を制定せず、既存法(PDPA、部門別規制)に加えてModel AI Governance Framework(自発的参考文書)とAI Verify(自発的テストツール)を通じて、企業が自ら信頼できるAIを構築するよう誘導します。
 
 :::caution
-「規制がない」ことと「法的義務がない」ことは異なります。AIシステムが個人情報を処理する場合、PDPA上の義務(同意・目的制限・移転制限など)はそのまま適用され、金融業界など規制産業ではMAS(通貨庁)の既存の技術リスク管理規制がAI活用にも適用されます。「AI専用の法律がない」を「AIに規制が適用されない」と誤解してはいけません。
+「規制がない」ことと「法的義務がない」ことは異なります。AIシステムが個人情報を処理する場合、PDPA上の義務(同意・目的制限・移転制限など)はそのまま適用され、金融業界など規制産業ではMAS(通貨庁)の既存の技術リスク管理規制がAI活用にも適用されます。MASは、すべての金融機関を対象とする「Guidelines on AI Risk Management」を2026年10月7日に発表しました。このガイドラインは**2027年10月7日から**適用され、一部の条項は2028年10月7日までに段階的に履行できます。「AI専用の法律がない」を「AIに規制が適用されない」と誤解してはいけません。
 :::
 
 ## PDPAとAIの関係
 
-PDPCは**2024年3月1日**、「AI推薦・意思決定システムにおける個人情報活用に関するアドバイザリーガイドライン(Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems)」を発表しました。このガイドラインは新たな義務を新設するものではなく、**既存のPDPA義務(同意、告知、正確性、責任性など)がAIを活用した推薦・意思決定システムにどのように適用されるか**を具体的に解説する文書です。個人情報を学習・推論に活用するAIシステムを運用する組織は、PDPA上の目的制限・告知義務をAIパイプライン設計段階から反映すべきであることを明確にしました。
+PDPCは**2024年3月1日**、「AI推薦・意思決定システムにおける個人情報活用に関するアドバイザリーガイドライン(Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems)」を発表しました。このガイドラインは新たな義務を新設するものではなく、**既存のPDPA義務(同意、告知、正確性、責任性など)がAIを活用した推薦・意思決定システムにどのように適用されるか**を具体的に解説する文書です。個人情報を学習・推論に活用するAIシステムを運用する組織は、PDPA上の目的制限・告知義務をAIパイプラインの設計段階から反映することを推奨します。
+
+**2026年7月20日**には「生成AIにおける個人情報活用に関するアドバイザリーガイドライン(Advisory Guidelines on Use of Personal Data in Generative AI)」が追加されました。公開された個人情報を学習に使う際の同意の例外、モデル提供者・システム提供者・システム展開者の責任、本人からの請求への対応を扱います。
 
 つまりシンガポールでは、AIガバナンスと個人情報保護は別トラックではなく、**PDPAがAIシステムにもそのまま適用される基盤法制**であり、Model AI Governance Framework・AI Verifyはその上に重なる自発的補完装置であるという構造で理解する必要があります。
 
@@ -98,10 +100,12 @@ SEA-LIONは、西側諸国で開発された汎用LLMに全面的に依存せず
 - [National AI Strategy — Smart Nation Singapore](https://www.smartnation.gov.sg/initiatives/national-ai-strategy/)
 - [Update to Singapore's National AI Strategy: Refreshed Priorities to Harness AI for the Public Good — Ministry of Digital Development and Information (MDDI)](https://www.mddi.gov.sg/newsroom/update-to-singapore-s-national-ai-strategy--refreshed-priorities-to-harness-ai-for-the-public-good-factsheet/)
 - [Model AI Governance Framework for Generative AI — AI Verify Foundation](https://aiverifyfoundation.sg/resources/mgf-gen-ai/)
-- [New Model AI Governance Framework for Agentic AI — IMDA (2026年1月22日)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai)
+- [Updated Model AI Governance Framework for Agentic AI — IMDA (2026年5月20日)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai)
 - [AI Verify Foundation — 紹介およびテスティングフレームワーク](https://aiverifyfoundation.sg/)
 - [Singapore's Approach to AI Governance — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance)
 - [Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems)
+- [Advisory Guidelines on Use of Personal Data in Generative AI — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai)
+- [Guidelines on AI Risk Management — MAS](https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions)
 - [ASEAN Working Group on AI Governance — IMDA](https://www.imda.gov.sg/about-imda/international-relations/asean-working-group-on-ai-governance)
 - [ASEAN Guide on AI Governance and Ethics — ASEAN](https://asean.org/book/asean-guide-on-ai-governance-and-ethics/)
 - [SEA-LION — AI Singapore](https://sea-lion.ai/)

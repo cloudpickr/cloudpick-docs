@@ -48,14 +48,14 @@ AI Factories는 기업·연구기관 등에 컴퓨팅 자원과 지원을 제공
 
 ## 유럽 파운데이션 모델 제공사
 
-### Mistral AI — 유럽 최대 상업 FM 제공사
+### Mistral AI — 상업용 파운데이션 모델
 
-프랑스 파리에 본사를 둔 Mistral AI는 유럽에서 가장 앞선 상업 FM 제공사로 꼽힙니다.
+Mistral AI는 프랑스 파리에 본사를 둔 파운데이션 모델 제공사입니다.
 
-- **최신 모델**: Mistral Medium 3.5, OCR 4 등을 공개했으며, Microsoft Foundry·Copilot Studio 등 하이퍼스케일러 채널을 통해서도 배포됩니다.
-- **Microsoft 파트너십 확대**: 2026년 7월 21일 Microsoft와 전략적 파트너십을 확대 발표하며 **수십억 달러 규모의 AI 인프라 투자**에 합의했습니다. Azure를 통해 클라우드, 클라우드 연결형, **완전 격리(fully disconnected) 환경**까지 다양한 배포 형태로 Mistral 모델을 제공해 규제산업·공공부문 고객의 데이터 통제 요구에 대응합니다.
-- **독자 인프라 투자**: 2026년 2월 EcoDataCenter와 함께 **12억 유로 규모의 AI 데이터센터 투자**를 발표했으며, Nvidia GB300 GPU 13,800개를 탑재한 시설을 통해 2027년 말까지 유럽 전역에서 총 200MW 컴퓨팅 용량 확보를 목표로 합니다.
-- Mistral은 규제산업·공공부문 고객을 위해 유럽 관할권 내에서만 실행되는 "소버린 추론(Sovereign Inference)" 서비스도 별도로 제공합니다.
+- **대표 모델** — 멀티모달 추론용 Mistral Large 4와 문서 처리용 OCR 4.1이 정식 제공(GA)됩니다. Mistral은 Medium 3.5를 지원 종료 절차에 두고 신규 연동에 Large 4를 권장합니다.
+- **Microsoft 파트너십** — 2026년 7월 Microsoft와 Mistral은 파트너십 확대를 발표했습니다. Microsoft는 Azure와 Azure Local에서 클라우드, 클라우드 연결형, 완전 격리 배포 방식을 제시했습니다.
+- **데이터센터 투자** — Mistral과 EcoDataCenter는 2026년 2월 스웨덴 볼렝에 AI 데이터센터를 구축하기 위한 12억 유로 규모의 파트너십을 발표했습니다.
+- Mistral은 EU 지역 추론 엔드포인트를 제공합니다. 추론 위치를 지정해도 계정·결제 등 운영 메타데이터의 처리 위치는 별도로 확인해야 합니다.
 
 ### Aleph Alpha — 소버린 AI의 상징에서 캐나다 합작으로
 
@@ -108,6 +108,8 @@ AI Factories는 기업·연구기관 등에 컴퓨팅 자원과 지원을 제공
 - [EU 집행위원회 — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
 - [EuroHPC — AI Gigafactories 입찰 및 제출 기한](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
 - [Microsoft — Mistral 파트너십 확대 발표 (2026.7)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Mistral — 모델 카탈로그](https://docs.mistral.ai/models)
+- [Mistral — 지역 추론](https://docs.mistral.ai/inference/regional-inference)
 - [Cohere — Aleph Alpha와의 결합 거래 공식 발표 (2026.4)](https://cohere.com/blog/cohere-alephalpha-join-forces)
 - [CNBC — Cohere의 Aleph Alpha 결합 거래 보도 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
 - [OpenEuroLLM 공식 사이트](https://openeurollm.eu/)

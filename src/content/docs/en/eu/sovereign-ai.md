@@ -48,14 +48,14 @@ The AI Factories in this section are public supercomputing hubs operated by the 
 
 ## European Foundation Model Providers
 
-### Mistral AI — Europe's Largest Commercial FM Provider
+### Mistral AI — Commercial Foundation Models
 
-Headquartered in Paris, Mistral AI is widely regarded as Europe's most advanced commercial FM provider.
+Mistral AI is a foundation model provider based in Paris, France.
 
-- **Latest models**: has released Mistral Medium 3.5, OCR 4, and others, also distributed through hyperscaler channels such as Microsoft Foundry and Copilot Studio.
-- **Expanded Microsoft partnership**: on July 21, 2026, announced an expanded strategic partnership with Microsoft, agreeing to **billions of dollars in AI infrastructure investment**. Mistral models are offered through Azure in a range of deployment forms — cloud, cloud-connected, and **fully disconnected environments** — to meet the data-control demands of regulated-industry and public-sector customers.
-- **Independent infrastructure investment**: in February 2026, announced a **€1.2 billion AI data center investment** with EcoDataCenter, targeting a total of 200MW of compute capacity across Europe by the end of 2027 through a facility equipped with 13,800 Nvidia GB300 GPUs.
-- Mistral also separately offers a "Sovereign Inference" service that runs exclusively within European jurisdiction, for regulated-industry and public-sector customers.
+- **Representative models** — Mistral Large 4 for multimodal reasoning and OCR 4.1 for document processing are generally available. Mistral has deprecated Medium 3.5 and recommends Large 4 for new integrations.
+- **Microsoft partnership** — In July 2026, Microsoft and Mistral announced an expanded partnership. Microsoft outlined cloud, cloud-connected and fully disconnected deployment options through Azure and Azure Local.
+- **Data centre investment** — In February 2026, Mistral and EcoDataCenter announced a €1.2 billion partnership to build an AI data centre in Borlänge, Sweden.
+- Mistral offers an EU regional inference endpoint. Even when selecting an inference location, check where operational metadata such as account and billing information is processed.
 
 ### Aleph Alpha — From Sovereign-AI Icon to a Canadian Joint Venture
 
@@ -107,7 +107,9 @@ In contrast, some nations operate a **tournament-style champion selection struct
 - [European Commission — AI Continent](https://commission.europa.eu/topics/competitiveness/ai-continent_en)
 - [European Commission — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
 - [EuroHPC — AI Gigafactories tender and submission deadlines](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
-- [Microsoft — Announcing Expanded Mistral Partnership (July 2026)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Microsoft — Expanded Mistral partnership (July 2026)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Mistral — Model catalogue](https://docs.mistral.ai/models)
+- [Mistral — Regional inference](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — Cohere Announces Aleph Alpha Acquisition (April 2026)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
 - [OpenEuroLLM Official Site](https://openeurollm.eu/)
 - [OpenEuroLLM — Year One Progress Report](https://openeurollm.eu/blog/first-year-progress-and-next-steps)

@@ -40,7 +40,7 @@ description: "ISMS-P, CSAP, 금융권 규제 등 한국의 클라우드 규정 �
 ## CSAP (클라우드 보안 인증제)
 
 - **근거 법률**: 클라우드 컴퓨팅 발전법 제23조의2
-- **운영**: [KISA](https://isms.kisa.or.kr/main/csap/intro/)
+- **운영**: [KISA 클라우드보안인증제](https://www.isms-p.or.kr/sysm/intro/selectSysmVrtlDetail.do) ([KISA 안내](https://www.kisa.or.kr/1050603))
 - **대상**: 공공기관에 클라우드 서비스를 제공하려는 모든 CSP
 - **등급 체계** (2024년 상·중·하 등급제 전면 시행):
 
@@ -50,7 +50,7 @@ description: "ISMS-P, CSAP, 금융권 규제 등 한국의 클라우드 규정 �
 | **중** | 개인정보·중요 정보를 처리하는 일반 공공 시스템 | 논리적 망분리 등 상 등급 대비 완화 |
 | **하** | 개인정보를 포함하지 않는 공개 데이터 시스템 (글로벌 CSP 진입 가능) | 최소 보안 요건 |
 
-**글로벌 CSP의 CSAP 인증 현황 (2025년 기준):**
+**글로벌 CSP의 CSAP 인증 현황 (2027년 1월 기준):**
 
 | 벤더 | 등급 | 리전 | 참고 |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ description: "ISMS-P, CSAP, 금융권 규제 등 한국의 클라우드 규정 �
 | OCI | — (공식 페이지 확인) | Seoul, Chuncheon | [Oracle 컴플라이언스](https://www.oracle.com/corporate/cloud-compliance/) |
 
 :::note
-CSAP 제도는 N2SF(국가망보안체계) 1.0 공개(2025.9)에 따라 등급별 차등 보안 체계와의 연계가 진행 중입니다. 도입 전 [KISA 공식 사이트](https://isms.kisa.or.kr/main/csap/intro/)와 [NCSC](https://www.ncsc.go.kr)에서 최신 현황을 확인하세요.
+CSAP 제도는 N²SF(국가망보안체계) 1.0 공개(2025.9)에 따라 등급별 차등 보안 체계와의 연계가 진행 중이며, 과기정통부·국정원이 2026년 4월 발표한 공공 클라우드 단일 검증체계 개편(기존 CSAP 유효기간 5년 인정)이 2027년 하반기 시행 예정입니다. 도입 전 [KISA ISMS-P·CSAP 누리집](https://www.isms-p.or.kr/)과 [NCSC](https://www.ncsc.go.kr)에서 최신 현황을 확인하세요.
 :::
 
 :::note
@@ -73,7 +73,7 @@ CSAP 등급별 상세 요건, 하이퍼스케일러·국내 CSP 인증 현황, 2
 
 - **전자금융거래법 / 전자금융감독규정** — 금융회사의 클라우드 이용 시 안전성 확보 요건
 - **금융보안원 (FSI)** — 금융권 클라우드 이용 가이드 발간, 보안 컨설팅 제공
-- **망분리 규제** — 개인신용정보 처리 시스템은 일반 업무망과 분리 운영 필요. N2SF 1.0에 따라 등급별 차등 적용으로 전환 중 ([망분리와 네트워크 격리](../../../security/network-isolation/) 참고)
+- **망분리 규제** — 내부 업무망과 외부 인터넷망을 분리 운영하는 것이 원칙입니다. 「금융분야 망분리 개선 로드맵」(2024.8)에 이어 2026년 4월 20일 「전자금융감독규정시행세칙」 개정이 시행되어 금융보안원 평가를 통과한 SaaS는 내부 업무망 이용이 허용되었으나, 고유식별정보·개인신용정보 처리 영역은 예외에서 제외됩니다 ([망분리와 네트워크 격리](../../security/network-isolation/) 참고)
 
 공식 자료:
 
@@ -83,6 +83,8 @@ CSAP 등급별 상세 요건, 하이퍼스케일러·국내 CSP 인증 현황, 2
 ## 참고하기
 
 - [KISA ISMS-P · CSAP 누리집](https://www.isms-p.or.kr/) / [KISA 클라우드서비스 보안인증 안내](https://www.kisa.or.kr/1050603)
+- [과기정통부·국정원 공공 클라우드 시장 진입 절차 개선방안 (영문)](https://msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&mPid=2&nttSeqNo=1249&sCode=eng&searchOpt=ALL)
+- [금융위원회 「전자금융감독규정시행세칙」 개정 시행 보도자료 (2026.4.20)](https://www.fsc.go.kr/no010101/86745)
 - [개인정보보호위원회](https://www.pipc.go.kr/)
 - [금융보안원](https://www.fsec.or.kr/)
 - [AWS K-ISMS](https://aws.amazon.com/compliance/k-isms/) / [AWS CSAP](https://aws.amazon.com/compliance/csap/)

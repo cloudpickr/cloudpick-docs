@@ -40,7 +40,7 @@ Official vendor pages:
 ## CSAP (Cloud Security Assurance Program)
 
 - **Legal basis**: Article 23-2 of the Cloud Computing Act
-- **Operated by**: [KISA](https://isms.kisa.or.kr/main/csap/intro/)
+- **Operated by**: [KISA CSAP Portal](https://www.isms-p.or.kr/sysm/intro/selectSysmVrtlDetail.do) ([KISA overview](https://www.kisa.or.kr/1050603))
 - **Scope**: Any CSP seeking to provide cloud services to Korean public sector agencies
 - **Tier system** (three-tier High/Medium/Low system fully in effect since 2024):
 
@@ -50,7 +50,7 @@ Official vendor pages:
 | **Medium** | General public-sector systems that process personal information or important information | Relaxed compared to High tier — e.g., logical network separation |
 | **Low** | Public data systems that contain no personal information (accessible to global CSPs) | Minimum security requirements |
 
-**Global CSP CSAP certification status (as of 2025):**
+**Global CSP CSAP certification status (as of January 2027):**
 
 | Vendor | Tier | Region | Reference |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Official vendor pages:
 | OCI | — (check official page) | Seoul, Chuncheon | [Oracle Compliance](https://www.oracle.com/corporate/cloud-compliance/) |
 
 :::note
-Following the release of N²SF (National Network Security Framework) 1.0 in September 2025, CSAP is undergoing integration with the tiered security system it introduces. Check the [KISA official site](https://isms.kisa.or.kr/main/csap/intro/) and [NCSC](https://www.ncsc.go.kr) for the latest status before adoption.
+Following the release of N²SF (National Network Security Framework) 1.0 in September 2025, CSAP is undergoing integration with its tiered security system, and a unified public cloud verification system led by the NIS — jointly announced by MSIT and NIS in April 2026, while honoring the 5-year validity of existing CSAP certifications — is scheduled for full implementation in the second half of 2027. Check the [KISA ISMS-P & CSAP Portal](https://www.isms-p.or.kr/) and [NCSC](https://www.ncsc.go.kr) for the latest status before adoption.
 :::
 
 :::note
@@ -73,7 +73,7 @@ The financial sector is subject to additional regulations.
 
 - **Electronic Financial Transactions Act / Electronic Financial Supervision Regulation** — safety requirements for financial institutions using cloud services
 - **Financial Security Institute (FSI)** — publishes cloud usage guidelines for the financial sector and provides security consulting
-- **Network separation (mang-bunri) regulation** — systems processing personal credit information must be operated separately from general business networks. This is transitioning to tiered application under N²SF 1.0 (see [Network Separation and Isolation](../../security/network-isolation/))
+- **Network separation (mang-bunri) regulation** — internal business networks must in principle be separated from external internet networks. Following the Financial Sector Network Separation Improvement Roadmap (August 2024), the amended Enforcement Rules of the Regulation on Supervision of Electronic Financial Activities took effect on April 20, 2026, allowing SaaS services evaluated by FSI on internal business networks, while workloads processing unique identification information or personal credit information remain excluded from this exception (see [Network Separation and Isolation](../../security/network-isolation/))
 
 Official resources:
 
@@ -83,6 +83,8 @@ Official resources:
 ## References
 
 - [KISA ISMS-P & CSAP Portal](https://www.isms-p.or.kr/) / [KISA CSAP Overview](https://www.kisa.or.kr/1050603)
+- [MSIT and NIS Plan to Streamline Entry Procedures for Public Cloud Market](https://msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&mPid=2&nttSeqNo=1249&sCode=eng&searchOpt=ALL)
+- [FSC Press Release on Amended Electronic Financial Supervision Enforcement Rules (Apr 20, 2026)](https://www.fsc.go.kr/no010101/86745)
 - [Personal Information Protection Commission](https://www.pipc.go.kr/)
 - [Financial Security Institute](https://www.fsec.or.kr/)
 - [AWS K-ISMS](https://aws.amazon.com/compliance/k-isms/) / [AWS CSAP](https://aws.amazon.com/compliance/csap/)

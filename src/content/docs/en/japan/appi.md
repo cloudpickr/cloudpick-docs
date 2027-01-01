@@ -25,11 +25,11 @@ Under this route, the data subject's consent is obtained after providing advance
 
 ### 2. Establishing a Compliant Framework
 
-To transfer data without consent, the transferring party must ensure — through contracts, intra-group rules, or similar means — that the recipient continuously implements personal information protection measures at a level equivalent to APPI. In practice, this is achieved through contracts equivalent to Standard Contractual Clauses (SCC), group-wide personal information protection policies (a BCR-like framework), or obtaining APEC Cross-Border Privacy Rules (CBPR) certification.
+To transfer data without consent, the transferring party must ensure — through contracts, intra-group rules, or similar means — that the recipient continuously implements personal information protection measures at a level equivalent to APPI. In practice, this is achieved through contracts equivalent to Standard Contractual Clauses (SCC), group-wide personal information protection policies (a BCR-like framework), or obtaining APEC CBPR / Global CBPR certification.
 
 ### 3. Countries Designated by Rule
 
-Transfers to a country or region designated by PPC rule as having "a personal information protection framework equivalent to that of Japan" are permitted without the above procedures. As of September 2026, the **EU and the United Kingdom** are the only jurisdictions to have received this designation, and the designation requirements include regulation comparable to that applying to personal information handlers, the existence of an independent supervisory authority, and the possibility of mutual cooperation.
+Transfers to a country or region designated by PPC rule as having "a personal information protection framework equivalent to that of Japan" are permitted without the above procedures. Currently, the **EU (and EEA) and the United Kingdom** are the only jurisdictions to have received this designation, and the designation requirements include regulation comparable to that applying to personal information handlers, the existence of an independent supervisory authority, and the possibility of mutual cooperation.
 
 :::caution
 Jurisdictions outside the EU and the UK — such as the United States, Korea, and Singapore — are not included on this list of "countries designated by rule." Therefore, when transferring personal data from Japan to these jurisdictions, the country-level blanket exemption does not apply, and either ① individual consent or ② a compliant-framework route must be established individually.
@@ -37,10 +37,10 @@ Jurisdictions outside the EU and the UK — such as the United States, Korea, an
 
 ## Cross-Border Data Transfers and Adequacy Recognition Status
 
-As of September 2026, the **EU (and EEA) and the United Kingdom** are the only jurisdictions officially designated under Article 28 of Japan's APPI as having an equivalent level of data protection.
+Currently, the **EU (and EEA) and the United Kingdom** are the only jurisdictions officially designated under Article 28 of Japan's APPI as having an equivalent level of data protection.
 
 - **Requirements for transfers to non-designated countries**: To transfer personal data to cloud regions or overseas offices in non-designated countries (such as the US or Asia-Pacific nations including Korea and Singapore), organizations must obtain advance individual consent or implement contractual safety measures (such as SCC-equivalent compliant frameworks).
-- **Leveraging APEC CBPR**: Between Japan and other APEC member economies (such as the US, Korea, and Singapore), certification under the APEC Cross-Border Privacy Rules (CBPR) system can be utilized as a recognized compliant framework.
+- **Leveraging APEC CBPR and Global CBPR**: Between participating jurisdictions (including Japan, the US, Korea, and Singapore), certification under APEC CBPR or the **Global CBPR** system (operational since June 2, 2025) can be utilized as a recognized compliant framework.
 - **Limitations of mutual adequacy**: Bilateral adequacy arrangements between specific jurisdictions (e.g., Japan–EU mutual recognition or Korea–EU mutual arrangements) do not automatically extend to third countries. For instance, no comprehensive bilateral mutual adequacy agreement exists directly between Korea and Japan, nor between the US and Japan, requiring independent transfer mechanisms.
 
 Consequently, when global enterprises transfer Japanese user data to overseas regions or configure multi-region cloud architectures, they must incorporate individual mechanisms — such as SCC-style contracts or explicit consent flows — into their terms of service and architecture design.

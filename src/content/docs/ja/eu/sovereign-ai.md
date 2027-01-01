@@ -107,7 +107,7 @@ EUはAI Factoriesによってスタートアップや研究機関の計算資源
 - [EU欧州委員会 — AI Continent](https://commission.europa.eu/topics/competitiveness/ai-continent_en)
 - [EU欧州委員会 — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
 - [EuroHPC — AI Gigafactoriesの入札と提出期限](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
-- [Microsoft — Mistralとの提携拡大（2026年7月）](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Microsoft — Mistralパートナーシップ拡大発表 (2026.7)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
 - [Mistral — モデルカタログ](https://docs.mistral.ai/models)
 - [Mistral — リージョン推論](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — CohereによるAleph Alpha買収発表 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)

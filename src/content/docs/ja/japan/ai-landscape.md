@@ -69,7 +69,7 @@ GENIACは特定の1～2社に集中投資するのではなく、多数の企業
 - **集中ではなく分散競争の構造**: 日本は一つ二つの国家代表モデルに資源を集中するのではなく、GENIACを通じて多数の企業・コンソーシアムを支援し、源内という政府実利用チャネルで競わせて事後的に優れたモデルを選別する方式に近いといえます。特定の1ベンダーに長期的に依存する設計よりも、**FMを交換可能なコンポーネントとして扱うゲートウェイ/抽象化レイヤー**がリスク管理上有利です。
 - **公共調達シグナルとしての源内**: 源内の実証・調達結果(2027年予定)は、どの国産モデルが政府規模のワークロードで検証されたかを示す事実上の公認指標になる可能性が高いです。日本の公共・規制産業を対象とする組織は、このスケジュールを調達ロードマップに反映する必要があります。
 - **業種特化モデルの台頭**: Sarashina(金融)、ELYZA(保険・自治体)など業種特化の協業事例が増えており、汎用モデルではなく業種特化の国産モデルを求められる規制産業ワークロードが増える可能性があります。
-- **韓国の主権的FM政策との比較**: 韓国は科学技術情報通信部主導で[独自AIファウンデーションモデルプロジェクト](../../korea/ai/sovereign-fm-policy/)を通じ、少数精鋭チーム(2026年9月時点で3チーム)を6か月周期のトーナメント方式で絞り込みながらGPU・予算を集中支援する**トップダウン(top-down)アプローチ**を取っている一方、日本はGENIACによる幅広い分散支援と源内での実利用競争を通じて市場で優れたモデルを事後的に選別する**ボトムアップ(bottom-up)アプローチ**に近いといえます。両アプローチとも最終的には公共調達と結びついた主権モデル育成という目標を共有していますが、ベンダーエコシステムの流動性や調達時期の予測可能性の面で実務上の示唆が異なります。
+- **韓国の主権的FM政策との比較**: 韓国は科学技術情報通信部主導で[独自AIファウンデーションモデルプロジェクト](../../korea/ai/sovereign-fm-policy/)を通じ、少数精鋭チーム（2026年8月2次段階評価通過の3チーム）を6か月周期のトーナメント方式で絞り込みながらGPU・予算を集中支援する**トップダウン(top-down)アプローチ**を取っている一方、日本はGENIACによる幅広い分散支援と源内での実利用競争を通じて市場で優れたモデルを事後的に選別する**ボトムアップ(bottom-up)アプローチ**に近いといえます。両アプローチとも最終的には公共調達と結びついた主権モデル育成という目標を共有していますが、ベンダーエコシステムの流動性や調達時期の予測可能性の面で実務上の示唆が異なります。
 
 ## 参考資料
 
@@ -79,16 +79,17 @@ GENIACは特定の1～2社に集中投資するのではなく、多数の企業
 - [人工知能基本計画 (内閣府、2025年12月23日閣議決定)](https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_20251223.pdf)
 - [人工知能基本計画 最新版ページ (内閣府、2026年7月14日更新)](https://www8.cao.go.jp/cstp/ai/ai_plan/ai_plan.html)
 - [AI戦略 — 内閣府総合科学技術・イノベーション会議](https://www8.cao.go.jp/cstp/ai/index.html)
-- [GENIAC公式ページ (経済産業省)](https://www.meti.go.jp/policy/mono_info_service/geniac/index.html)
+- [GENIAC公式ポータル (経済産業省)](https://geniac.meti.go.jp/)
 - [GENIACデータエコシステム構築等新規採択 (経済産業省、2026年7月2日)](https://www.meti.go.jp/press/2026/07/20260702001/20260702001.html)
 - [GENIAC製造業AI-Ready化・ロボット基盤モデル新規採択 (経済産業省、2026年5月14日)](https://www.meti.go.jp/press/2026/05/20260514001/20260514001.html)
-- [政府認定AI(源内)の取り組み — 内閣官房(2026年2月)](https://www.cas.go.jp/jp/seisaku/gskaigi/ebpm/dai1/shiryo8.pdf)
+- [ガバメントAI(源内)の取り組み — 内閣官房(2026年2月)](https://www.cas.go.jp/jp/seisaku/gskaigi/ebpm/dai1/shiryo8.pdf)
 - [源内国産LLM 5社と契約締結 — デジタル庁 (2026年5月)](https://www.digital.go.jp/news/207cadc2-c218-42f6-92ec-c0eda476b49c)
 - [源内国産LLM実証計画(A/B実験スケジュール) — デジタル庁 (2026年7月)](https://www.digital.go.jp/news/7eef939d-1c58-4229-b210-7b5adc9af590)
-- [政府認定AI選定、国産7モデル検証 — ITmedia (2026年3月6日)](https://www.itmedia.co.jp/aiplus/article/2603/06/1260306097/)
+- [源内試用国内LLM 7件公募結果 — デジタル庁 (2026年3月6日)](https://www.digital.go.jp/news/10d55c63-b3e1-42b9-9cc5-93a06943ae0e)
+- [源内2027年度基盤モデル使用権購入公募 — デジタル庁 (2026年12月28日)](https://www.digital.go.jp/policies/genai/cf9e35b6-77e5-4379-ba20-adcdba5bbb5b)
 - [PLaMo 3.0 Prime正式リリース — Preferred Networks (2026年6月22日)](https://www.preferred.jp/ja/news/pr20260622)
 - [PLaMo、デジタル庁源内試用モデルに選定 — Preferred Networks (2026年3月12日)](https://www.preferred.jp/ja/news/pr20260312)
+- [Sakana AI、Googleとの戦略的パートナーシップ締結 — Sakana AI (2026年1月23日)](https://sakana.ai/google/)
+- [ELYZA・KDDIグループ資本業務提携 — KDDI (2024年3月18日)](https://news.kddi.com/kddi/corporate/newsrelease/2024/03/18/7333.html)
 - [Sakana AIシリーズB(約320億円・2億ドル)調達公式発表 — Sakana AI](https://sakana.ai/series-b/)
-- [Sakana AI、Googleと戦略的パートナーシップ締結 — ビジネス+IT](https://www.sbbit.jp/article/cont1/179274)
-- [KDDI、ELYZA子会社化 — 日経xTECH](https://xtech.nikkei.com/atcl/nxt/news/24/00421/)
 - [独自AIファウンデーションモデル政策 (韓国、参考比較用)](../../korea/ai/sovereign-fm-policy/)

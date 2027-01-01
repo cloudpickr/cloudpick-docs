@@ -69,7 +69,7 @@ GENIAC은 특정 1–2개 기업에 집중 투자하기보다, 다수의 기업�
 - **집중이 아닌 분산 경쟁 구조**: 일본은 한두 개 국가대표 모델에 자원을 집중하기보다, GENIAC을 통해 다수 기업·컨소시엄을 지원하고 겐나이라는 정부 실사용 채널에서 경쟁시켜 사후적으로 우수 모델을 가려내는 방식에 가깝습니다. 특정 1개 벤더에 장기 종속되는 설계보다 **FM을 교체 가능한 구성 요소로 다루는 게이트웨이/추상화 계층**이 리스크 관리에 유리합니다.
 - **공공 조달 신호로서의 겐나이**: 겐나이 실증·조달 결과(2027년 예정)는 어떤 국산 모델이 정부 규모 워크로드에서 검증되었는지를 보여주는 사실상의 공인 지표가 될 가능성이 높습니다. 일본 공공·규제 산업을 대상으로 하는 조직은 이 일정을 조달 로드맵에 반영할 필요가 있습니다.
 - **업종 특화 모델의 부상**: Sarashina(금융), ELYZA(보험·지자체) 등 업종 특화 협업 사례가 늘고 있어, 범용 모델 대신 업종 특화 국산 모델을 요구받는 규제 산업 워크로드가 늘어날 수 있습니다.
-- **한국 소버린 FM 정책과의 비교**: 한국은 과학기술정보통신부 주도로 [독자 AI 파운데이션 모델 프로젝트](../../korea/ai/sovereign-fm-policy/)를 통해 소수 정예팀(2026년 9월 기준 3개 팀)을 6개월 주기 토너먼트 방식으로 압축하며 GPU·예산을 집중 지원하는 **하향식(top-down) 접근**을 취하는 반면, 일본은 GENIAC의 폭넓은 분산 지원과 겐나이의 실사용 경쟁을 통해 시장에서 우수 모델을 사후 선별하는 **상향식(bottom-up) 접근**에 가깝습니다. 두 접근 모두 최종적으로는 공공 조달과 결합된 소버린 모델 육성이라는 목표를 공유하지만, 벤더 생태계의 유동성과 조달 시점 예측 가능성 면에서 실무적 시사점이 다릅니다.
+- **한국 소버린 FM 정책과의 비교**: 한국은 과학기술정보통신부 주도로 [독자 AI 파운데이션 모델 프로젝트](../../korea/ai/sovereign-fm-policy/)를 통해 소수 정예팀(2026년 8월 2차 단계평가 통과 3개 팀)을 6개월 주기 토너먼트 방식으로 압축하며 GPU·예산을 집중 지원하는 **하향식(top-down) 접근**을 취하는 반면, 일본은 GENIAC의 폭넓은 분산 지원과 겐나이의 실사용 경쟁을 통해 시장에서 우수 모델을 사후 선별하는 **상향식(bottom-up) 접근**에 가깝습니다. 두 접근 모두 최종적으로는 공공 조달과 결합된 소버린 모델 육성이라는 목표를 공유하지만, 벤더 생태계의 유동성과 조달 시점 예측 가능성 면에서 실무적 시사점이 다릅니다.
 
 ## 참고하기
 
@@ -79,16 +79,17 @@ GENIAC은 특정 1–2개 기업에 집중 투자하기보다, 다수의 기업�
 - [인공지능기본계획 (내각부, 2025년 12월 23일 각의결정)](https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_20251223.pdf)
 - [인공지능기본계획 최신판 페이지 (내각부, 2026년 7월 14일 갱신)](https://www8.cao.go.jp/cstp/ai/ai_plan/ai_plan.html)
 - [AI 전략 — 내각부 종합과학기술·이노베이션회의](https://www8.cao.go.jp/cstp/ai/index.html)
-- [GENIAC 공식 페이지 (경제산업성)](https://www.meti.go.jp/policy/mono_info_service/geniac/index.html)
+- [GENIAC 공식 포털 (경제산업성)](https://geniac.meti.go.jp/)
 - [GENIAC 데이터 에코시스템 구축 등 신규 채택 (경제산업성, 2026년 7월 2일)](https://www.meti.go.jp/press/2026/07/20260702001/20260702001.html)
 - [GENIAC 제조업 AI-Ready화·로봇 기반모델 신규 채택 (경제산업성, 2026년 5월 14일)](https://www.meti.go.jp/press/2026/05/20260514001/20260514001.html)
 - [가버먼트AI(源内)의 대처 — 내각관방(2026년 2월)](https://www.cas.go.jp/jp/seisaku/gskaigi/ebpm/dai1/shiryo8.pdf)
 - [겐나이 국산 LLM 5개사 계약 체결 — 디지털청 (2026년 5월)](https://www.digital.go.jp/news/207cadc2-c218-42f6-92ec-c0eda476b49c)
 - [겐나이 국산 LLM 실증계획(A/B 실험 일정) — 디지털청 (2026년 7월)](https://www.digital.go.jp/news/7eef939d-1c58-4229-b210-7b5adc9af590)
-- [정부인정 AI 선정, 국산 7모델 검증 — ITmedia (2026년 3월 6일)](https://www.itmedia.co.jp/aiplus/article/2603/06/1260306097/)
+- [겐나이 시용 국내 LLM 7건 공모 결과 — 디지털청 (2026년 3월 6일)](https://www.digital.go.jp/news/10d55c63-b3e1-42b9-9cc5-93a06943ae0e)
+- [겐나이 2027년도 기반모델 사용권 구매 공고 — 디지털청 (2026년 12월 28일)](https://www.digital.go.jp/policies/genai/cf9e35b6-77e5-4379-ba20-adcdba5bbb5b)
 - [PLaMo 3.0 Prime 정식 출시 — Preferred Networks (2026년 6월 22일)](https://www.preferred.jp/ja/news/pr20260622)
 - [PLaMo, 디지털청 가버먼트AI 시용 모델 선정 — Preferred Networks (2026년 3월 12일)](https://www.preferred.jp/ja/news/pr20260312)
+- [Sakana AI, Google과 전략적 파트너십 체결 — Sakana AI (2026년 1월 23일)](https://sakana.ai/google/)
+- [ELYZA·KDDI 그룹 자본업무제휴 — KDDI (2024년 3월 18일)](https://news.kddi.com/kddi/corporate/newsrelease/2024/03/18/7333.html)
 - [Sakana AI 시리즈B(약 320억 엔·2억 달러) 조달 공식 발표 — Sakana AI](https://sakana.ai/series-b/)
-- [Sakana AI, Google과 전략적 파트너십 체결 — ビジネス+IT](https://www.sbbit.jp/article/cont1/179274)
-- [KDDI, ELYZA 자회사화 — 닛케이 xTECH](https://xtech.nikkei.com/atcl/nxt/news/24/00421/)
 - [독자 AI 파운데이션 모델 정책 (한국, 참고 비교용)](../../korea/ai/sovereign-fm-policy/)

@@ -51,27 +51,27 @@ The Digital Agency publishes the requirements and contract period for each call.
 
 ## Status of Local Government System Standardization (標準化)
 
-The "Act on Standardization of Information Systems of Local Governments" requires that **20 categories of core operational systems** — resident records, tax, welfare, and more — be standardized nationwide to specifications set by the national government and migrated onto Government Cloud.
+Under the Act on Standardization of Local Government Information Systems, local governments must use systems that meet national standards for 20 functions, including resident records, taxation, and welfare. Article 10 calls for efforts to use cloud technology in the environment provided by the national government.
 
 | Timing | Details |
 | --- | --- |
-| 2021 | The Standardization Act took effect, setting the principal migration deadline at the end of fiscal year 2025 (March 2026) |
-| December 24, 2024 | The basic policy was revised — systems that are difficult to migrate are classified as "designated transition-support systems" (特定移行支援システム), with national support, including transition costs, extended through the end of fiscal year 2030 |
-| As of the end of January 2026 | Overall migration completion rate: **38.4%** |
-| As of the end of December 2025 | Of 34,592 target systems, **8,956 (25.9%)** are projected to be classified as designated transition-support systems — affecting 935 of 1,788 target local governments (52.3%) |
-| As of the end of March 2026 (official confirmed figure) | Of 34,366 target systems, **10,013 (29.1%)** are confirmed as classified as designated transition-support systems — an upward revision from the December 2025 projection of 25.9% |
+| 2021 | The Standardization Act took effect |
+| December 24, 2024 | The basic policy was revised. The national government supports systems designated for migration assistance (特定移行支援システム) so they can migrate within about five years of the principal deadline |
+| End of March 2026 | Principal deadline for migration to standards-compliant systems. 24,353 of 34,366 systems (70.9%) completed migration |
+| End of March 2026 | 10,013 of 34,366 systems (29.1%) were designated for migration assistance |
+| End of FY2026 projection | November 2026 Digital Agency materials projected about 90% migration completion |
 
 :::caution
-Although the principal deadline (the end of fiscal year 2025, or the end of March 2026) has passed, a substantial number of systems have been pushed into fiscal year 2026 and beyond due to migration difficulty and shortages of development vendor resources. The national government has secured a budget of roughly ¥700 billion, including transition costs, and has extended the support deadline through the end of fiscal year 2030. The latest migration schedules for individual local governments and systems should be checked through announcements from the [Digital Agency](https://www.digital.go.jp/) and the Ministry of Internal Affairs and Communications.
+These figures track migration to standards-compliant systems. For schedules for individual local governments and systems, check materials from the [Digital Agency](https://www.digital.go.jp/policies/local_governments) and the Ministry of Internal Affairs and Communications.
 :::
 
 ## Practical Implications
 
-- **A dual review, not a single list**: ISMAP registration status alone cannot determine Government Cloud eligibility. Organizations targeting public procurement need to check the Digital Agency's Government Cloud provider list separately from the ISMAP list.
-- **A domestic region/domestic provider option**: Sakura Internet has established itself as an alternative path for local governments and ministries sensitive to data residency or "domestic cloud" requirements. That said, the four hyperscalers still hold an edge in service breadth and feature maturity, so the right choice depends on the nature of the workload.
-- **Design around continued migration delays**: with the standardization migration rate at only 38.4% as of January 2026 and the support deadline extended to fiscal year 2030, a multi-year transitional period in which legacy systems and Government Cloud-based systems coexist is expected to continue. Architecture and business planning should account for the integration and migration-support demand that will arise during this period.
-- **Annual re-review risk**: because Government Cloud provider eligibility is renewed through an annual open call and review, it is safer not to assume that a given provider's registration is permanently fixed. When designing long-term contracts, it is worth including provisions that anticipate the possibility of a change in registration status.
-- **Foreign and global enterprise perspective**: Global companies seeking to supply SaaS or platforms to Japan's public sector should first confirm whether their service runs on a hyperscaler region registered under Government Cloud (Tokyo, Osaka, etc.), and for local-government-facing business, it is prudent to build a long-term roadmap that accounts for the designated transition-support system timeline (extending to fiscal year 2030 at the latest).
+- **Check procurement-specific requirements** — when bidding for Government Cloud, review both the ISMAP list and the Digital Agency's procurement specification.
+- **Domestic provider option** — if data location or the operator is a constraint, compare regions and available capabilities across candidates, including Sakura, for each workload.
+- **Design around migration schedules** — plan integration, migration, and cutover around each local government’s schedule.
+- **Check contract periods and eligibility** — review the contract term and provisions for registration changes.
+- **Supplying global SaaS and platforms** — confirm the regions required and services available for the procurement. For local government work, plan around target system migration.
 
 ## References
 

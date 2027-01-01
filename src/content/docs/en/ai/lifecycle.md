@@ -112,7 +112,7 @@ The table below takes a practical **routing** view that maps requirements direct
 | Multi-step autonomous task automation | AI Agents (tool calling + planning) | [AI Agents](../../ai/agents/), [Agent Adoption Guide](../../ai/agent-adoption/) |
 | Enforcing custom style, format, or tone | Fine-tuning or LoRA adapters | Foundation model fine-tuning |
 | Image/object recognition, OCR | Pre-trained vision models or CV APIs | Document AI, Amazon Rekognition, etc. |
-| Time-series forecasting, tabular anomaly detection | Traditional ML algorithms | SageMaker AI, Vertex AI traditional ML platforms |
+| Time-series forecasting, tabular anomaly detection | Traditional ML algorithms | SageMaker AI, Gemini platform (formerly Vertex AI), and other traditional ML platforms |
 | Ultra-lightweight edge or on-device serving | Small open models + Quantization | ONNX Runtime, TensorRT-LLM, vLLM |
 
 ---
@@ -137,7 +137,7 @@ graph TD
 | **Iteration Cycles** | Weeks to months for full model retraining | Minutes for prompt tuning, hours for RAG index updates |
 | **Quality Evaluation** | F1-Score, RMSE, AUC-ROC statistical metrics | Golden Sets, LLM-as-a-Judge, hallucination rate, guardrails |
 | **Cost Profile** | Primarily upfront training GPU costs (CAPEX-like) | Continuous per-token runtime execution costs (OPEX-like) |
-| **Primary Tools** | Kubeflow, MLflow, SageMaker Pipelines | LangSmith, Arize Phoenix, Promptflow, AgentOps |
+| **Primary Tools** | Kubeflow, MLflow, SageMaker Pipelines | LangSmith, Arize Phoenix, AgentOps (Prompt flow retiring April 2027) |
 
 For detailed LLMOps architectures and tracing techniques, see [LLMOps](../../ai/llmops/).
 

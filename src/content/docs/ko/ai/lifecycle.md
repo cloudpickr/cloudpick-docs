@@ -112,7 +112,7 @@ AI 시스템의 도입 방식은 문제의 성격뿐 아니라 **대상 사용�
 | 멀티스텝 자율 업무 자동화 | AI 에이전트 (도구 호출 + 계획) | [AI 에이전트](../../ai/agents/), [에이전트 도입 가이드](../../ai/agent-adoption/) |
 | 특정 도메인 말투·형식 고정 | Fine-tuning 또는 LoRA 어댑터 | 파운데이션 모델 미세 조정 |
 | 이미지/객체 인식, OCR | 사전 학습 비전 모델 또는 Computer Vision API | Document AI, Amazon Rekognition 등 |
-| 시계열 예측, 수치 이상 탐지 | 전통 ML 알고리즘 | SageMaker AI, Vertex AI 등 전통 ML 플랫폼 |
+| 시계열 예측, 수치 이상 탐지 | 전통 ML 알고리즘 | SageMaker AI, Gemini platform(구 Vertex AI) 등 전통 ML 플랫폼 |
 | 초경량 엣지·온디바이스 배포 | 경량 오픈 모델 + 양자화(Quantization) | ONNX Runtime, TensorRT-LLM, vLLM |
 
 ---
@@ -137,7 +137,7 @@ graph TD
 | **반복 주기** | 수 주–수 개월 단위의 모델 재학습 | 수 분 단위 프롬프트 튜닝, 수 시간 단위 RAG 갱신 |
 | **품질 평가** | F1-Score, RMSE, AUC-ROC 등 통계 지표 | Golden Set, LLM-as-a-Judge, 환각률, 안전 가드레일 |
 | **비용 특성** | 주로 학습 시점 GPU 비용(CAPEX 성격) | 호출당 토큰 소모량 기반 지속적 운영 비용(OPEX 성격) |
-| **주요 도구** | Kubeflow, MLflow, SageMaker Pipelines | LangSmith, Arize Phoenix, Promptflow, AgentOps |
+| **주요 도구** | Kubeflow, MLflow, SageMaker Pipelines | LangSmith, Arize Phoenix, AgentOps (Prompt flow는 2027년 4월 은퇴 예정) |
 
 상세한 LLMOps 아키텍처와 트레이싱 기법은 [LLMOps](../../ai/llmops/) 문서를 참고하세요.
 

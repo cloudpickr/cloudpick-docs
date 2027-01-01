@@ -45,24 +45,24 @@ In the cloud, an autoscaling policy can add servers as traffic rises and remove 
 | After the event | Extra equipment may sit idle | Scale-in can lower usage-based compute charges |
 | Forecast error | Capacity shortages can slow or interrupt service | Check quotas, scaling limits, and instance startup times |
 
-### Scalability — Global service in minutes
+### Scalability — Deploy to global regions
 
-On-premises, launching a service overseas requires months for local data center contracts, server shipping, and network configuration.
+Building new on-premises infrastructure overseas requires local facilities, equipment, and connectivity.
 
-In the cloud, you can choose the region you want and deploy the same infrastructure code to go global within minutes.
+You can reuse infrastructure code in a chosen cloud region. Check service availability, quotas, and region-specific settings before deployment.
 
 | Scenario | On-Premises | Cloud |
 | --- | --- | --- |
-| Entering the Southeast Asia market | Data center contract + server purchase + networking (3-6 months) | Deploy to the Singapore region (minutes) |
-| Decision to withdraw a service | Equipment disposal, contract termination (penalty fees) | Delete resources (instant, zero cost) |
+| Entering the Southeast Asia market | Arrange local facilities, equipment, and networking | Example: Verify service availability in a Singapore region, then deploy |
+| Withdrawing a service | Dispose of equipment and check facility contract terms | Decommission resources and check remaining storage and commitment charges |
 
 :::note
-The table above compares only infrastructure provisioning speed. In practice, entering an overseas market requires reviewing local regulations, data sovereignty, and compliance requirements first.
+The table illustrates infrastructure setup and decommissioning. Before entering a new market, review local regulations, data sovereignty, and compliance requirements.
 :::
 
 ### Cost structure shift — From fixed costs to variable costs
 
-On-premises is **capital expenditure** (CapEx), where depreciation begins the moment you purchase a server. Cloud shifts this to **operational expenditure** (OpEx), where you pay only for what you use. However, you can only enjoy this benefit if you design your architecture for the cloud. Simply lifting and shifting your on-premises setup onto the cloud as-is can actually increase costs.
+Buying servers typically involves **capital expenditure** (CapEx). Usage-based cloud pricing can shift some infrastructure costs to variable **operating expenditure** (OpEx). Subscriptions and commitments can also apply, so compare total costs before migrating a workload as is.
 
 :::caution
 **Cloud does not automatically become cheaper.** To realize the benefits of cloud, you need to design a cloud-native architecture and continuously monitor costs. For a detailed cost breakdown, see [Understanding the Cost Structure](../../about-cloud/pricing-model/); for cost optimization operations, see [FinOps](../../governance/finops/).
@@ -72,7 +72,7 @@ On-premises is **capital expenditure** (CapEx), where depreciation begins the mo
 
 On-premises, operating a database requires you to handle OS patching, DB engine updates, backups, replication, and failover all yourself.
 
-Managed cloud services (RDS, Cloud SQL, and so on) let the vendor handle this operational burden instead. DBAs can then focus on schema design and query optimization.
+Managed services such as Amazon RDS and Cloud SQL can automate tasks such as patching and backups. Configure backup retention and high availability for your deployment, and continue to manage schemas and queries.
 
 ## Service Models: IaaS, PaaS, SaaS
 

@@ -91,16 +91,16 @@ graph LR
 
 ## 3rd Party 플랫폼 비교
 
-대부분의 조직은 여러 클라우드에서 관찰가능성을 통합하기 위해 3rd party 플랫폼을 사용합니다.
+서드파티 플랫폼을 사용하면 여러 클라우드의 관찰가능성 데이터를 한 도구에서 조회할 수 있습니다.
 
 | 플랫폼 | 특징 | 참고 |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | 통합 대시보드, 광범위한 통합, APM 강점 | SaaS 위주 |
-| [New Relic](https://newrelic.com/) | 전체 스택 APM, 사용량 기반 가격 | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AI 기반 자동 이상 탐지 (Davis AI) | 엔터프라이즈 |
-| [Splunk](https://www.splunk.com/) | 로그 분석 강점, 보안 분석(SIEM) 통합 | 엔터프라이즈 |
-| [Elastic Observability](https://www.elastic.co/observability) | 오픈소스 기반, 유연한 배포 | 셀프 호스팅 가능 |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Prometheus/Loki/Tempo 관리형 | OpenTelemetry 친화적 |
+| [Datadog](https://www.datadoghq.com/) | 대시보드, 클라우드 통합, APM | SaaS |
+| [New Relic](https://newrelic.com/) | 전체 스택 APM, 데이터 수집량과 사용자 또는 컴퓨팅 기준 요금 | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Dynatrace Intelligence의 이상 탐지와 근본 원인 분석 | 엔터프라이즈 |
+| [Splunk](https://www.splunk.com/) | Observability Cloud의 APM, Splunk Platform 로그 연동 | 엔터프라이즈 |
+| [Elastic Observability](https://www.elastic.co/observability) | 로그·메트릭·트레이스 분석 | 셀프 호스팅 가능 |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | 관리형 Prometheus 메트릭, Loki 로그, Tempo 트레이스 | OpenTelemetry 수집 지원 |
 
 ## 자체 구축 스택
 
@@ -109,7 +109,7 @@ graph LR
 | 영역 | 오픈소스 |
 | --- | --- |
 | 메트릭 | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| 로그 | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| 로그 | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/), [OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
 | 트레이스 | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | 대시보드 | [Grafana](https://grafana.com/) |
 | 수집기 | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |

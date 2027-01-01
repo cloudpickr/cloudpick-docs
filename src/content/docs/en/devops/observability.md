@@ -91,16 +91,16 @@ Only critical metrics are centrally aggregated; detailed logs stay in place.
 
 ## 3rd-Party Platform Comparison
 
-Most organizations use a 3rd-party platform to unify observability across multiple clouds.
+A third-party platform can bring observability data from multiple clouds into one interface.
 
 | Platform | Characteristics | Notes |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | Unified dashboards, broad integrations, strong APM | SaaS-focused |
-| [New Relic](https://newrelic.com/) | Full-stack APM, usage-based pricing | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AI-based automatic anomaly detection (Davis AI) | Enterprise |
-| [Splunk](https://www.splunk.com/) | Strong log analysis, integrated security analytics (SIEM) | Enterprise |
-| [Elastic Observability](https://www.elastic.co/observability) | Open-source based, flexible deployment | Self-hosting possible |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Managed Prometheus/Loki/Tempo | OpenTelemetry-friendly |
+| [Datadog](https://www.datadoghq.com/) | Dashboards, cloud integrations, and APM | SaaS |
+| [New Relic](https://newrelic.com/) | Full-stack APM, priced by data ingestion plus users or compute | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Anomaly detection and root cause analysis with Dynatrace Intelligence | Enterprise |
+| [Splunk](https://www.splunk.com/) | Observability Cloud APM and Splunk Platform log integration | Enterprise |
+| [Elastic Observability](https://www.elastic.co/observability) | Log, metric, and trace analysis | Self-hosting available |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | Managed Prometheus metrics, Loki logs, and Tempo traces | Supports OpenTelemetry ingestion |
 
 ## Self-Built Stack
 
@@ -109,7 +109,7 @@ If cloud portability and cost control matter, you can build an open-source stack
 | Area | Open source |
 | --- | --- |
 | Metrics | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| Logs | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| Logs | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/), [OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
 | Traces | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | Dashboards | [Grafana](https://grafana.com/) |
 | Collectors | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |

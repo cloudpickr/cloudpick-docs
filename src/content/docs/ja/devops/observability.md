@@ -91,16 +91,16 @@ graph LR
 
 ## サードパーティプラットフォーム比較
 
-ほとんどの組織は、複数のクラウドで可観測性を統合するためにサードパーティプラットフォームを使用します。
+サードパーティプラットフォームを使うと、複数のクラウドの可観測性データを1つのツールで参照できます。
 
 | プラットフォーム | 特徴 | 備考 |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | 統合ダッシュボード、幅広い連携、APMに強み | SaaS中心 |
-| [New Relic](https://newrelic.com/) | フルスタックAPM、使用量ベースの価格 | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AIベースの自動異常検知（Davis AI） | エンタープライズ |
-| [Splunk](https://www.splunk.com/) | ログ分析に強み、セキュリティ分析（SIEM）統合 | エンタープライズ |
-| [Elastic Observability](https://www.elastic.co/observability) | オープンソースベース、柔軟な展開 | セルフホスティング可能 |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Prometheus/Loki/Tempoのマネージド版 | OpenTelemetryフレンドリー |
+| [Datadog](https://www.datadoghq.com/) | ダッシュボード、クラウド連携、APM | SaaS |
+| [New Relic](https://newrelic.com/) | フルスタックAPM、データ取り込み量とユーザーまたはコンピューティングに基づく課金 | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Dynatrace Intelligenceによる異常検知と根本原因分析 | エンタープライズ |
+| [Splunk](https://www.splunk.com/) | Observability CloudのAPM、Splunk Platformのログ連携 | エンタープライズ |
+| [Elastic Observability](https://www.elastic.co/observability) | ログ、メトリクス、トレース分析 | セルフホスティング可能 |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | マネージドPrometheusメトリクス、Lokiログ、Tempoトレース | OpenTelemetry取り込みをサポート |
 
 ## 自前構築スタック
 
@@ -109,7 +109,7 @@ graph LR
 | 領域 | オープンソース |
 | --- | --- |
 | メトリクス | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| ログ | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| ログ | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/)、[OpenSearch](https://opensearch.org/)、[Loki](https://grafana.com/oss/loki/) |
 | トレース | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | ダッシュボード | [Grafana](https://grafana.com/) |
 | コレクター | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |

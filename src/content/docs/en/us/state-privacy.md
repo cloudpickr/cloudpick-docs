@@ -7,24 +7,25 @@ description: "Covers the absence of a federal comprehensive privacy law in the U
 
 ## Overview
 
-The United States has **no federal comprehensive personal-data-protection law** comparable to the EU's GDPR. Instead, while sector-specific federal laws such as HIPAA (healthcare), GLBA (finance), and COPPA (children) operate individually, regulation of general consumer personal data has been left to each state to legislate independently. As a result, as of 2026, more than 20 states are enforcing their own (though substantially similar) privacy laws, leaving companies in a "patchwork" structure where requirements must be checked individually for every state in which they do business. This document summarizes the background to this structure, the common requirements shared across the major state laws currently in effect, and the implications for designing a multi-state compliance architecture.
+The United States has **no federal comprehensive personal-data-protection law** comparable to the EU's GDPR. Instead, while sector-specific federal laws such as HIPAA (healthcare), GLBA (finance), and COPPA (children) operate individually, regulation of general consumer personal data has been left to each state to legislate independently. As a result, as of January 2027, more than 20 states are enforcing their own (though substantially similar) privacy laws, leaving companies in a "patchwork" structure where requirements must be checked individually for every state in which they do business. This document summarizes the background to this structure, the common requirements shared across the major state laws currently in effect, and the implications for designing a multi-state compliance architecture.
 
 ## The Absence of a Federal Comprehensive Law
 
-Several attempts have been made to enact a federal comprehensive privacy law, but all have failed to pass.
+Several attempts have been made to enact a federal comprehensive privacy law, but none has been enacted.
 
 - **ADPPA (American Data Privacy and Protection Act, H.R.8152, introduced in the 117th Congress in 2022)**: passed the House Energy and Commerce Committee by a vote of 53–2 but was never brought to a floor vote, and died with the end of the 117th Congress.
-- **APRA (American Privacy Rights Act, H.R.8818, introduced in the 118th Congress in 2024)**: a joint House-Senate draft was introduced, and a House Energy and Commerce subcommittee reviewed a discussion draft, but amid disagreement over whether it would preempt strong state laws like California's and over the scope of any private right of action, it never reached a formal committee vote or passage and remains pending.
+- **APRA (American Privacy Rights Act, H.R.8818, introduced in the 118th Congress in 2024)**: was referred to the House Energy and Commerce Committee and died with the end of the 118th Congress without a committee vote.
+- **SECURE Data Act (H.R.8413, introduced in the 119th Congress in April 2026)**: contains a provision preempting state laws that relate to its provisions, and was referred to the House Energy and Commerce and Judiciary Committees. It dies if not enacted before the 119th Congress ends on January 3, 2027.
 
-As of September 2026, no new federal legislation has been enacted to replace these efforts, and state legislation and enforcement by state Attorneys General effectively remain the center of US privacy regulation.
+As of January 1, 2027, no federal comprehensive law has been enacted, and state legislation and enforcement by state Attorneys General effectively remain the center of US privacy regulation.
 
 :::note
 The absence of a federal comprehensive law does not mean a regulatory vacuum. Sector-specific federal laws — healthcare ([HIPAA](../hipaa/)), finance (GLBA), children's online information (COPPA), and credit information (FCRA) — remain in effect and apply alongside state laws.
 :::
 
-## Status of State Privacy Laws in Effect (as of September 2026)
+## Status of State Privacy Laws in Effect (as of January 2027)
 
-As of the first half of 2026, **roughly 20 states** have comprehensive consumer privacy laws in effect, with several additional states having enacted laws whose effective dates have not yet arrived. The states confirmed to be in effect are as follows.
+As of January 1, 2027, the **21 states** in the table below have comprehensive consumer privacy laws in effect. Alabama (May 1, 2027) and Vermont (January 1, 2028) have enacted laws whose effective dates have not yet arrived.
 
 | State | Law | Effective date |
 | --- | --- | --- |
@@ -33,12 +34,12 @@ As of the first half of 2026, **roughly 20 states** have comprehensive consumer 
 | Colorado | CPA | 7/1/2023 |
 | Connecticut | CTDPA | 7/1/2023 |
 | Utah | UCPA | 12/31/2023 |
-| Oregon, Montana, Texas (TDPSA), and others | Individual state laws | During 2024 |
-| Delaware, Iowa, Maryland, Minnesota, Nebraska, New Hampshire, New Jersey, Tennessee, and others | Individual state laws | During 2024–2025 |
-| Indiana, Kentucky, Rhode Island | Individual state laws | 1/1/2026 |
+| Oregon, Texas (TDPSA), Montana | Individual state laws | 7/1/2024 / 7/1/2024 / 10/1/2024 |
+| Delaware, Iowa, Maryland, Minnesota, Nebraska, New Hampshire, New Jersey, Tennessee | Individual state laws | During 2025 |
+| Indiana, Kentucky, Rhode Island / Oklahoma, Louisiana | Individual state laws | 1/1/2026 / 1/1/2027 |
 
 :::caution
-The exact number and list of states in effect varies slightly across law-firm trackers and organizations such as the IAPP, depending on when the count was taken and how "comprehensive law" is defined. Because new state legislation continues to be enacted through 2026 (trackers report the cumulative number of states with enacted laws at roughly 20–22 as of the first half of 2026), the effective date should be reconfirmed with the relevant state Attorney General's office or a current tracker before entering a given state.
+The exact number and list of states in effect varies slightly across law-firm trackers and organizations such as the IAPP, depending on when the count was taken and how "comprehensive law" is defined. State legislation continues — Oklahoma, Alabama, Louisiana, and Vermont enacted laws in 2026 — so the effective date should be reconfirmed with the relevant state Attorney General's office or a current tracker before entering a given state.
 :::
 
 ## CCPA/CPRA — The De Facto Baseline

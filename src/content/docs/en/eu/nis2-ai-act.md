@@ -7,7 +7,7 @@ description: "Covers NIS2's cybersecurity and incident-reporting obligations, th
 
 ## Overview
 
-NIS2 (the Cybersecurity Directive) and the EU AI Act (the AI regulation) are laws with different purposes, but together they create requirements that organizations operating cloud and AI workloads need to review in tandem. NIS2 addresses "the cybersecurity obligations of organizations providing essential or important services," while the EU AI Act addresses "regulatory obligations scaled to the risk level of an AI system." Both laws are currently undergoing amendment and deferral as part of the European Commission's recent "Simplification" push, so it is important to track the latest implementation dates precisely.
+NIS2 is a directive that sets cybersecurity obligations for essential and important entities. The EU AI Act is a regulation that sets obligations based on AI system risk. Check the scope of each law for cloud and AI workloads.
 
 ## NIS2 — Cybersecurity Obligations
 
@@ -15,32 +15,32 @@ NIS2 (the Cybersecurity Directive) and the EU AI Act (the AI regulation) are law
 
 ### Scope
 
-NIS2 divides organizations into two groups by risk level.
+Articles 2 and 3 of NIS2 distinguish essential and important entities by sector, size and designation, among other criteria.
 
 | Category | Example entities |
 | --- | --- |
-| **Essential Entities** | Energy, transport, banking, financial market infrastructure, health, water and wastewater, **digital infrastructure (including cloud service providers)**, ICT service management, public administration, space |
-| **Important Entities** | Postal and courier services, waste management, chemicals, food, manufacturing, digital providers (online marketplaces, etc.), research institutions |
+| **Essential entities** | Annex I entities above the medium-enterprise thresholds, such as energy, transport and cloud providers, and other entities covered by Article 3(1), such as qualified trust service providers |
+| **Important entities** | In-scope Annex I and II entities that do not qualify as essential, such as medium-sized cloud providers and entities in postal and courier services, waste management or manufacturing |
 
 :::note
-**Cloud service providers themselves fall within NIS2's "Essential Entities" category (digital infrastructure).** In other words, not only companies that use cloud services but vendors themselves are directly subject to NIS2 regulation. If your organization supplies services to other essential/important entities, you must treat your vendors' NIS2 compliance posture as a subject of due diligence under the supply-chain security requirements (NIS2 Article 21).
+Cloud providers are listed under digital infrastructure in Annex I. They may be essential or important depending on size or designation. Article 21 requires entities in scope to consider the security of their direct suppliers and service providers.
 :::
 
 ### Incident Reporting Deadlines
 
-NIS2 mandates staged reporting deadlines.
+Under Article 23, report significant incidents in stages to the CSIRT or competent authority.
 
-1. **Within 24 hours** — early warning
-2. **Within 72 hours** — incident notification plus initial impact assessment
-3. **Within 1 month** — final report
+1. **Within 24 hours of awareness** — early warning
+2. **Within 72 hours of awareness** — incident notification and initial assessment. Trust service providers have 24 hours to notify significant incidents affecting their trust services
+3. **Within one month of notification** — final report. If the incident is ongoing, submit a progress report and file the final report within one month of handling the incident
 
 ### Status of Member State Transposition
 
 :::caution
-**Transposition status varies by country and continues to change.** Only a handful of member states — Belgium, Croatia, Italy, and Lithuania among them — met the original transposition deadline (October 17, 2024), and the European Commission opened infringement proceedings against a majority of member states in late 2024. As of the first half of 2026, the large majority of the 27 member states had completed transposing legislation (Luxembourg completed in May 2026), while **Ireland, Spain, France, and the Netherlands — against which the European Commission decided to refer cases to the Court of Justice in July 2026 — were still lagging**. This picture can change over time, so the latest transposition status in any given member state where you operate should be confirmed through that country's competent authority.
+On July 8, 2026, the European Commission decided to refer Ireland, Spain, France and the Netherlands to the Court of Justice for failing to notify full transposition. Check the obligations and effective dates with the competent authority in each member state where you operate.
 :::
 
-In addition, the **Cybersecurity Act 2 (CSA2)** amendment announced by the European Commission on January 20, 2026, is part of a package that also revisits NIS2, and it includes a move toward simplifying divergent national implementation — meaning NIS2's own requirements may still be adjusted going forward.
+On January 20, 2026, the European Commission's cybersecurity package proposed targeted amendments to simplify NIS2 implementation alongside a separate Cybersecurity Act 2 (CSA2) proposal.
 
 :::note
 **Related regulation — CRA reporting obligations in force (2026-09-11)** — The **Cyber Resilience Act (Regulation (EU) 2024/2847)** entered into force on December 10, 2024, and manufacturers' **vulnerability and severe-incident reporting obligations apply from September 11, 2026** (actively exploited vulnerabilities and severe incidents are notified through the ENISA single reporting platform). The Act's main product obligations apply from December 11, 2027. Unlike NIS2, the CRA targets manufacturers of "products with digital elements," so organizations that supply software or devices into cloud workloads must track CRA reporting separately from NIS2 incident reporting. ([EC CRA overview](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act))

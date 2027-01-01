@@ -72,6 +72,15 @@ class FakeGateway:
         if "integration reviewer" in system:
             if self.raise_on_integration:
                 raise TimeoutError("integration down")
+            if self.integration == "changes_requested":
+                return json.dumps({"verdict": "changes_requested", "findings": [
+                    {"issue": "value mismatch", "quotes": {"ko": "added", "en": "added"}}]})
+            if self.integration == "vague":
+                return json.dumps({"verdict": "changes_requested",
+                                   "reasons": ["locales have different lengths"]})
+            if self.integration == "forged":
+                return json.dumps({"verdict": "changes_requested", "findings": [
+                    {"issue": "made up", "quotes": {"ko": "NOT IN DIFF", "en": "ALSO NOT"}}]})
             return json.dumps({"verdict": self.integration, "reasons": ["i"]})
         if self.flag_marker and self.flag_marker in user:
             return json.dumps({"verdict": "changes_requested", "reasons": ["found bug"]})
@@ -279,6 +288,24 @@ class TestChunkedReview(unittest.TestCase):
         r, _ = run(paths, patches, gw)
         self.assertEqual(r.verdict, "changes_requested")
 
+    def test_integration_vague_reason_is_non_blocking(self):
+        paths, patches = n_chunk_inputs(12)
+        r, _ = run(paths, patches, FakeGateway(integration="vague"))
+        self.assertEqual(r.verdict, "approve")
+        self.assertTrue(any("non-blocking" in x for x in r.reasons))
+
+    def test_integration_forged_quotes_are_non_blocking(self):
+        paths, patches = n_chunk_inputs(12)
+        r, _ = run(paths, patches, FakeGateway(integration="forged"))
+        self.assertEqual(r.verdict, "approve")
+
+    def test_integration_missing_locale_blocks_deterministically(self):
+        paths, patches = n_chunk_inputs(12)
+        paths, patches = paths[:-1], patches[:-1]  # 마지막 문서의 ja 누락
+        r, _ = run(paths, patches, FakeGateway())
+        self.assertEqual(r.verdict, "changes_requested")
+        self.assertTrue(any("locale symmetry" in x for x in r.reasons))
+
     def test_integration_input_is_per_locale_excerpt(self):
         paths, patches = n_chunk_inputs(12)
         gw = FakeGateway()
@@ -369,8 +396,8 @@ class TestChunkedReview(unittest.TestCase):
         self.assertEqual(len(gw.calls), 0)
 
     def test_packet_patch_excluded_from_chunks(self):
-        paths = doc_paths(10) + [PKT]
-        patches = [hunk(f"f{i}", 7_000) for i in range(10)] + ["+" + "p" * 20_000 + "\n"]
+        paths = doc_paths(9) + [PKT]
+        patches = [hunk(f"f{i}", 7_000) for i in range(9)] + ["+" + "p" * 20_000 + "\n"]
         gw = FakeGateway()
         r, _ = run(paths, patches, gw, packet_path=PKT)
         self.assertEqual(r.verdict, "approve", r.reasons)

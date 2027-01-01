@@ -15,7 +15,7 @@ HIPAA (Health Insurance Portability and Accountability Act, 1996) is the US fede
 
 HHS does not operate a HIPAA certification program. Covered entities and business associates share responsibility for compliance.
 
-On November 16, 2026, HHS OCR issued a Privacy Rule final rule. The Privacy Rule history lists publication on November 19, 2026. The effective date is January 19, 2027, and the compliance date is July 19, 2027. As of January 1, 2027, the rule is issued but not yet effective. It reduces the access-request response period from 30 days to no more than 15 calendar days.
+On November 16, 2026, HHS OCR issued a Privacy Rule final rule. The Privacy Rule history lists publication on November 19, 2026. The effective date is January 19, 2027, and the compliance date is July 19, 2027. As of January 1, 2027, the rule is issued but not yet effective. It reduces the access-request response period from the current 30 days to as soon as practicable, but no more than 15 calendar days after receipt, with one extension of no more than 30 calendar days.
 
 ## Definition of PHI (Protected Health Information)
 
@@ -75,7 +75,7 @@ Key proposed changes:
 - Require multi-factor authentication, with limited exceptions
 - Require technical controls that monitor relevant system activity in real time. Review activity records as often as reasonable and appropriate for the type of record
 - Retain activity records for a reasonable and appropriate period by record type. The current six-year retention applies to documentation
-- Conduct vulnerability scans per the risk analysis, and no less often than every six months
+- Conduct vulnerability scans per the risk analysis or at least every six months, whichever is more frequent
 - Perform penetration testing at least every 12 months or per the risk analysis, whichever is more frequent
 
 Whether or not the proposal is finalized, encryption at rest and in transit and access logging should be built into new architectures.

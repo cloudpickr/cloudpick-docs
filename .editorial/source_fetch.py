@@ -25,7 +25,7 @@ import urllib.request
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-MAX_BYTES = 2 * 1024 * 1024      # 2 MiB
+MAX_BYTES = 16 * 1024 * 1024     # 16 MiB — 공식 PDF(법령 관보·정부 자료)가 2 MiB를 넘는 경우가 많다(#504·#524·#525). 본문은 스트리밍 해시만 하고 보관하지 않는다(monitor 정규화 모드 제외).
 MAX_TIME_SECONDS = 20
 MAX_REDIRECTS = 5
 USER_AGENT = "cloudpick-editorial-source-check/1"

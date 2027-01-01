@@ -97,11 +97,11 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 
 | 벤더 | 서비스 | 기능 |
 | --- | --- | --- |
-| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | 콘텐츠 필터, PII 탐지/마스킹, 주제 차단, 단어 필터, 프롬프트 공격 탐지, 환각 탐지(Automated Reasoning) |
+| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | 콘텐츠 필터, PII 탐지/마스킹, 주제 차단, 단어 필터, 프롬프트 공격 탐지, 환각 탐지(Contextual grounding, Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 유해 콘텐츠 탐지 (폭력/혐오/성적/자해), 프롬프트 실드 |
 | Azure | [Microsoft Defender 로컬 AI 에이전트 런타임 보호](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 발표 기준으로 지원되는 Windows 에이전트에서 GA. Defender for Endpoint P2에서 Audit 및 Block 모드 제공. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection)에는 Preview로 표기 |
-| Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 안전 카테고리별 차단 임계값 설정 |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 지원 문서에 포함된 이미지 스크리닝(GA). 프로젝트 수준 기본 설정(floor settings)의 데이터 레지던시 적용은 GA. 필터 v1·v2는 종료(Retired, 한 리전에서 v1은 Stable 유지). 기존 템플릿에서 종료된 버전을 지정하면 해당 리전의 Stable 버전이 적용됨 |
+| Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | 안전 카테고리별 차단 임계값 설정 |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 프롬프트 인젝션·탈옥 탐지, 책임 있는 AI, 민감 데이터 필터. 지원 문서에 포함된 이미지 스크리닝(GA). 프로젝트 수준 기본 설정(floor settings)의 데이터 레지던시 적용은 GA. 필터 v1·v2는 종료(Retired, 한 리전에서 v1은 Stable 유지). 기존 템플릿에서 종료된 버전을 지정하면 해당 리전의 Stable 버전이 적용됨 |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026.05 GA.** Gemini 기반 자율 보안 플랫폼. Wiz + Mandiant + Security Operations 통합. 위협 모델링, 자동 대응, 지속적 모니터링 |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | 콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어 |
 

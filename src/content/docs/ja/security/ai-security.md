@@ -97,11 +97,11 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 
 | ベンダー | サービス | 機能 |
 | --- | --- | --- |
-| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | コンテンツフィルタ、PII検知/マスキング、トピック遮断、単語フィルタ、プロンプト攻撃検知、幻覚検知(Automated Reasoning) |
+| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | コンテンツフィルタ、PII検知/マスキング、トピック遮断、単語フィルタ、プロンプト攻撃検知、幻覚検知(Contextual grounding、Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 有害コンテンツ検知 (暴力/憎悪/性的/自傷)、プロンプトシールド |
 | Azure | [Microsoft Defender のローカル AI エージェント向けランタイム保護](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 の発表では、対応する Windows エージェント向けに GA。Defender for Endpoint P2 で Audit と Block モードを提供。[Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) では Preview と表記 |
-| Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 安全カテゴリ別の遮断しきい値設定 |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 対応ドキュメントに埋め込まれた画像のスクリーニング（GA）。プロジェクトレベルのフロア設定でデータレジデンシーの適用が GA。フィルターバージョン v1・v2 は提供終了（Retired。1つのリージョンでは v1 が Stable のまま）。終了したバージョンを指定する既存テンプレートには、そのリージョンの Stable バージョンが適用される。 |
+| Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | 安全カテゴリ別の遮断しきい値設定 |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | プロンプトインジェクション・ジェイルブレイク検知、責任あるAI、機密データのフィルタ。対応ドキュメントに埋め込まれた画像のスクリーニング（GA）。プロジェクトレベルのフロア設定でデータレジデンシーの適用が GA。フィルターバージョン v1・v2 は提供終了（Retired。1つのリージョンでは v1 が Stable のまま）。終了したバージョンを指定する既存テンプレートには、そのリージョンの Stable バージョンが適用される。 |
 | Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026年5月GA。** Geminiベースの自律型セキュリティプラットフォーム。Wiz + Mandiant + Security Operationsを統合。脅威モデリング、自動対応、継続的モニタリング |
 | OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | コンテンツモデレーション、PII検知、プロンプトインジェクション対策 |
 

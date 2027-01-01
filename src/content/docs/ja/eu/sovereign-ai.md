@@ -36,7 +36,7 @@ EUのAI Continent Action Planは、AI学習に必要なコンピューティン�
 
 EuroHPCはAIに最適化したスーパーコンピューターの設置・調達を支援しています。利用できるシステムや申請手順は拠点やEuroHPCの公募情報で確認してください。
 
-**AI Gigafactories** は大規模なAIモデルの学習用計算施設です。2026年1月の改正でEuroHPCの任務にGigafactoriesが含まれました。EuroHPCは2026年7月に構築・運用コンソーシアムの入札を開始しました。Lot 1の提出期限は2026年12月30日で、Lot 2は2027年2月4日まで延長されました。
+**AI Gigafactories** は大規模なAIモデルの学習用計算施設です。2026年1月の改正でEuroHPCの任務にGigafactoriesが含まれました。EuroHPCは2026年7月に構築・運用コンソーシアムの入札を開始しました。Lot 2の提出期限は2026年12月30日で、Lot 1は2027年2月4日まで延長されました。
 
 :::note
 AI Factoriesは企業や研究機関などに計算資源と支援を提供する拠点です。AI Gigafactoriesは大規模学習インフラを調達する別事業です。

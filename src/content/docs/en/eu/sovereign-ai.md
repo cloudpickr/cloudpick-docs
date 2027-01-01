@@ -36,7 +36,7 @@ AI Factories, operated by the **EuroHPC Joint Undertaking**, are hubs that open 
 
 EuroHPC supports the installation and procurement of AI-optimised supercomputers. Check individual sites or EuroHPC access calls for available systems and application procedures.
 
-**AI Gigafactories** are computing facilities for training large AI models. EuroHPC's mandate was expanded in January 2026 to include Gigafactories. It opened a tender in July 2026 for consortia to build and operate them. The Lot 1 submission deadline was December 30, 2026. The Lot 2 deadline was extended to February 4, 2027.
+**AI Gigafactories** are computing facilities for training large AI models. EuroHPC's mandate was expanded in January 2026 to include Gigafactories. It opened a tender in July 2026 for consortia to build and operate them. The Lot 2 submission deadline is December 30, 2026. The Lot 1 deadline was extended to February 4, 2027.
 
 :::note
 AI Factories offer computing resources and support to businesses and research organisations. AI Gigafactories are a separate procurement programme for large-scale training infrastructure.

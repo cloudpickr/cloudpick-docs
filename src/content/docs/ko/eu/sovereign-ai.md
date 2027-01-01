@@ -36,7 +36,7 @@ EU의 AI Continent Action Plan은 AI 학습에 필요한 컴퓨팅과 데이터�
 
 EuroHPC는 AI에 최적화된 슈퍼컴퓨터의 설치·조달을 지원합니다. 사용할 수 있는 시스템과 신청 절차는 거점이나 EuroHPC 공고에서 확인하세요.
 
-**AI Gigafactories** 는 대규모 AI 모델을 학습시키기 위한 컴퓨팅 시설입니다. 2026년 1월 개정으로 EuroHPC 임무에 Gigafactories가 포함됐습니다. EuroHPC는 2026년 7월 구축·운영 컨소시엄 입찰을 개시했습니다. Lot 1 제출 기한은 2026년 12월 30일이었으며, Lot 2 제출 기한은 2027년 2월 4일로 연장됐습니다.
+**AI Gigafactories** 는 대규모 AI 모델을 학습시키기 위한 컴퓨팅 시설입니다. 2026년 1월 개정으로 EuroHPC 임무에 Gigafactories가 포함됐습니다. EuroHPC는 2026년 7월 구축·운영 컨소시엄 입찰을 개시했습니다. Lot 2 제출 기한은 2026년 12월 30일이며, Lot 1 제출 기한은 2027년 2월 4일로 연장됐습니다.
 
 :::note
 AI Factories는 기업·연구기관 등에 컴퓨팅 자원과 지원을 제공하는 거점입니다. AI Gigafactories는 대규모 학습 인프라를 조달하는 별도 사업입니다.

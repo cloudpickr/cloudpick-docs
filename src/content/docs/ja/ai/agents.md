@@ -111,23 +111,23 @@ Desktop Agentは製品によってローカルのファイルやアプリ、ブ�
 
 | プロトコル | 役割 | 要点 |
 | --- | --- | --- |
-| [MCP](https://modelcontextprotocol.io/) | エージェント → ツール/データ | **2026-07-28スペック**: ステートレスコア、Extensionsフレームワーク、Tasks、MCP Apps。月4億+SDKダウンロード |
-| [A2A](https://github.com/google-a2a/A2A) | エージェント → エージェント(クロスベンダー) | v1.0(2026年3月GA)。マルチプロトコルバインディング、署名付きAgent Card、150+参加組織。IBMのACPは2025年8月にA2Aへ統合(Linux Foundation) |
+| [MCP](https://modelcontextprotocol.io/) | エージェント → ツール/データ | 2026-07-28仕様。ステートレスコアと拡張フレームワーク |
+| [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/) | エージェント → エージェント (ベンダー間) | v1.0 (2026年3月の安定版)。複数プロトコルバインディングと署名付きAgent Card |
 
-2つのプロトコルはいずれも[AAIF (Linux Foundation)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)のガバナンス下にあります。
+MCPとA2Aは [Agentic AI Foundation](https://aaif.io/blog/where-a2a-fits-in-the-open-agent-ecosystem) のプロジェクトです。
 
 ### MCP 2026-07-28の主な変更
 
-MCPリリース以来最大規模の改訂です。主な変更点:
+2026-07-28改訂の主な変更点です。
 
 - **ステートレスコア** — プロトコルレベルのセッション(`Mcp-Session-Id`)と`initialize`ハンドシェイクを廃止。サーバーレス/エッジへのデプロイが可能に
-- **Extensionsフレームワーク** — 逆引きDNS識別子による独立バージョン管理。TasksとMCP Appsが公式Extensionとして正式化
-- **Tasks** — 非同期の長時間実行タスク向け標準ライフサイクル
-- **MCP Apps** — サーバーレンダリングのインタラクティブUIをホストでサンドボックス実行
+- **Extensionsフレームワーク** — 逆順DNS識別子で拡張を識別し、コア仕様とは独立してバージョン管理
+- **Tasks** — コアの実験機能を公式拡張に移行し、長時間実行タスクの状態確認に対応
+- **MCP Apps** — ホストがサーバーから取得した対話型UIをサンドボックスでレンダリング
 - **認可の強化** — OAuth 2.1ベースの認可改善
 - **公式非推奨ポリシー** — Roots、Sampling、Loggingがdeprecated表示
 
-AgentCore GatewayおよびClaude製品群ですでにサポート中。
+AgentCore Gatewayは2026-07-28改訂に対応しています。導入前にクライアントとサーバーそれぞれの対応バージョンと拡張を確認してください。
 
 ---
 
@@ -258,6 +258,6 @@ Claude Codeは100万（1M）トークンのコンテキストをサポートし�
 - [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry)
 - [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/)
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
-- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://github.com/google-a2a/A2A)
+- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/)
 - [Kiro](https://kiro.dev/) · [Claude Code](https://github.com/anthropics/claude-code) · [Codex](https://openai.com/codex/)
 - プロアクティブエージェント: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home・Code・Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)

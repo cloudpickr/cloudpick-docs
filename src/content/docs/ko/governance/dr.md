@@ -107,7 +107,7 @@ graph LR
 | --- | --- | --- | --- | --- |
 | 스토리지 복제 | S3 Cross-Region Replication | Geo-Redundant Storage (GRS) | Multi-region Storage | Cross-Region Copy |
 | DB 백업 복제 | RDS 자동 백업 크로스 리전 복사 | Azure SQL Geo-Backup | Cloud SQL 크로스 리전 백업 | Data Guard (Standby) |
-| 인프라 재생성 | CloudFormation / Terraform | ARM / Bicep / Terraform | Terraform | Resource Manager / Terraform |
+| 인프라 재생성 | CloudFormation / Terraform | ARM / Bicep / Terraform | Infrastructure Manager / Terraform | Resource Manager / Terraform |
 
 ### Pilot Light – Warm Standby 구현
 
@@ -126,8 +126,12 @@ DR 리전에 핵심 인프라를 최소/축소 규모로 상시 가동하고, �
 | 역할 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | 글로벌 라우팅 | Route 53 + Global Accelerator | Front Door | Global HTTP(S) LB | DNS Traffic Management |
-| 글로벌 DB | Aurora Global Database, DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
-| 상태 동기화 | ElastiCache Global Datastore | Azure Cache Geo-Replication | Memorystore Cross-Region | — |
+| 글로벌 DB | Aurora Global Database, Aurora DSQL, DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
+| 상태 동기화 | ElastiCache Global Datastore | Azure Managed Redis (Active Geo-Replication) | Memorystore Cross-Region | OCI Cache Cross-Region Replication |
+
+:::caution[캐시 교차 리전 복제의 쓰기 방식]
+ElastiCache Global Datastore, Memorystore 교차 리전 복제, OCI Cache 교차 리전 복제는 기본 클러스터만 쓰기를 받고 보조 클러스터는 읽기 전용으로 비동기 복제됩니다. 리전 장애 시 보조 클러스터를 승격하거나 독립 클러스터로 전환해야 합니다. 두 리전 모두에서 쓰기를 받는 구성은 Azure Managed Redis의 Active Geo-Replication이 지원합니다.
+:::
 
 ## DR 테스트
 
@@ -208,7 +212,7 @@ Google Cloud와 OCI는 네이티브 카오스 엔지니어링 서비스를 제�
 ### Azure
 
 - [Azure Site Recovery 문서](https://learn.microsoft.com/en-us/azure/site-recovery/)
-- [Azure Resiliency (구 Business Continuity Center)](https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview) — Zone Resiliency, HA, Backup & DR, 랜섬웨어 보호를 통합하는 단일 관리 플랫폼으로 리브랜딩
+- [Azure Resiliency (구 Business Continuity Center)](https://learn.microsoft.com/en-us/azure/resiliency/resiliency-overview) — Zone Resiliency, HA, Backup & DR, 랜섬웨어 보호를 통합하는 단일 관리 플랫폼으로 리브랜딩
 - [Azure Infrastructure Resiliency Manager](https://azure.microsoft.com/en-us/products/infrastructure-resiliency-manager) — GA. Service Groups와 복원력 목표 기반 평가
 - [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces GA(클래식 Experiments 대체). AKS 확장은 Public Preview
 
@@ -219,5 +223,5 @@ Google Cloud와 OCI는 네이티브 카오스 엔지니어링 서비스를 제�
 
 ### OCI
 
-- [OCI Full Stack DR](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html) — 2025–2026년 확장: AI 기반 로그 요약(Generative AI 서비스 연동), 멀티클라우드 DB 지원(Oracle DB@Azure/AWS/Google Cloud), OKE 크로스 리전 DR, Policy Advisor(IAM 정책 자동 분석), Oracle Integration Cloud 네이티브 통합
+- [OCI Full Stack DR](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html) — 2025–2026년 확장: AI 기반 로그 요약(Generative AI 서비스 연동), 멀티클라우드 DB 지원(Oracle AI Database@Azure/AWS/Google Cloud), OKE 크로스 리전 DR, 자동 DR 구성·PostgreSQL DB System 지원, Oracle Integration Cloud 통합
 - [OCI 비즈니스 연속성 가이드](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html)

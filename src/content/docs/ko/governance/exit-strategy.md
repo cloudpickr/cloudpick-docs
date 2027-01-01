@@ -17,7 +17,7 @@ description: "클라우드 벤더 종속성을 이해하고, 데이터/애플리
 
 [AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud-fsi/vendor-lockin.html)도 같은 입장을 명시합니다 — *"종속성 방지는 기술 결정보다 조직의 인력·프로세스에 더 의존합니다."*
 
-## 종속성의 4가지 양상
+## 종속성의 5가지 양상
 
 | 양상 | 설명 | 예시 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ description: "클라우드 벤더 종속성을 이해하고, 데이터/애플리
 | --- | --- | --- |
 | 컨테이너 오케스트레이션 | Kubernetes (EKS/AKS/GKE/OKE) | ECS, Service Fabric |
 | 관계형 DB | PostgreSQL/MySQL 호환 (Aurora PostgreSQL, Cloud SQL) | Cosmos DB 독점 API, DynamoDB |
-| 캐시 | Valkey/Redis 호환 (ElastiCache, Cache for Redis) | 벤더 독점 캐시 |
+| 캐시 | Valkey/Redis 호환 (ElastiCache, Azure Managed Redis, Memorystore) | 벤더 독점 캐시 |
 | 메시지 큐 | Kafka 호환 (MSK, Event Hubs for Kafka) | SQS, Service Bus |
 | 컨테이너 이미지 | OCI 표준 이미지 (ECR, ACR, Artifact Registry) | 벤더 전용 배포 포맷 |
 | 인증 | OIDC/SAML | 벤더 전용 SDK 인증 |
@@ -101,7 +101,7 @@ graph LR
 
 - **표준 포맷** — Parquet, Avro, JSON, CSV
 - **정기 백업을 중립 위치에 저장** — 다른 리전/벤더/온프레미스
-- **이그레스 비용 인지** — 페타바이트급 데이터는 이그레스 비용이 수만–수십만 달러(USD)에 달할 수 있습니다. 단, AWS·Azure·Google Cloud 모두 다른 클라우드/온프레미스로 완전히 전환하는 경우 이그레스 비용을 면제합니다(AWS·Azure 2024년 3월, Google Cloud 2024년 1월). Google Cloud는 2025년 9월 EU/UK 멀티클라우드 환경에서 Data Transfer Essentials로 상시 이그레스 비용도 면제(EU Data Act 대응)
+- **이그레스 비용 인지** — 페타바이트급 데이터는 이그레스 비용이 수만–수십만 달러(USD)에 달할 수 있습니다. 단, AWS·Azure·Google Cloud 모두 다른 클라우드/온프레미스로 전환하는 경우 이그레스 비용을 면제하며(Google Cloud 2024년 1월, AWS·Azure 2024년 3월; AWS·Google Cloud는 특정 서비스 단위 이전도 포함), EU Data Act(제29조)는 2027년 1월 12일부터 전환 수수료 부과를 전면 금지합니다. 병행 멀티클라우드 전송의 경우 EU/UK(Azure는 EEA·EFTA·UK)에서 Google Cloud는 Data Transfer Essentials로 요건 충족 트래픽을 초기 무료 제공하고(2025년 9월 출시), Azure는 원가 기반(at-cost) 전송 요금을 제공합니다
 - **오프라인 전송 활용** — [스토리지 마이그레이션](../../storage/migration/) 참고
 
 ## Exit 실행 계획
@@ -179,7 +179,7 @@ graph LR
 
 ### 표준 및 규정
 
-- [CNCF Cloud Native Trail Map](https://landscape.cncf.io/)
+- [CNCF Cloud Native Landscape](https://landscape.cncf.io/)
 - [EU DORA (Digital Operational Resilience Act)](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESAs CTPP 지정 및 감독 프레임워크](https://www.esma.europa.eu/dora-oversight) — 2025년 11월 첫 번째 CTPP 지정 리스트 공개
 - [Martin Fowler — Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)

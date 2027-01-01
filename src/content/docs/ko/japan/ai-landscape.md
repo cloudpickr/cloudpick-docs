@@ -28,14 +28,14 @@ description: "일본 AI법(AI推進法)과 AI기본계획, 경제산업성 GENIA
 
 GENIAC은 특정 1–2개 기업에 집중 투자하기보다, 다수의 기업·대학 컨소시엄에 GPU 컴퓨팅 자원과 데이터를 분산 지원해 경쟁을 촉진하는 방식을 취합니다. NTT, NEC, PFN, Sakana AI, ELYZA 등 아래에서 다룰 주요 국산 모델 개발사 다수가 GENIAC 지원을 받았거나 관련 컨소시엄에 참여한 이력이 있습니다.
 
-## 국산 파운데이션 모델 지형 (2026년 9월 기준)
+## 국산 파운데이션 모델 지형
 
 | 기업/모델 | 개발 주체 | 특징 |
 | --- | --- | --- |
-| **tsuzumi 2** | NTT | 2025년 10월 출시. 약 300억 파라미터로 H100 GPU 1장에서 구동 가능한 경량 설계, 도메인 특화 튜닝에 필요한 학습 데이터량이 적은 것이 특징 |
-| **cotomi v3** | NEC | NEC 자체 개발 LLM. 경량·고속 추론에 강점 |
-| **Sarashina2 mini** | SoftBank (SB Intuitions) | SoftBank 산하 SB Intuitions가 개발. 미즈호 파이낸셜그룹과 금융 특화 모델 공동 개발 등 업종 특화 협업 진행 |
-| **Llama-3.1-ELYZA-JP-70B** | ELYZA (KDDI 자회사) | 도쿄대 마쓰오 유타카 교수 연구실 출신 스타트업. 2024년 KDDI가 지분 43.4% 취득해 연결자회사화. 금융·보험·지자체 등 기업 도입 사례 다수 |
+| **tsuzumi 2** | NTT | 2025년 10월 출시. 단일 GPU로 구동 가능한 풀스크래치 경량 설계, RAG·파인튜닝 기반 도메인 특화(금융·의료·공공) 강점. 2026년 5월 도표·표 포함 일본어 업무문서 처리 모델로 업데이트 |
+| **cotomi v3** | NEC | NEC 자체 개발 LLM. 경량·고속 추론과 AI 에이전트용 추론·프로토콜 대응에 강점 |
+| **Sarashina 시리즈 (Sarashina2 mini / Sarashina3 mini)** | SoftBank (SB Intuitions) | SoftBank 산하 SB Intuitions가 개발. 2025년 7월 미즈호 파이낸셜그룹과 금융 특화 LLM 연구개발 개시, 2026년 5월 겐나이 시용 계약 모델로 Sarashina3 mini 채택 |
+| **Llama-3.1-ELYZA-JP-70B** | ELYZA (KDDI 자회사) | 도쿄대 마쓰오 유타카 교수 연구실 출신 스타트업. 2024년 4월 KDDI가 지분 43.4%(그룹 합산 53.4%)를 보유해 연결자회사화. 일본어 범용·영역 특화 LLM 및 기업·지자체 DX 지원 |
 | **PLaMo 시리즈 (2.0 Prime → 3.0 Prime)** | Preferred Networks (PFN) | 2026년 3월 PLaMo 2.0 Prime을 겐나이(源内) 시용 모델로 제공 개시, 6월 PLaMo 3.0 Prime 정식 출시(추론/비추론 모델, 컨텍스트 최대 25.6만 토큰). 엣지 기기용 PLaMo-VL, 번역 특화 PLaMo翻訳 등 라인업 다각화 |
 | **Takane 32B** | Fujitsu | 후지쯔 자체 개발 LLM |
 | **Sakana AI 자체 모델군** | Sakana AI | 전 Google 연구자들이 도쿄에서 창업. 진화적 모델 병합 등 독자 연구 기법 활용. 2025년 11월 시리즈B로 약 320억 엔(약 2억 달러) 조달, 기업가치 약 4,000억 엔(약 26.5억 달러). 2026년 1월 Google과 전략적 파트너십 체결 |

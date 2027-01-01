@@ -90,9 +90,9 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 | ベンダー | 製品 | 特徴 |
 | --- | --- | --- |
 | AWS | [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) | 文書 → エンベディング → 保存 → RAGを自動化 |
-| Azure | [Azure AI Search + Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/) | マネージドRAG（旧OpenAI "On Your Data" は2026-10-14にサポート終了(retired)、Foundry Agent Serviceへ移行） |
-| Google Cloud | [Vertex AI RAG Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview) | 文書 → エンベディング → 検索を統合 |
-| OCI | [OCI Enterprise AI Agents](https://www.oracle.com/artificial-intelligence/generative-ai/agents/) | OCI Search連携RAG |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/agentic-retrieval-overview) | ナレッジベース検索。Azure OpenAI On Your Dataは2026-10-14にサポート終了 |
+| Google Cloud | [RAG Engine](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | 文書取り込み、エンベディング、検索を統合 |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/en-us/iaas/Content/generative-ai/agents.htm) | OCI Responses APIのFile Searchとマネージドベクトルストア |
 
 ## いつ何を選ぶか
 
@@ -171,7 +171,7 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 ### Azure
 
 - [Azure AI Search ベクトル検索](https://learn.microsoft.com/ko-kr/azure/search/vector-search-overview)
-- [Microsoft Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/)
+- [Foundry IQナレッジベース検索](https://learn.microsoft.com/azure/search/agentic-retrieval-overview)
 
 ### Google Cloud
 

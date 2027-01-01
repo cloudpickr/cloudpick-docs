@@ -90,9 +90,9 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 | 벤더 | 제품 | 특징 |
 | --- | --- | --- |
 | AWS | [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) | 문서 → 임베딩 → 저장 → RAG 자동 |
-| Azure | [Azure AI Search + Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/) | Managed RAG (기존 OpenAI "On Your Data"는 2026-10-14 지원 종료(retired), Foundry Agent Service로 이전) |
-| Google Cloud | [Vertex AI RAG Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview) | 문서 → 임베딩 → 검색 통합 |
-| OCI | [OCI Enterprise AI Agents](https://www.oracle.com/artificial-intelligence/generative-ai/agents/) | OCI Search 연동 RAG |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/agentic-retrieval-overview) | 지식 베이스 검색. Azure OpenAI On Your Data는 2026-10-14 지원 종료 |
+| Google Cloud | [RAG Engine](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | 문서 → 임베딩 → 검색 통합 |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/en-us/iaas/Content/generative-ai/agents.htm) | OCI Responses API의 File Search와 관리형 벡터 스토어 |
 
 ## 언제 무엇을 선택할까
 
@@ -171,7 +171,7 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 ### Azure
 
 - [Azure AI Search 벡터 검색](https://learn.microsoft.com/ko-kr/azure/search/vector-search-overview)
-- [Microsoft Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/)
+- [Foundry IQ 지식 베이스 검색](https://learn.microsoft.com/azure/search/agentic-retrieval-overview)
 
 ### Google Cloud
 

@@ -118,17 +118,17 @@ For cases where content protection is critical, such as paid video streaming, co
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | CloudFront | 400+ edge locations. Origin Shield (an origin-protecting cache layer) |
-| Azure | Azure CDN / Front Door | Front Door integrates CDN + WAF + global LB |
-| Google Cloud | Cloud CDN | Integrated with Cloud Load Balancing. Fast cache invalidation |
-| OCI | OCI CDN (Akamai/Fastly partnership) | Global CDN via partner integration. WAF/DDoS integrated via Edge Services |
+| AWS | CloudFront | 750+ edge locations (PoPs). Origin Shield (an origin-protecting cache layer) |
+| Azure | Azure Front Door (Standard/Premium) | Integrates CDN + WAF + global LB. Azure CDN (classic) retires on 2027.09.30 (new creation ended) |
+| Google Cloud | Cloud CDN | Integrated with Cloud Load Balancing. Cache invalidation propagates in about 10 seconds |
+| OCI | Partner CDN integration (Akamai/Cloudflare/Fastly, etc.) | No standalone general-purpose CDN. Provides OCI WAF (regional/edge policies) and L3/L4 DDoS protection |
 
 ### Key Differences
 
 - **AWS CloudFront** — Has a high number of edge locations, and Lambda@Edge/CloudFront Functions let you run code at the edge. Origin Shield can further reduce origin load.
 - **Azure Front Door** — Unifies CDN, a global load balancer, and WAF into a single service. You can manage all traffic with Front Door alone, without separate CDN configuration. Hybrid post-quantum key exchange reached GA in November 2026 for TLS 1.3 connections from the client to the Front Door edge. It does not apply to the separate connection from the edge to the origin.
 - **Google Cloud Cloud CDN** — Configuration is simple, enabled with a single checkbox on Cloud Load Balancing. Cache invalidation propagates within seconds.
-- **OCI** — Instead of its own CDN service, it supports global distribution through partnerships with specialized CDNs like Akamai and Fastly. Edge Services provides WAF and DDoS protection.
+- **OCI** — Instead of its own general-purpose CDN service, it supports global distribution through partner integrations with specialized CDNs such as Akamai, Cloudflare, and Fastly. It provides OCI WAF (regional and edge policies) and network-layer DDoS protection.
 
 :::note
 As of the Azure update on October 29, 2026 (id 578681), rules 500100 (anomalously high client request rates) and 500110 (addresses that Microsoft Threat Intelligence classifies as bots) in the HTTP DDoS ruleset (`Microsoft_HTTPDDoSRuleSet_1.0`) for Azure Front Door Premium WAF are generally available. Country and region rules 500310 and 500320 are in preview. The ruleset applies to Front Door Premium, and the default action is Log. This item was reviewed on November 1, 2026.
@@ -197,17 +197,17 @@ You can run code at the CDN edge to transform requests/responses, or handle simp
 ### AWS
 
 - [Amazon CloudFront Documentation](https://docs.aws.amazon.com/ko_kr/cloudfront/)
-- [Lambda@Edge Documentation](https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/lambda-edge.html)
+- [Lambda@Edge Documentation](https://docs.aws.amazon.com/ko_kr/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html)
 - [CloudFront HTTP/HTTPS Configuration Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https.html)
 
 ### Azure
 
 - [Azure Front Door Documentation](https://learn.microsoft.com/ko-kr/azure/frontdoor/)
-- [Azure CDN Documentation](https://learn.microsoft.com/ko-kr/azure/cdn/)
+- [Comparison Between Azure Front Door and Azure CDN](https://learn.microsoft.com/azure/frontdoor/front-door-cdn-comparison)
 - [HTTP DDoS ruleset for Front Door WAF](https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset)
 - [Azure update 578681: HTTP DDoS ruleset for Front Door Premium WAF](https://azure.microsoft.com/updates?id=578681)
 
 ### Google Cloud
 
-- [Cloud CDN Documentation](https://cloud.google.com/cdn/docs)
-- [Media CDN Documentation](https://cloud.google.com/media-cdn/docs)
+- [Cloud CDN Documentation](https://docs.cloud.google.com/cdn/docs)
+- [Media CDN Documentation](https://docs.cloud.google.com/media-cdn/docs)

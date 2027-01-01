@@ -171,9 +171,9 @@ Check the requirements for data location, processing, key management, and operat
 
 | Regulation | Impact on Landing Zone |
 | --- | --- |
-| **DORA** (effective 2025.01.17) | Requires financial institutions to manage ICT third-party risk → cloud vendors must be managed as critical ICT providers, exit strategy required |
-| **NIS2** | Strengthens security obligations for critical infrastructure operators → requires landing-zone-level governance evidence |
-| **EU AI Act** (GPAI obligations 2025.08; sanction powers and Article 50 transparency 2026.08; high-risk AI deferred by Digital Omnibus — standalone 2027.12, product-embedded 2028.08) | Data governance requirements for high-risk AI systems → landing zone must include data classification/access control per AI workload |
+| **[DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng)** (applies since January 17, 2025) | Financial entities must manage ICT third-party risk and prepare exit strategies for ICT services supporting critical or important functions |
+| **[NIS2](https://eur-lex.europa.eu/eli/dir/2022/2555/oj)** | Map applicable national cybersecurity risk-management measures for essential and important entities to landing zone controls and evidence |
+| **[EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng)** (Article 50 transparency obligations apply from August 2, 2026) | Chapter III, Sections 1–3 apply to Annex III high-risk systems on December 2, 2027, and Annex I high-risk systems on August 2, 2028 (except Article 6(5)). Map applicable Article 10 data governance requirements to classification and access policies. |
 
 ## References
 

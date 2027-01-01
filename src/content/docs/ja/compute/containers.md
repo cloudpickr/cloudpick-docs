@@ -123,27 +123,27 @@ GPUノードプールのdevice plugin・GPU共有（MIG/MPS/time-slicing）・�
 
 ## コンテナランタイムの移行
 
-Kubernetes 1.24でDockershimが削除されて以降、**containerd**が事実上の標準ランタイムです。2025年8月のcontainerd 1.6 EOLを機に**containerd 2.x**への移行が本格化しました。
+Kubernetes 1.24でDockershimが削除されました。containerd 1.6のサポートは2025年8月に終了しました。containerdを使うノードでは、プロバイダーのサポート日程と2.xとの互換性を確認してください。
 
 ### containerd 2.xの主な変更点
 
 | 変更 | 影響 | 対応 |
 | --- | --- | --- |
-| Docker Image Manifest Schema 1のデフォルト無効化 (2.0)、完全削除 (2.1) | 非常に古いイメージ(2017年以前のビルド)がPullに失敗。containerd 2.0は環境変数で再有効化できるが2.1で削除。マネージドK8sのノードイメージはベンダー・バージョンによって再有効化が制限される場合あり | `docker manifest inspect`でSchemaバージョンを確認。Schema 2またはOCIイメージで再ビルド。ベンダーのノードOS/ランタイムのリリースノートを確認 |
-| CRIプラグイン設定構造の変更 | 既存の`containerd config.toml`との互換性がない可能性 | ノードアップグレード前に設定移行を検証 |
-| 新しいサンドボックス(sandbox) API | Pod分離の強化 | マネージドK8s使用時はベンダーが処理 |
+| Docker Image Manifest Schema 1は既定で無効 (2.0)、削除 (2.1) | 既定の設定ではSchema 1イメージをプルできない | `docker manifest inspect` でマニフェストを確認し、Schema 2またはOCIイメージに再ビルド |
+| CRIプラグイン設定構造の変更 | containerd 2.0はバージョン2の設定をバージョン3の形式に自動変換 | ノードのアップグレード前に適用される設定を検証 |
+| サンドボックスサービスの安定化 | CRIプラグインは既定でサンドボックスコントローラーを使用 | カスタムランタイム設定を検証 |
 
 ### ベンダー別ランタイムの現状
 
 | ベンダー | デフォルトランタイム | 備考 |
 | --- | --- | --- |
-| AWS EKS | containerd | AMI自動更新でcontainerd 2.xへ移行 |
-| Azure AKS | containerd (Azure Linux 3.0) | AKS 1.32+からAzure Linux 3.0がデフォルト。Azure Linux 2.0は2025.11 EOL |
-| Google Cloud GKE | containerd | COS(Container-Optimized OS)自動管理 |
-| OCI OKE | containerd (Oracle Linux 8/9) | ノードプールOSイメージのアップグレードで移行 |
+| AWS EKS | containerd | EKS最適化AMIのリリースごとにランタイムバージョンを確認 |
+| Azure AKS | containerd | AzureLinux OS SKUではKubernetes 1.32以降でAzure Linux 3.0が既定。Azure Linux 2.0は2025年11月にサポート終了 |
+| Google Cloud GKE | containerd | Container-Optimized OSとUbuntuのノードイメージを提供 |
+| OCI OKE | ノードイメージによって異なる | Oracle Linux 8プラットフォームイメージではCRI-Oを使用 |
 
 :::caution
-**Docker Schema 1イメージを使用している場合**、containerd 2.xでPullが失敗します。レジストリで`mediaType: "application/vnd.docker.distribution.manifest.v1+json"`イメージを検索し再ビルドしてください。
+**Docker Schema 1イメージ** はアップグレード前に再ビルドしてください。署名付きSchema 1マニフェストのメディアタイプは `application/vnd.docker.distribution.manifest.v1+prettyjws` です。
 :::
 
 ## Kubernetes本番運用準備チェックリスト

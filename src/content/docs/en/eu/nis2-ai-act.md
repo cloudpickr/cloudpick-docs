@@ -69,17 +69,17 @@ The **EU AI Act (Regulation (EU) 2024/1689)** entered into force on August 1, 20
 GPAI model provider obligations apply under Chapter V. Under Article 111(3), models placed on the market before August 2, 2025 have until August 2, 2027 to comply.
 :::
 
-### Article 50 Transparency Obligations Take Effect (2026.8.2)
+### Article 50 Transparency Obligations (August 2, 2026)
 
-Although the Digital Omnibus **deferred the high-risk AI obligations**, the **Article 50 transparency obligations took effect on schedule on August 2, 2026**. Do not confuse the two dates. Article 50 applies to a broad range of AI systems regardless of risk tier.
+Since August 2, 2026, Article 50 has applied to providers and deployers of covered AI systems according to their roles.
 
-- **AI interaction disclosure**: AI systems that interact with natural persons, such as chatbots, must let users know they are dealing with an AI (except where this is obvious).
-- **Synthetic content marking**: AI-generated or manipulated audio, image, video, and text (including deepfakes) must be **marked in a machine-readable format**, and deployers of deepfakes must disclose that the content is artificially generated.
-- **Grace period**: under **Article 111(4)** as introduced by the Digital Omnibus, **generative systems already placed on the market before August 2, 2026** are given a grace period until **December 2, 2026** to meet the Article 50 marking requirement.
-- **Penalty level**: violations of Article 50 fall within the national fine band of EU AI Act Article 99(4), exposing organizations to fines of up to **EUR 15 million or 3% of worldwide annual turnover, whichever is higher**.
+- **AI interaction notice (paragraph 1)** — Providers of systems that interact directly with people must disclose that interaction with AI, subject to exceptions such as when it is obvious.
+- **Marking and disclosure (paragraphs 2–4)** — Providers mark synthetic audio, images, video and text in machine-readable form. Deployers follow disclosure rules for deepfakes and AI-generated or manipulated text published on matters of public interest. Separate notice duties apply to biometric categorisation and emotion recognition. Check the exceptions in each paragraph.
+- **Transition deadline passed** — Under Article 111(4), the Article 50(2) deadline for systems placed on the market before August 2, 2026 passed on December 2, 2026.
+- **Penalties** — Article 99(4) and (6) set a cap of €15 million. For undertakings the cap is the higher of that amount and 3% of worldwide turnover in the preceding financial year. For SMEs, including startups, the lower cap applies.
 
 :::caution
-On the same day (2026.8.2), **enforcement (sanction) powers over GPAI providers** also activated. The first-year grace period on the GPAI obligations that applied from August 2025 has ended, so the EU AI Office can now actually exercise its investigation and fining powers. Reconfirm the fast-moving implementation details against the [full EU AI Act text](https://artificialintelligenceact.eu/) and each member state's competent authority notices.
+See the [European Commission guidelines](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems) for the scope and exceptions under Article 50.
 :::
 
 ## Practical Impact on Cloud Architecture and AI Workloads
@@ -96,6 +96,6 @@ On the same day (2026.8.2), **enforcement (sanction) powers over GPAI providers*
 - [EUR-Lex — NIS2 Directive (Directive (EU) 2022/2555)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj)
 - [European Commission — NIS2 Directive policy](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive)
 - [EUR-Lex — EU AI Act (Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
-- [artificialintelligenceact.eu — EU AI Act Explained](https://artificialintelligenceact.eu/)
+- [European Commission — Code of Practice on Transparency of AI-generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
 - [European Commission — AI Regulatory Framework (includes guidance on the Article 50 transparency guidelines)](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 - [EUR-Lex — AI Digital Omnibus (Regulation (EU) 2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)

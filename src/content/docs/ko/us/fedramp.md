@@ -35,7 +35,7 @@ FedRAMP 20x는 2027년 1월 1일 현재도 진행 중인 개편으로, 정보가
 
 FedRAMP는 기존 기준선 표시를 Certification Class로 바꾸고, 자동화 기반의 **FedRAMP 20x** 인증 경로를 확대하는 중입니다.
 
-- **Certification Class 체계**: Class A/B/C/D 4단계의 Certification Class 체계가 2026년 2월 25일 공개된 NTC-0004(정책 문서)에 근거해 도입되었습니다. 주의할 점은 Class가 보안 등급의 대체가 아니라 **평가·인증의 범위(제출 자료·증거 공유·검토 방식)를 정의하는 분류**라는 것입니다 — FedRAMP 공식 문서는 "베이스라인은 평가·인증의 범위를 정의하며, 클라우드 서비스의 전체 품질이나 보안 수준을 나타내는 것이 아니다"라고 명시합니다. NTC-0004는 Rev5에서 Class C가 기존 Moderate 기준선을, Class D가 기존 High 기준선을 포함한다고 적습니다.
+- **Certification Class 체계**: Class A/B/C/D 4단계의 Certification Class 체계가 2026년 2월 25일 공개된 NTC-0004(정책 문서)에 근거해 도입되었습니다. 주의할 점은 Class가 보안 등급의 대체가 아니라 **클라우드 서비스 제공자가 공급하는 보증 정보의 수준을 나타내는 분류**라는 것입니다. FedRAMP 공식 문서는 베이스라인이 평가·인증의 범위를 정의하며, 클라우드 서비스의 전체 품질이나 보안 수준을 나타내는 것이 아니라고 적습니다. NTC-0004는 Rev5에서 Class C가 기존 Moderate 기준선을, Class D가 기존 High 기준선을 포함한다고 적습니다.
 - **2026 Consolidated Rules (CR26)**: 2026년 통합 규칙입니다. 2027년 1월 1일부터 적용 범위와 개별 발효일에 따라 의무 적용됩니다. 인증 패키지는 Word·Excel 템플릿에서 JSON 또는 선택적 OSCAL로 옮기도록 안내됩니다.
 - **현재 운영 상태(2027년 1월 1일 기준)**: Class A 파이프라인은 2026년 8월 3일, Class B·C는 8월 31일 열렸습니다. fedramp.gov는 Marketplace 인증 서비스 581개, FedRAMP 20x 인증 서비스 51개를 표시합니다. 수치는 집계 시점에 따라 바뀝니다.
 - **Class D(High급)**: 20x 페이지는 Class D를 아직 제공하지 않으며 Phase 4에서 개발 중이고 2027년 8월까지 제공한다고 적습니다. NTC-0023은 Class D 파일럿이 2027년 1월에 공식 시작해 2027년 6월까지 이어질 예정이라고 적습니다. 2027년 1월 1일 기준으로 파일럿 시작 전입니다. Oracle은 2026년 10월 27일 Oracle AI Database@AWS, @Azure, @Google Cloud의 FedRAMP Class D 인증 취득 계획을 발표했습니다.
@@ -47,7 +47,7 @@ FedRAMP는 기존 기준선 표시를 Certification Class로 바꾸고, 자동�
 
 ## 격리 리전: GovCloud, Azure Government, Assured Workloads, OCI Government
 
-FedRAMP High 및 DoD 요건을 맞추려는 워크로드는 격리된 정부 리전이나 규제 데이터 경계를 사용하는 경우가 많습니다.
+FedRAMP High와 DoD 요건이 필요한 워크로드는 격리된 정부 리전이나 규제 데이터 경계를 검토합니다.
 
 | 리전 | 특징 |
 | --- | --- |
@@ -71,18 +71,18 @@ DFARS 252.204-7021은 2025년 11월 10일 DFARS 변경으로 시행되었습니�
 | Impact Level | 대상 정보 | 인프라·인력 요건 |
 | --- | --- | --- |
 | **IL2** | 비통제 비분류 정보 | FedRAMP Moderate가 비국가안보 시스템의 최소 기준 |
-| **IL4** | 통제 비분류 정보(CUI) | IL4 이상 접근 인력은 미국 시민, 미국 국민 또는 US Person |
-| **IL5** | 추가 보호가 필요한 CUI, 비분류 국가안보 시스템 | IL4와 같은 인력 국적 요건 |
+| **IL4** | 통제 비분류 정보(CUI) | 인력 조건은 현행 Cloud Computing SRG에서 확인 |
+| **IL5** | 추가 보호가 필요한 CUI, 비분류 국가안보 시스템 | 인력 조건은 현행 Cloud Computing SRG에서 확인 |
 | **IL6** | Secret 이하 기밀 정보 | DoW 전용·커뮤니티 또는 연방 커뮤니티 클라우드만 해당 |
 
 FedRAMP Moderate는 비국가안보 시스템의 최소 보안 기준이며, 공개된 비분류 정보는 FedRAMP Moderate 승인 클라우드에 둘 수 있습니다.
 
 ## 실무 시사점
 
-- 미 연방 SaaS 시장에 진입하려면 FedRAMP 인가가 사실상 필수 조건이며, 인가 획득에는 상당한 시간과 비용이 소요됩니다. FedRAMP 20x가 이 과정을 자동화·단축하려는 시도이지만 2027년 1월 1일 현재 여전히 과도기이므로, 신규 진입 기업은 어떤 체계(Rev5 vs 20x)로 인가를 준비할지 fedramp.gov 최신 지침을 기준으로 판단해야 합니다.
-- 스폰서 기관(Sponsoring Agency) 확보, 미국 내 법인·운영 조직 구성, 미국인 중심 운영 인력 등 조직적 진입장벽이 기술적 통제 못지않게 큽니다.
-- 직접 인가를 추진하기보다, 이미 FedRAMP 인가를 받은 인프라(GovCloud, Azure Government 등) 위에 SaaS를 구축하거나 인가받은 파트너와 리셀러/OEM 형태로 협력하는 것이 초기 진입 전략으로 흔히 활용됩니다.
-- 국방·항공우주 공급망에 참여하는 경우 FedRAMP와 별개로 CMMC 인증이 요구될 수 있으므로, 대상 계약 유형에 따라 별도로 확인해야 합니다.
+- 적용 대상 연방 클라우드 서비스를 제공하려면 FedRAMP Certification 경로를 확인합니다. 2027년 1월 1일 현재 Rev5와 20x가 병존하므로, 준비할 경로는 fedramp.gov 최신 지침으로 판단합니다.
+- 제출 경로, 기관 고객 요건, 정부 리전별 계정·인력 조건은 계약과 fedramp.gov에서 개별 확인합니다.
+- 직접 인증을 추진하기 전에, 이미 FedRAMP Certification을 받은 인프라 위의 구성이나 인증 파트너와의 협력 가능 여부를 검토합니다.
+- 국방 공급망 계약은 FedRAMP와 별도로 CMMC 요구 여부를 계약 시점에 확인합니다.
 
 ## 참고하기
 

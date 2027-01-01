@@ -35,7 +35,7 @@ FedRAMP 20x is an overhaul still in progress as of January 1, 2027, and details 
 
 FedRAMP is changing baseline labels to Certification Classes and expanding the automation-based **FedRAMP 20x** certification path.
 
-- **Certification Class framework**: A four-tier Class A/B/C/D Certification Class framework was introduced based on NTC-0004 (a policy document) published on February 25, 2026. Importantly, a Class is not a substitute for a security level — it is **a classification that defines the scope of assessment and authorization** (the materials to be submitted, how evidence is shared, and how the review is conducted). FedRAMP's official documentation states that "the baseline defines the scope of assessment and authorization, not the overall quality or security level of the cloud service." NTC-0004 says Rev5 Class C includes the current Moderate baseline and Class D includes the current High baseline.
+- **Certification Class framework**: A four-tier Class A/B/C/D Certification Class framework was introduced based on NTC-0004 (a policy document) published on February 25, 2026. Importantly, a Class is not a substitute for a security level. It is **a classification of the level of assurance information the cloud service provider supplies**. FedRAMP's official documentation says the baseline defines the scope of the assessment and certification, not the overall quality or security of the cloud service. NTC-0004 says Rev5 Class C includes the current Moderate baseline and Class D includes the current High baseline.
 - **2026 Consolidated Rules (CR26)**: Mandatory adoption begins January 1, 2027, subject to applicability. Packages move from Word and Excel templates to JSON or optional OSCAL.
 - **Current operational status (as of January 1, 2027)**: Class A opened August 3, 2026; Class B and C opened August 31. fedramp.gov lists 581 certified offerings and 51 FedRAMP 20x certified offerings.
 - **Class D (High-equivalent)**: Class D is not yet available and will be available by August 2027. The pilot is scheduled to begin in January 2027 and run through June 2027. On October 27, 2026, Oracle announced plans to seek Class D certification for its multicloud AI Database services.
@@ -47,7 +47,7 @@ In other words, as of January 1, 2027 the new 20x framework and the existing Rev
 
 ## Isolated Regions: GovCloud, Azure Government, Assured Workloads, OCI Government
 
-Workloads that need FedRAMP High and DoD requirements often use isolated government regions or regulatory data boundaries.
+Workloads that need FedRAMP High and DoD requirements should review isolated government regions or regulatory data boundaries.
 
 | Region | Characteristics |
 | --- | --- |
@@ -71,18 +71,18 @@ DFARS 252.204-7021 took effect through the November 10, 2025 DFARS change. On Ju
 | Impact Level | Information covered | Infrastructure and personnel |
 | --- | --- | --- |
 | **IL2** | Non-controlled unclassified information | FedRAMP Moderate is the minimum baseline for non-national-security systems |
-| **IL4** | Controlled unclassified information (CUI) | Personnel with access above IL2 must be US citizens, US nationals, or US persons |
-| **IL5** | CUI requiring additional protection, including unclassified national security systems | Same personnel nationality requirement as IL4 |
+| **IL4** | Controlled unclassified information (CUI) | Confirm personnel conditions in the current Cloud Computing SRG |
+| **IL5** | CUI requiring additional protection, including unclassified national security systems | Confirm personnel conditions in the current Cloud Computing SRG |
 | **IL6** | Classified information up to Secret | Only DoW private, DoW community, or federal government community clouds |
 
 FedRAMP Moderate is the minimum security baseline for non-national-security systems, and publicly released unclassified information may be hosted on FedRAMP Moderate approved cloud services.
 
 ## Practical Implications
 
-- FedRAMP authorization is a de facto essential condition for entering the US federal SaaS market, and obtaining it requires significant time and cost. FedRAMP 20x is an attempt to automate and shorten this process, but as of January 1, 2027 it remains in a transitional period, so companies entering the market should decide which framework (Rev5 vs. 20x) to pursue authorization under based on the latest guidance on fedramp.gov.
-- Organizational barriers to entry — securing a Sponsoring Agency, establishing a US legal entity and operational organization, staffing predominantly with US personnel — are often as significant as the technical controls themselves.
-- Rather than pursuing authorization directly, a common initial market-entry strategy is to build SaaS on top of infrastructure that already holds FedRAMP authorization (GovCloud, Azure Government, etc.) or to partner with an authorized party as a reseller/OEM.
-- For companies participating in the defense/aerospace supply chain, CMMC certification may be required separately from FedRAMP, so this should be verified individually depending on the type of contract involved.
+- For a covered federal cloud service, confirm the FedRAMP Certification path. As of January 1, 2027, Rev5 and 20x coexist, so choose the path from current fedramp.gov guidance.
+- Confirm the submission path, agency customer requirements, and government-region account and personnel conditions in the contract and on fedramp.gov.
+- Before pursuing certification directly, review whether the service can run on infrastructure that already holds a FedRAMP Certification or work with a certified partner.
+- For defense supply-chain contracts, confirm at contracting whether CMMC is required separately from FedRAMP.
 
 ## References
 

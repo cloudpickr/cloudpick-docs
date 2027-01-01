@@ -99,16 +99,16 @@ graph TB
 | ベンダー | アカウント/プロジェクト分離 | VPC共有 | ハブ接続 |
 | --- | --- | --- | --- |
 | AWS | Organizations + OU | RAMでサブネット共有 | Transit Gateway |
-| Azure | サブスクリプション別分離 | Hub-Spoke VNet | Virtual WAN |
-| Google Cloud | Shared VPC（ホスト+サービスプロジェクト） | ホストプロジェクトでサブネット共有 | VPC Peering / NCC |
-| OCI | Compartment分離 | — | DRGハブ |
+| Azure | サブスクリプション別分離 | — | VNetピアリングまたはVirtual WAN |
+| Google Cloud | Organization + Folder + Project | ホストプロジェクトでサブネット共有 | Network Connectivity Center (VPC spokes) |
+| OCI | Compartment分離 | IAMポリシーによるサブネット利用 | DRGハブ |
 
 ### CIDR計画
 
 アカウント/プロジェクト間のIPアドレス帯の衝突を防ぐため、事前にCIDRブロックを割り当てます。
 
-- 組織全体に`/8`または`/10`帯を予約し、アカウント/環境ごとに`/16`〜`/20`単位で配分
-- VPCピアリング/Transit Gateway接続時にCIDRが重複しているとルーティング不可
+- 既存のプライベートアドレス帯と今後接続する環境を確認し、アカウントや環境ごとに重複しないCIDRブロックを割り当てる
+- AWS VPCピアリングは重複するCIDRを許可せず、Transit GatewayはCIDRが重複する新規VPCアタッチメントのルートを伝播しない
 - 将来の拡張を考慮して余裕を持って割り当て（サブネット追加、新規アカウント作成）
 
 ネットワーク設計の詳細は[VPCとサブネット](../../networking/vpc-subnet/)を参考にしてください。
@@ -128,7 +128,7 @@ graph TB
 
 ## よくある間違い
 
-- **CIDR計画なしにVPCを作成** — 後でVPCピアリング/Transit Gateway接続時にIPアドレス帯が衝突しルーティングが不可能になる
+- **CIDR計画なしでVPCを作成** — アドレス範囲の重複によりピアリングや中央ハブとの接続が難しくなる
 - **中央ロギングなしにワークロードアカウントから作成** — 監査ログが各アカウントに分散し、セキュリティインシデント発生時に統合調査が不可能
 - **ガードレールなしにアカウントを展開** — 開発者が誤ってパブリックS3バケットを作成したり、禁止リージョンにリソースを作成する事故が発生
 

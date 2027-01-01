@@ -99,16 +99,16 @@ A pattern where logging, security tools, DNS, proxies, and similar services are 
 | Vendor | Account/project separation | VPC sharing | Hub connectivity |
 | --- | --- | --- | --- |
 | AWS | Organizations + OU | Subnet sharing via RAM | Transit Gateway |
-| Azure | Separation by subscription | Hub-Spoke VNet | Virtual WAN |
-| Google Cloud | Shared VPC (host + service projects) | Subnet sharing from the host project | VPC Peering / NCC |
-| OCI | Compartment separation | — | DRG hub |
+| Azure | Separation by subscription | — | VNet peering or Virtual WAN |
+| Google Cloud | Organization + Folder + Project | Subnet sharing from the host project | Network Connectivity Center (VPC spokes) |
+| OCI | Compartment separation | Subnet access through IAM policies | DRG hub |
 
 ### CIDR Planning
 
 Allocate CIDR blocks in advance to prevent IP range conflicts between accounts/projects.
 
-- Reserve a `/8` or `/10` range for the entire organization, and distribute `/16`–`/20` units per account/environment
-- If CIDR ranges overlap during VPC peering/Transit Gateway connections, routing becomes impossible
+- Inventory existing private ranges and planned connections, then allocate nonoverlapping CIDR blocks by account or environment
+- AWS VPC peering rejects overlapping CIDRs. Transit Gateway does not propagate routes for a newly attached VPC with overlapping CIDRs.
 - Allocate generously to account for future growth (adding subnets, creating new accounts)
 
 For detailed network design, see [VPC and Subnets](../../networking/vpc-subnet/).
@@ -128,7 +128,7 @@ For detailed network design, see [VPC and Subnets](../../networking/vpc-subnet/)
 
 ## Common Mistakes
 
-- **Creating VPCs without a CIDR plan** — later, VPC peering/Transit Gateway connections become impossible to route due to IP range conflicts
+- **Creating VPCs without CIDR planning** — overlapping ranges can block peering or complicate hub connectivity.
 - **Creating workload accounts before central logging is in place** — audit logs end up scattered across accounts, making integrated investigation impossible during a security incident
 - **Deploying accounts without guardrails** — developers accidentally create public S3 buckets or provision resources in restricted regions
 

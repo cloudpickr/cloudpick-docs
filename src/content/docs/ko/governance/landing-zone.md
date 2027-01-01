@@ -99,16 +99,16 @@ graph TB
 | 벤더 | 계정/프로젝트 분리 | VPC 공유 | 허브 연결 |
 | --- | --- | --- | --- |
 | AWS | Organizations + OU | RAM으로 서브넷 공유 | Transit Gateway |
-| Azure | 구독별 분리 | Hub-Spoke VNet | Virtual WAN |
-| Google Cloud | Shared VPC (호스트+서비스 프로젝트) | 호스트 프로젝트에서 서브넷 공유 | VPC Peering / NCC |
-| OCI | Compartment 분리 | — | DRG 허브 |
+| Azure | 구독별 분리 | — | VNet 피어링 또는 Virtual WAN |
+| Google Cloud | Organization + Folder + Project | 호스트 프로젝트에서 서브넷 공유 | Network Connectivity Center (VPC spokes) |
+| OCI | Compartment 분리 | IAM 정책을 통한 서브넷 이용 | DRG 허브 |
 
 ### CIDR 계획
 
 계정/프로젝트 간 IP 대역 충돌을 방지하기 위해 사전에 CIDR 블록을 할당합니다.
 
-- 전체 조직에 `/8` 또는 `/10` 대역을 예약하고, 계정/환경별로 `/16`~`/20` 단위로 분배
-- VPC 피어링/Transit Gateway 연결 시 CIDR 중복이 있으면 라우팅 불가
+- 기존 사설 주소 사용 현황과 향후 연결할 환경을 확인해 계정·환경별로 중복 없는 CIDR 블록을 할당
+- AWS VPC 피어링은 중복 CIDR을 허용하지 않으며, Transit Gateway는 중복되는 새 VPC 연결의 경로를 전파하지 않음
 - 향후 확장을 고려하여 여유 있게 할당 (서브넷 추가, 새 계정 생성)
 
 네트워크 설계 상세는 [VPC와 서브넷](../../networking/vpc-subnet/)을 참고하세요.
@@ -128,7 +128,7 @@ graph TB
 
 ## 자주 하는 실수
 
-- **CIDR 계획 없이 VPC를 생성** — 나중에 VPC 피어링/Transit Gateway 연결 시 IP 대역 충돌로 라우팅이 불가능해짐
+- **CIDR 계획 없이 VPC를 생성** — 주소 범위가 겹치면 피어링이나 중앙 허브 연결을 구성하기 어려워짐
 - **중앙 로깅 없이 워크로드 계정부터 생성** — 감사 로그가 각 계정에 분산되어 보안 사고 시 통합 조사가 불가능
 - **가드레일 없이 계정을 배포** — 개발자가 실수로 퍼블릭 S3 버킷을 만들거나 금지 리전에 리소스를 생성하는 사고 발생
 

@@ -118,14 +118,14 @@ CNCF's [Cloud Native Landscape — Observability](https://landscape.cncf.io/guid
 
 ## Cost Considerations
 
-Observability cost is generally proportional to **volume collected (GB)** and **retention period (days)**. In a multicloud setting, you also need to consider egress cost.
+When estimating observability costs, check ingestion, retention, and query charges separately for each platform. Include egress costs for cross-cloud transfers.
 
 ### Key Cost Drivers
 
-- **Log volume** — Can vary by 10x depending on the application log level (DEBUG vs ERROR)
-- **Metric cardinality** — More tag combinations increase storage cost (e.g., per-user-ID metrics)
-- **Trace sampling** — Storing only 1-10% of all traces can still be sufficient for analysis
-- **Cross-cloud egress** — With the Fan-in pattern, several TB of data can move each month
+- **Log ingestion** — Measure volume by environment, since log levels influence which events are stored
+- **Metric cardinality** — Each unique label combination adds a time series (for example, metrics labeled by user ID)
+- **Trace sampling** — Test a policy that reduces storage while retaining the error and latency cases you need
+- **Cross-cloud egress** — Check transfer volume and egress rates for each cloud in a fan-in design
 
 ### Cost Reduction Strategies
 
@@ -151,7 +151,7 @@ Looking at AWS CloudWatch, Azure Monitor, and Google Cloud Cloud Monitoring sepa
 - Convert each vendor's native metrics to OTel or Prometheus format
 - Route alerts to a shared tool such as PagerDuty or Jira Service Management
 - Standardize tags/labels so the dashboard can filter by vendor
-- Cost: 3rd-party SaaS bills by collection volume, so log volume needs to be managed
+- Cost: Check each platform’s billing units and manage log volume
 
 ## Implementation Checklist
 
@@ -176,8 +176,8 @@ Items to check when adopting multicloud observability:
 ## Common Mistakes
 
 - **Sending all logs to the central platform at DEBUG level** — Collection cost explodes. Establish a log-level policy per environment (WARN and above in production).
-- **Using high-cardinality values (user ID, request ID) in metric tags** — Time-series explosion drastically worsens storage cost and query performance.
-- **Running traces at 100% sampling** — Most normal requests have low analytical value. Tail sampling (storing only errors/slow requests) can cut costs by 90%+.
+- **Using high-cardinality metric labels** — Values such as user IDs and request IDs increase the number of time series. Check whether logs or traces can serve detailed analysis.
+- **Storing every trace without a sampling policy** — To reduce storage, configure tail sampling to retain cases such as errors and high latency. Measure Collector capacity and the actual retention rate.
 
 ## Related Documents
 

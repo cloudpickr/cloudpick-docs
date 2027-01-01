@@ -610,6 +610,9 @@ def _fetch_sources(packet: dict):
         except sfetch.FetchError as exc:
             reasons.append(f"source fetch blocked/failed: {url}: {exc}")
             return None, reasons  # non-pass
+        except Exception as exc:  # 타임아웃 등 래핑되지 않은 네트워크 오류도 hold(non-pass)로, 원인 URL을 남긴다
+            reasons.append(f"source fetch failed: {url}: {type(exc).__name__}: {exc}")
+            return None, reasons
     return evidence, reasons
 
 

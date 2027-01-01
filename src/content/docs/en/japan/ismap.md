@@ -75,12 +75,13 @@ Government agencies and other covered bodies generally procure cloud services fr
 ## References
 
 - [ISMAP Portal](https://www.ismap.go.jp/) — the official source for the registered service list and program rules
-- [ISMAP Program Overview (NISC, Digital Agency, Ministry of Internal Affairs and Communications, Ministry of Economy, Trade and Industry, November 2023)](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=4560318293da26102e57189dc7373c60)
-- [ISMAP-LIU Introduction Materials (April 1, 2025)](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=097c91ad8369fa10aa68c6a8beaad316)
-- [Cabinet Cybersecurity Center: Information system Security Management and Assessment Program (ISMAP)](https://www.cyber.go.jp/policy/group/general/ismap.html)
+- [ISMAP Cloud Service Registration Rules (revised December 4, 2026)](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=af55b11183cd5710aa68c6a8beaad321)
+- [ISMAP-LIU Cloud Service Registration Rules (revised December 4, 2026)](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=5b55711183cd5710aa68c6a8beaad3ad)
+- [ISMAP-LIU guide (Digital Agency)](https://www.digital.go.jp/policies/security/ismap-liu)
 - [AWS ISMAP Compliance Page](https://aws.amazon.com/compliance/ismap/)
 - [Microsoft ISMAP Compliance Page](https://learn.microsoft.com/compliance/regulatory/offering-ismap)
-- [Google Cloud ISMAP Registration Announcement](https://cloud.google.com/blog/ja/products/identity-security/google-cloud-completes-ismap-registration-for-looker)
+- [Google Cloud ISMAP compliance page](https://cloud.google.com/security/compliance/ismap)
 - [Oracle Cloud Infrastructure ISMAP Compliance](https://www.oracle.com/jp/corporate/cloud-compliance/ismap/)
 - [Sakura Cloud ISMAP Information](https://manual.sakura.ad.jp/cloud/ismap/index.html)
 - [Cloudflare ISMAP Registration Announcement (January 2026)](https://www.cloudflare.com/press/press-releases/2026/cloudflare-successfully-completes-ismap-registration-to-support-japans/)
+- [Basic policy on government cloud use, DS-310 (Digital Agency)](https://www.digital.go.jp/resources/standard_guidelines)

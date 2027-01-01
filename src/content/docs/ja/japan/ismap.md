@@ -75,12 +75,13 @@ ISMAP-LIU（ISMAP for Low-Impact Use）は、セキュリティリスクの小�
 ## 参考資料
 
 - [ISMAPポータル](https://www.ismap.go.jp/) — 登録サービス一覧・制度規程の原文
-- [ISMAP制度概要（NISC・デジタル庁・総務省・経済産業省、2023年11月）](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=4560318293da26102e57189dc7373c60)
-- [ISMAP-LIU紹介資料（2025年4月1日）](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=097c91ad8369fa10aa68c6a8beaad316)
-- [内閣サイバーセキュリティセンター：政府情報システムのためのセキュリティ評価制度（ISMAP）](https://www.cyber.go.jp/policy/group/general/ismap.html)
+- [ISMAPクラウドサービス登録規則（2026年12月4日改定）](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=af55b11183cd5710aa68c6a8beaad321)
+- [ISMAP-LIUクラウドサービス登録規則（2026年12月4日改定）](https://www.ismap.go.jp/csm/sys_attachment.do?sys_id=5b55711183cd5710aa68c6a8beaad3ad)
+- [ISMAP-LIUの案内（デジタル庁）](https://www.digital.go.jp/policies/security/ismap-liu)
 - [AWS ISMAPコンプライアンスページ](https://aws.amazon.com/compliance/ismap/)
 - [Microsoft ISMAPコンプライアンスページ](https://learn.microsoft.com/compliance/regulatory/offering-ismap)
-- [Google Cloud ISMAP登録に関する発表](https://cloud.google.com/blog/ja/products/identity-security/google-cloud-completes-ismap-registration-for-looker)
+- [Google CloudのISMAP対応](https://cloud.google.com/security/compliance/ismap)
 - [Oracle Cloud Infrastructure ISMAP対応](https://www.oracle.com/jp/corporate/cloud-compliance/ismap/)
 - [さくらのクラウド ISMAP案内](https://manual.sakura.ad.jp/cloud/ismap/index.html)
 - [Cloudflare ISMAP登録発表（2026年1月）](https://www.cloudflare.com/press/press-releases/2026/cloudflare-successfully-completes-ismap-registration-to-support-japans/)
+- [政府クラウド利用の基本方針 DS-310（デジタル庁）](https://www.digital.go.jp/resources/standard_guidelines)

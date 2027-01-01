@@ -30,16 +30,16 @@ The PDPC guide of 14 April 2026 sets out the following methods for meeting the T
 
 The Personal Data Protection Regulations 2021 and the advisory guidelines revised on 29 April 2026 also state that the transferring organisation is taken to have satisfied the Transfer Limitation Obligation in certain circumstances, including the individual's consent, a transfer reasonably necessary for concluding or performing a contract with the individual, a transfer necessary for the vital interests of individuals or the national interest, data in transit, and personal data that is publicly available in Singapore. The advisory guidelines recommend relying on these circumstances only if legally enforceable obligations or specified certifications cannot be used. The 2026 guide does not present a ministerial list of prescribed countries as a current transfer method.
 
-### April 2026 Guide Revision — Streamlining the CBPR/PRP Certification Pathway
+### 2026 Transfer Guide and Specified Certifications
 
-On **April 14, 2026**, the PDPC issued a revised guide on cross-border data transfers. This reflects the regulator's expectations in line with the concurrently effective PDPA Amendment Regulations 2026, and its key feature is a **reorganization of the full set of recognized transfer mechanisms** to align with the latest regulations. The CBPR/PRP certification pathway itself **has already existed since it was first recognized in June 2020 and reflected in regulations in February 2021**, and this revision reorganizes the overall framework, including that pathway.
+The PDPC published its guide on cross-border data transfers on **14 April 2026**. The advisory guidelines revised on **29 April 2026** state that specified certifications under the Personal Data Protection Regulations 2021 include Global CBPR and Global PRP. The APEC CBPR and PRP pathway was already in the Personal Data Protection Regulations 2021; the 2026 revision of the guidelines includes the global certifications among the specified certifications.
 
-- A recipient organization (acting as a controller) holding **APEC CBPR (Cross-Border Privacy Rules) certification** is deemed to satisfy the Transfer Limitation Obligation.
-- A recipient organization (acting as a data intermediary) holding **APEC PRP (Privacy Recognition for Processors) certification** is likewise deemed to satisfy the requirement. A data intermediary need hold either CBPR or PRP, or both.
-- Instead of negotiating and reviewing individual contracts (similar to SCC-style clauses) for every transaction, a route where **certification alone establishes the legal basis for a cross-border transfer** is clearly laid out.
+- A recipient that receives personal data as an organisation (in a controller role) is taken to meet the specified-certification requirement if it holds **Global CBPR or APEC CBPR** certification.
+- A recipient that receives personal data as a data intermediary may hold any of **Global CBPR, APEC CBPR, Global PRP, or APEC PRP**.
+- Instead of renegotiating contract terms for every transaction, specified certification can be used as one pathway for the Transfer Limitation Obligation. Certification is not the only method that replaces contracts, laws, or BCRs.
 
 :::caution
-CBPR and PRP are certification schemes recognized only among APEC member economies. Where the destination country or company does not participate in the APEC CBPR/PRP certification system, existing mechanisms such as contractual clauses or BCRs still need to be used. Major economies including the US, Korea, and Japan participate in the APEC CBPR system, so it is worth evaluating the practical benefit of this certification route when designing cross-border data transfers with these jurisdictions.
+APEC CBPR and PRP are certification systems operated among participating APEC economies. Global CBPR and PRP are certifications under the Global CBPR and PRP systems and are included among the specified certifications under Singapore's Personal Data Protection Regulations 2021. If the recipient organisation does not hold a specified certification, other methods such as contracts, laws, or BCRs should be considered. The economies participating in the APEC CBPR system are the United States, Mexico, Japan, Canada, Singapore, the Republic of Korea, Australia, Chinese Taipei, and the Philippines.
 :::
 
 ## Practical Implications for ASEAN Region Design

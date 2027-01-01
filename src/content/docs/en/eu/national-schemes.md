@@ -51,18 +51,18 @@ The ANSSI catalogue also lists qualified IaaS offerings from NumSpot and Scalewa
 
 **ENS (Esquema Nacional de Seguridad, National Security Framework)** is a security framework required for Spanish public-sector information systems, established under Royal Decree 311/2022. It consists of three tiers: **Basic, Medium, and High**.
 
-- Cloud vendors seeking to contract with Spanish public bodies are required to obtain ENS certification at the tier corresponding to the sensitivity of the information handled.
-- **Hyperscaler status**: AWS (renewed ENS High certification covering 174 services and 31 regions), Microsoft Azure (ENS High compliance verified through a BDO audit), and Google Cloud (ENS High certification for Google Cloud and Google Workspace) all hold **ENS High, the top tier**. This is because, unlike SecNumCloud with its capital-sovereignty requirement, ENS is a scheme centered on technical and operational security controls.
+- General ENS conformity procedures use self-assessment and a declaration for Basic systems and certification audits for Medium and High systems. For third-party cloud use by public bodies, also check the specific control in Annex II (op.nub.1).
+- **Hyperscalers** — AWS, Azure, Google Cloud and Google Workspace provide ENS High evidence for defined scopes.
 
 ## Italy — ACN and the National Strategic Cloud (PSN)
 
-Unlike Germany and France, Italy takes a **two-track approach that combines a certification-style scheme with physical sovereign infrastructure**.
+Italy operates both a cloud service qualification regime for public bodies and PSN infrastructure for the public sector.
 
-1. **ACN cloud qualification (qualificazione)**: since January 19, 2023, Italy's National Cybersecurity Agency (ACN, Agenzia per la Cybersicurezza Nazionale) has handled public-sector cloud service qualification, having taken over the function from AgID. It uses a questionnaire-based process assessing confidentiality, integrity, and availability impact to classify the risk tier of cloud services and infrastructure for use by public bodies. As part of "Strategia Cloud Italia," the goal is to migrate roughly 75% of Italian public administration onto qualified cloud services.
-2. **PSN (Polo Strategico Nazionale, National Strategic Cloud)**: physical sovereign infrastructure for public workloads requiring the highest level of reliability and resilience. Through its "Public Cloud PSN Managed" configuration, hyperscaler platforms are brought into a public-administration-dedicated region within PSN data centers, allowing agencies that need to migrate from legacy systems to do so in stages. **As of July 21, 2026, more than 280 central government bodies, regional health agencies, and hospital organizations have completed migration to PSN** (achieving the PNRR target).
+1. **ACN cloud qualification (qualificazione)** — ACN took over public-sector cloud qualification from AgID on January 19, 2023. Public bodies use a separate questionnaire to classify data and services as ordinary, critical or strategic, then check the ACN catalogue for services with the required qualification.
+2. **PSN (Polo Strategico Nazionale)** is high-reliability infrastructure for migrating public-sector data and services. In July 2026, PSN reported that over 280 central administrations and healthcare bodies had migrated data and services under the national recovery and resilience plan (PNRR).
 
 :::note
-In Italy's model, hyperscalers do not so much obtain individual qualifications directly from ACN in the manner of Germany's C5 or France's SecNumCloud; rather, they provide their services **through PSN, a physical gateway under Italian control**. The scope of certification at the individual-service level should be verified separately through vendor and PSN official announcements.
+Providers can apply to ACN for qualification of the individual cloud services they intend to supply to public bodies. If using PSN, check its service catalogue for delivery options and operating conditions.
 :::
 
 ## Relationship with EUCS — Harmonization Discussions Are Ongoing
@@ -103,7 +103,7 @@ National schemes share the common feature that certification itself is not the g
 - [ANSSI — Services undergoing SecNumCloud qualification](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/)
 - [AWS — Esquema Nacional de Seguridad (ENS) Compliance](https://aws.amazon.com/compliance/esquema-nacional-de-seguridad)
 - [Google Cloud — ENS Compliance](https://cloud.google.com/security/compliance/ens)
-- [ACN — Strategia Cloud Italia / Cloud Qualification](https://www.acn.gov.it/en/strategia/strategia-cloud-italia/qualificazione-cloud)
-- [Polo Strategico Nazionale Official Site](https://www.polostrategiconazionale.it/en/)
+- [Cloud Italia — Public cloud qualification and the ACN catalogue](https://cloud.italia.it/it/qualificazioni/)
+- [Polo Strategico Nazionale — PNRR migration results](https://www.polostrategiconazionale.it/media/news/centrato-il-target-pnrr-oltre-280-pubbliche-amministrazioni-migrate-al-cloud-sovrano-di-polo-strategico-nazionale/)
 - [ENISA — Candidate EUCS Scheme](https://certification.enisa.europa.eu/)
 - [ANSSI — SecNumCloud Certification and Qualification Catalogue](https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf)

@@ -51,18 +51,18 @@ ANSSIのカタログには、NumSpotとScaleway SecNumCloudのIaaSも資格取�
 
 **ENS(Esquema Nacional de Seguridad、国家セキュリティ体系)** は、王令(Royal Decree)311/2022に基づきスペイン公共部門の情報システムに要求されるセキュリティフレームワークで、**基本(Basic)・中間(Medium)・上位(High)** の3段階で構成されます。
 
-- スペイン公共機関と契約しようとするクラウドベンダーは、取り扱う情報の機微度に応じて該当等級のENS認証を求められます。
-- **ハイパースケーラーの対応**: AWS(174サービス、31リージョン対象のENS High更新認証)、Microsoft Azure(BDO監査によるENS High準拠確認)、Google Cloud(Google Cloud・Google WorkspaceのENS High認証)がいずれも**最高等級であるENS High認証を保有**しています。これは資本主権要件を課すSecNumCloudとは異なり、ENSが技術・運用セキュリティ統制中心のスキームであるためです。
+- ENSの一般的な適合性手続では、基本区分に自己評価と適合宣言、中・高区分に認証監査を適用します。公共機関が第三者のクラウドを利用する場合は附属書IIの個別統制（op.nub.1）も確認します。
+- **ハイパースケーラー** — AWS、Azure、Google Cloud、Google Workspaceは対象範囲のENS Highの証明を提供しています。
 
 ## イタリア — ACNと国家戦略クラウド(PSN)
 
-イタリアはドイツ・フランスと異なり、**認証型スキームと物理的なソブリンインフラを組み合わせた**二元構造を取ります。
+イタリアは公共機関向けクラウドサービスの資格制度と、公共部門用のPSNインフラを運用しています。
 
-1. **ACNクラウド資格分類(qualificazione)**: 2023年1月19日からサイバーセキュリティ庁(ACN, Agenzia per la Cybersicurezza Nazionale)がAgIDから業務を引き継ぎ、公共部門向けクラウドサービスの資格分類を担当しています。機密性・完全性・可用性への影響度を評価するアンケート方式の手続きで、公共機関が利用するクラウドサービス・インフラのリスク等級を分類します。「Strategia Cloud Italia」の一環として、イタリア公共行政の約75%を資格分類されたクラウドへ移行することが目標です。
-2. **PSN(Polo Strategico Nazionale、国家戦略クラウド)**: 最高水準の信頼性・レジリエンスが求められる公共ワークロードのための物理的なソブリンインフラです。「Public Cloud PSN Managed」構成を通じて、ハイパースケーラープラットフォームをPSNデータセンター内の公共行政専用リージョンに組み込み、レガシー移行が必要な機関も段階的に移行できるようにしています。**2026年7月21日時点で280以上の中央行政機関・地域保健機構・病院機関がPSNへの移行を完了**しました(PNRR目標達成)。
+1. **ACNクラウド資格（qualificazione）** — ACNは2023年1月19日にAgIDから公共部門向けクラウド資格業務を引き継ぎました。公共機関は別の質問票でデータ・サービスを一般・重要・戦略に分類し、ACNカタログで必要な資格を持つサービスを確認します。
+2. **PSN（Polo Strategico Nazionale）** は公共部門のデータとサービスの移行を支援する高信頼インフラです。PSNは2026年7月、国家復興・強靱化計画（PNRR）の目標に関連して中央行政機関と保健機関280超がデータとサービスを移行したと発表しました。
 
 :::note
-イタリアモデルでは、ハイパースケーラーがACNから**ドイツC5・フランスSecNumCloud方式の個別資格を直接取得する**というより、**PSNというイタリアの管理下にある物理的ゲートウェイを通じてサービスを提供する**方式に近いといえます。個別サービス単位の認証範囲については、ベンダー・PSNの公式発表で別途確認が必要です。
+提供者は公共機関向けのクラウドサービス単位でACNの資格を申請できます。PSNを利用する場合は、サービスカタログで提供方式と運用条件を確認してください。
 :::
 
 ## EUCSとの関係 — 統合議論は進行中
@@ -103,7 +103,7 @@ ANSSIのカタログには、NumSpotとScaleway SecNumCloudのIaaSも資格取�
 - [ANSSI — SecNumCloud審査中のサービス](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/)
 - [AWS — Esquema Nacional de Seguridad(ENS) 準拠](https://aws.amazon.com/compliance/esquema-nacional-de-seguridad)
 - [Google Cloud — ENS準拠](https://cloud.google.com/security/compliance/ens)
-- [ACN — Strategia Cloud Italia / クラウド資格分類](https://www.acn.gov.it/en/strategia/strategia-cloud-italia/qualificazione-cloud)
-- [Polo Strategico Nazionale 公式サイト](https://www.polostrategiconazionale.it/en/)
+- [Cloud Italia — 公共部門クラウド資格手続とACNカタログ](https://cloud.italia.it/it/qualificazioni/)
+- [Polo Strategico Nazionale — PNRRの移行結果](https://www.polostrategiconazionale.it/media/news/centrato-il-target-pnrr-oltre-280-pubbliche-amministrazioni-migrate-al-cloud-sovrano-di-polo-strategico-nazionale/)
 - [ENISA — EUCS候補スキーム](https://certification.enisa.europa.eu/)
 - [ANSSI — SecNumCloud認証・資格カタログ](https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf)

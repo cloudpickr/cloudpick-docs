@@ -7,7 +7,7 @@ description: "Covers the trajectory of US federal AI executive orders, the state
 
 ## Overview
 
-US AI policy has shifted direction significantly with the change of administration since 2023, and the situation has remained fluid through 2025–2026 as executive orders have been issued and rescinded in succession. At the federal level, the axis has been reorganized around "promoting innovation over regulation," but state-level AI laws have continued to multiply at the same time, making the preemption conflict between the federal government and the states a central issue of 2026. This document summarizes the trajectory of federal executive orders, NIST's technical standards, federal procurement requirements, and major state law developments, and covers the practical implications for operating cloud AI workloads.
+US AI policy has shifted direction significantly with the change of administration since 2023, and the situation has remained fluid through 2025–2026 as executive orders have been issued and rescinded in succession. At the federal level, the axis has been reorganized around "promoting innovation over regulation," but state-level AI laws have continued to multiply at the same time, and the preemption conflict between the federal government and the states continues. On September 29, 2026, EO 14434 directed the executive branch to use "Super Intelligence" and "SI" in place of "Artificial Intelligence" and "AI" in non-statutory documents. This document summarizes the trajectory of federal executive orders, NIST's technical standards, federal procurement requirements, and major state law developments, and covers the practical implications for operating cloud AI workloads.
 
 :::caution
 AI policy has seen repeated announcements, rescissions, and re-announcements throughout the 2025–2026 administration transition, and there are differing interpretations even among press and law-firm reporting. The content below reflects facts confirmed against official White House (whitehouse.gov), NIST (nist.gov), and OMB documents; the latest status should always be reconfirmed against official sources before actual application.
@@ -17,14 +17,14 @@ AI policy has seen repeated announcements, rescissions, and re-announcements thr
 
 | Date | Action | Key content |
 | --- | --- | --- |
-| 10/30/2023 | **EO 14110** (Biden administration) | "Safe, Secure, and Trustworthy Development and Use of AI" — established AI safety evaluations, consideration of equity and civil rights, and guidelines for federal agency AI use |
+| 10/30/2023 | **EO 14110** (Biden administration) | "Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence" |
 | 1/20/2025 | **EO 14148** | Rescinded a batch of Biden administration executive orders, including EO 14110 |
-| 1/23/2025 | **EO 14179** | "Removing Barriers to American Leadership in Artificial Intelligence" — characterized EO 14110 as "unnecessarily burdensome" and shifted the stance toward promoting innovation and reducing regulation |
-| 7/23/2025 | **America's AI Action Plan** + 3 executive orders | "Winning the Race" — presented roughly 90 federal actions organized around three pillars (accelerating innovation, building AI infrastructure, and leading international AI diplomacy and security). Simultaneously signed measures included streamlined AI infrastructure permitting and an AI export program |
+| 1/23/2025 | **EO 14179** | "Removing Barriers to American Leadership in Artificial Intelligence" — directed review of actions taken pursuant to the revoked EO 14110. A White House fact sheet said the Biden AI executive order established unnecessarily burdensome requirements |
+| 7/23/2025 | **America's AI Action Plan** + 3 executive orders | "Winning the AI Race: America's AI Action Plan" — identified over 90 Federal policy actions across three pillars (Accelerating Innovation, Building American AI Infrastructure, and Leading in International Diplomacy and Security). The same day, EO 14318 (data-center permitting), EO 14319 (Preventing Woke AI in the Federal Government), and EO 14320 (export of the American AI technology stack) were signed |
 | 12/11/2025 | **EO 14365** | "Ensuring a National Policy Framework for Artificial Intelligence" — set the establishment of a unified federal AI policy and federal preemption of state AI laws as explicit policy goals |
 
 :::note
-The rescission of EO 14110 does not automatically invalidate everything it produced (for example, the NIST AI RMF and portions of draft procurement guidelines). NIST AI RMF 1.0 and the Generative AI Profile (AI 600-1) continue to exist as separate documents regardless of the executive order's status and remain in active use in procurement practice.
+The rescission of EO 14110 does not automatically invalidate everything it produced (for example, the NIST AI RMF and portions of draft procurement guidelines). NIST AI RMF 1.0 and the Generative AI Profile (AI 600-1) continue to exist as separate documents regardless of the executive order's status. EO 14434 does not require alteration of previously issued regulations, Presidential actions, contracts, or historical documents.
 :::
 
 ## Federal Attempts to Preempt State AI Laws — An Ongoing Matter

@@ -34,16 +34,16 @@ MTCS는 법률에 의해 단일하게 강제되는 의무 진입 규제라기보
 - 인증 획득 후에는 **3년 유효기간과 매년 사후관리 심사**를 통해 인증 상태를 유지합니다.
 - IMDA는 SAC 인가 인증기관이 발급한 MTCS 인증 클라우드 서비스 목록과 인증서를 공식 웹사이트에 게시합니다. IMDA는 목록 게시를 원하는 CSP가 인증서 사본과 작성·서명한 MTCS CSP 자기공개서(Self-Disclosure Form)를 제출하도록 안내합니다.
 
-## 하이퍼스케일러 인증 현황 (2026년 9월 기준)
+## 하이퍼스케일러 인증 현황 (2027년 1월 기준)
 
 | 벤더 | 인증 등급 | 비고 |
 | --- | --- | --- |
-| AWS | Level 3 (SS 584:2020) | 2014년 업계 최초로 Level 3 취득. 2024년 12월 SS 584:2020 기준으로 갱신하며 인증 범위를 아시아태평양(싱가포르), 아시아태평양(서울), 미국 리전까지 확대 |
-| Microsoft Azure | Level 3 | IaaS·PaaS에 대해 Level 3 인증을 세계 최초로 3개 서비스 분류(IaaS/PaaS/SaaS) 전체에서 취득한 CSP로 소개됨. Microsoft 365(Office 365)도 2021년 SS 584:2020 기준 Level 3 인증 별도 취득 |
-| Google Cloud | Level 3(Tier 3) | Google Cloud 및 Google Workspace 서비스·데이터센터 사이트 일부를 대상으로 Tier 3 인증 취득 |
-| Oracle Cloud Infrastructure (OCI) | Level 3 | 싱가포르·일본 리전을 대상으로 Level 3 인증 취득. Oracle Fusion Cloud Applications Suite도 2021년 12월 별도로 Level 3 인증 취득 |
+| AWS | Level 3 | IMDA 목록에 Amazon Web Services IaaS·PaaS·SaaS가 Level 3로 게시됨. AWS는 싱가포르에서 MTCS Level 3를 취득한 최초의 글로벌 CSP라고 안내함. 게시 인증서는 SS 584:2020 기준이며, 인증 범위에 아시아태평양(싱가포르), 아시아태평양(서울), 미국 일부 리전이 포함됨 |
+| Microsoft Azure | Level 3 | IMDA 목록에 Microsoft Azure services using IaaS model과 Dynamics 365 services using SaaS model이 Level 3로 게시됨. 현재 목록에는 Azure PaaS 행과 Microsoft 365(Office 365) 단독 행이 없음 |
+| Google Cloud | Level 3 | IMDA 목록에 Google Cloud Services와 Google Workspace의 IaaS·PaaS·SaaS 인증서가 게시됨. Google은 Google Cloud 및 Google Workspace 서비스·데이터센터 사이트 일부를 대상으로 Level 3 인증을 받았다고 안내함 |
+| Oracle Cloud Infrastructure (OCI) | Level 3 | IMDA 목록에 Oracle Cloud Infrastructure와 Oracle Cloud Applications가 Level 3로 게시됨. OCI 인증서 범위 리전은 일본 중부(오사카), 일본 동부(도쿄), 싱가포르, 싱가포르 서부임. Oracle Cloud Applications 인증서는 2025년 10월 28일 발행, 2028년 10월 27일 만료이며 Fusion·HCM·SCM·ERP·Sales and Service·EPM을 범위에 포함함 |
 
-4개 주요 하이퍼스케일러 모두 최소 일부 서비스·리전에 대해 MTCS Level 3 인증을 보유하고 있습니다. 다만 인증 범위는 벤더마다 다르므로, 실제 사용하려는 서비스와 리전이 인증서에 명시된 범위(scope)에 포함되는지를 계약 전 반드시 확인해야 합니다.
+4개 주요 하이퍼스케일러 모두 IMDA 목록에 Level 3 인증 서비스가 게시되어 있습니다. 다만 인증 범위는 벤더마다 다르고, 현재 게시된 인증서는 SS 584:2020을 기준으로 하는 경우가 있으므로, 실제 사용하려는 서비스와 리전이 인증서 범위에 포함되는지와 SS 584:2026 전환 상태를 계약 전 확인해야 합니다.
 
 ## 금융권 추가 요건
 

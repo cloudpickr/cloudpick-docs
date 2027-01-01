@@ -34,16 +34,16 @@ MTCSは、法律で一律に強制される単一の参入規制というより�
 - 認証取得後は **3年の有効期間と毎年のサーベイランス審査** によって認証状態を維持します。
 - IMDAは、SAC認定の認証機関が発行したMTCS認証済みクラウドサービスの一覧と認証書を公式ウェブサイトに掲載します。IMDAは、一覧への掲載を希望するCSPに対し、認証書の写しと記入・署名済みのMTCS CSP自己開示書（Self-Disclosure Form）の提出を案内しています。
 
-## ハイパースケーラー認証状況（2026年9月時点）
+## ハイパースケーラー認証状況（2027年1月時点）
 
 | ベンダー | 認証等級 | 備考 |
 | --- | --- | --- |
-| AWS | Level 3（SS 584:2020） | 2014年に業界初のLevel 3を取得。2024年12月にSS 584:2020基準へ更新し、認証範囲をアジアパシフィック（シンガポール）、アジアパシフィック（ソウル）、米国リージョンまで拡大 |
-| Microsoft Azure | Level 3 | IaaS・PaaSに対してLevel 3認証を、世界初となる3つのサービス分類（IaaS/PaaS/SaaS）すべてで取得したCSPとして紹介される。Microsoft 365（Office 365）も2021年にSS 584:2020基準でLevel 3認証を別途取得 |
-| Google Cloud | Level 3（Tier 3） | Google CloudおよびGoogle Workspaceのサービス・データセンターサイトの一部を対象にTier 3認証を取得 |
-| Oracle Cloud Infrastructure（OCI） | Level 3 | シンガポール・日本リージョンを対象にLevel 3認証を取得。Oracle Fusion Cloud Applications Suiteも2021年12月に別途Level 3認証を取得 |
+| AWS | Level 3 | IMDA一覧にAmazon Web ServicesのIaaS・PaaS・SaaSがLevel 3として掲載されている。AWSは、シンガポールでMTCS Level 3を取得した最初のグローバルCSPであると案内している。掲載認証書はSS 584:2020基準であり、認証範囲にアジアパシフィック（シンガポール）、アジアパシフィック（ソウル）、米国の一部リージョンが含まれる |
+| Microsoft Azure | Level 3 | IMDA一覧にMicrosoft Azure services using IaaS modelとDynamics 365 services using SaaS modelがLevel 3として掲載されている。現行一覧にはAzure PaaSの行とMicrosoft 365（Office 365）単独の行はない |
+| Google Cloud | Level 3 | IMDA一覧にGoogle Cloud ServicesおよびGoogle WorkspaceのIaaS・PaaS・SaaS認証書が掲載されている。Googleは、Google CloudおよびGoogle Workspaceのサービス・データセンターサイトの一部を対象にLevel 3認証を取得したと案内している |
+| Oracle Cloud Infrastructure（OCI） | Level 3 | IMDA一覧にOracle Cloud InfrastructureとOracle Cloud ApplicationsがLevel 3として掲載されている。OCI認証書の対象リージョンは日本中部（大阪）、日本東部（東京）、シンガポール、シンガポール西部である。Oracle Cloud Applicationsの認証書は2025年10月28日発行、2028年10月27日期限で、Fusion・HCM・SCM・ERP・Sales and Service・EPMを範囲に含む |
 
-主要ハイパースケーラー4社はいずれも、少なくとも一部のサービス・リージョンについてMTCS Level 3認証を保有しています。ただし認証範囲はベンダーごとに異なるため、実際に利用しようとするサービスとリージョンが認証書に明記された範囲（スコープ）に含まれるかを、契約前に必ず確認する必要があります。
+主要ハイパースケーラー4社はいずれも、IMDA一覧にLevel 3認証サービスが掲載されています。ただし認証範囲はベンダーごとに異なり、現在掲載されている認証書はSS 584:2020を基準とする場合があるため、実際に利用するサービスとリージョンが認証書の範囲に含まれるか、およびSS 584:2026への移行状況を契約前に確認する必要があります。
 
 ## 金融業界の追加要件
 

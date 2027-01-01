@@ -34,16 +34,16 @@ The three levels are granted together with a service type (for example, IaaS). A
 - After certification, status is maintained through a **three-year validity period and an annual surveillance audit**.
 - IMDA publishes a list of MTCS-certified cloud services and certificates issued by SAC-accredited certification bodies. IMDA advises CSPs that wish to be listed to submit a copy of the certificate and a completed, signed MTCS CSP Self-Disclosure Form.
 
-## Hyperscaler Certification Status (as of September 2026)
+## Hyperscaler Certification Status (as of January 2027)
 
 | Vendor | Certified level | Notes |
 | --- | --- | --- |
-| AWS | Level 3 (SS 584:2020) | First in the industry to obtain Level 3 in 2014. Renewed against the SS 584:2020 standard in December 2024, expanding certification scope to the Asia Pacific (Singapore), Asia Pacific (Seoul), and US regions |
-| Microsoft Azure | Level 3 | Presented as the first CSP in the world to obtain Level 3 certification across all three service categories (IaaS/PaaS/SaaS) for its IaaS/PaaS offerings. Microsoft 365 (Office 365) also separately obtained Level 3 certification against the SS 584:2020 standard in 2021 |
-| Google Cloud | Level 3 (Tier 3) | Obtained Tier 3 certification for Google Cloud and Google Workspace services and a subset of data center sites |
-| Oracle Cloud Infrastructure (OCI) | Level 3 | Obtained Level 3 certification for the Singapore and Japan regions. The Oracle Fusion Cloud Applications Suite also separately obtained Level 3 certification in December 2021 |
+| AWS | Level 3 | The IMDA list publishes Amazon Web Services IaaS, PaaS, and SaaS at Level 3. AWS states that it was the first global CSP to achieve MTCS Level 3 for Singapore. The published certificate is against SS 584:2020, and the certification scope includes the Asia Pacific (Singapore), Asia Pacific (Seoul), and selected US regions |
+| Microsoft Azure | Level 3 | The IMDA list publishes Microsoft Azure services using the IaaS model and Dynamics 365 services using the SaaS model at Level 3. The current list has no Azure PaaS row and no standalone Microsoft 365 (Office 365) row |
+| Google Cloud | Level 3 | The IMDA list publishes IaaS, PaaS, and SaaS certificates for Google Cloud Services and Google Workspace. Google states that it received Level 3 certification for a subset of Google Cloud and Google Workspace services and data center sites |
+| Oracle Cloud Infrastructure (OCI) | Level 3 | The IMDA list publishes Oracle Cloud Infrastructure and Oracle Cloud Applications at Level 3. The OCI certificate scope regions are Japan Central (Osaka), Japan East (Tokyo), Singapore, and Singapore West. The Oracle Cloud Applications certificate was issued on 28 October 2025, expires on 27 October 2028, and covers Fusion, HCM, SCM, ERP, Sales and Service, and EPM |
 
-All four major hyperscalers hold MTCS Level 3 certification for at least some of their services and regions. However, since certification scope differs by vendor, it is essential to verify before contracting whether the specific service and region you intend to use falls within the scope specified in the certificate.
+All four major hyperscalers have Level 3 certified services published on the IMDA list. Certification scope differs by vendor, and currently published certificates are in some cases against SS 584:2020, so before contracting it is necessary to confirm that the intended service and region fall within the certificate scope and to check the SS 584:2026 transition status.
 
 ## Additional Financial-Sector Requirements
 

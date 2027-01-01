@@ -72,23 +72,23 @@ This represents a shift in the underlying policy question — from the binary "s
 | Category | Existing network separation | N²SF |
 | --- | --- | --- |
 | Separation method | Uniform physical separation | Tailored security by information tier (C/S/O) |
-| Trust model | Trust based on the internal network | Zero Trust |
-| Cloud/generative AI use | Restricted in principle | Enabled through tier-specific dedicated segments |
+| Trust model | Trust based on the internal network | Tier-based controls, oriented toward Zero Trust |
+| Cloud/generative AI use | Restricted in principle | Enabled with tier-specific security controls |
 | Transition approach | — | Gradual transition based on each institution's system scale and budget |
 
 :::note
-Security experts advise that "a rushed, full-scale rollout aimed at scoring management evaluation points should not take precedence over establishing a clear purpose of use and budget plan first." Transitioning to N²SF is not a single switch to flip but a phased effort following each institution's own roadmap.
+Transitioning to N²SF is not a single switch to flip but a phased effort following each institution's own roadmap. It is advisable to settle the purpose of use, target systems, and budget plan before adoption.
 :::
 
 ## Mapping Regulatory Requirements
 
 | Regulation/standard | Requirement | Cloud approach |
 | --- | --- | --- |
-| **Electronic Financial Supervision Regulation** (finance) | Data center network separation, separation of internal network/DMZ/external network | VPC separation + Private Subnet + dedicated line |
-| **CSAP High tier** (public sector) | Physical network separation | Use dedicated public-sector infrastructure |
-| **CSAP Medium tier** (public sector) | Logical network separation + enhanced access control | Domestic CSP, or a global CSP that has obtained Medium-tier certification |
+| **Electronic Financial Supervision Regulation** (finance) | Separation of internal business systems from external networks, physical separation of data centers (cloud data centers are exempt once procedures are completed) | Complete the cloud-use procedures + VPC separation + Private Subnet + dedicated line |
+| **CSAP High tier** (public sector) | Physical zone separation | Use dedicated public-sector infrastructure |
+| **CSAP Medium tier** (public sector) | Physical zone separation + access control | A CSP with a physically separated public-sector zone |
 | **ISMS-P** (all industries) | Network separation, access control, encryption | Security Group + NACL + VPC Endpoint + TLS |
-| **N²SF 1.0 (National Network Security Framework)** | Tiered security by C/S/O classification, roughly 280 security control items | Tiered VPC separation + controlled inter-tier communication + mapping to the 6 major domains |
+| **N²SF 1.0 (National Network Security Framework)** | Tiered security by C/S/O classification, 274 security control items | Tiered VPC separation + controlled inter-tier communication + mapping to the 6 major domains |
 
 ## Where Should Your Organization Start
 
@@ -96,9 +96,9 @@ The right starting point depends on your regulatory requirements.
 
 | Your situation | First step | Target architecture |
 | --- | --- | --- |
-| **CSAP High tier (physical separation mandatory)** | Use dedicated public-sector infrastructure | Global CSPs currently lack High-tier certification |
-| **CSAP Medium tier (logical separation)** | Domestic CSP, or a global CSP that has obtained Medium-tier certification | VPC isolation + Private Link + dedicated line |
-| **CSAP Low tier / ISMS-P** | Global CSP public cloud | Apply standard cloud security best practices |
+| **CSAP High tier (physical separation)** | Review dedicated public-sector infrastructure | High-tier criteria not yet in the notice; confirm requirements through the NIS security review |
+| **CSAP Medium tier (physical separation)** | Identify CSPs with a physically separated public-sector zone | Public-sector zone + Private Link + dedicated line |
+| **CSAP Low tier / ISMS-P** | Public cloud that holds the required certification | Apply standard cloud security best practices |
 | **N²SF Class C (confidential)** | Dedicated public-sector infrastructure or an air-gapped environment | Complete internet blocking, domestic personnel operation |
 | **N²SF Class S (sensitive)** | VPC isolation + dedicated line + enhanced access control | A level similar to CSAP Medium tier |
 | **N²SF Class O (open)** | Public cloud with baseline security | Meets minimum security requirements |

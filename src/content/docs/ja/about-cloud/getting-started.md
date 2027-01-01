@@ -86,35 +86,35 @@ Amazon RDSやCloud SQLなどのマネージドサービスは、パッチ適用�
 | --- | --- | --- | --- | --- |
 | **IaaS** | OS、ミドルウェア、アプリ、データ | EC2, EBS, VPC | Virtual Machines, VNet | Compute Engine, VPC |
 | **PaaS** | アプリ、データ | Elastic Beanstalk, RDS | App Service, Azure SQL | App Engine, Cloud SQL |
-| **SaaS** | データ（設定） | WorkMail, Chime | Microsoft 365, Dynamics 365 | Google Workspace |
+| **SaaS** | データ、アカウント・アクセス権限、サービス設定 | AWS Wickr | Microsoft 365, Dynamics 365 | Google Workspace |
 
 サービスモデルに応じて、ユーザーとベンダーの責任範囲が変わります。この部分は[共同責任モデル](../../about-cloud/shared-responsibility/)で詳しく扱います。
 
 ## 展開モデル：パブリック、プライベート、ハイブリッド
 
-クラウドは誰がインフラを所有・運用するかによって3つの展開モデルに分かれます。
+このガイドではパブリック、プライベート、ハイブリッドの展開モデルを扱います。NISTは、共通の要件を持つ複数の組織が利用するコミュニティクラウドも定義しています。
 
 ### パブリッククラウド (Public Cloud)
 
-AWS、Azure、Google Cloudのようなベンダーが所有・運用するインフラを、インターネットを通じて複数の顧客が共有するモデルです。初期投資なしですぐに使用でき、弾力的な拡張が可能です。CloudPickで扱うほとんどの内容はパブリッククラウドを基準としています。
+一般に開放されたクラウドインフラです。AWS、Azure、Google Cloudなどが運営し、複数の顧客が共有のインフラを利用します。CloudPickは主にパブリッククラウドを扱います。
 
 ### プライベートクラウド (Private Cloud)
 
-特定の組織のためだけに運用されるクラウドです。自社データセンターに構築するか、ベンダーが専用インフラを提供する形態です。セキュリティと規制要件が厳格な金融・公共分野で多く使用されます。
+特定の組織だけが利用するクラウドです。その組織または外部のプロバイダーが運用し、組織内外の施設に構築できます。
 
 ### ハイブリッドクラウド (Hybrid Cloud)
 
-パブリッククラウドとプライベートクラウド（またはオンプレミス）を接続して併用するモデルです。機密データはプライベート環境に、弾力的なワークロードはパブリッククラウドに配置する方式で運用します。
+独立した二つ以上のクラウドを接続し、データやアプリケーションを移動できるようにするモデルです。例えば、通常の需要はプライベートクラウドで処理し、需要の急増時にはパブリッククラウドを併用できます。
 
 | 展開モデル | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **パブリック** | AWSリージョン | Azureリージョン | Google Cloudリージョン | OCIリージョン |
-| **プライベート/オンプレミス拡張** | Outposts | Azure Stack, Azure Local | Google Distributed Cloud | Dedicated Region |
-| **ハイブリッド管理** | EKS Anywhere, ECS Anywhere | Azure Arc | Anthos | OCI Multicloud |
+| **プライベート/オンプレミス拡張** | Outposts | Azure Stack Hub, Azure Local | Google Distributed Cloud | OCI Dedicated Region |
+| **ハイブリッド管理** | EKS Anywhere, ECS Anywhere | Azure Arc | GKE フリート管理 | Oracle Enterprise Manager（データベース管理） |
 
 ## マルチクラウドを理解する
 
-単一のクラウドベンダーのみを使用するのが最もシンプルですが、実務では複数のベンダーを併用する**マルチクラウド** (Multi-Cloud)戦略を採用する組織が増えています。CNCF 2024年調査によると、企業の約60%が2つ以上のクラウドを使用しています。
+**マルチクラウド** (Multi-Cloud) は、複数のクラウドプロバイダーのサービスを利用する戦略です。
 
 マルチクラウドの導入動機と課題は、[マルチクラウドを理解する](../../about-cloud/why-multicloud/)で詳しく扱います。
 
@@ -130,15 +130,15 @@ CloudPickは主要なグローバルクラウドベンダーを中心に、マ�
 
 - [ ] 使用するベンダーの無料枠の範囲と制限条件を確認したか?
 - [ ] ルート/管理者アカウントにMFA（多要素認証）を有効化したか?
-- [ ] 予算アラート（Budget Alert）を設定して、予想外の課金を防止しているか?
+- [ ] コストが予算のしきい値を超えたときに通知を受け取るよう設定したか？
 
 ## 参考資料
 
 ### 標準およびフレームワーク
 
 - [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — クラウドコンピューティングの公式定義
-- [ISO/IEC 17788 — Cloud computing: Overview and vocabulary](https://www.iso.org/standard/60544.html) — クラウド用語標準
-- [ISO/IEC 22123 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — マルチクラウドを含む最新標準
+- [ISO/IEC 22123-1:2023 — Cloud computing — Part 1: Vocabulary](https://webstore.iec.ch/en/publication/82913) — クラウド用語
+- [ISO/IEC 22123-2:2023 — Cloud computing — Part 2: Concepts](https://webstore.iec.ch/en/publication/88947) — クラウドの概念
 
 ### AWS
 

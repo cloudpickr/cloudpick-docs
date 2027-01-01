@@ -128,25 +128,25 @@ graph TB
 
 ### データ主権
 
-多くの法域では、個人情報の国外移転時に同意または法的根拠を求めます。クラウドベンダーを選択する際は、**対象ユーザーの管轄**におけるリージョンの有無とデータ保存場所を確認してください。
+複数の法域で個人データを処理する場合は、適用法令と越境移転の要件を確認してください。主リージョンに加え、レプリカやバックアップの保存先、運用担当者のアクセス元も確認します。
 
-各CSPはリージョン制限をポリシーとして強制できます。
+クラウドポリシーでリソースの配置先やリクエストのリージョンを制限できます。グローバルサービスの例外と各ポリシーの適用範囲を確認してください。
 
-- **AWS** — SCP（Service Control Policy）により特定リージョン以外でのリソース作成をブロック
+- **AWS** — SCPの `aws:RequestedRegion` 条件でリクエストのリージョンを制限
 - **Azure** — Azure Policyにより許可リージョンを制限
 - **Google Cloud** — Organization Policyによりリソース作成可能リージョンを制限
-- **OCI** — Compartment Policyによりリージョンを制限
+- **OCI** — IAMポリシーの `request.region` 条件でリクエストのリージョンを制限
 
 ### ソブリンクラウド (Sovereign Cloud)
 
-データ主権要件が強化される中、パブリッククラウドと物理的・論理的に分離された**ソブリンリージョン**が拡大しています。
+ソブリンクラウドには、独立したインフラを運用する方式と、既存のパブリッククラウドに主権管理の制御を適用する方式があります。
 
 | ベンダー | ソブリンオプション | 主な特徴 |
 | --- | --- | --- |
-| AWS | [European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) | EU専用インフラ・人員・ガバナンス。Brandenburg開設（€7.8B投資） |
-| Azure | [Cloud for Sovereignty](https://learn.microsoft.com/industry/sovereignty/) / Data Guardian | ソブリンランディングゾーン（SLZ）、EU Data Boundary、機密コンピューティング |
-| Google Cloud | [Sovereign Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) + パートナー（S3NS、T-Systems） | 管轄権内での鍵管理、アクセス透明性、GDC（分散クラウド） |
-| OCI | [EU Sovereign Cloud](https://www.oracle.com/cloud/eu-sovereign-cloud/) | EU Realm独立運用。EU法人・人員のみアクセス可能 |
+| AWS | [European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | 独立インフラとEU域内の運用担当者。最初のリージョンはドイツのブランデンブルク |
+| Azure | [Microsoft Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | パブリッククラウドにソブリンランディングゾーンと機密コンピューティングを適用。Data GuardianはEU・EFTA内の対象システムへのアクセスを監督 |
+| Google Cloud | [Sovereign Controls by Partners](https://docs.cloud.google.com/sovereign-controls-by-partners/docs/overview)、Google Distributed Cloud | パートナーがデータレジデンシーと鍵管理を運用。GDCは接続型またはエアギャップ型の展開に対応 |
+| OCI | [Oracle EU Sovereign Cloud](https://www.oracle.eu/) | 独立したEU Realm。EU域内の法人とEU居住者が運用・サポート |
 
 :::note
 ソブリンランディングゾーンのガードレール設計とベンダー別実装の詳細は[ランディングゾーン — ソブリンランディングゾーン](../../governance/landing-zone/#ソブリンランディングゾーン-sovereign-landing-zone)を参照してください。
@@ -170,12 +170,12 @@ graph TB
 
 - [AWSリージョンおよびアベイラビリティーゾーン](https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 - [AWS Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)
-- [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)
+- [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)
 
 ### Azure
 
 - [Azureのリージョンと可用性ゾーン](https://learn.microsoft.com/ko-kr/azure/reliability/availability-zones-overview)
-- [Azureリージョンペア (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/cross-region-replication-azure)
+- [Azureリージョンペア (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/regions-paired)
 
 ### Google Cloud
 

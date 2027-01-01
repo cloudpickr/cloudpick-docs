@@ -128,25 +128,25 @@ Choosing a region is not only about latency — it is also about **where data is
 
 ### Data Sovereignty
 
-Many jurisdictions require consent or a legal basis when transferring personal information overseas. When choosing a cloud vendor, verify region availability and data storage location **in the jurisdiction of your target users**.
+When processing personal data across jurisdictions, verify applicable regulations and transfer requirements. Check locations for replicas, backups, and access by service operators as well as the primary region.
 
-Each CSP can enforce regional restrictions as policy:
+Cloud policies can restrict resource placement or the requested region. Check exceptions for global services and the scope of each policy.
 
-- **AWS** — Blocks resource creation outside specific regions via SCP (Service Control Policy)
+- **AWS** — Restrict requested regions with the `aws:RequestedRegion` condition in an SCP
 - **Azure** — Restricts allowed regions via Azure Policy
 - **Google Cloud** — Restricts regions where resources can be created via Organization Policy
-- **OCI** — Restricts regions via Compartment Policy
+- **OCI** — Restrict requested regions with a `request.region` condition in IAM policies
 
 ### Sovereign Cloud
 
-As data sovereignty requirements grow stricter, **sovereign regions** that are physically and logically separated from the public cloud are expanding.
+Sovereign cloud options include separately operated infrastructure and sovereignty controls applied to existing public cloud services.
 
 | Vendor | Sovereign Option | Key Characteristics |
 | --- | --- | --- |
-| AWS | [European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) | EU-dedicated infrastructure, staff, and governance. Brandenburg launch (€7.8B investment) |
-| Azure | [Cloud for Sovereignty](https://learn.microsoft.com/industry/sovereignty/) / Data Guardian | Sovereign Landing Zone (SLZ), EU Data Boundary, confidential computing |
-| Google Cloud | [Sovereign Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) + partners (S3NS, T-Systems) | In-jurisdiction key management, access transparency, GDC (Distributed Cloud) |
-| OCI | [EU Sovereign Cloud](https://www.oracle.com/cloud/eu-sovereign-cloud/) | Independently operated EU Realm. Accessible only by EU entities and staff |
+| AWS | [European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | Separate infrastructure and EU-based operators. First region in Brandenburg, Germany |
+| Azure | [Microsoft Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | Sovereign Landing Zone and confidential computing on public cloud. Data Guardian oversees qualifying access to in-scope EU and EFTA systems |
+| Google Cloud | [Sovereign Controls by Partners](https://docs.cloud.google.com/sovereign-controls-by-partners/docs/overview), Google Distributed Cloud | Partner-operated data residency and key management controls. GDC supports connected or air-gapped deployment |
+| OCI | [Oracle EU Sovereign Cloud](https://www.oracle.eu/) | Separate EU realm operated and supported by EU entities and EU-resident staff |
 
 :::note
 For sovereign landing zone guardrail design and vendor-specific implementation details, see [Landing Zone — Sovereign Landing Zone](../../governance/landing-zone/#sovereign-landing-zone).
@@ -170,12 +170,12 @@ For sovereign landing zone guardrail design and vendor-specific implementation d
 
 - [AWS Regions and Availability Zones](https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 - [AWS Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)
-- [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)
+- [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)
 
 ### Azure
 
 - [Azure Regions and Availability Zones](https://learn.microsoft.com/ko-kr/azure/reliability/availability-zones-overview)
-- [Azure Region Pairs](https://learn.microsoft.com/ko-kr/azure/reliability/cross-region-replication-azure)
+- [Azure Region Pairs](https://learn.microsoft.com/ko-kr/azure/reliability/regions-paired)
 
 ### Google Cloud
 

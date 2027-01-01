@@ -128,25 +128,25 @@ graph TB
 
 ### 데이터 주권
 
-많은 관할권은 개인정보의 국외 이전 시 동의 또는 법적 근거를 요구합니다. 클라우드 벤더를 선택할 때 **대상 사용자의 관할권**에서 리전 유무와 데이터 저장 위치를 확인하세요.
+개인정보를 여러 관할권에서 처리하는 경우 적용 규정과 국외 이전 요건을 확인하세요. 리전뿐 아니라 복제본, 백업, 서비스 운영 인력의 접근 위치도 확인합니다.
 
-각 CSP는 리전 제한을 정책으로 강제할 수 있습니다:
+클라우드 정책으로 리소스 배치나 요청 리전을 제한할 수 있습니다. 글로벌 서비스와 정책 적용 대상의 예외를 확인하세요.
 
-- **AWS** — SCP(Service Control Policy)로 특정 리전 외 리소스 생성 차단
+- **AWS** — SCP에서 `aws:RequestedRegion` 조건으로 요청 리전을 제한
 - **Azure** — Azure Policy로 허용 리전 제한
 - **Google Cloud** — Organization Policy로 리소스 생성 가능 리전 제한
-- **OCI** — Compartment Policy로 리전 제한
+- **OCI** — IAM 정책에 `request.region` 조건을 적용해 요청 리전 제한
 
 ### 주권 클라우드 (Sovereign Cloud)
 
-데이터 주권 요건이 강화되면서, 퍼블릭 클라우드와 물리·논리적으로 분리된 **소버린 리전**이 확대되고 있습니다.
+주권 클라우드 옵션은 별도 인프라를 운영하는 방식과 기존 퍼블릭 클라우드에 주권 통제를 적용하는 방식이 있습니다.
 
 | 벤더 | 소버린 옵션 | 핵심 특징 |
 | --- | --- | --- |
-| AWS | [European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) | EU 전용 인프라·인력·거버넌스. Brandenburg 개소 (€7.8B 투자) |
-| Azure | [Cloud for Sovereignty](https://learn.microsoft.com/industry/sovereignty/) / Data Guardian | 소버린 랜딩존(SLZ), EU Data Boundary, 기밀 컴퓨팅 |
-| Google Cloud | [Sovereign Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) + 파트너(S3NS, T-Systems) | 관할권 내 키 관리, 접근 투명성, GDC(분산 클라우드) |
-| OCI | [EU Sovereign Cloud](https://www.oracle.com/cloud/eu-sovereign-cloud/) | EU Realm 독립 운영. EU 법인·인력만 접근 |
+| AWS | [European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | 독립 인프라, EU 내 운영 인력. 첫 리전은 독일 브란덴부르크 |
+| Azure | [Microsoft Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | 퍼블릭 클라우드에 소버린 랜딩존·기밀 컴퓨팅 적용. Data Guardian은 EU·EFTA 내 대상 시스템 접근을 감독 |
+| Google Cloud | [Sovereign Controls by Partners](https://docs.cloud.google.com/sovereign-controls-by-partners/docs/overview), Google Distributed Cloud | 파트너 운영 데이터 레지던시·키 관리 제어. GDC는 연결형 또는 에어갭 배포 지원 |
+| OCI | [Oracle EU Sovereign Cloud](https://www.oracle.eu/) | 별도 EU Realm. EU 소재 법인과 EU 거주 인력이 운영·지원 |
 
 :::note
 소버린 랜딩존의 가드레일 설계와 벤더별 구현 상세는 [랜딩존 — 소버린 랜딩존](../../governance/landing-zone/#소버린-랜딩존-sovereign-landing-zone)을 참고하세요.
@@ -170,12 +170,12 @@ graph TB
 
 - [AWS 리전 및 가용영역](https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 - [AWS Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)
-- [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)
+- [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)
 
 ### Azure
 
 - [Azure 지역 및 가용성 영역](https://learn.microsoft.com/ko-kr/azure/reliability/availability-zones-overview)
-- [Azure 리전 쌍 (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/cross-region-replication-azure)
+- [Azure 리전 쌍 (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/regions-paired)
 
 ### Google Cloud
 

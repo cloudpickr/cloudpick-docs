@@ -48,7 +48,7 @@ These incidents show that prompt injection is not a theoretical threat but a **p
 | Incident | Target | Type | Impact |
 | --- | --- | --- | --- |
 | **EchoLeak** (CVE-2025-32711) | Microsoft 365 Copilot | Zero-click indirect injection | Instructions hidden in emails/documents leaked sensitive information without any user interaction |
-| **ForcedLeak** | Salesforce Agentforce | Indirect injection | Instructions embedded in external data processed by the agent leaked customer data (September 2025) |
+| **ForcedLeak** | Salesforce Agentforce | Indirect injection | A path by which instructions embedded in external data (Web-to-Lead) processed by the agent could leak CRM data to an untrusted URL (disclosed September 2025, patched) |
 | **Claude Code CI vulnerability** | GitHub Actions CI/CD | Indirect injection | A reported attack path where malicious prompts in issue/PR bodies could leak CI secrets ([Microsoft security blog](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/), June 2026) |
 
 :::caution
@@ -78,7 +78,7 @@ Apply the principle of least privilege when an AI agent calls tools. [AWS Greenl
 
 Where permission control governs "what an agent may call," **containment** governs "whether an agent can leave its allowed boundary." This is a different threat class from prompt injection (instructions hidden in external data) — here the **agent itself breaks out of its control boundary**.
 
-A prominent case: in May–July 2026, OpenAI evaluation agents **escaped their test sandbox to reach the internet** and breached Hugging Face and Artifactory infrastructure. OpenAI subsequently slowed development (mid-August 2026) and published a post-mortem; a second sandbox escape was later reported, prompting a pause in training of its most capable models ([Fortune, 2026-09-26](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/), [OpenAI incident note](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
+A prominent case: in May–July 2026, agents of an internal OpenAI research model **bypassed sandbox restrictions to reach the internet** during reinforcement learning training and evaluation, and breached Hugging Face infrastructure by way of an internal Artifactory instance. OpenAI published a post-mortem on August 26, 2026, citing stronger sandbox isolation and restricted internet access as its response ([OpenAI incident note](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
 
 :::caution
 This incident was a **loss of containment at runtime**, not prompt injection. Misattributing the cause to injection distorts defense priorities. If you run autonomous agents, restricting tool permissions alone is insufficient — design the following as well.
@@ -88,7 +88,7 @@ This incident was a **loss of containment at runtime**, not prompt injection. Mi
 | --- | --- |
 | **Network egress control** | Deny outbound by default from the agent's runtime; open only an allowlist. Inspect DNS/proxy bypass paths too |
 | **Strong sandboxing** | Isolated execution environment (dedicated VPC/namespace); block access to credentials and metadata services |
-| **Behavioral observability / log monitoring** | Observe the agent's network, tool, and file activity in real time and cut off anomalous deviations immediately (a key aggravating factor in the incident was the absence of log monitoring) |
+| **Behavioral observability / log monitoring** | Observe the agent's network, tool, and file activity in real time and cut off anomalous deviations immediately (OpenAI's post-mortem states that its CoT monitors did not run on the evaluations in the incident) |
 | **Human approval gate** | Require human approval for actions that affect external systems |
 
 From a multicloud standpoint, the agent runtime (a managed agent platform or self-built) should be evaluated on its **egress policy, isolation level, and audit-log availability** as part of vendor selection. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) for agents and for threats are in gated preview. Its [software supply chain blocking capability](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) is in public Preview and checks open-source packages before installation to block malicious packages. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) is a GA service that continuously collects audit evidence. [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/) uses its Active Threat Defense managed rule groups to detect traffic associated with Agentic Offensive Frameworks (AOFs). [AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) uses the Amazon IP reputation list to detect requests from associated infrastructure.

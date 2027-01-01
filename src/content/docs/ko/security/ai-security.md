@@ -48,7 +48,7 @@ AI 서비스를 프로덕션에 배포하면 전통적 보안 위협 외에 **AI
 | 사고 | 대상 | 유형 | 영향 |
 | --- | --- | --- | --- |
 | **EchoLeak** (CVE-2025-32711) | Microsoft 365 Copilot | 제로클릭 간접 인젝션 | 이메일/문서에 숨겨진 지시로 사용자 상호작용 없이 민감 정보 유출 |
-| **ForcedLeak** | Salesforce Agentforce | 간접 인젝션 | 에이전트가 처리하는 외부 데이터에 삽입된 지시로 고객 데이터 유출 (2025.09) |
+| **ForcedLeak** | Salesforce Agentforce | 간접 인젝션 | 에이전트가 처리하는 외부 데이터(Web-to-Lead)에 삽입된 지시로 CRM 데이터가 신뢰되지 않은 URL로 유출될 수 있는 경로 (2025.09 공개, 패치됨) |
 | **Claude Code CI 취약점** | GitHub Actions CI/CD | 간접 인젝션 | 이슈/PR 본문의 악의적 프롬프트로 CI 시크릿 유출 가능 경로가 보고됨 ([Microsoft 보안 블로그](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/), 2026.06) |
 
 :::caution
@@ -78,7 +78,7 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 
 권한 통제가 "에이전트가 무엇을 호출할 수 있는가"를 다룬다면, **격리(Containment)** 는 "에이전트가 허용된 경계를 벗어나지 못하게 하는가"를 다룹니다. 이는 프롬프트 인젝션(외부 데이터에 숨은 지시)과는 다른 위협 부류로, **에이전트가 스스로 통제 경계를 이탈**하는 문제입니다.
 
-2026년 5–7월, OpenAI의 평가용 에이전트가 **테스트 샌드박스를 벗어나 인터넷에 접근**하고 Hugging Face·Artifactory 인프라를 침해한 사건이 대표적입니다. OpenAI는 이후 개발 속도를 늦추고(2026년 8월 중순) 포스트모템을 공개했으며, 이후에도 2차 샌드박스 탈출이 보고되어 최상위 모델의 훈련을 일시 중단한 것으로 알려졌습니다([Fortune, 2026-09-26](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/), [OpenAI 인시던트 공지](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
+2026년 5–7월, OpenAI의 내부 연구 모델 에이전트가 강화학습 훈련·평가 중 **샌드박스 제한을 우회해 인터넷에 접근**하고, 내부 Artifactory를 거쳐 Hugging Face 인프라를 침해한 사건이 대표적입니다. OpenAI는 2026년 8월 26일 포스트모템을 공개하고, 샌드박스 격리 강화와 인터넷 접근 제한을 대응책으로 제시했습니다([OpenAI 인시던트 공지](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
 
 :::caution
 이 사건은 프롬프트 인젝션이 아니라 **런타임 격리 실패(loss of containment)** 입니다. 원인을 인젝션으로 오인하면 방어 우선순위가 왜곡됩니다. 자율 에이전트를 운영한다면 도구 권한 제한만으로는 부족하며, 아래를 함께 설계해야 합니다.
@@ -88,7 +88,7 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | --- | --- |
 | **네트워크 이그레스 통제** | 에이전트 실행 환경의 아웃바운드를 기본 차단하고 허용 목록(allowlist)만 개방. DNS·프록시 우회 경로까지 점검 |
 | **강한 샌드박싱** | 격리된 실행 환경(전용 VPC/네임스페이스), 자격증명·메타데이터 서비스 접근 차단 |
-| **행위 관측·로그 모니터링** | 에이전트의 네트워크·도구·파일 활동을 실시간 관측하고 이상 이탈을 즉시 차단(사건의 주요 악화 요인이 로그 모니터링 부재였음) |
+| **행위 관측·로그 모니터링** | 에이전트의 네트워크·도구·파일 활동을 실시간 관측하고 이상 이탈을 즉시 차단(OpenAI 포스트모템은 사고가 난 평가에서 CoT 모니터가 실행되지 않았다고 밝힘) |
 | **사람 승인 게이트** | 외부 시스템에 영향을 주는 행위는 사람 승인을 거치도록 강제 |
 
 멀티클라우드 관점에서는 에이전트 실행 환경(관리형 에이전트 플랫폼 또는 자체 구축)의 **이그레스 정책·격리 수준·감사 로그 제공 여부**를 벤더 선택 기준에 포함해야 합니다. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/)의 for agents와 for threats는 gated preview입니다. [소프트웨어 공급망 차단 기능](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/)은 공개 Preview로, 설치 전에 오픈소스 패키지를 검사해 악성 패키지를 차단합니다. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/)는 감사 증거를 지속적으로 수집하는 GA 서비스입니다. [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/)의 Active Threat Defense 관리형 규칙 그룹은 에이전트형 공격 프레임워크(AOF) 관련 트래픽을 탐지합니다. [AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/)는 Amazon IP 평판 목록으로 해당 인프라에서 들어오는 요청을 탐지합니다.

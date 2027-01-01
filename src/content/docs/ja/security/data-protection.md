@@ -20,7 +20,7 @@ description: "転送中/保存時の暗号化、WAF、ネットワークセキ�
 | 区間 | 方法 | 備考 |
 | --- | --- | --- |
 | **ユーザー ↔ サービス** | TLS/HTTPS | CDN、LBでTLS終端。無料証明書の提供 (ACM、Let's Encryptなど) |
-| **サービス ↔ サービス** | mTLS、VPC内部通信 | サービスメッシュ(Istio、App Mesh)による自動mTLS |
+| **サービス ↔ サービス** | mTLS、VPC内部通信 | サービスメッシュ(Istioなど)による自動mTLS。AWS App Meshは2026.09.30にサポート終了 |
 | **リージョン ↔ リージョン** | ベンダーバックボーン暗号化 | AWS/Azure/Google Cloudいずれもリージョン間トラフィックを自動暗号化 |
 | **オンプレミス ↔ クラウド** | VPN (IPsec) / 専用線 | Direct Connect、ExpressRoute、Cloud Interconnect |
 
@@ -61,10 +61,10 @@ description: "転送中/保存時の暗号化、WAF、ネットワークセキ�
 
 | ベンダー | 状況 | 参考 |
 | --- | --- | --- |
-| AWS | KMS API接続でECDHとML-KEMを組み合わせたハイブリッドTLSに対応。S3エンドポイントもハイブリッドTLSに対応（一部エンドポイントを除く）。2026年10月からKMSのML-KEMキーで共有秘密をカプセル化・復元可能（UAE・バーレーン・中国リージョンを除く） | [AWS KMS ML-KEM発表](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [ハイブリッドTLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) |
-| Azure | Microsoft Quantum Safe Program。SymCryptライブラリにML-KEM/ML-DSAを実装。TLS 1.3ハイブリッド鍵交換に対応 | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
+| AWS | KMS API接続でECDHとML-KEMを組み合わせたハイブリッドTLSに対応。S3エンドポイントもハイブリッドTLSに対応（一部エンドポイントを除く）。2026年10月からKMSのML-KEMキーで共有秘密をカプセル化・復元可能（UAE・バーレーン・中国リージョンを除く）。2026年12月からAmazon SESエンドポイントもTLS 1.3ハイブリッド鍵交換(ML-KEM)に対応 | [AWS KMS ML-KEM発表](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [ハイブリッドTLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) · [SES PQ-TLS発表](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/) |
+| Azure | Microsoft Quantum Safe Program。SymCryptライブラリにML-KEM/ML-DSAを実装し、SymCrypt-OpenSSL 1.9.0でTLSハイブリッド鍵交換に対応。2033年の移行完了が目標。Azure Front Doorはクライアント↔エッジ間TLS 1.3のハイブリッド鍵交換がGA(2026年11月、[CDN](../../networking/cdn/)参照) | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
 | Google Cloud | Cloud KMSでPQCデジタル署名(ML-DSA・SLH-DSA)がGA、非対称PQCインサイトダッシュボードがGA。量子耐性鍵インポート(ML-KEM/X-Wing)はプレビュー。Chrome/BoringSSLへML-KEMハイブリッドの展開完了 | [Cloud KMSリリースノート](https://cloud.google.com/kms/docs/release-notes) |
-| OCI | OCI VaultなどでPQCアルゴリズムのロードマップを発表。Oracle Database TLSハイブリッドモードなどは公式ロードマップ・リリースノートに基づき確認 (具体的な製品ドキュメントが公開され次第リンクを差し替え) | [Oracle Security](https://www.oracle.com/security/) (総合ハブ。PQC専用ページは公式ドキュメントで確認) |
+| OCI | Oracle AI Database 26aiはTLS 1.3でML-KEMに対応(両端が対応する場合はハイブリッドML-KEM + ECDHEが既定)。19cはRU 19.32以降が必要。OCI Vaultなどインフラサービスのポスト量子暗号対応は公式ドキュメントで確認できない | [Oracle Database PQC](https://www.oracle.com/security/database-security/pqc/) |
 
 ### PQC移行戦略
 

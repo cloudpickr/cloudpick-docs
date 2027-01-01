@@ -169,7 +169,7 @@ Country-specific regulatory details are covered in the relevant country document
 - **Singapore** — MTCS, PDPA: [Singapore overview](../../singapore/)
 
 :::note
-Regardless of the regulatory framework, most organizations don't have all systems at the same tier. The key is classifying systems by tier and applying a proportional isolation level to each. Rather than "everything at the highest tier" or "everything public," a mixed configuration is the realistic outcome.
+Regardless of the regulatory framework, most organizations don't have all systems at the same tier. The key is classifying systems by tier and applying a proportional isolation level to each. Rather than isolating every system at the highest tier, a realistic mixed configuration is needed.
 :::
 
 ## Anti-Patterns
@@ -190,9 +190,9 @@ On-premises, mistakes (a bad firewall rule, an open port) are often discovered a
 | --- | --- | --- |
 | **Block risky actions at the organization-policy level** | Prevent resource creation outside specific regions, block public access | AWS SCP, Azure Policy, Google Cloud Organization Policy |
 | **Automatic detection/remediation of configuration changes** | Immediately alert on or auto-remediate resources violating rules | AWS Config Rules, Azure Policy (remediation), Google Cloud Security Command Center |
-| **Real-time monitoring of network changes** | Immediate alerts on Security Group changes, new internet routes | CloudTrail + EventBridge, Azure Monitor, Google Cloud Cloud Audit Logs |
+| **Real-time monitoring of network changes** | Immediate alerts on Security Group changes, new internet routes | CloudTrail + EventBridge, Azure Monitor, Google Cloud Audit Logs |
 
-However, guardrails **only work once configured.** Most are disabled by default, and it is the organization's responsibility to define and maintain policies that match its security requirements.
+However, guardrails **only work once configured.** Some protections apply by default, such as blocked public access on new S3 buckets, but organization policies and detection rules must be configured. It is the organization's responsibility to define and maintain policies that match its security requirements.
 
 ## Common Mistakes
 
@@ -240,8 +240,8 @@ However, guardrails **only work once configured.** Most are disabled by default,
 
 ### Google Cloud
 
-- [VPC security best practices](https://cloud.google.com/architecture/framework/security/network-security)
-- [Private Google Access documentation](https://cloud.google.com/vpc/docs/private-google-access)
+- [Well-Architected Framework: Implement zero trust](https://docs.cloud.google.com/architecture/framework/security/implement-zero-trust)
+- [Private Google Access documentation](https://docs.cloud.google.com/vpc/docs/private-google-access)
 - [Google Distributed Cloud documentation](https://cloud.google.com/distributed-cloud)
 
 ### OCI

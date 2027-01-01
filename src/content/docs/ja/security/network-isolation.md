@@ -169,7 +169,7 @@ flowchart TB
 - **シンガポール** — MTCS、PDPA: [シンガポール概要](../../singapore/)
 
 :::note
-規制体系にかかわらず、大半の組織ではすべてのシステムが同じ等級ではありません。システムごとに等級を分類し、隔離水準を差等適用することが核心です。「すべて最高等級」や「すべてパブリック」ではなく、混合構成が現実的です。
+規制体系にかかわらず、大半の組織ではすべてのシステムが同じ等級ではありません。システムごとに等級を分類し、隔離水準を差等適用することが核心です。すべてのシステムを最高等級でのみ隔離するのではなく、現実的な混合構成が必要です。
 :::
 
 ## アンチパターン
@@ -190,9 +190,9 @@ flowchart TB
 | --- | --- | --- |
 | **組織ポリシーによる危険行為の根本遮断** | 特定リージョン外でのリソース作成禁止、パブリックアクセス遮断 | AWS SCP、Azure Policy、Google Cloud Organization Policy |
 | **設定変更時の自動検知・復旧** | ルール違反リソースを即座に通知、または自動修正 | AWS Config Rules、Azure Policy (remediation)、Google Cloud Security Command Center |
-| **ネットワーク変更のリアルタイム監視** | Security Group変更、新しいインターネット経路作成時に即座に通知 | CloudTrail + EventBridge、Azure Monitor、Google Cloud Cloud Audit Logs |
+| **ネットワーク変更のリアルタイム監視** | Security Group変更、新しいインターネット経路作成時に即座に通知 | CloudTrail + EventBridge、Azure Monitor、Google Cloud Audit Logs |
 
-ただし、ガードレールは**設定してこそ機能します。** デフォルトの状態では大半が無効化されており、組織のセキュリティ要件に合わせてポリシーを定義・維持することはユーザーの責任です。
+ただし、ガードレールは**設定してこそ機能します。** 新規S3バケットのパブリックアクセスブロックのようにデフォルトで適用される項目もありますが、組織ポリシーと検知ルールは自ら構成する必要があります。組織のセキュリティ要件に合わせてポリシーを定義・維持することはユーザーの責任です。
 
 ## よくある間違い
 
@@ -240,8 +240,8 @@ flowchart TB
 
 ### Google Cloud
 
-- [VPC セキュリティベストプラクティス](https://cloud.google.com/architecture/framework/security/network-security)
-- [Private Google Access ドキュメント](https://cloud.google.com/vpc/docs/private-google-access)
+- [Well-Architected Framework: ゼロトラストの実装](https://docs.cloud.google.com/architecture/framework/security/implement-zero-trust)
+- [Private Google Access ドキュメント](https://docs.cloud.google.com/vpc/docs/private-google-access)
 - [Google Distributed Cloud ドキュメント](https://cloud.google.com/distributed-cloud)
 
 ### OCI

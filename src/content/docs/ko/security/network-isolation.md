@@ -190,9 +190,9 @@ flowchart TB
 | --- | --- | --- |
 | **조직 정책으로 위험 행위 원천 차단** | 특정 리전 외 리소스 생성 금지, 퍼블릭 접근 차단 | AWS SCP, Azure Policy, Google Cloud Organization Policy |
 | **설정 변경 시 자동 탐지·복구** | 규칙 위반 리소스를 즉시 알림 또는 자동 수정 | AWS Config Rules, Azure Policy (remediation), Google Cloud Security Command Center |
-| **네트워크 변경 실시간 감시** | Security Group 변경, 새 인터넷 경로 생성 시 즉시 알림 | CloudTrail + EventBridge, Azure Monitor, Google Cloud Cloud Audit Logs |
+| **네트워크 변경 실시간 감시** | Security Group 변경, 새 인터넷 경로 생성 시 즉시 알림 | CloudTrail + EventBridge, Azure Monitor, Google Cloud Audit Logs |
 
-단, 가드레일은 **설정해야 작동합니다.** 기본 상태에서는 대부분 비활성화되어 있으며, 조직의 보안 요건에 맞게 정책을 정의하고 유지하는 것은 사용자의 책임입니다.
+단, 가드레일은 **설정해야 작동합니다.** 신규 S3 버킷의 퍼블릭 접근 차단처럼 기본 적용되는 항목도 있지만, 조직 정책과 탐지 규칙은 직접 구성해야 합니다. 조직의 보안 요건에 맞게 정책을 정의하고 유지하는 것은 사용자의 책임입니다.
 
 ## 자주 하는 실수
 
@@ -240,8 +240,8 @@ flowchart TB
 
 ### Google Cloud
 
-- [VPC 보안 모범사례](https://cloud.google.com/architecture/framework/security/network-security)
-- [Private Google Access 문서](https://cloud.google.com/vpc/docs/private-google-access)
+- [Well-Architected Framework: 제로 트러스트 구현](https://docs.cloud.google.com/architecture/framework/security/implement-zero-trust)
+- [Private Google Access 문서](https://docs.cloud.google.com/vpc/docs/private-google-access)
 - [Google Distributed Cloud 문서](https://cloud.google.com/distributed-cloud)
 
 ### OCI

@@ -67,7 +67,7 @@ GPU学習/推論インフラに特化したコスト最適化（容量予約・�
 
 ### AWS Ops Agent for FinOps [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)（旧AWS FinOps Agent、[公式ドキュメント](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)基準でPreview）は、[AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)（旧AWS DevOps Agent）のFinOps専門領域です。管理アカウントまたは委任管理者アカウントからAWS Organization単位で一度設定することで、組織全体のコスト異常調査、自然言語でのコスト照会、定期コストレポート生成を実行でき、調査レポートをSlackまたはJiraに送付できます。
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)（旧AWS FinOps Agent、[公式ドキュメント](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)基準でPreview）は、[AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)（旧AWS DevOps Agent）のFinOps専門領域です。管理アカウントまたは委任管理者アカウントからAWS Organization単位で一度設定することで、組織全体のコスト異常調査、自然言語でのコスト照会、定期コストレポート生成を実行でき、作業結果をSlackに投稿したり、調査結果からJiraの課題を作成したりできます。
 
 あわせて提供される[AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)（Preview）は、別途コストデータパイプラインを構築せずに13か月分の時間単位・リソースレベルのコストおよび使用量データをCUR 2.0スキーマで提供するマネージドデータ層であり、FinOpsエージェントがSQLで直接クエリしてリソース・タグ別のコスト変動を分析できます（PreviewではFinOpsエージェント連携向けに提供）。
 
@@ -76,7 +76,7 @@ GPU学習/推論インフラに特化したコスト最適化（容量予約・�
 | 異常調査と照会 | AWS Cost Anomaly Detectionのイベントに基づくコスト異常調査、根本原因分析、自然言語でのコスト照会 |
 | 組織単位の設定 | 管理アカウントまたは委任管理者アカウントからAWS Organization全体のアカウント範囲を一括設定 |
 | Data Hub連携（Preview） | 13か月分の時間単位・リソースレベルCUR 2.0データをSQLで照会し、リソース・タグ別の原因を分析 |
-| 結果の送付と連携 | 定期レポート生成、Slack・Jiraへの送付、AWS Ops Agentチャット連携 |
+| 結果の送付と連携 | 定期レポート生成、Slackへの投稿・Jira課題の作成、AWS Ops Agentチャット連携 |
 | ステータス | Preview（2026年12月にAWS Ops Agent for FinOpsへ再編） |
 
 ## 実務適用の手順
@@ -184,18 +184,18 @@ Showback/Chargebackを行うには、コストを正確に帰属させられる�
 
 [FOCUS（FinOps Open Cost and Usage Specification）](https://focus.finops.org/)は、FinOps Foundationが主導するマルチクラウドコストデータの標準化仕様です。ベンダーごとに異なるコストデータ形式を単一のスキーマに統合し、マルチクラウド環境で一貫したコスト分析を可能にします。
 
-**FOCUS v1.2**（[2025年5月29日批准](https://focus.finops.org/focus-specification/)）では、SaaS/PaaS・仮想通貨（トークン等）・複数通貨の正規化サポートが強化されました。AI/MLのコスト分析に特に関連する変更点は次のとおりです。
-- トークン等の**仮想通貨**（virtual currency）のライフサイクル・単価比較のユースケース（input/outputトークン課金パターンの追跡）
-- `PricingCurrency`系のカラムで、国の通貨とトークン等の課金単位を正規化
-- コミット・割引関連のカラムで、GPUリザーブド等のコミット割引を追跡可能
+[FOCUS 1.5は2026年12月3日に批准](https://focus.finops.org/what-is-focus/)されました。主な変更点は次のとおりです。
+- SKU Priceデータセット（Preview）では、購入前に定価と交渉価格を確認できます。
+- `SkuPriceDetails`の属性でモデル、トークンの方向、プロンプトキャッシュ別に料金を比較できます。
+- `PrincipalId`、`CredentialId`、`RequesterDetails`でリクエストの主体を特定できます。
 
-カラムの定義とベンダー別のエクスポート対応範囲は、[FOCUS仕様](https://focus.finops.org/focus-specification/)と各CSPのエクスポートドキュメントを基準に確認してください。
+カラムの定義とベンダー別のエクスポート対応範囲は、[FOCUS仕様](https://focus.finops.org/docs/specification/v1-5/)と各CSPのエクスポートドキュメントを基準に確認してください。
 
 | ベンダー | FOCUS対応状況 |
 | --- | --- |
-| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-columns-cur2.html)（CUR 2.0とは別のエクスポート） |
-| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/) |
-| Google Cloud | [BigQuery コストエクスポート（FOCUS互換）](https://cloud.google.com/billing/docs/how-to/export-data-bigquery-tables) |
+| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-focus-1-2-aws-columns.html)（CUR 2.0とは別のエクスポート） |
+| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus) （1.0および1.2 Preview） |
+| Google Cloud | [BigQuery FOCUSコストエクスポート](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export) （Preview、読み取り専用のリンクされたデータセット） |
 | OCI | [Cost Report（FOCUS対応）](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
 
 ---

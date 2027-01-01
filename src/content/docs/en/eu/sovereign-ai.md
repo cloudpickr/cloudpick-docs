@@ -11,7 +11,7 @@ description: "Covers the EU AI Continent Action Plan and AI Factories, European 
 For EU cloud regulation overall, see the [EU Guide](../../eu/); for GDPR and data sovereignty background, see [GDPR and Data Sovereignty](../../eu/gdpr-sovereignty/) first. This document focuses on the EU's AI sovereignty policy and the European FM ecosystem.
 :::
 
-Beyond data sovereignty for cloud infrastructure, the EU has made **securing AI models and compute capacity themselves within the region** an explicit policy goal. This push to reduce dependence on US- and China-based foundation models (FMs) and to cultivate a European AI ecosystem combines government-led infrastructure investment (AI Factories/Gigafactories) with the cultivation of private FM providers (Mistral AI, Aleph Alpha, and others). This document summarizes the state of the EU's AI strategy, the European FM ecosystem, and the scope of AI services offered by hyperscaler sovereign clouds as of October 2026.
+The EU AI Continent Action Plan aims to expand access to computing and data for AI training. This guide covers EuroHPC's AI Factories and Gigafactories, models developed in Europe, and cloud options for deploying them.
 
 ## The EU AI Strategy — the AI Continent Action Plan
 
@@ -20,8 +20,8 @@ The **AI Continent Action Plan** is the European Commission's roadmap for streng
 ### InvestAI — A Funding Mobilization Framework
 
 - At the Paris AI Action Summit in February 2025, European Commission President von der Leyen announced a goal to mobilize a total of **€200 billion in AI investment through the InvestAI initiative**. This includes **€20 billion in new EU funding for establishing AI Gigafactories**.
-- InvestAI is a public-private structure in which the EU budget covers up to 17% of capital expenditure (CapEx), with member states matching at least the same amount.
-- The June 2025 call for proposals drew **77 proposals from 16 member states (60 candidate sites)**, far exceeding initial expectations.
+- In July 2026, EuroHPC announced a procurement model in which EU and member-state funding buys compute access and helps attract private investment in facilities. Co-funding varies by project.
+- In 2025, an expression-of-interest process for AI Gigafactories preceded the formal tender.
 
 ### AI Factories and Gigafactories — EuroHPC-Based Compute Infrastructure
 
@@ -31,15 +31,15 @@ AI Factories, operated by the **EuroHPC Joint Undertaking**, are hubs that open 
 | --- | --- |
 | December 2024 | First round: 7 AI Factories selected (Finland, Germany, Greece, Italy, Luxembourg, Spain, Sweden) |
 | March 2025 | Second round: 6 more added (Austria, Bulgaria, France, Germany, Poland, Slovenia) |
-| October 2025 | Third round: 6 more added, plus 13 new AI Factory Antennas |
-| As of October 2026 | **19 AI Factories plus 13 Antennas** operating across 15 or more member and associated states |
+| October 2025 | Six AI Factories and 13 AI Factory Antennas selected in the third round |
+| Total selected | **19 AI Factories and 13 Antennas** at different stages of operation or procurement |
 
-EuroHPC plans to procure at least nine new AI-specialized supercomputers between 2025 and 2026, expanding its existing AI compute capacity more than threefold, and the EU and participating countries have jointly invested more than €2.6 billion in AI Factories and Antennas.
+EuroHPC supports the installation and procurement of AI-optimised supercomputers. Check individual sites or EuroHPC access calls for available systems and application procedures.
 
-A higher tier, **AI Gigafactories**, refers to ultra-large-scale frontier-model training hubs equipped with more than 100,000 AI accelerators per site. The European Commission aims to mobilize a total of **€20 billion** in investment through a dedicated AI Gigafactory fund (the exact split between public and private funding requires separate confirmation from official announcements). In January 2026, the EU Council amended the EuroHPC regulation to bring the development and operation of Gigafactories within EuroHPC's mandate, and **construction of the first Gigafactory is expected to begin in 2027**.
+**AI Gigafactories** are computing facilities for training large AI models. EuroHPC's mandate was expanded in January 2026 to include Gigafactories. It opened a tender in July 2026 for consortia to build and operate them. The Lot 1 submission deadline was December 30, 2026. The Lot 2 deadline was extended to February 4, 2027.
 
 :::note
-AI Factories (numerous, mid-scale, already 19 operating) and AI Gigafactories (few, ultra-large-scale, not yet under construction) are **separate tiers of initiative**. The two terms should not be confused.
+AI Factories offer computing resources and support to businesses and research organisations. AI Gigafactories are a separate procurement programme for large-scale training infrastructure.
 :::
 
 :::note
@@ -106,7 +106,7 @@ In contrast, some nations operate a **tournament-style champion selection struct
 
 - [European Commission — AI Continent](https://commission.europa.eu/topics/competitiveness/ai-continent_en)
 - [European Commission — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
-- [European Commission — AI Gigafactories](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)
+- [EuroHPC — AI Gigafactories tender and submission deadlines](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
 - [Microsoft — Announcing Expanded Mistral Partnership (July 2026)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
 - [CNBC — Cohere Announces Aleph Alpha Acquisition (April 2026)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
 - [OpenEuroLLM Official Site](https://openeurollm.eu/)

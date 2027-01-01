@@ -111,23 +111,23 @@ Always-on agents carry two main risks. First, long autonomous execution can **ru
 
 | Protocol | Role | Key Points |
 | --- | --- | --- |
-| [MCP](https://modelcontextprotocol.io/) | Agent → Tools/Data | **2026-07-28 spec**: stateless core, Extensions framework, Tasks, MCP Apps. 400M+ monthly SDK downloads |
-| [A2A](https://github.com/google-a2a/A2A) | Agent → Agent (cross-vendor) | v1.0 (March 2026 GA). Multi-protocol bindings, signed Agent Cards, 150+ participating orgs. IBM's ACP merged into A2A in August 2025 (Linux Foundation) |
+| [MCP](https://modelcontextprotocol.io/) | Agent → tools/data | 2026-07-28 specification. Stateless core and extensions framework |
+| [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/) | Agent → agent (cross-vendor) | v1.0 (stable, March 2026). Multiple protocol bindings and signed Agent Cards |
 
-All protocols are under [AAIF (Linux Foundation)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) governance.
+MCP and A2A are [Agentic AI Foundation](https://aaif.io/blog/where-a2a-fits-in-the-open-agent-ecosystem) projects.
 
 ### MCP 2026-07-28 Key Changes
 
-The largest revision of MCP since launch. Key changes:
+The 2026-07-28 revision includes these changes.
 
 - **Stateless core** — Protocol-level sessions (`Mcp-Session-Id`) and `initialize` handshake removed. Serverless/edge deployment now possible
-- **Extensions framework** — Reverse-DNS identifiers with independent versioning. Tasks and MCP Apps graduated as official Extensions
-- **Tasks** — Standard lifecycle for async long-running operations
-- **MCP Apps** — Server-rendered interactive UI sandboxed at the host
+- **Extensions framework** — Reverse-DNS identifiers distinguish extensions, which are versioned independently of the core specification
+- **Tasks** — Moves an experimental core feature to an official extension that supports polling for long-running task status
+- **MCP Apps** — The host renders interactive UI resources from the server in a sandbox
 - **Authorization hardening** — OAuth 2.1-based authorization improvements
 - **Formal deprecation policy** — Roots, Sampling, and Logging marked deprecated
 
-Already supported by AgentCore Gateway and Claude products.
+AgentCore Gateway supports the 2026-07-28 revision. Verify the versions and extensions supported by both your client and server before deployment.
 
 ---
 
@@ -258,6 +258,6 @@ Claude Code supports a 1M-token context window (GA in March 2026). On the Max, T
 - [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry)
 - [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/)
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
-- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://github.com/google-a2a/A2A)
+- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/)
 - [Kiro](https://kiro.dev/) · [Claude Code](https://github.com/anthropics/claude-code) · [Codex](https://openai.com/codex/)
 - Proactive agents: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home, Code, Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)

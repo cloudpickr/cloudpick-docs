@@ -44,7 +44,7 @@ The assumption that "we did network segregation, so we're safe" is dangerous. If
 
 ### Implications from a Cloud Perspective
 
-Cloud logical isolation (VPC, private subnets, security groups) is, from the start, a model that **explicitly designs "controlled connections."** It defines in code which traffic can go where, logs all communication, and detects policy violations in real time.
+Cloud logical isolation (VPC, private subnets, security groups) is, from the start, a model that **explicitly designs "controlled connections."** It defines in code which traffic can go where. Once flow logs and detection rules are configured, communication records and policy violations can also be monitored continuously.
 
 On-premises physical network segregation (plus VDI/inter-network connectivity solutions) and cloud logical isolation differ fundamentally in boundary definition, visibility, policy changes, and audit trails (see the [side-by-side operational comparison](#side-by-side-operational-comparison) below).
 
@@ -67,7 +67,7 @@ The key question is not the "separation vs. connection" dichotomy, but rather: *
 | --- | --- | --- | --- |
 | **Isolation method** | Physical separation of cables and equipment | SDN(VPC)-based logical separation | Physical is intuitive but hard to change. Logical is flexible but carries misconfiguration risk |
 | **Perimeter security** | Hardware firewall | Security Group + NACL | Hardware has stable performance. SG/NACL enable automation and code-based management |
-| **Visibility** | Physical ports, packet capture | VPC Flow Logs, real-time monitoring | Physical requires specialized equipment. Cloud provides it by default but incurs logging cost |
+| **Visibility** | Physical ports, packet capture | VPC Flow Logs, real-time monitoring | Physical requires specialized equipment. Cloud has it built in, but it must be enabled and incurs logging cost |
 | **Disaster recovery** | Equipment replacement (hours to days) | Multi-AZ automatic failover (seconds to minutes) | Cloud is fast but vendor-dependent. Physical allows self-control |
 | **Change management** | Equipment configuration changes, work request forms | Code changes + CI/CD deployment | Physical has a clear approval process. Cloud is fast but requires separate governance |
 | **Audit trail** | Individual logs collected per device | Unified audit log (CloudTrail, etc.) | Physical makes log consolidation difficult. Cloud provides it integrated by default, but retention policy still needs to be set |
@@ -149,7 +149,7 @@ flowchart TB
 - Minimize internet exposure — place only load balancers/WAF in the Public Subnet
 - Access managed services via VPC Endpoint — bypass NAT Gateway/internet routing
 - Use a dedicated line for on-premises connectivity — treat VPN only as a backup path
-- Encrypt all communication — TLS 1.2+ required
+- Encrypt all communication — TLS 1.2+ required. Dedicated lines may not be encrypted by default (for example, AWS Direct Connect), so add encryption separately
 
 ## Mapping Regulatory Requirements
 
@@ -157,7 +157,7 @@ Network segregation and isolation policy in regulated markets worldwide is evolv
 
 | Regulation/standard | Requirement | Cloud approach |
 | --- | --- | --- |
-| **PCI DSS** (card payments, global) | Network isolation of the CDE (Cardholder Data Environment) | Dedicated VPC + firewall + logging |
+| **PCI DSS** (card payments, global) | Network segmentation of the CDE (Cardholder Data Environment). Without it, the entire network is in scope | Dedicated VPC + firewall + logging |
 | **Country-specific public sector/financial regulations** | Physical/logical segregation requirements and tier systems vary by country | Detailed mapping provided in the relevant country document |
 
 Country-specific regulatory details are covered in the relevant country document.

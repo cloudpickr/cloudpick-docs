@@ -50,7 +50,7 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국(2025년 12월 
 | 벤더 | 옵션 | 형태 | 현황 |
 | --- | --- | --- | --- |
 | **AWS** | European Sovereign Cloud | 독립 리전(물리·논리적으로 기존 AWS 리전과 분리) | 2026년 1월 15일 정식 출시(GA), 독일 브란덴부르크 첫 리전(78억 유로 이상 투자 발표). 2026년 10월 24일 EU 역외 인프라 단절 독립 운영 훈련 완료. 벨기에·네덜란드·포르투갈에 소버린 Local Zone 확장 계획 |
-| **Microsoft** | Microsoft Sovereign Cloud (Bleu·Delos Cloud 포함) | 소버린 퍼블릭·프라이빗 클라우드 및 파트너 운영 내셔널 파트너 클라우드 | Bleu(프랑스, Orange·Capgemini 합작사)는 SecNumCloud 3.2 심사 중, Delos Cloud(독일, SAP 자회사)는 2026년 10월 독자 운영 이관·Microsoft 접근 차단 및 ISO/IEC 27001 인증 완료(2027년 초 공공 서비스 개시 목표). 2025년 11월 양사 위기 대응 협력 및 Delos–Microsoft 비상 연속성 협약 체결(Microsoft는 스위스 저장소 코드 백업·파트너 접근권 약속) |
+| **Microsoft** | Microsoft Sovereign Cloud (Bleu·Delos Cloud 포함) | 소버린 퍼블릭·프라이빗 클라우드 및 파트너 운영 내셔널 파트너 클라우드 | Bleu(프랑스, Orange·Capgemini 합작사)는 SecNumCloud 인증 목표, Delos Cloud(독일, SAP 자회사)는 2026년 10월 독자 운영 이관·Microsoft 접근 차단 및 ISO/IEC 27001 인증 완료. 2025년 11월 양사 상호 지원 협약 체결. 별도로 Microsoft는 스위스 보안 저장소에 코드 백업을 보관하고 유럽 파트너에 접근·사용 법적 권리를 제공하겠다고 약속(2025년 4월 European Digital Commitments) |
 | **OCI** | EU Sovereign Cloud | 물리적으로 분리된 EU 전용 리전 | 2023년 6월부터 운영 중, 프랑크푸르트·마드리드 리전. EU 법인·EU 거주 인력만 운영, 상용 OCI 대비 추가 요금 없음 |
 | **Google Cloud** | 주권 파트너십 (T-Systems·Thales/S3NS·Proximus) | 파트너사 운영 리전 | 독일은 T-Systems·Thales, 프랑스는 Thales 자회사 S3NS(PREMI3NS, SecNumCloud 3.2 취득, 2025.12), 벨기에·룩셈부르크는 Proximus와 협력. 독일 Thales(Thales Secure Cloud Deutschland) 합작 Google Cloud Dedicated는 2026년 12월 베를린–브란덴부르크 운영 이관·초기 액세스 개시(2027년 GA 목표) |
 
@@ -71,7 +71,7 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국(2025년 12월 
 - EUCS 최종 채택 시점과 세부 요건은 여전히 확정되지 않았으므로, **최신 확정 여부는 ENISA·EU 집행위원회 공식 발표를 통해 별도 확인이 필요합니다.**
 :::
 
-EUCS는 현행 프레임워크상 자발적(voluntary) 인증이지만, **NIS2 지침 제24조**는 회원국과 EU 집행위원회가 필수·중요 기관에게 유럽 사이버보안 인증 스킴(향후 채택될 EUCS 등) 인증 ICT 서비스 사용을 의무화할 수 있는 권한을 부여합니다. 별도로 **Data Act(Regulation (EU) 2023/2854, 2024년 1월 발효·2025년 9월 12일 적용 개시)** 는 클라우드 전환과 비개인정보의 불법적 역외 정부 접근 방지 요건을 규정하고 있어, 두 법령 모두 향후 EU 클라우드 조달·계약 요건에 직접 영향을 미칩니다.
+EUCS는 현행 프레임워크상 자발적(voluntary) 인증이지만, **NIS2 지침 제24조**는 회원국이 필수·중요 기관에게 유럽 사이버보안 인증 스킴(향후 채택될 EUCS 등) 인증 ICT 서비스 사용을 의무화할 수 있는 권한을 부여합니다. 별도로 **Data Act(Regulation (EU) 2023/2854, 2024년 1월 발효·2025년 9월 12일 적용 개시)** 는 클라우드 전환과 비개인정보의 불법적 역외 정부 접근 방지 요건을 규정하고 있어, 두 법령 모두 향후 EU 클라우드 조달·계약 요건에 직접 영향을 미칩니다.
 
 ## 아키텍처 시사점
 

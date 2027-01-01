@@ -45,7 +45,7 @@ Key characteristics of GCC 2.0 include:
 
 ### GCC+ — Extending to Confidential-Tier Workloads
 
-Unlike the general (Confidential Cloud-Eligible or lower) tier of systems that GCC 2.0 handles, systems classified as **Confidential** and highly sensitive are onboarded separately through **GCC+**. GCC+ applies stricter controls — such as enhanced encryption, separated key management, and residency within Singapore-domestic regions — providing a cloud migration path for sensitive workloads (such as law-enforcement and health-data-processing systems) that were previously difficult to move to the cloud.
+Unlike the general (Confidential Cloud-Eligible or lower) tier of systems that GCC 2.0 handles, systems classified as **Confidential** and highly sensitive are onboarded separately through **GCC+**. GCC+ is a dedicated central cloud hosting platform for systems with higher security requirements, providing a cloud migration path for sensitive workloads. Public materials do not list its detailed controls, so confirm them with the procuring agency.
 
 ### Adoption Status
 
@@ -55,15 +55,15 @@ According to figures GovTech published as of March 7, 2025, **3,006 systems** ha
 
 **IM8** is short for the "Instruction Manual on ICT&SS (Infocomm Technology & Smart Systems) Management," referring to the full body of ICT security policies and standards for government agencies overseen by GovTech. It covers data-security classification, cloud security, application/network/endpoint security, and security operations, functioning as the internal rulebook agencies must follow when adopting and operating systems.
 
-Under the existing IM8 framework, government systems were, in principle, required to be hosted on GCC, and SaaS applications could not be hosted outside of GCC. Recognizing that this rigidity was slowing SaaS adoption, GovTech is pursuing an **ICT&SS Policy Reform (commonly called the IM8 Reform)**.
+To apply controls that match the risk level of each system, GovTech is pursuing an **ICT&SS Policy Reform (commonly called the IM8 Reform)**.
 
 The reform's stated goal is officially described as "simplifying ICT&SS policy so that agencies can build systems quickly, cost-effectively, and innovatively with right-fit risk controls." Key changes include:
 
-- **A Risk-Based Approach** — classifying systems into types such as low-risk cloud, medium-risk cloud, high-risk cloud, low-risk on-premises, generative AI, digital services, and sandbox, and applying a different level of control to each
+- **A Risk-Based Approach** — classifying systems into types such as low-risk cloud, medium-risk cloud, high-risk cloud, low- and medium-risk SaaS, low-risk on-premises, generative AI, digital services, and sandbox, and applying a different level of control to each
 - **Revamped System Security Plan (SSP) templates** — shifting to a model where a predefined base set of controls per risk type is customized by the agency
-- **Reorganized Control Catalog** — realigning control items to match the same risk classification structure
-- **Allowing low-risk SaaS to be hosted outside GCC** — policy is being revised to permit adoption of SaaS applications hosted outside GCC for low-risk use cases
-- **Expanded discretion** for digital system owners to tailor their security plans to their own operational and technical context
+- **Control Catalog and control levels** — controls are divided into mandatory (Level 0), baseline (Level 1), and optional best practice (Level 2)
+- **Dedicated SSPs for SaaS** — separate templates apply to SaaS hosted by third parties; for Confidential (Cloud-Eligible) or Sensitive-High data, only services hosted in Singapore or whitelisted by GovTech may be used
+- **System-specific tailoring** — system owners assess risks and adapt the templates to their operational and technical context to determine the controls they need
 
 :::caution
 As of September 2026, the IM8 reform remains an **ongoing policy transition**. Details such as the scope of permission for hosting low-risk SaaS outside GCC and the final confirmation date for the reorganized Control Catalog continue to be updated on GovTech's official policy portal (info.standards.tech.gov.sg), so the latest notices should be checked directly for actual procurement and compliance work.

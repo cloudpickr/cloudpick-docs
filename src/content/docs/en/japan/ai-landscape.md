@@ -9,7 +9,7 @@ description: "Covers Japan's AI Act (AI推進法) and AI Basic Plan, the Ministr
 
 On May 28, 2025, Japan enacted the "Act on the Promotion of Research, Development, and Utilization of AI-Related Technologies" (commonly known as the **AI Act**, AI推進法 or AI新法), promulgating it on June 4 and bringing it into full effect on September 1. Based on this Act, the **AI Strategy Headquarters (人工知能戦略本部)** was established on that same September 1, elevated to a statutory body chaired by the Prime Minister with the full Cabinet participating, taking over the role previously played by the advisory AI Strategy Council (AI戦略会議).
 
-At the AI Strategy Headquarters' first meeting on September 12, Prime Minister Ishiba directed that an AI Basic Plan be developed around four pillars — ① using AI (使う), ② creating AI (創る), ③ increasing AI's trustworthiness (信頼性を高める), and ④ collaborating with AI (協働する) — and on December 23, 2025, the Cabinet adopted the "AI Basic Plan — 'Japan's Resurgence' through 'Trustworthy AI'" (人工知能基本計画 ～「信頼できるAI」による「日本再起」～). This plan was updated with a revised edition on July 14, 2026, and as of this document's September 2026 reference date, the revised edition is the version currently in effect.
+At the AI Strategy Headquarters' first meeting on September 12, Prime Minister Ishiba directed that an AI Basic Plan be developed around four pillars — ① using AI (使う), ② creating AI (創る), ③ increasing AI's trustworthiness (信頼性を高める), and ④ collaborating with AI (協働する) — and on December 23, 2025, the Cabinet adopted the "AI Basic Plan — 'Japan's Resurgence' through 'Trustworthy AI'" (人工知能基本計画 ～「信頼できるAI」による「日本再起」～). This plan was updated with a revised edition on July 14, 2026, and at the sixth AI Strategy Headquarters meeting on December 25, 2026, instructions were issued to institutionalize safety measures and accelerate preparation of an AI Act amendment bill for the next ordinary Diet session.
 
 :::note
 Rather than centering on ex-ante regulation like the EU AI Act, Japan's AI policy makes clear its **promotion-first** stance: promote adoption first, then investigate and respond to problems after the fact. The AI Act itself places more weight on establishing a national strategy and promotion framework than on direct penalty provisions targeting businesses.
@@ -17,9 +17,9 @@ Rather than centering on ex-ante regulation like the EU AI Act, Japan's AI polic
 
 ## GENIAC — METI's Program to Strengthen Generative AI Development Capacity
 
-**GENIAC** (Generative AI Accelerator Challenge) is a program jointly operated by the Ministry of Economy, Trade and Industry (METI) and NEDO (New Energy and Industrial Technology Development Organization), aimed at cultivating the foundation-model development capacity of Japanese companies and research institutions. As of September 2026, GENIAC consists of the following tracks.
+**GENIAC** (Generative AI Accelerator Challenge) is a program jointly operated by the Ministry of Economy, Trade and Industry (METI) and NEDO (New Energy and Industrial Technology Development Organization), aimed at cultivating the foundation-model development capacity of Japanese companies and research institutions. GENIAC consists of the following tracks.
 
-- Foundation model development projects
+- Foundation model development projects (16 themes adopted on June 4, 2026 under the 4th compute support round)
 - Data utilization demonstration projects
 - AI-readiness of manufacturing data (9 new themes adopted in May 2026)
 - Robotics foundation model development (2 new themes adopted in May 2026)

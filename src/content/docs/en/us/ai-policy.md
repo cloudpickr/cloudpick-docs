@@ -60,19 +60,19 @@ Neither memo explicitly mandates the NIST AI RMF or AI 600-1, but in practice, v
 
 ## State AI Law Trends
 
-Contrary to the federal deregulatory stance, state-level AI legislation has continued to grow through 2026.
+Status is as of January 1, 2027.
 
-| State | Law | Status (as of September 2026) |
+| State | Law | Status (as of January 1, 2027) |
 | --- | --- | --- |
-| Colorado | Colorado AI Act (SB 24-205) | Repealed and replaced on 5/14/2026. Effective date 1/1/2027. Stayed on 4/27/2026 until 14 days after a merits ruling. |
-| Texas | TRAIGA (Texas Responsible AI Governance Act, HB 149) | Effective 1/1/2026. Rather than Colorado-style comprehensive high-risk AI regulation, takes a narrower approach centered on **enumerated prohibited conduct** — AI that encourages suicide or crime, child sexual abuse material, non-consensual deepfakes, government social scoring, and the like — **plus a state-government AI-use disclosure requirement** |
-| California | SB 53 (Transparency in Frontier AI Act), AB 2013 (Training Data Transparency Act) | Both effective 1/1/2026. SB 53 requires frontier model developers to disclose their safety frameworks; AB 2013 requires detailed disclosure of generative AI systems' training data sources, types, and whether they include copyrighted material or personal information |
-| Illinois | HB 3773 and others | Effective 1/1/2026, regulating disclosure of AI use and preventing discrimination in areas such as employment |
-| New York | RAISE Act and others | Includes provisions taking effect in 2027, directed at frontier model safety regulation |
+| Colorado | SB 26-189 (ADMT) | Signed 5/14/2026. Replaces SB 24-205. Effective 1/1/2027. |
+| Texas | TRAIGA (HB 149) | Effective 1/1/2026. Prohibits AI that encourages self-harm, social scoring, and certain child sexual material or deepfakes; governmental AI that interacts with consumers must disclose |
+| California | SB 53, AB 2013 | Both effective 1/1/2026. SB 53 requires large frontier developers to publish a frontier AI framework; AB 2013 requires training-data documentation |
+| Illinois | HB 3773 (P.A. 103-0804) | Effective 1/1/2026. Employment AI discrimination and notice |
+| New York | RAISE Act (GBS Art. 44-B) | Effective 1/1/2027. Frontier-model catastrophic risk and incident reporting |
 
-- **Colorado** — Original effective date of 2/1/2026 → delayed to 6/30/2026 by an August 2025 amendment.
-- **Colorado** — The original act was **repealed and replaced by SB 189**, scaling back from comprehensive high-risk AI regulation to a disclosure-and-rights framework centered on Automated Decision-Making Technology (ADMT), with the effective date reset.
-- **Colorado** — Separately, a federal district court approved a stipulated stay agreed between the parties in the xAI lawsuit (with DOJ intervention in support), staying enforcement of the original act (SB 24-205) until after a merits ruling — a **procedural standstill**, not a ruling on the law's constitutionality.
+- **Colorado** — SB 26-189 requires developer and deployer documentation and notice. Final rules were filed December 9, 2026.
+- **Colorado** — DOJ said SB 24-205 would have taken effect June 30, 2026, and that Colorado suspended, then repealed and replaced, the law. DOJ dismissed its intervention on December 23, 2026.
+- **New York** — S8828, signed March 27, 2026, set effectiveness to January 1, 2027.
 
 :::caution
 As the Colorado case shows, state AI law is a highly fluid area marked by repeated **effective-date delays, amendments, and litigation-driven enforcement halts**. Before operating or expanding AI services in a given state, the latest enforcement status should be individually confirmed with that state's Attorney General's office or a reliable legal tracker.
@@ -84,7 +84,7 @@ As the Colorado case shows, state AI law is a highly fluid area marked by repeat
 - **If targeting federal procurement, build M-25-21/M-25-22 requirements into the design early**: high-impact AI identification, annual use-case publication, and agency consent for training on non-public agency data should be in place for solicitations issued 180 days after issuance.
 - **Don't generalize state AI law as "trending toward deregulation"**: while the federal government is moving toward deregulation and preemption, many states are continuing to enact new AI laws. Workloads involving automated decisions with significant consumer effects — particularly in employment, credit, and healthcare — should track the requirements of major states such as Colorado, California, and Illinois individually.
 - **Proactively build a transparency and data-lineage framework**: California's AB 2013 (training-data disclosure) and Colorado's ADMT framework are both converging on requiring documentation of what data a system was trained on, how, and what decisions it is used for. A model and dataset lineage-management framework becomes a reusable asset across multiple states' requirements going forward.
-- **Monitor preemption litigation outcomes**: the AI Litigation Task Force's attempts under EO 14365 to invalidate state laws (as in the Colorado case) could spread to other states, so when building a compliance plan around a specific state law, it is important to also consider the possibility that the law's legal force itself could be shaken by litigation.
+- **Monitor preemption litigation outcomes**: DOJ dismissed the Colorado intervention on December 23, 2026, without prejudice. Check litigation status before relying on a state AI law.
 
 ## References
 
@@ -97,4 +97,4 @@ As the Colorado case shows, state AI law is a highly fluid area marked by repeat
 - [Colorado Attorney General — Colorado AI Act](https://coag.gov/)
 - [Texas Attorney General — TRAIGA](https://www.texasattorneygeneral.gov/)
 - [DOJ — Announcement of Intervention in xAI's Colorado AI Act Lawsuit (April 2026)](https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination)
-- [NIST AI 600-1 Original PDF (published July 26, 2024)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
+- [NIST AI 600-1 Original PDF (published July 26, 2024)](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958388)

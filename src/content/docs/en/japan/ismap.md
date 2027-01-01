@@ -30,17 +30,17 @@ Providers must apply for renewal by the registration expiry date. A timely appli
 
 ### ISMAP and ISMAP-LIU
 
-Out of concern that requiring the full ISMAP-level review even for SaaS handling relatively low-importance information would set the entry bar too high for small and medium-sized SaaS providers, **ISMAP-LIU** (ISMAP for Low-Impact Use) was introduced in November 2022.
+ISMAP-LIU (ISMAP for Low-Impact Use) was introduced in November 2022 for SaaS used to process low-security-risk tasks and information.
 
 | Category | ISMAP | ISMAP-LIU |
 | --- | --- | --- |
-| **Scope** | Government information systems in general (may include highly confidential information) | SaaS handling relatively low-confidentiality information |
-| **Review items** | The full set of management standards | Narrowed down to focus on risks that significantly affect cloud infrastructure and configuration |
-| **Audit scope** | Broad verification of management strategy | Focused on management strategy related to core risks |
-| **Suitable for** | Large-scale infrastructure (IaaS/PaaS), services shared across multiple ministries | Small and medium-sized SaaS, SaaS for specific business functions |
+| **Scope** | Cloud services for government systems that primarily handle confidentiality class 2 information | SaaS used for low-impact work involving confidentiality class 2 information |
+| **Review items** | Security controls and audit results under ISMAP management criteria | Security controls and external and internal audit results under ISMAP management criteria |
+| **Audit scope** | A registered audit organization's audit of applicable controls | External audit of governance and management criteria and key controls, plus a separate internal audit |
+| **Suitable services** | IaaS, PaaS, and SaaS using the standard ISMAP route | SaaS for low-impact work and information |
 
 :::note
-As of April 1, 2025, the ISMAP-LIU pre-application (事前申請) procedure was abolished. Responsibility for confirming low-impact status has now shifted to the government procuring agency at the time of procurement, and the registration procedure itself is now operated in a manner largely similar to standard ISMAP. Check the [ISMAP Portal](https://www.ismap.go.jp/) for the latest operating details.
+The ISMAP-LIU pre-application procedure ended on April 1, 2025. Applicants declare the intended uses and information handled when they apply. The ISMAP and ISMAP-LIU registration rules revised on December 4, 2026 also changed Form 1 for registration and renewal, with a six-month transition for the previous form.
 :::
 
 ## Registration Status of Hyperscalers and Major Providers (as of September 2026)

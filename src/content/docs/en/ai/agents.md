@@ -136,16 +136,16 @@ AgentCore Gateway supports the 2026-07-28 revision. Verify the versions and exte
 | Vendor | Platform | Strengths |
 | --- | --- | --- |
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). The MCP server supports [external IdP sign-in](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm) (2026-12-10). |
+| Azure | [Microsoft Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview) | Prompt, voice, and hosted agents, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
+| Google | [Gemini platform](https://cloud.google.com/gemini/platform) (formerly Gemini Enterprise Agent Platform) | Open-source ADK, A2A support, Agent runtime |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/en-us/iaas/Content/generative-ai/agents.htm) | Responses API, hosted agents, and MCP tools. [Autonomous AI Database Serverless](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). The MCP server supports [external IdP sign-in](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm) (2026-12-10). |
 
 - Bedrock AgentCore: [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (GA on 2026-08-18), [e-commerce checkout added on 2026-11-29](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/).
 - Bedrock AgentCore: [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview, external tool integration for Harness), [agent and fleet cost visibility](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview).
-- Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, charges apply only to model and AWS resource usage).
-- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
-- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
-- Gemini Enterprise Agent Platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls; by default, an AI model still checks calls that pass a CEL policy against user intent).
+- Amazon Bedrock: [Claude Managed Agents](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, tools run in the customer's AWS account) and [Managed Agents for OpenAI](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html) (Preview, local tools can run in customer compute).
+- Gemini platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
+- Gemini platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA, GKE Standard), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
+- Gemini platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls).
 
 ### Agent registry and gateway
 
@@ -216,8 +216,8 @@ Claude Code supports a 1M-token context window (GA in March 2026). On the Max, T
 
 | Area | Details |
 | --- | --- |
-| **Cost** | Loop execution consumes 10–100× tokens. Per-task budgets, loop limits, model tiering required |
-| **Evaluation** | Task success rate, tool selection accuracy, hallucination rate |
+| **Cost** | Measure per-task costs and set budgets and iteration limits for repeated model and tool calls |
+| **Evaluation** | Task success rate, tool selection accuracy, hallucination rate. Use provider evaluation tools |
 | **Observability** | OpenTelemetry-based tracing. Agent-specific metrics in [LLMOps](../../ai/llmops/) |
 | **Security** | Prompt injection, privilege escalation, data exfiltration, infinite loops. Details in [AI Security](../../security/ai-security/) |
 

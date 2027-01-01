@@ -136,16 +136,16 @@ AgentCore Gatewayは2026-07-28改訂に対応しています。導入前にク�
 | ベンダー | プラットフォーム | 特徴 |
 | --- | --- | --- |
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | フレームワーク非依存、Harness(マネージド、オープンソースのStrands harnessとは別)、Memory、Gateway(ツール接続・呼び出し)、MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API、MCP、[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)ガバナンス |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK(オープンソース)、A2Aネイティブ、Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAGエージェント、Oracle DB連携、AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — A2AサーバーとMCPサーバーを組み込みツールとしてサポート (2026-11-10提供開始). MCPサーバーは[外部IdPサインイン](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm)をサポートする(2026-12-10). |
+| Azure | [Microsoft Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview) | プロンプト・音声・ホスト型エージェント、MCP、[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) によるガバナンス |
+| Google | [Gemini platform](https://cloud.google.com/gemini/platform) (旧Gemini Enterprise Agent Platform) | オープンソースのADK、A2A対応、Agent runtime |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/en-us/iaas/Content/generative-ai/agents.htm) | Responses APIとホスト型エージェント、MCPツール. [Autonomous AI Database Serverless](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — A2AサーバーとMCPサーバーを組み込みツールとしてサポート (2026-11-10提供開始). MCPサーバーは[外部IdPサインイン](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm)をサポートする(2026-12-10). |
 
 - Bedrock AgentCore: [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (2026-08-18 GA), [2026-11-29に電子商取引の決済を追加](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/).
 - Bedrock AgentCore: [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview、Harnessの外部ツール連携), [エージェント・フリートのコスト可視化](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview).
-- Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview、使用したモデルとAWSリソースにのみ課金).
-- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA、エージェント自身のIDで外部サービスやCloud Run・GKEのワークロードに認証). [リージョン・マルチリージョンエンドポイント](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026)はGA(2026-12-08).
-- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA)、Agent Substrate (GA)、Agent Identity for GKE (GA)、Agent Gateway (Preview、Rapidチャネル).
-- Gemini Enterprise Agent Platform: [CELポリシー](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview、MCPツール呼び出しの引数をルールで検査して許可・拒否。既定の設定では、CELポリシーを通過した呼び出しもAIモデルがユーザーの意図と照合).
+- Amazon Bedrock: [Claude Managed Agents](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview、ツールは顧客のAWSアカウントで実行)、[Managed Agents for OpenAI](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html) (Preview、ローカルツールは顧客の実行環境で動作可能)。
+- Gemini platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA、エージェント自身のIDで外部サービスやCloud Run・GKEのワークロードに認証). [リージョン・マルチリージョンエンドポイント](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026)はGA(2026-12-08).
+- Gemini platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA)、Agent Substrate (GA, GKE Standard)、Agent Identity for GKE (GA)、Agent Gateway (Preview、Rapidチャネル).
+- Gemini platform: [CELポリシー](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview、MCPツール呼び出しの引数をルールで検査して許可・拒否).
 
 ### エージェントレジストリとゲートウェイ
 
@@ -216,7 +216,7 @@ Claude Codeは100万（1M）トークンのコンテキストをサポートし�
 
 | 項目 | 内容 |
 | --- | --- |
-| **コスト** | ループ実行によりトークンを数倍～数十倍消費。タスクごとの予算、ループ制限、モデル階層化が必要 |
+| **コスト** | モデルとツールの反復呼び出しに備え、タスクごとのコストを計測し予算と反復回数の上限を設定 |
 | **評価** | タスク成功率、ツール選択精度、ハルシネーション率。ベンダー別評価サービスを活用 |
 | **可観測性** | OpenTelemetryベースのトレーシング。エージェント特化の指標は[LLMOps](../../ai/llmops/)参照 |
 | **セキュリティ** | プロンプトインジェクション、権限昇格、データ流出、無限ループ。詳細は[AIセキュリティ](../../security/ai-security/)参照 |

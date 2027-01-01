@@ -7,20 +7,20 @@ description: "Covers Germany's BSI C5, France's ANSSI SecNumCloud, Spain's ENS, 
 
 ## Overview
 
-With a unified EU-wide cloud security certification scheme (EUCS) still unfinalized, individual member states continue to control public procurement and regulated-industry cloud adoption through their own national schemes. Germany's BSI C5 and France's ANSSI SecNumCloud are the most mature and internationally referenced schemes, while Spain's ENS and Italy's ACN frameworks each gatekeep cloud procurement for their own public sectors in their own way. This document summarizes what architects deploying public-sector or regulated-industry workloads into the EU market need to prepare for, country by country.
+Germany's BSI C5, France's ANSSI SecNumCloud, Spain's ENS and Italy's ACN framework use different cloud assurance and public procurement procedures. For public-sector and regulated workloads, check the requirements for the entity and service in scope.
 
 :::note
-National schemes are grounded in **each country's own laws and administrative procedures, not an EU Regulation**. Certification passed in one member state is therefore not automatically recognized in another, and mutual recognition across schemes will only become possible once an EU-wide framework such as EUCS is completed.
+Before using an audit report or qualification from another member state as procurement evidence, check what the procuring authority accepts and the scope it requires.
 :::
 
 ## Germany — BSI C5
 
 **C5 (Cloud Computing Compliance Criteria Catalogue)** is a catalogue of cloud security compliance criteria operated by Germany's Federal Office for Information Security (BSI, Bundesamt für Sicherheit in der Informationstechnik).
 
-- **C5:2020**: consisting of 121 criteria, it has functioned as Germany's de facto standard cloud security audit benchmark since 2020. ENISA used C5:2020 as foundational material when designing the requirements for the EUCS Substantial tier.
-- **C5:2026**: a revised edition whose final version was published in early April 2026 (though some reports cite late March 2026). It builds on the C5:2020 criteria while expanding and subdividing them into 168 criteria across 17 domains. **The new criteria become binding starting with the assessment period beginning June 1, 2027**, though early adoption is permitted before then.
-- **Procurement status**: C5 is not a law, so there is no direct legal penalty for non-compliance, but **compliance with C5 is effectively mandatory for cloud procurement targeting German federal agencies**. Regulated industries such as finance and healthcare also commonly require C5 compliance when selecting vendors.
-- **Hyperscaler status**: AWS, Microsoft Azure, Google Cloud, SAP, IONOS, and others hold C5 compliance attestations, with major vendors renewing their audits annually.
+- **C5:2020** is the edition used before the transition to C5:2026.
+- **C5:2026** was published in final form by BSI at the end of March 2026. It applies to Type 1 dates and Type 2 periods starting on or after June 1, 2027. Early adoption is permitted.
+- **Procurement** — Federal bodies check the evidence required by the BSI minimum standard for external cloud services. Section 393 of Germany's Social Code Book V requires current evidence covering the C5 basic criteria or an equivalent or higher level of security for in-scope health and social data processed in the cloud.
+- **Hyperscalers** — AWS, Azure and Google Cloud provide C5 audit reports for services in scope.
 
 ## France — ANSSI SecNumCloud
 

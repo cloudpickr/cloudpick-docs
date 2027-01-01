@@ -13,40 +13,40 @@ For US cloud regulation overall, see the [US Guide](../../us/); for general data
 
 HIPAA (Health Insurance Portability and Accountability Act, 1996) is the US federal law protecting healthcare information, enforced by the Office for Civil Rights (OCR) under the Department of Health and Human Services (HHS). HITECH (Health Information Technology for Economic and Clinical Health Act), enacted in 2009, strengthened HIPAA's enforcement power in response to the spread of electronic health records and introduced a data breach notification requirement (the Breach Notification Rule). The two laws are commonly referred to together as "HIPAA/HITECH."
 
-HIPAA is not a single certification program but a framework of legal requirements that organizations must satisfy — there is no official credential called "HIPAA certification." Organizations must meet the requirements themselves and demonstrate this through documentation and audits.
+HHS does not operate a HIPAA certification program. Covered entities and business associates share responsibility for compliance.
 
 ## Definition of PHI (Protected Health Information)
 
-PHI (Protected Health Information) refers to information that satisfies all of the following conditions:
+PHI is individually identifiable health information held or transmitted by a covered entity or business associate, in electronic, paper, or oral form.
 
-- Created or received by a healthcare provider, health plan, employer, or healthcare clearinghouse
-- Relates to an individual's past, present, or future physical or mental health condition, the provision of healthcare, or payment for that care
-- Is individually identifiable
+- It relates to past, present, or future health, care, or payment for care.
+- It identifies the person or can reasonably be used to identify the person.
+- Employer-held employment records and FERPA education records are excluded from PHI.
 
-This includes not only electronic form (ePHI) but also paper records, test results, imaging, billing statements, and even verbal conversations that include personally identifiable information. From a cloud architecture perspective, ePHI is the primary form that is stored, transmitted, and processed.
+In the cloud, ePHI is the primary form stored, transmitted, and processed.
 
 ## Covered Entity, Business Associate, and the BAA Structure
 
 HIPAA divides regulated parties into two groups.
 
-- **Covered Entity**: An organization that provides or pays for healthcare — healthcare providers, health plans, healthcare clearinghouses
-- **Business Associate**: A third party that collects, stores, or transmits PHI on behalf of a Covered Entity — most cloud vendors, SaaS providers, and data processing companies fall into this category
+- **Covered Entity**: A health plan, a clearinghouse, and a provider that transmits health information electronically for a HIPAA standard transaction
+- **Business Associate**: A person that creates, receives, maintains, or transmits PHI for a covered entity. A cloud provider that processes or stores ePHI may be a business associate.
 
-When a Covered Entity outsources PHI processing to an external party, it must execute a legal contract called a **Business Associate Agreement (BAA)**, which specifies the purposes for which the Business Associate may handle PHI and the security/privacy requirements it must follow. When a Business Associate further subcontracts to a subcontractor, an equivalent subcontractor BAA must likewise be executed.
+When a covered entity outsources PHI processing, it must obtain assurances in a **Business Associate Agreement (BAA)** or other written arrangement. A business associate needs a downstream BAA before giving PHI to a subcontractor.
 
 :::note
-Cloud service providers are generally considered to hold Business Associate status. In other words, executing a BAA with a cloud vendor is a legal prerequisite for placing PHI on that cloud.
+A cloud service provider engaged to process or store electronic PHI may be a business associate. In that case, a BAA is a prerequisite for the PHI engagement.
 :::
 
 ## How to Verify Vendor-Specific BAA Coverage
 
-Major cloud vendors offer a BAA as part of their standard agreements, but **executing a BAA does not automatically cover every service.**
+Major cloud vendors offer a BAA, but **a BAA does not automatically allow every service or every use.**
 
-- **AWS**: A BAA can be executed at the account level through AWS Artifact, but only services included on the "HIPAA-eligible services" list fall within BAA coverage.
-- **Azure**: Offers a BAA as part of its standard Online Services Terms, and is known to cover a relatively broad range of services, though the service-specific list still needs to be checked.
-- **Google Cloud**: Offers a BAA through its standard terms, covering only designated eligible services.
+- **AWS**: Accept the BAA in AWS Artifact. Use PHI only in HIPAA-eligible services defined in the BAA.
+- **Azure**: The HIPAA BAA is in the Microsoft Product Terms (formerly Online Services Terms) for in-scope services.
+- **Google Cloud**: The BAA includes the entire Google Cloud infrastructure. Disable unsupported services when working with PHI.
 
-When designing architecture, it is essential to check the vendor's latest official "HIPAA-eligible services list" to confirm that the intended service is included — processing or storing PHI on a service not on the list forfeits BAA protection. Additionally, a BAA covers only the vendor's side of the shared responsibility model; securely configuring services, restricting PHI access, and encrypting data remain the responsibility of the customer (the Covered Entity/Business Associate).
+Check each vendor's latest official scope page. A BAA covers vendor duties; configuration, access limits, and encryption remain the customer's responsibility.
 
 ## Relationship with HITRUST CSF
 

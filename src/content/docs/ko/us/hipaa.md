@@ -13,40 +13,40 @@ description: "미국 헬스케어 데이터 보호 규제 HIPAA/HITECH의 PHI �
 
 HIPAA(Health Insurance Portability and Accountability Act, 1996)는 미국의 헬스케어 정보 보호 연방법으로, HHS(보건복지부) 산하 OCR(민권실, Office for Civil Rights)이 집행을 담당합니다. 2009년 제정된 HITECH(Health Information Technology for Economic and Clinical Health Act)는 전자 의료 기록 확산에 맞춰 HIPAA의 집행력을 강화하고, 데이터 유출 시 통지 의무(Breach Notification Rule)를 신설했습니다. 두 법은 통상 함께 "HIPAA/HITECH"로 묶여 언급됩니다.
 
-HIPAA는 단일 인증 제도가 아니라 준수해야 할 법적 요건 체계이며, "HIPAA 인증"이라는 공식 자격은 존재하지 않습니다. 조직 스스로 요건을 충족하고 이를 문서·감사로 입증하는 구조입니다.
+HHS는 HIPAA 준수를 위한 인증 제도를 운영하지 않습니다. 준수는 적용 대상 기관과 업무 위탁 대상자가 요건을 충족하는 공동 책임입니다.
 
 ## PHI(보호대상 건강정보) 정의
 
-PHI(Protected Health Information)는 다음 조건을 모두 만족하는 정보를 말합니다.
+PHI(Protected Health Information)는 적용 대상 기관 또는 업무 위탁 대상자가 보유·전송하는 개인 식별 가능 건강정보입니다. 전자·서면·구두 형태를 모두 포함합니다.
 
-- 의료 제공자, 건강보험, 고용주, 의료 정보 교환기관 등이 생성·수령한 정보
-- 개인의 과거·현재·미래의 신체적·정신적 건강 상태, 의료 서비스 제공, 그에 대한 비용 지불과 관련된 정보
-- 개인을 특정할 수 있는(individually identifiable) 정보
+- 개인의 과거·현재·미래 신체적·정신적 건강 상태, 의료 제공, 의료비 지급과 관련됩니다.
+- 개인을 식별하거나 합리적으로 식별에 사용될 수 있어야 합니다.
+- 고용주 자격으로 보유한 고용 기록과 FERPA 적용 교육 기록은 PHI에서 제외됩니다.
 
-전자 형태(ePHI)뿐 아니라 서면 기록, 검사 결과, 영상, 청구서, 심지어 개인 식별 정보가 포함된 구두 대화까지 포함됩니다. 클라우드 아키텍처 관점에서는 주로 ePHI가 저장·전송·처리 대상이 됩니다.
+클라우드에서는 주로 전자 형태(ePHI)가 저장·전송·처리 대상이 됩니다.
 
 ## Covered Entity, Business Associate, BAA 체결 구조
 
 HIPAA는 규제 대상을 두 그룹으로 나눕니다.
 
-- **Covered Entity(적용 대상 기관)**: 의료를 제공하거나 비용을 지불하는 기관 — 의료 제공자, 건강보험사, 의료 정보 교환기관
-- **Business Associate(업무 위탁 대상자)**: Covered Entity를 대신해 PHI를 수집·저장·전송하는 제3자 — 클라우드 벤더, SaaS 제공사, 데이터 처리 업체가 대부분 여기 해당
+- **Covered Entity(적용 대상 기관)**: 건강보험, 의료 정보 교환기관, 그리고 HIPAA 표준 거래를 전자적으로 수행하는 의료 제공자
+- **Business Associate(업무 위탁 대상자)**: Covered Entity를 대신해 PHI를 생성·수령·유지·전송하는 자. 전자 PHI를 처리·저장하는 클라우드 서비스 제공자가 여기에 해당할 수 있습니다.
 
-Covered Entity가 PHI 처리를 외부에 위탁할 때는 **BAA(Business Associate Agreement)** 라는 법적 계약을 반드시 체결해야 하며, BAA는 Business Associate가 PHI를 어떤 목적으로 다룰 수 있는지, 어떤 보안·프라이버시 요건을 준수해야 하는지를 명시합니다. Business Associate가 다시 하위 벤더(Subcontractor)에 위탁하는 경우에도 동일하게 하위 BAA 체결이 필요합니다.
+Covered Entity가 PHI 처리를 외부에 위탁할 때는 **BAA(Business Associate Agreement)** 등 서면 약정으로 보호 확약을 받아야 합니다. Business Associate가 하위 수탁자에게 PHI를 맡기기 전에도 하위 BAA가 필요합니다.
 
 :::note
-클라우드 서비스 제공자는 대부분 Business Associate 지위로 간주됩니다. 즉 클라우드 벤더와 BAA를 체결하는 것이 PHI를 해당 클라우드에 올리기 위한 법적 전제 조건입니다.
+전자 PHI를 처리하거나 저장하도록 위탁받은 클라우드 서비스 제공자는 Business Associate가 될 수 있습니다. 이 경우 BAA가 PHI 위탁의 전제입니다.
 :::
 
 ## 벤더별 BAA 적용 서비스 범위 확인법
 
-주요 클라우드 벤더는 표준 계약의 일부로 BAA를 제공하지만, **BAA 체결이 모든 서비스를 자동으로 커버하는 것은 아닙니다.**
+주요 클라우드 벤더는 BAA를 제공하지만, **BAA가 모든 서비스와 모든 사용 방식을 자동으로 허용하지는 않습니다.**
 
-- **AWS**: AWS Artifact를 통해 계정 단위로 BAA를 체결할 수 있으며, "HIPAA 적격(HIPAA-eligible) 서비스" 목록에 포함된 서비스만 BAA 보호 범위에 들어갑니다.
-- **Azure**: 표준 온라인 서비스 약관(Online Services Terms)의 일부로 BAA를 제공하며, 상대적으로 폭넓은 서비스를 포괄하는 것으로 알려져 있으나 역시 서비스별 목록 확인이 필요합니다.
-- **Google Cloud**: 표준 약관을 통해 BAA를 제공하며, 지정된 적격 서비스만 대상입니다.
+- **AWS**: AWS Artifact에서 계정 단위로 BAA를 수락합니다. PHI는 BAA에 정의된 HIPAA 적격 서비스에서만 처리·저장·전송해야 합니다.
+- **Azure**: HIPAA BAA는 Microsoft Product Terms(이전 명칭 Online Services Terms)에 포함되며, 적용 범위 안의 서비스에 대해 제공됩니다.
+- **Google Cloud**: BAA는 Google Cloud 인프라 전체를 포함합니다. PHI를 다룰 때는 BAA가 지원하지 않는 서비스를 비활성화해야 합니다.
 
-아키텍처 설계 시 반드시 각 벤더의 최신 "HIPAA 적격 서비스 목록" 공식 페이지에서 사용하려는 서비스가 포함되어 있는지 확인해야 하며, 목록에 없는 서비스로 PHI를 처리·저장하면 BAA 보호를 받지 못합니다. 또한 BAA는 책임 공유 모델의 벤더 측 몫만 다루므로, 서비스를 안전하게 구성하고 PHI 접근을 제한하며 암호화하는 것은 여전히 고객(Covered Entity/Business Associate)의 책임입니다.
+설계 시 각 벤더의 최신 공식 범위 페이지를 확인해야 합니다. BAA는 벤더 측 의무를 다루며, 서비스 구성·접근 제한·암호화는 고객 책임으로 남습니다.
 
 ## HITRUST CSF와의 관계
 

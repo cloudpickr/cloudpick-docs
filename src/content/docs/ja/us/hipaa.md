@@ -13,40 +13,40 @@ description: "米国のヘルスケアデータ保護規制HIPAA/HITECHのPHIの
 
 HIPAA(Health Insurance Portability and Accountability Act、1996年)は米国のヘルスケア情報保護に関する連邦法であり、HHS(保健福祉省)傘下のOCR(公民権局、Office for Civil Rights)が執行を担当します。2009年に制定されたHITECH(Health Information Technology for Economic and Clinical Health Act)は、電子医療記録の普及に合わせてHIPAAの執行力を強化し、データ漏洩時の通知義務(Breach Notification Rule)を新設しました。両法は通常、まとめて「HIPAA/HITECH」と呼ばれます。
 
-HIPAAは単一の認証制度ではなく、遵守すべき法的要件の体系であり、「HIPAA認証」という公式な資格は存在しません。組織自らが要件を満たし、それを文書・監査によって証明する構造です。
+HHSはHIPAA準拠のための認証制度を運用していません。準拠は、適用対象機関と業務委託対象者が要件を満たす共同責任です。
 
 ## PHI(保護対象医療情報)の定義
 
-PHI(Protected Health Information)とは、次の条件をすべて満たす情報を指します。
+PHI(Protected Health Information)とは、適用対象機関または業務委託対象者が保持・伝送する、個人を識別できる健康情報です。電子・書面・口頭の形式をすべて含みます。
 
-- 医療提供者、健康保険、雇用主、医療情報交換機関などが作成・受領した情報
-- 個人の過去・現在・将来の身体的・精神的健康状態、医療サービスの提供、それに対する費用の支払いに関連する情報
-- 個人を特定できる(individually identifiable)情報
+- 個人の過去・現在・将来の身体的・精神的健康状態、医療の提供、医療費の支払いに関連します。
+- 個人を識別するか、合理的に識別に用いられ得る必要があります。
+- 雇用主の資格で保持する雇用記録と、FERPAが適用される教育記録はPHIから除外されます。
 
-電子形式(ePHI)だけでなく、書面記録、検査結果、画像、請求書、さらには個人識別情報を含む口頭での会話まで含まれます。クラウドアーキテクチャの観点では、主にePHIが保存・伝送・処理の対象となります。
+クラウドでは、主に電子形式(ePHI)が保存・伝送・処理の対象となります。
 
 ## Covered Entity、Business Associate、BAA締結の構造
 
 HIPAAは規制対象を2つのグループに分けます。
 
-- **Covered Entity(適用対象機関)**: 医療を提供する、または費用を支払う機関 — 医療提供者、健康保険会社、医療情報交換機関
-- **Business Associate(業務委託対象者)**: Covered Entityに代わってPHIを収集・保存・伝送する第三者 — クラウドベンダー、SaaSプロバイダー、データ処理業者の大半がこれに該当
+- **Covered Entity(適用対象機関)**: 健康保険、医療情報交換機関、およびHIPAAの標準取引に関連して健康情報を電子的に伝送する医療提供者
+- **Business Associate(業務委託対象者)**: Covered Entityに代わってPHIを作成・受領・保持・伝送する者。電子PHIを処理・保存するクラウドサービスプロバイダーがこれに該当し得ます。
 
-Covered EntityがPHI処理を外部に委託する場合は、**BAA(Business Associate Agreement)** という法的契約を必ず締結する必要があり、BAAはBusiness AssociateがPHIをどのような目的で扱えるか、どのようなセキュリティ・プライバシー要件を遵守すべきかを明記します。Business Associateがさらに下位ベンダー(Subcontractor)に委託する場合も、同様に下位BAAの締結が必要です。
+Covered EntityがPHI処理を外部に委託する場合は、**BAA(Business Associate Agreement)** などの書面による取決めにより保護の確約を得る必要があります。Business Associateが下位の受託者にPHIを渡す前にも、下位BAAが必要です。
 
 :::note
-クラウドサービスプロバイダーの大半はBusiness Associateの地位にあるとみなされます。つまり、クラウドベンダーとBAAを締結することが、PHIを当該クラウドに載せるための法的な前提条件です。
+電子PHIの処理または保存を委託されたクラウドサービスプロバイダーは、Business Associateになり得ます。この場合、BAAがPHI委託の前提です。
 :::
 
 ## ベンダー別BAA適用サービス範囲の確認方法
 
-主要クラウドベンダーは標準契約の一部としてBAAを提供していますが、**BAAの締結がすべてのサービスを自動的にカバーするわけではありません。**
+主要クラウドベンダーはBAAを提供しますが、**BAAがすべてのサービスとすべての利用方法を自動的に許可するわけではありません。**
 
-- **AWS**: AWS Artifactを通じてアカウント単位でBAAを締結でき、「HIPAA適格(HIPAA-eligible)サービス」リストに含まれるサービスのみがBAAの保護範囲に入ります。
-- **Azure**: 標準オンラインサービス利用規約(Online Services Terms)の一部としてBAAを提供しており、比較的幅広いサービスをカバーしているとされていますが、こちらもサービスごとにリストの確認が必要です。
-- **Google Cloud**: 標準規約を通じてBAAを提供しており、指定された適格サービスのみが対象です。
+- **AWS**: AWS Artifactでアカウント単位のBAAを受諾します。PHIは、BAAに定義されたHIPAA適格サービスでのみ処理・保存・伝送する必要があります。
+- **Azure**: HIPAA BAAはMicrosoft Product Terms(旧称Online Services Terms)に含まれ、適用範囲内のサービスについて提供されます。
+- **Google Cloud**: BAAはGoogle Cloudインフラ全体を含みます。PHIを扱うときは、BAAがサポートしないサービスを無効化する必要があります。
 
-アーキテクチャ設計時には、必ず各ベンダーの最新の「HIPAA適格サービスリスト」の公式ページで、使用しようとするサービスが含まれているかを確認する必要があり、リストにないサービスでPHIを処理・保存すると、BAAの保護を受けられません。また、BAAは責任共有モデルにおけるベンダー側の分だけを扱うため、サービスを安全に構成し、PHIへのアクセスを制限し、暗号化することは依然として顧客(Covered Entity/Business Associate)の責任です。
+設計時には、各ベンダーの最新の公式範囲ページを確認する必要があります。BAAはベンダー側の義務を扱い、サービス構成・アクセス制限・暗号化は顧客の責任として残ります。
 
 ## HITRUST CSFとの関係
 

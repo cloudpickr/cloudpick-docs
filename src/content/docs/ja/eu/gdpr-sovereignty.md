@@ -49,10 +49,10 @@ EU欧州委員会は日本（2019年）、韓国（2021年12月）、英国（20
 
 | ベンダー | オプション | 形態 | 現状 |
 | --- | --- | --- | --- |
-| **AWS** | European Sovereign Cloud | 独立リージョン（物理的・論理的に既存のAWSリージョンと分離） | 2026年1月15日に正式リリース（GA）、ドイツ・ブランデンブルクが最初のリージョン。長期78億ユーロの投資を発表、ベルギー・オランダ・ポルトガルにソブリンLocal Zoneを拡張予定 |
-| **Microsoft** | Bleu（フランス）/ Delos Cloud（ドイツ） | パートナー運用ソブリンクラウド（ナショナルパートナークラウド） | BleuはOrange・Capgeminiの合弁会社（SecNumCloud認証を目標）、Delos CloudはSAPの子会社。2025年11月に相互支援協定を締結、Delos-Microsoft間のMoUにより緊急時（他国政府によるサービス制限など）にDelosがMicrosoftクラウドのコードにアクセスできる法的権利を確保 |
+| **AWS** | European Sovereign Cloud | 独立リージョン（物理的・論理的に既存のAWSリージョンと分離） | 2026年1月15日に正式リリース（GA）、ドイツ・ブランデンブルクが最初のリージョン（78億ユーロ超の投資を発表）。2026年10月24日にEU域外インフラから遮断した独立運用演習を完了。ベルギー・オランダ・ポルトガルにソブリンLocal Zoneを拡張計画 |
+| **Microsoft** | Microsoft Sovereign Cloud（Bleu・Delos Cloudを含む） | ソブリンパブリック・プライベートクラウドおよびパートナー運用ナショナルパートナークラウド | Bleu（フランス、Orange・Capgemini合弁）はSecNumCloud 3.2審査中、Delos Cloud（ドイツ、SAP子会社）は2026年10月に独自運用へ移行・Microsoftアクセス遮断およびISO/IEC 27001認証取得を完了（2027年初頭の公共向け開始を目標）。2025年11月に両社の危機対応連携およびDelos–Microsoft事業継続協定を締結（Microsoftはスイス保管庫でのコードバックアップとパートナーアクセス権を約束） |
 | **OCI** | EU Sovereign Cloud | 物理的に分離されたEU専用リージョン | 2023年6月から運用中、フランクフルト・マドリードリージョン。EU法人・EU居住スタッフのみが運用、商用OCIと比べ追加料金なし |
-| **Google Cloud** | 主権パートナーシップ（T-Systems・Thales/S3NS・Proximus） | パートナー企業運用リージョン | ドイツはT-Systems、フランスはThales子会社S3NS（SecNumCloud 3.2取得、2025年12月）、ベルギー・ルクセンブルクはProximusと協力。2026年5月にThales-Google Cloudがドイツで新たなソブリンクラウドパートナーシップを発表 |
+| **Google Cloud** | 主権パートナーシップ（T-Systems・Thales/S3NS・Proximus） | パートナー企業運用リージョン | ドイツはT-Systems・Thales、フランスはThales子会社S3NS（PREMI3NS、SecNumCloud 3.2取得、2025年12月）、ベルギー・ルクセンブルクはProximusと協力。ドイツThales（Thales Secure Cloud Deutschland）とのGoogle Cloud Dedicatedは2026年12月にベルリン・ブランデンブルクで運用移管・アーリーアクセスを開始（2027年GA目標） |
 
 :::note
 「ソブリンクラウド」はベンダーごとに定義と範囲が異なります — データ保存場所のみを保証する水準から、運用要員・鍵管理・緊急時の法的アクセス権まで含む水準まで幅広くあります。導入前に、各ベンダーが具体的に何をEU域内に制限しているのか（保存 vs 処理 vs 運用アクセス vs ガバナンス）を契約文書で確認する必要があります。
@@ -90,6 +90,10 @@ EUCSは現行枠組みでは任意（voluntary）の認証ですが、**NIS2指�
 - [EU欧州委員会 — Cybersecurity Package Q&A（2026.1）](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary完成発表（2025.2）](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloudリリース発表（2026.1）](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS Security Blog — European Sovereign Cloud独立運用演習の結果（2026.11）](https://aws.amazon.com/blogs/security/inside-a-successful-aws-european-sovereign-cloud-exercise-to-demonstrate-independent-operation/)
 - [Microsoft — 欧州主権ソリューション発表（2025.6）](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)
+- [Delos Cloud — 独自運用移行・ISO 27001認証およびパートナーシップ発表](https://www.deloscloud.de/about-us/news.html)
 - [Google Cloud — Sovereign Cloud](https://cloud.google.com/sovereign-cloud)
+- [Google Cloud Blog — ドイツThalesソブリンクラウド運用移管発表（2026.12）](https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany)
+- [Oracle — Oracle EU Sovereign Cloudドキュメント](https://docs.oracle.com/en-us/iaas/Content/sovereign-cloud/eu-sovereign-cloud.htm)
 - [Oracle — Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/)

@@ -49,10 +49,10 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국(2025년 12월 
 
 | 벤더 | 옵션 | 형태 | 현황 |
 | --- | --- | --- | --- |
-| **AWS** | European Sovereign Cloud | 독립 리전(물리·논리적으로 기존 AWS 리전과 분리) | 2026년 1월 15일 정식 출시(GA), 독일 브란덴부르크가 첫 리전. 장기 78억 유로 투자 발표, 벨기에·네덜란드·포르투갈에 소버린 Local Zone 확장 예정 |
-| **Microsoft** | Bleu (프랑스) / Delos Cloud (독일) | 파트너 운영 소버린 클라우드 (내셔널 파트너 클라우드) | Bleu는 Orange·Capgemini 합작사(SecNumCloud 인증 목표), Delos Cloud는 SAP 자회사. 2025년 11월 상호 지원 협약 체결, Delos-Microsoft 간 MoU로 비상 시(타국 정부의 서비스 제한 등) Delos가 Microsoft 클라우드 코드에 접근할 법적 권리 확보 |
+| **AWS** | European Sovereign Cloud | 독립 리전(물리·논리적으로 기존 AWS 리전과 분리) | 2026년 1월 15일 정식 출시(GA), 독일 브란덴부르크 첫 리전(78억 유로 이상 투자 발표). 2026년 10월 24일 EU 역외 인프라 단절 독립 운영 훈련 완료. 벨기에·네덜란드·포르투갈에 소버린 Local Zone 확장 계획 |
+| **Microsoft** | Microsoft Sovereign Cloud (Bleu·Delos Cloud 포함) | 소버린 퍼블릭·프라이빗 클라우드 및 파트너 운영 내셔널 파트너 클라우드 | Bleu(프랑스, Orange·Capgemini 합작사)는 SecNumCloud 3.2 심사 중, Delos Cloud(독일, SAP 자회사)는 2026년 10월 독자 운영 이관·Microsoft 접근 차단 및 ISO/IEC 27001 인증 완료(2027년 초 공공 서비스 개시 목표). 2025년 11월 양사 위기 대응 협력 및 Delos–Microsoft 비상 연속성 협약 체결(Microsoft는 스위스 저장소 코드 백업·파트너 접근권 약속) |
 | **OCI** | EU Sovereign Cloud | 물리적으로 분리된 EU 전용 리전 | 2023년 6월부터 운영 중, 프랑크푸르트·마드리드 리전. EU 법인·EU 거주 인력만 운영, 상용 OCI 대비 추가 요금 없음 |
-| **Google Cloud** | 주권 파트너십 (T-Systems·Thales/S3NS·Proximus) | 파트너사 운영 리전 | 독일은 T-Systems, 프랑스는 Thales 자회사 S3NS(SecNumCloud 3.2 취득, 2025.12), 벨기에·룩셈부르크는 Proximus와 협력. 2026년 5월 Thales-Google Cloud가 독일 신규 소버린 클라우드 파트너십 발표 |
+| **Google Cloud** | 주권 파트너십 (T-Systems·Thales/S3NS·Proximus) | 파트너사 운영 리전 | 독일은 T-Systems·Thales, 프랑스는 Thales 자회사 S3NS(PREMI3NS, SecNumCloud 3.2 취득, 2025.12), 벨기에·룩셈부르크는 Proximus와 협력. 독일 Thales(Thales Secure Cloud Deutschland) 합작 Google Cloud Dedicated는 2026년 12월 베를린–브란덴부르크 운영 이관·초기 액세스 개시(2027년 GA 목표) |
 
 :::note
 "소버린 클라우드"는 벤더마다 정의와 범위가 다릅니다 — 데이터 저장 위치만 보장하는 수준부터, 운영 인력·키 관리·비상 시 법적 접근권까지 포함하는 수준까지 폭이 넓습니다. 도입 전 각 벤더가 구체적으로 무엇을 EU 역내로 제한하는지(저장 vs 처리 vs 운영 접근 vs 지배구조)를 계약 문서에서 확인해야 합니다.
@@ -90,6 +90,10 @@ EUCS는 현행 프레임워크상 자발적(voluntary) 인증이지만, **NIS2 �
 - [EU 집행위원회 — Cybersecurity Package Q&A (2026.1)](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary 완성 발표 (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS Security Blog — European Sovereign Cloud 독립 운영 훈련 결과 (2026.11)](https://aws.amazon.com/blogs/security/inside-a-successful-aws-european-sovereign-cloud-exercise-to-demonstrate-independent-operation/)
 - [Microsoft — 유럽 주권 솔루션 발표 (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)
+- [Delos Cloud — 독자 운영 이관·ISO 27001 인증 및 파트너십 공지](https://www.deloscloud.de/about-us/news.html)
 - [Google Cloud — Sovereign Cloud](https://cloud.google.com/sovereign-cloud)
+- [Google Cloud Blog — 독일 Thales 소버린 클라우드 운영 이관 발표 (2026.12)](https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany)
+- [Oracle — Oracle EU Sovereign Cloud 문서](https://docs.oracle.com/en-us/iaas/Content/sovereign-cloud/eu-sovereign-cloud.htm)
 - [Oracle — Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/)

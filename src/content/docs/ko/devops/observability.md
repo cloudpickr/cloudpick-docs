@@ -15,7 +15,7 @@ description: "멀티클라우드 환경에서 로그, 메트릭, 트레이스를
 
 | 벤더 | 로그 | 메트릭 | 트레이스 |
 | --- | --- | --- | --- |
-| AWS | CloudWatch Logs | CloudWatch Metrics | X-Ray |
+| AWS | CloudWatch Logs | CloudWatch Metrics | X-Ray (SDK·데몬은 유지보수 모드, 신규 계측에는 OpenTelemetry 권장) |
 | Azure | Azure Monitor Logs | Azure Monitor Metrics | Application Insights |
 | Google Cloud | Cloud Logging | Cloud Monitoring | Cloud Trace |
 | OCI | OCI Logging | OCI Monitoring | OCI APM |
@@ -42,13 +42,13 @@ graph LR
 
 - **Language SDK** — 주요 언어(Java, Python, Go, JavaScript, .NET 등)용 계측 라이브러리
 - **Collector** — 데이터를 수집·가공·전송하는 에이전트
-- **Semantic Conventions** — 속성명/형식 표준 (예: `http.method`, `service.name`)
+- **Semantic Conventions** — 속성의 이름과 의미를 정하는 규약 (예: `http.request.method`, `service.name`)
 
 벤더 공식 지원:
 
 - [AWS Distro for OpenTelemetry (ADOT)](https://aws-otel.github.io/)
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)
-- [Google Cloud OpenTelemetry](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
 - [OCI OpenTelemetry 지원](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/doc/configure-open-source-tracing-systems.html)
 
 ## 통합 패턴
@@ -81,9 +81,9 @@ graph LR
     F --> G[Google Cloud 로그]
 ```
 
-- **장점** — 데이터 이동 없음, 이그레스 비용 절감
+- **장점** — 원본의 상시 복제를 줄일 수 있음
 - **단점** — 쿼리 지연, 연합 엔진 필요
-- **사용** — 데이터 주권 요건이 엄격한 경우 (Grafana 같은 도구가 지원)
+- **사용** — 원본을 각 클라우드에 유지해야 할 때 검토. Grafana 데이터 소스로 조회할 경우에도 쿼리 결과의 전송 경로를 확인하세요.
 
 ### 3. 하이브리드
 
@@ -91,16 +91,16 @@ graph LR
 
 ## 3rd Party 플랫폼 비교
 
-대부분의 조직은 여러 클라우드에서 관찰가능성을 통합하기 위해 3rd party 플랫폼을 사용합니다.
+서드파티 플랫폼을 사용하면 여러 클라우드의 관찰가능성 데이터를 한 도구에서 조회할 수 있습니다.
 
 | 플랫폼 | 특징 | 참고 |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | 통합 대시보드, 광범위한 통합, APM 강점 | SaaS 위주 |
-| [New Relic](https://newrelic.com/) | 전체 스택 APM, 사용량 기반 가격 | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AI 기반 자동 이상 탐지 (Davis AI) | 엔터프라이즈 |
-| [Splunk](https://www.splunk.com/) | 로그 분석 강점, 보안 분석(SIEM) 통합 | 엔터프라이즈 |
-| [Elastic Observability](https://www.elastic.co/observability) | 오픈소스 기반, 유연한 배포 | 셀프 호스팅 가능 |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Prometheus/Loki/Tempo 관리형 | OpenTelemetry 친화적 |
+| [Datadog](https://www.datadoghq.com/) | 대시보드, 클라우드 통합, APM | SaaS |
+| [New Relic](https://newrelic.com/) | 전체 스택 APM, 데이터 수집량과 사용자 또는 컴퓨팅 기준 요금 | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Dynatrace Intelligence의 이상 탐지와 근본 원인 분석 | 엔터프라이즈 |
+| [Splunk](https://www.splunk.com/) | Observability Cloud의 APM, Splunk Platform 로그 연동 | 엔터프라이즈 |
+| [Elastic Observability](https://www.elastic.co/observability) | 로그·메트릭·트레이스 분석 | 셀프 호스팅 가능 |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | 관리형 Prometheus 메트릭, Loki 로그, Tempo 트레이스 | OpenTelemetry 수집 지원 |
 
 ## 자체 구축 스택
 
@@ -109,7 +109,7 @@ graph LR
 | 영역 | 오픈소스 |
 | --- | --- |
 | 메트릭 | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| 로그 | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| 로그 | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/), [OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
 | 트레이스 | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | 대시보드 | [Grafana](https://grafana.com/) |
 | 수집기 | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |
@@ -118,14 +118,14 @@ CNCF의 [Cloud Native Landscape — Observability](https://landscape.cncf.io/gui
 
 ## 비용 고려사항
 
-관찰가능성 비용은 보통 **수집량(GB)** 과 **보존 기간(일)** 에 비례합니다. 멀티클라우드에서는 이그레스 비용까지 고려해야 합니다.
+관찰가능성 비용을 산정할 때 플랫폼별 수집, 보존, 쿼리 요금을 구분해서 확인하세요. 클라우드 간 전송에는 이그레스 비용도 고려해야 합니다.
 
 ### 주요 비용 요인
 
-- **로그 수집량** — 애플리케이션 로그 레벨(DEBUG vs ERROR)에 따라 10배 차이
-- **메트릭 카디널리티** — 태그 조합이 많을수록 저장 비용 증가 (예: 사용자 ID별 메트릭)
-- **트레이스 샘플링** — 전체 트레이스의 1–10%만 저장해도 분석 가능
-- **크로스 클라우드 이그레스** — Fan-in 패턴 시 매월 수 TB의 데이터가 이동
+- **로그 수집량** — 로그 레벨에 따라 저장하는 이벤트가 달라지므로 환경별 수집량을 측정
+- **메트릭 카디널리티** — 고유한 레이블 조합이 늘수록 시계열 수 증가 (예: 사용자 ID별 메트릭)
+- **트레이스 샘플링** — 필요한 오류와 지연 사례를 보존하면서 저장량을 줄이는 정책을 검증
+- **클라우드 간 이그레스** — Fan-in의 클라우드별 전송량과 이그레스 요율을 확인
 
 ### 비용 절감 전략
 
@@ -142,29 +142,29 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 | 접근 방식 | 설명 | 도구 |
 | --- | --- | --- |
 | **OpenTelemetry 표준화** | 벤더 중립 계측 → 단일 백엔드로 수집 | OTel Collector + Grafana/Datadog |
-| **서드파티 통합 플랫폼** | 모든 벤더의 메트릭/로그를 하나의 SaaS로 | Datadog, New Relic, Dynatrace, Splunk |
-| 벤더 네이티브 통합 | AWS와 Azure의 관측성 데이터 통합 | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
-| **오픈소스 스택** | 자체 운영, 벤더 종속 없음 | Prometheus + Grafana + Loki + Tempo |
+| **서드파티 통합 플랫폼** | 연결한 소스의 메트릭·로그를 하나의 SaaS에서 조회 | Datadog, New Relic, Dynatrace, Splunk |
+| 벤더 네이티브 통합 | AWS 텔레메트리와 Azure 플랫폼 로그·메트릭·Application Insights 트레이스 통합 | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
+| **오픈소스 스택** | 백엔드와 대시보드 자체 운영 | Prometheus + Grafana + Loki + Tempo |
 
 **통합 모니터링 구성 시 고려사항:**
 
 - 각 벤더의 네이티브 메트릭을 OTel 또는 Prometheus 형식으로 변환
-- 알림을 단일 채널(PagerDuty, Opsgenie)로 라우팅
+- 알림을 공통 도구(PagerDuty, Jira Service Management 등)로 라우팅
 - 대시보드에서 벤더별 필터링 가능하도록 태그/라벨 표준화
-- 비용: 서드파티 SaaS는 데이터 수집량 기반 과금이므로 로그 볼륨 관리 필요
+- 비용: 플랫폼별 과금 단위를 확인하고 로그 볼륨 관리
 
 ## 구현 체크리스트
 
 멀티클라우드 관찰가능성 도입 시 확인할 항목:
 
 - [ ] OpenTelemetry 표준을 사용하여 벤더 종속 계측 피하기
-- [ ] `service.name`, `environment` 등 공통 태그 규약 정의
+- [ ] `service.name`, `deployment.environment.name` 등 공통 속성 규약 정의
 - [ ] 트레이스 샘플링 정책 설정 (헤드 샘플링 / 테일 샘플링)
 - [ ] 로그 레벨별 수집/보존 정책 수립 (예: ERROR 90일, INFO 7일)
 - [ ] 클라우드 네이티브 메트릭(CPU, 네트워크)은 벤더 도구 유지
 - [ ] 애플리케이션 메트릭/트레이스는 중앙 플랫폼으로 통합
 - [ ] SLO 정의와 에러 버짓 대시보드 구성 ([SLI/SLO와 에러 버짓](../../devops/slo/) 참고)
-- [ ] 알림 라우팅 표준화 (PagerDuty, Opsgenie 등 단일 통합)
+- [ ] 알림 라우팅 표준화 (PagerDuty, Jira Service Management 등)
 - [ ] 비용 모니터링 (관찰가능성 플랫폼 자체 비용)
 
 ## 지속적으로 해야 할 것
@@ -176,8 +176,8 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 ## 자주 하는 실수
 
 - **모든 로그를 DEBUG 레벨로 중앙 플랫폼에 전송** — 수집 비용이 폭증합니다. 환경별 로그 레벨 정책(프로덕션은 WARN 이상)을 수립하세요.
-- **메트릭 태그에 고카디널리티 값(사용자 ID, 요청 ID) 사용** — 시계열 폭발로 저장 비용과 쿼리 성능이 급격히 악화됩니다.
-- **트레이스를 100% 샘플링으로 운영** — 대부분의 정상 요청은 분석 가치가 낮습니다. 테일 샘플링(에러/느린 요청만 저장)으로 비용을 90% 이상 절감할 수 있습니다.
+- **메트릭 태그에 고카디널리티 값 사용** — 사용자 ID나 요청 ID 같은 값은 시계열 수를 늘립니다. 상세 분석은 로그나 트레이스로 처리할 수 있는지 검토하세요.
+- **샘플링 정책 없이 모든 트레이스 저장** — 저장량을 줄일 필요가 있다면 테일 샘플링에서 오류·고지연 등 보존 조건을 설정합니다. 수집기 용량과 실제 보존율을 측정하세요.
 
 ## 관련 문서
 
@@ -202,16 +202,16 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 
 ### Azure
 
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
 - [Application Insights 문서](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
 - [Azure Monitor 문서](https://learn.microsoft.com/azure/azure-monitor/)
 
 ### Google Cloud
 
-- [Google Cloud OpenTelemetry](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
-- [Cloud Logging 문서](https://cloud.google.com/logging/docs)
-- [Cloud Monitoring 문서](https://cloud.google.com/monitoring/docs)
-- [Cloud Trace 문서](https://cloud.google.com/trace/docs)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
+- [Cloud Logging 문서](https://docs.cloud.google.com/logging/docs)
+- [Cloud Monitoring 문서](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Trace 문서](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 

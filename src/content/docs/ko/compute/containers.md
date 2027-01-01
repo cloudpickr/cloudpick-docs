@@ -23,10 +23,10 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | EKS (Elastic Kubernetes Service) | 컨트롤 플레인 유료. 지원 쿠버네티스 버전은 [EKS 버전 문서](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)에서 확인 |
-| Azure | AKS (Azure Kubernetes Service) | 컨트롤 플레인 무료. AI·에이전트 워크로드용으로 Foundry 오픈웨이트 모델·에이전트의 자체 AKS 배포, Agent Grid(정책 기반 에이전트 통신 보안), Agent Sandbox extension(VM 수준 격리), Flex nodes(Azure 외부 서버 확장) 제공(모두 Preview) |
-| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot 모드: 노드 관리 불필요, Pod 단위 과금. 지원 버전은 릴리스 채널(Rapid/Regular/Stable)별로 다르므로 [GKE 버전 문서](https://cloud.google.com/kubernetes-engine/versioning) 확인. AI 에이전트용으로 Agent Sandbox(GA), Agent Substrate(GA, Standard 1.37+), Agent Gateway(Preview, Rapid 채널·일부 리전) 제공 |
-| OCI | OKE (Oracle Kubernetes Engine) | 컨트롤 플레인 무료. Virtual Nodes로 서버리스 운영 가능 |
+| AWS | Amazon EKS (Elastic Kubernetes Service) | 컨트롤 플레인 유료. EKS Auto Mode는 노드 수명 주기를 관리. [지원 버전](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) 확인 |
+| Azure | AKS (Azure Kubernetes Service) | Free 계층은 클러스터 관리 요금 없음. Agent Grid(제한 Preview, 접근 승인 필요), Agent Sandbox 확장(Preview, ACI 쿼터 필요), 자체 AKS의 Foundry 호스팅 에이전트(Preview, 전용 노드 풀 필요), Flex nodes(Preview, 외부 Linux 호스트는 사용자 관리) |
+| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot은 노드를 관리하고 범용 워크로드를 Pod 단위로 과금. [채널별 지원 버전](https://docs.cloud.google.com/kubernetes-engine/versioning) 확인. Agent Sandbox(GA), Agent Substrate(GA, Standard 1.37 이상), Agent Gateway(Preview, Rapid 채널) |
+| OCI | OKE (Oracle Kubernetes Engine) | Basic 클러스터 관리 요금 없음. Virtual Nodes는 Enhanced에서 지원 |
 
 ### 서버리스 / 간편 컨테이너 실행
 
@@ -34,7 +34,7 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 
 | 벤더 | 대표 제품 |
 | --- | --- |
-| AWS | Fargate · ECS · App Runner |
+| AWS | AWS Fargate · [Amazon ECS Express Mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html) · [AWS App Runner](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html) (기존 고객만) |
 | Azure | Container Apps · Container Instances (ACI) |
 | Google Cloud | Cloud Run |
 | OCI | OCI Container Instances |
@@ -50,10 +50,10 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 
 ## 핵심 차이점
 
-- **AWS** — ECS(자체 오케스트레이터)와 EKS(Kubernetes) 두 가지 선택지를 제공합니다. ECS service auto scaling은 고해상도(20초) 메트릭을 지원하여 기존 대비 스케일아웃 트리거가 약 4배 빨라졌습니다(363초→86초).
-- **Azure** — Container Apps로 K8s를 몰라도 컨테이너를 운영할 수 있으며, **Container Apps Express**(GA)를 통해 컨테이너 이미지만 지정해 별도 환경 구성 없이 자동 scale-to-zero로 실행할 수 있습니다.
-- **Google Cloud** — Cloud Run으로 가장 간단하게 컨테이너를 서버리스 환경에서 실행할 수 있습니다.
-- **OCI** — OKE 컨트롤 플레인이 무료이며, Virtual Nodes로 서버리스 Kubernetes 운영이 가능합니다.
+- **AWS** — ECS와 EKS를 제공합니다. ECS의 CPU·메모리 목표 추적 정책은 20초 주기 메트릭을 지원합니다. AWS 벤치마크에서 스케일아웃 트리거 시간은 363초에서 86초로 줄었습니다.
+- **Azure** — Container Apps에서 Kubernetes 클러스터를 직접 운영하지 않고 컨테이너를 실행할 수 있습니다. Container Apps Express (GA)는 컨테이너 이미지에서 배포하고 유휴 시 0으로 축소할 수 있습니다.
+- **Google Cloud** — Cloud Run은 컨테이너 이미지나 지원되는 소스 코드에서 배포할 수 있습니다.
+- **OCI** — OKE Basic은 클러스터 관리 요금이 없고, Enhanced는 Virtual Nodes로 서버리스 Kubernetes를 지원합니다.
 
 ## 결정 트리
 
@@ -73,11 +73,11 @@ flowchart TD
 | 상황 | 추천 |
 | --- | --- |
 | Kubernetes 없이 간단하게 컨테이너를 운영하고 싶을 때 | AWS ECS 또는 Azure Container Apps |
-| 기존 컨테이너 앱을 코드 수정 없이 서버리스로 실행하고 싶을 때 | Google Cloud Cloud Run |
-| Kubernetes가 필요하지만 컨트롤 플레인 비용을 아끼고 싶을 때 | Azure AKS 또는 OCI OKE (컨트롤 플레인 무료) |
-| 노드 관리 없이 Pod 단위로만 과금받고 싶을 때 | GKE Autopilot 또는 AWS Fargate |
+| 호환되는 컨테이너 이미지를 서버리스로 실행하고 싶을 때 | Google Cloud Cloud Run |
+| Kubernetes 클러스터 관리 요금을 아끼고 싶을 때 | AKS Free 또는 OKE Basic |
+| 노드 관리 없이 워크로드의 요청 리소스에 따라 과금받고 싶을 때 | GKE Autopilot (범용 Pod) 또는 AWS Fargate |
 | 서버리스 Kubernetes를 원할 때 | OCI OKE Virtual Nodes |
-| 소스 코드에서 바로 배포하고 싶을 때 | AWS App Runner |
+| 소스 코드에서 바로 배포하고 싶을 때 | [Cloud Run 소스 배포](https://docs.cloud.google.com/run/docs/deploying-source-code) |
 
 ## Kubernetes 컨트롤 플레인 vs 데이터 플레인
 
@@ -93,10 +93,10 @@ flowchart TD
 | 벤더 | 컨트롤 플레인 비용 | 비고 |
 | --- | --- | --- |
 | AWS EKS | 유료 (클러스터당 시간 과금) | [EKS 요금](https://aws.amazon.com/eks/pricing/) |
-| Azure AKS | 무료 | Uptime SLA 활성화 시 유료 |
+| Azure AKS | Free 계층은 관리 요금 없음 | Uptime SLA가 있는 Standard·Premium은 유료 |
 | Google Cloud GKE Standard | 유료 (클러스터당 관리 요금) | 모든 모드에 클러스터 관리 요금. 월 크레딧으로 zonal/Autopilot 1개 상당 상쇄 가능. [GKE 요금](https://cloud.google.com/kubernetes-engine/pricing) |
-| Google Cloud GKE Autopilot | 유료 (클러스터 관리 요금 + Pod 요청 자원 과금) | 노드 없음. 무료 티어 크레딧으로 관리 요금 일부를 상쇄 가능. [GKE 요금](https://cloud.google.com/kubernetes-engine/pricing) |
-| OCI OKE | 무료 | Enhanced 클러스터 시 유료 |
+| Google Cloud GKE Autopilot | 유료 (클러스터 관리 요금) | 범용 Pod는 요청 리소스 기준, 특정 하드웨어를 선택하면 노드 기준 과금. 무료 티어 크레딧은 관리 요금에 적용. [GKE 요금](https://cloud.google.com/kubernetes-engine/pricing) |
+| OCI OKE | Basic 무료, Enhanced 유료 | Virtual Nodes는 Enhanced에서 사용 가능 |
 
 ## 노드 관리 전략
 
@@ -123,27 +123,27 @@ GPU 노드 풀의 device plugin·GPU 공유(MIG/MPS/time-slicing)·쿼터·gang 
 
 ## 컨테이너 런타임 전환
 
-Kubernetes 1.24에서 Dockershim이 제거된 이후 **containerd**가 사실상 표준 런타임입니다. 2025년 8월 containerd 1.6 EOL을 기점으로 **containerd 2.x** 전환이 본격화되었습니다.
+Kubernetes 1.24에서 Dockershim이 제거되었습니다. containerd 1.6의 지원은 2025년 8월에 종료되었으므로, containerd를 쓰는 노드는 공급업체 지원 일정과 2.x 호환성을 확인하세요.
 
 ### containerd 2.x 주요 변경
 
 | 변경 | 영향 | 대응 |
 | --- | --- | --- |
-| Docker Image Manifest Schema 1 기본 비활성화 (2.0), 완전 제거 (2.1) | 매우 오래된 이미지(2017년 이전 빌드)가 Pull 실패. containerd 2.0은 환경 변수로 재활성화할 수 있으나 2.1에서 제거. 관리형 K8s 노드 이미지는 벤더·버전에 따라 재활성화가 제한될 수 있음 | `docker manifest inspect`로 Schema 버전 확인. Schema 2 또는 OCI 이미지로 재빌드. 벤더 노드 OS/런타임 릴리스 노트 확인 |
-| CRI 플러그인 설정 구조 변경 | 기존 `containerd config.toml` 호환 불가 가능 | 노드 업그레이드 전 설정 마이그레이션 검증 |
-| 새 샌드박스(sandbox) API | 향상된 Pod 격리 | 관리형 K8s 사용 시 벤더가 처리 |
+| Docker Image Manifest Schema 1 기본 비활성화 (2.0), 제거 (2.1) | Schema 1 이미지는 기본 설정에서 가져올 수 없음 | `docker manifest inspect` 로 매니페스트를 확인하고 Schema 2 또는 OCI 이미지로 재빌드 |
+| CRI 플러그인 설정 구조 변경 | containerd 2.0에서 버전 2 설정은 버전 3 형식으로 자동 변환 | 노드 업그레이드 전에 적용될 설정 검증 |
+| 샌드박스 서비스 안정화 | CRI 플러그인은 기본적으로 샌드박스 컨트롤러 사용 | 사용자 정의 런타임 설정 검증 |
 
 ### 벤더별 런타임 현황
 
 | 벤더 | 기본 런타임 | 비고 |
 | --- | --- | --- |
-| AWS EKS | containerd | AMI 자동 업데이트로 containerd 2.x 전환 |
-| Azure AKS | containerd (Azure Linux 3.0) | AKS 1.32+부터 Azure Linux 3.0 기본. Azure Linux 2.0은 2025.11 EOL |
-| Google Cloud GKE | containerd | COS(Container-Optimized OS) 자동 관리 |
-| OCI OKE | containerd (Oracle Linux 8/9) | 노드 풀 OS 이미지 업그레이드로 전환 |
+| AWS EKS | containerd | EKS 최적화 AMI 릴리스별 런타임 버전 확인 |
+| Azure AKS | containerd | AzureLinux OS SKU는 Kubernetes 1.32 이상에서 Azure Linux 3.0 기본. Azure Linux 2.0은 2025년 11월 지원 종료 |
+| Google Cloud GKE | containerd | Container-Optimized OS 및 Ubuntu 노드 이미지 제공 |
+| OCI OKE | 노드 이미지에 따라 다름 | Oracle Linux 8 플랫폼 이미지에는 CRI-O 사용 |
 
 :::caution
-**Docker Schema 1 이미지를 사용 중이라면** containerd 2.x에서 Pull이 실패합니다. 레지스트리에서 `mediaType: "application/vnd.docker.distribution.manifest.v1+json"` 이미지를 검색하고 재빌드하세요.
+**Docker Schema 1 이미지**는 업그레이드 전에 재빌드하세요. 서명된 Schema 1 매니페스트의 미디어 유형은 `application/vnd.docker.distribution.manifest.v1+prettyjws` 입니다.
 :::
 
 ## Kubernetes 프로덕션 준비 체크리스트
@@ -189,7 +189,7 @@ Day-2 운영 상세는 [Kubernetes 운영](../../devops/kubernetes-operations/)�
 
 - [Amazon EKS 문서](https://docs.aws.amazon.com/ko_kr/eks/)
 - [Amazon ECS 문서](https://docs.aws.amazon.com/ko_kr/ecs/)
-- [AWS Fargate 문서](https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/userguide/AWS_Fargate.html)
+- [AWS Fargate 문서](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)
 
 ### Azure
 
@@ -200,8 +200,8 @@ Day-2 운영 상세는 [Kubernetes 운영](../../devops/kubernetes-operations/)�
 ### Google Cloud
 
 - [Google Kubernetes Engine 문서](https://docs.cloud.google.com/kubernetes-engine/docs)
-- [Google Cloud Run 문서](https://cloud.google.com/run/docs)
-- [Google Artifact Registry 문서](https://cloud.google.com/artifact-registry/docs)
+- [Google Cloud Run 문서](https://docs.cloud.google.com/run/docs)
+- [Google Artifact Registry 문서](https://docs.cloud.google.com/artifact-registry/docs)
 
 ### OCI
 

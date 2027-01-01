@@ -57,16 +57,16 @@ ABS publishes a list of outsourced service providers that have undergone OSPAR a
 
 ## Gatekeeping Role in Public Sector and Financial Sector Entry
 
-- **Public procurement**: within IMDA's government cloud procurement framework, MTCS Level 3 certification functions as a de facto condition of participation. Vendors or services without certification may be barred from bidding altogether.
-- **Financial sector**: MTCS certification is only the starting point — actual adoption decisions are often determined by compliance with the MAS TRM Guidelines and possession of an OSPAR audit report. It is advisable to request a vendor's latest OSPAR report early in the adoption process to review its audit scope and any exceptions.
-- **Global enterprise entry implications**: Architects already familiar with international frameworks such as ISO/IEC 27001 or SOC 2 in their home markets should note that Singapore operates its own cloud security certification scheme (MTCS) and a separate financial-sector audit framework (OSPAR). Because international standards do not grant automatic full mutual recognition, organizations must plan a dedicated certification and audit roadmap when entering Singapore's public and financial sectors.
+- **Public procurement**: MTCS Level 3 certification is required in some government procurements, but the exact level and scope vary by tender notice, data classification, and service type. GCC is a hosting platform for government agencies operated by GovTech; IMDA does not issue GCC procurement.
+- **Financial sector**: MTCS certification is only the starting point. Adoption decisions are often determined by MAS technology-risk and cyber-hygiene requirements and by possession of an OSPAR audit report. It is advisable to request a vendor's latest OSPAR report early in the adoption process to review its audit scope and any exceptions.
+- **Global enterprise entry implications**: Architects already familiar with international frameworks such as ISO/IEC 27001 or SOC 2 should note that Singapore operates its own cloud security standard (MTCS) and a separate financial-sector audit framework (OSPAR). International certifications do not automatically replace Singapore MTCS or OSPAR requirements, so organisations entering Singapore's public and financial markets should plan a separate certification and audit schedule.
 
 ## Pre-Adoption Checklist
 
-- **Verify both level and scope**: confirm that the certificate a vendor presents matches, in both level and the list of certified services/regions, what you actually intend to adopt. Certificates (including QR codes) published on the official IMDA website can be used to cross-check validity.
-- **Track the renewal cycle**: MTCS certification runs on a 3-year cycle with annual surveillance audits. For long-term contracts, it is advisable to reflect a vendor's recent renewal and surveillance history in contract terms or SLA annexes.
-- **Request OSPAR separately for financial-sector use**: MTCS Level 3 certification alone does not complete MAS regulatory compliance. Obtain a vendor's latest OSPAR report (v2.0 baseline) separately and reflect its audit scope, exceptions, and any control gaps in your internal risk assessment.
-- **Coordinate public procurement in advance**: if targeting government procurement participation, it is best to confirm the exact certification level and scope required through prior consultation with IMDA or the procuring agency, as requirements can vary by tender.
+- **Verify both level and scope**: confirm that the certificate a vendor presents matches, in both level and the list of certified services and regions, what you actually intend to adopt. The certified-service list and certificates published on the official IMDA website can be used for cross-checking.
+- **Track the renewal cycle**: MTCS certification is valid for three years and undergoes an annual surveillance audit. For long-term contracts, it is advisable to reflect a vendor's recent renewal and surveillance history and its SS 584:2026 transition plan in contract terms or SLA annexes.
+- **Request OSPAR separately for financial-sector use**: MTCS Level 3 certification alone does not complete MAS regulatory compliance. Obtain a vendor's latest OSPAR report (Version 2.0 baseline) separately and reflect its audit scope, exceptions, and any control gaps in the internal risk assessment.
+- **Coordinate public procurement in advance**: if targeting government procurement, confirm the exact certification level and scope required with the procuring agency and, where relevant, GovTech. Requirements can vary by tender.
 
 ## References
 

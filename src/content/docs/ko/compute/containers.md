@@ -34,7 +34,7 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 
 | 벤더 | 대표 제품 |
 | --- | --- |
-| AWS | Fargate · ECS · App Runner |
+| AWS | AWS Fargate · [Amazon ECS Express Mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html) · [AWS App Runner](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html) (기존 고객만) |
 | Azure | Container Apps · Container Instances (ACI) |
 | Google Cloud | Cloud Run |
 | OCI | OCI Container Instances |
@@ -50,9 +50,9 @@ EKS를 아시는 분을 위해: Azure는 AKS, Google Cloud는 GKE, OCI는 OKE입
 
 ## 핵심 차이점
 
-- **AWS** — ECS(자체 오케스트레이터)와 EKS(Kubernetes) 두 가지 선택지를 제공합니다. ECS service auto scaling은 고해상도(20초) 메트릭을 지원하여 기존 대비 스케일아웃 트리거가 약 4배 빨라졌습니다(363초→86초).
-- **Azure** — Container Apps로 K8s를 몰라도 컨테이너를 운영할 수 있으며, **Container Apps Express**(GA)를 통해 컨테이너 이미지만 지정해 별도 환경 구성 없이 자동 scale-to-zero로 실행할 수 있습니다.
-- **Google Cloud** — Cloud Run으로 가장 간단하게 컨테이너를 서버리스 환경에서 실행할 수 있습니다.
+- **AWS** — ECS와 EKS를 제공합니다. ECS의 CPU·메모리 목표 추적 정책은 20초 주기 메트릭을 지원합니다. AWS 벤치마크에서 스케일아웃 트리거 시간은 363초에서 86초로 줄었습니다.
+- **Azure** — Container Apps에서 Kubernetes 클러스터를 직접 운영하지 않고 컨테이너를 실행할 수 있습니다. Container Apps Express (GA)는 컨테이너 이미지에서 배포하고 유휴 시 0으로 축소할 수 있습니다.
+- **Google Cloud** — Cloud Run은 컨테이너 이미지나 지원되는 소스 코드에서 배포할 수 있습니다.
 - **OCI** — OKE Basic은 클러스터 관리 요금이 없고, Enhanced는 Virtual Nodes로 서버리스 Kubernetes를 지원합니다.
 
 ## 결정 트리
@@ -73,11 +73,11 @@ flowchart TD
 | 상황 | 추천 |
 | --- | --- |
 | Kubernetes 없이 간단하게 컨테이너를 운영하고 싶을 때 | AWS ECS 또는 Azure Container Apps |
-| 기존 컨테이너 앱을 코드 수정 없이 서버리스로 실행하고 싶을 때 | Google Cloud Cloud Run |
+| 호환되는 컨테이너 이미지를 서버리스로 실행하고 싶을 때 | Google Cloud Cloud Run |
 | Kubernetes 클러스터 관리 요금을 아끼고 싶을 때 | AKS Free 또는 OKE Basic |
 | 노드 관리 없이 워크로드의 요청 리소스에 따라 과금받고 싶을 때 | GKE Autopilot (범용 Pod) 또는 AWS Fargate |
 | 서버리스 Kubernetes를 원할 때 | OCI OKE Virtual Nodes |
-| 소스 코드에서 바로 배포하고 싶을 때 | AWS App Runner |
+| 소스 코드에서 바로 배포하고 싶을 때 | [Cloud Run 소스 배포](https://docs.cloud.google.com/run/docs/deploying-source-code) |
 
 ## Kubernetes 컨트롤 플레인 vs 데이터 플레인
 
@@ -189,7 +189,7 @@ Day-2 운영 상세는 [Kubernetes 운영](../../devops/kubernetes-operations/)�
 
 - [Amazon EKS 문서](https://docs.aws.amazon.com/ko_kr/eks/)
 - [Amazon ECS 문서](https://docs.aws.amazon.com/ko_kr/ecs/)
-- [AWS Fargate 문서](https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/userguide/AWS_Fargate.html)
+- [AWS Fargate 문서](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)
 
 ### Azure
 
@@ -200,8 +200,8 @@ Day-2 운영 상세는 [Kubernetes 운영](../../devops/kubernetes-operations/)�
 ### Google Cloud
 
 - [Google Kubernetes Engine 문서](https://docs.cloud.google.com/kubernetes-engine/docs)
-- [Google Cloud Run 문서](https://cloud.google.com/run/docs)
-- [Google Artifact Registry 문서](https://cloud.google.com/artifact-registry/docs)
+- [Google Cloud Run 문서](https://docs.cloud.google.com/run/docs)
+- [Google Artifact Registry 문서](https://docs.cloud.google.com/artifact-registry/docs)
 
 ### OCI
 

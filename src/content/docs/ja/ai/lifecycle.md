@@ -112,7 +112,7 @@ AIシステムの導入アプローチは、技術的課題の性質だけでな
 | マルチステップ自律業務の自動化 | AIエージェント（ツール呼び出し + 計画） | [AIエージェント](../../ai/agents/), [エージェント導入ガイド](../../ai/agent-adoption/) |
 | 特定ドメインの文体・形式の固定 | Fine-tuningまたはLoRAアダプター | ファウンデーションモデルのFine-tuning |
 | 画像/オブジェクト認識、OCR | 事前学習済みビジョンモデルまたはCV API | Document AI, Amazon Rekognition等 |
-| 時系列予測、数値の異常検知 | 従来型MLアルゴリズム | SageMaker AI, Vertex AI等のMLプラットフォーム |
+| 時系列予測、数値の異常検知 | 従来型MLアルゴリズム | SageMaker AI、Gemini platform(旧 Vertex AI)等のMLプラットフォーム |
 | 超軽量エッジ・オンデバイス配置 | 軽量オープンモデル + 量子化（Quantization） | ONNX Runtime, TensorRT-LLM, vLLM |
 
 ---
@@ -137,7 +137,7 @@ graph TD
 | **反復サイクル** | 数週間～数か月単位のモデル再学習 | 数分単位のプロンプト調整、数時間単位のRAGデータ更新 |
 | **品質評価** | F1-Score、RMSE、AUC-ROCなどの統計指標 | Golden Set、LLM-as-a-Judge、ハルシネーション率、安全性評価 |
 | **コスト特性** | 主に学習時のGPU投資（CAPEX的性質） | 呼び出しごとのトークン消費に基づく運用コスト（OPEX的性質） |
-| **主要ツール** | Kubeflow、MLflow、SageMaker Pipelines | LangSmith、Arize Phoenix、Promptflow、AgentOps |
+| **主要ツール** | Kubeflow、MLflow、SageMaker Pipelines | LangSmith、Arize Phoenix、AgentOps(Prompt flowは2027年4月提供終了予定) |
 
 詳細なLLMOpsアーキテクチャとトレーシング手法は[LLMOps](../../ai/llmops/)を参照してください。
 

@@ -15,7 +15,7 @@ description: "엣지 추론·IoT 하드웨어와 센서 데이터 파이프라�
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| 엣지 런타임 | [IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/) | [Azure IoT Operations](https://learn.microsoft.com/azure/iot-operations/) / [IoT Edge](https://learn.microsoft.com/azure/iot-edge/) | [Google Distributed Cloud (Edge)](https://cloud.google.com/distributed-cloud) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) |
+| 엣지 런타임 | [IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/) | [Azure IoT Operations](https://learn.microsoft.com/azure/iot-operations/) / [IoT Edge](https://learn.microsoft.com/azure/iot-edge/) | [Google Distributed Cloud (connected)](https://cloud.google.com/distributed-cloud) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) |
 | 엣지 ML 추론 | Greengrass ML 컴포넌트 (SageMaker AI 모델 배포) | IoT Edge 모듈 + Azure AI 서비스 | Edge TPU / Coral (현행 지원 상태 확인 필요) | RED 상의 컴퓨트로 자체 구성 |
 | 산업 데이터 수집 | [IoT SiteWise](https://aws.amazon.com/iot-sitewise/) (OPC UA) | IoT Operations (OPC UA) | — (파트너·자체 구성) | — (자체 구성) |
 
@@ -192,20 +192,17 @@ Physical AI에서 흔한 오해가 "로봇 모델 학습에는 무조건 대형 
 - [Azure IoT Operations 문서](https://learn.microsoft.com/azure/iot-operations/)
 - [Azure Digital Twins 문서](https://learn.microsoft.com/azure/digital-twins/)
 - [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre)
-- [Azure Machine Learning 데이터 라벨링](https://learn.microsoft.com/azure/machine-learning/how-to-label-data)
 
 ### Google Cloud
 
 - [Google Distributed Cloud](https://cloud.google.com/distributed-cloud)
-- [Coral / Edge TPU](https://cloud.google.com/edge-tpu)
+- [Coral FAQ (Edge TPU·Coral NPU)](https://developers.google.com/coral/guides/faq)
 - [Google Cloud Managed Lustre](https://cloud.google.com/products/managed-lustre)
-- [Google Cloud Parallelstore](https://cloud.google.com/parallelstore)
 
 ### OCI
 
 - [Oracle Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm)
 - [OCI File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/)
-- [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/)
 
 ### 공개 데이터셋·툴체인
 

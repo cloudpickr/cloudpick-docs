@@ -158,13 +158,13 @@ Azure는 Bicep·Terraform용 Azure Verified Modules를, Google Cloud는 Enterpri
 
 | 벤더 | 솔루션 | 주요 기능 | 시기 |
 | --- | --- | --- | --- |
-| Microsoft | [Cloud for Sovereignty — SLZ + Sovereign Public Cloud](https://learn.microsoft.com/en-us/industry/sovereignty/slz-overview) | 데이터 레지던시 가드레일, 기밀 컴퓨팅, EU Data Boundary, Data Guardian, IaC 정책 | 2025-2026 |
-| Google Cloud | [Sovereign Cloud Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) | 관할권 내 처리, 키 관리, 접근 투명성 | 2025-2026 |
-| AWS | [Sovereign Controls (Control Tower + Nitro)](https://aws.amazon.com/compliance/digital-sovereignty/) | 리전 제한 가드레일, Nitro 기밀 컴퓨팅, 데이터 레지던시 정책 | 기존 (지속 강화) |
-| OCI | EU Sovereign Cloud | 물리적으로 분리된 EU 전용 인프라 | 기존 |
+| Microsoft | [Sovereign Public Cloud](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | 데이터 레지던시, 기밀 컴퓨팅, Data Guardian | Data Guardian 단계적 배포 |
+| Google Cloud | [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) | 데이터 위치, 키 관리, 인력 접근 제어 | 폴더 방식 GA (2020년 9월) |
+| AWS | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | 기존 AWS 리전과 독립적으로 운영하는 EU 인프라 | 2026년 1월 GA |
+| OCI | [EU Sovereign Cloud](https://docs.oracle.com/en/solutions/learn-about-eusc/index.html) | 다른 OCI 렐름과 격리된 EU 리전 및 운영 | 기존 |
 
 :::note
-소버린 랜딩존은 단순히 "EU 리전에 배포"하는 것이 아닙니다. 데이터 처리(compute), 키 관리, 관리 접근(personnel access)까지 관할권 내로 제한하는 것입니다. 2025년 11월 18일 ESAs(EBA·EIOPA·ESMA)가 AWS, Azure, GCP를 **Critical ICT Third-Party Provider**로 지정하면서, 이들 사업자는 금융 섹터 대상 서비스에 대해 EU 감독 당국의 직접적 ICT 리스크 감독을 받게 되었습니다. 다만 이 지정은 **ICT 리스크 감독**을 설정하는 것이며, DORA 자체는 데이터 로컬라이제이션 의무를 부과하지 않습니다 — 소버린 요건(데이터·처리·운영 접근의 역내 제한)은 별도의 계약·규제·자체 정책에서 비롯됩니다.
+워크로드에 적용되는 데이터 위치, 처리, 키 관리와 운영자 접근 요건을 각각 확인하세요. EU 감독 당국(ESAs)이 발표한 [2026년 DORA 중요 ICT 제3자 제공자 명단](https://www.eiopa.europa.eu/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation-2026-12-16_en)에는 AWS EMEA, Microsoft Ireland, Google Cloud EMEA가 포함됩니다. Oracle 그룹의 지정 법인은 2027년부터 Oracle EMEA Holdings Limited입니다. 이 지정은 ICT 리스크 감독 대상에 관한 것이며, 데이터·처리 위치 제약은 적용 법률, 계약, 내부 정책에서 따로 확인해야 합니다.
 :::
 
 ### EU 규제 연계

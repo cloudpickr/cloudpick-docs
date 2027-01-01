@@ -158,13 +158,13 @@ AzureはBicep・Terraform用のAzure Verified Modulesを、Google CloudはEnterp
 
 | ベンダー | ソリューション | 主要機能 | 時期 |
 | --- | --- | --- | --- |
-| Microsoft | [Cloud for Sovereignty — SLZ + Sovereign Public Cloud](https://learn.microsoft.com/en-us/industry/sovereignty/slz-overview) | データレジデンシーガードレール、機密コンピューティング、EU Data Boundary、Data Guardian、IaCポリシー | 2025-2026 |
-| Google Cloud | [Sovereign Cloud Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) | 管轄権内での処理、鍵管理、アクセス透明性 | 2025-2026 |
-| AWS | [Sovereign Controls (Control Tower + Nitro)](https://aws.amazon.com/compliance/digital-sovereignty/) | リージョン制限ガードレール、Nitro機密コンピューティング、データレジデンシーポリシー | 既存（継続的に強化） |
-| OCI | EU Sovereign Cloud | 物理的に分離されたEU専用インフラ | 既存 |
+| Microsoft | [Sovereign Public Cloud](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | データレジデンシー、機密コンピューティング、Data Guardian | Data Guardianを段階的に展開 |
+| Google Cloud | [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) | データ所在地、鍵管理、担当者アクセス制御 | フォルダ方式GA（2020年9月） |
+| AWS | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | 既存のAWSリージョンから独立して運用されるEUインフラ | 2026年1月GA |
+| OCI | [EU Sovereign Cloud](https://docs.oracle.com/en/solutions/learn-about-eusc/index.html) | 他のOCIレルムと分離されたEUリージョンと運用 | 既存 |
 
 :::note
-ソブリンランディングゾーンとは、単に「EUリージョンに配置する」ことではありません。データ処理（compute）、鍵管理、管理アクセス（personnel access）に至るまで管轄権内に制限することです。2025年11月18日にESAs（EBA・EIOPA・ESMA）がAWS、Azure、GCPを**Critical ICT Third-Party Provider**に指定し、これらの事業者は金融セクター向けサービスについてEU監督当局による直接的なICTリスク監督の対象となりました。ただしこの指定は**ICTリスク監督**を設定するものであり、DORA自体はデータローカライゼーション義務を課しません — ソブリン要件（データ・処理・運用アクセスの域内制限）は、別個の契約・規制・自社ポリシーに由来します。
+ワークロードごとに、データ所在地、処理、鍵管理、運用者アクセスの要件を確認してください。欧州監督当局の[2026年DORA重要ICTサードパーティプロバイダー一覧](https://www.eiopa.europa.eu/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation-2026-12-16_en)にはAWS EMEA、Microsoft Ireland、Google Cloud EMEAが含まれます。Oracleグループの指定法人は2027年からOracle EMEA Holdings Limitedです。指定の対象はICTリスク監督であり、所在地の制約は適用法、契約、社内ポリシーで個別に確認します。
 :::
 
 ### EU規制連携

@@ -158,13 +158,13 @@ As data sovereignty requirements intensify, landing zones have emerged that keep
 
 | Vendor | Solution | Key Features | Timing |
 | --- | --- | --- | --- |
-| Microsoft | [Cloud for Sovereignty — SLZ + Sovereign Public Cloud](https://learn.microsoft.com/en-us/industry/sovereignty/slz-overview) | Data residency guardrails, confidential computing, EU Data Boundary, Data Guardian, IaC policies | 2025-2026 |
-| Google Cloud | [Sovereign Cloud Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) | In-jurisdiction processing, key management, access transparency | 2025-2026 |
-| AWS | [Sovereign Controls (Control Tower + Nitro)](https://aws.amazon.com/compliance/digital-sovereignty/) | Region-restriction guardrails, Nitro confidential computing, data residency policies | Existing (ongoing enhancement) |
-| OCI | EU Sovereign Cloud | Physically isolated EU-only infrastructure | Existing |
+| Microsoft | [Sovereign Public Cloud](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | Data residency, confidential computing, Data Guardian | Data Guardian phased rollout |
+| Google Cloud | [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) | Data location, key management, personnel access controls | Folders GA (September 2020) |
+| AWS | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | EU infrastructure operated independently from existing AWS Regions | January 2026 GA |
+| OCI | [EU Sovereign Cloud](https://docs.oracle.com/en/solutions/learn-about-eusc/index.html) | EU regions and operations isolated from other OCI realms | Existing |
 
 :::note
-A sovereign landing zone is not simply "deploying to an EU region." It restricts data processing (compute), key management, and administrative (personnel) access to within the jurisdiction. On November 18, 2025, the ESAs (EBA, EIOPA, ESMA) designated AWS, Azure, and GCP as **Critical ICT Third-Party Providers**, placing these providers under direct EU ICT-risk oversight for services to financial-sector entities. Note that this designation establishes **ICT-risk oversight**, not a data-localization mandate — DORA itself imposes no data-localization obligation, and sovereignty requirements (keeping data, processing, and operational access within the jurisdiction) arise from separate contractual, regulatory, or internal policy sources.
+Check the requirements for data location, processing, key management, and operator access for each workload. The European Supervisory Authorities’ [2026 DORA list of critical ICT third-party providers](https://www.eiopa.europa.eu/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation-2026-12-16_en) includes AWS EMEA, Microsoft Ireland, and Google Cloud EMEA. Oracle EMEA Holdings Limited is the designated Oracle group entity from 2027. The designation establishes ICT risk oversight. Check applicable law, contracts, and internal policies for location restrictions.
 :::
 
 ### EU Regulatory Linkage

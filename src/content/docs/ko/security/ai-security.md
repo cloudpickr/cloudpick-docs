@@ -102,11 +102,11 @@ AI 에이전트가 도구(Tool)를 호출할 때 최소 권한 원칙을 적용�
 | Azure | [Microsoft Defender 로컬 AI 에이전트 런타임 보호](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 발표 기준으로 지원되는 Windows 에이전트에서 GA. Defender for Endpoint P2에서 Audit 및 Block 모드 제공. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection)에는 Preview로 표기 |
 | Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | 안전 카테고리별 차단 임계값 설정 |
 | Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 프롬프트 인젝션·탈옥 탐지, 책임 있는 AI, 민감 데이터 필터. 지원 문서에 포함된 이미지 스크리닝(GA). 프로젝트 수준 기본 설정(floor settings)의 데이터 레지던시 적용은 GA. 필터 v1·v2는 종료(Retired, 한 리전에서 v1은 Stable 유지). 기존 템플릿에서 종료된 버전을 지정하면 해당 리전의 Stable 버전이 적용됨 |
-| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026.05 GA.** Gemini 기반 자율 보안 플랫폼. Wiz + Mandiant + Security Operations 통합. 위협 모델링, 자동 대응, 지속적 모니터링 |
-| OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | 콘텐츠 모더레이션, PII 탐지, 프롬프트 인젝션 방어 |
+| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026.05 발표.** Gemini 등 프런티어 모델과 Wiz, CodeMender, Mandiant를 결합한 자율 보안 플랫폼. Prepare·Scan·Remediate·Monitor 4단계 프레임워크 |
+| OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | 콘텐츠 모더레이션(이미지 포함), PII 탐지, 프롬프트 인젝션 탐지, 토픽 관리 |
 
 :::caution[Bedrock Automated Reasoning 제약]
-Automated Reasoning checks는 현재 **영어(US) 전용**이며, detect 모드만 지원하고 스트리밍은 미지원입니다. 한국어 워크로드에서는 다른 환각 탐지 방법(RAG 기반 검증 등)을 병행하세요.
+Automated Reasoning checks는 현재 **영어(US) 전용**이며, 스트리밍 API는 지원하지 않아 완성된 응답을 검증해야 합니다. 영어(US) 외 워크로드에서는 다른 환각 탐지 방법(RAG 기반 검증 등)을 병행하세요.
 :::
 
 ### 모델 수준 가드레일과 접근 제어
@@ -117,7 +117,7 @@ Automated Reasoning checks는 현재 **영어(US) 전용**이며, detect 모드�
 | --- | --- | --- |
 | [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | 사이버보안과 생물학 관련 요청에 안전장치 적용 | GA (2026년 11월 9일). Amazon Bedrock은 [EU 리전 안에서만 처리하는 추론 프로필](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) 지원 (2026년 12월 23일) |
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Fable과 다른 안전장치 적용 | Anthropic 검증 프로그램 승인 조직에 한정. Amazon Bedrock에서는 Preview |
-| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | OpenAI Daybreak Red 승인과 OpenAI의 추가 정책 심사 필요 | Amazon Bedrock에서 2026년 12월 21일부터 제한 제공. 이전 모델인 [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html)는 12월 1일부터 Trusted Access로 제한 제공 |
+| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | OpenAI Daybreak Red 승인과 OpenAI의 추가 정책 심사 필요 | Amazon Bedrock에서 2026년 12월 21일부터 제한 제공. 이전 모델인 [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html)는 12월 1일부터 적격 고객으로 제한 제공 |
 
 **운영 시사점:**
 

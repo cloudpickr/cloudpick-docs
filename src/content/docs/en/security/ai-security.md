@@ -102,11 +102,11 @@ From a multicloud standpoint, the agent runtime (a managed agent platform or sel
 | Azure | [Microsoft Defender runtime protection for local AI agents](https://news.microsoft.com/events/ignite/2026/book-of-news) | GA for supported Windows agents according to the Ignite 2026 announcement. Defender for Endpoint P2 provides Audit and Block modes. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) lists the feature as Preview |
 | Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | Configurable blocking thresholds per safety category |
 | Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | Prompt injection and jailbreak detection, responsible AI, and sensitive data filters. Screening for images embedded in supported documents (GA). Data residency enforcement in project-level floor settings is GA. Filter versions v1 and v2 are Retired (v1 remains Stable in one region). Existing templates that specify a retired version use the region’s Stable version |
-| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **GA May 2026.** A Gemini-based autonomous security platform integrating Wiz, Mandiant, and Security Operations. Threat modeling, automated response, continuous monitoring |
-| OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Content moderation, PII detection, prompt injection defense |
+| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **Announced May 2026.** An autonomous security platform combining Gemini and other frontier models with Wiz, CodeMender, and Mandiant. Four-step Prepare, Scan, Remediate, Monitor framework |
+| OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | Content moderation (including images), PII detection, prompt injection detection, topic management |
 
 :::caution[Bedrock Automated Reasoning limitations]
-Automated Reasoning checks currently support **English (US) only**, detect mode only, and no streaming. For Korean-language workloads, pair it with other hallucination detection methods (e.g., RAG-based verification).
+Automated Reasoning checks currently support **English (US) only** and do not support streaming APIs, so complete responses must be validated. For workloads in languages other than English (US), pair it with other hallucination detection methods (e.g., RAG-based verification).
 :::
 
 ### Model-Level Guardrails and Access Controls
@@ -117,7 +117,7 @@ Automated Reasoning checks currently support **English (US) only**, detect mode 
 | --- | --- | --- |
 | [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | Safeguards apply to cybersecurity and biology requests | GA (November 9, 2026). Amazon Bedrock supports [inference profiles that route only to EU Regions](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) (December 23, 2026) |
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Uses different safeguards from Fable | Limited to organizations approved through Anthropic verification programs. Preview on Amazon Bedrock |
-| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | Requires OpenAI Daybreak Red approval and an additional OpenAI policy check | Restricted availability on Amazon Bedrock since December 21, 2026. Its predecessor, [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html), has had restricted availability through Trusted Access since December 1 |
+| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | Requires OpenAI Daybreak Red approval and an additional OpenAI policy check | Restricted availability on Amazon Bedrock since December 21, 2026. Its predecessor, [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html), has been available to eligible customers only since December 1 |
 
 **Operational implications:**
 

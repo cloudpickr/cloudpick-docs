@@ -1,6 +1,6 @@
 ---
 title: "ISMAP (Japan Government Cloud Security Assessment)"
-description: "Covers the overview, registration process, the distinction between ISMAP and ISMAP-LIU, hyperscaler registration status, and implications for foreign companies of Japan's cloud security assessment program for government information systems (ISMAP)."
+description: "Covers the overview, registration process, the distinction between ISMAP and ISMAP-LIU, registration examples for major services, and implications for foreign companies of Japan's cloud security assessment program for government information systems (ISMAP)."
 ---
 
 > Last reviewed: September 2026
@@ -43,19 +43,21 @@ ISMAP-LIU (ISMAP for Low-Impact Use) was introduced in November 2022 for SaaS us
 The ISMAP-LIU pre-application procedure ended on April 1, 2025. Applicants declare the intended uses and information handled when they apply. The ISMAP and ISMAP-LIU registration rules revised on December 4, 2026 also changed Form 1 for registration and renewal, with a six-month transition for the previous form.
 :::
 
-## Registration Status of Hyperscalers and Major Providers (as of September 2026)
+## Registration Examples from Hyperscalers and Other Providers
 
-| Provider | Registration status | Notes |
+These are registrations disclosed by providers for specific services. Check the official list for current validity and scope when procuring a service.
+
+| Provider | Registration example | Notes |
 | --- | --- | --- |
-| AWS | Registered (includes Tokyo and Osaka regions, numerous services) | Has maintained registration since the early days of the ISMAP program, with renewal repeated before each expiry |
-| Microsoft Azure | Registered (includes Japan East/Japan West and contractually available overseas regions) | Related services such as Microsoft 365 are also registered |
-| Google Cloud | Registered (individual services such as Looker are also registered progressively) | Registration timing can differ by service, so check the latest list |
-| Oracle Cloud Infrastructure (OCI) | Registered (initially registered June 2021, subsequently expanded to PaaS, Exadata Cloud@Customer, etc.) | |
-| Sakura Internet (さくらのクラウド) | Registered (December 2021) | The first domestic Japanese provider to also be selected as a Government Cloud provider |
-| Cloudflare | Registered (announced January 2026, effective from December 22, 2025) | Includes numerous services such as CDN/WAF, DDoS protection, Zero Trust, and Workers |
+| AWS | Amazon Web Services | See AWS compliance documentation for service scope |
+| Microsoft | Microsoft Azure, Dynamics 365, and Other Online Services | Office 365 is a separate registration example |
+| Google Cloud | Google Cloud Platform | Looker is a separate registration example |
+| Oracle | Oracle Cloud Infrastructure (OCI) | Oracle also discloses ISMAP coverage for OCI PaaS and Exadata Cloud@Customer |
+| Sakura Internet | Sakura Cloud (さくらのクラウド) | See Sakura documentation for regions, zones, and services in scope |
+| Cloudflare | Cloudflare service registration announcement (January 2026) | The announcement includes CDN, WAF, DDoS protection, Zero Trust, and Workers |
 
 :::caution
-The table above is a summary as of the time it was verified via web search. The scope, region, and validity period of registered services vary by provider and are updated from time to time. For actual procurement and design work, always verify the target service name and region directly on the [ISMAP Cloud Service List](https://www.ismap.go.jp/csm).
+When procuring or designing a system, check the service name and validity in the [ISMAP Cloud Service List](https://www.ismap.go.jp/csm?id=cloud_service_list). Check regions and capabilities in the scope statement filed for the registration.
 :::
 
 ## Gate-Like Nature: Exclusion from Public Procurement When Unregistered

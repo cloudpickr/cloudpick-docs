@@ -1,6 +1,6 @@
 ---
 title: "ISMAP (일본 정부 클라우드 보안평가)"
-description: "일본 정부 정보시스템 클라우드 보안평가 제도(ISMAP)의 개요, 등록 프로세스, ISMAP-LIU 구분, 하이퍼스케일러 등록 현황과 외국계 기업의 시사점을 정리합니다."
+description: "일본 정부 정보시스템 클라우드 보안평가 제도(ISMAP)의 개요, 등록 프로세스, ISMAP-LIU 구분, 주요 서비스 등록 사례과 외국계 기업의 시사점을 정리합니다."
 ---
 
 > 문서 기준: 2026년 9월
@@ -43,19 +43,21 @@ ISMAP-LIU(ISMAP for Low-Impact Use)는 보안 위험이 작은 업무·정보를
 2025년 4월 1일 ISMAP-LIU 사전신청 절차가 폐지됐습니다. 신청 사업자는 등록 신청 때 예상 이용 업무와 취급 정보를 신고합니다. 또한 2026년 12월 4일 개정된 ISMAP·ISMAP-LIU 등록 규칙은 등록·갱신 신청에 쓰는 양식 1을 변경하고 종전 양식에 대한 6개월 경과조치를 뒀습니다.
 :::
 
-## 하이퍼스케일러 및 주요 사업자 등록 현황 (2026년 9월 기준)
+## 하이퍼스케일러 및 주요 사업자의 등록 사례
 
-| 사업자 | 등록 현황 | 비고 |
+사업자가 공개한 서비스별 등록 사례입니다. 현재 유효기간과 대상 범위는 조달 시 공식 목록에서 확인하세요.
+
+| 사업자 | 등록 사례 | 비고 |
 | --- | --- | --- |
-| AWS | 등록됨 (도쿄·오사카 리전 포함, 다수 서비스) | ISMAP 제도 초기부터 등록 유지 (유효기간 만료 전 갱신 반복) |
-| Microsoft Azure | 등록됨 (Japan East/Japan West 및 계약상 이용 가능한 해외 리전 포함) | Microsoft 365 등 관련 서비스도 함께 등록 |
-| Google Cloud | 등록됨 (Looker 등 개별 서비스 단위로도 순차 등록) | 서비스별로 등록 시점이 다를 수 있어 최신 목록 확인 필요 |
-| Oracle Cloud Infrastructure (OCI) | 등록됨 (2021년 6월 최초 등록, 이후 PaaS·Exadata Cloud@Customer 등 확대) | |
-| Sakura Internet (さくらのクラウド) | 등록됨 (2021년 12월) | 일본 국내 사업자 중 최초로 거번먼트 클라우드 사업자에도 선정 |
-| Cloudflare | 등록됨 (2026년 1월 발표, 효력은 2025년 12월 22일부터) | CDN·WAF·DDoS 방어, Zero Trust, Workers 등 다수 서비스 포함 |
+| AWS | Amazon Web Services | 서비스별 적용 범위를 AWS 컴플라이언스 문서에서 확인 |
+| Microsoft | Microsoft Azure, Dynamics 365, and Other Online Services | Office 365는 별도 등록 사례 |
+| Google Cloud | Google Cloud Platform | Looker는 별도 등록 사례 |
+| Oracle | Oracle Cloud Infrastructure (OCI) | Oracle은 OCI PaaS와 Exadata Cloud@Customer의 ISMAP 대응도 공개 |
+| 사쿠라 인터넷 | さくらのクラウド | 사쿠라 문서에서 등록 대상 리전·존·서비스 확인 |
+| Cloudflare | Cloudflare 서비스 등록 발표 (2026년 1월) | CDN·WAF·DDoS 방어, Zero Trust, Workers 등을 적용 범위로 발표 |
 
 :::caution
-위 표는 웹 검색으로 확인한 시점 기준 요약이며, 등록 서비스 범위·리전·유효기간은 사업자별로 다르고 수시로 갱신됩니다. 실제 조달·설계 시에는 반드시 [ISMAP 클라우드 서비스 목록](https://www.ismap.go.jp/csm)에서 대상 서비스명과 리전을 직접 확인하세요.
+실제 조달·설계 시 [ISMAP 클라우드 서비스 목록](https://www.ismap.go.jp/csm?id=cloud_service_list)에서 대상 서비스명과 유효기간을 확인하고, 등록 시 제출한 적용 범위에서 리전과 기능을 확인하세요.
 :::
 
 ## 게이트 성격: 미등록 시 공공조달 배제

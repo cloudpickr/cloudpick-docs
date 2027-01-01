@@ -1,6 +1,6 @@
 ---
 title: "ISMAP（日本政府のクラウドセキュリティ評価）"
-description: "政府情報システムのためのセキュリティ評価制度（ISMAP）の概要、登録プロセス、ISMAPとISMAP-LIUの区分、ハイパースケーラーの登録状況と実務上の示唆をまとめます。"
+description: "政府情報システムのためのセキュリティ評価制度（ISMAP）の概要、登録プロセス、ISMAPとISMAP-LIUの区分、主要サービスの登録例と実務上の示唆をまとめます。"
 ---
 
 > 文書基準: 2026年9月
@@ -43,19 +43,21 @@ ISMAP-LIU（ISMAP for Low-Impact Use）は、セキュリティリスクの小�
 2025年4月1日にISMAP-LIUの事前申請が廃止されました。事業者は登録申請時に想定利用業務と取扱情報を届け出ます。また、2026年12月4日改定のISMAP・ISMAP-LIU登録規則では、登録・更新申請の様式1が改定され、旧様式に6か月間の経過措置が設けられました。
 :::
 
-## ハイパースケーラー・主要事業者の登録状況（2026年9月時点）
+## ハイパースケーラー・主要事業者の登録例
 
-| 事業者 | 登録状況 | 備考 |
+事業者が公表したサービス別の登録例です。現在の有効期間と対象範囲は、調達時に公式リストで確認してください。
+
+| 事業者 | 登録例 | 備考 |
 | --- | --- | --- |
-| AWS | 登録済み（東京・大阪リージョンを含む多数のサービス） | ISMAP制度の初期から登録を維持（有効期限満了前に更新を繰り返す） |
-| Microsoft Azure | 登録済み（Japan East/Japan West および契約上利用可能な海外リージョンを含む） | Microsoft 365などの関連サービスも併せて登録 |
-| Google Cloud | 登録済み（Lookerなど個別サービス単位でも順次登録） | サービスごとに登録時期が異なる場合があるため最新の一覧を要確認 |
-| Oracle Cloud Infrastructure（OCI） | 登録済み（2021年6月に初回登録、以降PaaS・Exadata Cloud@Customerなどに拡大） | |
-| さくらインターネット（さくらのクラウド） | 登録済み（2021年12月） | 国内事業者として初めてガバメントクラウド事業者にも選定 |
-| Cloudflare | 登録済み（2026年1月発表、効力は2025年12月22日から） | CDN・WAF・DDoS防御、Zero Trust、Workersなど多数のサービスを含む |
+| AWS | Amazon Web Services | サービスごとの対象範囲はAWSのコンプライアンス文書を参照 |
+| Microsoft | Microsoft Azure, Dynamics 365, and Other Online Services | Office 365は別の登録例 |
+| Google Cloud | Google Cloud Platform | Lookerは別の登録例 |
+| Oracle | Oracle Cloud Infrastructure（OCI） | OracleはOCI PaaSとExadata Cloud@CustomerのISMAP対応も公表 |
+| さくらインターネット | さくらのクラウド | 対象のリージョン・ゾーン・サービスはさくらの文書を参照 |
+| Cloudflare | Cloudflareサービスの登録発表（2026年1月） | CDN・WAF・DDoS防御、Zero Trust、Workersなどを対象範囲として発表 |
 
 :::caution
-上表はウェブ検索により確認した時点の要約であり、登録サービスの範囲・リージョン・有効期間は事業者ごとに異なり、随時更新されます。実際の調達・設計にあたっては、必ず[ISMAPクラウドサービスリスト](https://www.ismap.go.jp/csm)で対象サービス名とリージョンをご自身で確認してください。
+調達・設計時は [ISMAPクラウドサービスリスト](https://www.ismap.go.jp/csm?id=cloud_service_list) で対象サービス名と有効期間を確認し、登録時の言明対象範囲でリージョンと機能を確認してください。
 :::
 
 ## ゲートとしての性格 — 未登録時は公共調達から排除

@@ -32,7 +32,7 @@ Rather than concentrating investment in one or two companies, GENIAC distributes
 
 | Company/Model | Developer | Characteristics |
 | --- | --- | --- |
-| **tsuzumi 2** | NTT | Released in October 2025. Lightweight scratch-built design running on a single GPU, with RAG/fine-tuning strengths in finance, healthcare, and public sectors. Updated in May 2026 for Japanese business documents containing charts and tables |
+| **tsuzumi 2** | NTT | Release: October 2025. Lightweight scratch-built design running on a single GPU, with RAG/fine-tuning strengths in finance, healthcare, and public sectors. Updated in May 2026 for Japanese business documents containing charts and tables |
 | **cotomi v3** | NEC | In-house NEC LLM with strengths in lightweight, high-speed inference and AI agent reasoning/protocol support |
 | **Sarashina series (Sarashina2 mini / Sarashina3 mini)** | SoftBank (SB Intuitions) | Developed by SoftBank subsidiary SB Intuitions. Started finance-specific LLM R&D with Mizuho Financial Group in July 2025; Sarashina3 mini contracted for Gennai trial in May 2026 |
 | **Llama-3.1-ELYZA-JP-70B** | ELYZA (a KDDI subsidiary) | Startup from Professor Yutaka Matsuo's lab at the University of Tokyo. Became a KDDI consolidated subsidiary in April 2024 (KDDI 43.4%, group total 53.4%). General and domain-specific Japanese LLMs for enterprise and local government DX |

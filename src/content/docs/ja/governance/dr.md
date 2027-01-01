@@ -129,6 +129,10 @@ DRリージョンにコアインフラを最小/縮小規模で常時稼働さ�
 | グローバルDB | Aurora Global Database、Aurora DSQL、DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
 | 状態同期 | ElastiCache Global Datastore | Azure Managed Redis (Active Geo-Replication) | Memorystore Cross-Region | OCI Cache Cross-Region Replication |
 
+:::caution[キャッシュのクロスリージョンレプリケーションの書き込み方式]
+ElastiCache Global Datastore、Memorystore のクロスリージョンレプリケーション、OCI Cache のクロスリージョンレプリケーションでは、書き込みを受け付けるのはプライマリクラスタのみで、セカンダリクラスタは読み取り専用として非同期に複製されます。リージョン障害時はセカンダリクラスタを昇格するか、スタンドアロンクラスタに変換する必要があります。両リージョンで書き込みを受け付ける構成は、Azure Managed Redis の Active Geo-Replication がサポートします。
+:::
+
 ## DRテスト
 
 DR計画はテストしなければ意味がありません。実際の障害時に計画通りに動作するかを定期的に検証する必要があります。

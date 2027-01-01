@@ -129,6 +129,10 @@ Traffic is handled simultaneously in two regions, and if one fails, the other ab
 | Global database | Aurora Global Database, Aurora DSQL, DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
 | State synchronization | ElastiCache Global Datastore | Azure Managed Redis (Active Geo-Replication) | Memorystore Cross-Region | OCI Cache Cross-Region Replication |
 
+:::caution[Write model of cache cross-region replication]
+ElastiCache Global Datastore, Memorystore cross-region replication, and OCI Cache cross-region replication accept writes only on the primary cluster; secondary clusters are read-only and replicate asynchronously. During a regional outage, you must promote the secondary cluster or convert it to a standalone cluster. Azure Managed Redis Active Geo-Replication supports accepting writes in both regions.
+:::
+
 ## DR Testing
 
 A DR plan is meaningless if it isn't tested. You must regularly verify that it works as planned when an actual failure occurs.

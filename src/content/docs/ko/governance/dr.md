@@ -129,6 +129,10 @@ DR 리전에 핵심 인프라를 최소/축소 규모로 상시 가동하고, �
 | 글로벌 DB | Aurora Global Database, Aurora DSQL, DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
 | 상태 동기화 | ElastiCache Global Datastore | Azure Managed Redis (Active Geo-Replication) | Memorystore Cross-Region | OCI Cache Cross-Region Replication |
 
+:::caution[캐시 교차 리전 복제의 쓰기 방식]
+ElastiCache Global Datastore, Memorystore 교차 리전 복제, OCI Cache 교차 리전 복제는 기본 클러스터만 쓰기를 받고 보조 클러스터는 읽기 전용으로 비동기 복제됩니다. 리전 장애 시 보조 클러스터를 승격하거나 독립 클러스터로 전환해야 합니다. 두 리전 모두에서 쓰기를 받는 구성은 Azure Managed Redis의 Active Geo-Replication이 지원합니다.
+:::
+
 ## DR 테스트
 
 DR 계획은 테스트하지 않으면 의미가 없습니다. 실제 장애 시 계획대로 동작하는지 정기적으로 검증해야 합니다.

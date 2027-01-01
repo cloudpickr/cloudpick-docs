@@ -7,13 +7,13 @@ description: "Covers DORA's scope of application, the status of CTPP designation
 
 ## Overview
 
-**DORA (Digital Operational Resilience Act)** is a regulation that standardizes ICT risk management across the EU financial sector. Non-EU financial institutions' EU subsidiaries and branches, vendors that provide cloud/ICT services to EU financial institutions, and domestic IT suppliers that contract with them can all fall within DORA's reach. Because DORA is a Regulation, it applies directly across the EU without requiring separate implementing legislation in each member state.
+**DORA (Digital Operational Resilience Act)** is a regulation that standardizes ICT risk management across the EU financial sector. Non-EU financial institutions' EU subsidiaries and branches, vendors that provide cloud/ICT services to EU financial institutions, and IT suppliers that contract with them can all fall within DORA's reach. Because DORA is a Regulation, it applies directly across the EU without requiring separate implementing legislation in each member state.
 
 ## Applicability and Scope
 
 DORA entered into force on January 16, 2023, and **has applied since January 17, 2025**.
 
-- **Covered financial entities**: EU-regulated financial entities across 20 categories (per the EU Commission's 2026 review document), estimated at around 20,000, including banks, insurers, investment firms, payment institutions, and crypto-asset service providers. Supervision is divided by category among the EBA (European Banking Authority), EIOPA (European Insurance and Occupational Pensions Authority), and ESMA (European Securities and Markets Authority) — collectively, the **ESAs (European Supervisory Authorities)**.
+- **Covered financial entities**: EU-regulated financial entities across 20 categories (under DORA Article 2), estimated at approximately 22,000, including banks, insurers, investment firms, payment institutions, and crypto-asset service providers. Supervision is divided by category among the EBA (European Banking Authority), EIOPA (European Insurance and Occupational Pensions Authority), and ESMA (European Securities and Markets Authority) — collectively, the **ESAs (European Supervisory Authorities)**.
 - **Covered ICT third-party providers**: ICT service providers (cloud, data center, software vendors, etc.) that support "critical or important functions" for the above financial entities are also indirectly subject to DORA requirements. This is because financial entities must reflect DORA-mandated clauses (access rights, audit rights, termination clauses, etc.) in their contracts with these providers.
 
 :::note
@@ -76,6 +76,6 @@ The specific methodology for concentration-risk assessment and exit-strategy dev
 - [EUR-Lex — DORA (Regulation (EU) 2022/2554)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj)
 - [EIOPA — Digital Operational Resilience Act](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESMA — Digital Operational Resilience Act](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora)
-- [ESAs — Critical ICT Third-Party Provider (CTPP) Designation Announcement (2025.11)](https://www.lexology.com/library/detail.aspx?g=b3331558-10d0-4936-b215-4cfb1c2b33d6)
-- [AWS Security Blog — On AWS's Designation as a Critical Third-Party Provider Under DORA](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation)
+- [EIOPA — ESAs Inaugural Critical ICT Third-Party Provider (CTPP) Designation Announcement (2025.11)](https://www.eiopa.europa.eu/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital-2025-11-18_en)
+- [AWS Security Blog — On AWS's Designation as a Critical Third-Party Provider Under DORA](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation/)
 - [Microsoft — What Is DORA](https://learn.microsoft.com/en-us/compliance/dora/dora-what-is-dora)

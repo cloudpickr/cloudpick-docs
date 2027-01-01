@@ -7,13 +7,13 @@ description: "DORAの適用対象、CTPP指定状況、ICTリスク管理・集�
 
 ## 概要
 
-**DORA（Digital Operational Resilience Act、デジタル運用レジリエンス法）** は、EU金融業界のICTリスク管理を標準化する規則です。非EU金融機関のEU現地法人・支店、EU金融機関にクラウド・ICTサービスを提供するベンダー、そしてこれらと契約する自国のIT供給会社は、いずれもDORAの影響範囲に入り得ます。DORAは規則（Regulation）であるため、各加盟国の別途立法なしにEU全域に直接適用されます。
+**DORA（Digital Operational Resilience Act、デジタル運用レジリエンス法）** は、EU金融業界のICTリスク管理を標準化する規則です。非EU金融機関のEU現地法人・支店、EU金融機関にクラウド・ICTサービスを提供するベンダー、そしてこれらと契約するIT供給会社は、いずれもDORAの影響範囲に入り得ます。DORAは規則（Regulation）であるため、各加盟国の別途立法なしにEU全域に直接適用されます。
 
 ## 適用開始と対象
 
 DORAは2023年1月16日に発効し、**2025年1月17日から適用**されました。
 
-- **対象金融機関**: 銀行、保険会社、投資会社、決済機関、暗号資産サービス提供者など20類型（EU欧州委員会の2026年レビュー文書に基づく）、約2万社と推定されるEU規制対象金融機関。監督はEBA（欧州銀行監督機構）・EIOPA（欧州保険年金監督機構）・ESMA（欧州証券市場監督機構）、すなわち**ESAs（European Supervisory Authorities）** が類型別に分担します。
+- **対象金融機関**: 銀行、保険会社、投資会社、決済機関、暗号資産サービス提供者など20類型（DORA第2条に基づく）、約2万2千社と推定されるEU規制対象金融機関。監督はEBA（欧州銀行監督機構）・EIOPA（欧州保険年金監督機構）・ESMA（欧州証券市場監督機構）、すなわち**ESAs（European Supervisory Authorities）** が類型別に分担します。
 - **対象ICT第三者提供者**: 上記金融機関に「重要または必須の機能」を支援するICTサービス提供者（クラウド、データセンター、ソフトウェアベンダーなど）も、間接的にDORA要件の適用を受けます。金融機関がこれらの提供者と締結する契約に、DORAが要求する条項（アクセス権、監査権、終了条項など）を反映する必要があるためです。
 
 :::note
@@ -76,6 +76,6 @@ DORAにおいてクラウドアーキテクチャと最も直接的に結びつ�
 - [EUR-Lex — DORA (Regulation (EU) 2022/2554)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj)
 - [EIOPA — Digital Operational Resilience Act](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESMA — Digital Operational Resilience Act](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora)
-- [ESAs — 重要ICT第三者提供者（CTPP）指定発表（2025.11）](https://www.lexology.com/library/detail.aspx?g=b3331558-10d0-4936-b215-4cfb1c2b33d6)
-- [AWS Security Blog — DORA CTPP指定関連](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation)
+- [EIOPA — ESAs最初の重要ICT第三者提供者（CTPP）指定発表（2025.11）](https://www.eiopa.europa.eu/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital-2025-11-18_en)
+- [AWS Security Blog — DORA CTPP指定関連](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation/)
 - [Microsoft — DORAとは何か](https://learn.microsoft.com/en-us/compliance/dora/dora-what-is-dora)

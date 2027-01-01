@@ -91,16 +91,16 @@ Only critical metrics are centrally aggregated; detailed logs stay in place.
 
 ## 3rd-Party Platform Comparison
 
-Most organizations use a 3rd-party platform to unify observability across multiple clouds.
+A third-party platform can bring observability data from multiple clouds into one interface.
 
 | Platform | Characteristics | Notes |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | Unified dashboards, broad integrations, strong APM | SaaS-focused |
-| [New Relic](https://newrelic.com/) | Full-stack APM, usage-based pricing | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AI-based automatic anomaly detection (Davis AI) | Enterprise |
-| [Splunk](https://www.splunk.com/) | Strong log analysis, integrated security analytics (SIEM) | Enterprise |
-| [Elastic Observability](https://www.elastic.co/observability) | Open-source based, flexible deployment | Self-hosting possible |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Managed Prometheus/Loki/Tempo | OpenTelemetry-friendly |
+| [Datadog](https://www.datadoghq.com/) | Dashboards, cloud integrations, and APM | SaaS |
+| [New Relic](https://newrelic.com/) | Full-stack APM, priced by data ingestion plus users or compute | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Anomaly detection and root cause analysis with Dynatrace Intelligence | Enterprise |
+| [Splunk](https://www.splunk.com/) | Observability Cloud APM and Splunk Platform log integration | Enterprise |
+| [Elastic Observability](https://www.elastic.co/observability) | Log, metric, and trace analysis | Self-hosting available |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | Managed Prometheus metrics, Loki logs, and Tempo traces | Supports OpenTelemetry ingestion |
 
 ## Self-Built Stack
 
@@ -109,7 +109,7 @@ If cloud portability and cost control matter, you can build an open-source stack
 | Area | Open source |
 | --- | --- |
 | Metrics | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| Logs | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| Logs | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/), [OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
 | Traces | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | Dashboards | [Grafana](https://grafana.com/) |
 | Collectors | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |
@@ -118,14 +118,14 @@ CNCF's [Cloud Native Landscape — Observability](https://landscape.cncf.io/guid
 
 ## Cost Considerations
 
-Observability cost is generally proportional to **volume collected (GB)** and **retention period (days)**. In a multicloud setting, you also need to consider egress cost.
+When estimating observability costs, check ingestion, retention, and query charges separately for each platform. Include egress costs for cross-cloud transfers.
 
 ### Key Cost Drivers
 
-- **Log volume** — Can vary by 10x depending on the application log level (DEBUG vs ERROR)
-- **Metric cardinality** — More tag combinations increase storage cost (e.g., per-user-ID metrics)
-- **Trace sampling** — Storing only 1-10% of all traces can still be sufficient for analysis
-- **Cross-cloud egress** — With the Fan-in pattern, several TB of data can move each month
+- **Log ingestion** — Measure volume by environment, since log levels influence which events are stored
+- **Metric cardinality** — Each unique label combination adds a time series (for example, metrics labeled by user ID)
+- **Trace sampling** — Test a policy that reduces storage while retaining the error and latency cases you need
+- **Cross-cloud egress** — Check transfer volume and egress rates for each cloud in a fan-in design
 
 ### Cost Reduction Strategies
 
@@ -151,7 +151,7 @@ Looking at AWS CloudWatch, Azure Monitor, and Google Cloud Cloud Monitoring sepa
 - Convert each vendor's native metrics to OTel or Prometheus format
 - Route alerts to a shared tool such as PagerDuty or Jira Service Management
 - Standardize tags/labels so the dashboard can filter by vendor
-- Cost: 3rd-party SaaS bills by collection volume, so log volume needs to be managed
+- Cost: Check each platform’s billing units and manage log volume
 
 ## Implementation Checklist
 
@@ -176,8 +176,8 @@ Items to check when adopting multicloud observability:
 ## Common Mistakes
 
 - **Sending all logs to the central platform at DEBUG level** — Collection cost explodes. Establish a log-level policy per environment (WARN and above in production).
-- **Using high-cardinality values (user ID, request ID) in metric tags** — Time-series explosion drastically worsens storage cost and query performance.
-- **Running traces at 100% sampling** — Most normal requests have low analytical value. Tail sampling (storing only errors/slow requests) can cut costs by 90%+.
+- **Using high-cardinality metric labels** — Values such as user IDs and request IDs increase the number of time series. Check whether logs or traces can serve detailed analysis.
+- **Storing every trace without a sampling policy** — To reduce storage, configure tail sampling to retain cases such as errors and high latency. Measure Collector capacity and the actual retention rate.
 
 ## Related Documents
 

@@ -91,16 +91,16 @@ graph LR
 
 ## 3rd Party 플랫폼 비교
 
-대부분의 조직은 여러 클라우드에서 관찰가능성을 통합하기 위해 3rd party 플랫폼을 사용합니다.
+서드파티 플랫폼을 사용하면 여러 클라우드의 관찰가능성 데이터를 한 도구에서 조회할 수 있습니다.
 
 | 플랫폼 | 특징 | 참고 |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | 통합 대시보드, 광범위한 통합, APM 강점 | SaaS 위주 |
-| [New Relic](https://newrelic.com/) | 전체 스택 APM, 사용량 기반 가격 | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AI 기반 자동 이상 탐지 (Davis AI) | 엔터프라이즈 |
-| [Splunk](https://www.splunk.com/) | 로그 분석 강점, 보안 분석(SIEM) 통합 | 엔터프라이즈 |
-| [Elastic Observability](https://www.elastic.co/observability) | 오픈소스 기반, 유연한 배포 | 셀프 호스팅 가능 |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Prometheus/Loki/Tempo 관리형 | OpenTelemetry 친화적 |
+| [Datadog](https://www.datadoghq.com/) | 대시보드, 클라우드 통합, APM | SaaS |
+| [New Relic](https://newrelic.com/) | 전체 스택 APM, 데이터 수집량과 사용자 또는 컴퓨팅 기준 요금 | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Dynatrace Intelligence의 이상 탐지와 근본 원인 분석 | 엔터프라이즈 |
+| [Splunk](https://www.splunk.com/) | Observability Cloud의 APM, Splunk Platform 로그 연동 | 엔터프라이즈 |
+| [Elastic Observability](https://www.elastic.co/observability) | 로그·메트릭·트레이스 분석 | 셀프 호스팅 가능 |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | 관리형 Prometheus 메트릭, Loki 로그, Tempo 트레이스 | OpenTelemetry 수집 지원 |
 
 ## 자체 구축 스택
 
@@ -109,7 +109,7 @@ graph LR
 | 영역 | 오픈소스 |
 | --- | --- |
 | 메트릭 | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| 로그 | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| 로그 | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/), [OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
 | 트레이스 | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | 대시보드 | [Grafana](https://grafana.com/) |
 | 수집기 | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |
@@ -118,14 +118,14 @@ CNCF의 [Cloud Native Landscape — Observability](https://landscape.cncf.io/gui
 
 ## 비용 고려사항
 
-관찰가능성 비용은 보통 **수집량(GB)** 과 **보존 기간(일)** 에 비례합니다. 멀티클라우드에서는 이그레스 비용까지 고려해야 합니다.
+관찰가능성 비용을 산정할 때 플랫폼별 수집, 보존, 쿼리 요금을 구분해서 확인하세요. 클라우드 간 전송에는 이그레스 비용도 고려해야 합니다.
 
 ### 주요 비용 요인
 
-- **로그 수집량** — 애플리케이션 로그 레벨(DEBUG vs ERROR)에 따라 10배 차이
-- **메트릭 카디널리티** — 태그 조합이 많을수록 저장 비용 증가 (예: 사용자 ID별 메트릭)
-- **트레이스 샘플링** — 전체 트레이스의 1–10%만 저장해도 분석 가능
-- **크로스 클라우드 이그레스** — Fan-in 패턴 시 매월 수 TB의 데이터가 이동
+- **로그 수집량** — 로그 레벨에 따라 저장하는 이벤트가 달라지므로 환경별 수집량을 측정
+- **메트릭 카디널리티** — 고유한 레이블 조합이 늘수록 시계열 수 증가 (예: 사용자 ID별 메트릭)
+- **트레이스 샘플링** — 필요한 오류와 지연 사례를 보존하면서 저장량을 줄이는 정책을 검증
+- **클라우드 간 이그레스** — Fan-in의 클라우드별 전송량과 이그레스 요율을 확인
 
 ### 비용 절감 전략
 
@@ -151,7 +151,7 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 - 각 벤더의 네이티브 메트릭을 OTel 또는 Prometheus 형식으로 변환
 - 알림을 공통 도구(PagerDuty, Jira Service Management 등)로 라우팅
 - 대시보드에서 벤더별 필터링 가능하도록 태그/라벨 표준화
-- 비용: 서드파티 SaaS는 데이터 수집량 기반 과금이므로 로그 볼륨 관리 필요
+- 비용: 플랫폼별 과금 단위를 확인하고 로그 볼륨 관리
 
 ## 구현 체크리스트
 
@@ -176,8 +176,8 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 ## 자주 하는 실수
 
 - **모든 로그를 DEBUG 레벨로 중앙 플랫폼에 전송** — 수집 비용이 폭증합니다. 환경별 로그 레벨 정책(프로덕션은 WARN 이상)을 수립하세요.
-- **메트릭 태그에 고카디널리티 값(사용자 ID, 요청 ID) 사용** — 시계열 폭발로 저장 비용과 쿼리 성능이 급격히 악화됩니다.
-- **트레이스를 100% 샘플링으로 운영** — 대부분의 정상 요청은 분석 가치가 낮습니다. 테일 샘플링(에러/느린 요청만 저장)으로 비용을 90% 이상 절감할 수 있습니다.
+- **메트릭 태그에 고카디널리티 값 사용** — 사용자 ID나 요청 ID 같은 값은 시계열 수를 늘립니다. 상세 분석은 로그나 트레이스로 처리할 수 있는지 검토하세요.
+- **샘플링 정책 없이 모든 트레이스 저장** — 저장량을 줄일 필요가 있다면 테일 샘플링에서 오류·고지연 등 보존 조건을 설정합니다. 수집기 용량과 실제 보존율을 측정하세요.
 
 ## 관련 문서
 

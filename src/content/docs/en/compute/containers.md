@@ -123,27 +123,27 @@ Device plugins, GPU sharing (MIG/MPS/time-slicing), quotas, gang scheduling, and
 
 ## Container runtime transition
 
-Since Dockershim was removed in Kubernetes 1.24, **containerd** has become the de facto standard runtime. Following the containerd 1.6 EOL in August 2025, the shift to **containerd 2.x** has accelerated in earnest.
+Kubernetes removed Dockershim in 1.24. Support for containerd 1.6 ended in August 2025. For nodes using containerd, check the provider’s support schedule and 2.x compatibility.
 
 ### Key changes in containerd 2.x
 
 | Change | Impact | Response |
 | --- | --- | --- |
-| Docker Image Manifest Schema 1 disabled by default (2.0), fully removed (2.1) | Very old images (built before 2017) fail to pull. containerd 2.0 can re-enable it via an environment variable, but it's removed in 2.1. Managed K8s node images may have limited ability to re-enable this depending on vendor/version | Check schema version with `docker manifest inspect`. Rebuild as Schema 2 or OCI images. Check vendor node OS/runtime release notes |
-| CRI plugin configuration structure changed | May not be compatible with the existing `containerd config.toml` | Validate configuration migration before upgrading nodes |
-| New sandbox API | Improved pod isolation | Handled by the vendor when using managed K8s |
+| Docker Image Manifest Schema 1 disabled by default (2.0), removed (2.1) | Default settings prevent pulling Schema 1 images | Inspect manifests with `docker manifest inspect` and rebuild as Schema 2 or OCI images |
+| CRI plugin configuration structure changed | containerd 2.0 automatically converts version 2 configuration to version 3 | Validate the resulting configuration before upgrading nodes |
+| Sandbox service stabilized | The CRI plugin uses the sandbox controller by default | Validate custom runtime configuration |
 
 ### Runtime status by vendor
 
 | Vendor | Default runtime | Notes |
 | --- | --- | --- |
-| AWS EKS | containerd | Automatic AMI updates transition to containerd 2.x |
-| Azure AKS | containerd (Azure Linux 3.0) | Azure Linux 3.0 is default from AKS 1.32+. Azure Linux 2.0 reaches EOL 2025.11 |
-| Google Cloud GKE | containerd | Automatically managed via COS (Container-Optimized OS) |
-| OCI OKE | containerd (Oracle Linux 8/9) | Transitions via node pool OS image upgrades |
+| AWS EKS | containerd | Check the runtime version for each EKS-optimized AMI release |
+| Azure AKS | containerd | The AzureLinux OS SKU defaults to Azure Linux 3.0 on Kubernetes 1.32 and later. Azure Linux 2.0 support ended in November 2025. |
+| Google Cloud GKE | containerd | Container-Optimized OS and Ubuntu node images available |
+| OCI OKE | Depends on node image | Oracle Linux 8 platform images use CRI-O |
 
 :::caution
-**If you're using Docker Schema 1 images**, pulls will fail on containerd 2.x. Search your registry for images with `mediaType: "application/vnd.docker.distribution.manifest.v1+json"` and rebuild them.
+**Docker Schema 1 images** should be rebuilt before upgrading. Signed Schema 1 manifests use the media type `application/vnd.docker.distribution.manifest.v1+prettyjws`.
 :::
 
 ## Kubernetes production-readiness checklist

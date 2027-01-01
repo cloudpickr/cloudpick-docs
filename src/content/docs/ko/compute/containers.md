@@ -123,27 +123,27 @@ GPU 노드 풀의 device plugin·GPU 공유(MIG/MPS/time-slicing)·쿼터·gang 
 
 ## 컨테이너 런타임 전환
 
-Kubernetes 1.24에서 Dockershim이 제거된 이후 **containerd**가 사실상 표준 런타임입니다. 2025년 8월 containerd 1.6 EOL을 기점으로 **containerd 2.x** 전환이 본격화되었습니다.
+Kubernetes 1.24에서 Dockershim이 제거되었습니다. containerd 1.6의 지원은 2025년 8월에 종료되었으므로, containerd를 쓰는 노드는 공급업체 지원 일정과 2.x 호환성을 확인하세요.
 
 ### containerd 2.x 주요 변경
 
 | 변경 | 영향 | 대응 |
 | --- | --- | --- |
-| Docker Image Manifest Schema 1 기본 비활성화 (2.0), 완전 제거 (2.1) | 매우 오래된 이미지(2017년 이전 빌드)가 Pull 실패. containerd 2.0은 환경 변수로 재활성화할 수 있으나 2.1에서 제거. 관리형 K8s 노드 이미지는 벤더·버전에 따라 재활성화가 제한될 수 있음 | `docker manifest inspect`로 Schema 버전 확인. Schema 2 또는 OCI 이미지로 재빌드. 벤더 노드 OS/런타임 릴리스 노트 확인 |
-| CRI 플러그인 설정 구조 변경 | 기존 `containerd config.toml` 호환 불가 가능 | 노드 업그레이드 전 설정 마이그레이션 검증 |
-| 새 샌드박스(sandbox) API | 향상된 Pod 격리 | 관리형 K8s 사용 시 벤더가 처리 |
+| Docker Image Manifest Schema 1 기본 비활성화 (2.0), 제거 (2.1) | Schema 1 이미지는 기본 설정에서 가져올 수 없음 | `docker manifest inspect` 로 매니페스트를 확인하고 Schema 2 또는 OCI 이미지로 재빌드 |
+| CRI 플러그인 설정 구조 변경 | containerd 2.0에서 버전 2 설정은 버전 3 형식으로 자동 변환 | 노드 업그레이드 전에 적용될 설정 검증 |
+| 샌드박스 서비스 안정화 | CRI 플러그인은 기본적으로 샌드박스 컨트롤러 사용 | 사용자 정의 런타임 설정 검증 |
 
 ### 벤더별 런타임 현황
 
 | 벤더 | 기본 런타임 | 비고 |
 | --- | --- | --- |
-| AWS EKS | containerd | AMI 자동 업데이트로 containerd 2.x 전환 |
-| Azure AKS | containerd (Azure Linux 3.0) | AKS 1.32+부터 Azure Linux 3.0 기본. Azure Linux 2.0은 2025.11 EOL |
-| Google Cloud GKE | containerd | COS(Container-Optimized OS) 자동 관리 |
-| OCI OKE | containerd (Oracle Linux 8/9) | 노드 풀 OS 이미지 업그레이드로 전환 |
+| AWS EKS | containerd | EKS 최적화 AMI 릴리스별 런타임 버전 확인 |
+| Azure AKS | containerd | AzureLinux OS SKU는 Kubernetes 1.32 이상에서 Azure Linux 3.0 기본. Azure Linux 2.0은 2025년 11월 지원 종료 |
+| Google Cloud GKE | containerd | Container-Optimized OS 및 Ubuntu 노드 이미지 제공 |
+| OCI OKE | 노드 이미지에 따라 다름 | Oracle Linux 8 플랫폼 이미지에는 CRI-O 사용 |
 
 :::caution
-**Docker Schema 1 이미지를 사용 중이라면** containerd 2.x에서 Pull이 실패합니다. 레지스트리에서 `mediaType: "application/vnd.docker.distribution.manifest.v1+json"` 이미지를 검색하고 재빌드하세요.
+**Docker Schema 1 이미지**는 업그레이드 전에 재빌드하세요. 서명된 Schema 1 매니페스트의 미디어 유형은 `application/vnd.docker.distribution.manifest.v1+prettyjws` 입니다.
 :::
 
 ## Kubernetes 프로덕션 준비 체크리스트

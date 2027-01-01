@@ -91,16 +91,16 @@ graph LR
 
 ## サードパーティプラットフォーム比較
 
-ほとんどの組織は、複数のクラウドで可観測性を統合するためにサードパーティプラットフォームを使用します。
+サードパーティプラットフォームを使うと、複数のクラウドの可観測性データを1つのツールで参照できます。
 
 | プラットフォーム | 特徴 | 備考 |
 | --- | --- | --- |
-| [Datadog](https://www.datadoghq.com/) | 統合ダッシュボード、幅広い連携、APMに強み | SaaS中心 |
-| [New Relic](https://newrelic.com/) | フルスタックAPM、使用量ベースの価格 | SaaS |
-| [Dynatrace](https://www.dynatrace.com/) | AIベースの自動異常検知（Davis AI） | エンタープライズ |
-| [Splunk](https://www.splunk.com/) | ログ分析に強み、セキュリティ分析（SIEM）統合 | エンタープライズ |
-| [Elastic Observability](https://www.elastic.co/observability) | オープンソースベース、柔軟な展開 | セルフホスティング可能 |
-| [Grafana Cloud](https://grafana.com/products/cloud/) | Prometheus/Loki/Tempoのマネージド版 | OpenTelemetryフレンドリー |
+| [Datadog](https://www.datadoghq.com/) | ダッシュボード、クラウド連携、APM | SaaS |
+| [New Relic](https://newrelic.com/) | フルスタックAPM、データ取り込み量とユーザーまたはコンピューティングに基づく課金 | SaaS |
+| [Dynatrace](https://www.dynatrace.com/) | Dynatrace Intelligenceによる異常検知と根本原因分析 | エンタープライズ |
+| [Splunk](https://www.splunk.com/) | Observability CloudのAPM、Splunk Platformのログ連携 | エンタープライズ |
+| [Elastic Observability](https://www.elastic.co/observability) | ログ、メトリクス、トレース分析 | セルフホスティング可能 |
+| [Grafana Cloud](https://grafana.com/products/cloud/) | マネージドPrometheusメトリクス、Lokiログ、Tempoトレース | OpenTelemetry取り込みをサポート |
 
 ## 自前構築スタック
 
@@ -109,7 +109,7 @@ graph LR
 | 領域 | オープンソース |
 | --- | --- |
 | メトリクス | [Prometheus](https://prometheus.io/), [Thanos](https://thanos.io/), [VictoriaMetrics](https://victoriametrics.com/) |
-| ログ | [Elasticsearch/OpenSearch](https://opensearch.org/), [Loki](https://grafana.com/oss/loki/) |
+| ログ | [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/)、[OpenSearch](https://opensearch.org/)、[Loki](https://grafana.com/oss/loki/) |
 | トレース | [Jaeger](https://www.jaegertracing.io/), [Tempo](https://grafana.com/oss/tempo/) |
 | ダッシュボード | [Grafana](https://grafana.com/) |
 | コレクター | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Fluent Bit](https://fluentbit.io/) |
@@ -118,14 +118,14 @@ CNCFの[Cloud Native Landscape — Observability](https://landscape.cncf.io/guid
 
 ## コストに関する考慮事項
 
-可観測性のコストは通常、**収集量**（GB）と**保存期間**（日数）に比例します。マルチクラウドではイグレスコストまで考慮する必要があります。
+可観測性のコストを見積もる際は、プラットフォームごとの取り込み、保持、クエリの料金を分けて確認します。クラウド間の転送ではイグレス料金も考慮します。
 
 ### 主なコスト要因
 
-- **ログ収集量** — アプリケーションのログレベル（DEBUG vs ERROR）によって10倍の差
-- **メトリクスカーディナリティ** — タグの組み合わせが多いほど保存コストが増加（例: ユーザーID別メトリクス）
-- **トレースサンプリング** — 全トレースの1〜10%のみ保存しても分析可能
-- **クロスクラウドイグレス** — Fan-inパターンでは毎月数TBのデータが移動
+- **ログ取り込み量** — ログレベルによって保存されるイベントが変わるため、環境ごとに取り込み量を測定
+- **メトリクスのカーディナリティ** — 一意のラベルの組み合わせが増えると時系列数も増加 (例: ユーザーID別メトリクス)
+- **トレースサンプリング** — 必要なエラーと遅延の事例を保持しながら保存量を抑えるポリシーを検証
+- **クラウド間イグレス** — Fan-in構成でクラウドごとの転送量とイグレス料金を確認
 
 ### コスト削減戦略
 
@@ -151,7 +151,7 @@ AWS CloudWatch、Azure Monitor、Google Cloud Monitoringを個別に確認する
 - 各ベンダーのネイティブメトリクスをOTelまたはPrometheus形式に変換
 - アラートを共通ツール (PagerDuty、Jira Service Managementなど) に転送
 - ダッシュボードでベンダー別フィルタリングが可能なようにタグ/ラベルを標準化
-- コスト: サードパーティSaaSはデータ収集量ベースの課金のため、ログボリュームの管理が必要
+- コスト: プラットフォームごとの課金単位を確認し、ログ量を管理
 
 ## 実装チェックリスト
 
@@ -176,8 +176,8 @@ AWS CloudWatch、Azure Monitor、Google Cloud Monitoringを個別に確認する
 ## よくある間違い
 
 - **すべてのログをDEBUGレベルで中央プラットフォームに送信** — 収集コストが急増します。環境別のログレベルポリシー(本番はWARN以上)を策定してください。
-- **メトリクスタグに高カーディナリティの値(ユーザーID、リクエストID)を使用** — 時系列の爆発により保存コストとクエリ性能が急激に悪化します。
-- **トレースを100%サンプリングで運用** — ほとんどの正常なリクエストは分析価値が低いです。テールサンプリング(エラー/低速リクエストのみ保存)でコストを90%以上削減できます。
+- **高カーディナリティのメトリクスラベルを使う** — ユーザーIDやリクエストIDなどの値は時系列数を増やします。詳細分析にログやトレースを使えるか検討してください。
+- **サンプリングポリシーなしですべてのトレースを保存** — 保存量を抑える必要がある場合は、テールサンプリングでエラーや高遅延などの保持条件を設定します。Collectorの容量と実際の保持率を測定してください。
 
 ## 関連ドキュメント
 

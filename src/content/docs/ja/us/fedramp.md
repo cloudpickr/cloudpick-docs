@@ -56,26 +56,26 @@ FedRAMP HighおよびDoD要件を満たそうとするワークロードは、�
 | **Google Assured Workloads** | 専用の物理インフラの代わりに、商用Google Cloud上でデータ所在・アクセス・人員統制を適用。規制データ境界としてFedRAMP Moderate・HighとIL2、IL4、IL5を提供 |
 | **OCI Government Cloud** | US Gov East(Ashburn)とUS Gov West(Phoenix)でFedRAMP HighとDISA Impact Level 4の認可を取得。Oracleは2026年10月27日、マルチクラウドAI DatabaseサービスのFedRAMP Class D認証取得計画を発表しており、取得は確認されていない |
 
-## CMMC 2.0およびDoD SRG Impact Level
+## CMMCおよびDoD SRG Impact Level
 
-**CMMC 2.0**(Cybersecurity Maturity Model Certification)は、国防総省(DoD)のサプライチェーン契約業者に適用されるサイバーセキュリティ認証制度で、3段階で構成されています。
+**CMMC**(Cybersecurity Maturity Model Certification)は、国防サプライチェーン契約業者によるFCI・CUIの保護を評価する制度です。32 CFR Part 170は2024年12月16日に発効し、Level 1自己評価、Level 2自己評価またはC3PAO評価、Level 3 DIBCAC評価を定めています。
 
-- **Level 1 (Foundational)**: FCI(連邦契約情報)を扱う業者向け、自己評価
-- **Level 2 (Advanced)**: CUIを扱う業者向け、NIST SP 800-171ベース、大半はC3PAO(第三者評価機関)による認証が必要
-- **Level 3 (Expert)**: 最高機密度の情報向け、NIST SP 800-172の追加統制、政府(DIBCAC)主導の評価
+- **Level 1**: FCI保護のためのFAR 52.204-21の15要件。現行案内は年1回の自己評価です。
+- **Level 2**: CUI保護のためのNIST SP 800-171 Revision 2の110要件。現行案内は3年ごとの自己評価です。
+- **Level 3**: NIST SP 800-172から選定した要件とDIBCAC評価。2027年1月1日現在、Phase 1で一時停止中のため契約要件ではありません。
 
-CMMC最終規則(32 CFR Part 170)は2024年に発効し、契約に反映されるDFARS 252.204-7021改正規則は2025年11月10日から施行されました。ただし2026年9月現在、段階的施行スケジュール(Phase 2以降)は見直しのため一時保留されている状況で、**正確な施行段階は契約時点で必ず再確認が必要です。**
+DFARS 252.204-7021は2025年11月10日のDFARS変更で施行されました。Department of Warは2026年7月13日にPhase II要件を即時停止し、プログラムはPhase 1で一時停止され、Level 1・Level 2の自己評価のみを要求できます。**正確な施行段階は契約時点で必ず再確認が必要です。**
 
-**DoD Cloud Computing SRG(Security Requirements Guide) Impact Level**は、国防総省情報の機密度に応じてクラウド環境を区分します。
+**DoD Cloud Computing SRG Impact Level**は、国防情報の機密度に応じてクラウド環境を区分します。2026年6月30日時点の概要はImpact Level 2、4、5、6を用います。
 
-| Impact Level | 対象情報 | インフラ要件 |
+| Impact Level | 対象情報 | インフラ・人員要件 |
 | --- | --- | --- |
-| **IL2** | 公開可能な情報 | 商用クラウド水準 |
-| **IL4** | CUIおよび非公開の非分類情報 | 強力な論理的分離、共有インフラを許可 |
-| **IL5** | 高機密CUI、任務必須・国家安全保障システム情報 | 専用インフラ、米国市民権者による運用スタッフが必須 |
-| **IL6** | 機密(SECRET)および国家安全保障システム情報 | 完全分離環境 |
+| **IL2** | 非統制の非分類情報 | 非国家安全保障システムの最小基準はFedRAMP Moderate |
+| **IL4** | 統制対象非分類情報(CUI) | IL2を超えるアクセス人員は米国市民、米国国民、またはUS Person |
+| **IL5** | 追加保護が必要なCUI、非分類の国家安全保障システム | IL4と同じ人員の国籍要件 |
+| **IL6** | Secret以下の機密情報 | DoW専用・コミュニティ、または連邦コミュニティクラウドのみ対象 |
 
-IL1とIL3は別途存在せず(IL1は不要、IL3はIL4に統合)、FedRAMP Moderate認可がIL2の最小要件とおおむね対応します。
+FedRAMP Moderateは非国家安全保障システムの最小セキュリティ基準であり、公開済みの非分類情報はFedRAMP Moderate承認クラウドに置けます。
 
 ## 実務上の示唆
 
@@ -93,6 +93,6 @@ IL1とIL3は別途存在せず(IL1は不要、IL3はIL4に統合)、FedRAMP Mode
 - [AWS GovCloud (US)コンプライアンス](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-compliance.html)
 - [Azure Government公式ページ](https://azure.microsoft.com/en-us/explore/global-infrastructure/government/)
 - [Google Cloud Assured Workloads概要](https://cloud.google.com/assured-workloads/docs/overview)
-- [DoD Cloud Computing SRG (public.cyber.mil)](https://public.cyber.mil/dccs/)
-- [CMMC公式情報 (DoD CIO)](https://dodcio.defense.gov/cmmc/)
+- [DoD Cloud Computing SRG文書ライブラリ](https://www.cyber.mil/dccs/dccs-documents/)
+- [CMMC公式情報 (DoD CIO)](https://dodcio.defense.gov/CMMC/About/)
 - [Oracle — Multicloud AI DatabaseサービスのFedRAMP Class D認証推進発表 (2026.10)](https://www.oracle.com/news/announcement/ai-world-oracle-plans-to-expand-multicloud-ai-database-services-to-us-government-and-public-sector-workloads-2026-10-27/)

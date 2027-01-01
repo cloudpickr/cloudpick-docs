@@ -56,26 +56,26 @@ Workloads that need FedRAMP High and DoD requirements often use isolated governm
 | **Google Assured Workloads** | Applies residency, access, and personnel controls on commercial Google Cloud rather than separate physical infrastructure. Regulatory data boundaries include FedRAMP Moderate and High, and IL2, IL4, and IL5 |
 | **OCI Government Cloud** | US Gov East (Ashburn) and US Gov West (Phoenix) hold FedRAMP High and DISA Impact Level 4 authorizations. On October 27, 2026, Oracle announced plans to obtain FedRAMP Class D certification for its multicloud AI Database services; certification has not been confirmed |
 
-## CMMC 2.0 and DoD SRG Impact Levels
+## CMMC and DoD SRG Impact Levels
 
-**CMMC 2.0** (Cybersecurity Maturity Model Certification) is a cybersecurity certification program that applies to contractors in the Department of Defense (DoD) supply chain, structured across three levels.
+**CMMC** (Cybersecurity Maturity Model Certification) assesses how defense contractors protect FCI and CUI. 32 CFR Part 170 took effect on December 16, 2024, and defines Level 1 self-assessment, Level 2 self-assessment or C3PAO assessment, and Level 3 DIBCAC assessment.
 
-- **Level 1 (Foundational)**: For contractors handling FCI (Federal Contract Information); self-assessment
-- **Level 2 (Advanced)**: For contractors handling CUI; based on NIST SP 800-171; most require certification by a C3PAO (third-party assessment organization)
-- **Level 3 (Expert)**: For the highest-sensitivity information; adds NIST SP 800-172 controls; assessment led by the government (DIBCAC)
+- **Level 1**: 15 requirements in FAR 52.204-21 for FCI. Current guidance is an annual self-assessment.
+- **Level 2**: 110 requirements in NIST SP 800-171 Revision 2 for CUI. Current guidance is a self-assessment every three years.
+- **Level 3**: Selected NIST SP 800-172 requirements and a DIBCAC assessment. As of January 1, 2027, the program is paused in Phase 1, so Level 3 is not a current contract requirement.
 
-The CMMC final rule (32 CFR Part 170) took effect in 2024, and the amended DFARS 252.204-7021 rule incorporating it into contracts took effect on November 10, 2025. However, as of September 2026, the phased implementation schedule (following Phase 2) is understood to be temporarily on hold for review, so **the exact implementation phase must be reconfirmed at the time of contracting.**
+DFARS 252.204-7021 took effect through the November 10, 2025 DFARS change. On July 13, 2026, the Department of War immediately suspended Phase II requirements. The program is paused in Phase 1 and may only require Level 1 and Level 2 self-assessments. **The exact implementation phase must be reconfirmed at the time of contracting.**
 
-**DoD Cloud Computing SRG (Security Requirements Guide) Impact Levels** classify cloud environments based on the sensitivity of DoD information.
+**DoD Cloud Computing SRG Impact Levels** classify cloud environments by the sensitivity of defense information. The June 30, 2026 overview uses Impact Levels 2, 4, 5, and 6.
 
-| Impact Level | Information covered | Infrastructure requirements |
+| Impact Level | Information covered | Infrastructure and personnel |
 | --- | --- | --- |
-| **IL2** | Publicly releasable information | Commercial cloud level |
-| **IL4** | CUI and non-public unclassified information | Strong logical separation; shared infrastructure permitted |
-| **IL5** | Highly sensitive CUI, mission-critical and national security system information | Dedicated infrastructure; operational personnel must be US citizens |
-| **IL6** | Classified (SECRET) and national security system information | Fully isolated environment |
+| **IL2** | Non-controlled unclassified information | FedRAMP Moderate is the minimum baseline for non-national-security systems |
+| **IL4** | Controlled unclassified information (CUI) | Personnel with access above IL2 must be US citizens, US nationals, or US persons |
+| **IL5** | CUI requiring additional protection, including unclassified national security systems | Same personnel nationality requirement as IL4 |
+| **IL6** | Classified information up to Secret | Only DoW private, DoW community, or federal government community clouds |
 
-IL1 and IL3 do not exist as separate levels (IL1 is unnecessary; IL3 has been merged into IL4), and FedRAMP Moderate authorization roughly corresponds to the minimum requirements of IL2.
+FedRAMP Moderate is the minimum security baseline for non-national-security systems, and publicly released unclassified information may be hosted on FedRAMP Moderate approved cloud services.
 
 ## Practical Implications
 
@@ -93,6 +93,6 @@ IL1 and IL3 do not exist as separate levels (IL1 is unnecessary; IL3 has been me
 - [AWS GovCloud (US) compliance](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-compliance.html)
 - [Azure Government official page](https://azure.microsoft.com/en-us/explore/global-infrastructure/government/)
 - [Google Cloud Assured Workloads overview](https://cloud.google.com/assured-workloads/docs/overview)
-- [DoD Cloud Computing SRG (public.cyber.mil)](https://public.cyber.mil/dccs/)
-- [CMMC official information (DoD CIO)](https://dodcio.defense.gov/cmmc/)
+- [DoD Cloud Computing SRG document library](https://www.cyber.mil/dccs/dccs-documents/)
+- [CMMC official information (DoD CIO)](https://dodcio.defense.gov/CMMC/About/)
 - [Oracle — Plans to expand Multicloud AI Database services with FedRAMP Class D certification (October 2026)](https://www.oracle.com/news/announcement/ai-world-oracle-plans-to-expand-multicloud-ai-database-services-to-us-government-and-public-sector-workloads-2026-10-27/)

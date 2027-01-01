@@ -36,10 +36,10 @@ GENIACは特定の1～2社に集中投資するのではなく、多数の企業
 | **cotomi v3** | NEC | NEC独自開発のLLM。軽量・高速推論とAIエージェント向け推論・プロトコル対応に強み |
 | **Sarashinaシリーズ（Sarashina2 mini / Sarashina3 mini）** | SoftBank (SB Intuitions) | ソフトバンク傘下のSB Intuitionsが開発。2025年7月にみずほFGと金融特化LLMの研究開発を開始、2026年5月の源内試用契約モデルとしてSarashina3 miniを採用 |
 | **Llama-3.1-ELYZA-JP-70B** | ELYZA (KDDI子会社) | 東京大学松尾豊教授研究室出身のスタートアップ。2024年4月にKDDIが43.4%（グループ合計53.4%）を保有し連結子会社化。日本語汎用・領域特化LLMおよび企業・自治体DXを支援 |
-| **PLaMoシリーズ (2.0 Prime → 3.0 Prime)** | Preferred Networks (PFN) | 2026年3月にPLaMo 2.0 Primeを源内（Gennai）試用モデルとして提供開始、6月にPLaMo 3.0 Primeを正式リリース（推論/非推論モデル、コンテキスト最大25.6万トークン）。エッジ機器向けPLaMo-VL、翻訳特化PLaMo翻訳などラインアップを多角化 |
-| **Takane 32B** | Fujitsu | 富士通独自開発のLLM |
-| **Sakana AI 独自モデル群** | Sakana AI | 元Googleの研究者らが東京で創業。進化的モデルマージなど独自の研究手法を活用。2025年11月シリーズBで約320億円（約2億ドル)調達、企業価値約4,000億円（約26.5億ドル）。2026年1月Googleと戦略的パートナーシップを締結 |
-| **rinna系モデル** | rinna | 対話型キャラクターAI「AIりんな」(800万フォロワー以上)などの消費者向けサービスと、日本語特化オープンモデルの開発を並行 |
+| **PLaMoシリーズ（2.0 Prime → 3.1 Prime）** | Preferred Networks (PFN) | 2026年3月にPLaMo 2.0 Primeが源内試用モデルに選定、6月にPLaMo 3.0 Prime（推論/非推論、最大256kトークン）、10月にWeb検索・オンプレミスDeep Research対応のPLaMo 3.1 Primeをリリース。エッジ向けPLaMo-VL（4月）や翻訳特化PLaMo 3 Translateのオープンウェイト・API（11～12月）へ多角化 |
+| **Takane 32B** | Fujitsu | 富士通の企業向けLLMラインアップ（Takane）。源内試用およびさくらのクラウドでのA/B実証モデルに選定 |
+| **Sakana AI 独自モデル群** | Sakana AI | 東京拠点のAI研究開発企業。進化的モデルマージなど独自手法を活用。2025年11月シリーズBで約320億円（2億ドル）調達、資金調達後企業価値約4,320億円（27億ドル、2026年4月更新基準）。2026年1月にGoogleと戦略的パートナーシップ・出資を締結 |
+| **rinna系モデル** | rinna | 日本語特化のオープンLLM・対話AIモデルをHugging Face等で公開 |
 
 :::caution
 上表のパラメータ数・性能数値は各社発表時点のものであり、モデルバージョンは数か月単位で更新されます。導入検討の際は各企業の公式発表を通じて最新バージョンとライセンス条件を確認してください。

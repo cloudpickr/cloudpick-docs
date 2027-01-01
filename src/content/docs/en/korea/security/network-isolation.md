@@ -49,23 +49,23 @@ Easing network separation in the financial sector does not mean "SaaS and genera
 
 ### Concept
 
-The National Network Security Framework (N²SF) is a new public-sector security paradigm led by the NIS. Rather than uniform physical network separation, it is a risk-based framework that **applies differentiated protection levels according to information sensitivity**. It classifies work data into Confidential (C), Sensitive (S), and Open (O) tiers, and applies modern security technologies — Remote Browser Isolation (RBI), AI-based Data Loss Prevention (AI-DLP), and Zero Trust — by tier, with the goal of creating dedicated segments where cloud and external AI can be used safely.
+The National Network Security Framework (N²SF) is a public-sector security framework led by the NIS. Rather than uniform physical network separation, it **applies differentiated protection levels according to information sensitivity**. It classifies work information into Classified (C), Sensitive (S), and Open (O) tiers and applies security controls by tier so that cloud and external AI can be used. Remote Browser Isolation (RBI), Data Loss Prevention (DLP), and Zero Trust technologies can be considered as means of implementing these controls.
 
-While the previous physical network separation policy had been maintained for roughly 18 years, N²SF was introduced to resolve the operational inefficiency caused by the spread of cloud and AI and the normalization of remote work. The NIS formally published version 1.0 of the related security guidelines in September 2025.
+The NIS published version 1.0 of the security guidelines in September 2025. The National Cybersecurity Basic Guidelines, as amended on May 1, 2026, deleted Article 40 (separation of internal and internet networks) and added articles on classifying work information and on N²SF security controls. Institutions may block or separate communication between domains or systems of different tiers.
 
 ### Structure of Guideline 1.0
 
-- **Classification tiers**: Class C (confidential — national security, defense, diplomacy), Class S (sensitive — personal data, internal review materials), Class O (open)
-- **Security controls**: 6 major domains (authorization / authentication / separation-isolation / control / data / information assets), covering roughly 280 items
+- **Classification tiers**: Class C (classified), Class S (sensitive), Class O (open). Institutions classify work information by business function
+- **Security controls**: 6 major domains (authorization / authentication / separation-isolation / control / data / information assets), covering 274 items
 - **Application process**: preparation → C/S/O classification → threat identification → establishing security measures → adequacy assessment and adjustment (5 stages)
-- **Information service models**: provides security design frameworks for 11 scenario types, including generative AI use, cloud collaboration, wireless work environments, and mobile connectivity
+- **Information service models**: provides security design frameworks for 11 scenario types, including generative AI use, external cloud use, and wireless work environments
 
 This represents a shift in the underlying policy question — from the binary "separated or not" to "what level of control is required."
 
 ### Pilot Programs and Rollout Schedule
 
-- **2025**: Led by MSIT, pilot programs were run across the existing environments and two new systems at four institutions, including the Korean Intellectual Property Office and the National Security Research Institute, confirming that six RBI, AI-DLP, and Zero Trust models operate correctly on public networks.
-- **2026**: A program worth roughly KRW 5.5 billion is planned. Of this, KRW 4.5 billion is allocated to an open call (6 projects) for porting the six verified models to other institutions, and roughly KRW 990 million to piloting wireless work environments.
+- **2025**: Pilot projects covered areas such as public-private partnership cloud environments and work environments based on large-scale AI. The Korea Internet & Security Agency (KISA) published a casebook of the pilots in April 2026.
+- **2026**: In a KRW 4.5 billion adoption support program (6 projects), KISA selected six consortia of public institutions and security companies. Support was planned to run through December 2026. KISA also announced a separate pilot for central administrative agencies.
 
 ### Differences from the Existing Network Separation Model
 

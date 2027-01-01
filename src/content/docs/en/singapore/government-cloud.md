@@ -7,7 +7,7 @@ description: "Covers Singapore's government cloud framework — the structure of
 
 ## Overview
 
-Rather than building its own data centers, the Singapore government runs its government cloud by layering a standardized security and governance layer on top of commercial hyperscalers. At the center of this framework is the **GCC (Government Commercial Cloud, formally Government on Commercial Cloud)**, led by the Government Technology Agency of Singapore (GovTech).
+The Singapore government has been moving mainly its less sensitive systems to the commercial cloud, and runs its government cloud by layering a standardized security and governance layer on top of commercial hyperscalers. At the center of this framework is the **GCC (Government Commercial Cloud, formally Government on Commercial Cloud)**, led by the Government Technology Agency of Singapore (GovTech).
 
 GCC is one pillar of a broader strategic project called **CODEX (Core Operations, Development Environment, and eXchange)**. CODEX is designated as a core national project under the Smart Nation strategy, and alongside GCC (the infrastructure layer) it also encompasses SG Tech Stack (SGTS, the development layer) and the Government Data Architecture (the data layer).
 
@@ -22,13 +22,13 @@ GCC is introduced as a "wrapper platform." Rather than government agencies build
 - **Onboarding** — automated account and permission provisioning based on TechPass (GovTech's IAM solution)
 - **Billing** — consolidated management of cloud usage costs across agencies
 - **Application layer** — covers AWS, Microsoft Azure, and Google Cloud (GCP); other vendors such as Oracle Cloud are not included in the GCC framework
-- **Monitoring, logging, and jump hosts** — centralized observability and audit trails
+- **Monitoring, logging, and jump hosts** — centralized observability and audit trails (GCC 2.0 replaced jump hosts with cloud-native access tools)
 - **On-premises integration** — hybrid connectivity with agencies' internal systems
-- **Governance, policy, and data residency** — policy controls such as requirements to keep data resident within Singapore
+- **Governance, policy, and data residency** — controls over policy compliance and data location
 
 ### From GCC 1.0 to GCC 2.0
 
-Early GCC (1.0) operated on a vendor-outsourcing support model, but it was redesigned due to issues such as onboarding delays and an excessive volume of service requests. GCC 2.0 reached general availability in stages, hyperscaler by hyperscaler.
+The first version of GCC (1.0) launched in 2019. Building on lessons from 1.0, GCC 2.0 was rebuilt to speed up onboarding, simplify service requests, and make more use of cloud-native services. GCC 2.0 reached general availability in stages, hyperscaler by hyperscaler.
 
 | Cloud | GCC 2.0 general availability (GA) |
 | --- | --- |
@@ -38,9 +38,9 @@ Early GCC (1.0) operated on a vendor-outsourcing support model, but it was redes
 
 Key characteristics of GCC 2.0 include:
 
-- **Streamlined onboarding** — onboarding is possible with TechPass alone, with automated workflows provisioning accounts without a service request
+- **Streamlined onboarding** — onboarding starts with just a TechPass and SEED device enrollment, with automated workflows provisioning accounts
 - **SEED (Secure Engineering Environment Device Platform)** — a shift from traditional perimeter-based security to a **zero trust** model, automatically blocking access from non-compliant devices
-- **Policy-as-Code** — policies are defined and applied as code, applying baseline compliance checks by default to all provisioned resources and checking for security vulnerabilities in real time
+- **Policy-as-Code** — policies are defined and applied as code, applying baseline compliance checks by default to all provisioned resources and checking for security vulnerabilities in real time; cloud accounts are automatically onboarded to CloudSCAPE, a compliance automation platform, and scanned daily
 - A core cloud platform configured on an **Infrastructure as Code (IaC)** basis
 
 ### GCC+ — Extending to Confidential-Tier Workloads

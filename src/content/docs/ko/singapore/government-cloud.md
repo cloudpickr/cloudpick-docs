@@ -7,7 +7,7 @@ description: "싱가포르 정부 클라우드 체계 — GCC(Government Commerc
 
 ## 개요
 
-싱가포르 정부는 자체 데이터센터를 구축하는 대신, 상용 하이퍼스케일러 위에 표준화된 보안·거버넌스 계층을 얹는 방식으로 정부 클라우드를 운영합니다. 이 체계의 중심에는 **GCC(Government Commercial Cloud, 정식 명칭은 Government on Commercial Cloud)** 가 있으며, 정부기술청(Government Technology Agency of Singapore, GovTech)이 주관합니다.
+싱가포르 정부는 민감도가 낮은 시스템을 중심으로 상용 클라우드 전환을 추진해 왔으며, 상용 하이퍼스케일러 위에 표준화된 보안·거버넌스 계층을 얹는 방식으로 정부 클라우드를 운영합니다. 이 체계의 중심에는 **GCC(Government Commercial Cloud, 정식 명칭은 Government on Commercial Cloud)** 가 있으며, 정부기술청(Government Technology Agency of Singapore, GovTech)이 주관합니다.
 
 GCC는 **CODEX(Core Operations, Development Environment, and eXchange)** 라는 상위 전략 프로젝트의 한 축입니다. CODEX는 스마트네이션(Smart Nation) 전략 산하 핵심 국가 프로젝트로 지정되어 있으며, GCC(인프라 계층) 외에도 SG Tech Stack(SGTS, 개발 계층)과 정부 데이터 아키텍처(Government Data Architecture, 데이터 계층)를 포함합니다.
 
@@ -22,13 +22,13 @@ GCC는 "래퍼(wrapper) 플랫폼"으로 소개됩니다. 정부기관이 클라
 - **온보딩(Onboarding)** — TechPass(GovTech의 IAM 솔루션) 기반 자동화된 계정·권한 발급
 - **과금(Billing)** — 기관별 클라우드 사용료 통합 관리
 - **애플리케이션 계층** — AWS·Microsoft Azure·Google Cloud(GCP) 3사를 대상으로 함 (Oracle Cloud 등 다른 벤더는 GCC 프레임워크에 포함되지 않음)
-- **모니터링·로깅·점프호스트** — 중앙화된 관측성과 감사 추적
+- **모니터링·로깅·점프호스트** — 중앙화된 관측성과 감사 추적(GCC 2.0은 점프호스트를 클라우드 네이티브 접속 도구로 대체)
 - **온프레미스 연계** — 정부기관 내부 시스템과의 하이브리드 연결
-- **거버넌스·정책·데이터 레지던시** — 싱가포르 내 데이터 상주 요건 등 정책 통제
+- **거버넌스·정책·데이터 레지던시** — 정책 준수와 데이터 위치에 대한 통제
 
 ### GCC 1.0에서 GCC 2.0으로
 
-초기 GCC(1.0)는 벤더 아웃소싱 지원 모델로 운영되었으나, 온보딩 지연·서비스 요청 과다 등의 문제로 재설계되었습니다. GCC 2.0은 하이퍼스케일러별로 순차 정식 가동되었습니다.
+초기 GCC(1.0)는 2019년에 출시되었습니다. GCC 2.0은 1.0의 운영 경험을 바탕으로 온보딩 속도를 높이고 서비스 요청을 간소화하며 클라우드 네이티브 서비스 활용을 늘리도록 다시 구축되었습니다. GCC 2.0은 하이퍼스케일러별로 순차 정식 가동되었습니다.
 
 | 클라우드 | GCC 2.0 정식 가동(GA) |
 | --- | --- |
@@ -38,9 +38,9 @@ GCC는 "래퍼(wrapper) 플랫폼"으로 소개됩니다. 정부기관이 클라
 
 GCC 2.0의 핵심 특징은 다음과 같습니다.
 
-- **간소화된 온보딩** — TechPass만으로 온보딩 가능, 서비스 요청(service request) 없이 자동화된 워크플로로 계정 발급
+- **간소화된 온보딩** — TechPass와 SEED 단말 등록만으로 온보딩 시작, 자동화된 워크플로로 계정 발급
 - **SEED(Secure Engineering Environment Device Platform)** — 전통적 경계 기반 보안에서 **제로 트러스트** 모델로 전환. 비준수 단말의 접근을 자동 차단
-- **Policy-as-Code** — 정책을 코드로 정의·적용해 프로비저닝되는 모든 리소스에 기본적으로 컴플라이언스 점검을 적용하고, 실시간으로 보안 취약점을 점검
+- **Policy-as-Code** — 정책을 코드로 정의·적용해 프로비저닝되는 모든 리소스에 기본적으로 컴플라이언스 점검을 실시간으로 적용. 클라우드 계정은 컴플라이언스 자동화 플랫폼 CloudSCAPE에 자동 등록되어 매일 스캔됨
 - **IaC(Infrastructure as Code)** 기반 코어 클라우드 플랫폼 구성
 
 ### GCC+ — Confidential 등급 워크로드로 확장

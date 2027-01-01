@@ -107,7 +107,7 @@ graph LR
 | --- | --- | --- | --- | --- |
 | ストレージレプリケーション | S3 Cross-Region Replication | Geo-Redundant Storage (GRS) | Multi-region Storage | Cross-Region Copy |
 | DBバックアップレプリケーション | RDS自動バックアップのクロスリージョンコピー | Azure SQL Geo-Backup | Cloud SQLクロスリージョンバックアップ | Data Guard (Standby) |
-| インフラ再生成 | CloudFormation / Terraform | ARM / Bicep / Terraform | Terraform | Resource Manager / Terraform |
+| インフラ再生成 | CloudFormation / Terraform | ARM / Bicep / Terraform | Infrastructure Manager / Terraform | Resource Manager / Terraform |
 
 ### Pilot Light〜Warm Standbyの実装
 
@@ -126,8 +126,8 @@ DRリージョンにコアインフラを最小/縮小規模で常時稼働さ�
 | 役割 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | グローバルルーティング | Route 53 + Global Accelerator | Front Door | Global HTTP(S) LB | DNS Traffic Management |
-| グローバルDB | Aurora Global Database、DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
-| 状態同期 | ElastiCache Global Datastore | Azure Cache Geo-Replication | Memorystore Cross-Region | — |
+| グローバルDB | Aurora Global Database、Aurora DSQL、DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
+| 状態同期 | ElastiCache Global Datastore | Azure Managed Redis (Active Geo-Replication) | Memorystore Cross-Region | OCI Cache Cross-Region Replication |
 
 ## DRテスト
 
@@ -208,7 +208,7 @@ Google CloudとOCIはネイティブなカオスエンジニアリングサー�
 ### Azure
 
 - [Azure Site Recovery ドキュメント](https://learn.microsoft.com/en-us/azure/site-recovery/)
-- [Azure Resiliency (旧 Business Continuity Center)](https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview) — Zone Resiliency、HA、Backup & DR、ランサムウェア保護を統合する単一管理プラットフォームへリブランド
+- [Azure Resiliency (旧 Business Continuity Center)](https://learn.microsoft.com/en-us/azure/resiliency/resiliency-overview) — Zone Resiliency、HA、Backup & DR、ランサムウェア保護を統合する単一管理プラットフォームへリブランド
 - [Azure Infrastructure Resiliency Manager](https://azure.microsoft.com/en-us/products/infrastructure-resiliency-manager) — GA。Service Groupsとレジリエンシ目標に基づく評価
 - [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces GA(クラシックExperimentsの代替)。AKS拡張はPublic Preview
 
@@ -219,5 +219,5 @@ Google CloudとOCIはネイティブなカオスエンジニアリングサー�
 
 ### OCI
 
-- [OCI Full Stack DR](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html) — 2025〜2026年の拡張: AI駆動のログ要約（Generative AIサービス連携）、マルチクラウドDB対応（Oracle DB@Azure/AWS/Google Cloud）、OKEクロスリージョンDR、Policy Advisor（IAMポリシーの自動分析）、Oracle Integration Cloudネイティブ統合
+- [OCI Full Stack DR](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html) — 2025〜2026年の拡張: AI駆動のログ要約（Generative AIサービス連携）、マルチクラウドDB対応（Oracle AI Database@Azure/AWS/Google Cloud）、OKEクロスリージョンDR、自動DR構成・PostgreSQL DB System対応、Oracle Integration Cloud統合
 - [OCI 事業継続性ガイド](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html)

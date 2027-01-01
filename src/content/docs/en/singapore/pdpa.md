@@ -57,7 +57,7 @@ Separate from its personal-data obligations, the PDPA includes **DNC (Do Not Cal
 - Text messages
 - Fax messages
 
-Before sending a specified message to a Singapore telephone number, an organisation must check the number against the DNC Registry **within 21 days** before sending, unless it has clear and unambiguous consent or an exception under the PDPA applies. The DNC provisions do not apply to B2B marketing messages sent to an organisation's contact details (for example, an office landline). If the message also markets goods or services for the recipient's personal use, the DNC provisions apply. A message that relates only to the subject of an ongoing relationship is not treated as a specified message.
+Before sending a specified message to a Singapore telephone number, an organisation must check the number against the DNC Registry **within 21 days** before sending, unless it has clear and unambiguous consent or an exception under the PDPA applies. The DNC provisions do not apply to B2B marketing messages sent to an organisation's contact details (for example, an office landline). If the message also markets goods or services for the recipient's personal use, the DNC provisions apply. If the recipient has an ongoing relationship with the organisation and the sole purpose of the message relates to the subject of that ongoing relationship, the DNC Registry check can be skipped.
 
 :::note
 The DNC check is easy to miss in marketing channels aimed at Singapore personal telephone numbers, such as B2C campaigns, outbound call centres, and text promotions. It is advisable to include a DNC check step in CRM and marketing-automation pipelines.

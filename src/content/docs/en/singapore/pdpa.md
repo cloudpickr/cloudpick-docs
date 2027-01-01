@@ -1,6 +1,6 @@
 ---
 title: "PDPA (Personal Data Protection Act)"
-description: "Covers the overview of Singapore's PDPA, the Transfer Limitation Obligation and the April 2026 guide revision, implications for ASEAN region design, and practical considerations such as DNC."
+description: "Covers the overview of Singapore's PDPA, the Transfer Limitation Obligation and the transfer guide published on 14 April 2026, implications for ASEAN region design, and practical considerations such as DNC."
 ---
 
 > Last reviewed: October 2026

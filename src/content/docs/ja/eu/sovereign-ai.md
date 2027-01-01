@@ -11,7 +11,7 @@ description: "EU AI Continent Action Plan・AI Factories、Mistral AI・Aleph Al
 EUのクラウド規制全般は[EUガイド](../../eu/)、GDPR・データ主権の背景は[GDPRとデータ主権](../../eu/gdpr-sovereignty/)を先に参照してください。本ドキュメントは、EUのAI主権政策と欧州FMエコシステムに焦点を当てます。
 :::
 
-EUはクラウドインフラのデータ主権を超え、**AIモデル・コンピューティング能力そのものの域内確保**を政策目標として明示しています。米国・中国系ファウンデーションモデル(FM)への依存を下げ、欧州産AIエコシステムを育成しようとするこの流れは、政府主導のインフラ投資(AI Factories/Gigafactories)と民間FM提供企業の育成(Mistral AI、Aleph Alphaなど)が並行する構造です。本文書は、2026年10月現在のEU AI戦略の進捗状況と欧州FMエコシステム、ハイパースケーラーのソブリンクラウドにおけるAIサービス範囲を整理します。
+EUのAI Continent Action Planは、AI学習に必要なコンピューティング資源とデータへのアクセスを拡大する計画です。EuroHPCのAI Factories・Gigafactoriesと、欧州で開発されるモデルおよびクラウドでの提供範囲を取り上げます。
 
 ## EU AI戦略 — AI Continent Action Plan
 
@@ -20,8 +20,8 @@ EUはクラウドインフラのデータ主権を超え、**AIモデル・コ�
 ### InvestAI — 資金動員体系
 
 - 2025年2月のパリAIアクションサミットで、フォンデアライエンEU欧州委員会委員長が**InvestAIイニシアチブを通じて総額2,000億ユーロ規模のAI投資を動員する**という目標を発表しました。この中には、AI Gigafactories設立のための新規EU基金**200億ユーロ**が含まれます。
-- InvestAIは、EU予算が設備投資(CapEx)の最大17%を支援し、加盟国が最低同額をマッチングする官民協力の構造です。
-- 2025年6月の提案公募には**16加盟国から77件の提案(候補地60カ所)** が寄せられ、当初の想定を大きく上回りました。
+- EuroHPCは2026年7月、EU・加盟国の共同資金でコンピューティング利用時間を調達し、民間の設備投資を促す方式を発表しました。共同負担は事業ごとに異なります。
+- 2025年には正式入札に先立ち、AI Gigafactoriesへの関心表明手続が行われました。
 
 ### AI Factories・Gigafactories — EuroHPC基盤のコンピューティングインフラ
 
@@ -31,15 +31,15 @@ EUはクラウドインフラのデータ主権を超え、**AIモデル・コ�
 | --- | --- |
 | 2024年12月 | 第1次AI Factories 7カ所を選定(フィンランド・ドイツ・ギリシャ・イタリア・ルクセンブルク・スペイン・スウェーデン) |
 | 2025年3月 | 第2次6カ所を追加(オーストリア・ブルガリア・フランス・ドイツ・ポーランド・スロベニア) |
-| 2025年10月 | 第3次6カ所を追加 + AI Factory Antenna 13カ所を新設 |
-| 2026年10月時点 | **19のAI Factories + 13のAntenna**が15以上の加盟国・準加盟国で稼働中 |
+| 2025年10月 | 第3回でAI Factories 6拠点とAI Factory Antennas 13拠点を選定 |
+| 選定総数 | **AI Factories 19拠点とAntennas 13拠点**。稼働・調達の段階は拠点ごとに異なる |
 
-EuroHPCは2025～2026年の間に少なくとも9基のAI特化型スーパーコンピュータを新規調達し、既存のAIコンピューティング能力を3倍以上に拡大する計画で、EUと参加国はAI Factories・Antennaに26億ユーロ以上を共同投入しました。
+EuroHPCはAIに最適化したスーパーコンピューターの設置・調達を支援しています。利用できるシステムや申請手順は拠点やEuroHPCの公募情報で確認してください。
 
-これより上位等級の**AI Gigafactories**は、施設あたり10万基以上のAIアクセラレーターを備えた超大型フロンティアモデル学習拠点です。EU欧州委員会はAI Gigafactory専用基金を通じて総額**200億ユーロ**規模の投資動員を目標としています(公共・民間資金の正確な分担比率は公式発表による別途確認が必要です)。2026年1月、EU理事会がEuroHPC規則を改正し、Gigafactoriesの開発・運用までEuroHPCの任務に含めました。**最初のGigafactoryの着工は2027年と見込まれています**。
+**AI Gigafactories** は大規模なAIモデルの学習用計算施設です。2026年1月の改正でEuroHPCの任務にGigafactoriesが含まれました。EuroHPCは2026年7月に構築・運用コンソーシアムの入札を開始しました。Lot 2の提出期限は2026年12月30日で、Lot 1は2027年2月4日まで延長されました。
 
 :::note
-AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少数・超大型、まだ着工前)は**別等級の事業**です。この2つの用語を混同しないよう注意が必要です。
+AI Factoriesは企業や研究機関などに計算資源と支援を提供する拠点です。AI Gigafactoriesは大規模学習インフラを調達する別事業です。
 :::
 
 :::note
@@ -48,32 +48,32 @@ AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少�
 
 ## 欧州ファウンデーションモデル提供企業
 
-### Mistral AI — 欧州最大の商用FM提供企業
+### Mistral AI — 商用ファンデーションモデル
 
-フランス・パリに本社を置くMistral AIは、欧州で最も先進的な商用FM提供企業とされています。
+Mistral AIはフランスのパリを拠点とするファンデーションモデル提供企業です。
 
-- **最新モデル**: Mistral Medium 3.5、OCR 4などを公開しており、Microsoft Foundry・Copilot Studioなどハイパースケーラーのチャネルを通じても配信されています。
-- **Microsoftとのパートナーシップ拡大**: 2026年7月21日、Microsoftとの戦略的パートナーシップ拡大を発表し、**数十億ドル規模のAIインフラ投資**に合意しました。Azureを通じてクラウド、クラウド接続型、**完全隔離(fully disconnected)環境**まで多様な展開形態でMistralモデルを提供し、規制産業・公共部門顧客のデータ統制要求に対応しています。
-- **独自インフラ投資**: 2026年2月、EcoDataCenterと共に**12億ユーロ規模のAIデータセンター投資**を発表し、Nvidia GB300 GPU 13,800基を搭載した施設を通じて2027年末までに欧州全域で合計200MWのコンピューティング容量確保を目指しています。
-- Mistralは規制産業・公共部門顧客向けに、欧州管轄区域内でのみ実行される「ソブリン推論(Sovereign Inference)」サービスも別途提供しています。
+- **代表モデル** — マルチモーダル推論向けのMistral Large 4と文書処理向けのOCR 4.1が一般提供（GA）されています。MistralはMedium 3.5を非推奨とし、新規連携にはLarge 4を推奨しています。
+- **Microsoftとの提携** — 2026年7月にMicrosoftとMistralが提携拡大を発表しました。MicrosoftはAzureとAzure Localを通じてクラウド、クラウド接続型、完全分離型の展開方式を提示しました。
+- **データセンター投資** — MistralとEcoDataCenterは2026年2月、スウェーデンのボルレンゲにAIデータセンターを建設するための12億ユーロ規模の提携を発表しました。
+- MistralはEUリージョン推論エンドポイントを提供します。推論場所を指定する場合も、アカウント・請求などの運用メタデータの処理場所は別途確認してください。
 
-### Aleph Alpha — ソブリンAIの象徴からカナダとの合弁へ
+### Aleph Alpha — Cohereとの経営統合
 
-ドイツ・ハイデルベルクに本社を置くAleph Alpha(2019年設立)は、欧州の政府・規制機関が米国ビッグテックにデータ統制権を渡すことなく高性能AIを運用できるようにすることを目標に成長してきた、代表的な「ソブリンAI」企業でした。PhariaAIプラットフォームは、ドイツ連邦省庁の機密等級業務環境でも使用されています。
+ドイツのAleph Alphaは欧州の公共部門や規制業種の顧客にAIを提供してきました。
 
 :::caution
-**2026年4月、カナダのAI企業CohereとAleph Alphaが結合のための取引("join forces")を発表しました。** 公式資料は2026年10月時点でもこれを完結した買収ではなく計画中の取引として説明しており、報道されている約200億ドルという金額も、公開された買収価格ではなく取引後の合算企業価値とされています。ドイツ・カナダ両国のデジタル担当大臣が発表イベントに参加し、これは2026年初頭のミュンヘン安全保障会議を契機に発足した**独加ソブリンテクノロジー同盟(Sovereign Technology Alliance)** の延長線上にある、両国政府の支持を受けた取引として報じられました。ドイツデジタル省はこの取引を「地政学的・経済的に重要な価値」を持つと評価しました。
+CohereとAleph Alphaは2026年4月に経営統合計画を発表しました。Cohereは2026年12月23日、必要な規制当局の承認を経て取引が完了し、統合会社をCohereブランドで運営すると発表しました。
 
-ただしこの事例は、**「欧州ソブリンAI」の定義自体が流動的であることを示しています。** Aleph Alphaは依然としてドイツに本社と人員を置き政府ワークロードにサービスを提供していますが、支配構造上はカナダ企業との合併体となりました。「ソブリン」が地理的なデータ処理場所を意味するのか、資本・支配構造まで含むのかは、フランスのSecNumCloudのように国ごとに基準が異なり([EU加盟国別クラウドセキュリティスキーム](../national-schemes/)参照)、Aleph Alphaの事例に見られるように市場状況に応じてその境界は絶えず再定義されています。
+ソブリンAIを調達する際は、データ処理場所、契約相手、提供者の支配構造、適用される資格要件をそれぞれ確認してください。フランスのSecNumCloudにおける資本・支配構造の要件は[EU加盟国別クラウドセキュリティ制度](../../eu/national-schemes/)を参照してください。
 :::
 
 ### EuroLLM・OpenEuroLLM — 公開型多言語モデルプロジェクト
 
-民間の商用モデルとは別に、EUは学界・産業界・EuroHPCセンターが共同参加する**公開(open)FMプロジェクト**も支援しています。
+EUは公開多言語モデルの開発を支援しています。EuroLLMはEuroHPCの資源を利用し、EUの全24公用語をカバーするモデルを公開しました。
 
-- **OpenEuroLLM**: 3,740万ユーロ規模のプロジェクトで、チェコのカレル大学(Jan Hajič)が統括し、AMD Silo AIが共同主導する20機関のコンソーシアムが参加します。EUの公用語すべてに対応する完全公開型(データ・コード・重みを公開)LLMファミリーの開発を目標とし、LUMI・Leonardo・MareNostrumなどEuroHPCスーパーコンピュータの学習データを共同でキュレーションします。
-- 2026年3月に発表された1年目の進捗報告は、80億(8B)パラメータモデルを**2026年夏中**に公開する計画を示すとともに、最終モデルの学習用コンピューティング確保を残る課題（open challenge）として挙げています。**文書基準日(2026年10月)時点で、80億パラメータモデルの公開完了有無はプロジェクトの公式発表(openeurollm.eu)による別途確認が必要です。**
-- EU AI法の遵守、欧州の中小企業・スタートアップのアクセス性をプロジェクト設計の目標に明示的に含めている点が、商用モデルとの差別化点です。
+- **OpenEuroLLM** は3,740万ユーロ規模の別の多言語モデル事業です。チェコのカレル大学が統括し、AMD Silo AIが共同主導する20機関のコンソーシアムが参加します。
+- コンソーシアムは2026年12月、初の公式モデルとなる **Prelude 9B** を公開しました。Leonardoで学習したテキスト専用のベースモデルで、指示調整や安全性アラインメントは未実施です。
+- Apache 2.0で配布される範囲には、モデルの重み、学習コード、公開学習データが含まれます。事業は開放性とEU AI Actへの準拠を設計目標に掲げています。
 
 ## ハイパースケーラーEUソブリンクラウドのAIサービス範囲
 
@@ -90,9 +90,9 @@ AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少�
 
 ## ソブリンAI政策のアプローチ比較（分散生態系型 vs 集中選抜型）
 
-ソブリン・ファウンデーションモデル（FM）育成政策は、国や地域によってアプローチが分かれます。EUは**分散・開放型のエコシステム育成方式**を採用しています。Mistral AIのような民間商業企業に対するハイパースケーラーの提携・投資を促す一方、OpenEuroLLMのような多国籍・多機関のオープン協業プロジェクトを並行させています。さらに、AI Factoriesを通じて少数のチャンピオンではなく多数のスタートアップや研究機関へ計算資源へのアクセスを広げています。
+EUはAI Factoriesによってスタートアップや研究機関の計算資源へのアクセスを広げ、OpenEuroLLMのように複数国の機関が参加する公開モデル開発を支援しています。
 
-対照的に、韓国の[独自AIファウンデーションモデルプロジェクト](../../korea/ai/sovereign-fm-policy/)のように、政府が少数の精鋭チームを選抜して予算やGPUを集中的に支援する**トーナメント型の国家代表選抜構造**を採用する国もあります。ただしAleph AlphaのCohere合併事例が示すように、分散エコシステムモデルであれ国家代表支援モデルであれ、長期的なガバナンスや資本構造の変動リスクに直面します。そのため、アーキテクチャの観点からは単一モデルに依存しないマルチモデル戦略が推奨されます。
+政府が一部のチームを選び、予算と計算資源を集中的に支援する方式もあります。支援方式にかかわらず、モデル提供者の支配構造は変わる可能性があります。モデルを交換できるインターフェースをワークロードに設けてください。
 
 ## 実務上の示唆
 
@@ -106,12 +106,14 @@ AI Factories(多数・中規模、既に19カ所稼働)とAI Gigafactories(少�
 
 - [EU欧州委員会 — AI Continent](https://commission.europa.eu/topics/competitiveness/ai-continent_en)
 - [EU欧州委員会 — AI Factories](https://digital-strategy.ec.europa.eu/en/policies/ai-factories)
-- [EU欧州委員会 — AI Gigafactories](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)
+- [EuroHPC — AI Gigafactoriesの入札と提出期限](https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en)
 - [Microsoft — Mistralパートナーシップ拡大発表 (2026.7)](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/)
+- [Mistral — モデルカタログ](https://docs.mistral.ai/models)
+- [Mistral — リージョン推論](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — CohereによるAleph Alpha買収発表 (2026.4)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
-- [OpenEuroLLM 公式サイト](https://openeurollm.eu/)
-- [OpenEuroLLM — 1年目の進捗報告](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
-- [AWS — European Sovereign Cloudリリース発表 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [Cohere — Aleph Alphaとの経営統合完了（2026年12月）](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
+- [EuroHPC — EuroLLMプロジェクト](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
+- [OpenEuroLLM — Prelude 9B公開](https://openeurollm.eu/blog/prelude-announcement)
 - [AWS — AI FactoriesでのAnthropic・OpenAIモデルのオンプレミス推論提供 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
 - [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
 - [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)

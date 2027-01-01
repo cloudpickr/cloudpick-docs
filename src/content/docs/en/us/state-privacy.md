@@ -81,11 +81,11 @@ Because MHMDA defines "health data" more broadly than HIPAA, it is risky to assu
 
 | Category | GDPR | Typical US state privacy law |
 | --- | --- | --- |
-| Scope | Extraterritorial application to processing targeting EU residents, under a single law | Based on state-specific revenue/data-volume thresholds, with the law itself varying by state |
+| Scope | Extraterritorial application when offering goods or services to, or monitoring, data subjects in the EU, under a single law | Based on state-specific revenue/data-volume thresholds, with the law itself varying by state |
 | Consent model | In principle requires a lawful basis for processing, with opt-in required in many situations | In principle **opt-out** — businesses may process after providing notice (with sensitive information as an exceptional opt-in case) |
 | Regulator | Each member state's DPA plus the EDPB | Mostly enforced by state Attorneys General; only California has a dedicated agency (the CPPA) |
 | Private right of action | Broadly recognized | Most states leave enforcement exclusively to the Attorney General; only a few, such as California (limited to data breaches) and Washington's MHMDA, recognize a private right of action |
-| Penalty scale | Up to €20 million or 4% of global annual revenue | Varies by state (e.g., TDPSA violations are capped at $7,500 per violation, but the Texas Attorney General has separately used other consumer-protection statutes to secure major settlements, including $1.4 billion from Meta and $1.375 billion from Google) |
+| Penalty scale | Up to €20 million or 4% of global annual revenue, whichever is higher | Varies by state (e.g., TDPSA violations are capped at $7,500 per violation, but the Texas Attorney General has secured $1.4 billion from Meta in a suit under other laws such as the state's biometric identifier act (CUBI), and $1.375 billion from Google in suits over location and biometric data) |
 
 The core difference is that **the US still operates fundamentally on an "opt-out plus notice" model**. Unlike GDPR, it does not require a lawful basis for the processing itself; the default structure simply requires businesses to disclose their processing purposes in a privacy policy and guarantee consumers the right to opt out. That said, high-risk categories such as sensitive information, children's data, and health information are increasingly converging toward an opt-in approach similar to GDPR's, as an exception to this default.
 
@@ -102,8 +102,8 @@ For organizations operating in multiple states simultaneously, it is more practi
 
 ## Practical Implications
 
-- **Don't design around the assumption of eventual federal legislation**: both ADPPA and APRA have repeatedly failed, and as of September 2026 there is still no finalized bill, only renewed discussion. Architecture should be designed on the premise that the state-level patchwork will persist for the foreseeable future.
-- **Treat the California baseline as a de facto floor**: given the CPPA's aggressive enforcement posture and CPRA's broad requirements (ADMT, risk assessments, neural data, and more), designing to meet California's requirements often satisfies most other states' requirements as well.
+- **Don't design around the assumption of eventual federal legislation**: both ADPPA and APRA died, and the SECURE Data Act has not been enacted as of January 1, 2027. Architecture should be designed on the premise that the state-level patchwork will persist for the foreseeable future.
+- **Treat the California baseline as a de facto floor**: given California's enforcement record and CPRA's broad requirements (ADMT, risk assessments, neural data, and more), designing to meet California's requirements often satisfies most other states' requirements as well.
 - **Handling UOOM/GPC signals is a legal requirement in many states, not an option**: since 12 or more states require it, a banner-based consent UI alone is insufficient — a technical implementation that automatically recognizes browser signals is necessary.
 - **HIPAA compliance alone is not enough for health and biometric data**: MHMDA-type state laws were enacted specifically to target gaps HIPAA does not cover, so health and wellness services require separate review.
 - **Build in a process for reconfirming currency**: because new state privacy laws continue to be enacted every year, governance should include a step, at each point of business expansion, to reconfirm through official sources whether the target state's law is in effect.

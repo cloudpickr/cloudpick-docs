@@ -176,7 +176,7 @@ CDNエッジでコードを実行してリクエスト/レスポンスを変換�
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
 | AWS | CloudFront Functions | 軽量（リクエスト/レスポンスヘッダー変換、リダイレクト）。ミリ秒以内 |
-| AWS | Lambda@Edge | フル機能（オリジンリクエスト/レスポンス変換、認証）。数ミリ秒 |
+| AWS | Lambda@Edge | フル機能（オリジンリクエスト/レスポンス変換、認証）。数ミリ秒から数秒 |
 | Azure | Front Door Rules Engine | ルールベースのルーティング/変換 |
 | Google Cloud | Service Extensions（Wasmプラグイン） | Cloud CDN・ALBエッジ拡張（Media CDNはPreview） |
 

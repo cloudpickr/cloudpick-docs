@@ -176,7 +176,7 @@ You can run code at the CDN edge to transform requests/responses, or handle simp
 | Vendor | Product | Notes |
 | --- | --- | --- |
 | AWS | CloudFront Functions | Lightweight (request/response header transformation, redirects). Sub-millisecond |
-| AWS | Lambda@Edge | Full-featured (origin request/response transformation, authentication). A few milliseconds |
+| AWS | Lambda@Edge | Full-featured (origin request/response transformation, authentication). Several milliseconds to seconds |
 | Azure | Front Door Rules Engine | Rule-based routing/transformation |
 | Google Cloud | Service Extensions (Wasm plugins) | Edge extensions for Cloud CDN and ALB (Preview for Media CDN) |
 

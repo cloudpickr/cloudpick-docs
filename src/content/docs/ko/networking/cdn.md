@@ -176,7 +176,7 @@ CDN 엣지에서 코드를 실행하여 요청/응답을 변환하거나, 간단
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | CloudFront Functions | 경량 (요청/응답 헤더 변환, 리다이렉트). 밀리초 이내 |
-| AWS | Lambda@Edge | 풀 기능 (오리진 요청/응답 변환, 인증). 수 밀리초 |
+| AWS | Lambda@Edge | 풀 기능 (오리진 요청/응답 변환, 인증). 수 밀리초–수 초 |
 | Azure | Front Door Rules Engine | 규칙 기반 라우팅/변환 |
 | Google Cloud | Service Extensions (Wasm 플러그인) | Cloud CDN·ALB 엣지 확장(Media CDN은 Preview) |
 

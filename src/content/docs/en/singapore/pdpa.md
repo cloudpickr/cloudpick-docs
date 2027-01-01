@@ -32,7 +32,7 @@ The Personal Data Protection Regulations 2021 and the advisory guidelines revise
 
 ### 2026 Transfer Guide and Specified Certifications
 
-The PDPC published its guide on cross-border data transfers on **14 April 2026**. The advisory guidelines revised on **29 April 2026** state that specified certifications under the Personal Data Protection Regulations 2021 include Global CBPR and Global PRP. The APEC CBPR and PRP pathway was already in the Personal Data Protection Regulations 2021; the 2026 revision of the guidelines includes the global certifications among the specified certifications.
+The PDPC published its guide on cross-border data transfers on **14 April 2026**. As enacted, the Personal Data Protection Regulations 2021 specified the APEC Privacy Recognition for Processors System or the APEC Cross Border Privacy Rules System where the recipient is a data intermediary. The Personal Data Protection (Amendment) Regulations 2026 came into operation on **2 March 2026** and amended the Personal Data Protection Regulations 2021 so that specified certifications include the Global Cross-Border Privacy Rules System and the Global Privacy Recognition for Processors System. On **29 April 2026**, the PDPC updated the advisory guidelines section on conditions for transfer of personal data overseas to include references to the Global Cross-Border Privacy Rules System and the Global Privacy Recognition for Processors System.
 
 - A recipient that receives personal data as an organisation (in a controller role) is taken to meet the specified-certification requirement if it holds **Global CBPR or APEC CBPR** certification.
 - A recipient that receives personal data as a data intermediary may hold any of **Global CBPR, APEC CBPR, Global PRP, or APEC PRP**.

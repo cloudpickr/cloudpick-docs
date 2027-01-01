@@ -15,7 +15,7 @@ description: "멀티클라우드 환경에서 로그, 메트릭, 트레이스를
 
 | 벤더 | 로그 | 메트릭 | 트레이스 |
 | --- | --- | --- | --- |
-| AWS | CloudWatch Logs | CloudWatch Metrics | X-Ray |
+| AWS | CloudWatch Logs | CloudWatch Metrics | X-Ray (SDK·데몬은 유지보수 모드, 신규 계측에는 OpenTelemetry 권장) |
 | Azure | Azure Monitor Logs | Azure Monitor Metrics | Application Insights |
 | Google Cloud | Cloud Logging | Cloud Monitoring | Cloud Trace |
 | OCI | OCI Logging | OCI Monitoring | OCI APM |
@@ -42,13 +42,13 @@ graph LR
 
 - **Language SDK** — 주요 언어(Java, Python, Go, JavaScript, .NET 등)용 계측 라이브러리
 - **Collector** — 데이터를 수집·가공·전송하는 에이전트
-- **Semantic Conventions** — 속성명/형식 표준 (예: `http.method`, `service.name`)
+- **Semantic Conventions** — 속성의 이름과 의미를 정하는 규약 (예: `http.request.method`, `service.name`)
 
 벤더 공식 지원:
 
 - [AWS Distro for OpenTelemetry (ADOT)](https://aws-otel.github.io/)
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)
-- [Google Cloud OpenTelemetry](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
 - [OCI OpenTelemetry 지원](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/doc/configure-open-source-tracing-systems.html)
 
 ## 통합 패턴
@@ -81,9 +81,9 @@ graph LR
     F --> G[Google Cloud 로그]
 ```
 
-- **장점** — 데이터 이동 없음, 이그레스 비용 절감
+- **장점** — 원본의 상시 복제를 줄일 수 있음
 - **단점** — 쿼리 지연, 연합 엔진 필요
-- **사용** — 데이터 주권 요건이 엄격한 경우 (Grafana 같은 도구가 지원)
+- **사용** — 원본을 각 클라우드에 유지해야 할 때 검토. Grafana 데이터 소스로 조회할 경우에도 쿼리 결과의 전송 경로를 확인하세요.
 
 ### 3. 하이브리드
 
@@ -142,14 +142,14 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 | 접근 방식 | 설명 | 도구 |
 | --- | --- | --- |
 | **OpenTelemetry 표준화** | 벤더 중립 계측 → 단일 백엔드로 수집 | OTel Collector + Grafana/Datadog |
-| **서드파티 통합 플랫폼** | 모든 벤더의 메트릭/로그를 하나의 SaaS로 | Datadog, New Relic, Dynatrace, Splunk |
-| 벤더 네이티브 통합 | AWS와 Azure의 관측성 데이터 통합 | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
-| **오픈소스 스택** | 자체 운영, 벤더 종속 없음 | Prometheus + Grafana + Loki + Tempo |
+| **서드파티 통합 플랫폼** | 연결한 소스의 메트릭·로그를 하나의 SaaS에서 조회 | Datadog, New Relic, Dynatrace, Splunk |
+| 벤더 네이티브 통합 | AWS 텔레메트리와 Azure 플랫폼 로그·메트릭·Application Insights 트레이스 통합 | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
+| **오픈소스 스택** | 백엔드와 대시보드 자체 운영 | Prometheus + Grafana + Loki + Tempo |
 
 **통합 모니터링 구성 시 고려사항:**
 
 - 각 벤더의 네이티브 메트릭을 OTel 또는 Prometheus 형식으로 변환
-- 알림을 단일 채널(PagerDuty, Opsgenie)로 라우팅
+- 알림을 공통 도구(PagerDuty, Jira Service Management 등)로 라우팅
 - 대시보드에서 벤더별 필터링 가능하도록 태그/라벨 표준화
 - 비용: 서드파티 SaaS는 데이터 수집량 기반 과금이므로 로그 볼륨 관리 필요
 
@@ -158,13 +158,13 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 멀티클라우드 관찰가능성 도입 시 확인할 항목:
 
 - [ ] OpenTelemetry 표준을 사용하여 벤더 종속 계측 피하기
-- [ ] `service.name`, `environment` 등 공통 태그 규약 정의
+- [ ] `service.name`, `deployment.environment.name` 등 공통 속성 규약 정의
 - [ ] 트레이스 샘플링 정책 설정 (헤드 샘플링 / 테일 샘플링)
 - [ ] 로그 레벨별 수집/보존 정책 수립 (예: ERROR 90일, INFO 7일)
 - [ ] 클라우드 네이티브 메트릭(CPU, 네트워크)은 벤더 도구 유지
 - [ ] 애플리케이션 메트릭/트레이스는 중앙 플랫폼으로 통합
 - [ ] SLO 정의와 에러 버짓 대시보드 구성 ([SLI/SLO와 에러 버짓](../../devops/slo/) 참고)
-- [ ] 알림 라우팅 표준화 (PagerDuty, Opsgenie 등 단일 통합)
+- [ ] 알림 라우팅 표준화 (PagerDuty, Jira Service Management 등)
 - [ ] 비용 모니터링 (관찰가능성 플랫폼 자체 비용)
 
 ## 지속적으로 해야 할 것
@@ -202,16 +202,16 @@ AWS CloudWatch, Azure Monitor, Google Cloud Cloud Monitoring을 각각 보는 �
 
 ### Azure
 
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
 - [Application Insights 문서](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
 - [Azure Monitor 문서](https://learn.microsoft.com/azure/azure-monitor/)
 
 ### Google Cloud
 
-- [Google Cloud OpenTelemetry](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
-- [Cloud Logging 문서](https://cloud.google.com/logging/docs)
-- [Cloud Monitoring 문서](https://cloud.google.com/monitoring/docs)
-- [Cloud Trace 문서](https://cloud.google.com/trace/docs)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
+- [Cloud Logging 문서](https://docs.cloud.google.com/logging/docs)
+- [Cloud Monitoring 문서](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Trace 문서](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 

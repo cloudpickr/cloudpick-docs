@@ -15,7 +15,7 @@ In a multicloud environment, each vendor provides its own observability tools.
 
 | Vendor | Logs | Metrics | Traces |
 | --- | --- | --- | --- |
-| AWS | CloudWatch Logs | CloudWatch Metrics | X-Ray |
+| AWS | CloudWatch Logs | CloudWatch Metrics | X-Ray (SDKs and daemon in maintenance mode. AWS recommends OpenTelemetry for instrumentation.) |
 | Azure | Azure Monitor Logs | Azure Monitor Metrics | Application Insights |
 | Google Cloud | Cloud Logging | Cloud Monitoring | Cloud Trace |
 | OCI | OCI Logging | OCI Monitoring | OCI APM |
@@ -42,13 +42,13 @@ graph LR
 
 - **Language SDK** — Instrumentation libraries for major languages (Java, Python, Go, JavaScript, .NET, etc.)
 - **Collector** — An agent that collects, processes, and forwards data
-- **Semantic Conventions** — Standard attribute names/formats (e.g., `http.method`, `service.name`)
+- **Semantic Conventions** — Define attribute names and meanings (for example, `http.request.method` and `service.name`)
 
 Official vendor support:
 
 - [AWS Distro for OpenTelemetry (ADOT)](https://aws-otel.github.io/)
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)
-- [Google Cloud OpenTelemetry](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
 - [OCI OpenTelemetry Support](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/doc/configure-open-source-tracing-systems.html)
 
 ## Integration Patterns
@@ -81,9 +81,9 @@ graph LR
     F --> G[Google Cloud logs]
 ```
 
-- **Advantages** — No data movement, saves egress cost
+- **Advantages** — Can avoid continuous replication of source data
 - **Disadvantages** — Query latency, requires a federation engine
-- **Use** — Cases with strict data sovereignty requirements (supported by tools like Grafana)
+- **Use** — Consider it when source data must stay in each cloud. Verify where query results travel, including when querying through Grafana data sources.
 
 ### 3. Hybrid
 
@@ -142,14 +142,14 @@ Looking at AWS CloudWatch, Azure Monitor, and Google Cloud Cloud Monitoring sepa
 | Approach | Description | Tools |
 | --- | --- | --- |
 | **OpenTelemetry standardization** | Vendor-neutral instrumentation → collected into a single backend | OTel Collector + Grafana/Datadog |
-| **3rd-party unified platform** | Metrics/logs from every vendor into a single SaaS | Datadog, New Relic, Dynatrace, Splunk |
-| Vendor-native integration | Unify AWS and Azure telemetry | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
-| **Open-source stack** | Self-operated, no vendor lock-in | Prometheus + Grafana + Loki + Tempo |
+| **Third-party integration platform** | View metrics and logs from connected sources in one SaaS platform | Datadog, New Relic, Dynatrace, Splunk |
+| Native cloud integration | AWS telemetry alongside Azure platform logs, metrics, and Application Insights traces | [Amazon CloudWatch Omni](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/) |
+| **Open-source stack** | Self-managed backend and dashboards | Prometheus + Grafana + Loki + Tempo |
 
 **Considerations when building unified monitoring:**
 
 - Convert each vendor's native metrics to OTel or Prometheus format
-- Route alerts to a single channel (PagerDuty, Opsgenie)
+- Route alerts to a shared tool such as PagerDuty or Jira Service Management
 - Standardize tags/labels so the dashboard can filter by vendor
 - Cost: 3rd-party SaaS bills by collection volume, so log volume needs to be managed
 
@@ -158,13 +158,13 @@ Looking at AWS CloudWatch, Azure Monitor, and Google Cloud Cloud Monitoring sepa
 Items to check when adopting multicloud observability:
 
 - [ ] Use the OpenTelemetry standard to avoid vendor-locked instrumentation
-- [ ] Define common tagging conventions such as `service.name`, `environment`
+- [ ] Define common attribute conventions such as `service.name` and `deployment.environment.name`
 - [ ] Set a trace sampling policy (head sampling / tail sampling)
 - [ ] Establish collection/retention policy by log level (e.g., ERROR 90 days, INFO 7 days)
 - [ ] Keep cloud-native metrics (CPU, network) in the vendor tool
 - [ ] Consolidate application metrics/traces into the central platform
 - [ ] Define SLOs and build an error budget dashboard (see [SLI/SLO and Error Budgets](../../devops/slo/))
-- [ ] Standardize alert routing (single integration into PagerDuty, Opsgenie, etc.)
+- [ ] Standardize alert routing (for example, PagerDuty or Jira Service Management)
 - [ ] Monitor cost (the cost of the observability platform itself)
 
 ## What to Keep Doing
@@ -202,16 +202,16 @@ Items to check when adopting multicloud observability:
 
 ### Azure
 
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
 - [Application Insights Documentation](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
 - [Azure Monitor Documentation](https://learn.microsoft.com/azure/azure-monitor/)
 
 ### Google Cloud
 
-- [Google Cloud OpenTelemetry](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
-- [Cloud Logging Documentation](https://cloud.google.com/logging/docs)
-- [Cloud Monitoring Documentation](https://cloud.google.com/monitoring/docs)
-- [Cloud Trace Documentation](https://cloud.google.com/trace/docs)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
+- [Cloud Logging Documentation](https://docs.cloud.google.com/logging/docs)
+- [Cloud Monitoring Documentation](https://docs.cloud.google.com/monitoring/docs)
+- [Cloud Trace Documentation](https://docs.cloud.google.com/trace/docs)
 
 ### OCI
 

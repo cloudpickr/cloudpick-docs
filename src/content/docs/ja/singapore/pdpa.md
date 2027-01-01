@@ -51,16 +51,16 @@ APEC CBPR・PRPは、参加するAPECエコノミーの間で運用される認�
 
 ## DNC（Do Not Call）などの実務上の留意点
 
-PDPAには、個人データ処理義務とは別に**DNC（Do Not Call）条項**が含まれています。個人は自身のシンガポールの電話番号を、次の3つの登録簿のうち1つ以上に登録することで、特定の種類のマーケティング連絡を拒否できます。
+PDPAには、個人データに関する義務とは別に **DNC（Do Not Call）条項** が含まれています。個人は自身のシンガポールの電話番号を次の登録簿に登録し、特定のマーケティング連絡を拒否できます。
 
-- No Voice Call Register（音声通話の受信拒否）
-- No Text Message Register（テキストメッセージの受信拒否）
-- No Fax Message Register（ファックスの受信拒否）
+- 音声通話（Voice calls）
+- テキストメッセージ（Text messages）
+- ファックス（Fax messages）
 
-組織がシンガポールの電話番号（携帯電話・固定電話・住居用・事業用を含む）宛てにマーケティング目的の音声通話・テキストメッセージ・ファックスを送信しようとする場合、**明示的な同意を得ているか、PDPA上の例外・除外事由に該当しない限り**、事前にDNC登録簿を照会し、対象者が登録されているかを確認する必要があります。登録済みの番号に連絡した場合は違反とみなされ、PDPCに通報される可能性があります。
+組織がシンガポールの電話番号へ特定メッセージ（specified message）を送る場合、明確かつ曖昧でない同意を得ているか、PDPA上の例外に該当しない限り、送信前 **21日以内** にDNC登録簿を照会する必要があります。組織の連絡先（例: 事務所の固定電話）へ送るB2BマーケティングメッセージにはDNC条項は適用されません。ただし、そのメッセージが受信者の個人利用向けの商品・サービスも勧める場合はDNC条項が適用されます。継続的関係の主題にのみ関するメッセージは特定メッセージとして扱われません。
 
 :::note
-DNC照会義務は、B2Cマーケティングキャンペーン、コールセンターのアウトバウンド、テキストメッセージによるプロモーションなど、シンガポールの顧客を対象としたマーケティングチャネルを運営する海外企業（特にEコマース・フィンテック・SaaS）において、実務上見落とされがちな項目です。CRM・マーケティングオートメーションのパイプラインにDNC照会ステップを組み込むことを推奨します。
+DNC照会は、B2Cマーケティングキャンペーン、コールセンターのアウトバウンド、テキストによるプロモーションなど、シンガポールの個人電話番号を対象とするマーケティング経路で漏れやすい項目です。CRMやマーケティングオートメーションのパイプラインにDNC照会の段階を入れることを推奨します。
 :::
 
 ## 説明責任の証跡 — DPTM（Data Protection Trustmark）認証
@@ -73,11 +73,12 @@ PDPCとIMDAが開発した **DPTM（Data Protection Trustmark）** は、組織�
 
 ## 参考資料
 
-- [Individual's Guide to the Do Not Call (DNC) Registry — PDPC](https://www.pdpc.gov.sg/individuals/e-services/how-to-register-with-the-do-not-call-dnc-registry-for-individuals/individuals-guide-to-the-do-not-call-dnc-registry)
-- [Organisation's Guide to Singapore's Do Not Call (DNC) Provisions — PDPC](https://www.pdpc.gov.sg/about/do-not-call-registry/do-not-call-registry-for-organisations/organisations-guide-to-singapores-do-not-call-dnc-provisions)
-- [The Transfer Limitation Obligation — PDPC](https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/the-transfer-limitation-obligation---ch-19-(270717).pdf)
+- [Data Protection Obligations — PDPC](https://www.pdpc.gov.sg/data-protection-obligations)
+- [Report Your Organisation’s Data Breach — PDPC](https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach)
+- [Kickstart Your Data Protection Journey — PDPC](https://www.pdpc.gov.sg/organisations/resources/getting-started-as-a-data-protection-officer-dpo)
+- [Guide to Cross-Border Data Transfers — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers)
+- [Advisory Guidelines on Key Concepts in the PDPA — PDPC](https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/AG-on-Key-Concepts/Advisory-Guidelines-on-Key-Concepts-in-the-PDPA-17-May-2022.pdf)
+- [Organisation’s Guide to Singapore's Do Not Call (DNC) Provisions — PDPC](https://www.pdpc.gov.sg/about/do-not-call-registry/do-not-call-registry-for-organisations/organisations-guide-to-singapores-do-not-call-dnc-provisions)
+- [Data Protection Trustmark — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/data-protection-trustmark)
 - [Data Protection Trustmark (DPTM) Certification — IMDA](https://www.imda.gov.sg/how-we-can-help/data-protection-trustmark-certification)
-- [Accountability Within Industry — PDPC](https://www.pdpc.gov.sg/help-and-resources/2021/09/accountability/accountability-within-industry)
-- [Fintech Singapore: PDPA Cross-border Data Transfers (2026) — Global Law Experts](https://globallawexperts.com/pdpa-crossborder-data-transfers-fintech-singapore-2026/)
-- [Data Protection & Privacy 2026 - Singapore — Chambers and Partners](https://chambers.com/practice-guides/guides/data-protection-privacy-2026/singapore/trends-and-developments)
-- [Data Protection Laws and Regulations 2026 | Singapore — ICLG](https://iclg.com/practice-areas/data-protection-laws-and-regulations/singapore/)
+- [APEC Cross-Border Privacy Rules System](https://www.cbprs.org/)

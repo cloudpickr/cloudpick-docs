@@ -20,7 +20,7 @@ description: "전송 중/저장 시 암호화, WAF, 네트워크 보안을 벤�
 | 구간 | 방법 | 비고 |
 | --- | --- | --- |
 | **사용자 ↔ 서비스** | TLS/HTTPS | CDN, LB에서 TLS 종료. 무료 인증서 제공 (ACM, Let's Encrypt 등) |
-| **서비스 ↔ 서비스** | mTLS, VPC 내부 통신 | 서비스 메시(Istio 등)로 자동 mTLS. AWS App Mesh는 2026.09.30 지원 종료 |
+| **서비스 ↔ 서비스** | mTLS, VPC 내부 통신 | 서비스 메시(Istio 등)로 자동 mTLS. AWS App Mesh는 2026.09.30에 지원이 종료됨 |
 | **리전 ↔ 리전** | 벤더 백본 암호화 | AWS/Azure/Google Cloud 모두 리전 간 트래픽 자동 암호화 |
 | **온프레미스 ↔ 클라우드** | VPN (IPsec) / 전용선 | Direct Connect, ExpressRoute, Cloud Interconnect |
 

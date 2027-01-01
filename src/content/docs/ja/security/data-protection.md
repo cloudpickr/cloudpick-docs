@@ -20,7 +20,7 @@ description: "転送中/保存時の暗号化、WAF、ネットワークセキ�
 | 区間 | 方法 | 備考 |
 | --- | --- | --- |
 | **ユーザー ↔ サービス** | TLS/HTTPS | CDN、LBでTLS終端。無料証明書の提供 (ACM、Let's Encryptなど) |
-| **サービス ↔ サービス** | mTLS、VPC内部通信 | サービスメッシュ(Istioなど)による自動mTLS。AWS App Meshは2026.09.30にサポート終了 |
+| **サービス ↔ サービス** | mTLS、VPC内部通信 | サービスメッシュ(Istioなど)による自動mTLS。AWS App Meshは2026.09.30にサポートが終了 |
 | **リージョン ↔ リージョン** | ベンダーバックボーン暗号化 | AWS/Azure/Google Cloudいずれもリージョン間トラフィックを自動暗号化 |
 | **オンプレミス ↔ クラウド** | VPN (IPsec) / 専用線 | Direct Connect、ExpressRoute、Cloud Interconnect |
 

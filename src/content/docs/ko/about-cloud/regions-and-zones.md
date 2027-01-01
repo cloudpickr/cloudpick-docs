@@ -62,7 +62,7 @@ graph TB
 | 계층 구조 | Region → Availability Zone (AZ) |
 | VPC 범위 | 리전 단위 |
 | Local Zone | 특정 도시에 초저지연 인프라 배치 |
-| Sovereign Cloud | 유럽 데이터 주권 전용 리전 (EU 운영 인력, EU 내 데이터 보관). [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) (Brandenburg, €7.8B 투자) |
+| Sovereign Cloud | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)는 독립 인프라로 운영되며, 첫 리전은 독일 브란덴부르크에 있음 |
 
 #### Azure
 
@@ -70,7 +70,7 @@ graph TB
 | --- | --- |
 | 계층 구조 | Geography → Region → Availability Zone |
 | VNet 범위 | 리전 단위 |
-| 리전 쌍 (Region Pair) | 같은 Geography 내 두 리전이 쌍으로 지정. 플랫폼 업데이트가 동시에 적용되지 않음 |
+| 리전 쌍 (Region Pair) | 일부 리전은 대체로 같은 Geography의 리전과 쌍을 이룸. 일부 서비스가 지리 복제에 사용 |
 | 리전 쌍 예시 | 같은 국가 안에서 in-country DR가 가능한 쌍이 있음 (예: Australia East–Southeast). 국가별 현황은 국가 가이드 참고 |
 
 #### Google Cloud
@@ -79,8 +79,8 @@ graph TB
 | --- | --- |
 | 계층 구조 | Region → Zone |
 | VPC 범위 | **글로벌** — 하나의 VPC에 여러 리전의 서브넷 배치 가능 |
-| Multi-region 스토리지 | 별도 설정 없이 여러 리전에 자동 복제 |
-| Assured Workloads | 규제 워크로드를 특정 리전에 격리 |
+| Cloud Storage 위치 | Dual-region은 선택한 두 리전에 복제. Multi-region은 지리 영역 내 서로 다른 위치에 복제 |
+| Assured Workloads | 선택한 제어 패키지에 따라 데이터 레지던시 등 정책을 적용 |
 
 #### OCI
 
@@ -88,14 +88,14 @@ graph TB
 | --- | --- |
 | 계층 구조 | Realm → Region → Availability Domain (AD) → Fault Domain |
 | VCN 범위 | 리전 단위. 서브넷은 리전 또는 AD 단위 배치 가능 |
-| 대형 리전 | 3개 AD (물리적으로 분리된 데이터센터) |
-| 소형 리전 | 1개 AD + 3 Fault Domain (논리적 장애 격리) |
+| 다중 AD 리전 | 물리적으로 분리된 3개 AD |
+| 단일 AD 리전 | 1개 AD 내 3 Fault Domain으로 하드웨어 장애 격리 |
 
 ## 리전 선택 시 고려사항
 
 - **지연 시간** — 사용자와 가까운 리전을 선택합니다. 대상 사용자와 같은 국가·권역의 리전이 있으면 그것이 최선인 경우가 많습니다.
 - **서비스 가용성** — 모든 서비스가 모든 리전에 있지는 않습니다. 특히 AI/ML, 최신 서비스는 특정 리전에서만 제공됩니다.
-- **비용** — 같은 서비스라도 리전에 따라 가격이 다릅니다. 미국 리전이 보통 가장 저렴합니다.
+- **비용** — 후보 리전별로 컴퓨팅, 스토리지, 데이터 전송 요금을 비교합니다.
 - **규정 준수** — 규제에 따라 특정 국가에 데이터를 저장해야 할 수 있습니다.
 
 :::caution
@@ -109,11 +109,11 @@ graph TB
 | 분산 수준 | 장애 대응 | 적합한 워크로드 |
 | --- | --- | --- |
 | **단일 AZ** | AZ 장애 시 중단 | 개발/테스트 |
-| **멀티 AZ** | AZ 장애에도 서비스 유지 | 프로덕션 기본 |
-| **멀티 리전** | 리전 전체 장애에도 유지 | 미션 크리티컬 |
+| **멀티 AZ** | 충분한 용량, 복제, 트래픽 전환을 갖추면 단일 AZ 장애에 대응 가능 | 프로덕션 |
+| **멀티 리전** | 복제와 복구 절차를 구성·검증하면 리전 장애에 대응 가능 | 리전 단위 재해복구가 필요한 워크로드 |
 
 :::note
-멀티 AZ까지는 **고가용성(HA)** 설계로, 멀티 리전부터는 **재해복구(DR)** 설계로 접근합니다. DR 전략 유형(Backup & Restore – Active-Active), RPO/RTO 정의, 벤더별 DR 서비스는 [재해복구 (DR)](../../governance/dr/)를 참고하세요.
+멀티 AZ는 리전 내 고가용성 설계에 활용합니다. 리전 장애에 대비한 재해복구 전략은 워크로드의 RPO/RTO에 맞춰 설계합니다. 백업 복원부터 액티브-액티브까지의 전략은 [재해복구 (DR)](../../governance/dr/)를 참고하세요.
 :::
 
 ## 국가·규제별 리전

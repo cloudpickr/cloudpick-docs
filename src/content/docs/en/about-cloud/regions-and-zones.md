@@ -62,7 +62,7 @@ An **edge location** is a network point of presence close to users. CDNs serve c
 | Hierarchy | Region → Availability Zone (AZ) |
 | VPC scope | Region-level |
 | Local Zone | Ultra-low-latency infrastructure placed in a specific city |
-| Sovereign Cloud | Dedicated region for EU data sovereignty (EU operating staff, data stored within the EU). [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) (Brandenburg, €7.8B investment) |
+| Sovereign Cloud | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) uses separate infrastructure. Its first region is in Brandenburg, Germany |
 
 #### Azure
 
@@ -70,7 +70,7 @@ An **edge location** is a network point of presence close to users. CDNs serve c
 | --- | --- |
 | Hierarchy | Geography → Region → Availability Zone |
 | VNet scope | Region-level |
-| Region Pair | Two regions within the same geography are designated as a pair. Platform updates are not applied to both simultaneously |
+| Region Pair | Some regions have a pair, usually in the same geography. Some services use the pair for geo-replication |
 | Region pair examples | Some pairs enable in-country DR (e.g. Australia East–Southeast). See country guides for local status |
 
 #### Google Cloud
@@ -79,8 +79,8 @@ An **edge location** is a network point of presence close to users. CDNs serve c
 | --- | --- |
 | Hierarchy | Region → Zone |
 | VPC scope | **Global** — a single VPC can place subnets across multiple regions |
-| Multi-region storage | Automatically replicated across multiple regions with no separate configuration |
-| Assured Workloads | Isolates regulated workloads to a specific region |
+| Cloud Storage locations | Dual-region replicates to both regions in the pair. Multi-region replicates to separate locations within a geographic area |
+| Assured Workloads | Applies controls such as data residency according to the selected control package |
 
 #### OCI
 
@@ -88,14 +88,14 @@ An **edge location** is a network point of presence close to users. CDNs serve c
 | --- | --- |
 | Hierarchy | Realm → Region → Availability Domain (AD) → Fault Domain |
 | VCN scope | Region-level. Subnets can be placed at the region or AD level |
-| Large regions | 3 ADs (physically separated data centers) |
-| Small regions | 1 AD + 3 Fault Domains (logical failure isolation) |
+| Multi-AD regions | 3 physically separate ADs |
+| Single-AD regions | 3 fault domains within one AD isolate hardware failures |
 
 ## Considerations When Choosing a Region
 
 - **Latency** — Choose a region close to your users. A region in the same country or area as your target users is often the best choice.
 - **Service availability** — Not every service is available in every region. AI/ML and newer services in particular are often available only in specific regions.
-- **Cost** — Pricing for the same service can vary by region. US regions are usually the cheapest.
+- **Cost** — Compare compute, storage, and data transfer prices across candidate regions.
 - **Compliance** — Regulations may require storing data in a specific country.
 
 :::caution
@@ -109,11 +109,11 @@ Once you understand regions and AZs, you need to decide what level of distributi
 | Distribution Level | Failure Response | Suitable Workloads |
 | --- | --- | --- |
 | **Single AZ** | Service stops on AZ failure | Dev/test |
-| **Multi-AZ** | Service continues even with an AZ failure | Standard for production |
-| **Multi-region** | Service continues even with a full regional failure | Mission-critical |
+| **Multi-AZ** | Can tolerate a single-zone outage with adequate capacity, replication, and traffic failover | Production |
+| **Multi-region** | Can recover from a regional outage with configured and tested replication and recovery procedures | Workloads that require region-level disaster recovery |
 
 :::note
-Up through multi-AZ, this is approached as a **high availability (HA)** design; from multi-region onward, it's approached as a **disaster recovery (DR)** design. For DR strategy types (Backup & Restore through Active-Active), RPO/RTO definitions, and vendor-specific DR services, see [Disaster Recovery (DR)](../../governance/dr/).
+Multi-AZ deployments support high availability within a region. Design recovery from a regional outage around the workload's RPO and RTO. For strategies from backup and restore to active-active, see [Disaster Recovery (DR)](../../governance/dr/).
 :::
 
 ## Regions by Country and Regulation

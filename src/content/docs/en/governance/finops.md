@@ -7,7 +7,7 @@ description: "A vendor-by-vendor comparison of the FinOps lifecycle, cost manage
 
 ## What Is FinOps
 
-FinOps (Cloud Financial Operations) is a cloud cost management framework defined by the [FinOps Foundation](https://www.finops.org/). It aims to have engineering, finance, and business teams collaborate to gain visibility into cloud costs and optimize them.
+FinOps is an operating framework in which engineering, finance, and business teams collaborate to increase the business value of technology investments. This guide applies the [FinOps Foundation framework](https://www.finops.org/framework/) to cloud usage.
 
 The three-phase FinOps lifecycle:
 
@@ -37,10 +37,10 @@ Tracking unit economics lets you verify whether costs scale linearly with traffi
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| Cost analysis | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
-| Budgets/alerts | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
-| Recommendations/advisor | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [Recommender](https://cloud.google.com/recommender/docs/overview) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
-| Cost allocation | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Labels + Billing Account | Cost Tracking Tags + Compartments |
+| Cost analysis | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costanalysisoverview.htm) |
+| Budgets/alerts | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://docs.cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
+| Recommendations/advisor | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [FinOps hub](https://docs.cloud.google.com/billing/docs/how-to/finops-hub) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
+| Cost allocation | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Projects + Labels + Tags | Cost Tracking Tags + Compartments |
 
 ### AI Cost Governance
 
@@ -67,7 +67,7 @@ Cost optimization specific to GPU training/inference infrastructure (capacity re
 
 ### AWS Ops Agent for FinOps [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent; in Preview per the [official documentation](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)) is the FinOps specialty of [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (formerly AWS DevOps Agent). Configured once at the AWS Organization level from the management account or a delegated administrator account, it investigates cost anomalies across member accounts, answers natural-language cost questions, runs recurring cost reports, and can deliver investigation reports to Slack or Jira.
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent; in Preview per the [official documentation](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)) is the FinOps specialty of [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (formerly AWS DevOps Agent). Configured once at the AWS Organization level from the management account or a delegated administrator account, it investigates cost anomalies across member accounts, answers natural-language cost questions, runs recurring cost reports, and can post task results to Slack or create Jira issues from findings.
 
 Alongside it, [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/) (Preview) provides a managed data layer with 13 months of hourly, resource-level cost and usage data in the CUR 2.0 schema without requiring a separate cost data pipeline, enabling the FinOps agent to query cost and usage changes by resource or tag directly with SQL (available to the FinOps agent in preview).
 
@@ -76,7 +76,7 @@ Alongside it, [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/
 | Anomaly investigation & Q&A | Investigates cost anomalies from AWS Cost Anomaly Detection events, analyzes root causes, and answers natural-language cost questions |
 | Organization-wide setup | Configured once across an entire AWS Organization from the management account or a delegated administrator account |
 | Data Hub integration (Preview) | Queries 13 months of hourly, resource-level CUR 2.0 data via SQL to analyze cost changes by resource or tag |
-| Delivery & integration | Runs recurring reports, delivers investigation reports to Slack or Jira, and integrates with AWS Ops Agent chat |
+| Delivery & integration | Runs recurring reports, posts results to Slack, creates Jira issues, and integrates with AWS Ops Agent chat |
 | Status | Preview (reorganized as AWS Ops Agent for FinOps in 2026-12) |
 
 ## Practical Rollout Order
@@ -118,7 +118,7 @@ A vendor-neutral, recommended minimum tag set.
 | `project` / `workload` | `checkout-api`, `ml-pipeline` | Cost analysis by service unit |
 | `service-tier` | `critical`, `standard`, `low` | Linked to SLO/DR policy |
 | `data-classification` | `public`, `internal`, `confidential` | Security/audit requirements |
-| `compliance` | `pci`, `hipaa`, `isms-p` | Identify regulated resources |
+| `compliance` | `pci`, `hipaa` | Identify regulated resources |
 | `managed-by` | `terraform`, `manual` | Whether managed via IaC, drift detection |
 
 Organizations may add tags such as `business-unit`, `customer`, or `cost-allocation` depending on their needs.
@@ -137,7 +137,7 @@ Organizations may add tags such as `business-unit`, `customer`, or `cost-allocat
 | --- | --- | --- |
 | AWS | AWS Tag Policies, Resource Groups Tagging API, Cost Allocation Tags | Define tag policies at the Organization level, detect violations with Config Rules |
 | Azure | [Azure Policy tag enforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies), [Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Apply tag policies at the Management Group level, with inheritance policies |
-| Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource Tags are used for IAM and policy, Labels for cost analysis (separate purposes) |
+| Google Cloud | [Resource Tags](https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://docs.cloud.google.com/organization-policy/scope-policies) | Use Resource Tags for policy and cost allocation, and Labels for cost analysis |
 | OCI | Tag Namespaces, Tag Defaults, Cost Tracking Tags | Manage keys via Tag Namespace, auto-tag at the Compartment level via Tag Defaults |
 
 - **AWS** — enforcement and audit tool links: [policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [resource group tagging](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [cost allocation](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html).
@@ -184,19 +184,19 @@ Showback/Chargeback requires accurate cost attribution.
 
 [FOCUS (FinOps Open Cost and Usage Specification)](https://focus.finops.org/) is a multi-cloud cost data standardization spec led by the FinOps Foundation. It unifies the differing cost data formats across vendors into a single schema, enabling consistent cost analysis in multi-cloud environments.
 
-**FOCUS v1.2** ([ratified 2025-05-29](https://focus.finops.org/focus-specification/)) strengthened support for SaaS/PaaS, virtual currency (e.g., tokens), and multi-currency normalization. Changes particularly relevant to AI/ML cost analysis include:
+[FOCUS 1.5 was ratified on December 3, 2026](https://focus.finops.org/what-is-focus/). Key changes include:
 
-- **Virtual currency** lifecycle and unit-price comparison use cases for tokens and similar units (tracking input/output token billing patterns)
-- `PricingCurrency`-family columns to normalize national currencies and units like tokens
-- Commitment/discount-related columns to track committed discounts such as GPU reservations
+- The SKU Price dataset (Preview) lists public and negotiated prices for use before purchase.
+- Properties in `SkuPriceDetails` support price comparisons by model, token direction, and prompt caching.
+- `PrincipalId`, `CredentialId`, and `RequesterDetails` identify who made the request.
 
-For column definitions and vendor export support coverage, refer to the [FOCUS spec](https://focus.finops.org/focus-specification/) and each CSP's export documentation.
+For column definitions and vendor export support coverage, refer to the [FOCUS spec](https://focus.finops.org/docs/specification/v1-5/) and each CSP's export documentation.
 
 | Vendor | FOCUS support status |
 | --- | --- |
-| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-columns-cur2.html) (a separate export from CUR 2.0) |
-| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/) |
-| Google Cloud | [BigQuery cost export (FOCUS-compatible)](https://cloud.google.com/billing/docs/how-to/export-data-bigquery-tables) |
+| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-focus-1-2-aws-columns.html) (a separate export from CUR 2.0) |
+| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus) (1.0 and 1.2 Preview) |
+| Google Cloud | [BigQuery FOCUS cost export](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export) (Preview, read-only linked dataset) |
 | OCI | [Cost Report (FOCUS supported)](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
 
 ---
@@ -222,16 +222,16 @@ VPC-related costs are often hidden, making unexpected bills easy to incur.
 
 | Cost item | Description | Response |
 | --- | --- | --- |
-| **NAT Gateway** | Hourly cost + per-GB processing cost. Can reach hundreds to thousands of dollars per month with heavy outbound traffic | Use VPC Endpoints to bypass NAT for access to AWS services |
-| **Cross-AZ traffic** | Even within the same region, inter-AZ communication is billed per GB | Keep communication within the same AZ where possible, use AZ-aware routing |
+| **NAT Gateway** | Hourly charge plus a per-GB processing charge | Bypass NAT with VPC endpoints for supported services |
+| **Cross-AZ traffic** | Inter-AZ transfer charges depend on the service and path | Use AZ-aware routing where it meets availability requirements |
 | **VPC Endpoint vs. internet routing** | Accessing S3 and similar services via NAT Gateway incurs processing costs | Gateway Endpoints (S3, DynamoDB) are free |
 | **Transit Gateway** | Hourly cost + per-GB data processing cost | Compare against VPC peering (billed for data transfer only) |
 
 **Vendor differences:**
 
-- **AWS** — cross-AZ traffic is $0.01/GB bidirectional. NAT Gateway is $0.045/hour + $0.045/GB
-- **Google Cloud** — free within the same zone. $0.01/GB for different zones within the same region
-- **Azure** — free within the same VNet. VNet peering is billed separately for inbound/outbound
+- **AWS** — [NAT Gateway pricing](https://aws.amazon.com/vpc/pricing/) varies by Region. The AWS US East (Ohio) example is $0.045 per hour and $0.045 per GB processed.
+- **Google Cloud** — [VM-to-VM transfers](https://cloud.google.com/vpc/network-pricing) using internal IPs are free within a zone. Transfers to another zone in the same region cost $0.01/GiB. Internet transfer pricing can apply depending on the path.
+- **Azure** — [VNet peering](https://azure.microsoft.com/pricing/details/virtual-network/) charges for both inbound and outbound data transfers.
 
 > The figures above reflect pricing at the time of writing and are subject to change. Check each vendor's official pricing page for the latest rates.
 
@@ -239,16 +239,16 @@ Related: [VPC and Subnets](../../networking/vpc-subnet/)
 
 ### Commitment Discount Strategy
 
-Each vendor offers discounts of up to 70–72% for 1-year or 3-year commitments. However, committing to more than you actually use wastes money.
+Commitment terms and discounts vary by provider, offering, and usage conditions. Low utilization reduces the savings.
 
 ### Types of Commitment Offerings
 
 | Type | Characteristics | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **Instance reservation** | Fixed to a specific instance type | Reserved Instances | Reserved VM Instances | Hardware resource-based CUD + on-demand reservation | — |
-| **Spend commitment (flexible)** | Commit to hourly spend, instance type can change | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
+| **Instance or capacity reservation** | Rate discounts and capacity guarantees vary by offering | Reserved Instances / On-Demand Capacity Reservations | Azure Reservations / On-demand Capacity Reservation | Resource-based CUD / on-demand reservation | Capacity Reservations (capacity guarantee) |
+| **Spend commitment** | Commit to spend, with coverage that varies by offering | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits (annual credits) |
 | **Automatic discount** | Automatic discount based on usage, no commitment | — | — | SUD (Sustained Use Discount) | — |
-| **Spot/Preemptible** | 60–90% discount in exchange for interruptibility | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+| **Spot/Preemptible** | Use interruptible capacity at a discount | Spot Instances | Spot VMs | Spot VMs / Preemptible VMs | Preemptible Instances (50% below on-demand) |
 
 In Google Cloud, when creating a Compute Engine on-demand reservation in the Google Cloud console, you can [purchase and attach a matching hardware resource-based CUD](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations) sized to the reserved resource counts and types (GA, 2026-11-25, [release notes](https://docs.cloud.google.com/compute/docs/release-notes)).
 

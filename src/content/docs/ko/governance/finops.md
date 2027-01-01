@@ -7,7 +7,7 @@ description: "FinOps 라이프사이클, 비용 관리 도구, 실무 적용 순
 
 ## FinOps란
 
-FinOps(Cloud Financial Operations)는 [FinOps Foundation](https://www.finops.org/)에서 정의한 클라우드 비용 관리 프레임워크입니다. 엔지니어링, 재무, 비즈니스 팀이 협력하여 클라우드 비용의 가시성을 확보하고 최적화하는 것을 목표로 합니다.
+FinOps는 기술 투자의 비즈니스 가치를 높이기 위해 엔지니어링, 재무, 비즈니스 팀이 협력하는 운영 체계입니다. 이 문서는 [FinOps Foundation 프레임워크](https://www.finops.org/framework/)를 클라우드에 적용하는 방법을 다룹니다.
 
 FinOps의 3단계 라이프사이클:
 
@@ -37,10 +37,10 @@ FinOps는 단순히 비용을 줄이는 활동이 아닙니다. 필요한 곳에
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| 비용 분석 | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
-| 예산/알림 | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
-| 추천/어드바이저 | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [Recommender](https://cloud.google.com/recommender/docs/overview) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
-| 비용 할당 | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Labels + Billing Account | Cost Tracking Tags + Compartments |
+| 비용 분석 | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) | [Microsoft Cost Management](https://azure.microsoft.com/en-us/products/cost-management) | [Cloud Billing Reports](https://cloud.google.com/billing/docs/reports) | [OCI Cost Analysis](https://docs.oracle.com/iaas/Content/Billing/Concepts/costanalysisoverview.htm) |
+| 예산/알림 | [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) | [Azure Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | [Budget Alerts](https://docs.cloud.google.com/billing/docs/how-to/budgets) | [OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) |
+| 추천/어드바이저 | [AWS Cost Optimization Hub](https://aws.amazon.com/aws-cost-management/cost-optimization-hub/) | [Azure Advisor](https://azure.microsoft.com/en-us/products/advisor) | [FinOps hub](https://docs.cloud.google.com/billing/docs/how-to/finops-hub) | [Cloud Advisor](https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/cloudadvisoroverview.htm) |
+| 비용 할당 | Cost Allocation Tags | Cost Allocation (Tags + Subscriptions) | Projects + Labels + Tags | Cost Tracking Tags + Compartments |
 
 ### AI 비용 거버넌스
 
@@ -67,7 +67,7 @@ GPU 학습/추론 인프라에 특화된 비용 최적화(용량 예약·스팟�
 
 ### AWS Ops Agent for FinOps [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)(구 AWS FinOps Agent, [공식 문서](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html) 기준 Preview)는 [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)(구 AWS DevOps Agent)의 FinOps 전문 영역입니다. 관리 계정 또는 위임 관리자 계정에서 AWS Organization 단위로 한 번 설정해 조직 전체 계정의 비용 이상 조사, 자연어 비용 질의, 정기 비용 보고서 생성을 수행하며, 조사 보고서를 Slack 또는 Jira로 전달할 수 있습니다.
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/)(구 AWS FinOps Agent, [공식 문서](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html) 기준 Preview)는 [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)(구 AWS DevOps Agent)의 FinOps 전문 영역입니다. 관리 계정 또는 위임 관리자 계정에서 AWS Organization 단위로 한 번 설정해 조직 전체 계정의 비용 이상 조사, 자연어 비용 질의, 정기 비용 보고서 생성을 수행하며, 작업 결과를 Slack에 게시하거나 조사 결과를 Jira 이슈로 생성할 수 있습니다.
 
 함께 제공되는 [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)(Preview)는 별도 비용 데이터 파이프라인 없이 13개월 분량의 시간별·리소스 수준 비용·사용량 데이터를 CUR 2.0 스키마로 제공하는 관리형 데이터 계층으로, FinOps 에이전트가 SQL로 직접 조회해 리소스·태그별 비용 변화를 분석할 수 있게 합니다(Preview에서는 FinOps 에이전트 연동에 제공).
 
@@ -76,7 +76,7 @@ GPU 학습/추론 인프라에 특화된 비용 최적화(용량 예약·스팟�
 | 이상 조사 및 질의 | AWS Cost Anomaly Detection 이벤트 기반 비용 이상 조사, 근본 원인 분석, 자연어 비용 질의 |
 | 조직 단위 설정 | 관리 계정 또는 위임 관리자 계정에서 AWS Organization 전체 계정 범위로 일괄 설정 |
 | Data Hub 연동 (Preview) | 13개월 시간별·리소스 수준 CUR 2.0 데이터를 SQL로 조회해 리소스·태그별 원인 분석 |
-| 결과 전달 및 연동 | 정기 보고서 생성, Slack·Jira 전달, AWS Ops Agent 채팅 연동 |
+| 결과 전달 및 연동 | 정기 보고서 생성, Slack 게시·Jira 이슈 생성, AWS Ops Agent 채팅 연동 |
 | 상태 | Preview (2026.12 AWS Ops Agent for FinOps로 재편) |
 
 ## 실무 적용 순서
@@ -118,7 +118,7 @@ FinOps의 출발점은 **누가, 무엇에, 얼마를 썼는가** 를 정확히 
 | `project` / `workload` | `checkout-api`, `ml-pipeline` | 서비스 단위 비용 분석 |
 | `service-tier` | `critical`, `standard`, `low` | SLO/DR 정책과 연계 |
 | `data-classification` | `public`, `internal`, `confidential` | 보안/감사 요건 |
-| `compliance` | `pci`, `hipaa`, `isms-p` | 규제 리소스 식별 |
+| `compliance` | `pci`, `hipaa` | 규제 리소스 식별 |
 | `managed-by` | `terraform`, `manual` | IaC 관리 여부, 드리프트 탐지 |
 
 조직에 따라 `business-unit`, `customer`, `cost-allocation` 등을 추가할 수 있습니다.
@@ -137,7 +137,7 @@ FinOps의 출발점은 **누가, 무엇에, 얼마를 썼는가** 를 정확히 
 | --- | --- | --- |
 | AWS | AWS Tag Policies, Resource Groups Tagging API, Cost Allocation Tags | Organization 수준에서 태그 정책 정의, Config Rule로 규정 위반 탐지 |
 | Azure | [Azure Policy 태그 enforcement](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-policies), [Cost allocation rules](https://learn.microsoft.com/azure/cost-management-billing/costs/allocate-costs) | Management Group 단위로 태그 정책 적용, 상속 정책 제공 |
-| Google Cloud | [Resource Tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy) | Resource Tags는 IAM과 정책에, Labels는 비용 분석에 사용 (용도 분리) |
+| Google Cloud | [Resource Tags](https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview), [Labels](https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels), [Organization Policy](https://docs.cloud.google.com/organization-policy/scope-policies) | Resource Tags는 정책과 비용 배분에, Labels는 비용 분석에 활용 |
 | OCI | Tag Namespaces, Tag Defaults, Cost Tracking Tags | Tag Namespace로 키 관리, Tag Defaults로 Compartment 수준 자동 태깅 |
 
 - **AWS** — 태그 강제·감사 도구 링크: [태그 정책](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html), [리소스 그룹 태깅](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html), [비용 할당 태그](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html).
@@ -184,18 +184,18 @@ Showback/Chargeback을 하려면 비용을 정확히 귀속시킬 수 있어야 
 
 [FOCUS(FinOps Open Cost and Usage Specification)](https://focus.finops.org/)는 FinOps Foundation에서 주도하는 멀티클라우드 비용 데이터 표준화 스펙입니다. 벤더별로 다른 비용 데이터 형식을 하나의 스키마로 통합하여 멀티클라우드 환경에서 일관된 비용 분석을 가능하게 합니다.
 
-**FOCUS v1.2** ([2025.5.29 비준](https://focus.finops.org/focus-specification/))에서 SaaS/PaaS·가상 통화(토큰 등)·멀티 통화 정규화 지원이 강화되었습니다. AI/ML 비용 분석에 특히 관련 있는 변화는 다음과 같습니다.
-- 토큰 등 **가상 통화(virtual currency)** 수명주기·단가 비교 유스케이스 (input/output 토큰 과금 패턴 추적)
-- `PricingCurrency` 계열 컬럼으로 국가 통화와 토큰 등 과금 단위를 정규화
-- 약정·할인 관련 컬럼으로 GPU 예약 등 커밋 할인 추적 가능
+[FOCUS 1.5는 2026년 12월 3일 비준](https://focus.finops.org/what-is-focus/)되었습니다. 주요 변경 사항은 다음과 같습니다.
+- SKU Price 데이터셋(Preview)은 적용 전 정가와 협상 가격을 확인하는 데 사용합니다.
+- `SkuPriceDetails`의 속성으로 모델·토큰 방향·프롬프트 캐싱에 따른 가격을 비교합니다.
+- `PrincipalId`, `CredentialId`, `RequesterDetails`로 요청 주체를 식별합니다.
 
-컬럼 정의와 벤더별 export 지원 범위는 [FOCUS 스펙](https://focus.finops.org/focus-specification/)과 각 CSP 내보내기 문서를 기준으로 확인하세요.
+컬럼 정의와 벤더별 export 지원 범위는 [FOCUS 스펙](https://focus.finops.org/docs/specification/v1-5/)과 각 CSP 내보내기 문서를 기준으로 확인하세요.
 
 | 벤더 | FOCUS 지원 현황 |
 | --- | --- |
-| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-columns-cur2.html) (CUR 2.0과는 별도 내보내기) |
-| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/) |
-| Google Cloud | [BigQuery 비용 내보내기 (FOCUS 호환)](https://cloud.google.com/billing/docs/how-to/export-data-bigquery-tables) |
+| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-focus-1-2-aws-columns.html) (CUR 2.0과는 별도 내보내기) |
+| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus) (1.0 및 1.2 Preview) |
+| Google Cloud | [BigQuery FOCUS 비용 내보내기](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export) (Preview, 읽기 전용 연결 데이터셋) |
 | OCI | [Cost Report (FOCUS 지원)](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
 
 ---
@@ -221,16 +221,16 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 
 | 비용 항목 | 설명 | 대응 |
 | --- | --- | --- |
-| **NAT Gateway** | 시간당 비용 + GB당 처리 비용. 대량 아웃바운드 시 월 수백–수천 달러 | VPC Endpoint로 AWS 서비스 접근 시 NAT 우회 |
-| **크로스 AZ 트래픽** | 같은 리전이라도 AZ 간 통신은 GB당 과금 | 가능하면 같은 AZ 내 통신 유지, AZ-aware 라우팅 |
+| **NAT Gateway** | 시간당 요금 + GB당 처리 요금 | 지원 서비스의 VPC 엔드포인트로 NAT 우회 |
+| **크로스 AZ 트래픽** | AZ 간 전송 요금은 서비스와 경로에 따라 다름 | 가용성 요건을 충족하는 범위에서 AZ-aware 라우팅 적용 |
 | **VPC Endpoint vs 인터넷 경유** | S3 등 접근 시 NAT Gateway 경유하면 처리 비용 발생 | Gateway Endpoint(S3, DynamoDB)는 무료 |
 | **Transit Gateway** | 시간당 + GB당 데이터 처리 비용 | VPC 피어링(데이터 전송만 과금)과 비교 검토 |
 
 **벤더별 차이:**
 
-- **AWS** — 크로스 AZ 트래픽 $0.01/GB 양방향. NAT Gateway $0.045/시간 + $0.045/GB
-- **Google Cloud** — 같은 존(Zone) 내 무료. 같은 리전 내 다른 존은 $0.01/GB
-- **Azure** — 같은 VNet 내 무료. VNet 피어링은 인바운드/아웃바운드 각각 과금
+- **AWS** — [NAT Gateway 요금](https://aws.amazon.com/vpc/pricing/)은 리전에 따라 다릅니다. AWS의 미국 동부(오하이오) 예시에서는 시간당 $0.045, 처리량 GB당 $0.045입니다.
+- **Google Cloud** — [VM 간 전송 요금](https://cloud.google.com/vpc/network-pricing) 기준, 같은 존 내 내부 IP 전송은 무료이며 같은 리전의 다른 존으로 전송하면 $0.01/GiB가 적용됩니다. 경로에 따라 인터넷 전송 요금이 적용될 수 있습니다.
+- **Azure** — [VNet 피어링](https://azure.microsoft.com/pricing/details/virtual-network/)은 인바운드와 아웃바운드 전송에 각각 요금을 부과합니다.
 
 > 위 수치는 문서 작성 시점 기준이며 변동될 수 있습니다. 최신 가격은 각 벤더 공식 가격표를 확인하세요.
 
@@ -238,16 +238,16 @@ VPC 관련 비용은 숨겨져 있어 예상치 못한 청구가 발생하기 �
 
 ### 약정 할인 전략
 
-각 벤더는 1년 또는 3년 약정 시 최대 70–72% 할인을 제공합니다. 하지만 약정한 만큼 사용하지 못하면 비용 낭비가 됩니다.
+약정 할인율과 기간은 벤더, 상품, 사용 조건에 따라 달라집니다. 약정 사용률이 낮으면 절감 효과가 줄어듭니다.
 
 ### 약정 상품 유형
 
 | 유형 | 특징 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- | --- |
-| **인스턴스 예약** | 특정 인스턴스 타입 고정 | Reserved Instances | Reserved VM Instances | 하드웨어 리소스 기반 CUD + 온디맨드 예약 | — |
-| **사용 금액 약정 (유연)** | 시간당 지출 금액 약정, 인스턴스 유형 변경 가능 | Savings Plans | Savings Plans | CUD (Flexible) | Universal Credits |
+| **인스턴스·용량 예약** | 요금 할인과 용량 확보 여부는 상품별로 다름 | Reserved Instances / On-Demand Capacity Reservations | Azure Reservations / On-demand Capacity Reservation | 리소스 기반 CUD / 온디맨드 예약 | Capacity Reservations (용량 확보) |
+| **사용 금액 약정** | 일정 금액을 약정하며 적용 범위는 상품에 따라 다름 | Savings Plans | Azure savings plan for compute | Compute flexible CUD | Universal Credits (연간 크레딧) |
 | **자동 할인** | 약정 없이 사용량에 따라 자동 할인 | — | — | SUD (Sustained Use Discount) | — |
-| **스팟/Preemptible** | 중단 가능 대신 60–90% 할인 | Spot Instances | Spot VMs | Spot VMs / Preemptible | Preemptible Instances |
+| **스팟/Preemptible** | 중단 가능한 용량을 할인 요금으로 사용 | Spot Instances | Spot VMs | Spot VMs / Preemptible VMs | Preemptible Instances (온디맨드 대비 50% 할인) |
 
 Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예약을 생성할 때 예약 리소스 수량·유형에 맞는 [하드웨어 리소스 기반 CUD를 결합 구매·연결](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)할 수 있습니다(GA, 2026-11-25, [릴리스 노트](https://docs.cloud.google.com/compute/docs/release-notes)).
 

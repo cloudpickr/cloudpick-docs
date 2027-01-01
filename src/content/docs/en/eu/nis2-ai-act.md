@@ -7,7 +7,7 @@ description: "Covers NIS2's cybersecurity and incident-reporting obligations, th
 
 ## Overview
 
-NIS2 (the Cybersecurity Directive) and the EU AI Act (the AI regulation) are laws with different purposes, but together they create requirements that organizations operating cloud and AI workloads need to review in tandem. NIS2 addresses "the cybersecurity obligations of organizations providing essential or important services," while the EU AI Act addresses "regulatory obligations scaled to the risk level of an AI system." Both laws are currently undergoing amendment and deferral as part of the European Commission's recent "Simplification" push, so it is important to track the latest implementation dates precisely.
+NIS2 is a directive that sets cybersecurity obligations for essential and important entities. The EU AI Act is a regulation that sets obligations based on AI system risk. Check the scope of each law for cloud and AI workloads.
 
 ## NIS2 — Cybersecurity Obligations
 
@@ -15,32 +15,32 @@ NIS2 (the Cybersecurity Directive) and the EU AI Act (the AI regulation) are law
 
 ### Scope
 
-NIS2 divides organizations into two groups by risk level.
+Articles 2 and 3 of NIS2 distinguish essential and important entities by sector, size and designation, among other criteria.
 
 | Category | Example entities |
 | --- | --- |
-| **Essential Entities** | Energy, transport, banking, financial market infrastructure, health, water and wastewater, **digital infrastructure (including cloud service providers)**, ICT service management, public administration, space |
-| **Important Entities** | Postal and courier services, waste management, chemicals, food, manufacturing, digital providers (online marketplaces, etc.), research institutions |
+| **Essential entities** | Annex I entities above the medium-enterprise thresholds, such as energy, transport and cloud providers, and other entities covered by Article 3(1), such as qualified trust service providers |
+| **Important entities** | In-scope Annex I and II entities that do not qualify as essential, such as medium-sized cloud providers and entities in postal and courier services, waste management or manufacturing |
 
 :::note
-**Cloud service providers themselves fall within NIS2's "Essential Entities" category (digital infrastructure).** In other words, not only companies that use cloud services but vendors themselves are directly subject to NIS2 regulation. If your organization supplies services to other essential/important entities, you must treat your vendors' NIS2 compliance posture as a subject of due diligence under the supply-chain security requirements (NIS2 Article 21).
+Cloud providers are listed under digital infrastructure in Annex I. They may be essential or important depending on size or designation. Article 21 requires entities in scope to consider the security of their direct suppliers and service providers.
 :::
 
 ### Incident Reporting Deadlines
 
-NIS2 mandates staged reporting deadlines.
+Under Article 23, report significant incidents in stages to the CSIRT or competent authority.
 
-1. **Within 24 hours** — early warning
-2. **Within 72 hours** — incident notification plus initial impact assessment
-3. **Within 1 month** — final report
+1. **Within 24 hours of awareness** — early warning
+2. **Within 72 hours of awareness** — incident notification and initial assessment. Trust service providers have 24 hours to notify significant incidents affecting their trust services
+3. **Within one month of notification** — final report. If the incident is ongoing, submit a progress report and file the final report within one month of handling the incident
 
 ### Status of Member State Transposition
 
 :::caution
-**Transposition status varies by country and continues to change.** Only a handful of member states — Belgium, Croatia, Italy, and Lithuania among them — met the original transposition deadline (October 17, 2024), and the European Commission opened infringement proceedings against a majority of member states in late 2024. As of the first half of 2026, the large majority of the 27 member states had completed transposing legislation (Luxembourg completed in May 2026), while **Ireland, Spain, France, and the Netherlands — against which the European Commission decided to refer cases to the Court of Justice in July 2026 — were still lagging**. This picture can change over time, so the latest transposition status in any given member state where you operate should be confirmed through that country's competent authority.
+On July 8, 2026, the European Commission decided to refer Ireland, Spain, France and the Netherlands to the Court of Justice for failing to notify full transposition. Check the obligations and effective dates with the competent authority in each member state where you operate.
 :::
 
-In addition, the **Cybersecurity Act 2 (CSA2)** amendment announced by the European Commission on January 20, 2026, is part of a package that also revisits NIS2, and it includes a move toward simplifying divergent national implementation — meaning NIS2's own requirements may still be adjusted going forward.
+On January 20, 2026, the European Commission's cybersecurity package proposed targeted amendments to simplify NIS2 implementation alongside a separate Cybersecurity Act 2 (CSA2) proposal.
 
 :::note
 The **Cyber Resilience Act (CRA, Regulation (EU) 2024/2847)** entered into force on December 10, 2024. Article 14 reporting duties for manufacturers of products with digital elements have applied since September 11, 2026. Notify the designated CSIRT and ENISA through the single reporting platform of actively exploited vulnerabilities or severe incidents affecting product security. The regulation generally applies from December 11, 2027. [European Commission CRA overview](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act)
@@ -52,34 +52,34 @@ The **EU AI Act (Regulation (EU) 2024/1689)** entered into force on August 1, 20
 
 | Date | Application |
 | --- | --- |
-| **2025.2.2** | Prohibited AI practices (social scoring, real-time remote biometric identification, etc.) and AI literacy obligations take effect |
-| **2025.8.2** | Obligations for GPAI (general-purpose AI) model providers take effect — transparency, copyright, and safety/security documentation obligations. However, **enforcement (sanction) powers only take effect from 2026.8.2**, making the first year effectively a grace period |
-| **2026.8.2** | **(1) Article 50 transparency obligations take effect** — informing users interacting with an AI system, and machine-readable marking of AI-generated or manipulated content (including deepfakes). **(2) GPAI sanction powers activate**, along with full enforcement authority for member states' market surveillance authorities |
-| **~~2026.8.2 (original)~~** | Originally the application date for high-risk AI system (Annex III) obligations, but this was **deferred by the Digital Omnibus** described below |
+| **2025-02-02** | Prohibited AI practices (including social scoring) and AI literacy duties apply |
+| **2025-08-02** | GPAI model provider obligations apply. A separate transition deadline covers existing models |
+| **2026-08-02** | Article 50 transparency obligations apply, including AI interaction notices and marking or disclosure of synthetic content. Article 101 GPAI fining powers apply |
+| **2026-12-02** | Additional prohibitions concerning non-consensual intimate material and child sexual abuse material apply. The transition deadline for existing systems under Article 50(2) ends |
 
 ### High-Risk AI Obligations Deferred Under the Digital Omnibus (Confirmed)
 
-In the first half of 2026, EU lawmakers reached a provisional agreement on the **AI Act Digital Omnibus**, which was passed by the European Parliament in plenary vote on June 16, 2026 (423 in favor, 57 against, 174 abstentions) and then received **final approval from the Council of the EU on June 29, 2026**. The key changes are as follows.
+**Regulation (EU) 2026/1744**, the Digital Omnibus on AI, was published in the Official Journal on July 24, 2026 and entered into force on July 27. The following dates apply to Chapter III, Sections 1–3, except Article 6(5).
 
-- **Standalone high-risk AI systems (Annex III)**: application date deferred by 16 months, from 2026.8.2 to **2027.12.2**
-- **AI embedded in regulated products (Annex I, such as medical devices and machinery)**: application date deferred by 12 months, from 2027.8.2 to **2028.8.2**
-- New provisions added: prohibitions on non-consensual AI-generated sexual imagery ("nudifier" apps) and child sexual abuse material (CSAM) were added to the Article 5 list of prohibited practices
+- **Article 6(2) and Annex III high-risk AI** applies from December 2, 2027
+- **Article 6(1) and Annex I high-risk AI** applies from August 2, 2028
+- Amended Article 5 restricts placing on the market, putting into service or using AI that generates or manipulates non-consensual intimate material or child sexual abuse material, subject to the conditions in the article.
 
 :::note
-This deferral is **already a settled legal fact** (not "still under debate"). However, the GPAI obligations (which took effect in August 2025) are not subject to this deferral and are already in force — only the Commission's power to sanction GPAI violations takes effect from 2026.8.2. Do not confuse the two dates.
+GPAI model provider obligations apply under Chapter V. Under Article 111(3), models placed on the market before August 2, 2025 have until August 2, 2027 to comply.
 :::
 
-### Article 50 Transparency Obligations Take Effect (2026.8.2)
+### Article 50 Transparency Obligations (August 2, 2026)
 
-Although the Digital Omnibus **deferred the high-risk AI obligations**, the **Article 50 transparency obligations took effect on schedule on August 2, 2026**. Do not confuse the two dates. Article 50 applies to a broad range of AI systems regardless of risk tier.
+Since August 2, 2026, Article 50 has applied to providers and deployers of covered AI systems according to their roles.
 
-- **AI interaction disclosure**: AI systems that interact with natural persons, such as chatbots, must let users know they are dealing with an AI (except where this is obvious).
-- **Synthetic content marking**: AI-generated or manipulated audio, image, video, and text (including deepfakes) must be **marked in a machine-readable format**, and deployers of deepfakes must disclose that the content is artificially generated.
-- **Grace period**: under **Article 111(4)** as introduced by the Digital Omnibus, **generative systems already placed on the market before August 2, 2026** are given a grace period until **December 2, 2026** to meet the Article 50 marking requirement.
-- **Penalty level**: violations of Article 50 fall within the national fine band of EU AI Act Article 99(4), exposing organizations to fines of up to **EUR 15 million or 3% of worldwide annual turnover, whichever is higher**.
+- **AI interaction notice (paragraph 1)** — Providers of systems that interact directly with people must disclose that interaction with AI, subject to exceptions such as when it is obvious.
+- **Marking and disclosure (paragraphs 2–4)** — Providers mark synthetic audio, images, video and text in machine-readable form. Deployers follow disclosure rules for deepfakes and AI-generated or manipulated text published on matters of public interest. Separate notice duties apply to biometric categorisation and emotion recognition. Check the exceptions in each paragraph.
+- **Transition deadline passed** — Under Article 111(4), the Article 50(2) deadline for systems placed on the market before August 2, 2026 passed on December 2, 2026.
+- **Penalties** — Article 99(4) and (6) set a cap of €15 million. For undertakings the cap is the higher of that amount and 3% of worldwide turnover in the preceding financial year. For SMEs, including startups, the lower cap applies.
 
 :::caution
-On the same day (2026.8.2), **enforcement (sanction) powers over GPAI providers** also activated. The first-year grace period on the GPAI obligations that applied from August 2025 has ended, so the EU AI Office can now actually exercise its investigation and fining powers. Reconfirm the fast-moving implementation details against the [full EU AI Act text](https://artificialintelligenceact.eu/) and each member state's competent authority notices.
+See the [European Commission guidelines](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems) for the scope and exceptions under Article 50.
 :::
 
 ## Practical Impact on Cloud Architecture and AI Workloads
@@ -96,6 +96,6 @@ On the same day (2026.8.2), **enforcement (sanction) powers over GPAI providers*
 - [EUR-Lex — NIS2 Directive (Directive (EU) 2022/2555)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj)
 - [European Commission — NIS2 Directive policy](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive)
 - [EUR-Lex — EU AI Act (Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
-- [artificialintelligenceact.eu — EU AI Act Explained](https://artificialintelligenceact.eu/)
+- [European Commission — Code of Practice on Transparency of AI-generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
 - [European Commission — AI Regulatory Framework (includes guidance on the Article 50 transparency guidelines)](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
-- [Council of the EU — Final Approval of the AI Digital Omnibus Press Release (2026.6.29)](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/)
+- [EUR-Lex — AI Digital Omnibus (Regulation (EU) 2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)

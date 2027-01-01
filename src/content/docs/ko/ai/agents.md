@@ -11,13 +11,13 @@ description: "AI 에이전트의 개념, 아키텍처, 프로토콜, 벤더 플�
 AI가 처음이라면 [AI 시작하기](../../ai/getting-started/)와 [프롬프트 엔지니어링](../../ai/prompt-engineering/)을 먼저 읽어보세요. 이 문서는 그 위에서 동작하는 자율 에이전트의 개념·아키텍처·벤더 플랫폼에 초점을 둡니다. 조직 도입 전략은 [에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
 :::
 
-기존 LLM은 **한 번의 프롬프트 → 한 번의 응답** 구조입니다. AI 에이전트는 **목표를 받으면 스스로 계획하고, 도구를 호출하며, 결과를 검증하고, 필요하면 재시도하는** 자율적 실행 루프를 갖습니다.
+단일 프롬프트로 답을 받는 방식과 달리, AI 에이전트는 목표를 달성하기 위해 도구를 호출하고 그 결과에 따라 다음 단계를 결정할 수 있습니다.
 
 | 구분 | LLM 프롬프팅 | AI 에이전트 |
 | --- | --- | --- |
 | 실행 방식 | 단일 요청-응답 | 다단계 루프 (관찰→사고→행동→반복) |
 | 외부 연동 | 제한적 | 도구 호출 (API, DB, 파일시스템) |
-| 자율성 | 사용자가 매 단계 지시 | 목표만 주면 스스로 분해·실행 |
+| 자율성 | 다음 요청은 사용자가 지정 | 허용 범위와 승인 정책 안에서 후속 작업 선택 |
 
 **에이전트가 불필요한 경우:** 단순 질의응답, 정형화된 파이프라인(Step Functions 등), 실시간 응답이 필요한 경우.
 
@@ -29,33 +29,33 @@ AI가 처음이라면 [AI 시작하기](../../ai/getting-started/)와 [프롬프
 | --- | --- | --- | --- |
 | **Desktop Agent** (업무) | 전 직원 | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | 로컬 파일·앱 접근, Computer Use, MCP 커넥터 |
 | **Coding Agent** (개발) | 엔지니어링 | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | 터미널/IDE/Git, 코드 생성·수정·테스트·PR |
-| **자율 운영 에이전트** | DevOps/보안/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | 수 시간–수 일 자율 실행, 사람 상시 감독 없음 |
+| **자율 운영 에이전트** | DevOps/보안/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | 실행 시간과 승인 조건은 제품 및 작업별로 다름 |
 
 ### Desktop Agent — 왜 등장했는가
 
-LLM 채팅은 브라우저 안에 갇혀 있었습니다. Desktop Agent는 로컬 파일 접근, OS 조작(Computer Use), 외부 도구 연결(MCP), 장시간 자율 실행으로 이 한계를 넘습니다.
+Desktop Agent는 제품에 따라 로컬 파일·앱, 브라우저, 외부 커넥터를 사용하고 여러 단계의 작업을 수행합니다.
 
 | 구분 | 셀프호스팅 (OpenClaw, Hermes 등) | 관리형 (Claude Cowork, Quick, Copilot) |
 | --- | --- | --- |
-| 배포 | 사용자 직접 설치 | IT가 MDM/SSO로 중앙 배포 |
+| 배포 | 설치·업데이트를 직접 관리 | 제품에 따라 MDM·SSO로 중앙 관리 |
 | 모델 | 로컬/개인 API 키 | 벤더 호스팅 (프론티어 모델) |
-| 데이터 통제 | 로컬 제어 (조직 정책 적용 어려움) | DLP, 커넥터 허용 목록, 감사 로그 |
-| 장점 | 프라이버시, 커스터마이징 | 거버넌스, 프론티어 모델, 기업 도구 통합 |
+| 데이터 통제 | 로컬과 연결 서비스의 정책을 직접 설정 | 제품·플랜에 따라 DLP, 커넥터 제한, 감사 로그 제공 |
+| 장점 | 실행 환경과 도구 구성의 유연성 | 관리 기능과 기업 도구 연동을 활용 가능 |
 
-**Claude Cowork 현황 (2026.09):** macOS/Windows GA(4월) → 웹·iOS·Android + 클라우드 리모트 세션(7월) → 데스크톱 앱 사이드 패널 내장 브라우저(8월 말 발표, Pro/Max/Team 순차 롤아웃). 디바이스 간 세션 연속성과 Artifacts 공유 지원.
+[Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)는 웹·데스크톱·모바일에서 쓸 수 있으며 세션은 클라우드에서 실행됩니다. 연결한 로컬 파일 작업에는 해당 컴퓨터의 Claude Desktop 앱이 열려 있어야 합니다.
 
 :::note
-엔터프라이즈 Desktop Agent의 만족도는 **모델 성능보다 IT의 데이터소스 연결 범위**에 좌우됩니다. 이 세팅을 조직 단위로 체계적으로 하는 것이 AX입니다 — [에이전트 도입 가이드](../../ai/agent-adoption/) 참고.
+도입 평가에서는 모델과 함께 데이터소스 연결 범위, 파일 접근 권한, 승인·감사 기능을 검토하세요. 조직 차원의 적용 절차는 [에이전트 도입 가이드](../../ai/agent-adoption/)를 참고하세요.
 :::
 
 ### 자율 운영 에이전트
 
-각 클라우드 벤더가 도메인 특화 자율 에이전트를 출시하고 있습니다. AWS는 "Frontier Agent", Microsoft는 "Copilot Agents", Google은 "AI Agents"로 브랜딩합니다.
+에이전트의 업무 범위와 실행 권한은 도메인 및 제품별로 확인하세요.
 
 | 도메인 | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
-| 보안 | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (일부 GA·신규 일부 프리뷰) |
-| DevOps/SRE | AWS Ops Agent (GA, 이전 명칭 AWS DevOps Agent) | Azure Copilot | — |
+| 보안 | AWS Security Agent (GA) | Security Copilot Phishing Triage (GA) | Google SecOps Triage and Investigation (GA) |
+| DevOps/SRE | AWS Ops Agent (GA, 이전 AWS DevOps Agent) | Azure Copilot Troubleshooting Agent (GA) | Gemini Cloud Assist investigations (Preview, 지원 계약 또는 접근 승인 필요) |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot 비용 최적화 | — |
 | 코딩 | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 

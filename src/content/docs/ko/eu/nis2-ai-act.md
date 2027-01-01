@@ -69,17 +69,17 @@ Digital Omnibus on AI를 담은 **Regulation (EU) 2026/1744** 는 2026년 7월 2
 GPAI 모델 제공자 의무는 제V장에 따라 적용됩니다. 2025년 8월 2일 이전 출시 모델의 준수 기한은 제111조(3)에 따라 2027년 8월 2일입니다.
 :::
 
-### 제50조 투명성 의무 발효 (2026.8.2)
+### 제50조 투명성 의무 적용 (2026.8.2)
 
-Digital Omnibus로 **고위험 AI 의무는 연기**되었지만, **제50조 투명성 의무는 예정대로 2026년 8월 2일 발효**되었습니다. 두 시점을 혼동하면 안 됩니다. 제50조는 위험 등급과 무관하게 넓은 범위의 AI 시스템에 적용됩니다.
+제50조는 2026년 8월 2일부터 해당 AI 시스템의 제공자와 배포자에게 역할별로 적용됩니다.
 
-- **AI 상호작용 고지**: 챗봇 등 자연인과 상호작용하는 AI 시스템은 사용자가 AI와 대화 중임을 인지하도록 알려야 합니다(명백한 경우 예외).
-- **합성 콘텐츠 표시**: AI가 생성·조작한 오디오·이미지·비디오·텍스트(딥페이크 포함)는 **기계 판독 가능한 형식으로 표시**해야 하며, 딥페이크 배포자는 인위적 생성 사실을 공개해야 합니다.
-- **유예 기간**: Digital Omnibus가 신설한 **제111조**(4)에 따라 **2026년 8월 2일 이전에 이미 시장에 출시된 생성형 시스템**은 제50조 표시 요건 이행에 **2026년 12월 2일까지 유예**가 부여됩니다.
-- **제재 수준**: 제50조 위반은 EU AI Act 제99조(4)의 국가 벌금 밴드에 해당해 **최대 1,500만 유로 또는 전 세계 연매출의 3% 중 높은 금액**의 과징금 대상입니다.
+- **AI 상호작용 고지(1항)** — 자연인과 직접 상호작용하는 시스템의 제공자는 AI와 상호작용한다는 사실이 명백한 경우 등을 제외하고 이를 알려야 합니다.
+- **합성 콘텐츠 표시·공개(2–4항)** — 제공자는 합성 오디오·이미지·비디오·텍스트를 기계 판독 가능한 형식으로 표시합니다. 배포자는 딥페이크와 공익 사안에 관해 공개하는 AI 생성·조작 텍스트에 적용되는 공개 의무를 따릅니다. 생체 분류·감정 인식에는 별도의 고지 의무가 있습니다. 각 항의 예외를 확인하세요.
+- **전환 기한 종료** — 2026년 8월 2일 이전 출시 시스템의 제50조(2) 준수 기한은 제111조(4)에 따라 2026년 12월 2일에 지났습니다.
+- **제재 수준** — 제99조(4)·(6)에 따라 상한은 1,500만 유로입니다. 기업은 직전 회계연도 전 세계 매출의 3%와 비교해 높은 쪽이 상한이며, 중소기업(스타트업 포함)은 낮은 쪽입니다.
 
 :::caution
-같은 날(2026.8.2) **GPAI 제공자에 대한 집행(제재) 권한**도 발동되었습니다. 2025년 8월부터 적용되던 GPAI 의무의 첫 1년 유예가 종료되어, 이제 EU AI Office가 조사·과징금 권한을 실제로 행사할 수 있습니다. 변동성 높은 세부 시행 지침은 [EU AI Act 전문](https://artificialintelligenceact.eu/)과 각 회원국 관할 당국 공지로 재확인하세요.
+제50조의 적용 범위와 예외는 [EU 집행위원회 지침](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)을 참고하세요.
 :::
 
 ## 클라우드 아키텍처·AI 워크로드 실무 영향
@@ -96,6 +96,6 @@ Digital Omnibus로 **고위험 AI 의무는 연기**되었지만, **제50조 투
 - [EUR-Lex — NIS2 지침 (Directive (EU) 2022/2555)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj)
 - [European Commission — NIS2 지침 정책](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive)
 - [EUR-Lex — EU AI Act (Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
-- [artificialintelligenceact.eu — EU AI Act 해설](https://artificialintelligenceact.eu/)
+- [EU 집행위원회 — AI 생성 콘텐츠 투명성 실천 규약](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
 - [EU 집행위원회 — AI 규제 프레임워크 (제50조 투명성 의무 가이드라인 안내 포함)](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 - [EUR-Lex — AI Digital Omnibus (Regulation (EU) 2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)

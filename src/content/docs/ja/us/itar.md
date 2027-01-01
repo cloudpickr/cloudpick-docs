@@ -40,16 +40,16 @@ ITARとFedRAMPは性質の異なる別個の要件です。
 
 - FedRAMPはクラウドサービスのセキュリティ統制を評価・認可する**認証プログラム**である一方、ITARは特定の技術データの輸出を規律する**法規制**です。ITARには「ITAR認証」という公式な資格自体が存在せず、遵守責任はデータを扱う企業(輸出者)自身にあります。
 - **FedRAMP認可を取得したからといってITARを遵守していることにはなりません**。例えば、FedRAMP ModerateレベルのCUI処理要件を満たしていても、エンドツーエンド暗号化などの追加措置なしにはITAR要件を満たせない場合があります。
-- 実務上は、AWS GovCloud、Azure GovernmentのようにITAR対応環境として設計されたリージョンが同時にFedRAMP High認可も保有している場合が多いため、両要件が併せて言及されますが、これはベンダーが両要件を満たすようインフラを設計したためであり、FedRAMP認可自体がITAR遵守を保証するためではありません。ITAR遵守の有無は最終的にデータを扱う企業自身が証明する必要があります。
+- 実務上は、AWS GovCloud、Azure GovernmentのようにITAR対応環境として設計されたリージョンが同時にFedRAMP High(現Class D)認可も保有している場合が多いため、両要件が併せて言及されますが、これはベンダーが両要件を満たすようインフラを設計したためであり、FedRAMP認可自体がITAR遵守を保証するためではありません。ITAR遵守の有無は最終的にデータを扱う企業自身が証明する必要があります。
 
 ## GovCloud、GCC Highなどの対応環境
 
 | 環境 | ITAR/EAR対応の特徴 |
 | --- | --- |
-| **AWS GovCloud (US)** | 米国内の物理的所在地、AWS運用スタッフを米国市民権者に限定。アカウント所有者はUS Personである必要があり、有効なDDTC登録を維持する必要がある。ただし、GovCloud内のアプリケーションユーザー(IAMユーザー)自体が必ずしもUS Personである必要はない — データアクセス統制は顧客が設計 |
-| **Microsoft GCC High** | Microsoft 365をAzure Governmentインフラ上に展開した環境。米国内のデータセンター、審査済みの米国市民権者のみアクセス可能。DFARS 252.204-7012、ITAR、EAR、CMMC Level 2/3要件を満たす唯一のMicrosoft 365環境。標準GCC(GCC Highの前段階)はITAR/EARに対応していないため混同しないよう注意 |
-| **Google Cloud Assured Workloads (ITAR制御パッケージ)** | 米国リージョンへのデータレジデンシー制限、顧客管理暗号鍵(CMEK)が必須、ITAR関連の技術サポートは米国内のUS Personにルーティング。Premium等級で提供 |
-| **OCI Government Cloud** | Oracleの政府専用リージョンで、同様の米国人スタッフ・データレジデンシー統制を提供 |
+| **AWS GovCloud (US)** | 米国内の物理的所在地、AWS運用スタッフを米国市民権者に限定。アカウント所有者はUS Personである必要があり、ITARデータを保存・処理する顧客は有効なDDTC登録を維持する必要がある。ただし、GovCloud内のアプリケーションユーザー(IAMユーザー)自体が必ずしもUS Personである必要はない — データアクセス統制は顧客が設計 |
+| **Microsoft GCC High** | Microsoft 365をAzure Governmentインフラ上に展開した環境。米国内のデータセンター、審査済みの米国市民権者のみアクセス可能。適切に構成すればDFARS、ITAR、CMMC Level 2/3要件への対応を支援。MicrosoftはOffice 365 Government製品群のうちGCC HighにのみITAR契約条項を提供し、標準GCCはITARデータの保管に適さないと案内 |
+| **Google Cloud Assured Workloads (Data Boundary for ITAR)** | 米国リージョンへのデータレジデンシー制限、対象サービスに顧客管理暗号鍵(CMEK)が必須、ITAR技術サポートは米国内のUS Personにルーティング(EnhancedまたはPremium Customer Careが必要)。Assured WorkloadsのPremiumティアに含まれる |
+| **Oracle US Government Cloud** | 商用リージョンから分離された米国政府向けリージョン。米国内のUS Personがサポート・管理し、顧客が自ら移動しない限りデータを米国内に保管。FedRAMP High認可を保有 |
 
 ## 防衛・航空宇宙分野での協業における実務上の留意点
 
@@ -75,5 +75,5 @@ ITAR/EAR違反は刑事処罰にまで至りうる重大な法的リスクです
 - [BIS EAR公式ページ](https://www.bis.gov/)
 - [AWS GovCloud ITAR準拠ガイド](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-itar.html)
 - [AWS ITARコンプライアンス](https://aws.amazon.com/compliance/itar/)
-- [Google Cloud Assured Workloads — ITARデータ境界](https://docs.cloud.google.com/assured-workloads/docs/control-packages/itar)
+- [Google Cloud Assured Workloads — ITARデータ境界](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/itar)
 - [Microsoft GCC High概要](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod)

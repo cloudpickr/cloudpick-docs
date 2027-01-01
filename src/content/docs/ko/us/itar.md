@@ -40,16 +40,16 @@ ITAR와 FedRAMP는 성격이 다른 별개의 요건입니다.
 
 - FedRAMP는 클라우드 서비스의 보안 통제를 평가·인가하는 **인증 프로그램**인 반면, ITAR는 특정 기술 데이터의 수출을 규율하는 **법 규정**입니다. ITAR에는 "ITAR 인증"이라는 공식 자격 자체가 존재하지 않으며, 준수 책임은 데이터를 다루는 기업(수출자) 자신에게 있습니다.
 - **FedRAMP 인가를 받았다고 해서 ITAR를 준수하는 것은 아닙니다.** 예를 들어 FedRAMP Moderate 수준의 CUI 처리 요건을 충족하더라도, 종단간 암호화 등 추가 조치 없이는 ITAR 요건을 만족하지 못할 수 있습니다.
-- 실무적으로는 AWS GovCloud, Azure Government처럼 ITAR 대응 환경으로 설계된 리전이 동시에 FedRAMP High 인가도 보유한 경우가 많아 두 요건이 함께 언급되지만, 이는 벤더가 두 요건을 모두 충족하도록 인프라를 설계했기 때문이지 FedRAMP 인가 자체가 ITAR 준수를 보장하기 때문이 아닙니다. ITAR 준수 여부는 최종적으로 데이터를 다루는 기업이 스스로 입증해야 합니다.
+- 실무적으로는 AWS GovCloud, Azure Government처럼 ITAR 대응 환경으로 설계된 리전이 동시에 FedRAMP High(현 Class D) 인가도 보유한 경우가 많아 두 요건이 함께 언급되지만, 이는 벤더가 두 요건을 모두 충족하도록 인프라를 설계했기 때문이지 FedRAMP 인가 자체가 ITAR 준수를 보장하기 때문이 아닙니다. ITAR 준수 여부는 최종적으로 데이터를 다루는 기업이 스스로 입증해야 합니다.
 
 ## GovCloud, GCC High 등 대응 환경
 
 | 환경 | ITAR/EAR 대응 특징 |
 | --- | --- |
-| **AWS GovCloud (US)** | 미국 내 물리적 위치, AWS 운영 인력을 미국 시민권자로 제한. 계정 소유자는 US Person이어야 하며, 유효한 DDTC 등록을 유지해야 함. 단, GovCloud 내 애플리케이션 사용자(IAM 사용자) 자체가 반드시 US Person일 필요는 없음 — 데이터 접근 통제는 고객이 설계 |
-| **Microsoft GCC High** | Microsoft 365를 Azure Government 인프라 위에 배포한 환경. 미국 내 데이터센터, 심사받은 미국 시민권자 인력만 접근. DFARS 252.204-7012, ITAR, EAR, CMMC Level 2/3 요건을 충족하는 유일한 Microsoft 365 환경. 표준 GCC(GCC High 이전 단계)는 ITAR/EAR을 지원하지 않으므로 혼동하지 않도록 주의 |
-| **Google Cloud Assured Workloads (ITAR 제어 패키지)** | 미국 리전으로 데이터 상주 제한, 고객 관리 암호화 키(CMEK) 필수, ITAR 관련 기술 지원은 미국 내 US Person으로 라우팅. Premium 등급에서 제공 |
-| **OCI Government Cloud** | Oracle 정부 전용 리전에서 유사한 미국 인력·데이터 상주 통제 제공 |
+| **AWS GovCloud (US)** | 미국 내 물리적 위치, AWS 운영 인력을 미국 시민권자로 제한. 계정 소유자는 US Person이어야 하며, ITAR 데이터를 저장·처리하는 고객은 유효한 DDTC 등록을 유지해야 함. 단, GovCloud 내 애플리케이션 사용자(IAM 사용자) 자체가 반드시 US Person일 필요는 없음 — 데이터 접근 통제는 고객이 설계 |
+| **Microsoft GCC High** | Microsoft 365를 Azure Government 인프라 위에 배포한 환경. 미국 내 데이터센터, 심사받은 미국 시민권자 인력만 접근. 적절히 구성하면 DFARS, ITAR, CMMC Level 2/3 요건 충족을 지원. Microsoft는 Office 365 Government 제품군 중 GCC High에만 ITAR 계약 조항을 제공하며, 표준 GCC는 ITAR 데이터 보관에 적합하지 않다고 안내 |
+| **Google Cloud Assured Workloads (Data Boundary for ITAR)** | 미국 리전으로 데이터 상주 제한, 대상 서비스에 고객 관리 암호화 키(CMEK) 요구, ITAR 기술 지원은 미국 내 US Person으로 라우팅(Enhanced 또는 Premium Customer Care 필요). Assured Workloads Premium 등급에 포함 |
+| **Oracle US Government Cloud** | 상용 리전과 격리된 미국 정부용 리전. 미국 내 US Person이 지원·관리하며, 고객이 직접 옮기지 않는 한 데이터를 미국 내에 보관. FedRAMP High 인가 보유 |
 
 ## 방산·항공우주 협력 기업의 실무 유의점
 
@@ -75,5 +75,5 @@ ITAR/EAR 위반은 형사 처벌까지 이어질 수 있는 중대한 법적 리
 - [BIS EAR 공식 페이지](https://www.bis.gov/)
 - [AWS GovCloud ITAR 준수 가이드](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-itar.html)
 - [AWS ITAR 컴플라이언스](https://aws.amazon.com/compliance/itar/)
-- [Google Cloud Assured Workloads — ITAR 데이터 경계](https://docs.cloud.google.com/assured-workloads/docs/control-packages/itar)
+- [Google Cloud Assured Workloads — ITAR 데이터 경계](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/itar)
 - [Microsoft GCC High 개요](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod)

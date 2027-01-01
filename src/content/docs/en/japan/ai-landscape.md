@@ -28,14 +28,14 @@ Rather than centering on ex-ante regulation like the EU AI Act, Japan's AI polic
 
 Rather than concentrating investment in one or two companies, GENIAC distributes GPU computing resources and data across a large number of company and university consortia to promote competition. Many of the major domestic model developers discussed below — NTT, NEC, PFN, Sakana AI, ELYZA, and others — have received GENIAC support or participated in related consortia at some point.
 
-## Landscape of Domestic Foundation Models (as of September 2026)
+## Landscape of Domestic Foundation Models
 
 | Company/Model | Developer | Characteristics |
 | --- | --- | --- |
-| **tsuzumi 2** | NTT | Released October 2025. A lightweight model with roughly 30 billion parameters that can run on a single H100 GPU, notable for requiring a small amount of training data for domain-specific tuning |
-| **cotomi v3** | NEC | An in-house NEC LLM, with strengths in lightweight, high-speed inference |
-| **Sarashina2 mini** | SoftBank (SB Intuitions) | Developed by SB Intuitions, a SoftBank subsidiary. Industry-specific collaborations underway, including a jointly developed finance-specific model with Mizuho Financial Group |
-| **Llama-3.1-ELYZA-JP-70B** | ELYZA (a KDDI subsidiary) | A startup founded out of the University of Tokyo research lab of Professor Yutaka Matsuo. KDDI acquired a 43.4% stake in 2024, making it a consolidated subsidiary. Numerous enterprise adoption cases in finance, insurance, and local government |
+| **tsuzumi 2** | NTT | Released October 2025. Lightweight scratch-built design running on a single GPU, with RAG/fine-tuning strengths in finance, healthcare, and public sectors. Updated in May 2026 for Japanese business documents containing charts and tables |
+| **cotomi v3** | NEC | In-house NEC LLM with strengths in lightweight, high-speed inference and AI agent reasoning/protocol support |
+| **Sarashina series (Sarashina2 mini / Sarashina3 mini)** | SoftBank (SB Intuitions) | Developed by SoftBank subsidiary SB Intuitions. Started finance-specific LLM R&D with Mizuho Financial Group in July 2025; Sarashina3 mini contracted for Gennai trial in May 2026 |
+| **Llama-3.1-ELYZA-JP-70B** | ELYZA (a KDDI subsidiary) | Startup from Professor Yutaka Matsuo's lab at the University of Tokyo. Became a KDDI consolidated subsidiary in April 2024 (KDDI 43.4%, group total 53.4%). General and domain-specific Japanese LLMs for enterprise and local government DX |
 | **PLaMo series (2.0 Prime → 3.0 Prime)** | Preferred Networks (PFN) | Began offering PLaMo 2.0 Prime as a trial model for Gennai (源内) in March 2026; launched PLaMo 3.0 Prime for general release in June (reasoning/non-reasoning models, up to 256K-token context). Lineup diversified with the edge-device model PLaMo-VL and the translation-specific PLaMo翻訳 |
 | **Takane 32B** | Fujitsu | An in-house Fujitsu LLM |
 | **Sakana AI's model family** | Sakana AI | Founded in Tokyo by former Google researchers. Uses proprietary research techniques such as evolutionary model merging. Raised roughly ¥32 billion (approximately $200 million) in a Series B round in November 2025, valuing the company at roughly ¥400 billion (approximately $2.65 billion). Entered a strategic partnership with Google in January 2026 |

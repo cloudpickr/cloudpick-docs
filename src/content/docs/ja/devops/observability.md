@@ -48,7 +48,7 @@ graph LR
 
 - [AWS Distro for OpenTelemetry (ADOT)](https://aws-otel.github.io/)
 - [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview#getting-started)
-- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers)
+- [Google Cloud OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/application-developers) — [Managed OpenTelemetry for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/managed-otel-gke) (GA) はクラスター内でOTLPのログ、メトリクス、トレースを収集します。
 - [OCI OpenTelemetryサポート](https://docs.oracle.com/en-us/iaas/application-performance-monitoring/doc/configure-open-source-tracing-systems.html)
 
 ## 統合パターン

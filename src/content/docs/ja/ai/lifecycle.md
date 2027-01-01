@@ -80,9 +80,9 @@ AIシステムの導入アプローチは、技術的課題の性質だけでな
 | 導入形態 | 対象ユーザー（ペルソナ） | 制御権および責任の境界 | UI/UX接点形態 | 代表的なベンダーソリューション | 適したエンタープライズユースケース |
 | --- | --- | --- | --- | --- | --- |
 | **Tier 1<br/>(Buy)** | **非エンジニア・一般社員**<br/>(営業、人事、法務、一般事務) | • **ベンダー完全責任 (Turnkey SaaS)**<br/>• モデル重み・インフラはベンダー運用<br/>• 顧客はプロンプトと業務データのみ管理 | • 業務ツール内蔵型Copilot<br/>• 独立型全社WebチャットUI | • Microsoft 365 Copilot<br/>• Google Workspace Gemini<br/>• Salesforce Agentforce<br/>• ChatGPT Enterprise | • 全社向け文書・メール作成<br/>• 会議要約およびスケジュール抽出<br/>• CRM顧客接点の自動ブリーフィング |
-| **Tier 2<br/>(Assemble)** | **シチズンデベロッパー / 企画者**<br/>(ビジネスドメイン専門家) | • **共同責任 (Managed Assemble)**<br/>• モデルホスティング・エンジンはベンダー運用<br/>• 顧客はナレッジDB・ワークフロー・連携管理 | • ドラッグ＆ドロップビジュアルStudio<br/>• 社内メッセンジャー(Teams/Slack)ボット | • Microsoft Copilot Studio<br/>• Amazon Bedrock IDE (SageMaker Unified Studio)<br/>• Vertex AI Agent Builder<br/>• Dify, Flowise | • 人事FAQ・就業規則応答ボット<br/>• カスタマーサポート1次FAQ自動応答<br/>• 部門別業務データ収集ボット |
-| **Tier 3<br/>(Build)** | **ソフトウェアエンジニア**<br/>(アプリ・バックエンド開発チーム) | • **顧客主導開発 (Custom Orchestration)**<br/>• 基盤モデルAPIを活用<br/>• カスタムコード・LoRA調整・ガードレール制御 | • 自社Web/モバイルアプリUX<br/>• バックグラウンドHeadlessエージェント<br/>• バックエンドREST/gRPC API | • Amazon Bedrock API + AgentCore<br/>• Microsoft Foundry SDK<br/>• Gemini Enterprise API<br/>• LangChain / Semantic Kernel | • 社内ERP連携の在庫管理エージェント<br/>• 顧客向けアプリ内AI検索・推薦<br/>• システム障害自動トリアージエージェント |
-| **Tier 4<br/>(Train & Ops)** | **MLエンジニア / データサイエンティスト**<br/>(インフラ & モデル専門家) | • **顧客完全制御 (Weights & Infrastructure)**<br/>• GPUクラスタ・モデル重みを自社所有<br/>• 独自MLOpsパイプラインとサービングを全館運用 | • Jupyter/VS Code IDE<br/>• MLOpsオーケストレーションパイプライン<br/>• 専用推論エンドポイント | • AWS SageMaker AI<br/>• Azure Machine Learning<br/>• Google Vertex AI Pipelines<br/>• OCI Data Science | • 金融不正検知(FDS)、信用スコアリング<br/>• 大規模物流需要の時系列予測<br/>• 特殊ドメイン専用のオンプレミスFine-tuning |
+| **Tier 2<br/>(Assemble)** | **シチズンデベロッパー / 企画者**<br/>(ビジネスドメイン専門家) | • **共同責任 (Managed Assemble)**<br/>• モデルホスティング・エンジンはベンダー運用<br/>• 顧客はナレッジDB・ワークフロー・連携管理 | • ドラッグ＆ドロップビジュアルStudio<br/>• 社内メッセンジャー(Teams/Slack)ボット | • Microsoft Copilot Studio<br/>• Amazon SageMaker Unified Studio (Bedrock)<br/>• Gemini Enterprise Agent Platform (旧 Vertex AI Agent Builder)<br/>• Dify, Flowise | • 人事FAQ・就業規則応答ボット<br/>• カスタマーサポート1次FAQ自動応答<br/>• 部門別業務データ収集ボット |
+| **Tier 3<br/>(Build)** | **ソフトウェアエンジニア**<br/>(アプリ・バックエンド開発チーム) | • **顧客主導開発 (Custom Orchestration)**<br/>• 基盤モデルAPIを活用<br/>• カスタムコード・LoRA調整・ガードレール制御 | • 自社Web/モバイルアプリUX<br/>• バックグラウンドHeadlessエージェント<br/>• バックエンドREST/gRPC API | • Amazon Bedrock API + AgentCore<br/>• Microsoft Foundry SDK<br/>• Gemini platform API + ADK<br/>• LangChain / Microsoft Agent Framework (旧 Semantic Kernel) | • 社内ERP連携の在庫管理エージェント<br/>• 顧客向けアプリ内AI検索・推薦<br/>• システム障害自動トリアージエージェント |
+| **Tier 4<br/>(Train & Ops)** | **MLエンジニア / データサイエンティスト**<br/>(インフラ & モデル専門家) | • **顧客完全制御 (Weights & Infrastructure)**<br/>• GPUクラスタ・モデル重みを自社所有<br/>• 独自MLOpsパイプラインとサービングを全館運用 | • Jupyter/VS Code IDE<br/>• MLOpsオーケストレーションパイプライン<br/>• 専用推論エンドポイント | • Amazon SageMaker AI<br/>• Azure Machine Learning<br/>• Gemini Enterprise Agent Platform Pipelines (旧 Vertex AI)<br/>• OCI Data Science | • 金融不正検知(FDS)、信用スコアリング<br/>• 大規模物流需要の時系列予測<br/>• 特殊ドメイン専用のオンプレミスFine-tuning |
 
 :::note[Tier選択の本質: 成熟度ラダーではなく責任と制御のトレードオフ]
 上記の4段階は、すべての企業が順番に登るべき成熟度ラダーではありません。**組織が許容できる運用負担(TCO)と、必要な制御権(IP保護、精密な最適化)との間の最適なバランス点**を見つける軸です。多くのグローバルエンタープライズは、一般的な生産性向上にはTier 1/2を迅速に導入し、差別化の源泉となるコア業務にはTier 3/4を集中させるハイブリッドポートフォリオ戦略を採用しています。
@@ -112,7 +112,7 @@ AIシステムの導入アプローチは、技術的課題の性質だけでな
 | マルチステップ自律業務の自動化 | AIエージェント（ツール呼び出し + 計画） | [AIエージェント](../../ai/agents/), [エージェント導入ガイド](../../ai/agent-adoption/) |
 | 特定ドメインの文体・形式の固定 | Fine-tuningまたはLoRAアダプター | ファウンデーションモデルのFine-tuning |
 | 画像/オブジェクト認識、OCR | 事前学習済みビジョンモデルまたはCV API | Document AI, Amazon Rekognition等 |
-| 時系列予測、数値の異常検知 | 従来型MLアルゴリズム | SageMaker AI, Vertex AI等のMLプラットフォーム |
+| 時系列予測、数値の異常検知 | 従来型MLアルゴリズム | SageMaker AI、Gemini platform(旧 Vertex AI)等のMLプラットフォーム |
 | 超軽量エッジ・オンデバイス配置 | 軽量オープンモデル + 量子化（Quantization） | ONNX Runtime, TensorRT-LLM, vLLM |
 
 ---
@@ -137,7 +137,7 @@ graph TD
 | **反復サイクル** | 数週間～数か月単位のモデル再学習 | 数分単位のプロンプト調整、数時間単位のRAGデータ更新 |
 | **品質評価** | F1-Score、RMSE、AUC-ROCなどの統計指標 | Golden Set、LLM-as-a-Judge、ハルシネーション率、安全性評価 |
 | **コスト特性** | 主に学習時のGPU投資（CAPEX的性質） | 呼び出しごとのトークン消費に基づく運用コスト（OPEX的性質） |
-| **主要ツール** | Kubeflow、MLflow、SageMaker Pipelines | LangSmith、Arize Phoenix、Promptflow、AgentOps |
+| **主要ツール** | Kubeflow、MLflow、SageMaker Pipelines | LangSmith、Arize Phoenix、AgentOps(Prompt flowは2027年4月提供終了予定) |
 
 詳細なLLMOpsアーキテクチャとトレーシング手法は[LLMOps](../../ai/llmops/)を参照してください。
 

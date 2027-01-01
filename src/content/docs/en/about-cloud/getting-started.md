@@ -7,7 +7,7 @@ description: "Explains the definition of cloud, the IaaS/PaaS/SaaS service model
 
 ## Definition of Cloud
 
-Cloud computing is a service that provides computing resources (servers, storage, networking, and more) on demand over the internet. Used well, it offers advantages in infrastructure build speed, operational efficiency, and cost structure.
+Cloud computing provides on-demand network access to computing resources such as servers, storage, and networking. It can speed up infrastructure provisioning and change how you manage operations and costs.
 
 From an infrastructure provisioning perspective, the process of purchasing servers, installing them in racks, and configuring networks in your own data center can be replaced with API calls. However, preparatory work such as security review, verifying regulatory requirements, and designing access control is still necessary.
 
@@ -23,11 +23,11 @@ Here are the five core characteristics of cloud as defined by NIST.
 
 | Characteristic | Description | Compared to On-Premises |
 | --- | --- | --- |
-| **On-demand self-service** | Create resources within minutes via web console/API | Weeks to months to purchase and install → instant |
-| **Broad network access** | Access from anywhere over the internet using standard protocols | VPN/dedicated line required → not required |
-| **Resource pooling** | Dynamic allocation via multi-tenant model, region-level location assignment | Fixed allocation per department → shared pool |
-| **Rapid elasticity** | Automatic scale up/down based on traffic | Pre-provisioned for peak load → real-time adjustment |
-| **Measured service** | Usage-based pay-as-you-go (per second/hour/GB) | Fixed depreciation cost → variable cost |
+| **On-demand self-service** | Provision resources without contacting provider staff | Self-service requests replace hardware procurement and installation |
+| **Broad network access** | Access resources over a network through standard mechanisms from different client types | Access paths and controls depend on network design |
+| **Resource pooling** | Allocate shared resources dynamically based on demand. Some services allow country- or region-level placement | Can shift from dedicated capacity to a shared pool |
+| **Rapid elasticity** | Expand and shrink capacity quickly to match demand, with automation where supported | Can reduce the need to provision for peak load in advance |
+| **Measured service** | Meter, monitor, and report usage in units appropriate to the service | Metered usage can inform cost allocation |
 
 ## Why Use Cloud
 
@@ -35,34 +35,34 @@ Here are concrete scenarios, compared with on-premises, showing what practical v
 
 ### Elasticity — Instant response to traffic fluctuations
 
-On-premises, you must purchase additional servers weeks in advance before Black Friday or a new service launch. If your forecast is off, you either run short on servers (outage) or have excess (waste).
+If a large event will exceed existing on-premises capacity, secure additional equipment in advance. Forecast errors can leave you with too little or too much capacity.
 
-In the cloud, autoscaling adds or removes servers within minutes based on traffic. Once the event ends, capacity automatically scales down, reducing cost.
-
-| Scenario | On-Premises | Cloud |
-| --- | --- | --- |
-| 10x increase in event traffic | Servers must be purchased and installed weeks in advance | Autoscaling responds within minutes |
-| After the event ends | Remaining servers sit idle (depreciation continues) | Automatic scale-down, cost drops immediately |
-| Forecast failure | Server shortage → outage or emergency purchase | Just adjust the limit for instant scaling |
-
-### Scalability — Global service in minutes
-
-On-premises, launching a service overseas requires months for local data center contracts, server shipping, and network configuration.
-
-In the cloud, you can choose the region you want and deploy the same infrastructure code to go global within minutes.
+In the cloud, an autoscaling policy can add servers as traffic rises and remove them as demand falls. Scaling speed depends in part on how long instances take to start and become ready.
 
 | Scenario | On-Premises | Cloud |
 | --- | --- | --- |
-| Entering the Southeast Asia market | Data center contract + server purchase + networking (3-6 months) | Deploy to the Singapore region (minutes) |
-| Decision to withdraw a service | Equipment disposal, contract termination (penalty fees) | Delete resources (instant, zero cost) |
+| 10x increase in event traffic | Use spare capacity or procure equipment in advance | Load-test and apply an autoscaling policy |
+| After the event | Extra equipment may sit idle | Scale-in can lower usage-based compute charges |
+| Forecast error | Capacity shortages can slow or interrupt service | Check quotas, scaling limits, and instance startup times |
+
+### Scalability — Deploy to global regions
+
+Building new on-premises infrastructure overseas requires local facilities, equipment, and connectivity.
+
+You can reuse infrastructure code in a chosen cloud region. Check service availability, quotas, and region-specific settings before deployment.
+
+| Scenario | On-Premises | Cloud |
+| --- | --- | --- |
+| Entering the Southeast Asia market | Arrange local facilities, equipment, and networking | Example: Verify service availability in a Singapore region, then deploy |
+| Withdrawing a service | Dispose of equipment and check facility contract terms | Decommission resources and check remaining storage and commitment charges |
 
 :::note
-The table above compares only infrastructure provisioning speed. In practice, entering an overseas market requires reviewing local regulations, data sovereignty, and compliance requirements first.
+The table illustrates infrastructure setup and decommissioning. Before entering a new market, review local regulations, data sovereignty, and compliance requirements.
 :::
 
 ### Cost structure shift — From fixed costs to variable costs
 
-On-premises is **capital expenditure** (CapEx), where depreciation begins the moment you purchase a server. Cloud shifts this to **operational expenditure** (OpEx), where you pay only for what you use. However, you can only enjoy this benefit if you design your architecture for the cloud. Simply lifting and shifting your on-premises setup onto the cloud as-is can actually increase costs.
+Buying servers typically involves **capital expenditure** (CapEx). Usage-based cloud pricing can shift some infrastructure costs to variable **operating expenditure** (OpEx). Subscriptions and commitments can also apply, so compare total costs before migrating a workload as is.
 
 :::caution
 **Cloud does not automatically become cheaper.** To realize the benefits of cloud, you need to design a cloud-native architecture and continuously monitor costs. For a detailed cost breakdown, see [Understanding the Cost Structure](../../about-cloud/pricing-model/); for cost optimization operations, see [FinOps](../../governance/finops/).
@@ -72,7 +72,7 @@ On-premises is **capital expenditure** (CapEx), where depreciation begins the mo
 
 On-premises, operating a database requires you to handle OS patching, DB engine updates, backups, replication, and failover all yourself.
 
-Managed cloud services (RDS, Cloud SQL, and so on) let the vendor handle this operational burden instead. DBAs can then focus on schema design and query optimization.
+Managed services such as Amazon RDS and Cloud SQL can automate tasks such as patching and backups. Configure backup retention and high availability for your deployment, and continue to manage schemas and queries.
 
 ## Service Models: IaaS, PaaS, SaaS
 
@@ -86,35 +86,35 @@ Cloud services are divided into three models based on the scope the vendor manag
 | --- | --- | --- | --- | --- |
 | **IaaS** | OS, middleware, app, data | EC2, EBS, VPC | Virtual Machines, VNet | Compute Engine, VPC |
 | **PaaS** | App, data | Elastic Beanstalk, RDS | App Service, Azure SQL | App Engine, Cloud SQL |
-| **SaaS** | Data (settings) | WorkMail, Chime | Microsoft 365, Dynamics 365 | Google Workspace |
+| **SaaS** | Data, accounts and access, service settings | AWS Wickr | Microsoft 365, Dynamics 365 | Google Workspace |
 
 The division of responsibility between the user and the vendor varies by service model. This is covered in detail in [Shared Responsibility Model](../../about-cloud/shared-responsibility/).
 
 ## Deployment Models: Public, Private, Hybrid
 
-Cloud is divided into three deployment models based on who owns and operates the infrastructure.
+This guide covers public, private, and hybrid deployment. NIST also defines community cloud, which serves organizations with shared requirements.
 
 ### Public Cloud
 
-A model where infrastructure owned and operated by a vendor such as AWS, Azure, or Google Cloud is shared by multiple customers over the internet. You can start using it immediately with no upfront investment, and it allows elastic scaling. Most of the content covered in CloudPick is based on public cloud.
+Public cloud infrastructure is open for use by the general public. Providers such as AWS, Azure, and Google Cloud operate shared infrastructure for multiple customers. CloudPick focuses mainly on public cloud.
 
 ### Private Cloud
 
-A cloud operated exclusively for a specific organization. It can be built in your own data center, or provided by a vendor as dedicated infrastructure. It is widely used in the finance and public sectors, where security and regulatory requirements are strict.
+Private cloud infrastructure serves one organization exclusively. The organization or a third party can operate it on or off premises.
 
 ### Hybrid Cloud
 
-A model that connects and uses public cloud and private cloud (or on-premises) together. It is typically operated by placing sensitive data in a private environment while placing elastic workloads in the public cloud.
+Hybrid cloud connects two or more distinct clouds so data or applications can move between them. For example, a private cloud can handle baseline demand while a public cloud serves spikes.
 
 | Deployment Model | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Public** | AWS Region | Azure Region | Google Cloud Region | OCI Region |
-| **Private/On-Premises Extension** | Outposts | Azure Stack, Azure Local | Google Distributed Cloud | Dedicated Region |
-| **Hybrid Management** | EKS Anywhere, ECS Anywhere | Azure Arc | Anthos | OCI Multicloud |
+| **Private/On-Premises Extension** | Outposts | Azure Stack Hub, Azure Local | Google Distributed Cloud | OCI Dedicated Region |
+| **Hybrid Management** | EKS Anywhere, ECS Anywhere | Azure Arc | GKE fleet management | Oracle Enterprise Manager (database management) |
 
 ## Understanding Multi-Cloud
 
-Using a single cloud vendor is the simplest approach, but in practice, more organizations are adopting a **multi-cloud** strategy that uses multiple vendors together. According to the CNCF 2024 survey, roughly 60% of enterprises use two or more clouds.
+A **multi-cloud** strategy uses services from multiple cloud providers.
 
 The motivations and challenges of adopting multi-cloud are covered in detail in [Understanding Multi-Cloud](../../about-cloud/why-multicloud/).
 
@@ -130,15 +130,15 @@ CloudPick aims to help you make sound decisions in a multi-cloud environment, ce
 
 - [ ] Have you checked the free tier scope and limits of the vendor you plan to use?
 - [ ] Have you enabled MFA (multi-factor authentication) on the root/admin account?
-- [ ] Have you set up budget alerts to prevent unexpected charges?
+- [ ] Have you set alerts for when costs exceed budget thresholds?
 
 ## References
 
 ### Standards and Frameworks
 
-- [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/publications/detail/sp/800-145/final) — Official definition of cloud computing
-- [ISO/IEC 17788 — Cloud computing: Overview and vocabulary](https://www.iso.org/standard/60544.html) — Cloud terminology standard
-- [ISO/IEC 22123 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — Latest standard including multi-cloud
+- [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — Official definition of cloud computing
+- [ISO/IEC 22123-1:2023 — Cloud computing — Part 1: Vocabulary](https://webstore.iec.ch/en/publication/82913) — Cloud terminology
+- [ISO/IEC 22123-2:2023 — Cloud computing — Part 2: Concepts](https://webstore.iec.ch/en/publication/88947) — Cloud concepts
 
 ### AWS
 

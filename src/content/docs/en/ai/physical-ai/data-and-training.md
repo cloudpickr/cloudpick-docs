@@ -15,7 +15,7 @@ Data from the physical world is high-volume and real-time, making it impractical
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| Edge runtime | [IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/) | [Azure IoT Operations](https://learn.microsoft.com/azure/iot-operations/) / [IoT Edge](https://learn.microsoft.com/azure/iot-edge/) | [Google Distributed Cloud (Edge)](https://cloud.google.com/distributed-cloud) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) |
+| Edge runtime | [IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/) | [Azure IoT Operations](https://learn.microsoft.com/azure/iot-operations/) / [IoT Edge](https://learn.microsoft.com/azure/iot-edge/) | [Google Distributed Cloud (connected)](https://cloud.google.com/distributed-cloud) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) |
 | Edge ML inference | Greengrass ML components (SageMaker AI model deployment) | IoT Edge modules + Azure AI services | Edge TPU / Coral (verify current support status) | Build your own on RED compute |
 | Industrial data ingestion | [IoT SiteWise](https://aws.amazon.com/iot-sitewise/) (OPC UA) | IoT Operations (OPC UA) | — (partner or self-built) | — (self-built) |
 
@@ -54,11 +54,11 @@ Data arriving from the edge cannot be used for training as-is. Physical AI data 
 | --- | --- | --- | --- | --- |
 | Stream and video ingestion | [IoT Core](https://aws.amazon.com/iot-core/) (edge ingress) / [Kinesis Video Streams](https://aws.amazon.com/kinesis/video-streams/) and [Data Streams](https://aws.amazon.com/kinesis/data-streams/) (downstream landing) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/) + IoT Operations | [Pub/Sub](https://cloud.google.com/pubsub) | [OCI Streaming](https://www.oracle.com/cloud/streaming/) |
 | Data lake | [S3](https://aws.amazon.com/s3/) | [Data Lake Storage](https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-introduction) | [Cloud Storage](https://cloud.google.com/storage) | [Object Storage](https://www.oracle.com/cloud/storage/object-storage/) |
-| Parallel file system for training | [FSx for Lustre](https://aws.amazon.com/fsx/lustre/) | [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre) | [Managed Lustre](https://cloud.google.com/products/managed-lustre) / [Parallelstore](https://cloud.google.com/parallelstore) | [File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/) |
-| Labeling | [SageMaker Ground Truth](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html) (closed to new customers) | [Azure ML data labeling](https://learn.microsoft.com/azure/machine-learning/how-to-label-data) | — (managed service ended; partner or open source) | [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/) |
+| Parallel file system for training | [FSx for Lustre](https://aws.amazon.com/fsx/lustre/) | [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre) | [Managed Lustre](https://cloud.google.com/products/managed-lustre) | [File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/) |
+| Labeling | [SageMaker Ground Truth](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html) (closed to new customers) | — (retired September 2026; third-party or open source) | — (managed service ended; partner or open source) | — (EOL August 2025; open source) |
 
 :::caution
-**Managed labeling services are shrinking rather than growing.** Google Cloud's Vertex AI data labeling was [shut down on October 3, 2024](https://cloud.google.com/vertex-ai/docs/deprecations). AWS SageMaker Ground Truth stopped accepting new customers on July 30, 2026 (existing customers may continue to use it, with no new features planned). Ground Truth Plus reached end of support on June 30, 2026. Do not tie labeling to a single cloud's managed service; make a structure **replaceable by open source or partner tooling** your default.
+**Managed labeling services have been retired or curtailed across the major clouds.** Google Cloud's Vertex AI data labeling was [shut down on October 3, 2024](https://cloud.google.com/vertex-ai/docs/deprecations), and OCI Data Labeling reached [end of life on August 30, 2025](https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#DLS). Azure ML data labeling was [retired on September 30, 2026](https://learn.microsoft.com/azure/machine-learning/how-to-label-data), and AWS SageMaker Ground Truth closed to new customers ([maintenance stage announced June 30, 2026](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html); existing customers may continue to use it, with no new features planned). Ground Truth Plus reached [end of support on June 30, 2026](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html). Do not tie labeling to a single cloud's managed service; make a structure **replaceable by open source or partner tooling** your default.
 :::
 
 :::note
@@ -192,20 +192,17 @@ The practical implication of this ladder is **do not make large commitments at t
 - [Azure IoT Operations documentation](https://learn.microsoft.com/azure/iot-operations/)
 - [Azure Digital Twins documentation](https://learn.microsoft.com/azure/digital-twins/)
 - [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre)
-- [Azure Machine Learning data labeling](https://learn.microsoft.com/azure/machine-learning/how-to-label-data)
 
 ### Google Cloud
 
 - [Google Distributed Cloud](https://cloud.google.com/distributed-cloud)
-- [Coral / Edge TPU](https://cloud.google.com/edge-tpu)
+- [Coral FAQ (Edge TPU and Coral NPU)](https://developers.google.com/coral/guides/faq)
 - [Google Cloud Managed Lustre](https://cloud.google.com/products/managed-lustre)
-- [Google Cloud Parallelstore](https://cloud.google.com/parallelstore)
 
 ### OCI
 
 - [Oracle Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm)
 - [OCI File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/)
-- [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/)
 
 ### Open Datasets and Toolchains
 

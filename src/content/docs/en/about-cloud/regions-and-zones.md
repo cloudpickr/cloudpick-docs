@@ -13,11 +13,11 @@ Cloud **regions** and **availability zones** are exactly this redundancy concept
 
 ### Region
 
-A **region** is a geographically separated cluster of data centers. Each region has independent power, cooling, and networking, and is physically dozens to thousands of kilometers away from other regions. In on-premises terms, this is equivalent to data centers located in different cities.
+A **region** is a geographic area where you deploy cloud resources. It contains one or more datacenters. The physical distance between regions varies by location.
 
 ### Availability Zone
 
-An **availability zone** (AZ) is an independent data center (or group of data centers) within a single region. AZs within the same region are connected by high-speed dedicated networks, giving very low latency (typically under 1ms), but each AZ has independent power and cooling systems, so a failure in one AZ does not affect the others.
+An **availability zone** (AZ) is a deployment area within a region designed to isolate failures. In regions with multiple zones, a low-latency network typically connects them. An outage can affect workloads deployed only in the impacted zone.
 
 In on-premises terms, this is similar to server rooms located in different buildings within the same city.
 
@@ -33,25 +33,25 @@ graph TB
         subgraph "AZ-c"
             DC3[Data Center 3]
         end
-        AZ-a <-->|"High-speed dedicated network<br/>(~1ms)"| AZ-b
-        AZ-b <-->|"High-speed dedicated network<br/>(~1ms)"| AZ-c
-        AZ-a <-->|"High-speed dedicated network<br/>(~1ms)"| AZ-c
+        AZ-a <-->|"High-speed dedicated network"| AZ-b
+        AZ-b <-->|"High-speed dedicated network"| AZ-c
+        AZ-a <-->|"High-speed dedicated network"| AZ-c
     end
 ```
 
 ### Edge Location
 
-An **edge location** is small-scale infrastructure placed closer to users than a region. It's mainly used for CDN or DNS services, caching static content for fast delivery to users.
+An **edge location** is a network point of presence close to users. CDNs serve cacheable content at the edge. Some providers also use these locations for public DNS or network acceleration.
 
 ## Comparison by Vendor
 
 | Concept | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Region** | Region | Region | Region | Region |
-| **Availability zone** | Availability Zone | Availability Zone | Zone | Fault Domain / AD |
-| **Region scope** | Independent per region | Geography → Region | **Global VPC** | Realm → Region |
-| **Minimum AZs per region** | 3 | 3 | 3 | 3 Fault Domains |
-| **Major continent coverage** | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East | North America, South America, Europe, Asia, Oceania, Middle East |
+| **Availability zone** | Availability Zone | Availability Zone | Zone | Availability Domain (AD) |
+| **Region and zone hierarchy** | Region → AZ | Geography → Region → AZ (where supported) | Region → Zone | Realm → Region → AD → Fault Domain |
+| **Zones per region** | At least 3 AZs | Varies. Some regions have no AZs | At least 3 intended for general-purpose regions | 1 or 3 ADs per region, with 3 fault domains per AD |
+| **Major continent coverage** | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa |
 
 ### Vendor-Specific Characteristics
 
@@ -62,7 +62,7 @@ An **edge location** is small-scale infrastructure placed closer to users than a
 | Hierarchy | Region → Availability Zone (AZ) |
 | VPC scope | Region-level |
 | Local Zone | Ultra-low-latency infrastructure placed in a specific city |
-| Sovereign Cloud | Dedicated region for EU data sovereignty (EU operating staff, data stored within the EU). [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) (Brandenburg, €7.8B investment) |
+| Sovereign Cloud | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) uses separate infrastructure. Its first region is in Brandenburg, Germany |
 
 #### Azure
 
@@ -70,7 +70,7 @@ An **edge location** is small-scale infrastructure placed closer to users than a
 | --- | --- |
 | Hierarchy | Geography → Region → Availability Zone |
 | VNet scope | Region-level |
-| Region Pair | Two regions within the same geography are designated as a pair. Platform updates are not applied to both simultaneously |
+| Region Pair | Some regions have a pair, usually in the same geography. Some services use the pair for geo-replication |
 | Region pair examples | Some pairs enable in-country DR (e.g. Australia East–Southeast). See country guides for local status |
 
 #### Google Cloud
@@ -79,8 +79,8 @@ An **edge location** is small-scale infrastructure placed closer to users than a
 | --- | --- |
 | Hierarchy | Region → Zone |
 | VPC scope | **Global** — a single VPC can place subnets across multiple regions |
-| Multi-region storage | Automatically replicated across multiple regions with no separate configuration |
-| Assured Workloads | Isolates regulated workloads to a specific region |
+| Cloud Storage locations | Dual-region replicates to both regions in the pair. Multi-region replicates to separate locations within a geographic area |
+| Assured Workloads | Applies controls such as data residency according to the selected control package |
 
 #### OCI
 
@@ -88,14 +88,14 @@ An **edge location** is small-scale infrastructure placed closer to users than a
 | --- | --- |
 | Hierarchy | Realm → Region → Availability Domain (AD) → Fault Domain |
 | VCN scope | Region-level. Subnets can be placed at the region or AD level |
-| Large regions | 3 ADs (physically separated data centers) |
-| Small regions | 1 AD + 3 Fault Domains (logical failure isolation) |
+| Multi-AD regions | 3 physically separate ADs |
+| Single-AD regions | 3 fault domains within one AD isolate hardware failures |
 
 ## Considerations When Choosing a Region
 
 - **Latency** — Choose a region close to your users. A region in the same country or area as your target users is often the best choice.
 - **Service availability** — Not every service is available in every region. AI/ML and newer services in particular are often available only in specific regions.
-- **Cost** — Pricing for the same service can vary by region. US regions are usually the cheapest.
+- **Cost** — Compare compute, storage, and data transfer prices across candidate regions.
 - **Compliance** — Regulations may require storing data in a specific country.
 
 :::caution
@@ -109,11 +109,11 @@ Once you understand regions and AZs, you need to decide what level of distributi
 | Distribution Level | Failure Response | Suitable Workloads |
 | --- | --- | --- |
 | **Single AZ** | Service stops on AZ failure | Dev/test |
-| **Multi-AZ** | Service continues even with an AZ failure | Standard for production |
-| **Multi-region** | Service continues even with a full regional failure | Mission-critical |
+| **Multi-AZ** | Can tolerate a single-zone outage with adequate capacity, replication, and traffic failover | Production |
+| **Multi-region** | Can recover from a regional outage with configured and tested replication and recovery procedures | Workloads that require region-level disaster recovery |
 
 :::note
-Up through multi-AZ, this is approached as a **high availability (HA)** design; from multi-region onward, it's approached as a **disaster recovery (DR)** design. For DR strategy types (Backup & Restore through Active-Active), RPO/RTO definitions, and vendor-specific DR services, see [Disaster Recovery (DR)](../../governance/dr/).
+Multi-AZ deployments support high availability within a region. Design recovery from a regional outage around the workload's RPO and RTO. For strategies from backup and restore to active-active, see [Disaster Recovery (DR)](../../governance/dr/).
 :::
 
 ## Regions by Country and Regulation
@@ -128,25 +128,25 @@ Choosing a region is not only about latency — it is also about **where data is
 
 ### Data Sovereignty
 
-Many jurisdictions require consent or a legal basis when transferring personal information overseas. When choosing a cloud vendor, verify region availability and data storage location **in the jurisdiction of your target users**.
+When processing personal data across jurisdictions, verify applicable regulations and transfer requirements. Check locations for replicas, backups, and access by service operators as well as the primary region.
 
-Each CSP can enforce regional restrictions as policy:
+Cloud policies can restrict resource placement or the requested region. Check exceptions for global services and the scope of each policy.
 
-- **AWS** — Blocks resource creation outside specific regions via SCP (Service Control Policy)
+- **AWS** — Restrict requested regions with the `aws:RequestedRegion` condition in an SCP
 - **Azure** — Restricts allowed regions via Azure Policy
 - **Google Cloud** — Restricts regions where resources can be created via Organization Policy
-- **OCI** — Restricts regions via Compartment Policy
+- **OCI** — Restrict requested regions with a `request.region` condition in IAM policies
 
 ### Sovereign Cloud
 
-As data sovereignty requirements grow stricter, **sovereign regions** that are physically and logically separated from the public cloud are expanding.
+Sovereign cloud options include separately operated infrastructure and sovereignty controls applied to existing public cloud services.
 
 | Vendor | Sovereign Option | Key Characteristics |
 | --- | --- | --- |
-| AWS | [European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) | EU-dedicated infrastructure, staff, and governance. Brandenburg launch (€7.8B investment) |
-| Azure | [Cloud for Sovereignty](https://learn.microsoft.com/industry/sovereignty/) / Data Guardian | Sovereign Landing Zone (SLZ), EU Data Boundary, confidential computing |
-| Google Cloud | [Sovereign Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) + partners (S3NS, T-Systems) | In-jurisdiction key management, access transparency, GDC (Distributed Cloud) |
-| OCI | [EU Sovereign Cloud](https://www.oracle.com/cloud/eu-sovereign-cloud/) | Independently operated EU Realm. Accessible only by EU entities and staff |
+| AWS | [European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | Separate infrastructure and EU-based operators. First region in Brandenburg, Germany |
+| Azure | [Microsoft Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | Sovereign Landing Zone and confidential computing on public cloud. Data Guardian oversees qualifying access to in-scope EU and EFTA systems |
+| Google Cloud | [Sovereign Controls by Partners](https://docs.cloud.google.com/sovereign-controls-by-partners/docs/overview), Google Distributed Cloud | Partner-operated data residency and key management controls. GDC supports connected or air-gapped deployment |
+| OCI | [Oracle EU Sovereign Cloud](https://www.oracle.eu/) | Separate EU realm operated and supported by EU entities and EU-resident staff |
 
 :::note
 For sovereign landing zone guardrail design and vendor-specific implementation details, see [Landing Zone — Sovereign Landing Zone](../../governance/landing-zone/#sovereign-landing-zone).
@@ -170,12 +170,12 @@ For sovereign landing zone guardrail design and vendor-specific implementation d
 
 - [AWS Regions and Availability Zones](https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 - [AWS Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)
-- [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)
+- [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)
 
 ### Azure
 
 - [Azure Regions and Availability Zones](https://learn.microsoft.com/ko-kr/azure/reliability/availability-zones-overview)
-- [Azure Region Pairs](https://learn.microsoft.com/ko-kr/azure/reliability/cross-region-replication-azure)
+- [Azure Region Pairs](https://learn.microsoft.com/ko-kr/azure/reliability/regions-paired)
 
 ### Google Cloud
 

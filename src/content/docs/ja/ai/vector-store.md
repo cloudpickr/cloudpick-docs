@@ -30,7 +30,7 @@ description: "ベクトルストアの概念、ベンダー別比較、エンベ
 
 | 方式 | 検索基準 | 例 |
 | --- | --- | --- |
-| **キーワード検索**(通常のDB) | 単語が完全一致 | 「安い宿」→「安い」が含まれる文書のみ |
+| **キーワード検索** | 解析された検索語と文書のトークンの一致 | 「手頃な宿」→「手頃」などの検索語に一致する文書 |
 | **ベクトル検索**(ベクトルストア) | 意味が類似 | 「安い宿」→「コスパの良いホテル」「お得なペンション」も検索 |
 
 ## 動作方式
@@ -50,12 +50,12 @@ graph LR
 3. 質問も同じ方式でベクトル化し、**最も似ているベクトル**を探して元データを返します。
 
 :::note
-「なぜ数値配列なのか?」と疑問に思うかもしれません。コンピュータが「似た意味」を計算するには、意味を数値化する必要があります。1つの単語を1536個の数値で表現すると、似た意味の単語は似た数値の組み合わせを持つようになります。
+エンベディングモデルは入力を固定長の数値配列で表現します。検索ではベクトル間の距離や類似度スコアで結果を並べます。
 :::
 
 ## どんな選択肢があるか
 
-ベクトルを保存する方法は大きく2つあります。
+導入方法には、専用検索サービス、既存DBのベクトル機能、マネージドRAGパイプラインがあります。
 
 ### 1. 専用ベクトルストア
 
@@ -66,8 +66,8 @@ graph LR
 | AWS | [OpenSearch Serverless ベクトルエンジン](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | 大規模ベクトル検索 |
 | AWS | [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html) | S3の耐久性 + 低コスト(GA 2025.12、多数のリージョンに対応 — [公式リージョン一覧](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html)) |
 | Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) | ベクトル + キーワード + セマンティックランキング統合 |
-| Google Cloud | [Vertex AI Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview) | Google ScaNNアルゴリズムによる高性能 |
-| OCI | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) | Autonomous Database内蔵、SQLベース |
+| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector SearchはANNインデックスを提供。Agent Retrieval (旧Vector Search 2.0) はデータとベクトルをまとめて保存・検索 |
+| OCI | [Oracle AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html) | Autonomous AI Databaseに内蔵、SQLで検索 |
 
 S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必要です。 [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
 
@@ -78,10 +78,10 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 | ベンダー | 製品 | 特徴 |
 | --- | --- | --- |
 | AWS | [Aurora PostgreSQL (pgvector)](https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-aurora-postgresql-pgvector-vector-storage-similarity-search/) | リレーショナル + ベクトルを1つのDBで |
-| AWS | [ElastiCache for Valkey](https://aws.amazon.com/elasticache/what-is-valkey/) | インメモリベクトル、超低遅延 |
+| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html) | ノードベースのValkey 8.2以降とServerlessの対応バージョンでベクトル検索 |
 | Azure | [Cosmos DB ベクトル検索](https://learn.microsoft.com/azure/cosmos-db/vector-search) | グローバル分散 + ベクトル |
-| Google Cloud | [AlloyDB(ベクトル検索)](https://cloud.google.com/alloydb/docs/ai) | PostgreSQL互換 + 高性能 |
-| Google Cloud | [Cloud SQL (pgvector)](https://cloud.google.com/sql/docs/postgres/extensions#pgvector) | 簡単に始められる |
+| Google Cloud | [AlloyDB(ベクトル検索)](https://docs.cloud.google.com/alloydb/docs/ai) | PostgreSQL互換 + 高性能 |
+| Google Cloud | [Cloud SQL (pgvector)](https://docs.cloud.google.com/sql/docs/postgres/extensions#pgvector) | 簡単に始められる |
 
 ### 3. RAG自動パイプライン
 
@@ -90,9 +90,9 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 | ベンダー | 製品 | 特徴 |
 | --- | --- | --- |
 | AWS | [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) | 文書 → エンベディング → 保存 → RAGを自動化 |
-| Azure | [Azure AI Search + Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/) | マネージドRAG（旧OpenAI "On Your Data" は2026-10-14にサポート終了(retired)、Foundry Agent Serviceへ移行） |
-| Google Cloud | [Vertex AI RAG Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview) | 文書 → エンベディング → 検索を統合 |
-| OCI | [OCI Enterprise AI Agents](https://www.oracle.com/artificial-intelligence/generative-ai/agents/) | OCI Search連携RAG |
+| Azure | [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/agentic-retrieval-overview) | ナレッジベース検索。Azure OpenAI On Your Dataは2026-10-14にサポート終了 |
+| Google Cloud | [RAG Engine](https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview) | 文書取り込み、エンベディング、検索を統合 |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/en-us/iaas/Content/generative-ai/agents.htm) | OCI Responses APIのFile Searchとマネージドベクトルストア |
 
 ## いつ何を選ぶか
 
@@ -100,12 +100,12 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 | --- | --- |
 | 初めて導入し、設定なしで素早く | RAG自動パイプライン(Bedrock Knowledge Basesなど) |
 | 既にPostgreSQLを使用している | 既存DBのベクトル拡張(pgvector) |
-| ベクトルが数百万件以上、性能が重要 | 専用ベクトルストア(OpenSearch、Vertex AI Vector Search) |
-| Oracle DBを使用している | OCI AI Vector Search |
+| 大規模検索で目標の遅延や再現率を満たせない | 専用ベクトルストアまたは検索サービス (OpenSearch、Vector Search) |
+| Oracle DBを使用している | Oracle AI Vector Searchのサポートを確認 |
 | 超低遅延が必要(リアルタイムレコメンドなど) | Valkeyベースのインメモリ |
 
 :::note
-**最初はシンプルに始めましょう。** ほとんどの業務はRAG自動パイプラインやpgvectorで十分です。専用ベクトルストアは数百万ベクトル以上の規模で必要になります。
+**最初はシンプルに始めましょう。** マネージドRAGや既存DBの拡張で遅延と再現率を測定し、専用検索サービスが必要か判断します。
 :::
 
 ## 発展編: アルゴリズムと性能
@@ -114,14 +114,14 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 
 ### ANNアルゴリズム
 
-数百万のベクトルの中から「最も近いもの」を正確に見つけるには、すべてのベクトルと比較する必要があり低速です。これを解決するために**ANN**(近似最近傍探索、Approximate Nearest Neighbor)アルゴリズムを使用します。精度をわずかに犠牲にして速度を大きく得る方式です。
+全件比較はデータが増えるほど計算量が増えます。近似最近傍 (ANN) アルゴリズムは検索候補を絞って遅延を抑えますが、一部の最近傍を見落とすことがあります。
 
 | アルゴリズム | 特徴 | 主な使用先 |
 | --- | --- | --- |
-| **HNSW** | グラフベース。精度/速度のバランスが良い | pgvector, OpenSearch, Azure AI Search |
-| **IVF** | クラスタベース。メモリ効率が良い | pgvector, FAISS |
-| **IVFPQ** | IVF + ベクトル圧縮でメモリ削減 | Neptune Analytics, FAISS |
-| **ScaNN** | Google開発。TPU最適化 | Vertex AI Vector Search |
+| **HNSW** | 階層グラフベース | pgvector、OpenSearch、Azure AI Search、Neptune Analytics |
+| **IVF** | ベクトルをクラスターに分割し、一部を検索 | pgvector (IVFFlat)、FAISS |
+| **IVFPQ** | IVFと積量子化によるベクトル圧縮 | FAISS |
+| **ScaNN** | Googleが開発。量子化を利用した近似検索 | Vector Search、AlloyDB |
 
 ### エンベディングの次元と保存容量
 
@@ -131,14 +131,14 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 
 | ベンダー | モデル | 次元 | 特徴 |
 | --- | --- | --- | --- |
-| AWS | Titan Embeddings V2 | 256–1024 | 可変次元、Bedrockネイティブ |
+| AWS | Titan Text Embeddings V2 | 256、512、1024 | Amazon Bedrockのテキストエンベディング |
 | AWS | TwelveLabs Marengo 3.0 | 512 | マルチモーダル（動画・音声・画像）、Bedrock Managed KB、セグメントのタイムスタンプを返却 |
-| Azure | text-embedding-3-large | 256–3072 | OpenAI、可変次元 |
-| Google | Gemini Embedding 2 | 3072（MRL 768/1536に縮小可） | Vertex AIネイティブ |
-| Cohere | Embed 4 | 1024 | マルチモーダル、多言語、OCI/Bedrock |
+| Azure | text-embedding-3-large | 既定は3072、縮小可能 | OpenAIのテキストエンベディング |
+| Google | Gemini Embedding 2 | 既定は3072、縮小可能 (MRL) | Geminiプラットフォームのマルチモーダルエンベディング |
+| Cohere | Embed 4 | 256、512、1024、1536 | マルチモーダル、多言語、OCI/Bedrock |
 | オープンソース | BGE-M3, E5など | 768–1024 | セルフホスティング可能 |
 
-**選定基準:** 韓国語性能が重要であれば多言語モデル(Cohere、BGE-M3)、コスト優先なら低次元、精度優先なら高次元。モデル変更時は全ベクトルの再インデックスが必要です。
+**選定基準:** 実際に検索する言語とデータでモデルを評価し、目標品質を満たす次元数を選びます。互換性のないモデルに移行する場合は、新しいモデルで文書とクエリをエンベディングし、文書インデックスを再構築します。
 
 ### ハイブリッド検索
 
@@ -150,8 +150,8 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 
 ## よくある間違い
 
-- **最初から専用ベクトルストアを導入** — 数万件規模ではpgvectorやRAG自動パイプラインで十分なのに、過剰なインフラを構築してコストを浪費
-- **エンベディングモデルを変更したのに既存ベクトルを再生成しない** — モデルが変わるとベクトル空間が変わるため、全体の再インデックスが必須
+- **最初から専用ベクトルストアを導入** — pgvectorやマネージドRAGで要件を満たせるか、先に測定します。
+- **モデル移行時にインデックスとクエリのエンベディングが不一致** — 新しい文書インデックスを検証してから、クエリモデルとインデックスを同時に切り替えます。
 - **メタデータフィルタリングを設計しない** — 権限ベースの文書フィルタリングやカテゴリフィルタなしに全ベクトルを検索し、不要な結果を返す
 
 ## チェックリスト
@@ -171,13 +171,13 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 ### Azure
 
 - [Azure AI Search ベクトル検索](https://learn.microsoft.com/ko-kr/azure/search/vector-search-overview)
-- [Microsoft Foundry Agent Service (Foundry IQ)](https://learn.microsoft.com/azure/ai-foundry/)
+- [Foundry IQナレッジベース検索](https://learn.microsoft.com/azure/search/agentic-retrieval-overview)
 
 ### Google Cloud
 
-- [Vertex AI Vector Searchドキュメント](https://cloud.google.com/vertex-ai/docs/vector-search/overview)
-- [AlloyDB AIドキュメント](https://cloud.google.com/alloydb/docs/ai)
+- [Vector Searchドキュメント](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview)
+- [AlloyDB AIドキュメント](https://docs.cloud.google.com/alloydb/docs/ai)
 
 ### OCI
 
-- [OCI AI Vector Searchドキュメント](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html)
+- [Oracle AI Vector Searchドキュメント](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html)

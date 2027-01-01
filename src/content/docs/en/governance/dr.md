@@ -107,7 +107,7 @@ Data is replicated to another region in advance, and infrastructure is newly cre
 | --- | --- | --- | --- | --- |
 | Storage replication | S3 Cross-Region Replication | Geo-Redundant Storage (GRS) | Multi-region Storage | Cross-Region Copy |
 | DB backup replication | RDS automated cross-region backup copy | Azure SQL Geo-Backup | Cloud SQL cross-region backup | Data Guard (Standby) |
-| Infrastructure recreation | CloudFormation / Terraform | ARM / Bicep / Terraform | Terraform | Resource Manager / Terraform |
+| Infrastructure recreation | CloudFormation / Terraform | ARM / Bicep / Terraform | Infrastructure Manager / Terraform | Resource Manager / Terraform |
 
 ### Pilot Light to Warm Standby Implementation
 
@@ -126,8 +126,12 @@ Traffic is handled simultaneously in two regions, and if one fails, the other ab
 | Role | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | Global routing | Route 53 + Global Accelerator | Front Door | Global HTTP(S) LB | DNS Traffic Management |
-| Global database | Aurora Global Database, DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
-| State synchronization | ElastiCache Global Datastore | Azure Cache Geo-Replication | Memorystore Cross-Region | — |
+| Global database | Aurora Global Database, Aurora DSQL, DynamoDB Global Tables | Cosmos DB (Multi-region Write) | Spanner | Autonomous DB (Cross-Region) |
+| State synchronization | ElastiCache Global Datastore | Azure Managed Redis (Active Geo-Replication) | Memorystore Cross-Region | OCI Cache Cross-Region Replication |
+
+:::caution[Write model of cache cross-region replication]
+ElastiCache Global Datastore, Memorystore cross-region replication, and OCI Cache cross-region replication accept writes only on the primary cluster; secondary clusters are read-only and replicate asynchronously. During a regional outage, you must promote the secondary cluster or convert it to a standalone cluster. Azure Managed Redis Active Geo-Replication supports accepting writes in both regions.
+:::
 
 ## DR Testing
 
@@ -208,7 +212,7 @@ When using a region outside the jurisdiction for DR, you must meet that country'
 ### Azure
 
 - [Azure Site Recovery documentation](https://learn.microsoft.com/en-us/azure/site-recovery/)
-- [Azure Resiliency (formerly Business Continuity Center)](https://learn.microsoft.com/en-us/azure/business-continuity-center/business-continuity-center-overview) — rebranded as a unified management platform integrating Zone Resiliency, HA, Backup & DR, and Ransomware Protection
+- [Azure Resiliency (formerly Business Continuity Center)](https://learn.microsoft.com/en-us/azure/resiliency/resiliency-overview) — rebranded as a unified management platform integrating Zone Resiliency, HA, Backup & DR, and Ransomware Protection
 - [Azure Infrastructure Resiliency Manager](https://azure.microsoft.com/en-us/products/infrastructure-resiliency-manager) — GA. Assessments based on Service Groups and resiliency goals
 - [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/) — Workspaces GA (replaces Experiments classic). AKS extension is Public Preview
 
@@ -219,5 +223,5 @@ When using a region outside the jurisdiction for DR, you must meet that country'
 
 ### OCI
 
-- [OCI Full Stack DR](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html) — 2025–2026 expansions: AI-powered log summaries (Generative AI service integration), multicloud database support (Oracle DB@Azure/AWS/Google Cloud), OKE cross-region DR, Policy Advisor (automated IAM policy analysis), Oracle Integration Cloud native integration
+- [OCI Full Stack DR](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html) — 2025–2026 expansions: AI-powered log summaries (Generative AI service integration), multicloud database support (Oracle AI Database@Azure/AWS/Google Cloud), OKE cross-region DR, Automatic DR Configuration and PostgreSQL DB System support, Oracle Integration Cloud integration
 - [OCI business continuity guide](https://docs.oracle.com/en-us/iaas/disaster-recovery/index.html)

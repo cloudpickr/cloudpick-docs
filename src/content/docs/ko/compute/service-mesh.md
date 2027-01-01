@@ -46,7 +46,7 @@ description: "서비스 메시의 개념, 사이드카 vs 사이드카리스 모
 
 | 벤더 | 서비스 | 기반 | 특징 |
 | --- | --- | --- | --- |
-| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (구 [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) 지원 종료) | Envoy | App Mesh는 2026년 9월 30일 지원 종료. ECS는 Service Connect, EKS/멀티서비스는 VPC Lattice 또는 Istio 권장 |
+| AWS | [ECS Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) (구 [App Mesh](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html) 지원 종료) | Envoy | App Mesh는 2026년 9월 30일 지원 종료. ECS는 Service Connect, EKS/멀티서비스는 VPC Lattice 또는 Istio 권장. [FIPS 모드](https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/)는 TLS 1.3에서 FIPS 승인 AES-GCM 암호 스위트만 허용(2026.12; EC2는 지원 전체 리전, Fargate·Managed Instances는 AWS GovCloud (US) 한정) |
 | AWS | [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | AWS 네이티브 | 서비스 간 연결을 VPC 수준에서 관리. 사이드카 불필요 |
 | Azure | [Istio add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) | Istio | AKS 네이티브 통합. 컨트롤 플레인 관리형 (Ambient 모드 미지원) |
 | Google Cloud | [Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs) | Istio 기반 | GKE 통합. 관리형 컨트롤 플레인 + 데이터 플레인 |

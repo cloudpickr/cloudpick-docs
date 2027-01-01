@@ -82,7 +82,7 @@ Strands Decider 2B는 Qwen3.5-2B 디코더에서 생성 헤드를 제거하고 �
 | **Anthropic** | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | [api.anthropic.com](https://platform.claude.com/) | Bedrock, Vertex AI, Foundry |
 | **Google** | Gemini 4 계열(Carbon/Neon/Hydrogen/Argon)·Gemini Helium과 Gemini 3.x Flash 계열 (세대·변형·Preview/GA는 [공식 문서](https://ai.google.dev/) 확인), Gemini Omni | [Gemini API](https://ai.google.dev/) | Vertex AI (네이티브) |
 | **SpaceXAI (구 xAI)** | Grok 4.7, Grok Imagine | [docs.grok.com](https://docs.grok.com/developers/models) | OCI, Vertex AI, Bedrock, Azure |
-| **Moonshot AI** | Kimi K3.1 Pro, Kimi K3(오픈웨이트), 멀티모달 | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI(임포트), 셀프호스팅 |
+| **Moonshot AI** | Kimi K3.1 Pro, [Kimi K3.2 Flash](https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/)(오픈웨이트·네이티브 멀티모달, 1M 컨텍스트·명시적 프롬프트 캐싱, Bedrock 상용 리전 교차 리전 추론 제공, 2026.12), Kimi K3(오픈웨이트) | [platform.kimi.ai](https://platform.kimi.ai/) | Bedrock, Azure Foundry, OCI(임포트), 셀프호스팅 |
 | **Meta** | Llama 4 (오픈웨이트), Muse 계열 | [dev.meta.ai](https://dev.meta.ai/) | Bedrock, Vertex, Azure, OCI (호스팅) |
 | **Amazon** | Nova 1(Premier/Pro/Lite/Micro/Sonic 등) + **Nova 2**(Lite·2 Sonic·2.5 Sonic 음성 등, Bedrock Active), **Amazon Ergo-1.0**(오픈웨이트 MoE, 2026년 12월 GA) | — (Bedrock 전용) | Bedrock |
 | **Microsoft** | MAI (Image/Voice/Transcribe) | — (Foundry 전용) | Azure Foundry |

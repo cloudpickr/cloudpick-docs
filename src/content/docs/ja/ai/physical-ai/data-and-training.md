@@ -15,7 +15,7 @@ description: "エッジ推論・IoTハードウェアとセンサーデータパ
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| エッジランタイム | [IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/) | [Azure IoT Operations](https://learn.microsoft.com/azure/iot-operations/) / [IoT Edge](https://learn.microsoft.com/azure/iot-edge/) | [Google Distributed Cloud (Edge)](https://cloud.google.com/distributed-cloud) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) |
+| エッジランタイム | [IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/) | [Azure IoT Operations](https://learn.microsoft.com/azure/iot-operations/) / [IoT Edge](https://learn.microsoft.com/azure/iot-edge/) | [Google Distributed Cloud (connected)](https://cloud.google.com/distributed-cloud) | [Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm) |
 | エッジML推論 | Greengrass MLコンポーネント (SageMaker AIモデルのデプロイ) | IoT Edgeモジュール + Azure AIサービス | Edge TPU / Coral (現行サポート状況の確認が必要) | RED上のコンピュートで自前構成 |
 | 産業データ収集 | [IoT SiteWise](https://aws.amazon.com/iot-sitewise/) (OPC UA) | IoT Operations (OPC UA) | — (パートナー・自前構成) | — (自前構成) |
 
@@ -54,11 +54,11 @@ description: "エッジ推論・IoTハードウェアとセンサーデータパ
 | --- | --- | --- | --- | --- |
 | ストリーム・映像収集 | [IoT Core](https://aws.amazon.com/iot-core/) (エッジ入口) / [Kinesis Video Streams](https://aws.amazon.com/kinesis/video-streams/)・[Data Streams](https://aws.amazon.com/kinesis/data-streams/) (ダウンストリーム格納) | [Event Hubs](https://learn.microsoft.com/azure/event-hubs/) + IoT Operations | [Pub/Sub](https://cloud.google.com/pubsub) | [OCI Streaming](https://www.oracle.com/cloud/streaming/) |
 | データレイク | [S3](https://aws.amazon.com/s3/) | [Data Lake Storage](https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-introduction) | [Cloud Storage](https://cloud.google.com/storage) | [Object Storage](https://www.oracle.com/cloud/storage/object-storage/) |
-| 学習用並列ファイルシステム | [FSx for Lustre](https://aws.amazon.com/fsx/lustre/) | [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre) | [Managed Lustre](https://cloud.google.com/products/managed-lustre) / [Parallelstore](https://cloud.google.com/parallelstore) | [File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/) |
-| ラベリング | [SageMaker Ground Truth](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html) (新規顧客の受付終了) | [Azure MLデータラベリング](https://learn.microsoft.com/azure/machine-learning/how-to-label-data) | — (マネージドは終了、パートナー・OSS) | [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/) |
+| 学習用並列ファイルシステム | [FSx for Lustre](https://aws.amazon.com/fsx/lustre/) | [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre) | [Managed Lustre](https://cloud.google.com/products/managed-lustre) | [File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/) |
+| ラベリング | [SageMaker Ground Truth](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html) (新規顧客の受付終了) | — (2026年9月提供終了、サードパーティ・OSS) | — (マネージドは終了、パートナー・OSS) | — (2025年8月提供終了、OSS) |
 
 :::caution
-**マネージドのラベリングサービスはむしろ減少傾向にあります。** Google CloudのVertex AIデータラベリングは[2024年10月3日に終了](https://cloud.google.com/vertex-ai/docs/deprecations)しています。AWS SageMaker Ground Truthは2026年7月30日から新規顧客を受け付けません(既存顧客は継続利用可、新機能の追加予定なし)。Ground Truth Plusは2026年6月30日にサポートが終了しました。ラベリングを特定クラウドのマネージドサービスに縛って設計せず、**OSS・パートナーツールで代替可能な構造**を既定にしてください。
+**マネージドのラベリングサービスは主要クラウド全般で終了・縮小しています。** Google CloudのVertex AIデータラベリングは[2024年10月3日に終了](https://cloud.google.com/vertex-ai/docs/deprecations)し、OCI Data Labelingは[2025年8月30日にサポート終了(EOL)](https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#DLS)となりました。Azure MLデータラベリングも[2026年9月30日に提供終了](https://learn.microsoft.com/azure/machine-learning/how-to-label-data)しており、AWS SageMaker Ground Truthは新規顧客の受付を終了しています([2026年6月30日にメンテナンス移行を発表](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html)、既存顧客は継続利用可・新機能追加予定なし)。Ground Truth Plusは[2026年6月30日にサポートが終了](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html)しました。ラベリングを特定クラウドのマネージドサービスに縛って設計せず、**OSS・パートナーツールで代替可能な構造**を既定にしてください。
 :::
 
 :::note
@@ -192,20 +192,17 @@ Physical AIでありがちな誤解が「ロボットモデルの学習には必
 - [Azure IoT Operationsドキュメント](https://learn.microsoft.com/azure/iot-operations/)
 - [Azure Digital Twinsドキュメント](https://learn.microsoft.com/azure/digital-twins/)
 - [Azure Managed Lustre](https://azure.microsoft.com/products/managed-lustre)
-- [Azure Machine Learningデータラベリング](https://learn.microsoft.com/azure/machine-learning/how-to-label-data)
 
 ### Google Cloud
 
 - [Google Distributed Cloud](https://cloud.google.com/distributed-cloud)
-- [Coral / Edge TPU](https://cloud.google.com/edge-tpu)
+- [Coral FAQ (Edge TPU・Coral NPU)](https://developers.google.com/coral/guides/faq)
 - [Google Cloud Managed Lustre](https://cloud.google.com/products/managed-lustre)
-- [Google Cloud Parallelstore](https://cloud.google.com/parallelstore)
 
 ### OCI
 
 - [Oracle Roving Edge Infrastructure](https://docs.oracle.com/en-us/iaas/Content/Rover/overview.htm)
 - [OCI File Storage with Lustre](https://www.oracle.com/cloud/storage/file-storage-with-lustre/)
-- [OCI Data Labeling](https://www.oracle.com/artificial-intelligence/data-labeling/)
 
 ### 公開データセット・ツールチェーン
 

@@ -42,9 +42,11 @@ description: "ISO 27001, SOC 2 등 글로벌 클라우드 규정 준수 인증�
 
 ### ISO/IEC 42001 — AI 관리 체계
 
-AI 시스템의 개발·운영에 대한 국제 표준 관리 체계 인증입니다. 책임 있는 AI 거버넌스를 위한 프레임워크를 제공합니다.
+AI 시스템의 개발·운영에 대한 국제 표준 관리 체계(ISO/IEC 42001:2023) 인증입니다. 책임 있는 AI 거버넌스를 위한 프레임워크를 제공하며, AWS·Azure·Google Cloud·OCI 모두 인증을 보유합니다.
 
-- OCI AI 서비스(Enterprise AI, AI Services)가 2026년 6월 ISO/IEC 42001 인증을 취득
+- [AWS ISO/IEC 42001](https://aws.amazon.com/compliance/iso-42001-faqs/)
+- [Microsoft ISO/IEC 42001](https://learn.microsoft.com/compliance/regulatory/offering-iso-42001)
+- [Google Cloud ISO/IEC 42001](https://cloud.google.com/security/compliance/iso-42001)
 - [Oracle Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/)
 
 ### SOC 1 / SOC 2 / SOC 3
@@ -62,14 +64,14 @@ AICPA(미국 공인회계사 협회) 기반 감사 보고서. 엔터프라이즈
 | 산업 | 주요 규제 | 적용 지역 | 비고 |
 | --- | --- | --- | --- |
 | **의료** | HIPAA, HITRUST | 미국 | |
-| **카드결제** | PCI DSS v4.0.1 | 글로벌 | v4.0(2024.3.31, 기존 v3.2.1 폐기) → v4.0.1(2024.6 정오표). 2025.3.31부터 v4.0의 "미래 날짜" ~50개 항목 의무화 완료 |
-| **공공 (미국)** | FedRAMP / FedRAMP 20x | 미국 연방 | 20x: 수개월 단위 수동 인가를 OSCAL 기반 기계판독 증거·자동 검증 중심으로 단축하는 자동화 우선 프로세스 ([fedramp.gov/20x](https://www.fedramp.gov/20x/)) |
+| **카드결제** | PCI DSS v4.0.1 | 글로벌 | v4.0(2024.3.31, 기존 v3.2.1 폐기) → v4.0.1(2024.6 제한적 개정). 2025.3.31부터 v4.0의 "미래 날짜" 51개 항목 의무화 완료 |
+| **공공 (미국)** | FedRAMP / FedRAMP 20x | 미국 연방 | 20x: OSCAL 기반 기계판독 증거·자동 검증 중심의 자동화 우선 프로세스. Class A–C 제공, Class D는 Phase 4(2026.10–2027.6)에서 개발 중(2027년 8월 예정) ([fedramp.gov/20x](https://www.fedramp.gov/20x/)) |
 | **공공 (EU)** | C5 (독일), ENS (스페인) 등 | EU | |
 | **개인정보 (EU)** | GDPR | EU | |
-| **AI (EU)** | EU AI Act | EU | GPAI 의무 2025.8.2 적용, 제재 권한·제50조 투명성 의무 2026.8.2 발효(합성 콘텐츠 표시는 기존 시스템 2026.12.2 유예). 고위험 AI는 Digital Omnibus로 연기 — 독립형 2027.12.2, 제품 내장 2028.8.2. [EU AI Act 전문](https://artificialintelligenceact.eu/) |
+| **AI (EU)** | EU AI Act | EU | GPAI 의무 2025.8.2 적용, 제재 권한·제50조 투명성 의무 2026.8.2 발효(기존 시스템의 합성 콘텐츠 표시 유예는 2026.12.2 종료). 고위험 AI는 Digital Omnibus(EU 2026/1744)로 연기 — 독립형 2027.12.2, 제품 내장 2028.8.2. [EU AI Act 전문](https://artificialintelligenceact.eu/) |
 | **금융 (EU)** | DORA | EU | 2025.1.17 적용 개시. 2025.11.18 ESAs가 최초 CTPP(Critical Third-Party Provider) 19개 지정(AWS·Google Cloud·Microsoft 등). [상세](../../eu/dora/) |
 
-각 벤더의 해당 인증 현황은 **AWS Compliance Programs**, **Azure Trust Center**, **Google Cloud Compliance**, **Oracle Cloud Compliance** 페이지에서 확인합니다.
+각 벤더의 해당 인증 현황은 **AWS Compliance Programs**, **Microsoft Trust Center**, **Google Cloud Compliance**, **Oracle Cloud Compliance** 페이지에서 확인합니다.
 
 ## 벤더별 컴플라이언스 허브
 
@@ -123,7 +125,7 @@ AICPA(미국 공인회계사 협회) 기반 감사 보고서. 엔터프라이즈
 감사 시점에만 통제를 맞추는 것이 아니라 상시 감지 체계를 운영합니다. 주요 벤더 모두 **컴플라이언스 대시보드** 를 제공합니다.
 
 - AWS Security Hub — CIS Benchmark, NIST, PCI DSS 자동 검사. [보안 태세 관리](../../security/security-posture/)에서 상세히 다룹니다
-- Azure Defender for Cloud — Secure Score + 컴플라이언스 표준 자동 평가
+- Microsoft Defender for Cloud — Secure Score + 컴플라이언스 표준 자동 평가
 - Google Cloud Security Command Center — 컴플라이언스 프레임워크 매핑
 - OCI Cloud Guard — 구성 오류 자동 감지
 

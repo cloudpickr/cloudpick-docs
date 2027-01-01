@@ -25,11 +25,11 @@ Under this route, the data subject's consent is obtained after providing advance
 
 ### 2. Establishing a Compliant Framework
 
-To transfer data without consent, the transferring party must ensure — through contracts, intra-group rules, or similar means — that the recipient continuously implements personal information protection measures at a level equivalent to APPI. In practice, this is achieved through contracts equivalent to Standard Contractual Clauses (SCC), group-wide personal information protection policies (a BCR-like framework), or obtaining APEC Cross-Border Privacy Rules (CBPR) certification.
+To transfer data without consent, the transferring party must ensure — through contracts, intra-group rules, or similar means — that the recipient continuously implements personal information protection measures at a level equivalent to APPI. In practice, this is achieved through contracts equivalent to Standard Contractual Clauses (SCC), group-wide personal information protection policies (a BCR-like framework), or obtaining APEC CBPR / Global CBPR certification.
 
 ### 3. Countries Designated by Rule
 
-Transfers to a country or region designated by PPC rule as having "a personal information protection framework equivalent to that of Japan" are permitted without the above procedures. As of September 2026, the **EU and the United Kingdom** are the only jurisdictions to have received this designation, and the designation requirements include regulation comparable to that applying to personal information handlers, the existence of an independent supervisory authority, and the possibility of mutual cooperation.
+Transfers to a country or region designated by PPC rule as having "a personal information protection framework equivalent to that of Japan" are permitted without the above procedures. Currently, the **EU (and EEA) and the United Kingdom** are the only jurisdictions to have received this designation, and the designation requirements include regulation comparable to that applying to personal information handlers, the existence of an independent supervisory authority, and the possibility of mutual cooperation.
 
 :::caution
 Jurisdictions outside the EU and the UK — such as the United States, Korea, and Singapore — are not included on this list of "countries designated by rule." Therefore, when transferring personal data from Japan to these jurisdictions, the country-level blanket exemption does not apply, and either ① individual consent or ② a compliant-framework route must be established individually.
@@ -37,10 +37,10 @@ Jurisdictions outside the EU and the UK — such as the United States, Korea, an
 
 ## Cross-Border Data Transfers and Adequacy Recognition Status
 
-As of September 2026, the **EU (and EEA) and the United Kingdom** are the only jurisdictions officially designated under Article 28 of Japan's APPI as having an equivalent level of data protection.
+Currently, the **EU (and EEA) and the United Kingdom** are the only jurisdictions officially designated under Article 28 of Japan's APPI as having an equivalent level of data protection.
 
 - **Requirements for transfers to non-designated countries**: To transfer personal data to cloud regions or overseas offices in non-designated countries (such as the US or Asia-Pacific nations including Korea and Singapore), organizations must obtain advance individual consent or implement contractual safety measures (such as SCC-equivalent compliant frameworks).
-- **Leveraging APEC CBPR**: Between Japan and other APEC member economies (such as the US, Korea, and Singapore), certification under the APEC Cross-Border Privacy Rules (CBPR) system can be utilized as a recognized compliant framework.
+- **Leveraging APEC CBPR and Global CBPR**: Between participating jurisdictions (including Japan, the US, Korea, and Singapore), certification under APEC CBPR or the **Global CBPR** system (operational since June 2, 2025) can be utilized as a recognized compliant framework.
 - **Limitations of mutual adequacy**: Bilateral adequacy arrangements between specific jurisdictions (e.g., Japan–EU mutual recognition or Korea–EU mutual arrangements) do not automatically extend to third countries. For instance, no comprehensive bilateral mutual adequacy agreement exists directly between Korea and Japan, nor between the US and Japan, requiring independent transfer mechanisms.
 
 Consequently, when global enterprises transfer Japanese user data to overseas regions or configure multi-region cloud architectures, they must incorporate individual mechanisms — such as SCC-style contracts or explicit consent flows — into their terms of service and architecture design.
@@ -74,11 +74,11 @@ APPI includes a provision requiring that its implementation status be reviewed r
 | June 2024 | Interim summary published |
 | December 2024 | Review committee report published |
 | March 2025 | Institutional issues organized |
-| January 9, 2026 | PPC publishes "Policy for Amending the Act on the Protection of Personal Information for the So-Called Triennial Review" (4 pillars, 12 items) |
+| January 9, 2026 | PPC publishes "Policy for System Revision under the So-Called Triennial Review of the APPI" |
 | April 7, 2026 | Amendment bill approved by the Cabinet and submitted to the Diet |
-| July 17, 2026 | Amended law promulgated |
+| July 10 & 17, 2026 | Enacted by the Diet (July 10) and promulgated (July 17) |
 
-The 2026 amendment is built around four pillars — promoting appropriate data use, regulation proportionate to risk, prevention of improper use, and other institutional refinements — covering matters such as the use of data for AI training, information asymmetry between platform operators and users, and strengthened penalties for improper use. As of the time this document was written, the effective date and the subordinate guidelines and enforcement rules are being announced progressively, so the detailed impact on cloud architecture should be confirmed through PPC's follow-up guideline announcements (verification needed).
+The 2026 amendment consists of four pillars: ① promoting appropriate data utilization (consent exemptions for third-party provision and collection of publicly available sensitive data strictly for statistical creation including AI development), ② risk-proportionate regulation (statutory parental consent for under-16s, facial feature data rules, processor obligations, relaxed breach notification), ③ preventing improper use, and ④ ensuring compliance effectiveness (administrative surcharge system and tougher penalties). Except for certain provisions, it takes effect on a Cabinet Order date **within two years of promulgation (July 17, 2026)**; as the PPC deliberated cabinet orders and rules across July–December 2026, check finalized orders, rules, and guidelines for detailed cloud architecture impacts.
 
 ## References
 
@@ -87,5 +87,8 @@ The 2026 amendment is built around four pillars — promoting appropriate data u
 - [PPC: Cross-Border Transfer of Data Between Japan and the EU/UK (Mutual Recognition)](https://www.ppc.go.jp/enforcement/cooperation/cooperation/sougoninshou/)
 - [PPC: Report on the Review of the EU and UK Designation (March 2023)](https://www.ppc.go.jp/files/pdf/20230322_review_report.pdf)
 - [PPC: FAQ — Understanding the External Environment](https://www.ppc.go.jp/all_faq_index/faq1-q10-25/)
+- [PPC: FAQ — Cloud Services and Entrustment under the Number Act](https://www.ppc.go.jp/all_faq_index/faq5-q3-12/)
+- [PPC: 2026 (Reiwa 8) Amended APPI](https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/)
+- [PPC: Launch of the Global CBPR System (June 2025)](https://www.ppc.go.jp/enforcement/cooperation/international_conference/globalcbpr_launch_certifications/)
 - [APEC Cross-Border Privacy Rules System](https://www.cbprs.org/)
 

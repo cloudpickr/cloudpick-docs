@@ -86,35 +86,35 @@ Amazon RDS와 Cloud SQL 같은 관리형 서비스는 패치와 백업 등 운�
 | --- | --- | --- | --- | --- |
 | **IaaS** | OS, 미들웨어, 앱, 데이터 | EC2, EBS, VPC | Virtual Machines, VNet | Compute Engine, VPC |
 | **PaaS** | 앱, 데이터 | Elastic Beanstalk, RDS | App Service, Azure SQL | App Engine, Cloud SQL |
-| **SaaS** | 데이터(설정) | WorkMail, Chime | Microsoft 365, Dynamics 365 | Google Workspace |
+| **SaaS** | 데이터, 계정·접근 권한, 서비스 설정 | AWS Wickr | Microsoft 365, Dynamics 365 | Google Workspace |
 
 서비스 모델에 따라 사용자와 벤더의 책임 범위가 달라집니다. 이 부분은 [공동 책임 모델](../../about-cloud/shared-responsibility/)에서 자세히 다룹니다.
 
 ## 배포 모델: 퍼블릭, 프라이빗, 하이브리드
 
-클라우드는 누가 인프라를 소유하고 운영하느냐에 따라 세 가지 배포 모델로 나뉩니다.
+이 문서는 퍼블릭, 프라이빗, 하이브리드 배포 모델을 다룹니다. NIST는 공통의 요구사항을 가진 여러 조직이 함께 사용하는 커뮤니티 클라우드도 정의합니다.
 
 ### 퍼블릭 클라우드 (Public Cloud)
 
-AWS, Azure, Google Cloud 같은 벤더가 소유·운영하는 인프라를 인터넷을 통해 여러 고객이 공유하는 모델입니다. 초기 투자 없이 바로 사용할 수 있고, 탄력적인 확장이 가능합니다. CloudPick에서 다루는 대부분의 내용은 퍼블릭 클라우드를 기준으로 합니다.
+누구나 이용할 수 있도록 개방된 클라우드 인프라입니다. AWS, Azure, Google Cloud 등이 운영하며, 여러 고객이 공유 인프라를 사용합니다. CloudPick은 주로 퍼블릭 클라우드를 다룹니다.
 
 ### 프라이빗 클라우드 (Private Cloud)
 
-특정 조직만을 위해 운영되는 클라우드입니다. 자체 데이터센터에 구축하거나, 벤더가 전용 인프라를 제공하는 형태입니다. 보안과 규제 요건이 엄격한 금융·공공 분야에서 많이 사용됩니다.
+특정 조직 전용으로 운영되는 클라우드입니다. 해당 조직이나 외부 공급자가 운영할 수 있으며, 자체 데이터센터나 외부 시설에 구축할 수 있습니다.
 
 ### 하이브리드 클라우드 (Hybrid Cloud)
 
-퍼블릭 클라우드와 프라이빗 클라우드(또는 온프레미스)를 연결하여 함께 사용하는 모델입니다. 민감한 데이터는 프라이빗 환경에, 탄력적인 워크로드는 퍼블릭 클라우드에 배치하는 방식으로 운영합니다.
+서로 독립된 두 개 이상의 클라우드를 연결해 데이터나 애플리케이션을 이동할 수 있도록 구성하는 모델입니다. 예를 들어 프라이빗 클라우드에 기본 용량을 두고 수요 급증 시 퍼블릭 클라우드를 함께 사용할 수 있습니다.
 
 | 배포 모델 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **퍼블릭** | AWS 리전 | Azure 리전 | Google Cloud 리전 | OCI 리전 |
-| **프라이빗/온프레미스 확장** | Outposts | Azure Stack, Azure Local | Google Distributed Cloud | Dedicated Region |
-| **하이브리드 관리** | EKS Anywhere, ECS Anywhere | Azure Arc | Anthos | OCI Multicloud |
+| **프라이빗/온프레미스 확장** | Outposts | Azure Stack Hub, Azure Local | Google Distributed Cloud | OCI Dedicated Region |
+| **하이브리드 관리** | EKS Anywhere, ECS Anywhere | Azure Arc | GKE 플릿 관리 | Oracle Enterprise Manager (DB 관리) |
 
 ## 멀티클라우드 이해하기
 
-하나의 클라우드 벤더만 사용하는 것이 가장 단순하지만, 실무에서는 여러 벤더를 함께 사용하는 **멀티클라우드** (Multi-Cloud) 전략을 채택하는 조직이 늘고 있습니다. CNCF 2024 조사에 따르면 기업의 약 60%가 2개 이상의 클라우드를 사용합니다.
+**멀티클라우드** (Multi-Cloud)는 여러 클라우드 공급자의 서비스를 사용하는 전략입니다.
 
 멀티클라우드의 도입 동기와 도전 과제는 [멀티클라우드 이해하기](../../about-cloud/why-multicloud/)에서 자세히 다룹니다.
 
@@ -130,15 +130,15 @@ CloudPick은 주요 글로벌 클라우드 벤더를 중심으로, 멀티클라�
 
 - [ ] 사용할 벤더의 프리 티어 범위와 제한 조건을 확인했는가?
 - [ ] 루트/관리자 계정에 MFA(다중 인증)를 활성화했는가?
-- [ ] 예산 알림(Budget Alert)을 설정하여 예상치 못한 과금을 방지했는가?
+- [ ] 비용이 예산 기준을 넘을 때 알림을 받도록 설정했는가?
 
 ## 참고하기
 
 ### 표준 및 프레임워크
 
 - [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — 클라우드 컴퓨팅 공식 정의
-- [ISO/IEC 17788 — Cloud computing: Overview and vocabulary](https://www.iso.org/standard/60544.html) — 클라우드 용어 표준
-- [ISO/IEC 22123 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — 멀티클라우드 포함 최신 표준
+- [ISO/IEC 22123-1:2023 — Cloud computing — Part 1: Vocabulary](https://webstore.iec.ch/en/publication/82913) — 클라우드 용어
+- [ISO/IEC 22123-2:2023 — Cloud computing — Part 2: Concepts](https://webstore.iec.ch/en/publication/88947) — 클라우드 개념
 
 ### AWS
 

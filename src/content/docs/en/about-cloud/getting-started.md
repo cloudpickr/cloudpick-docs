@@ -86,35 +86,35 @@ Cloud services are divided into three models based on the scope the vendor manag
 | --- | --- | --- | --- | --- |
 | **IaaS** | OS, middleware, app, data | EC2, EBS, VPC | Virtual Machines, VNet | Compute Engine, VPC |
 | **PaaS** | App, data | Elastic Beanstalk, RDS | App Service, Azure SQL | App Engine, Cloud SQL |
-| **SaaS** | Data (settings) | WorkMail, Chime | Microsoft 365, Dynamics 365 | Google Workspace |
+| **SaaS** | Data, accounts and access, service settings | AWS Wickr | Microsoft 365, Dynamics 365 | Google Workspace |
 
 The division of responsibility between the user and the vendor varies by service model. This is covered in detail in [Shared Responsibility Model](../../about-cloud/shared-responsibility/).
 
 ## Deployment Models: Public, Private, Hybrid
 
-Cloud is divided into three deployment models based on who owns and operates the infrastructure.
+This guide covers public, private, and hybrid deployment. NIST also defines community cloud, which serves organizations with shared requirements.
 
 ### Public Cloud
 
-A model where infrastructure owned and operated by a vendor such as AWS, Azure, or Google Cloud is shared by multiple customers over the internet. You can start using it immediately with no upfront investment, and it allows elastic scaling. Most of the content covered in CloudPick is based on public cloud.
+Public cloud infrastructure is open for use by the general public. Providers such as AWS, Azure, and Google Cloud operate shared infrastructure for multiple customers. CloudPick focuses mainly on public cloud.
 
 ### Private Cloud
 
-A cloud operated exclusively for a specific organization. It can be built in your own data center, or provided by a vendor as dedicated infrastructure. It is widely used in the finance and public sectors, where security and regulatory requirements are strict.
+Private cloud infrastructure serves one organization exclusively. The organization or a third party can operate it on or off premises.
 
 ### Hybrid Cloud
 
-A model that connects and uses public cloud and private cloud (or on-premises) together. It is typically operated by placing sensitive data in a private environment while placing elastic workloads in the public cloud.
+Hybrid cloud connects two or more distinct clouds so data or applications can move between them. For example, a private cloud can handle baseline demand while a public cloud serves spikes.
 
 | Deployment Model | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Public** | AWS Region | Azure Region | Google Cloud Region | OCI Region |
-| **Private/On-Premises Extension** | Outposts | Azure Stack, Azure Local | Google Distributed Cloud | Dedicated Region |
-| **Hybrid Management** | EKS Anywhere, ECS Anywhere | Azure Arc | Anthos | OCI Multicloud |
+| **Private/On-Premises Extension** | Outposts | Azure Stack Hub, Azure Local | Google Distributed Cloud | OCI Dedicated Region |
+| **Hybrid Management** | EKS Anywhere, ECS Anywhere | Azure Arc | GKE fleet management | Oracle Enterprise Manager (database management) |
 
 ## Understanding Multi-Cloud
 
-Using a single cloud vendor is the simplest approach, but in practice, more organizations are adopting a **multi-cloud** strategy that uses multiple vendors together. According to the CNCF 2024 survey, roughly 60% of enterprises use two or more clouds.
+A **multi-cloud** strategy uses services from multiple cloud providers.
 
 The motivations and challenges of adopting multi-cloud are covered in detail in [Understanding Multi-Cloud](../../about-cloud/why-multicloud/).
 
@@ -130,15 +130,15 @@ CloudPick aims to help you make sound decisions in a multi-cloud environment, ce
 
 - [ ] Have you checked the free tier scope and limits of the vendor you plan to use?
 - [ ] Have you enabled MFA (multi-factor authentication) on the root/admin account?
-- [ ] Have you set up budget alerts to prevent unexpected charges?
+- [ ] Have you set alerts for when costs exceed budget thresholds?
 
 ## References
 
 ### Standards and Frameworks
 
 - [NIST SP 800-145 — The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — Official definition of cloud computing
-- [ISO/IEC 17788 — Cloud computing: Overview and vocabulary](https://www.iso.org/standard/60544.html) — Cloud terminology standard
-- [ISO/IEC 22123 — Cloud computing: Concepts and terminology](https://www.iso.org/standard/82758.html) — Latest standard including multi-cloud
+- [ISO/IEC 22123-1:2023 — Cloud computing — Part 1: Vocabulary](https://webstore.iec.ch/en/publication/82913) — Cloud terminology
+- [ISO/IEC 22123-2:2023 — Cloud computing — Part 2: Concepts](https://webstore.iec.ch/en/publication/88947) — Cloud concepts
 
 ### AWS
 

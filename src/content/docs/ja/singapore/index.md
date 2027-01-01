@@ -14,9 +14,9 @@ description: "シンガポール市場特化ガイド — MTCSクラウドセキ
 ## 取り上げるトピック
 
 - **[MTCS（マルチティア・クラウドセキュリティ標準）](../singapore/mtcs/)** — SS 584標準のLevel 1〜3の等級体系、IMDA運営体制、ハイパースケーラーの認証状況、金融業界の追加要件（MAS TRM、OSPAR）を整理します。公共・金融分野への進出時に事実上のゲートとして機能します。
-- **[PDPA（個人データ保護法）](../singapore/pdpa/)** — 国境間移転制限（Transfer Limitation Obligation）と2026年4月のガイド改正（CBPR/PRP認証の編入）、グローバル企業のASEANリージョン設計への示唆、DNC（Do Not Call）などの実務上の留意点を扱います。
-- **[政府クラウド（GCC・IM8・SGTS）](../singapore/government-cloud/)** — GovTechが主管するGCC（Government Commercial Cloud）の構造とGCC+、IM8セキュリティポリシーの2024〜2026年改革、SG Tech Stack、政府調達参加要件を整理します。
-- **[AIガバナンス](../singapore/ai-governance/)** — NAIS 2.0国家AI戦略、Model AI Governance Framework（生成AI版）、AI Verifyテスティングフレームワーク、PDPAとの関係、ASEAN・東南アジア地域連携（SEA-LIONなど）を扱います。
+- **[PDPA（個人データ保護法）](../singapore/pdpa/)** — 国境間移転制限（Transfer Limitation Obligation）、2026年4月14日の移転ガイド、指定認証（APECおよびグローバルCBPR/PRP）、グローバル企業のASEANリージョン設計への示唆、DNC（Do Not Call）などの実務上の留意点を扱います。
+- **[政府クラウド（GCC・IM8・SGTS）](../singapore/government-cloud/)** — GovTechが運用するGCC（Government on Commercial Cloud）の構造とGCC+、IM8を含むICT&SSポリシー改革、SG Tech Stack、政府調達参加要件を整理します。
+- **[AIガバナンス](../singapore/ai-governance/)** — NAIS 2.0国家AI戦略、Model AI Governance Framework（生成AI版および2026年1月22日のエージェンティックAI版）、AI Verifyテスティングフレームワーク、PDPAとの関係、ASEAN・東南アジア地域連携（SEA-LIONなど）を扱います。
 
 :::note
 本セクションの内容は規制・認証の現況を扱っています。各文書末尾の「参考資料」セクションの出典を通じて、最新の公式発表を直接ご確認いただくことを推奨します。
@@ -30,3 +30,8 @@ description: "シンガポール市場特化ガイド — MTCSクラウドセキ
 ## 参考資料
 
 - 国際認証とベンダーハブについては、[コンプライアンス](../governance/compliance/)を参照してください。
+- [AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
+- [Azure regions list](https://learn.microsoft.com/en-us/azure/reliability/regions-list)
+- [Google Cloud regions and zones](https://docs.cloud.google.com/compute/docs/regions-zones)
+- [OCI Regions and Availability Domains](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm)
+- [Guide to Cross-Border Data Transfers — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers)

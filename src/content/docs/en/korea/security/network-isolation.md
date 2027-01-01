@@ -7,7 +7,7 @@ description: "Covers network separation (mang-bunri) regulation in Korea's finan
 
 ## Overview
 
-Network separation (mang-bunri, 망분리) is a security regulation distinctive to Korea that physically or logically separates the business network from the internet network to block external intrusion and information leakage. The financial sector has required strong physical separation for decades under the Electronic Financial Supervision Regulation, and the public sector under the National Intelligence Service's (NIS) security guidelines.
+Network separation (mang-bunri, 망분리) is a security regulation that physically or logically separates the business network from the internet to block external intrusion and information leakage. In finance, the Electronic Financial Supervision Regulation requires internal business systems and data centers to be separated from external networks. The public sector has applied a network separation policy since 2006. The National Cybersecurity Basic Guidelines, as amended in May 2026, deleted the article on separating internal and internet networks and introduced tier-based security controls (N²SF).
 
 However, as cloud, SaaS, and generative AI have become essential to daily operations, uniform physical separation has increasingly been criticized as an obstacle to efficiency and innovation, and **regulatory easing has been underway in earnest on both the financial and public-sector fronts since 2024**. This document covers the latest roadmap on both tracks, the impact on cloud/AI adoption, and how regulatory requirements map to architecture.
 
@@ -23,26 +23,26 @@ On August 13, 2024, the Financial Services Commission (FSC) announced the "Finan
 
 1. Allowing financial companies to use **generative AI**
 2. Substantially expanding the scope of permitted **cloud-based SaaS** usage
-3. Improving financial companies' **research and development (R&D) environments** (permitting logical network separation)
+3. Improving financial companies' **research and development (R&D) environments** (easing physical restrictions and permitting pseudonymized data)
 
 ### Phased Implementation
 
-The roadmap has been implemented in phases through a regulatory sandbox.
+The roadmap first permits use through a regulatory sandbox and then writes proven items into the rules.
 
-- **Phase 1 sandbox** — prioritized generative AI use, expanded SaaS usage, and R&D environment improvements
-- **Phase 2 sandbox** — reviewing whether to allow direct processing of personal credit information, pending verification of pseudonymized data usage
-- **April 20, 2026** — an amendment to the enforcement rules of the Electronic Financial Supervision Regulation formally took effect, **officially permitting use, within the internal business network, of SaaS that has passed a security assessment by the Financial Security Institute**
+- **Phase 1 sandbox** — permits generative AI and broader SaaS use, including processing of pseudonymized data
+- **Phase 2 sandbox** — announced as a plan to extend to direct processing of personal credit information once Phase 1 results and safety are verified
+- **April 20, 2026** — amended enforcement rules of the Electronic Financial Supervision Regulation took effect, **recognizing SaaS use as an exception to network separation** when no unique identifiers or personal credit information are processed
 
 ### Conditions and Exceptions
 
-The regulatory easing is not unconditional; it is designed so that only institutions with elevated security levels gain flexibility.
+The easing is not unconditional; it applies to institutions that put substitute controls in place. Since June 2026, financial companies selected through review can use AI and SaaS for security purposes under a no-action letter. In November 2026, the FSC announced a task force on fully lifting network separation rules. As of January 1, 2027, the network separation obligation itself remains in force.
 
 - SaaS must pass a **security assessment** by an incident response body such as the Financial Security Institute.
-- Even after passing the assessment, ongoing obligations apply, including a **semiannual information security control implementation review** and reporting to an information security committee chaired by the CISO.
-- **Areas that process unique identifiers such as resident registration numbers or personal credit information are excluded from the easing without exception.**
+- Companies must run their own risk assessment, obtain information security committee approval, apply substitute controls, and **assess implementation every six months**, reporting to the committee chaired by the CISO.
+- **The SaaS exception does not apply when unique identifiers or personal credit information are processed.** Using pseudonymized data requires a separate innovative financial service designation.
 
 :::caution
-Easing network separation in the financial sector does not mean "SaaS and generative AI can now be used freely." It applies only to services that have passed assessment, and only within business scopes that do not process unique identifiers or personal credit information. This distinction must be made explicit during procurement and architecture design.
+Easing network separation in the financial sector does not mean "SaaS and generative AI can now be used freely." The SaaS exception applies only to services that have passed assessment and to work that does not process unique identifiers or personal credit information. For generative AI at work, confirm at the design stage whether it falls under this exception or needs a sandbox designation.
 :::
 
 ## Restructuring Network Separation in the Public Sector — The National Network Security Framework (N²SF)

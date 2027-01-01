@@ -236,6 +236,9 @@ def run(args) -> dict:
                            trusted_files=trusted_files,
                            packet_path=(args.packet_repo_path or "").strip() or None)
     reasons += [f"review:{review.verdict}"] + review.reasons + source_reasons
+    # 청크 모드면 청크 경계 해시를 리뷰어 구성 버전에 포함(envelope 키 = 캐시/바인딩 키).
+    split_hash = getattr(review, "split_hash", None)
+    split_suffix = f"+chunks:{split_hash[:16]}" if split_hash else ""
 
     # 레벨링(legal-B) 전용: 의미 보존 검사 추가. 결정론 가드(leveling-guard)는 사실 불변을
     # 강제하지만 '뉘앙스 왜곡'(부정 뒤집힘·서법어 소실·조건 삭제·벤더 편향)은 못 잡는다.
@@ -246,19 +249,19 @@ def run(args) -> dict:
         if mp.get("block"):
             reasons += ["leveling meaning-preserved review: BLOCK"] + \
                        [f"{s['type']}: '{s['before'][:40]}' → '{s['after'][:40]}'" for s in mp.get("signals", [])]
-            reviewer_cfg = review.selected_model or (config.reviewer_model or "unset")
+            reviewer_cfg = (review.selected_model or (config.reviewer_model or "unset")) + split_suffix
             return _out(tier, "changes_requested", reasons, args, packet_sha, reviewer_cfg)
         if mp.get("error"):
             # fail-closed: 의미보존 검사를 못 돌리면 approve로 떨어지지 않는다(hold).
             # 레벨링 예외는 '모든 가드 충족'이 전제이므로, 검사 불가 = 비승인(Codex P1, AGENTS.md).
-            reviewer_cfg = review.selected_model or (config.reviewer_model or "unset")
+            reviewer_cfg = (review.selected_model or (config.reviewer_model or "unset")) + split_suffix
             return _out(tier, "error",
                         [f"leveling meaning-preserved review unavailable → hold ({mp['error']})"] + reasons,
                         args, packet_sha, reviewer_cfg)
         reasons.append("leveling meaning-preserved review: ok")
 
     # 감사 정확성: 실제 선택된 리뷰어 model을 envelope에 기록(단일 고정값 아님).
-    reviewer_cfg = review.selected_model or (config.reviewer_model or "unset")
+    reviewer_cfg = (review.selected_model or (config.reviewer_model or "unset")) + split_suffix
     return _out(tier, review.verdict, reasons, args, packet_sha, reviewer_cfg)
 
 

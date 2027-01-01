@@ -69,11 +69,11 @@ Cohere와 Aleph Alpha는 2026년 4월 기업 결합 계획을 발표했습니다
 
 ### EuroLLM·OpenEuroLLM — 공개형 다국어 모델 프로젝트
 
-민간 상업 모델과 별개로, EU는 학계·산업·EuroHPC 센터가 공동 참여하는 **공개(open) FM 프로젝트**도 지원합니다.
+EU는 공개 다국어 모델 개발을 지원합니다. EuroLLM은 EuroHPC 자원을 활용해 EU 공식 언어 24개를 지원하는 모델을 공개했습니다.
 
-- **OpenEuroLLM**: 3,740만 유로 규모의 프로젝트로, 체코 카렐대학교(Jan Hajič)가 총괄하고 AMD Silo AI가 공동 주도하는 20개 기관 컨소시엄이 참여합니다. EU 공식 언어를 모두 지원하는 완전 공개형(데이터·코드·가중치 공개) LLM 패밀리 개발을 목표로 하며, LUMI·Leonardo·MareNostrum 등 EuroHPC 슈퍼컴퓨터의 학습 데이터를 공동 큐레이션합니다.
-- 2026년 3월 발표된 1년 차 진행 보고는 80억 파라미터 모델을 **2026년 여름 중** 공개할 계획을 제시하면서, 최종 모델 학습용 컴퓨팅 확보를 남은 과제(open challenge)로 함께 언급했습니다. **문서 기준일(2026년 10월) 현재 80억 파라미터 모델의 공개 완료 여부는 프로젝트 공식 발표(openeurollm.eu)로 별도 확인이 필요**합니다.
-- EU AI Act 준수, 유럽 중소기업·스타트업의 접근성을 프로젝트 설계 목표에 명시적으로 포함하고 있다는 점이 상업 모델과의 차별점입니다.
+- **OpenEuroLLM** — 3,740만 유로 규모의 별도 다국어 모델 프로젝트로, 체코 카렐대학교가 총괄하고 AMD Silo AI가 공동 주도하는 20개 기관 컨소시엄이 참여합니다.
+- 컨소시엄은 2026년 12월 첫 공식 모델인 **Prelude 9B** 를 공개했습니다. Leonardo에서 학습한 텍스트 기반 기초 모델로, 지시 튜닝이나 안전성 정렬을 마친 모델은 아닙니다.
+- 공개 범위에는 Apache 2.0으로 배포된 가중치와 학습 코드, 공개된 학습 데이터가 포함됩니다. 프로젝트는 개방성과 EU AI Act 준수를 설계 목표로 삼습니다.
 
 ## 하이퍼스케일러 EU 소버린 클라우드의 AI 서비스 범위
 
@@ -112,8 +112,8 @@ EU는 AI Factories를 통해 스타트업과 연구기관의 컴퓨팅 접근성
 - [Mistral — 지역 추론](https://docs.mistral.ai/inference/regional-inference)
 - [Cohere — Aleph Alpha와의 결합 거래 공식 발표 (2026.4)](https://cohere.com/blog/cohere-alephalpha-join-forces)
 - [Cohere — Aleph Alpha와의 기업 결합 완료 (2026.12)](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
-- [OpenEuroLLM 공식 사이트](https://openeurollm.eu/)
-- [OpenEuroLLM — 1년차 진행 보고](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
+- [EuroHPC — EuroLLM 프로젝트](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
+- [OpenEuroLLM — Prelude 9B 공개](https://openeurollm.eu/blog/prelude-announcement)
 - [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [AWS — AI Factories에서 Anthropic·OpenAI 모델 온프레미스 추론 제공 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
 - [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)

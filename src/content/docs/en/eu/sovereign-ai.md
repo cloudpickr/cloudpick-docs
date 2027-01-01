@@ -69,11 +69,11 @@ When buying sovereign AI services, check data processing locations, the contract
 
 ### EuroLLM/OpenEuroLLM — Open Multilingual Model Projects
 
-Separate from private commercial models, the EU also supports **open FM projects** in which academia, industry, and EuroHPC centers jointly participate.
+The EU supports openly available multilingual models. EuroLLM used EuroHPC resources and released a model covering all 24 official EU languages.
 
-- **OpenEuroLLM**: a €37.4 million project led by Charles University in Prague (Jan Hajič), co-led by AMD Silo AI, with a 20-institution consortium participating. It aims to develop a fully open (data, code, and weights published) LLM family supporting all official EU languages, jointly curating training data on EuroHPC supercomputers such as LUMI, Leonardo, and MareNostrum.
-- The Year 1 progress report published in March 2026 presented a plan to release an 8-billion-parameter model **during summer 2026**, while also noting that securing compute for training the final models remained an open challenge. **As of this document's reference date (October 2026), whether the 8-billion-parameter model has been released needs to be confirmed separately through the project's official announcements (openeurollm.eu).**
-- A key differentiator from commercial models is that EU AI Act compliance and accessibility for European SMEs and startups are explicitly written into the project's design goals.
+- **OpenEuroLLM** is a separate €37.4 million multilingual model project. It brings together a 20-member consortium coordinated by Charles University in Czechia and co-led by AMD Silo AI.
+- In December 2026, the consortium released **Prelude 9B**, its first official model. The text-only base model was trained on Leonardo and has yet to undergo instruction tuning or safety alignment.
+- The Apache 2.0 release includes model weights, training code and published training data. The project aims for openness and EU AI Act compliance.
 
 ## The Scope of AI Services on Hyperscaler EU Sovereign Clouds
 
@@ -112,8 +112,8 @@ Some governments concentrate funding and compute on a selected group of teams. M
 - [Mistral — Regional inference](https://docs.mistral.ai/inference/regional-inference)
 - [CNBC — Cohere Announces Aleph Alpha Acquisition (April 2026)](https://www.cnbc.com/2026/04/24/cohere-aleph-alpha-germany-ai-europe-expansion.html)
 - [Cohere — Completion of Aleph Alpha business combination (December 2026)](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
-- [OpenEuroLLM — Year One Progress Report](https://openeurollm.eu/blog/first-year-progress-and-next-steps)
-- [AWS — European Sovereign Cloud Launch Announcement (January 2026)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [EuroHPC — EuroLLM project](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
+- [OpenEuroLLM — Prelude 9B release](https://openeurollm.eu/blog/prelude-announcement)
 - [AWS — AI Factories bring Anthropic and OpenAI models on-premises (December 2026)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
 - [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
 - [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)

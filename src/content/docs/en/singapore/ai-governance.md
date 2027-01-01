@@ -7,21 +7,21 @@ description: "Covers Singapore's AI governance framework — the NAIS 2.0 nation
 
 ## Overview
 
-Singapore's approach to AI governance is designed **not around a single comprehensive AI law, but around layering a voluntary-compliance framework and practical tools on top of existing legislation (such as the PDPA)**. The Infocomm Media Development Authority (IMDA) and the Personal Data Protection Commission (PDPC) jointly lead policy, with three complementary layers working together: a national strategy (NAIS), a governance framework (the Model AI Governance Framework), and a testing tool (AI Verify).
+Singapore's approach to AI governance is designed **not around a single comprehensive AI law, but around layering a voluntary-compliance framework and practical tools on top of existing legislation (such as the PDPA)**. The Infocomm Media Development Authority (IMDA) and the Personal Data Protection Commission (PDPC) lead the development of governance frameworks, with three complementary layers working together: a national strategy (NAIS), a governance framework (the Model AI Governance Framework), and a testing tool (AI Verify).
 
 :::note
-Rather than imposing legal obligations tiered by risk level as the EU AI Act does, Singapore champions "tools over regulation." As of September 2026, there is no single law governing AI itself — the existing PDPA and sector-specific laws (such as financial regulation) apply to AI use instead.
+Rather than imposing legal obligations tiered by risk level as the EU AI Act does, Singapore combines existing laws with voluntary frameworks. As of January 2027, there is no single law governing AI as a whole; the PDPA and sector-specific regulation (such as financial regulation) also apply to AI use. The government continues to study the appropriate regulatory stance while assessing whether existing measures are adequate.
 :::
 
 ## NAIS and NAIS 2.0 — The National AI Strategy
 
 Singapore published its first National AI Strategy (NAIS) in 2019, and in **December 2023** it published **NAIS 2.0**, subtitled "AI for the Public Good, for Singapore and the World," substantially expanding its scope. Subsequently, on **May 20, 2026**, **10 refreshed priorities** were announced, building on progress made since NAIS 2.0.
 
-- Industry transformation through national AI missions (manufacturing, finance, telecommunications, healthcare) and mainstreaming AI adoption across all sectors
+- Industry transformation through national AI missions (advanced manufacturing, financial services, connectivity (the movement of people and goods), healthcare) and mainstreaming AI adoption across all sectors
 - Public-sector innovation through AI embedded across government
-- Building AI research capacity broadly, cultivating bilingual AI talent, and attracting overseas researchers
+- Building AI research capacity, attracting top-tier AI talent, and developing people with both domain expertise and AI capability ("AI bilingual talent")
 - Broadening basic AI literacy across the population for inclusive growth
-- Resource-efficient AI development and expanded access to compute infrastructure (such as **Kampong AI** in the one-north district and the national supercomputing center **ASPIRE 2B**)
+- Resource-efficient AI development and expanded access to compute infrastructure (such as the National Supercomputing Centre's **ASPIRE 2B**), plus ecosystem integration through **Kampong AI** in the one-north district
 - Promoting safe AI adoption through governance and social trust, and strengthening Singapore's position as an ASEAN AI hub (Singapore chairs ASEAN in 2027)
 
 **More than S$1 billion will be invested in public AI research and talent development from 2025 to 2030**, and in **February 2026** a **National AI Council (NAIC)**, chaired by Prime Minister Lawrence Wong, was established to oversee the strategic direction of the national AI agenda.

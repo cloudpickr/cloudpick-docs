@@ -13,11 +13,11 @@ Cloud **regions** and **availability zones** are exactly this redundancy concept
 
 ### Region
 
-A **region** is a geographically separated cluster of data centers. Each region has independent power, cooling, and networking, and is physically dozens to thousands of kilometers away from other regions. In on-premises terms, this is equivalent to data centers located in different cities.
+A **region** is a geographic area where you deploy cloud resources. It contains one or more datacenters. The physical distance between regions varies by location.
 
 ### Availability Zone
 
-An **availability zone** (AZ) is an independent data center (or group of data centers) within a single region. AZs within the same region are connected by high-speed dedicated networks, giving very low latency (typically under 1ms), but each AZ has independent power and cooling systems, so a failure in one AZ does not affect the others.
+An **availability zone** (AZ) is a deployment area within a region designed to isolate failures. In regions with multiple zones, a low-latency network typically connects them. An outage can affect workloads deployed only in the impacted zone.
 
 In on-premises terms, this is similar to server rooms located in different buildings within the same city.
 
@@ -33,25 +33,25 @@ graph TB
         subgraph "AZ-c"
             DC3[Data Center 3]
         end
-        AZ-a <-->|"High-speed dedicated network<br/>(~1ms)"| AZ-b
-        AZ-b <-->|"High-speed dedicated network<br/>(~1ms)"| AZ-c
-        AZ-a <-->|"High-speed dedicated network<br/>(~1ms)"| AZ-c
+        AZ-a <-->|"High-speed dedicated network"| AZ-b
+        AZ-b <-->|"High-speed dedicated network"| AZ-c
+        AZ-a <-->|"High-speed dedicated network"| AZ-c
     end
 ```
 
 ### Edge Location
 
-An **edge location** is small-scale infrastructure placed closer to users than a region. It's mainly used for CDN or DNS services, caching static content for fast delivery to users.
+An **edge location** is a network point of presence close to users. CDNs serve cacheable content at the edge. Some providers also use these locations for public DNS or network acceleration.
 
 ## Comparison by Vendor
 
 | Concept | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **Region** | Region | Region | Region | Region |
-| **Availability zone** | Availability Zone | Availability Zone | Zone | Fault Domain / AD |
-| **Region scope** | Independent per region | Geography → Region | **Global VPC** | Realm → Region |
-| **Minimum AZs per region** | 3 | 3 | 3 | 3 Fault Domains |
-| **Major continent coverage** | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East | North America, South America, Europe, Asia, Oceania, Middle East |
+| **Availability zone** | Availability Zone | Availability Zone | Zone | Availability Domain (AD) |
+| **Region and zone hierarchy** | Region → AZ | Geography → Region → AZ (where supported) | Region → Zone | Realm → Region → AD → Fault Domain |
+| **Zones per region** | At least 3 AZs | Varies. Some regions have no AZs | At least 3 intended for general-purpose regions | 1 or 3 ADs per region, with 3 fault domains per AD |
+| **Major continent coverage** | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa | North America, South America, Europe, Asia, Oceania, Middle East, Africa |
 
 ### Vendor-Specific Characteristics
 

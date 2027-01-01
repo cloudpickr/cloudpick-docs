@@ -86,7 +86,7 @@ Managed Kubernetes consists of two layers.
 | Layer | Responsible for | Managed by |
 | --- | --- | --- |
 | **Control plane** | API server, etcd, scheduler, controller manager | Managed by the vendor |
-| **Data plane** | Worker nodes (VMs), kubelet, container runtime | Managed by the user (or delegated to serverless nodes) |
+| **Data plane** | Worker nodes, kubelet, container runtime | Responsibility depends on the node management mode |
 
 ### Control plane cost
 
@@ -105,7 +105,7 @@ Operational burden varies depending on how you manage the data plane's nodes.
 | Strategy | Description | Pros | Cons |
 | --- | --- | --- | --- |
 | **Self-managed nodes** | User manages node images, patching, and scaling | Control of node configuration | Higher operational burden |
-| **Managed node groups** | Provider offers node provisioning and upgrade mechanisms | Rolling updates and similar features | Users may still configure upgrades and capacity |
+| **Managed node groups** | Providers offer provisioning and upgrades. AKS Automatic also provisions and scales node pools automatically. | Rolling updates and similar features | Users may still configure upgrades and capacity |
 | **Serverless nodes (Fargate/Virtual Nodes/Autopilot)** | Provider manages node infrastructure | Less node operations work | Workload support and billing units vary by service |
 
 ### Node pool composition

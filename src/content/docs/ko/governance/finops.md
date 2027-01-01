@@ -127,7 +127,7 @@ FinOps의 출발점은 **누가, 무엇에, 얼마를 썼는가** 를 정확히 
 
 - **일관된 대소문자와 표기** — `env` vs `Env` vs `environment`는 다른 키로 취급됨. 하나로 통일.
 - **값 허용 목록 제한** — 자유 입력은 오타로 집계 실패. `prod`/`staging`/`dev`처럼 허용값 고정.
-- **필수 태그 강제** — 태그 없는 리소스는 비용 귀속이 불가. 생성 시 강제.
+- **필수 태그 강제** — 태깅을 지원하는 리소스에는 생성 시 필수 태그를 요구하고, 나머지는 계정이나 프로젝트 기준으로 배분합니다.
 - **상위 계층에서 상속** — 조직/OU/폴더/컴파트먼트 수준 태그가 하위 리소스에 자동 적용되면 운영 부담 감소.
 - **기술 태그와 비용 태그 구분** — `app=nginx`는 기술, `cost-center=CC-1001`은 비용. 비용 리포트에서 노이즈 줄임.
 
@@ -148,7 +148,7 @@ FinOps의 출발점은 **누가, 무엇에, 얼마를 썼는가** 를 정확히 
 태그는 사람이 직접 붙이면 누락되기 쉽습니다. 정책 코드화로 강제합니다.
 
 - **IaC 모듈 표준화** — Terraform 모듈에 필수 태그를 입력 변수로 강제. 누락 시 plan 단계에서 실패.
-- **정책 게이트** — AWS SCP, Azure Policy, Google Cloud Organization Policy로 태그 없는 리소스 생성 거부.
+- **정책 게이트** — 생성 시 필수 태그 지원 여부를 확인하고 AWS SCP, Azure Policy, Google Cloud Organization Policy 또는 IaC 검증을 적용합니다.
 - **CI/CD 검증** — PR 단계에서 `tflint`, `checkov`, `opa`로 태그 존재 여부 확인.
 - **지속 감사** — AWS Config, Azure Resource Graph, Google Cloud Asset Inventory 쿼리로 정기 리포트.
 
@@ -158,7 +158,7 @@ FinOps의 출발점은 **누가, 무엇에, 얼마를 썼는가** 를 정확히 
 - [ ] 태그 값 허용 목록 문서화 (예: `env` 값은 `prod`/`staging`/`dev`만)
 - [ ] 조직/OU/폴더/컴파트먼트 수준의 상속 정책 적용
 - [ ] IaC 모듈에 필수 태그 입력 강제
-- [ ] 비용 할당 태그(Cost Allocation Tag) 활성화 — 벤더 기본은 비활성
+- [ ] AWS 비용 할당 태그 활성화 등 벤더별 비용 데이터 반영 요건 확인
 - [ ] 기존 리소스의 누락 태그 보정 계획 (일괄 업데이트 스크립트)
 - [ ] 월 1회 태그 규정 준수 리포트 생성
 - [ ] Showback/Chargeback 리포트의 태그 기반 필드 확인
@@ -284,7 +284,7 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 
 ## 자주 하는 실수
 
-- **태그 없이 리소스 생성** — 태그가 없으면 비용을 팀/서비스/환경에 귀속시킬 수 없어, 누가 얼마를 쓰는지 파악이 불가능합니다.
+- **태그 없이 리소스 생성** — 계정이나 프로젝트를 여러 팀이 공유하면 팀·서비스별 비용 배분이 어려워집니다.
 - **예산 알림 미설정** — 지출이 임계값을 넘었을 때 대응할 기회를 놓칠 수 있습니다.
 - **약정 과대 구매** — 사용 패턴을 충분히 분석하지 않고 큰 약정을 구매하면, 미사용분이 낭비되고 유연성을 잃습니다.
 
@@ -304,7 +304,7 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 
 ### AWS
 
-- [AWS Cost Management 문서](https://docs.aws.amazon.com/cost-management/)
+- [AWS Cost Management 문서](https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html)
 - [AWS Ops Agent for FinOps 문서 (Preview)](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
 - [AWS Billing and Cost Management Data Hub 발표 (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)
 
@@ -315,7 +315,7 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 
 ### Google Cloud
 
-- [Cloud Billing 문서](https://cloud.google.com/billing/docs)
+- [Cloud Billing 문서](https://docs.cloud.google.com/billing/docs)
 - [Compute Engine 예약 생성 시 약정 결합 구매](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)
 
 ### OCI

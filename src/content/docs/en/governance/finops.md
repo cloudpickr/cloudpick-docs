@@ -127,7 +127,7 @@ Organizations may add tags such as `business-unit`, `customer`, or `cost-allocat
 
 - **Consistent casing and naming** — `env` vs. `Env` vs. `environment` are treated as different keys. Standardize on one.
 - **Restrict to an allow-list of values** — free-form input leads to aggregation failures from typos. Fix allowed values like `prod`/`staging`/`dev`.
-- **Enforce required tags** — resources without tags can't be attributed to a cost owner. Enforce this at creation time.
+- **Enforce required tags** — require tags at creation for resources that support tagging and allocate the remaining costs by account or project.
 - **Inherit from higher levels** — inheriting tags from the organization/OU/folder/compartment level down to child resources reduces operational overhead.
 - **Distinguish technical tags from cost tags** — `app=nginx` is technical, `cost-center=CC-1001` is cost-related. This reduces noise in cost reports.
 
@@ -148,7 +148,7 @@ Organizations may add tags such as `business-unit`, `customer`, or `cost-allocat
 Tags are easily missed when applied manually. Enforce them by codifying policy.
 
 - **Standardize IaC modules** — enforce required tags as input variables in Terraform modules. Fail at the plan stage if missing.
-- **Policy gates** — reject resource creation without tags via AWS SCP, Azure Policy, or Google Cloud Organization Policy.
+- **Policy gates** — check whether resource creation supports required tags, then apply AWS SCPs, Azure Policy, Google Cloud Organization Policy, or IaC validation as appropriate.
 - **CI/CD validation** — verify tag presence in PRs with `tflint`, `checkov`, or `opa`.
 - **Continuous audit** — generate periodic reports via AWS Config, Azure Resource Graph, or Google Cloud Asset Inventory queries.
 
@@ -158,7 +158,7 @@ Tags are easily missed when applied manually. Enforce them by codifying policy.
 - [ ] Document allowed tag values (e.g., `env` values limited to `prod`/`staging`/`dev`)
 - [ ] Apply inheritance policy at the organization/OU/folder/compartment level
 - [ ] Enforce required tags as inputs in IaC modules
-- [ ] Enable Cost Allocation Tags — disabled by default at most vendors
+- [ ] Check provider-specific billing data requirements, such as activating AWS cost allocation tags
 - [ ] Plan to backfill missing tags on existing resources (bulk update script)
 - [ ] Generate a monthly tag compliance report
 - [ ] Verify tag-based fields in Showback/Chargeback reports
@@ -285,7 +285,7 @@ A capability that uses machine learning to automatically detect abnormal cost in
 
 ## Common Mistakes
 
-- **Creating resources without tags** — untagged resources can't be attributed to a team/service/environment, making it impossible to determine who's spending what.
+- **Creating resources without tags** — sharing accounts or projects across teams makes allocation by team or service harder.
 - **Skipping budget alerts** — teams can miss the chance to respond when spend crosses a threshold.
 - **Over-purchasing commitments** — buying large commitments without sufficiently analyzing usage patterns wastes the unused portion and loses flexibility.
 
@@ -305,7 +305,7 @@ A capability that uses machine learning to automatically detect abnormal cost in
 
 ### AWS
 
-- [AWS Cost Management documentation](https://docs.aws.amazon.com/cost-management/)
+- [AWS Cost Management documentation](https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html)
 - [AWS Ops Agent for FinOps documentation (Preview)](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
 - [AWS Billing and Cost Management Data Hub announcement (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)
 
@@ -316,7 +316,7 @@ A capability that uses machine learning to automatically detect abnormal cost in
 
 ### Google Cloud
 
-- [Cloud Billing documentation](https://cloud.google.com/billing/docs)
+- [Cloud Billing documentation](https://docs.cloud.google.com/billing/docs)
 - [Compute Engine: purchase a commitment while creating a reservation](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)
 
 ### OCI

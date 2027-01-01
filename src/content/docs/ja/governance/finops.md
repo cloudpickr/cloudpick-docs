@@ -127,7 +127,7 @@ FinOpsの出発点は、**誰が、何に、いくら使ったか**を正確に�
 
 - **一貫した大文字/小文字と表記** — `env`と`Env`と`environment`は異なるキーとして扱われる。一つに統一する。
 - **値の許可リストを制限** — 自由入力は誤字により集計に失敗する。`prod`/`staging`/`dev`のように許可値を固定する。
-- **必須タグの強制** — タグのないリソースはコスト帰属が不可能。作成時に強制する。
+- **必須タグの適用** — タグ付けに対応するリソースには作成時にタグを必須とし、残りのコストはアカウントやプロジェクトで配分します。
 - **上位階層からの継承** — 組織/OU/フォルダ/コンパートメントレベルのタグが下位リソースに自動適用されると運用負担が軽減する。
 - **技術タグとコストタグの区別** — `app=nginx`は技術タグ、`cost-center=CC-1001`はコストタグ。コストレポートのノイズを減らす。
 
@@ -148,7 +148,7 @@ FinOpsの出発点は、**誰が、何に、いくら使ったか**を正確に�
 タグは人が手動で付けると漏れが発生しやすくなります。ポリシーのコード化によって強制します。
 
 - **IaCモジュールの標準化** — Terraformモジュールに必須タグを入力変数として強制。漏れがあればplan段階で失敗する。
-- **ポリシーゲート** — AWS SCP、Azure Policy、Google Cloud Organization Policyでタグのないリソース作成を拒否する。
+- **ポリシーゲート** — 作成時の必須タグに対応するか確認し、AWS SCP、Azure Policy、Google Cloud Organization Policy、IaC検証を使い分けます。
 - **CI/CD検証** — PR段階で`tflint`、`checkov`、`opa`によりタグの有無を確認する。
 - **継続的監査** — AWS Config、Azure Resource Graph、Google Cloud Asset Inventoryのクエリで定期的にレポートする。
 
@@ -158,7 +158,7 @@ FinOpsの出発点は、**誰が、何に、いくら使ったか**を正確に�
 - [ ] タグ値の許可リストを文書化（例: `env`の値は`prod`/`staging`/`dev`のみ）
 - [ ] 組織/OU/フォルダ/コンパートメントレベルの継承ポリシーを適用
 - [ ] IaCモジュールに必須タグの入力を強制
-- [ ] コスト配分タグ（Cost Allocation Tag）を有効化 — ベンダーの初期設定は無効
+- [ ] AWSコスト配分タグの有効化など、プロバイダーごとのコストデータ反映要件を確認
 - [ ] 既存リソースの漏れたタグを補正する計画（一括更新スクリプト）
 - [ ] 月1回のタグ規定準拠レポートを生成
 - [ ] Showback/Chargebackレポートのタグベースのフィールドを確認
@@ -284,7 +284,7 @@ Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマ
 
 ## よくある間違い
 
-- **タグなしでリソースを作成する** — タグがなければコストをチーム/サービス/環境に帰属させることができず、誰がいくら使っているか把握できません。
+- **タグなしでリソースを作成する** — 複数チームがアカウントやプロジェクトを共有すると、チーム別・サービス別のコスト配分が難しくなります。
 - **予算アラートを設定しない** — 支出がしきい値を超えた際に対応する機会を逃す可能性があります。
 - **コミットの過剰購入** — 使用パターンを十分に分析せず大きなコミットを購入すると、未使用分が浪費され柔軟性を失います。
 
@@ -304,7 +304,7 @@ Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマ
 
 ### AWS
 
-- [AWS Cost Management ドキュメント](https://docs.aws.amazon.com/cost-management/)
+- [AWS Cost Management ドキュメント](https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html)
 - [AWS Ops Agent for FinOps ドキュメント（Preview）](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
 - [AWS Billing and Cost Management Data Hub 発表（Preview）](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/)
 
@@ -315,7 +315,7 @@ Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマ
 
 ### Google Cloud
 
-- [Cloud Billing ドキュメント](https://cloud.google.com/billing/docs)
+- [Cloud Billing ドキュメント](https://docs.cloud.google.com/billing/docs)
 - [Compute Engine 予約作成時のコミット同時購入](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations)
 
 ### OCI

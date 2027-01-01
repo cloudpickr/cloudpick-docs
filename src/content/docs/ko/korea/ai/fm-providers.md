@@ -10,17 +10,17 @@ description: "네이버, LG AI연구원, 카카오, KT, 업스테이지, NC AI, 
 한국에는 대기업 계열사부터 스타트업까지 다수의 파운데이션 모델(FM) 제공사가 있습니다. 이 문서는 주요 제공사의 최신 모델, 라이선스 구조, 제공 채널을 정리하고, 글로벌 모델 대비 국내 모델을 선택할 때 고려할 기준을 다룹니다.
 
 :::note
-모델 버전과 라이선스 조건은 빠르게 바뀝니다. 아래 표는 2026년 9월 기준이며, 도입 전 각 사의 공식 문서에서 최신 조건을 재확인하세요.
+모델 버전과 라이선스 조건은 빠르게 바뀝니다. 아래 표는 2027년 1월 기준이며, 도입 전 각 사의 공식 문서에서 최신 조건을 재확인하세요.
 :::
 
 ## 제공사별 현황
 
-| 제공사 | 대표 모델 | 최신 버전(2026.9 기준) | 라이선스 | 주요 제공 채널 |
+| 제공사 | 대표 모델 | 최신 버전(2027.1 기준) | 라이선스 | 주요 제공 채널 |
 | --- | --- | --- | --- | --- |
-| 네이버(클라우드) | HyperCLOVA X | SEED(경량/오픈), THINK(추론 특화), DASH(경량·고속) 라인업. 2025.12 SEED 32B THINK/8B Omni, 2026 상반기 SEED 4B 옴니모달(국방 특화) 공개 | SEED 시리즈 일부(0.5B–3B급)는 오픈소스 공개, 상위 모델은 API 전용 | 네이버클라우드 CLOVA Studio API (Basic/Exclusive/Neurocloud 요금제) |
-| LG AI연구원 | EXAONE | EXAONE 4.0(하이브리드 추론), EXAONE 4.5(멀티모달) | 연구·교육 목적 무료 공개, **상업적 이용은 LG AI Research와 별도 라이선스 계약 필요** | Hugging Face 모델 공개, LG AI Research 자체 API, 교육기관 대상 라이선스 확대 |
-| 카카오 | Kanana | Kanana-2 시리즈(2026.1 업데이트 4종), Kanana-2 경량 SLM 4종(2026.7, 1.3B/3B) | Apache 2.0 기반 Kanana Open License — **상업적 이용 허용** | Hugging Face 오픈소스 배포. 온디바이스 구동 최적화 |
-| KT | 믿:음(Mi:dm) | 믿:음 K 2.5 Pro(2026.2, MWC26 공개). 이전 Mi:dm K 2.0(2025.7)은 Base 11.5B + 온디바이스 Mini 2.3B 구성 | 자체 서비스/B2B 공급 중심(공개 라이선스 정보 제한적) | KT 자체 엔터프라이즈 AI 플랫폼을 통한 B2B·B2G 공급(AICC, 챗봇, 문서인식, 법률·금융 특화 등) |
+| 네이버(클라우드) | HyperCLOVA X | SEED(경량/오픈), THINK(추론 특화), DASH(경량·고속) 라인업. 2025.12 SEED 32B Think/8B Omni, 2026.6 SEED 4B 옴니모달(국방 특화) 공개 | SEED 시리즈(0.5B–32B Think·8B Omni)는 Hugging Face 공개(자체 라이선스: MAU 1,000만 초과·경쟁 서비스는 별도 허락 필요), 상위 모델은 API 전용 | Hugging Face, 네이버클라우드 CLOVA Studio API (Basic/Exclusive/Neurocloud for HyperCLOVA X) |
+| LG AI연구원 | EXAONE | K-EXAONE 2.0(750B-A37B MoE, 2026.7), EXAONE 4.5(33B VLM, 2026.4), EXAONE 4.0(하이브리드 추론, 2025.7) | K-EXAONE 2.0은 **Apache 2.0**(상업적 이용 허용), EXAONE 4.0·4.5는 연구·교육용(NC)으로 **상업적 이용 시 별도 라이선스 계약 필요** | Hugging Face 모델 공개, LG AI Research 자체 API |
+| 카카오 | Kanana | Kanana-2 시리즈(30B-A3B MoE 2026.1 업데이트, 1.3B/3B SLM 2026.7, 임베딩·오디오·비전·옴니 2026.10–12 공개) | Kanana-2는 Kanana License(자체 서비스 상업 이용 가능, 제3자 API·SI·온디바이스 재판매 및 MAU 1,000만 초과 시 별도 계약 필요); Kanana 1.5는 Apache 2.0 | Hugging Face 오픈소스 배포. 온디바이스 구동 최적화 |
+| KT | 믿:음(Mi:dm) | 믿:음 K 2.5 Pro(32B·128K 컨텍스트, 2026.2 MWC26 공개). 이전 Mi:dm 2.0(2025.7)은 Base 11.5B + 온디바이스 Mini 2.3B 구성 | Mi:dm 2.0은 **MIT 라이선스**(상업적 이용 허용), 믿:음 K 2.5 Pro는 엔터프라이즈 B2B·B2G 공급 | Hugging Face(Mi:dm 2.0), KT 엔터프라이즈 AI 플랫폼·구축형(Self-host/VPC/On-Premise) B2B·B2G 공급 |
 | 업스테이지 | Solar | Solar Pro 4(에이전트 워크로드 특화, 512K 컨텍스트, 2026.8 발표)가 현행 플래그십. 이전 Solar Pro 3(2026.1), Solar Pro 2(2025.7). 경량 Solar Mini 4(2026.9), 오픈웨이트 Solar Open 2 병행 | Pro 계열은 폐쇄형 API, Open 계열은 오픈웨이트 | Upstage Console API, OpenRouter, Amazon Bedrock Marketplace, AWS SageMaker JumpStart, AWS Marketplace |
 | NC AI | VARCO | VARCO-VISION 2.0(2025.7, 멀티모달 4종 오픈소스), VARCO 3D 2.0, VARCO Voice(다국어 음성) | 오픈소스 공개(모델별 상이) | Hugging Face, AWS SageMaker 기반 인프라. AWS Private Cloud를 통한 도메인 데이터 커스터마이징 지원 예정 |
 | SK텔레콤 | A.X | A.X 4.0(2025.4.30 오픈소스 공개). Qwen2.5 기반에 한국어 데이터를 대규모 추가 학습 | 오픈소스 공개 | GitHub/Hugging Face, SKT 자체 서비스('에이닷') 연동 |

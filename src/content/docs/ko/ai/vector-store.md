@@ -63,29 +63,29 @@ graph LR
 
 | 벤더 | 제품 | 특징 |
 | --- | --- | --- |
-| AWS | [OpenSearch Serverless 벡터 엔진](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | 대규모 벡터 검색 |
+| AWS | [OpenSearch Serverless 벡터 엔진](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | 확장 가능한 벡터 검색, NextGen 컬렉션 GA |
 | AWS | [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html) | S3 내구성 + 저비용 (2025.12 GA, 다수 리전 지원 — [공식 리전 목록](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html)) |
 | Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) | 벡터 + 키워드 + 시맨틱 랭킹 통합 |
-| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector Search는 ANN 인덱스를 제공하며, Agent Retrieval(이전 Vector Search 2.0)은 데이터와 벡터를 함께 저장·검색 |
-| OCI | [Oracle AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html) | Autonomous AI Database 내장, SQL 기반 |
+| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector Search는 ANN 인덱스를 제공하며, Agent Retrieval(GA, 이전 Vector Search 2.0)은 데이터와 벡터를 함께 저장·검색 |
+| OCI | [Autonomous AI Vector Database](https://docs.oracle.com/en/cloud/paas/autonomous-vector-database/vecdb/autonomous-ai-vector-database.html) | 벡터 워크로드에 특화된 관리형 DB, SDK·REST·SQL 지원 |
 
 S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩니다. [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
 
 ### 2. 기존 DB의 벡터 확장
 
-이미 쓰는 DB에 벡터 기능을 추가하는 방식입니다. 별도 인프라 없이 시작할 수 있습니다.
+지원되는 버전과 인덱스 유형을 확인한 뒤 기존 DB에 벡터 검색을 추가할 수 있습니다.
 
 | 벤더 | 제품 | 특징 |
 | --- | --- | --- |
 | AWS | [Aurora PostgreSQL (pgvector)](https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-aurora-postgresql-pgvector-vector-storage-similarity-search/) | 관계형 + 벡터 한 DB에서 |
 | AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html) | 노드 기반 Valkey 8.2 이상과 Serverless의 지원 버전에서 벡터 검색 |
 | Azure | [Cosmos DB 벡터 검색](https://learn.microsoft.com/azure/cosmos-db/vector-search) | 글로벌 분산 + 벡터 |
-| Google Cloud | [AlloyDB (벡터 검색)](https://docs.cloud.google.com/alloydb/docs/ai) | PostgreSQL 호환 + 고성능 |
+| Google Cloud | [AlloyDB (벡터 검색)](https://docs.cloud.google.com/alloydb/docs/ai/vector-search-landing) | PostgreSQL 호환, pgvector 및 ScaNN 인덱스 지원 |
 | Google Cloud | [Cloud SQL (pgvector)](https://docs.cloud.google.com/sql/docs/postgres/extensions#pgvector) | 간단한 시작 |
 
 ### 3. RAG 자동 파이프라인
 
-복잡한 설정 없이 "문서 올리면 자동으로 벡터화"해주는 관리형 서비스입니다.
+관리형 RAG 파이프라인은 문서 수집과 인덱싱, 검색을 지원합니다. 서비스에 따라 임베딩 모델과 검색 설정을 선택합니다.
 
 | 벤더 | 제품 | 특징 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 
 ### 임베딩 차원과 저장 공간
 
-임베딩 모델이 생성하는 벡터의 크기(차원)가 저장 공간과 검색 속도를 결정합니다.
+임베딩 차원이 커지면 같은 데이터 타입에서 원시 벡터의 저장 공간이 늘어납니다. 실제 인덱스 크기와 검색 시간은 압축과 인덱스 설정에도 영향을 받습니다.
 
 간단한 계산: 1,000,000개 × 1536차원 × 4바이트 = **약 6GB**
 
@@ -136,13 +136,13 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 | Azure | text-embedding-3-large | 기본 3072, 축소 가능 | OpenAI 텍스트 임베딩 |
 | Google | Gemini Embedding 2 | 기본 3072, 축소 가능 (MRL) | Gemini 플랫폼 멀티모달 임베딩 |
 | Cohere | Embed 4 | 256, 512, 1024, 1536 | 멀티모달, 다국어, OCI/Bedrock |
-| 오픈소스 | BGE-M3, E5 등 | 768–1024 | 셀프호스팅 가능 |
+| 오픈소스 | BGE-M3, multilingual-e5-large | 두 모델 모두 1024 | 셀프호스팅 가능 |
 
 **선택 기준:** 실제 검색에 쓰는 언어와 데이터로 모델을 평가하고, 목표 품질을 충족하는 차원을 선택하세요. 호환되지 않는 모델로 전환할 때는 문서와 쿼리를 새 모델로 임베딩하고 문서 인덱스를 다시 구축합니다.
 
 ### 하이브리드 검색
 
-벡터 검색은 의미에 강하지만, 제품 코드(`SKU-12345`) 같은 **정확한 문자열** 에는 약합니다. **하이브리드 검색**은 벡터 검색 + 전통적인 키워드 검색(BM25)을 조합하여 정밀도를 높입니다.
+하이브리드 검색은 벡터 유사도 검색과 BM25 같은 키워드 검색을 결합합니다. 의미가 비슷한 결과와 제품 코드(`SKU-12345`)처럼 정확한 용어를 포함한 결과를 함께 찾을 때 유용합니다.
 
 :::note
 하이브리드 검색의 벤더별 지원 방식, 구현 패턴, RRF 알고리즘 등 상세는 [RAG 고급 패턴](../../ai/rag-patterns/)을 참고하세요.

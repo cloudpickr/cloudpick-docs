@@ -15,6 +15,8 @@ HIPAA (Health Insurance Portability and Accountability Act, 1996) is the US fede
 
 HHS does not operate a HIPAA certification program. Covered entities and business associates share responsibility for compliance.
 
+On November 16, 2026, HHS OCR issued a Privacy Rule final rule. The Privacy Rule history lists publication on November 19, 2026. The effective date is January 19, 2027, and the compliance date is July 19, 2027. As of January 1, 2027, the rule is issued but not yet effective. It reduces the access-request response period from 30 days to no more than 15 calendar days.
+
 ## Definition of PHI (Protected Health Information)
 
 PHI is individually identifiable health information held or transmitted by a covered entity or business associate, in electronic, paper, or oral form.
@@ -58,21 +60,25 @@ HITRUST CSF is a security framework operated by HITRUST. It harmonizes 60+ autho
 
 ## Encryption and Audit Log Requirements
 
-The current HIPAA Security Rule has historically divided safeguards into "Required" and "Addressable" (allowing alternative measures). However, HHS announced a proposed rule (NPRM) in December 2024 (published in the Federal Register in January 2025) that would eliminate this distinction and make most safeguards mandatory.
+The current Security Rule requires every standard and divides some implementation specifications into required and addressable. Addressable does not mean optional. If reasonable and appropriate, the specification must be used; otherwise an equivalent alternative must be used and the reason documented. Documentation is retained for six years from creation or last effective date, whichever is later.
+
+HHS OCR issued the Security Rule NPRM on December 27, 2024. It was published in the Federal Register on January 6, 2025.
 
 :::caution
-This proposed rule is **not finalized** as of September 2026. After the public comment period closed in March 2025, the target date for the final rule has been pushed back to July 2027, per the OMB Unified Agenda. The items below remain at the proposal stage; whether and when they will actually take effect must be reconfirmed through official HHS announcements.
+This proposal is **not finalized** as of January 1, 2027. Comments were due March 7, 2025. The 2026 Unified Agenda lists RIN 0945-AA22 as Long-Term Actions, with Final Action 07/00/2027. The current Security Rule remains in effect. The items below are proposals and must be reconfirmed from HHS.
 :::
 
 Key proposed changes:
 
-- Encryption of ePHI at rest and in transit would generally become mandatory (with only limited exceptions)
-- Multi-factor authentication (MFA) for access to PHI systems would become mandatory
-- Near-real-time automated audit log monitoring, with strengthened log protection controls
-- Stronger long-term log retention — the existing six-year retention requirement applies to documentation such as policies and procedures, and the proposal would extend it to cover logs as well
-- Vulnerability scans at least every six months, and penetration testing at least annually
+- Remove the required/addressable distinction and make all implementation specifications required, with limited exceptions
+- Require encryption of ePHI at rest and in transit, with limited exceptions
+- Require multi-factor authentication, with limited exceptions
+- Require technical controls that monitor relevant system activity in real time. Review activity records as often as reasonable and appropriate for the type of record
+- Retain activity records for a reasonable and appropriate period by record type. The current six-year retention applies to documentation
+- Conduct vulnerability scans per the risk analysis, and no less often than every six months
+- Perform penetration testing at least every 12 months or per the risk analysis, whichever is more frequent
 
-Regardless of whether the proposed rule is finalized, encryption at rest and in transit and access logging have already become established industry-standard practices, so it is prudent to build them into new architectures proactively.
+Whether or not the proposal is finalized, encryption at rest and in transit and access logging should be built into new architectures.
 
 ## Implications for Healthcare SaaS Architecture
 

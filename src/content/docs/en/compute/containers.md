@@ -34,7 +34,7 @@ Services that run containers without you managing the server (node) directly. Ex
 
 | Vendor | Representative product |
 | --- | --- |
-| AWS | Fargate · ECS · App Runner |
+| AWS | AWS Fargate · [Amazon ECS Express Mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html) · [AWS App Runner](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html) (existing customers only) |
 | Azure | Container Apps · Container Instances (ACI) |
 | Google Cloud | Cloud Run |
 | OCI | OCI Container Instances |
@@ -50,9 +50,9 @@ Services that run containers without you managing the server (node) directly. Ex
 
 ## Key differences
 
-- **AWS** — Offers two choices: ECS (its own orchestrator) and EKS (Kubernetes). ECS service auto scaling supports high-resolution (20-second) metrics, making the scale-out trigger roughly 4x faster than before (363s → 86s).
-- **Azure** — Container Apps lets you operate containers without knowing K8s, and **Container Apps Express** (GA) deploys directly from a container image with automatic scale-to-zero and no environment provisioning.
-- **Google Cloud** — Cloud Run offers the simplest way to run containers in a serverless environment.
+- **AWS** — Offers ECS and EKS. ECS target tracking policies for CPU and memory support 20-second metrics. In AWS benchmarks, time to trigger scale-out fell from 363 to 86 seconds.
+- **Azure** — Container Apps runs containers without requiring you to manage a Kubernetes cluster. Container Apps Express (GA) deploys from a container image and can scale to zero when idle.
+- **Google Cloud** — Cloud Run supports deployment from a container image or supported source code.
 - **OCI** — OKE Basic has no cluster management fee. Enhanced supports serverless Kubernetes through Virtual Nodes.
 
 ## Decision tree
@@ -73,11 +73,11 @@ flowchart TD
 | Situation | Recommendation |
 | --- | --- |
 | You want to run containers simply, without Kubernetes | AWS ECS or Azure Container Apps |
-| You want to run an existing container app serverlessly without code changes | Google Cloud Cloud Run |
+| You want to deploy a compatible container image serverlessly | Google Cloud Cloud Run |
 | You want to avoid a Kubernetes cluster management fee | AKS Free or OKE Basic |
 | You want billing based on workload requests without managing nodes | GKE Autopilot (general-purpose Pods) or AWS Fargate |
 | You want serverless Kubernetes | OCI OKE Virtual Nodes |
-| You want to deploy directly from source code | AWS App Runner |
+| You want to deploy directly from source code | [Cloud Run source deployment](https://docs.cloud.google.com/run/docs/deploying-source-code) |
 
 ## Kubernetes control plane vs. data plane
 
@@ -189,7 +189,7 @@ For Day-2 operations details, see [Kubernetes Operations](../../devops/kubernete
 
 - [Amazon EKS documentation](https://docs.aws.amazon.com/ko_kr/eks/)
 - [Amazon ECS documentation](https://docs.aws.amazon.com/ko_kr/ecs/)
-- [AWS Fargate documentation](https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/userguide/AWS_Fargate.html)
+- [AWS Fargate documentation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)
 
 ### Azure
 
@@ -200,8 +200,8 @@ For Day-2 operations details, see [Kubernetes Operations](../../devops/kubernete
 ### Google Cloud
 
 - [Google Kubernetes Engine documentation](https://docs.cloud.google.com/kubernetes-engine/docs)
-- [Google Cloud Run documentation](https://cloud.google.com/run/docs)
-- [Google Artifact Registry documentation](https://cloud.google.com/artifact-registry/docs)
+- [Google Cloud Run documentation](https://docs.cloud.google.com/run/docs)
+- [Google Artifact Registry documentation](https://docs.cloud.google.com/artifact-registry/docs)
 
 ### OCI
 

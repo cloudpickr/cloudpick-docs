@@ -26,7 +26,7 @@ description: "클라우드 거버넌스의 필요성, 핵심 영역, 이 섹션�
 | **[벤더 종속성과 출구 전략](../../governance/exit-strategy/)** | 벤더를 바꿔야 할 때 나갈 수 있는가? | 협상력 상실, 가격 인상에 무방비 |
 
 :::note[AI 거버넌스는 별도 축으로 다룹니다]
-AI 시스템은 환각·편향·PII 유출·프롬프트 인젝션 등 전통 거버넌스에 없던 위험을 더합니다. AI 도입의 거버넌스 진입점은 [AI 시스템 수명주기](../../ai/lifecycle/)의 [문제 정의·거버넌스](../../ai/lifecycle/#1-문제-정의-및-거버넌스-problem-framing--governance) 단계이며, 조직 확산·롤아웃 통제는 [에이전트 도입 가이드](../../ai/agent-adoption/), 기술 보안 경계는 [AI 보안](../../security/ai-security/)에서 다룹니다.
+생성형 AI에는 환각과 프롬프트 인젝션에 대한 대응이 필요하며, 편향과 개인정보 노출 위험도 평가해야 합니다. AI 도입의 거버넌스 진입점은 [AI 시스템 수명주기](../../ai/lifecycle/)의 [문제 정의·거버넌스](../../ai/lifecycle/#1-문제-정의-및-거버넌스-problem-framing--governance) 단계이며, 조직 확산·롤아웃 통제는 [에이전트 도입 가이드](../../ai/agent-adoption/), 기술 보안 경계는 [AI 보안](../../security/ai-security/)에서 다룹니다.
 :::
 
 ## 어디서부터 시작하는가
@@ -41,8 +41,8 @@ AI 시스템은 환각·편향·PII 유출·프롬프트 인젝션 등 전통 �
 
 ## 자주 하는 실수
 
-- **거버넌스를 한 번에 완벽하게 구축하려 함** — 모든 정책을 동시에 도입하려다 도입 자체가 지연되고 팀의 반발을 초래
-- **비용 태그 정책 없이 클라우드 사용 시작** — 나중에 태그를 붙이려 하면 기존 리소스 정리가 불가능에 가까움
+- **모든 정책을 동시에 도입** — 우선순위가 높은 가드레일부터 적용하고 팀의 피드백을 받아 범위를 넓힙니다.
+- **비용 태그 정책 없이 클라우드 사용 시작** — 이미 배포한 리소스에 태그를 보완하고 누락된 비용의 배분 기준을 정해야 합니다.
 - **거버넌스를 "속도를 늦추는 것"으로 인식** — 가드레일 없이 빠르게 가면 비용 폭증, 보안 사고, 규제 위반이 누적되어 나중에 더 느려짐
 
 ## 체크리스트
@@ -57,5 +57,6 @@ AI 시스템은 환각·편향·PII 유출·프롬프트 인젝션 등 전통 �
 
 - [AWS Cloud Adoption Framework](https://aws.amazon.com/cloud-adoption-framework/)
 - [Azure Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/)
-- [Google Cloud Architecture Framework — Governance](https://cloud.google.com/architecture/framework/security)
+- [Google Cloud Well-Architected Framework — 규제·규정 준수·개인정보 보호](https://docs.cloud.google.com/architecture/framework/security/meet-regulatory-compliance-and-privacy-needs)
+- [OCI Cloud Adoption Framework — 거버넌스](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/governance.htm)
 - [FinOps Foundation](https://www.finops.org/)

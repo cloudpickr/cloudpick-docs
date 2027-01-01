@@ -26,7 +26,7 @@ description: "クラウドガバナンスの必要性、主要領域、本セク
 | **[ベンダー依存と出口戦略](../../governance/exit-strategy/)** | ベンダーを変える必要がある時に抜け出せるか？ | 交渉力の喪失、値上げへの無防備 |
 
 :::note[AIガバナンスは別の軸で扱います]
-AIシステムは、ハルシネーション・バイアス・PII漏洩・プロンプトインジェクションなど、従来のガバナンスにはなかったリスクを加えます。AI導入のガバナンス入口は[AIシステムライフサイクル](../../ai/lifecycle/)の[問題定義・ガバナンス](../../ai/lifecycle/#1-問題定義およびガバナンス-problem-framing--governance)段階であり、組織展開・ロールアウト統制は[エージェント導入ガイド](../../ai/agent-adoption/)、技術的なセキュリティ境界は[AIセキュリティ](../../security/ai-security/)で扱います。
+生成AIのガバナンスでは、ハルシネーションやプロンプトインジェクションへの対応に加え、バイアスや個人情報の漏洩リスクも評価します。AI導入のガバナンス入口は[AIシステムライフサイクル](../../ai/lifecycle/)の[問題定義・ガバナンス](../../ai/lifecycle/#1-問題定義およびガバナンス-problem-framing--governance)段階であり、組織展開・ロールアウト統制は[エージェント導入ガイド](../../ai/agent-adoption/)、技術的なセキュリティ境界は[AIセキュリティ](../../security/ai-security/)で扱います。
 :::
 
 ## どこから始めるか
@@ -41,8 +41,8 @@ AIシステムは、ハルシネーション・バイアス・PII漏洩・プロ
 
 ## よくある間違い
 
-- **ガバナンスを一度に完璧に構築しようとする** — すべてのポリシーを同時に導入しようとして、導入自体が遅延し、チームの反発を招く
-- **コストタグポリシーなしにクラウド利用を開始する** — 後からタグを付けようとしても、既存リソースの整理はほぼ不可能
+- **すべてのポリシーを同時に導入** — 優先度の高いガードレールから適用し、チームの意見を取り入れながら範囲を広げます。
+- **コストタグポリシーを定めずにクラウド利用を開始** — 既存リソースにタグを補い、タグのないコストの配分基準を定める必要があります。
 - **ガバナンスを「スピードを落とすもの」と認識する** — ガードレールなしに速く進むと、コストの急増、セキュリティ事故、規制違反が積み重なり、後でもっと遅くなる
 
 ## チェックリスト
@@ -57,5 +57,6 @@ AIシステムは、ハルシネーション・バイアス・PII漏洩・プロ
 
 - [AWS Cloud Adoption Framework](https://aws.amazon.com/cloud-adoption-framework/)
 - [Azure Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/)
-- [Google Cloud Architecture Framework — Governance](https://cloud.google.com/architecture/framework/security)
+- [Google Cloud Well-Architected Framework — 規制・コンプライアンス・プライバシー](https://docs.cloud.google.com/architecture/framework/security/meet-regulatory-compliance-and-privacy-needs)
+- [OCI Cloud Adoption Framework — ガバナンス](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/governance.htm)
 - [FinOps Foundation](https://www.finops.org/)

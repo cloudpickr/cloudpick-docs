@@ -26,7 +26,7 @@ Governance is not about "slowing things down." Well-designed governance lets tea
 | **[Vendor Lock-in and Exit Strategy](../../governance/exit-strategy/)** | Can you leave when you need to switch vendors? | Loss of negotiating power, exposure to price hikes |
 
 :::note[AI governance is a separate axis]
-AI systems add risks absent from traditional governance — hallucination, bias, PII leakage, and prompt injection. The governance entry point for AI adoption is the [problem framing & governance](../../ai/lifecycle/#1-problem-framing--governance) stage of the [AI system lifecycle](../../ai/lifecycle/); organizational rollout control is covered in the [Agent adoption guide](../../ai/agent-adoption/), and the technical security boundary in [AI security](../../security/ai-security/).
+Generative AI governance addresses hallucinations and prompt injection, and assesses risks such as bias and exposure of personal data. The governance entry point for AI adoption is the [problem framing & governance](../../ai/lifecycle/#1-problem-framing--governance) stage of the [AI system lifecycle](../../ai/lifecycle/); organizational rollout control is covered in the [Agent adoption guide](../../ai/agent-adoption/), and the technical security boundary in [AI security](../../security/ai-security/).
 :::
 
 ## Where to Start
@@ -41,8 +41,8 @@ Trying to build governance perfectly all at once delays adoption. A realistic ap
 
 ## Common Mistakes
 
-- **Trying to build governance perfectly from day one** — attempting to roll out every policy at once delays adoption and provokes team pushback
-- **Starting cloud usage without a cost tagging policy** — retroactively tagging existing resources later is nearly impossible
+- **Rolling out every policy at once** — start with the highest-priority guardrails and expand based on feedback from teams.
+- **Starting without a cost tagging policy** — teams must backfill tags on existing resources and define how to allocate untagged costs.
 - **Treating governance as something that "slows things down"** — moving fast without guardrails accumulates cost spikes, security incidents, and regulatory violations that make things slower later
 
 ## Checklist
@@ -57,5 +57,6 @@ Trying to build governance perfectly all at once delays adoption. A realistic ap
 
 - [AWS Cloud Adoption Framework](https://aws.amazon.com/cloud-adoption-framework/)
 - [Azure Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/)
-- [Google Cloud Architecture Framework — Governance](https://cloud.google.com/architecture/framework/security)
+- [Google Cloud Well-Architected Framework — Regulatory, compliance, and privacy needs](https://docs.cloud.google.com/architecture/framework/security/meet-regulatory-compliance-and-privacy-needs)
+- [OCI Cloud Adoption Framework — Governance](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/governance.htm)
 - [FinOps Foundation](https://www.finops.org/)

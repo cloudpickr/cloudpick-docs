@@ -142,15 +142,15 @@ graph TB
 
 ### モジュール化: コントロール専用モデル
 
-**AWS Control Tower Landing Zone 4.0**（2025年11月）は、「単一の強制されたブループリント」というアプローチから脱却し、**コントロールのみを適用し、残りは選択できる**モジュール型へと転換しました。
+[AWS Control Tower Landing Zone 4.0](https://docs.aws.amazon.com/controltower/latest/userguide/key-changes-lz-v4.html)は2025年11月にリリースされました。4.0ではセキュリティOU構成を自ら管理し、サービス統合を選択できます。
 
 | 従来 | LZ 4.0以降 |
 | --- | --- |
-| Control Tower設定時に固定されたOU/アカウント構造を作成 | 既存の組織構造を維持しながらコントロールのみ適用可能 |
-| すべてのサービス統合がパッケージとして提供 | サービス統合（Config、CloudTrailなど）を選択的に有効化 |
-| 大規模組織でのカスタマイズが困難 | 既存のIaCパイプラインと並行可能 |
+| Control TowerがセキュリティOUを作成 | セキュリティOUを自ら管理。統合アカウントは同じ親OUに配置 |
+| ConfigとSecurityRolesの統合は暗黙的に有効 | ConfigとSecurityRolesの統合を有効にするか設定可能 |
+| ランディングゾーンAPIでマニフェストが必須 | マニフェストを省略し、サービス統合なしで作成可能 |
 
-AzureのCloud Adoption Framework（CAF）もモジュール式のランディングゾーンアーキテクチャを継続的に拡張しており、Google Cloud Foundation ToolkitはTerraformモジュールベースで同様の選択的適用をサポートしています。
+AzureはBicep・Terraform用のAzure Verified Modulesを、Google CloudはEnterprise Foundations BlueprintのTerraformモジュールを提供します。
 
 ### ソブリンランディングゾーン (Sovereign Landing Zone)
 

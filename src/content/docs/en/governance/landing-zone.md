@@ -142,15 +142,15 @@ For detailed network design, see [VPC and Subnets](../../networking/vpc-subnet/)
 
 ### Modularization: The Controls-Only Model
 
-**AWS Control Tower Landing Zone 4.0** (November 2025) moved away from a "single enforced blueprint" approach toward a modular model where you **apply only the controls and choose the rest.**
+[AWS Control Tower Landing Zone 4.0](https://docs.aws.amazon.com/controltower/latest/userguide/key-changes-lz-v4.html) was released in November 2025. Version 4.0 lets you manage your security OU structure and select service integrations.
 
 | Before | After LZ 4.0 |
 | --- | --- |
-| Setting up Control Tower created a fixed OU/account structure | Controls can be applied while keeping your existing organizational structure |
-| All service integrations were provided as a package | Service integrations (Config, CloudTrail, etc.) can be enabled selectively |
-| Difficult to customize in large organizations | Can run alongside existing IaC pipelines |
+| Control Tower created the security OU | Manage your security OU. Integration accounts must share a parent OU. |
+| Config and SecurityRoles integrations were implicitly enabled | Configure whether to enable the Config and SecurityRoles integrations |
+| The landing zone API required a manifest | Omit the manifest to create a landing zone without service integrations |
 
-Azure's Cloud Adoption Framework (CAF) also continues to expand its modular landing zone architecture, and Google Cloud Foundation Toolkit supports similar selective application based on Terraform modules.
+Azure provides Azure Verified Modules for Bicep and Terraform. Google Cloud provides Terraform modules for the Enterprise Foundations Blueprint.
 
 ### Sovereign Landing Zone
 

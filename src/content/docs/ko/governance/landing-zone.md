@@ -142,15 +142,15 @@ graph TB
 
 ### 모듈화: 컨트롤 전용 모델
 
-**AWS Control Tower Landing Zone 4.0** (2025.11)은 "하나의 강제된 청사진" 접근에서 벗어나, **컨트롤만 적용하고 나머지는 선택**할 수 있는 모듈형으로 전환했습니다.
+[AWS Control Tower Landing Zone 4.0](https://docs.aws.amazon.com/controltower/latest/userguide/key-changes-lz-v4.html)은 2025년 11월에 출시되었습니다. 4.0에서는 보안 OU 구조를 직접 관리하고 서비스 통합을 선택할 수 있습니다.
 
 | 이전 | LZ 4.0 이후 |
 | --- | --- |
-| Control Tower 설정 시 고정된 OU/계정 구조 생성 | 기존 조직 구조를 유지하면서 컨트롤만 적용 가능 |
-| 모든 서비스 통합이 패키지로 제공 | 서비스 통합(Config, CloudTrail 등)을 선택적으로 활성화 |
-| 대규모 조직에서 커스터마이징 어려움 | 기존 IaC 파이프라인과 병행 가능 |
+| 보안 OU를 Control Tower가 생성 | 보안 OU를 직접 관리. 통합 계정은 동일한 상위 OU에 배치 |
+| Config 및 SecurityRoles 통합이 암묵적으로 활성화 | Config와 SecurityRoles 통합의 활성화 여부를 설정 |
+| 랜딩존을 생성할 때 API 매니페스트 필요 | 매니페스트를 생략해 서비스 통합 없이 생성 가능 |
 
-Azure의 Cloud Adoption Framework(CAF)도 모듈식 랜딩존 아키텍처를 지속 확장하고 있으며, Google Cloud Foundation Toolkit은 Terraform 모듈 기반으로 유사한 선택적 적용을 지원합니다.
+Azure는 Bicep·Terraform용 Azure Verified Modules를, Google Cloud는 Enterprise Foundations Blueprint의 Terraform 모듈을 제공합니다.
 
 ### 소버린 랜딩존 (Sovereign Landing Zone)
 

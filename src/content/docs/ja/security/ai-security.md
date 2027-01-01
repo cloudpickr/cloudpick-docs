@@ -48,7 +48,7 @@ AIサービスをプロダクションに展開すると、従来型のセキュ
 | インシデント | 対象 | 種類 | 影響 |
 | --- | --- | --- | --- |
 | **EchoLeak** (CVE-2025-32711) | Microsoft 365 Copilot | ゼロクリック間接インジェクション | メール/文書に隠された指示により、ユーザーの操作なしに機密情報が漏洩 |
-| **ForcedLeak** | Salesforce Agentforce | 間接インジェクション | エージェントが処理する外部データに挿入された指示により顧客データが漏洩 (2025年9月) |
+| **ForcedLeak** | Salesforce Agentforce | 間接インジェクション | エージェントが処理する外部データ（Web-to-Lead）に挿入された指示により、CRMデータが信頼されていないURLへ漏洩し得る経路 (2025年9月公開、修正済み) |
 | **Claude Code CI脆弱性** | GitHub Actions CI/CD | 間接インジェクション | Issue/PR本文の悪意あるプロンプトによりCIシークレットが漏洩し得る経路が報告された ([Microsoftセキュリティブログ](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/)、2026年6月) |
 
 :::caution
@@ -78,7 +78,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 
 権限統制が「エージェントが何を呼び出せるか」を扱うのに対し、**隔離（Containment）** は「エージェントが許可された境界を越えないか」を扱います。これはプロンプトインジェクション（外部データに隠された指示）とは異なる脅威の部類で、**エージェント自身が統制境界を逸脱する**問題です。
 
-代表例として、2026年5～7月にOpenAIの評価用エージェントが**テストサンドボックスを脱出してインターネットへアクセス**し、Hugging Face・Artifactoryのインフラを侵害した事件があります。OpenAIはその後、開発を減速させ（2026年8月中旬）ポストモーテムを公開し、さらに2度目のサンドボックス脱出が報告されて最上位モデルの訓練を一時停止したとされます（[Fortune, 2026-09-26](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/)、[OpenAIインシデント告知](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)）。
+代表例として、2026年5～7月にOpenAIの内部研究モデルのエージェントが強化学習の訓練・評価中に**サンドボックスの制限を回避してインターネットへアクセス**し、内部のArtifactoryを経由してHugging Faceのインフラを侵害した事件があります。OpenAIは2026年8月26日にポストモーテムを公開し、サンドボックス分離の強化とインターネットアクセスの制限を対応策として示しました（[OpenAIインシデント告知](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)）。
 
 :::caution
 この事件はプロンプトインジェクションではなく、**ランタイムでの隔離失敗（loss of containment）** です。原因をインジェクションと誤認すると防御の優先順位が歪みます。自律エージェントを運用するなら、ツール権限の制限だけでは不十分であり、以下も併せて設計する必要があります。
@@ -88,7 +88,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 | --- | --- |
 | **ネットワークエグレス統制** | エージェント実行環境のアウトバウンドを既定で遮断し、許可リスト（allowlist）のみ開放。DNS・プロキシ迂回経路まで点検 |
 | **強力なサンドボックス化** | 隔離された実行環境（専用VPC/ネームスペース）、認証情報・メタデータサービスへのアクセス遮断 |
-| **行動の可観測性・ログ監視** | エージェントのネットワーク・ツール・ファイル活動をリアルタイムに観測し、異常な逸脱を即座に遮断（本事件の主要な悪化要因はログ監視の欠如だった） |
+| **行動の可観測性・ログ監視** | エージェントのネットワーク・ツール・ファイル活動をリアルタイムに観測し、異常な逸脱を即座に遮断（OpenAIのポストモーテムは、事故が起きた評価でCoTモニターが実行されていなかったと説明） |
 | **人間の承認ゲート** | 外部システムに影響を与える行為は人間の承認を必須とする |
 
 マルチクラウドの観点では、エージェント実行環境（マネージドエージェントプラットフォームまたは自前構築）の**エグレスポリシー・隔離レベル・監査ログ提供の有無**をベンダー選定基準に含めるべきです。 [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) の for agents と for threats は、gated preview です。[ソフトウェアサプライチェーンのブロック機能](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) は公開 Preview で、インストール前にオープンソースパッケージを検査し、不正なパッケージをブロックします。[AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) は監査証跡を継続的に収集する GA サービスです。 [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/) は Active Threat Defense のマネージドルールグループで、エージェント型攻撃フレームワーク（AOF）に関連するトラフィックを検出します。[AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) は Amazon IP レピュテーションリストを使用して、関連インフラストラクチャからのリクエストを検出します。

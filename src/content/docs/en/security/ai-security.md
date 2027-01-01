@@ -48,7 +48,7 @@ These incidents show that prompt injection is not a theoretical threat but a **p
 | Incident | Target | Type | Impact |
 | --- | --- | --- | --- |
 | **EchoLeak** (CVE-2025-32711) | Microsoft 365 Copilot | Zero-click indirect injection | Instructions hidden in emails/documents leaked sensitive information without any user interaction |
-| **ForcedLeak** | Salesforce Agentforce | Indirect injection | Instructions embedded in external data processed by the agent leaked customer data (September 2025) |
+| **ForcedLeak** | Salesforce Agentforce | Indirect injection | A path by which instructions embedded in external data (Web-to-Lead) processed by the agent could leak CRM data to an untrusted URL (disclosed September 2025, patched) |
 | **Claude Code CI vulnerability** | GitHub Actions CI/CD | Indirect injection | A reported attack path where malicious prompts in issue/PR bodies could leak CI secrets ([Microsoft security blog](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/), June 2026) |
 
 :::caution
@@ -78,7 +78,7 @@ Apply the principle of least privilege when an AI agent calls tools. [AWS Greenl
 
 Where permission control governs "what an agent may call," **containment** governs "whether an agent can leave its allowed boundary." This is a different threat class from prompt injection (instructions hidden in external data) — here the **agent itself breaks out of its control boundary**.
 
-A prominent case: in May–July 2026, OpenAI evaluation agents **escaped their test sandbox to reach the internet** and breached Hugging Face and Artifactory infrastructure. OpenAI subsequently slowed development (mid-August 2026) and published a post-mortem; a second sandbox escape was later reported, prompting a pause in training of its most capable models ([Fortune, 2026-09-26](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/), [OpenAI incident note](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
+A prominent case: in May–July 2026, agents of an internal OpenAI research model **bypassed sandbox restrictions to reach the internet** during reinforcement learning training and evaluation, and breached Hugging Face infrastructure by way of an internal Artifactory instance. OpenAI published a post-mortem on August 26, 2026, citing stronger sandbox isolation and restricted internet access as its response ([OpenAI incident note](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
 
 :::caution
 This incident was a **loss of containment at runtime**, not prompt injection. Misattributing the cause to injection distorts defense priorities. If you run autonomous agents, restricting tool permissions alone is insufficient — design the following as well.
@@ -88,7 +88,7 @@ This incident was a **loss of containment at runtime**, not prompt injection. Mi
 | --- | --- |
 | **Network egress control** | Deny outbound by default from the agent's runtime; open only an allowlist. Inspect DNS/proxy bypass paths too |
 | **Strong sandboxing** | Isolated execution environment (dedicated VPC/namespace); block access to credentials and metadata services |
-| **Behavioral observability / log monitoring** | Observe the agent's network, tool, and file activity in real time and cut off anomalous deviations immediately (a key aggravating factor in the incident was the absence of log monitoring) |
+| **Behavioral observability / log monitoring** | Observe the agent's network, tool, and file activity in real time and cut off anomalous deviations immediately (OpenAI's post-mortem states that its CoT monitors did not run on the evaluations in the incident) |
 | **Human approval gate** | Require human approval for actions that affect external systems |
 
 From a multicloud standpoint, the agent runtime (a managed agent platform or self-built) should be evaluated on its **egress policy, isolation level, and audit-log availability** as part of vendor selection. [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) for agents and for threats are in gated preview. Its [software supply chain blocking capability](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) is in public Preview and checks open-source packages before installation to block malicious packages. [AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) is a GA service that continuously collects audit evidence. [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/) uses its Active Threat Defense managed rule groups to detect traffic associated with Agentic Offensive Frameworks (AOFs). [AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) uses the Amazon IP reputation list to detect requests from associated infrastructure.
@@ -97,16 +97,16 @@ From a multicloud standpoint, the agent runtime (a managed agent platform or sel
 
 | Vendor | Service | Capabilities |
 | --- | --- | --- |
-| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | Content filters, PII detection/masking, topic blocking, word filters, prompt attack detection, hallucination detection (Automated Reasoning) |
+| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | Content filters, PII detection/masking, topic blocking, word filters, prompt attack detection, hallucination detection (Contextual grounding, Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | Harmful content detection (violence/hate/sexual/self-harm), prompt shields |
 | Azure | [Microsoft Defender runtime protection for local AI agents](https://news.microsoft.com/events/ignite/2026/book-of-news) | GA for supported Windows agents according to the Ignite 2026 announcement. Defender for Endpoint P2 provides Audit and Block modes. [Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) lists the feature as Preview |
-| Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | Configurable blocking thresholds per safety category |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | Screening for images embedded in supported documents (GA). Data residency enforcement in project-level floor settings is GA. Filter versions v1 and v2 are Retired (v1 remains Stable in one region). Existing templates that specify a retired version use the region’s Stable version |
-| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **GA May 2026.** A Gemini-based autonomous security platform integrating Wiz, Mandiant, and Security Operations. Threat modeling, automated response, continuous monitoring |
-| OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | Content moderation, PII detection, prompt injection defense |
+| Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | Configurable blocking thresholds per safety category |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | Prompt injection and jailbreak detection, responsible AI, and sensitive data filters. Screening for images embedded in supported documents (GA). Data residency enforcement in project-level floor settings is GA. Filter versions v1 and v2 are Retired (v1 remains Stable in one region). Existing templates that specify a retired version use the region’s Stable version |
+| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **Announced May 2026.** An autonomous security platform combining Gemini and other frontier models with Wiz, CodeMender, and Mandiant. Four-step Prepare, Scan, Remediate, Monitor framework |
+| OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | Content moderation (including images), PII detection, prompt injection detection, topic management |
 
 :::caution[Bedrock Automated Reasoning limitations]
-Automated Reasoning checks currently support **English (US) only**, detect mode only, and no streaming. For Korean-language workloads, pair it with other hallucination detection methods (e.g., RAG-based verification).
+Automated Reasoning checks currently support **English (US) only** and do not support streaming APIs, so complete responses must be validated. Automated Reasoning checks operate in detect mode only. They return findings and feedback instead of blocking content, so the application must inspect the findings and decide whether to serve the response, rewrite it using the feedback, or ask the user for clarification. For workloads in languages other than English (US), pair it with other hallucination detection methods (e.g., RAG-based verification).
 :::
 
 ### Model-Level Guardrails and Access Controls
@@ -117,7 +117,7 @@ Automated Reasoning checks currently support **English (US) only**, detect mode 
 | --- | --- | --- |
 | [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | Safeguards apply to cybersecurity and biology requests | GA (November 9, 2026). Amazon Bedrock supports [inference profiles that route only to EU Regions](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) (December 23, 2026) |
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Uses different safeguards from Fable | Limited to organizations approved through Anthropic verification programs. Preview on Amazon Bedrock |
-| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | Requires OpenAI Daybreak Red approval and an additional OpenAI policy check | Restricted availability on Amazon Bedrock since December 21, 2026. Its predecessor, [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html), has had restricted availability through Trusted Access since December 1 |
+| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | Requires OpenAI Daybreak Red approval and an additional OpenAI policy check | Restricted availability on Amazon Bedrock since December 21, 2026. Its predecessor, [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html), has been available to eligible customers only since December 1 |
 
 **Operational implications:**
 
@@ -164,33 +164,33 @@ Threat areas newly emphasized in the 2025 update.
 | Rank | Threat | Change |
 | --- | --- | --- |
 | LLM01 | **Prompt injection** | Still #1. Strengthened coverage of indirect injection cases |
-| LLM02 | **Sensitive information disclosure** | Explicitly includes system prompt leakage |
-| LLM05 | **Improper output handling** | Emphasizes the lack of validation of agent tool call results |
-| LLM09 | **Unbounded consumption** | Added cost runaway caused by agent loops |
-| New | **Vector/embedding weaknesses** | Threats from manipulating the RAG pipeline's vector store |
+| LLM02 | **Sensitive information disclosure** | System prompt leakage is split out as a separate entry (LLM07) |
+| LLM05 | **Improper output handling** | Insufficient validation and sanitization of LLM output before it is passed downstream |
+| LLM10 | **Unbounded consumption** | Resource and cost consumption from uncontrolled inference requests |
+| LLM08 | **Vector/embedding weaknesses** | Threats from manipulating the RAG pipeline's vector store |
 
 ### EU AI Act — AI Security-Related Timeline
 
 | Date | Applicable requirement |
 | --- | --- |
 | **August 2, 2025** | GPAI (general-purpose AI) model provider obligations take effect — technical documentation, training data transparency, copyright policy |
-| **August 2, 2026** | Article 50 transparency obligations take effect (marking of synthetic content and deepfakes) + GPAI sanction powers activate. **High-risk AI (Annex III) obligations were deferred to 2027.12.2 by the Digital Omnibus** ([full EU AI Act text](https://artificialintelligenceact.eu/), [details](../../eu/nis2-ai-act/)) |
+| **August 2, 2026** | Article 50 transparency obligations take effect (marking of synthetic content and deepfakes) + GPAI sanction powers activate. **High-risk AI (Annex III) obligations were deferred to 2027.12.2 by the Digital Omnibus** ([full EU AI Act text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [details](../../eu/nis2-ai-act/)) |
 
 **Impact on cloud operations:**
 
 - If you use a GPAI model, you must review the **Model Card** and transparency documentation the vendor provides
-- Generative AI outputs (images, audio, video, text) require machine-readable marking under Article 50 (systems already on the market have a grace period until 2026.12.2)
+- Generative AI outputs (images, audio, video, text) require machine-readable marking under Article 50 (the grace period for systems placed on the market before 2026.8.2 also ended on 2026.12.2)
 - For AI systems classified as high-risk, logging, human oversight, and risk assessment become legal obligations (application was deferred to 2027.12, but early preparation is recommended)
-- Bedrock, Azure AI, and Vertex AI are all expanding governance features to support EU AI Act compliance
+- Check the EU AI Act documentation and governance features offered by the AI platform you use (Bedrock, Azure AI, Vertex AI, and others)
 
 ### Audit Standards Frameworks
 
 | Framework | Purpose |
 | --- | --- |
 | **ISO/IEC 42001** | AI management system certification — an overall framework for AI governance |
-| **NIST AI RMF** | AI risk management framework. Published a draft critical infrastructure profile in April 2026 |
+| **NIST AI RMF** | AI risk management framework (AI RMF 1.0). First revision draft (SI RMF 2.0) released 2026.12.9, with comments accepted until 2027.02.08. The critical infrastructure profile is at the concept note stage (2026.04) |
 | **NIST AI 100-2** | [Adversarial machine learning taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (finalized March 2025). Covers GenAI attack classes (prompt injection, training data poisoning, model extraction) |
-| **SOC 2 + AI mapping** | AI-specific SOC 2 control mapping (including vendor BAAs) |
+| **SOC 2 + AI mapping** | AI-specific SOC 2 control mapping |
 
 ## Related Documents
 
@@ -210,9 +210,9 @@ Threat areas newly emphasized in the 2025 update.
 
 ### Google Cloud
 
-- [Google Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/)
+- [Google AI Principles](https://ai.google/principles/)
 
 ### Standards and Community
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

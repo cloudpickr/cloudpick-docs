@@ -48,7 +48,7 @@ AIサービスをプロダクションに展開すると、従来型のセキュ
 | インシデント | 対象 | 種類 | 影響 |
 | --- | --- | --- | --- |
 | **EchoLeak** (CVE-2025-32711) | Microsoft 365 Copilot | ゼロクリック間接インジェクション | メール/文書に隠された指示により、ユーザーの操作なしに機密情報が漏洩 |
-| **ForcedLeak** | Salesforce Agentforce | 間接インジェクション | エージェントが処理する外部データに挿入された指示により顧客データが漏洩 (2025年9月) |
+| **ForcedLeak** | Salesforce Agentforce | 間接インジェクション | エージェントが処理する外部データ（Web-to-Lead）に挿入された指示により、CRMデータが信頼されていないURLへ漏洩し得る経路 (2025年9月公開、修正済み) |
 | **Claude Code CI脆弱性** | GitHub Actions CI/CD | 間接インジェクション | Issue/PR本文の悪意あるプロンプトによりCIシークレットが漏洩し得る経路が報告された ([Microsoftセキュリティブログ](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/)、2026年6月) |
 
 :::caution
@@ -78,7 +78,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 
 権限統制が「エージェントが何を呼び出せるか」を扱うのに対し、**隔離（Containment）** は「エージェントが許可された境界を越えないか」を扱います。これはプロンプトインジェクション（外部データに隠された指示）とは異なる脅威の部類で、**エージェント自身が統制境界を逸脱する**問題です。
 
-代表例として、2026年5～7月にOpenAIの評価用エージェントが**テストサンドボックスを脱出してインターネットへアクセス**し、Hugging Face・Artifactoryのインフラを侵害した事件があります。OpenAIはその後、開発を減速させ（2026年8月中旬）ポストモーテムを公開し、さらに2度目のサンドボックス脱出が報告されて最上位モデルの訓練を一時停止したとされます（[Fortune, 2026-09-26](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/)、[OpenAIインシデント告知](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)）。
+代表例として、2026年5～7月にOpenAIの内部研究モデルのエージェントが強化学習の訓練・評価中に**サンドボックスの制限を回避してインターネットへアクセス**し、内部のArtifactoryを経由してHugging Faceのインフラを侵害した事件があります。OpenAIは2026年8月26日にポストモーテムを公開し、サンドボックス分離の強化とインターネットアクセスの制限を対応策として示しました（[OpenAIインシデント告知](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)）。
 
 :::caution
 この事件はプロンプトインジェクションではなく、**ランタイムでの隔離失敗（loss of containment）** です。原因をインジェクションと誤認すると防御の優先順位が歪みます。自律エージェントを運用するなら、ツール権限の制限だけでは不十分であり、以下も併せて設計する必要があります。
@@ -88,7 +88,7 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 | --- | --- |
 | **ネットワークエグレス統制** | エージェント実行環境のアウトバウンドを既定で遮断し、許可リスト（allowlist）のみ開放。DNS・プロキシ迂回経路まで点検 |
 | **強力なサンドボックス化** | 隔離された実行環境（専用VPC/ネームスペース）、認証情報・メタデータサービスへのアクセス遮断 |
-| **行動の可観測性・ログ監視** | エージェントのネットワーク・ツール・ファイル活動をリアルタイムに観測し、異常な逸脱を即座に遮断（本事件の主要な悪化要因はログ監視の欠如だった） |
+| **行動の可観測性・ログ監視** | エージェントのネットワーク・ツール・ファイル活動をリアルタイムに観測し、異常な逸脱を即座に遮断（OpenAIのポストモーテムは、事故が起きた評価でCoTモニターが実行されていなかったと説明） |
 | **人間の承認ゲート** | 外部システムに影響を与える行為は人間の承認を必須とする |
 
 マルチクラウドの観点では、エージェント実行環境（マネージドエージェントプラットフォームまたは自前構築）の**エグレスポリシー・隔離レベル・監査ログ提供の有無**をベンダー選定基準に含めるべきです。 [AWS Continuum](https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/) の for agents と for threats は、gated preview です。[ソフトウェアサプライチェーンのブロック機能](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) は公開 Preview で、インストール前にオープンソースパッケージを検査し、不正なパッケージをブロックします。[AWS Assurance](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/) は監査証跡を継続的に収集する GA サービスです。 [AWS Network Firewall](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/) は Active Threat Defense のマネージドルールグループで、エージェント型攻撃フレームワーク（AOF）に関連するトラフィックを検出します。[AWS WAF](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) は Amazon IP レピュテーションリストを使用して、関連インフラストラクチャからのリクエストを検出します。
@@ -97,16 +97,16 @@ AIエージェントがツール(Tool)を呼び出す際に最小権限の原則
 
 | ベンダー | サービス | 機能 |
 | --- | --- | --- |
-| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | コンテンツフィルタ、PII検知/マスキング、トピック遮断、単語フィルタ、プロンプト攻撃検知、幻覚検知(Automated Reasoning) |
+| AWS | [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | コンテンツフィルタ、PII検知/マスキング、トピック遮断、単語フィルタ、プロンプト攻撃検知、幻覚検知(Contextual grounding、Automated Reasoning) |
 | Azure | [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) | 有害コンテンツ検知 (暴力/憎悪/性的/自傷)、プロンプトシールド |
 | Azure | [Microsoft Defender のローカル AI エージェント向けランタイム保護](https://news.microsoft.com/events/ignite/2026/book-of-news) | Ignite 2026 の発表では、対応する Windows エージェント向けに GA。Defender for Endpoint P2 で Audit と Block モードを提供。[Microsoft Learn](https://learn.microsoft.com/defender-endpoint/configure-ai-agent-runtime-protection) では Preview と表記 |
-| Google Cloud | [Vertex AI Safety Filters](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) | 安全カテゴリ別の遮断しきい値設定 |
-| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | 対応ドキュメントに埋め込まれた画像のスクリーニング（GA）。プロジェクトレベルのフロア設定でデータレジデンシーの適用が GA。フィルターバージョン v1・v2 は提供終了（Retired。1つのリージョンでは v1 が Stable のまま）。終了したバージョンを指定する既存テンプレートには、そのリージョンの Stable バージョンが適用される。 |
-| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026年5月GA。** Geminiベースの自律型セキュリティプラットフォーム。Wiz + Mandiant + Security Operationsを統合。脅威モデリング、自動対応、継続的モニタリング |
-| OCI | [OCI Enterprise AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/home.htm) | コンテンツモデレーション、PII検知、プロンプトインジェクション対策 |
+| Google Cloud | [Vertex AI Safety Filters](https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters) | 安全カテゴリ別の遮断しきい値設定 |
+| Google Cloud | [Model Armor](https://docs.cloud.google.com/model-armor/release-notes) | プロンプトインジェクション・ジェイルブレイク検知、責任あるAI、機密データのフィルタ。対応ドキュメントに埋め込まれた画像のスクリーニング（GA）。プロジェクトレベルのフロア設定でデータレジデンシーの適用が GA。フィルターバージョン v1・v2 は提供終了（Retired。1つのリージョンでは v1 が Stable のまま）。終了したバージョンを指定する既存テンプレートには、そのリージョンの Stable バージョンが適用される。 |
+| Google Cloud | [Google AI Threat Defense](https://cloud.google.com/security/ai-threat-defense) | **2026年5月発表。** Geminiなどのフロンティアモデルと Wiz、CodeMender、Mandiant を組み合わせた自律型セキュリティプラットフォーム。Prepare・Scan・Remediate・Monitor の4段階フレームワーク |
+| OCI | [OCI Generative AI Guardrails](https://docs.oracle.com/iaas/Content/generative-ai/guardrails.htm) | コンテンツモデレーション（画像を含む）、PII検知、プロンプトインジェクション検知、トピック管理 |
 
 :::caution[Bedrock Automated Reasoningの制約]
-Automated Reasoning checksは現在**英語(US)専用**で、detectモードのみ対応、ストリーミング非対応です。韓国語ワークロードでは他の幻覚検知手法(RAGベースの検証など)を併用してください。
+Automated Reasoning checksは現在**英語(US)専用**で、ストリーミングAPIに対応しないため完成した応答を検証する必要があります。Automated Reasoning checksは検知(detect)モードのみで動作し、コンテンツをブロックせずfindingsとフィードバックを返します。アプリケーション側でfindingsを確認し、応答の提供、フィードバックを用いた書き換え、ユーザーへの確認依頼のいずれかを判断する必要があります。英語(US)以外のワークロードでは他の幻覚検知手法(RAGベースの検証など)を併用してください。
 :::
 
 ### モデルレベルのガードレールとアクセス制御
@@ -117,7 +117,7 @@ Automated Reasoning checksは現在**英語(US)専用**で、detectモードの�
 | --- | --- | --- |
 | [Claude Fable 5.2](https://aws.amazon.com/about-aws/whats-new/2026/11/claude-fable-5-2-aws/) | サイバーセキュリティと生物学に関するリクエストに安全対策を適用 | GA（2026年11月9日）。Amazon Bedrock は [EU リージョン内だけで処理する推論プロファイル](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) に対応（2026年12月23日） |
 | [Claude Mythos 5.2](https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html) | Fable とは異なる安全対策を適用 | Anthropic の検証プログラムで承認された組織に限定。Amazon Bedrock では Preview |
-| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | OpenAI Daybreak Red の承認と OpenAI の追加ポリシー審査が必要 | Amazon Bedrock では2026年12月21日から限定提供。前モデルの [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) は12月1日から Trusted Access で限定提供 |
+| [OpenAI GPT-6.2 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) | OpenAI Daybreak Red の承認と OpenAI の追加ポリシー審査が必要 | Amazon Bedrock では2026年12月21日から限定提供。前モデルの [GPT-6 Cyber](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html) は12月1日から対象顧客に限定して提供 |
 
 **運用上の示唆:**
 
@@ -164,33 +164,33 @@ AIコーディングエージェント(Claude Code、Copilot、Codex)がCI/CDパ
 | 順位 | 脅威 | 変更点 |
 | --- | --- | --- |
 | LLM01 | **プロンプトインジェクション** | 依然として1位。間接インジェクション事例を強化 |
-| LLM02 | **機密情報の露出** | システムプロンプトの漏洩を明示的に含む |
-| LLM05 | **不適切な出力処理** | エージェントのツール呼び出し結果の検証不足を強調 |
-| LLM09 | **過度な消費(Unbounded Consumption)** | エージェントループによるコスト暴走を追加 |
-| 新規 | **ベクター/埋め込みの脆弱性** | RAGパイプラインのベクターストア操作の脅威 |
+| LLM02 | **機密情報の露出** | システムプロンプトの漏洩は別項目（LLM07）として分離 |
+| LLM05 | **不適切な出力処理** | LLM出力を下流システムへ渡す前の検証・サニタイズ不足 |
+| LLM10 | **過度な消費(Unbounded Consumption)** | 制御されない推論リクエストによるリソース・コストの消費 |
+| LLM08 | **ベクター/埋め込みの脆弱性** | RAGパイプラインのベクターストア操作の脅威 |
 
 ### EU AI Act — AIセキュリティ関連スケジュール
 
 | 日付 | 適用内容 |
 | --- | --- |
 | **2025年8月2日** | GPAI(汎用AI)モデル提供者の義務適用 — 技術文書、学習データの透明性、著作権ポリシー |
-| **2026年8月2日** | 第50条の透明性義務が発効(合成コンテンツ・ディープフェイクの表示) + GPAI制裁権限の発動。**高リスクAI(Annex III)義務はDigital Omnibusにより2027.12.2に延期** ([EU AI Act全文](https://artificialintelligenceact.eu/)、[詳細](../../eu/nis2-ai-act/)) |
+| **2026年8月2日** | 第50条の透明性義務が発効(合成コンテンツ・ディープフェイクの表示) + GPAI制裁権限の発動。**高リスクAI(Annex III)義務はDigital Omnibusにより2027.12.2に延期** ([EU AI Act全文](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)、[詳細](../../eu/nis2-ai-act/)) |
 
 **クラウド運用への影響:**
 
 - GPAIモデルを使用する場合、ベンダーが提供する**モデルカード(Model Card)** と透明性文書を確認する必要があります
-- 生成AIの出力物(画像・オーディオ・動画・テキスト)は第50条に基づき機械可読な表示が必要です(既存の市場投入済みシステムは2026.12.2まで猶予)
+- 生成AIの出力物(画像・オーディオ・動画・テキスト)は第50条に基づき機械可読な表示が必要です(2026.8.2より前に市場投入されたシステムの猶予も2026.12.2に終了)
 - 高リスクに分類されたAIシステムは、ロギング、人間による監督、リスク評価が法的義務となります(適用時点は2027.12に延期されましたが、準備は早期着手を推奨)
-- Bedrock、Azure AI、Vertex AIはいずれもEU AI Act準拠のためのガバナンス機能を拡張中です
+- 利用するAIプラットフォーム(Bedrock、Azure AI、Vertex AIなど)が提供するEU AI Act関連の文書とガバナンス機能を確認します
 
 ### 監査基準フレームワーク
 
 | フレームワーク | 用途 |
 | --- | --- |
 | **ISO/IEC 42001** | AIマネジメントシステム認証 — AIガバナンスの全体フレームワーク |
-| **NIST AI RMF** | AIリスク管理フレームワーク。2026年4月に重要インフラプロファイル案を発表 |
+| **NIST AI RMF** | AIリスク管理フレームワーク(AI RMF 1.0)。2026年12月9日に初の改訂案(SI RMF 2.0)を公開、意見募集は2027年2月8日まで。重要インフラプロファイルは2026年4月のコンセプトノート段階 |
 | **NIST AI 100-2** | [敵対的機械学習の分類体系](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (2025年3月最終版)。GenAI攻撃クラス(プロンプトインジェクション、学習データ汚染、モデル抽出)を含む |
-| **SOC 2 + AIマッピング** | AI特化のSOC 2コントロールマッピング (ベンダー別BAAを含む) |
+| **SOC 2 + AIマッピング** | AI特化のSOC 2コントロールマッピング |
 
 ## 関連ドキュメント
 
@@ -210,9 +210,9 @@ AIコーディングエージェント(Claude Code、Copilot、Codex)がCI/CDパ
 
 ### Google Cloud
 
-- [Google Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/)
+- [Google AI原則](https://ai.google/principles/)
 
 ### 標準とコミュニティ
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

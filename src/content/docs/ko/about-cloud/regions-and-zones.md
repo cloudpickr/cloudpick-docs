@@ -13,11 +13,11 @@ description: "리전, 가용영역, 엣지 로케이션의 개념과 DR 시 인�
 
 ### 리전 (Region)
 
-**리전**은 지리적으로 분리된 데이터센터 클러스터입니다. 각 리전은 독립적인 전력, 냉각, 네트워크를 갖추고 있으며, 다른 리전과 물리적으로 수십–수천 km 떨어져 있습니다. 온프레미스로 비유하면, 서로 다른 도시에 위치한 데이터센터에 해당합니다.
+**리전** 은 클라우드 리소스를 배치하는 지리적 영역입니다. 같은 리전에는 하나 이상의 데이터센터가 있으며, 리전 간 물리적 거리는 위치에 따라 다릅니다.
 
 ### 가용영역 (Availability Zone)
 
-**가용영역** (AZ)은 하나의 리전 내에 있는 독립된 데이터센터(또는 데이터센터 그룹)입니다. 같은 리전 내의 AZ들은 고속 전용 네트워크로 연결되어 있어 지연 시간이 매우 낮지만(보통 1ms 이내), 각 AZ는 독립된 전력과 냉각 시스템을 갖추고 있어 하나의 AZ에 장애가 발생해도 다른 AZ는 영향을 받지 않습니다.
+**가용영역** (AZ)은 리전 내에서 장애를 격리하도록 설계된 배치 영역입니다. 여러 AZ를 제공하는 리전에서는 보통 AZ 사이를 저지연 네트워크로 연결합니다. 단일 AZ에 배치한 워크로드는 그 AZ가 중단되면 영향을 받을 수 있습니다.
 
 온프레미스로 비유하면, 같은 도시 내에 있지만 서로 다른 건물에 위치한 서버실과 비슷합니다.
 
@@ -33,25 +33,25 @@ graph TB
         subgraph "AZ-c"
             DC3[데이터센터 3]
         end
-        AZ-a <-->|"고속 전용 네트워크<br/>(~1ms)"| AZ-b
-        AZ-b <-->|"고속 전용 네트워크<br/>(~1ms)"| AZ-c
-        AZ-a <-->|"고속 전용 네트워크<br/>(~1ms)"| AZ-c
+        AZ-a <-->|"고속 전용 네트워크"| AZ-b
+        AZ-b <-->|"고속 전용 네트워크"| AZ-c
+        AZ-a <-->|"고속 전용 네트워크"| AZ-c
     end
 ```
 
 ### 엣지 로케이션 (Edge Location)
 
-**엣지 로케이션**은 리전보다 사용자에게 더 가까운 위치에 배치된 소규모 인프라입니다. 주로 CDN이나 DNS 서비스에 사용되며, 정적 콘텐츠를 캐싱하여 사용자에게 빠르게 전달합니다.
+**엣지 로케이션** 은 사용자와 가까운 네트워크 거점입니다. CDN은 엣지에서 캐시 가능한 콘텐츠를 제공하며, 일부 벤더는 같은 거점에서 공개 DNS나 네트워크 가속 서비스도 제공합니다.
 
 ## 벤더별 비교
 
 | 개념 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
 | **리전** | Region | Region | Region | Region |
-| **가용영역** | Availability Zone | Availability Zone | Zone | Fault Domain / AD |
-| **리전 범위** | 리전별 독립 | Geography → Region | **글로벌 VPC** | Realm → Region |
-| **리전당 최소 AZ** | 3개 | 3개 | 3개 | 3 Fault Domain |
-| **주요 대륙 커버리지** | 북미, 남미, 유럽, 아시아, 오세아니아, 중동, 아프리카 | 북미, 남미, 유럽, 아시아, 오세아니아, 중동, 아프리카 | 북미, 남미, 유럽, 아시아, 오세아니아, 중동 | 북미, 남미, 유럽, 아시아, 오세아니아, 중동 |
+| **가용영역** | Availability Zone | Availability Zone | Zone | Availability Domain (AD) |
+| **리전·영역 계층** | Region → AZ | Geography → Region → AZ(지원 시) | Region → Zone | Realm → Region → AD → Fault Domain |
+| **리전별 영역 구성** | 최소 3 AZ | 리전에 따라 다름. AZ 미지원 리전도 있음 | 범용 리전은 최소 3개를 목표로 함 | 리전별 1개 또는 3개 AD. AD마다 3 Fault Domain |
+| **주요 대륙 커버리지** | 북미, 남미, 유럽, 아시아, 오세아니아, 중동, 아프리카 | 북미, 남미, 유럽, 아시아, 오세아니아, 중동, 아프리카 | 북미, 남미, 유럽, 아시아, 오세아니아, 중동, 아프리카 | 북미, 남미, 유럽, 아시아, 오세아니아, 중동, 아프리카 |
 
 ### 벤더별 특징
 
@@ -62,7 +62,7 @@ graph TB
 | 계층 구조 | Region → Availability Zone (AZ) |
 | VPC 범위 | 리전 단위 |
 | Local Zone | 특정 도시에 초저지연 인프라 배치 |
-| Sovereign Cloud | 유럽 데이터 주권 전용 리전 (EU 운영 인력, EU 내 데이터 보관). [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) (Brandenburg, €7.8B 투자) |
+| Sovereign Cloud | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)는 독립 인프라로 운영되며, 첫 리전은 독일 브란덴부르크에 있음 |
 
 #### Azure
 
@@ -70,7 +70,7 @@ graph TB
 | --- | --- |
 | 계층 구조 | Geography → Region → Availability Zone |
 | VNet 범위 | 리전 단위 |
-| 리전 쌍 (Region Pair) | 같은 Geography 내 두 리전이 쌍으로 지정. 플랫폼 업데이트가 동시에 적용되지 않음 |
+| 리전 쌍 (Region Pair) | 일부 리전은 대체로 같은 Geography의 리전과 쌍을 이룸. 일부 서비스가 지리 복제에 사용 |
 | 리전 쌍 예시 | 같은 국가 안에서 in-country DR가 가능한 쌍이 있음 (예: Australia East–Southeast). 국가별 현황은 국가 가이드 참고 |
 
 #### Google Cloud
@@ -79,8 +79,8 @@ graph TB
 | --- | --- |
 | 계층 구조 | Region → Zone |
 | VPC 범위 | **글로벌** — 하나의 VPC에 여러 리전의 서브넷 배치 가능 |
-| Multi-region 스토리지 | 별도 설정 없이 여러 리전에 자동 복제 |
-| Assured Workloads | 규제 워크로드를 특정 리전에 격리 |
+| Cloud Storage 위치 | Dual-region은 선택한 두 리전에 복제. Multi-region은 지리 영역 내 서로 다른 위치에 복제 |
+| Assured Workloads | 선택한 제어 패키지에 따라 데이터 레지던시 등 정책을 적용 |
 
 #### OCI
 
@@ -88,14 +88,14 @@ graph TB
 | --- | --- |
 | 계층 구조 | Realm → Region → Availability Domain (AD) → Fault Domain |
 | VCN 범위 | 리전 단위. 서브넷은 리전 또는 AD 단위 배치 가능 |
-| 대형 리전 | 3개 AD (물리적으로 분리된 데이터센터) |
-| 소형 리전 | 1개 AD + 3 Fault Domain (논리적 장애 격리) |
+| 다중 AD 리전 | 물리적으로 분리된 3개 AD |
+| 단일 AD 리전 | 1개 AD 내 3 Fault Domain으로 하드웨어 장애 격리 |
 
 ## 리전 선택 시 고려사항
 
 - **지연 시간** — 사용자와 가까운 리전을 선택합니다. 대상 사용자와 같은 국가·권역의 리전이 있으면 그것이 최선인 경우가 많습니다.
 - **서비스 가용성** — 모든 서비스가 모든 리전에 있지는 않습니다. 특히 AI/ML, 최신 서비스는 특정 리전에서만 제공됩니다.
-- **비용** — 같은 서비스라도 리전에 따라 가격이 다릅니다. 미국 리전이 보통 가장 저렴합니다.
+- **비용** — 후보 리전별로 컴퓨팅, 스토리지, 데이터 전송 요금을 비교합니다.
 - **규정 준수** — 규제에 따라 특정 국가에 데이터를 저장해야 할 수 있습니다.
 
 :::caution
@@ -109,11 +109,11 @@ graph TB
 | 분산 수준 | 장애 대응 | 적합한 워크로드 |
 | --- | --- | --- |
 | **단일 AZ** | AZ 장애 시 중단 | 개발/테스트 |
-| **멀티 AZ** | AZ 장애에도 서비스 유지 | 프로덕션 기본 |
-| **멀티 리전** | 리전 전체 장애에도 유지 | 미션 크리티컬 |
+| **멀티 AZ** | 충분한 용량, 복제, 트래픽 전환을 갖추면 단일 AZ 장애에 대응 가능 | 프로덕션 |
+| **멀티 리전** | 복제와 복구 절차를 구성·검증하면 리전 장애에 대응 가능 | 리전 단위 재해복구가 필요한 워크로드 |
 
 :::note
-멀티 AZ까지는 **고가용성(HA)** 설계로, 멀티 리전부터는 **재해복구(DR)** 설계로 접근합니다. DR 전략 유형(Backup & Restore – Active-Active), RPO/RTO 정의, 벤더별 DR 서비스는 [재해복구 (DR)](../../governance/dr/)를 참고하세요.
+멀티 AZ는 리전 내 고가용성 설계에 활용합니다. 리전 장애에 대비한 재해복구 전략은 워크로드의 RPO/RTO에 맞춰 설계합니다. 백업 복원부터 액티브-액티브까지의 전략은 [재해복구 (DR)](../../governance/dr/)를 참고하세요.
 :::
 
 ## 국가·규제별 리전
@@ -128,25 +128,25 @@ graph TB
 
 ### 데이터 주권
 
-많은 관할권은 개인정보의 국외 이전 시 동의 또는 법적 근거를 요구합니다. 클라우드 벤더를 선택할 때 **대상 사용자의 관할권**에서 리전 유무와 데이터 저장 위치를 확인하세요.
+개인정보를 여러 관할권에서 처리하는 경우 적용 규정과 국외 이전 요건을 확인하세요. 리전뿐 아니라 복제본, 백업, 서비스 운영 인력의 접근 위치도 확인합니다.
 
-각 CSP는 리전 제한을 정책으로 강제할 수 있습니다:
+클라우드 정책으로 리소스 배치나 요청 리전을 제한할 수 있습니다. 글로벌 서비스와 정책 적용 대상의 예외를 확인하세요.
 
-- **AWS** — SCP(Service Control Policy)로 특정 리전 외 리소스 생성 차단
+- **AWS** — SCP에서 `aws:RequestedRegion` 조건으로 요청 리전을 제한
 - **Azure** — Azure Policy로 허용 리전 제한
 - **Google Cloud** — Organization Policy로 리소스 생성 가능 리전 제한
-- **OCI** — Compartment Policy로 리전 제한
+- **OCI** — IAM 정책에 `request.region` 조건을 적용해 요청 리전 제한
 
 ### 주권 클라우드 (Sovereign Cloud)
 
-데이터 주권 요건이 강화되면서, 퍼블릭 클라우드와 물리·논리적으로 분리된 **소버린 리전**이 확대되고 있습니다.
+주권 클라우드 옵션은 별도 인프라를 운영하는 방식과 기존 퍼블릭 클라우드에 주권 통제를 적용하는 방식이 있습니다.
 
 | 벤더 | 소버린 옵션 | 핵심 특징 |
 | --- | --- | --- |
-| AWS | [European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) | EU 전용 인프라·인력·거버넌스. Brandenburg 개소 (€7.8B 투자) |
-| Azure | [Cloud for Sovereignty](https://learn.microsoft.com/industry/sovereignty/) / Data Guardian | 소버린 랜딩존(SLZ), EU Data Boundary, 기밀 컴퓨팅 |
-| Google Cloud | [Sovereign Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) + 파트너(S3NS, T-Systems) | 관할권 내 키 관리, 접근 투명성, GDC(분산 클라우드) |
-| OCI | [EU Sovereign Cloud](https://www.oracle.com/cloud/eu-sovereign-cloud/) | EU Realm 독립 운영. EU 법인·인력만 접근 |
+| AWS | [European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | 독립 인프라, EU 내 운영 인력. 첫 리전은 독일 브란덴부르크 |
+| Azure | [Microsoft Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | 퍼블릭 클라우드에 소버린 랜딩존·기밀 컴퓨팅 적용. Data Guardian은 EU·EFTA 내 대상 시스템 접근을 감독 |
+| Google Cloud | [Sovereign Controls by Partners](https://docs.cloud.google.com/sovereign-controls-by-partners/docs/overview), Google Distributed Cloud | 파트너 운영 데이터 레지던시·키 관리 제어. GDC는 연결형 또는 에어갭 배포 지원 |
+| OCI | [Oracle EU Sovereign Cloud](https://www.oracle.eu/) | 별도 EU Realm. EU 소재 법인과 EU 거주 인력이 운영·지원 |
 
 :::note
 소버린 랜딩존의 가드레일 설계와 벤더별 구현 상세는 [랜딩존 — 소버린 랜딩존](../../governance/landing-zone/#소버린-랜딩존-sovereign-landing-zone)을 참고하세요.
@@ -170,12 +170,12 @@ graph TB
 
 - [AWS 리전 및 가용영역](https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 - [AWS Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)
-- [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)
+- [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)
 
 ### Azure
 
 - [Azure 지역 및 가용성 영역](https://learn.microsoft.com/ko-kr/azure/reliability/availability-zones-overview)
-- [Azure 리전 쌍 (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/cross-region-replication-azure)
+- [Azure 리전 쌍 (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/regions-paired)
 
 ### Google Cloud
 

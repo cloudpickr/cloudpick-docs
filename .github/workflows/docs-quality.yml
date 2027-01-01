@@ -118,7 +118,9 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          CHANGED=$(git diff --name-status --no-renames "$BASE_SHA" "$HEAD_SHA" -- '.editorial/packets/*.json' | awk '$1!="A"{print}')
+          # base.sha는 현재 master 끝이라 2점 diff는 뒤처진 PR에서 master의 새 패킷을 '삭제'로 본다(#507).
+          MB=$(git merge-base "$BASE_SHA" "$HEAD_SHA")
+          CHANGED=$(git diff --name-status --no-renames "$MB" "$HEAD_SHA" -- '.editorial/packets/*.json' | awk '$1!="A"{print}')
           if [ -n "$CHANGED" ]; then
             echo "❌ 기존 근거 패킷을 수정·삭제할 수 없습니다. 새 jira_key로 패킷을 추가하세요:"
             echo "$CHANGED"
@@ -137,6 +139,7 @@ jobs:
           import json, os, re, subprocess
           base, head = os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
           git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True)
+          base = git("merge-base", base, head).stdout.strip() or base  # 뒤처진 PR의 master 변경을 PR 변경으로 오인하지 않음
           refresh = False
           for line in git("diff", "--name-status", "--no-renames", base, head).stdout.splitlines():
               st, path = line.split("\t", 1)

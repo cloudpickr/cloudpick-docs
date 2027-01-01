@@ -40,12 +40,12 @@ Since 2025, the federal executive branch has pursued both legislative and execut
 
 ## NIST AI Risk Management Framework (AI RMF) 1.0 + the Generative AI Profile
 
-**NIST AI RMF 1.0** (published January 2023) is a **voluntary** framework for organizations to manage AI system risk. It carries no legal force, but it has become a de facto reference standard in both federal procurement and private governance. It is organized around four core functions: Govern, Map, Measure, and Manage.
+**NIST AI RMF 1.0** (published January 26, 2023) is a **voluntary** framework for organizations to manage AI system risk. The NIST page is now titled SI Risk Management Framework. On December 9, 2026, NIST released draft SI RMF 2.0 and is taking comments before February 8, 2027. The four core functions are govern, map, measure, and manage.
 
-**NIST AI 600-1 (the Generative AI Profile)**, published July 26, 2024, extends the AI RMF specifically for generative AI, identifying **12 risk categories unique to, or exacerbated by, generative AI** — confabulation/hallucination, data poisoning, prompt injection, intellectual property infringement, over-reliance, and more — and prescribing response measures.
+**NIST AI 600-1 (the Generative AI Profile)**, published July 26, 2024, is a companion profile of AI RMF 1.0. It identifies **12 risks** numbered 2.1–2.12, including confabulation, information security, intellectual property, and value chain and component integration.
 
-- Risks related to supply-chain vulnerabilities and third-party model evaluation are already included in the original document published July 26, 2024. Some media outlets have reported an update around March 2025, but as of September 2026 the latest official version confirmed on NIST's official site remains the version published 2024-07-26 (whether an official revision exists should be reconfirmed via NIST announcements).
-- In December 2025, a draft **Cyber AI Profile (NIST IR 8596)** was published, connecting the AI RMF with the Cybersecurity Framework (CSF) 2.0 and extending its scope to managing the cybersecurity risk of AI systems themselves.
+- The NIST publication page lists AI 600-1 as published July 26, 2024.
+- NIST IR 8596, a draft Cyber AI Profile, was published December 16, 2025. Comments closed January 30, 2026. The document history still lists Draft. It uses CSF 2.0 outcomes.
 
 ## AI Requirements in Federal Procurement — OMB Memoranda
 

@@ -62,9 +62,9 @@ Specific provisions vary by state, but because many state laws are modeled on ei
 - **Consumer rights**: access, correction, deletion, portability, and opt-out — most require a response within 45 days (extendable by an additional 45 days)
 - **Three categories of opt-out rights**: opt-out from targeted advertising, the sale of personal information, and profiling that produces legal or otherwise significant effects
 - **Sensitive information handling**: race/ethnicity, religion, health diagnoses, sexual orientation, immigration status, biometric/genetic information, precise geolocation, and information about children under 13 are separately classified as "sensitive information." Many states — including VCDPA and CPA states — require **opt-in (prior consent)** for processing sensitive information, contrasting with the opt-out default that applies to general personal information
-- **Prohibition of dark patterns**: interface designs that impede or distort consumer choice (dark patterns) are prohibited, with explicit provisions in laws such as Texas's TDPSA
-- **Duty to recognize Universal Opt-Out Mechanisms (UOOM)**: as of January 2026, 12 states — California, Colorado, Connecticut, Delaware, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, and Texas — require automatic recognition and processing of browser-level opt-out signals, most notably the **Global Privacy Control (GPC)**. States whose laws are modeled on Virginia's, such as Virginia, Utah, Iowa, Indiana, Kentucky, and Tennessee, do not have this requirement
-- **Cure period**: many states grant an initial cure period (e.g., 30 days) for early violations, but Colorado's cure period sunset on January 1, 2025, making immediate enforcement possible
+- **Prohibition of dark patterns**: consent obtained through interface designs that impede or distort consumer choice (dark patterns) is not valid consent, with explicit provisions in laws such as Texas's TDPSA
+- **Duty to recognize Universal Opt-Out Mechanisms (UOOM)**: as of January 2027, 13 states — California, Colorado, Connecticut, Delaware, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas, and Louisiana — require automatic recognition and processing of browser-level opt-out signals, most notably the **Global Privacy Control (GPC)**. States whose laws are modeled on Virginia's, such as Virginia, Utah, Iowa, Kentucky, and Tennessee, do not have this requirement. California's Opt Me Out Act requires browsers to include a built-in opt-out signal from January 1, 2027
+- **Cure period**: many states grant an initial cure period (e.g., 30 days) for early violations, but the mandatory cure periods have ended in Colorado (January 1, 2025) and Oregon (January 1, 2026), making immediate enforcement possible
 
 ## A Healthcare-Specific Case — Washington State's My Health My Data Act (MHMDA)
 
@@ -72,8 +72,8 @@ Washington's MHMDA (enacted 2023, with most provisions effective March 31, 2024)
 
 - Requires publishing a separate "Consumer Health Data Privacy Policy," as a standalone document free of marketing language
 - Requires affirmative consent when collecting new categories of data or changing the purpose of use
-- Prohibits geofencing-based location tracking within a 2,000-foot radius of healthcare facilities
-- Recognizes a **private right of action** — violations are treated as violations of the Washington State Consumer Protection Act (CPA), so in addition to enforcement by the state Attorney General, consumers may sue directly, with remedies and damages governed by CPA standards (including a cap of up to $7,500 per violation)
+- Prohibits using a geofence within 2,000 feet of in-person healthcare facilities to identify or track consumers, collect health data, or send related ads or notifications
+- Recognizes a **private right of action** — violations are treated as violations of the Washington State Consumer Protection Act (CPA), so in addition to enforcement by the state Attorney General, consumers may sue directly. They can recover actual damages, which a court may increase up to threefold (with increased damages capped at $25,000). The figure of up to $7,500 per violation is a civil penalty paid to the state, not a cap on damages
 
 Because MHMDA defines "health data" more broadly than HIPAA, it is risky to assume that HIPAA compliance alone is sufficient for healthcare and wellness apps.
 

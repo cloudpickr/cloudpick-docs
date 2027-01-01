@@ -52,21 +52,21 @@ The **EU AI Act (Regulation (EU) 2024/1689)** entered into force on August 1, 20
 
 | Date | Application |
 | --- | --- |
-| **2025.2.2** | Prohibited AI practices (social scoring, real-time remote biometric identification, etc.) and AI literacy obligations take effect |
-| **2025.8.2** | Obligations for GPAI (general-purpose AI) model providers take effect — transparency, copyright, and safety/security documentation obligations. However, **enforcement (sanction) powers only take effect from 2026.8.2**, making the first year effectively a grace period |
-| **2026.8.2** | **(1) Article 50 transparency obligations take effect** — informing users interacting with an AI system, and machine-readable marking of AI-generated or manipulated content (including deepfakes). **(2) GPAI sanction powers activate**, along with full enforcement authority for member states' market surveillance authorities |
-| **~~2026.8.2 (original)~~** | Originally the application date for high-risk AI system (Annex III) obligations, but this was **deferred by the Digital Omnibus** described below |
+| **2025-02-02** | Prohibited AI practices (including social scoring) and AI literacy duties apply |
+| **2025-08-02** | GPAI model provider obligations apply. A separate transition deadline covers existing models |
+| **2026-08-02** | Article 50 transparency obligations apply, including AI interaction notices and marking or disclosure of synthetic content. Article 101 GPAI fining powers apply |
+| **2026-12-02** | Additional prohibitions concerning non-consensual intimate material and child sexual abuse material apply. The transition deadline for existing systems under Article 50(2) ends |
 
 ### High-Risk AI Obligations Deferred Under the Digital Omnibus (Confirmed)
 
-In the first half of 2026, EU lawmakers reached a provisional agreement on the **AI Act Digital Omnibus**, which was passed by the European Parliament in plenary vote on June 16, 2026 (423 in favor, 57 against, 174 abstentions) and then received **final approval from the Council of the EU on June 29, 2026**. The key changes are as follows.
+**Regulation (EU) 2026/1744**, the Digital Omnibus on AI, was published in the Official Journal on July 24, 2026 and entered into force on July 27. The following dates apply to Chapter III, Sections 1–3, except Article 6(5).
 
-- **Standalone high-risk AI systems (Annex III)**: application date deferred by 16 months, from 2026.8.2 to **2027.12.2**
-- **AI embedded in regulated products (Annex I, such as medical devices and machinery)**: application date deferred by 12 months, from 2027.8.2 to **2028.8.2**
-- New provisions added: prohibitions on non-consensual AI-generated sexual imagery ("nudifier" apps) and child sexual abuse material (CSAM) were added to the Article 5 list of prohibited practices
+- **Article 6(2) and Annex III high-risk AI** applies from December 2, 2027
+- **Article 6(1) and Annex I high-risk AI** applies from August 2, 2028
+- Amended Article 5 restricts placing on the market, putting into service or using AI that generates or manipulates non-consensual intimate material or child sexual abuse material, subject to the conditions in the article.
 
 :::note
-This deferral is **already a settled legal fact** (not "still under debate"). However, the GPAI obligations (which took effect in August 2025) are not subject to this deferral and are already in force — only the Commission's power to sanction GPAI violations takes effect from 2026.8.2. Do not confuse the two dates.
+GPAI model provider obligations apply under Chapter V. Under Article 111(3), models placed on the market before August 2, 2025 have until August 2, 2027 to comply.
 :::
 
 ### Article 50 Transparency Obligations Take Effect (2026.8.2)
@@ -98,4 +98,4 @@ On the same day (2026.8.2), **enforcement (sanction) powers over GPAI providers*
 - [EUR-Lex — EU AI Act (Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
 - [artificialintelligenceact.eu — EU AI Act Explained](https://artificialintelligenceact.eu/)
 - [European Commission — AI Regulatory Framework (includes guidance on the Article 50 transparency guidelines)](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
-- [Council of the EU — Final Approval of the AI Digital Omnibus Press Release (2026.6.29)](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/)
+- [EUR-Lex — AI Digital Omnibus (Regulation (EU) 2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)

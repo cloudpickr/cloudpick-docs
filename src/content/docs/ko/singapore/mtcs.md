@@ -7,14 +7,14 @@ description: "싱가포르 MTCS(SS 584) 클라우드 보안 표준의 등급 체
 
 ## 개요
 
-MTCS(Multi-Tier Cloud Security, 멀티티어 클라우드 보안)는 싱가포르 표준 **SS 584**로 제정된 클라우드 보안 인증 제도입니다. 정보통신기술표준위원회(Information Technology Standards Committee, ITSC)가 개발하고 정보통신미디어개발청(Infocomm Media Development Authority, IMDA)과 엔터프라이즈 싱가포르(Enterprise Singapore)가 지원하며, 여러 등급으로 클라우드 보안 수준을 구분한 세계 최초의 다단계 클라우드 보안 표준으로 소개됩니다.
+MTCS(Multi-Tier Cloud Security, 멀티티어 클라우드 보안)는 싱가포르 표준 **SS 584**로 제정된 클라우드 보안 인증 제도입니다. IT Standards Committee(ITSC) 아래에서 클라우드 서비스 제공자(CSP)를 위해 개발되었으며, 2013년 공표 당시 여러 보안 등급을 다룬 세계 최초의 클라우드 보안 표준으로 소개됩니다. 정보통신미디어개발청(Infocomm Media Development Authority, IMDA)이 인증 제도와 인증 서비스 목록을 안내합니다.
 
-2013년 최초 제정 이후 SS 584:2015를 거쳐, 현재 기준이 되는 최신판은 **SS 584:2020**입니다. ISO/IEC 27001:2013과의 정합성을 강화하고, 제로 트러스트·지속적 모니터링 등 최신 보안 개념에 대한 통제 항목을 추가했습니다.
+2013년 최초 공표 이후 개정판을 거쳐, 현행 표준은 **SS 584:2026**입니다. 싱가포르 표준 eShop은 SS 584:2026의 상태를 Current로 게시하며, 정보기술표준위원회(Information Technology Standards Committee)가 담당 위원회로 표시됩니다. IMDA는 SS 584:2020이 SS 584:2026으로 대체되었다고 안내하며, 2020년판 인증을 보유한 CSP는 인증기관에 전환 시기와 방법을 확인하도록 합니다. 2026년판은 클라우드 기술 발전과 최근의 보안·복원력 위험을 반영합니다.
 
-인증은 싱가포르 인증위원회(Singapore Accreditation Council, SAC)가 인가한 MTCS 인증기관(Certifying Body, CB)이 심사를 수행하며, 유효기간은 3년이고 매년 사후관리(surveillance) 심사를 받아야 유지됩니다.
+인증은 싱가포르 인증위원회(Singapore Accreditation Council, SAC)가 MTCS 인증 제도에 대해 인가한 인증기관(Certifying Body, CB)이 심사를 수행합니다. IMDA는 MTCS 인증이 3년간 유효하며 매년 사후관리(surveillance) 심사를 받는다고 안내합니다.
 
 :::note
-MTCS는 법률에 의해 단일하게 강제되는 의무 진입 규제라기보다, **공공 조달과 금융권 벤더 실사에서 폭넓게 요구되는 요건**으로 기능하는 국가 표준(SS 584) 기반 인증 체계입니다. IMDA가 발주하는 정부 클라우드 조달(Government Commercial Cloud 등)에서는 MTCS 인증이 요구 사항으로 명시되는 경우가 일반적입니다.
+MTCS는 법률에 의해 단일하게 강제되는 의무 진입 규제라기보다, **공공 조달과 금융권 벤더 실사에서 요구될 수 있는 요건**으로 기능하는 국가 표준(SS 584) 기반 인증 체계입니다. 정부 클라우드 호스팅 플랫폼인 GCC(Government on Commercial Cloud)는 GovTech가 운영합니다. 조달 공고마다 요구 인증과 범위가 달라질 수 있으므로, 개별 입찰 조건을 확인해야 합니다.
 :::
 
 ## 등급 구분 (Level 1–3)

@@ -77,22 +77,22 @@ For procurement, check which evidence the authority accepts under current nation
 
 ## National Procurement Gates — Summary
 
-National schemes share the common feature that certification itself is not the goal — it functions as **a gate to pass for public and regulated-industry procurement**. That said, the nature of the gate differs by country.
+Audit reports, service qualifications and public procurement infrastructure play different roles in each country.
 
-| Country | Scheme | Nature | Can hyperscalers obtain it directly? |
+| Country | Scheme | Purpose | What to check for hyperscaler use |
 | --- | --- | --- | --- |
-| Germany | BSI C5 | Technical/operational control audit (no capital requirement) | Yes — AWS, Azure, Google Cloud, and others have already obtained it |
-| France | SecNumCloud 3.2 | Technical/operational controls plus a **capital and governance sovereignty requirement** | No — requires going through a partnership (S3NS has obtained it; Bleu is under review) |
-| Spain | ENS (Basic/Medium/High) | Technical/operational control audit (no capital requirement) | Yes — AWS, Azure, and Google Cloud have all obtained ENS High |
-| Italy | ACN qualification + PSN | Questionnaire-based tiering combined with physical sovereign infrastructure | Via a PSN partnership |
+| Germany | BSI C5 | Security controls audit | Audit scope by service for AWS, Azure and Google Cloud |
+| France | SecNumCloud 3.2 | Technical, operational, ownership and control requirements | S3NS qualification scope and Bleu review status |
+| Spain | ENS (Basic/Medium/High) | Information system security and conformity evidence | ENS High scope for AWS, Azure and Google Cloud |
+| Italy | ACN qualification and PSN | Cloud service qualification and public-sector migration infrastructure | ACN qualification by service and PSN delivery options |
 
 ## Practical Implications
 
-- **Each country requires separate review.** With no single EU-wide certification in place, don't lump "entering the EU" into a single requirement — check the required scheme individually for each target member state (public-procurement counterparty, regulator).
-- **Vendor choice itself is constrained for France-bound workloads.** If handling sensitive data for French public bodies or operators of vital importance (OIV/OSE), the field of vendor options narrows to those that directly hold SecNumCloud qualification (such as S3NS) or are close to obtaining it. For options still under review, such as Bleu, **do not assume full qualification will be obtained by a specific date in your contract or migration schedule.**
-- **Germany and Spain offer a relatively wider choice of hyperscalers.** Since these two schemes have no capital-sovereignty requirement, major vendors already hold their top-tier certification, so the practical focus is less on vendor selection and more on confirming the certification scope (service list) and regional coverage.
-- **For Italy, verify the infrastructure path rather than the certificate.** Alongside the ACN qualification tier, confirm — through vendor and PSN official documentation — whether the workload is delivered via PSN, and if so, how operational control and SLAs differ as a result.
-- **Use national schemes as a temporary substitute for a finalized EUCS, but don't design around them as a fixed premise.** Once EUCS is finalized, the scope of mutual recognition and the requirements themselves could change, so an architecture that leaves room to adapt is safer than one that depends solely on a single national scheme.
+- **Country requirements** — Check the evidence each target country's procuring authority or regulator requires.
+- **France** — Check the qualification scope for in-scope sensitive data. When planning a contract or migration involving an offering under review, such as Bleu, allow for the review to remain open.
+- **Germany and Spain** — Check that the audit report or certificate covers the services and regions you need.
+- **Italy** — Check the required qualification in the ACN catalogue. For PSN delivery, check the operating controls and SLA for each service.
+- **EUCS** — Before changing national scheme evidence, check whether the EU scheme has been adopted and what its implementing act covers.
 
 ## References
 

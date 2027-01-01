@@ -28,7 +28,7 @@ Singapore published its first National AI Strategy (NAIS) in 2019, and in **Dece
 
 ## The Model AI Governance Framework — The Generative AI Edition (2024)
 
-IMDA and the PDPC first published the **Model AI Governance Framework** (covering traditional AI, a voluntary reference document for responsible AI deployment by private companies) at the World Economic Forum in Davos in 2019, revising it in 2020. In response to the rapid spread of generative AI, IMDA and the **AI Verify Foundation** published a **proposed draft on January 16, 2024**, and, after gathering industry feedback, released the **final version on May 30, 2024** — the **Model AI Governance Framework for Generative AI**.
+IMDA and the PDPC first published the **Model AI Governance Framework** (covering traditional AI, a voluntary reference document for responsible AI deployment by private companies) in 2019, revising it in 2020. In response to the rapid spread of generative AI, IMDA and the **AI Verify Foundation** published a **proposed draft on January 16, 2024**, and, after gathering industry feedback, released the **final version on May 30, 2024** — the **Model AI Governance Framework for Generative AI**.
 
 This framework sets out **nine dimensions** for addressing risks specific to generative AI, such as hallucination, copyright, and deepfakes.
 
@@ -48,7 +48,7 @@ The framework is presented as an **early-stage implementation** step that can be
 
 ## The Model AI Governance Framework — The Agentic AI Edition (2026)
 
-In response to the growing spread of agentic AI following the release of the generative AI edition, IMDA published a new framework specific to agentic AI, the **Model AI Governance Framework for Agentic AI**, on **January 22, 2026**. It addresses governance issues around accountability, delegation of authority, and monitoring that arise in agentic workflows — where AI systems plan and execute actions on their own — and it complements the existing generative AI edition of the framework. As of this document's September 2026 review date, organizations seeking the most current governance framework should consult both the generative AI edition and the agentic AI edition together.
+In response to the growing spread of agentic AI following the release of the generative AI edition, IMDA published a new framework specific to agentic AI, the **Model AI Governance Framework for Agentic AI**, on **January 22, 2026**, and issued an updated edition (Version 1.5) on **May 20, 2026**. It addresses governance issues around accountability, delegation of authority, and monitoring that arise in agentic workflows — where AI systems plan and execute actions on their own — and it complements the existing generative AI edition of the framework. The updated edition adds risk management for multi-agent systems and third-party agents, ways to address automation bias, and real-world case studies. Organizations adopting agents should consult the generative AI edition together with the updated agentic AI edition.
 
 ## AI Verify — A Testing Framework and Foundation
 
@@ -98,7 +98,7 @@ SEA-LION is regarded as a project symbolizing Singapore's national strategy of s
 - [National AI Strategy — Smart Nation Singapore](https://www.smartnation.gov.sg/initiatives/national-ai-strategy/)
 - [Update to Singapore's National AI Strategy: Refreshed Priorities to Harness AI for the Public Good — Ministry of Digital Development and Information (MDDI)](https://www.mddi.gov.sg/newsroom/update-to-singapore-s-national-ai-strategy--refreshed-priorities-to-harness-ai-for-the-public-good-factsheet/)
 - [Model AI Governance Framework for Generative AI — AI Verify Foundation](https://aiverifyfoundation.sg/resources/mgf-gen-ai/)
-- [New Model AI Governance Framework for Agentic AI — IMDA (January 22, 2026)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai)
+- [Updated Model AI Governance Framework for Agentic AI — IMDA (May 20, 2026)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai)
 - [AI Verify Foundation — Overview and Testing Framework](https://aiverifyfoundation.sg/)
 - [Singapore's Approach to AI Governance — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance)
 - [Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems)

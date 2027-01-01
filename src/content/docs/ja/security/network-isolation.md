@@ -99,16 +99,16 @@ description: "物理的・論理的な網分離の概念、クラウドにおけ
 
 ### ベンダー別エアギャップ/専用環境
 
-インターネットと完全に分離されたクラウド環境が必要な場合、各ベンダーは以下のオプションを提供しています。ただし、対象国の規制市場における認証の有無は別途確認する必要があります。
+インターネットから分離された、または専用に隔離されたクラウド環境が必要な場合、各ベンダーは以下のオプションを提供しています。インターネット遮断への対応はサービスごとに異なります。AWS Snowball Edgeは2026年12月31日に商用リージョンでのサポートが終了したため、新たな遮断環境の選択肢にはなりません。対象国の規制市場における認証の有無は別途確認する必要があります。
 
 | ベンダー | サービス | 説明 |
 | --- | --- | --- |
-| AWS | Outposts | 顧客のデータセンターにAWSインフラを設置。ローカル処理 |
-| AWS | Snow Family (Snowball Edge) | 完全オフライン環境でコンピューティング/ストレージを提供 |
-| Azure | Azure Stack Hub / HCI | 顧客DCでAzureサービスを運用。接続/非接続モード |
+| AWS | Outposts | 顧客のデータセンターにAWSインフラを設置。リージョン接続が必要なため遮断環境には不向き |
+| AWS | AWS Secret Cloud / Top Secret Cloud | 米国政府の機密ワークロード専用 |
+| Azure | Azure Local / Azure Stack Hub | 顧客DCでAzureサービスを運用。切断運用をサポート(Azure Localは2602以降) |
 | Azure | Azure Government (隔離リージョン) | 米国政府専用の物理的分離リージョン |
 | Google Cloud | Google Distributed Cloud (GDC) Air-gapped | 完全オフライン環境でGoogle Cloudサービスを運用 |
-| OCI | Dedicated Region | 顧客DCにOCI全体のリージョンを設置。完全隔離 |
+| OCI | Dedicated Region / Isolated Region | 顧客DCにOCIリージョンを設置。インターネット遮断環境はIsolated Region |
 | OCI | Roving Edge Infrastructure | オフライン環境向けの可搬型コンピューティング |
 
 ### 一般的な規制市場のアーキテクチャパターン
@@ -236,6 +236,7 @@ flowchart TB
 - [Azure ネットワークセキュリティベストプラクティス](https://learn.microsoft.com/ko-kr/azure/security/fundamentals/network-best-practices)
 - [Azure Private Link ドキュメント](https://learn.microsoft.com/ko-kr/azure/private-link/)
 - [Azure Stack Hub ドキュメント](https://learn.microsoft.com/ko-kr/azure-stack/operator/)
+- [Azure Local 切断運用の概要](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview)
 
 ### Google Cloud
 
@@ -247,3 +248,4 @@ flowchart TB
 
 - [OCI ネットワークセキュリティベストプラクティス](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/networking_security.htm)
 - [OCI Dedicated Region ドキュメント](https://docs.oracle.com/iaas/Content/dedicated/dedicated-region/dedicated-region-overview.htm)
+- [Oracle Cloud Isolated Region](https://www.oracle.com/government/govcloud/isolated/)

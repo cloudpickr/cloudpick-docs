@@ -99,16 +99,16 @@ description: "물리적·논리적 망분리 개념, 클라우드에서의 네�
 
 ### 벤더별 에어갭/전용 환경
 
-인터넷과 완전히 분리된 클라우드 환경이 필요한 경우, 각 벤더는 다음 옵션을 제공합니다. 단, 대상 국가 규제 시장에서의 인증 여부는 별도로 확인해야 합니다.
+인터넷과 분리되거나 전용으로 격리된 클라우드 환경이 필요한 경우, 각 벤더는 다음 옵션을 제공합니다. 인터넷 단절 지원 여부는 서비스마다 다릅니다. AWS Snowball Edge는 2026년 12월 31일 상용 리전 지원이 종료되어 새 단절 환경의 선택지가 아닙니다. 대상 국가 규제 시장에서의 인증 여부는 별도로 확인해야 합니다.
 
 | 벤더 | 서비스 | 설명 |
 | --- | --- | --- |
-| AWS | Outposts | 고객 데이터센터에 AWS 인프라 설치. 로컬 처리 |
-| AWS | Snow Family (Snowball Edge) | 완전 오프라인 환경에서 컴퓨팅/스토리지 제공 |
-| Azure | Azure Stack Hub / HCI | 고객 DC에서 Azure 서비스 운영. 연결/비연결 모드 |
+| AWS | Outposts | 고객 데이터센터에 AWS 인프라 설치. 리전 연결이 필요해 단절 환경에는 부적합 |
+| AWS | AWS Secret Cloud / Top Secret Cloud | 미국 정부 기밀 워크로드 전용 |
+| Azure | Azure Local / Azure Stack Hub | 고객 DC에서 Azure 서비스 운영. 단절 운영 지원(Azure Local은 2602 이상) |
 | Azure | Azure Government (격리 리전) | 미국 정부 전용 물리적 분리 리전 |
 | Google Cloud | Google Distributed Cloud (GDC) Air-gapped | 완전 오프라인 환경에서 Google Cloud 서비스 운영 |
-| OCI | Dedicated Region | 고객 DC에 OCI 전체 리전 설치. 완전 격리 |
+| OCI | Dedicated Region / Isolated Region | 고객 DC에 OCI 리전 설치. 인터넷 단절 환경은 Isolated Region |
 | OCI | Roving Edge Infrastructure | 오프라인 환경용 이동식 컴퓨팅 |
 
 ### 일반적인 규제 시장 아키텍처 패턴
@@ -236,6 +236,7 @@ flowchart TB
 - [Azure 네트워크 보안 모범사례](https://learn.microsoft.com/ko-kr/azure/security/fundamentals/network-best-practices)
 - [Azure Private Link 문서](https://learn.microsoft.com/ko-kr/azure/private-link/)
 - [Azure Stack Hub 문서](https://learn.microsoft.com/ko-kr/azure-stack/operator/)
+- [Azure Local 단절 운영 개요](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview)
 
 ### Google Cloud
 
@@ -247,3 +248,4 @@ flowchart TB
 
 - [OCI 네트워크 보안 모범사례](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/networking_security.htm)
 - [OCI Dedicated Region 문서](https://docs.oracle.com/iaas/Content/dedicated/dedicated-region/dedicated-region-overview.htm)
+- [Oracle Cloud Isolated Region](https://www.oracle.com/government/govcloud/isolated/)

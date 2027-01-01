@@ -99,16 +99,16 @@ Because the cloud is built on software-defined networking (SDN), strong isolatio
 
 ### Air-Gapped/Dedicated Environments by Vendor
 
-For cases requiring a cloud environment completely isolated from the internet, each vendor offers the following options. Note, however, that certification status in the target country's regulated market must be verified separately.
+For cases requiring a cloud environment that is disconnected from the internet or isolated for dedicated use, each vendor offers the following options. Support for internet disconnection varies by service. Support for AWS Snowball Edge in commercial Regions ended on December 31, 2026, so it is not an option for new disconnected environments. Certification status in the target country's regulated market must be verified separately.
 
 | Vendor | Service | Description |
 | --- | --- | --- |
-| AWS | Outposts | Installs AWS infrastructure in the customer's data center. Local processing |
-| AWS | Snow Family (Snowball Edge) | Provides compute/storage in a fully offline environment |
-| Azure | Azure Stack Hub / HCI | Runs Azure services in the customer's data center. Connected/disconnected modes |
+| AWS | Outposts | Installs AWS infrastructure in the customer's data center. Requires a Region connection, so unsuitable for disconnected environments |
+| AWS | AWS Secret Cloud / Top Secret Cloud | Dedicated to US government classified workloads |
+| Azure | Azure Local / Azure Stack Hub | Runs Azure services in the customer's data center. Supports disconnected operations (Azure Local 2602 or later) |
 | Azure | Azure Government (isolated regions) | Physically separated regions dedicated to the US government |
 | Google Cloud | Google Distributed Cloud (GDC) Air-gapped | Runs Google Cloud services in a fully offline environment |
-| OCI | Dedicated Region | Installs a full OCI region in the customer's data center. Complete isolation |
+| OCI | Dedicated Region / Isolated Region | Installs an OCI region in the customer's data center. Use Isolated Region for internet-disconnected environments |
 | OCI | Roving Edge Infrastructure | Mobile compute for offline environments |
 
 ### A Common Architecture Pattern for Regulated Markets
@@ -236,6 +236,7 @@ However, guardrails **only work once configured.** Most are disabled by default,
 - [Azure network security best practices](https://learn.microsoft.com/ko-kr/azure/security/fundamentals/network-best-practices)
 - [Azure Private Link documentation](https://learn.microsoft.com/ko-kr/azure/private-link/)
 - [Azure Stack Hub documentation](https://learn.microsoft.com/ko-kr/azure-stack/operator/)
+- [Azure Local disconnected operations overview](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview)
 
 ### Google Cloud
 
@@ -247,3 +248,4 @@ However, guardrails **only work once configured.** Most are disabled by default,
 
 - [OCI network security best practices](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/networking_security.htm)
 - [OCI Dedicated Region documentation](https://docs.oracle.com/iaas/Content/dedicated/dedicated-region/dedicated-region-overview.htm)
+- [Oracle Cloud Isolated Region](https://www.oracle.com/government/govcloud/isolated/)

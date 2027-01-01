@@ -35,23 +35,19 @@ Sakura Cloud is the only service from a Japan-based provider among the Digital A
 
 ## Relationship with ISMAP — A Dual-Gate Structure
 
-Government Cloud and [ISMAP](../ismap/) are separate programs, but they are directly connected.
+The FY2026 Government Cloud procurement specification requires the cloud services offered to be registered on the [ISMAP](../ismap/) Cloud Service List.
 
-- **ISMAP registration is a prerequisite, not a sufficient condition.** To be selected as a Government Cloud provider, a given service must first be registered on the ISMAP Cloud Service List, but ISMAP registration alone does not automatically make a provider a Government Cloud provider.
-- Even after ISMAP registration, a service must pass a separate **technical requirements review** (covering hundreds of items on performance, availability, security, governance, and more) conducted by the Digital Agency, and as Sakura Internet's case shows, meeting these requirements after conditional adoption can take several years.
-- As a result, public cloud procurement in Japan requires passing a dual gate — **① ISMAP registration → ② Government Cloud provider review** — and as local government system migration expands, the practical influence of this gate is growing as well.
-- Conversely, even after being accredited as a Government Cloud provider, losing ISMAP registration itself (for example, by failing a renewal review) makes it difficult to retain Government Cloud eligibility as well, so the two programs should effectively be treated as a single, continuous compliance cycle.
+- The Digital Agency separately assesses technical requirements in the call for proposals. ISMAP registration is one of the basic requirements for this procurement.
+- In general government cloud procurement, agencies normally choose services from the ISMAP or ISMAP-LIU list. See the ISMAP guide for the scope of each list and the exceptions.
 
-## Provider Selection Method — Annual Open Call and Review
+## Provider Selection Method — Open Call and Review
 
-Government Cloud providers are not fixed once and for all — the Digital Agency repeats an open call and review process on an annual basis.
+The Digital Agency publishes the requirements and contract period for each call.
 
-1. **Annual open call**: the Digital Agency issues a procurement notice for "cloud services for the development of Government Cloud" for the given fiscal year (e.g., FY2026).
-2. **Technical requirements review**: applicant providers are reviewed against hundreds of technical requirements covering performance, availability, security, governance, and audit response. ISMAP registration is a prerequisite for this stage.
-3. **Conditional adoption option**: as with Sakura Internet, a provider that has not yet met all requirements at the time of review may still be conditionally adopted, subject to meeting them by a specified deadline.
-4. **Full accreditation and renewal**: once compliance with the conditions is confirmed, the provider receives full accreditation, and it must respond to re-review in subsequent annual calls to retain its eligibility.
-
-This approach leaves room for new providers to enter each year, while also placing a recurring burden on existing registered providers to keep up with requirement changes at each cycle.
+1. **Call for proposals** — review the procurement scope, eligibility criteria, and application documents for the round. The FY2026 call also permitted joint proposals combining services from multiple providers.
+2. **Technical review** — the Digital Agency evaluates the proposals against the technical specifications for that round.
+3. **Conditional selection example** — in the FY2023 call, the Digital Agency selected Sakura Cloud on the condition that it meet all technical requirements by the end of FY2025.
+4. **Contract period** — the FY2026 notice sets a maximum end date of March 31, 2031 for providers registered or notified under Japan's Telecommunications Business Act. Contracts with other providers run until March 31, 2027.
 
 ## Status of Local Government System Standardization (標準化)
 

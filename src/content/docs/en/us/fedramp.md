@@ -22,27 +22,27 @@ FedRAMP has historically graded security control levels based on FIPS 199 impact
 | Tier | Applies to | Characteristics |
 | --- | --- | --- |
 | **Low** | Public information systems where impact from compromise is limited | Minimum number of controls |
-| **Moderate** | Most federal agency operational systems, including systems handling CUI (Controlled Unclassified Information) | Standard target baseline for commercial SaaS/PaaS. Roughly 320 control items |
-| **High** | Law enforcement, emergency services, financial systems, and other systems where compromise has severe impact | Roughly 420 control items; highest authorization difficulty and cost |
+| **Moderate** | Most federal agency operational systems, including systems handling CUI (Controlled Unclassified Information) | Standard target baseline for commercial SaaS/PaaS |
+| **High** | Law enforcement, emergency services, financial systems, and other systems where compromise has severe impact | Highest authorization difficulty and cost |
 
 Most commercial cloud services are authorized at the Moderate baseline, while the High baseline is primarily required for sensitive systems at agencies such as the Department of Homeland Security and the Department of Justice.
 
 ## Status of the 2026 FedRAMP 20x Overhaul (per official fedramp.gov guidance)
 
 :::caution
-FedRAMP 20x is an overhaul still in progress as of September 2026, and details are changing rapidly. The information below reflects what has been confirmed on the official [fedramp.gov](https://www.fedramp.gov/) pages and announcements; anyone evaluating actual adoption must re-verify the latest guidance directly on fedramp.gov.
+FedRAMP 20x is an overhaul still in progress as of January 1, 2027, and details are changing rapidly. The information below reflects what has been confirmed on the official [fedramp.gov](https://www.fedramp.gov/) pages and announcements; anyone evaluating actual adoption must re-verify the latest guidance directly on fedramp.gov.
 :::
 
 FedRAMP is transitioning from its traditional three-tier Low/Moderate/High framework to the automation-first **FedRAMP 20x** program.
 
 - **Certification Class framework**: A four-tier Class A/B/C/D Certification Class framework was introduced based on NTC-0004 (a policy document) published on February 25, 2026. Importantly, a Class is not a substitute for a security level — it is **a classification that defines the scope of assessment and authorization** (the materials to be submitted, how evidence is shared, and how the review is conducted). FedRAMP's official documentation states that "the baseline defines the scope of assessment and authorization, not the overall quality or security level of the cloud service." Existing Rev5 Moderate-level systems (handling non-public federal data such as CUI) are, in practice, guided to transition to the Class C path.
-- **2026 Consolidated Rules (CR26)**: A consolidated rule finalized and effective in late June 2026 that requires authorization packages to be submitted primarily in machine-readable format, phasing out the legacy Word/Excel template-based packages. CSPs must use automation to keep their authorization packages continuously up to date whenever changes occur.
-- **Current operational status (as of September 2026)**: This transitional period continues: the Class A pipeline opened in early August, and Classes B/C opened at the end of August (August 31), beginning to accept new 20x authorizations. Per official fedramp.gov statistics, of roughly 529 total authorized services, approximately 28 have been authorized under the new FedRAMP 20x framework (figures vary with the official portal's tally date), while the large majority still operate under the existing Rev5 (Low/Moderate/High) framework.
-- **Class D (High-equivalent) under development**: Class D, corresponding to the high-risk tier, is still under development, with a pilot planned for Q1–Q2 2027. As an example of a vendor plan targeting the Class D path, Oracle has announced plans to obtain FedRAMP Class D (formerly FedRAMP High) certification for Oracle AI Database@AWS, Oracle AI Database@Azure, and Oracle AI Database@Google Cloud; as of the October 27, 2026 announcement, certification has not been obtained and no timeline is confirmed.
-- **Rev5 sunset timeline**: The existing Rev5 framework will continue accepting new authorizations through June 11, 2027, after which a transition path for services holding existing Rev5 authorizations is expected to be established in the second half of 2027.
+- **2026 Consolidated Rules (CR26)**: Mandatory adoption begins January 1, 2027, subject to applicability. Packages move from Word and Excel templates to JSON or optional OSCAL.
+- **Current operational status (as of January 1, 2027)**: Class A opened August 3, 2026; Class B and C opened August 31. fedramp.gov lists 581 certified offerings and 51 FedRAMP 20x certified offerings.
+- **Class D (High-equivalent)**: Class D is not yet available and will be available by August 2027. The pilot is scheduled to begin in January 2027 and run through June 2027. On October 27, 2026, Oracle announced plans to seek Class D certification for its multicloud AI Database services.
+- **Rev5 sunset timeline**: New Rev5 certifications end June 11, 2027. Existing Rev5 certifications remain active until at least December 31, 2028.
 
 :::note
-In other words, as of September 2026 the new 20x framework and the existing Rev5 framework coexist in a transitional period. Which framework a given target agency or service was authorized under must be individually verified on the [FedRAMP Marketplace](https://marketplace.fedramp.gov/).
+In other words, as of January 1, 2027 the new 20x framework and the existing Rev5 framework still coexist. Which framework a given target agency or service was authorized under must be individually verified on the [FedRAMP Marketplace](https://marketplace.fedramp.gov/).
 :::
 
 ## Isolated Regions: GovCloud, Azure Government, Assured Workloads, OCI Government

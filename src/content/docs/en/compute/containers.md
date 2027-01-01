@@ -7,15 +7,15 @@ description: "Compares managed Kubernetes, serverless containers, and container 
 
 ## Overview
 
-VMs are flexible, but deploying a single app requires managing a heavy image that includes the entire OS. Ten apps means ten VMs, and ten rounds of OS patching. The "it works on my machine but not on the server" problem is also common across environments.
+A VM runs an application alongside a guest OS. Each VM needs guest OS patching and image management.
 
-**Containers** package an app together with only its dependencies, lightly, so it runs identically anywhere. They're lighter than VMs, start faster, and solve the environment-mismatch problem.
+**Containers** package an application and its dependencies into an image. They share the host kernel, so the same image can be deployed to compatible runtimes and platforms.
 
 :::note
 For those familiar with EKS: Azure has AKS, Google Cloud has GKE, and OCI has OKE.
 :::
 
-As containers scale into the tens or hundreds, you need orchestration to manage them. You can install and operate Kubernetes yourself, but using a cloud vendor's **managed service** lets the vendor handle control plane management, upgrades, and security patching. Users can focus solely on deploying apps.
+An orchestrator such as Kubernetes automates deployment and recovery across containers. In managed Kubernetes, the provider operates the control plane. Responsibility for node upgrades and patches depends on the node management model.
 
 ## Product comparison
 
@@ -86,7 +86,7 @@ Managed Kubernetes consists of two layers.
 | Layer | Responsible for | Managed by |
 | --- | --- | --- |
 | **Control plane** | API server, etcd, scheduler, controller manager | Managed by the vendor |
-| **Data plane** | Worker nodes (VMs), kubelet, container runtime | Managed by the user (or delegated to serverless nodes) |
+| **Data plane** | Worker nodes, kubelet, container runtime | Responsibility depends on the node management mode |
 
 ### Control plane cost
 
@@ -104,9 +104,9 @@ Operational burden varies depending on how you manage the data plane's nodes.
 
 | Strategy | Description | Pros | Cons |
 | --- | --- | --- | --- |
-| **Self-managed nodes** | User manages node AMI, patching, and scaling directly | Full control | High operational burden |
-| **Managed node groups** | Vendor manages node provisioning/upgrades (AWS Managed Node Groups, AKS Node Pools, GKE Node Pools) | Automatic upgrades, rolling updates | Node count still needs to be managed |
-| **Serverless nodes (Fargate/Virtual Nodes/Autopilot)** | No node concept at all. Runs per pod | Minimal operational burden | Per-pod overhead cost, some constraints (hostNetwork, DaemonSet, etc.) |
+| **Self-managed nodes** | User manages node images, patching, and scaling | Control of node configuration | Higher operational burden |
+| **Managed node groups** | Providers offer provisioning and upgrades. AKS Automatic also provisions and scales node pools automatically. | Rolling updates and similar features | Users may still configure upgrades and capacity |
+| **Serverless nodes (Fargate/Virtual Nodes/Autopilot)** | Provider manages node infrastructure | Less node operations work | Workload support and billing units vary by service |
 
 ### Node pool composition
 
@@ -167,13 +167,13 @@ For Day-2 operations details, see [Kubernetes Operations](../../devops/kubernete
 ## Common mistakes
 
 - **Using K8s for what doesn't need it** — Introducing Kubernetes for a simple web app or small-scale service only adds operational complexity. First check whether ECS, Cloud Run, or Container Apps would suffice.
-- **Not setting resource limits** — Without requests/limits on pods, a single pod can consume all of a node's resources, causing other pods to be OOMKilled or fail to schedule.
-- **Using the `latest` tag** — Using `latest` as an image tag makes it impossible to track which version was deployed, and rollback becomes impossible.
+- **Omitting resource requests and limits** — Kubernetes schedules Pods based on resource requests. Set requests and limits to manage contention for node resources.
+- **Using the `latest` tag** — The same tag can point to a different image over time. Pin deployments to an image digest.
 
 ## Checklist
 
 - [ ] Have you set resource requests/limits on all pods?
-- [ ] Have you pinned container image tags to a SHA or semantic version?
+- [ ] Have you pinned images to digests or version tags protected by an immutability policy?
 - [ ] Have you configured liveness/readiness probes (health checks)?
 - [ ] Have you separated namespaces by environment/team?
 

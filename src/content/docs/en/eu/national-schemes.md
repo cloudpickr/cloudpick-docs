@@ -24,28 +24,28 @@ Before using an audit report or qualification from another member state as procu
 
 ## France — ANSSI SecNumCloud
 
-**SecNumCloud** is a cloud service qualification issued by France's national cybersecurity agency (ANSSI, Agence nationale de la sécurité des systèmes d'information). The current standard is **version 3.2** (revised in 2022), under which more than 360 technical and operational requirements are assessed by PASSI-accredited auditors (ANSSI-approved audit bodies).
+ANSSI grants **SecNumCloud** qualification to specific cloud services. The current baseline is **version 3.2** dated March 8, 2022. A French order of August 12, 2026 approved it for commercial cloud processing of particularly sensitive data for state entities and other organisations in scope.
 
 ### The Sovereignty Requirement Is the Key Differentiator
 
-The single biggest difference between SecNumCloud 3.2 and other national schemes is its **capital and governance sovereignty requirement**.
+Section 19.6 of SecNumCloud 3.2 specifies ownership, control and operating requirements to protect customer data from the effects of extraterritorial laws.
 
-- The company's headquarters must be located in France or within the EU
-- Non-EU ownership cannot exceed 24% for any individual shareholder or 39% in aggregate
-- The service must be governed exclusively by EU law (insulating it from extraterritorial data-access demands, such as those under the US CLOUD Act or FISA Section 702)
+- The provider's registered office, central administration and principal establishment must be in the EU.
+- Non-EU third parties may hold up to 24% individually and 39% collectively of capital and voting rights, directly or indirectly. Veto and board appointment rights are also restricted.
+- When using third parties based outside the EU or under non-EU ownership or control, the provider must prevent them from accessing customer data.
 
 :::caution
-Because of this requirement, **US-headquartered hyperscalers such as AWS, Microsoft, and Google cannot obtain SecNumCloud qualification directly under their own name.** Instead, they pursue an indirect path through joint ventures with French partners, with progress varying by vendor (see "Status of Partnership Certifications" below).
+The qualification assesses the applicant and the scope of its service, including when that service uses hyperscaler technology.
 :::
 
-### Status of Partnership Certifications (as of September 2026)
+### Partnership Qualification Status
 
 | Partnership | Vendor | Status |
 | --- | --- | --- |
-| **S3NS** (a Thales × Google Cloud joint venture) | Google Cloud | **Obtained SecNumCloud 3.2 qualification on December 17, 2025** — the first case of simultaneously certifying more than 20 IaaS, CaaS, and PaaS services under its PREMI3NS offering. A second-phase expansion review covering services such as Cloud Run, Cloud Build, Cloud Spanner, and Bigtable is underway |
-| **Bleu** (a Capgemini × Orange joint venture) | Microsoft Azure/M365 | Passed the first review stage (J0, application acceptance); its original target of qualification in the first half of 2026 has passed, and **as of September 2026 it has not yet obtained full SecNumCloud 3.2 qualification** (review continues into H2 2026–2027) |
+| **S3NS** (Thales × Google Cloud joint venture) | Google Cloud | PREMI3NS IaaS, CaaS and PaaS qualified on December 17, 2025 |
+| **Bleu** (Capgemini × Orange joint venture) | Microsoft Azure/M365 | ANSSI lists Cloud de Confiance Bleu (IaaS, PaaS and CaaS) as undergoing qualification |
 
-Overall, as of September 2026, **nine to ten providers** (OVHcloud, 3DS Outscale, Cloud Temple, Orange Business, Cegedim.cloud, Worldline, Oodrive, Whaller, S3NS, and others — the count varies depending on the aggregation basis; ANSSI's official catalogue, tallied by service type, confirms up to 10 provider names) hold SecNumCloud 3.2 qualification, and **12 providers** — including Bleu, Scaleway, and NumSpot — are undergoing review.
+The ANSSI catalogue also lists qualified IaaS offerings from NumSpot and Scaleway SecNumCloud. Use the catalogue to check the service type and qualification validity for procurement.
 
 ## Spain — ENS
 
@@ -98,9 +98,9 @@ National schemes share the common feature that certification itself is not the g
 
 - [BSI — Introduction to C5](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/C5_Einfuehrung/C5_Einfuehrung_node.html)
 - [BSI — C5:2026 Catalogue](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/C5_2025/C5_2025_node.html)
-- [cyber.gouv.fr — SecNumCloud (ANSSI)](https://cyber.gouv.fr/)
-- [Thales — S3NS Announces SecNumCloud Qualification (December 2025)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
-- [Bleu — Announcement of Passing the SecNumCloud 3.2 J0 Review](https://www.bleucloud.fr/bleu-valide-le-j0-de-la-qualification-secnumcloud-3-2/)
+- [Légifrance — Order approving SecNumCloud 3.2](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054678082)
+- [ANSSI — SecNumCloud 3.2 requirements](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/comprendre-levaluation-de-securite/qualification-de-produit-et-services/referentiels-qualification/)
+- [ANSSI — Services undergoing SecNumCloud qualification](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/)
 - [AWS — Esquema Nacional de Seguridad (ENS) Compliance](https://aws.amazon.com/compliance/esquema-nacional-de-seguridad)
 - [Google Cloud — ENS Compliance](https://cloud.google.com/security/compliance/ens)
 - [ACN — Strategia Cloud Italia / Cloud Qualification](https://www.acn.gov.it/en/strategia/strategia-cloud-italia/qualificazione-cloud)

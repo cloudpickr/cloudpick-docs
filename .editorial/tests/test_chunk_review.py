@@ -75,6 +75,9 @@ class FakeGateway:
             if self.integration == "changes_requested":
                 return json.dumps({"verdict": "changes_requested", "findings": [
                     {"issue": "value mismatch", "quotes": {"ko": "added", "en": "added"}}]})
+            if self.integration == "datefmt":
+                return json.dumps({"verdict": "changes_requested", "findings": [
+                    {"issue": "date format", "quotes": {"ko": "2025.8.2 added", "en": "2025-08-02 added"}}]})
             if self.integration == "vague":
                 return json.dumps({"verdict": "changes_requested",
                                    "reasons": ["locales have different lengths"]})
@@ -298,6 +301,14 @@ class TestChunkedReview(unittest.TestCase):
         paths, patches = n_chunk_inputs(12)
         r, _ = run(paths, patches, FakeGateway(integration="forged"))
         self.assertEqual(r.verdict, "approve")
+
+    def test_same_values_helper(self):
+        self.assertTrue(rr._same_values(["2025.8.2", "2025-08-02", "2025年8月2日"]))
+        self.assertTrue(rr._same_values(["2021년 12월", "December 2021", "2021年12月"]))
+        self.assertTrue(rr._same_values(["2025년 10월 출시", "Released October 2025"]))
+        self.assertFalse(rr._same_values(["2025.8.2", "2026-08-02"]))
+        self.assertFalse(rr._same_values(["32B", "34B"]))
+        self.assertFalse(rr._same_values(["Solar Mini", "Solar Pro"]))
 
     def test_integration_missing_locale_blocks_deterministically(self):
         paths, patches = n_chunk_inputs(12)

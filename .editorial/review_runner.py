@@ -398,6 +398,28 @@ def _norm_ws(t: str) -> str:
     return " ".join(str(t).split())
 
 
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august",
+     "september", "october", "november", "december"])}
+_MONTHS.update({k[:3]: v for k, v in list(_MONTHS.items())})
+
+
+def _values(text: str) -> list[int]:
+    """인용문의 수치(영문 월 이름 포함)를 정수 다중집합으로. 로케일 표기 차이를 없앤다."""
+    t = str(text).lower()
+    out = [int(n) for n in re.findall(r"\d+", t.replace(",", ""))]
+    out += [v for w, v in _MONTHS.items() if len(w) > 3 and re.search(r"\b" + w + r"\b", t)]
+    if not any(len(w) > 3 and re.search(r"\b" + w + r"\b", t) for w in _MONTHS):
+        out += [v for w, v in _MONTHS.items() if len(w) == 3 and re.search(r"\b" + w + r"\.?\b", t)]
+    return sorted(out)
+
+
+def _same_values(quotes) -> bool:
+    """모든 인용의 수치 다중집합이 같고 비어 있지 않으면 표기만 다른 것으로 본다."""
+    vals = [_values(q) for q in quotes]
+    return bool(vals) and bool(vals[0]) and all(v == vals[0] for v in vals)
+
+
 def _verify_integration_findings(parsed: dict, grouped: dict) -> tuple[list[str], list[str]]:
     """통합 패스의 차단 사유를 결정론으로 검증한다.
 
@@ -421,7 +443,9 @@ def _verify_integration_findings(parsed: dict, grouped: dict) -> tuple[list[str]
         ok = [loc for loc, q in quotes.items()
               if loc in added and isinstance(q, str) and len(_norm_ws(q)) >= 2
               and _norm_ws(q) in added[loc]]
-        if len(ok) >= 2:
+        if len(ok) >= 2 and _same_values(quotes[k] for k in ok):
+            dropped.append(issue + " (same values, locale formatting only)")
+        elif len(ok) >= 2:
             verified.append(issue + " " + json.dumps({k: quotes[k] for k in ok}, ensure_ascii=False)[:400])
         else:
             dropped.append(issue)
@@ -437,7 +461,9 @@ def _integration_messages(packet: dict, plan: "cd.ChunkPlan", snapshot: str) -> 
         "its counterpart changes in the other locales, and (2) cross-locale consistency: "
         "numbers, dates, versions, service names and claims agree across ko/en/ja. Do not "
         "review style, difficulty or sources. Different text lengths or sentence structures "
-        "across languages are EXPECTED and are not an issue. Report only a concrete mismatch "
+        "across languages are EXPECTED and are not an issue. Locale-specific formatting of the "
+        "SAME value (e.g. '2025.8.2' / '2025-08-02' / 'August 2, 2025' / '2025年8月2日') is "
+        "EXPECTED and is not an issue; report only when the values themselves differ. Report only a concrete mismatch "
         "you can quote. You can only BLOCK: reply with compact JSON "
         "{\"verdict\":\"no_issue|changes_requested\",\"findings\":[{\"issue\":\"...\","
         "\"quotes\":{\"ko\":\"exact substring\",\"en\":\"exact substring\"}}]}. Each finding "

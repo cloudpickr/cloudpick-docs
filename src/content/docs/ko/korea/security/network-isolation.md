@@ -100,7 +100,7 @@ N²SF 전환은 일괄 스위치가 아니라 기관별 로드맵에 따른 단�
 | **CSAP 중 등급 (물리적 분리)** | 물리적으로 분리된 공공 전용 영역을 갖춘 CSP 확인 | 공공 전용 영역 + Private Link + 전용선 |
 | **CSAP 하 등급 / ISMS-P** | 필요한 인증을 보유한 퍼블릭 클라우드 | 표준 클라우드 보안 모범사례 적용 |
 | **N²SF C등급 (기밀)** | 공공 전용 인프라 또는 에어갭 환경 | 인터넷 완전 차단, 국내 인력 운영 |
-| **N²SF S등급 (민감)** | VPC 격리 + 전용선 + 접근 통제 강화 | CSAP 중 등급과 유사한 수준 |
+| **N²SF S등급 (민감)** | VPC 격리 + 전용선 + 접근 통제 강화 | 민감등급 보안통제 항목 충족 |
 | **N²SF O등급 (공개)** | 퍼블릭 클라우드 기본 보안 | 최소 보안 요건 충족 |
 
 :::note
@@ -109,19 +109,19 @@ N²SF 전환은 일괄 스위치가 아니라 기관별 로드맵에 따른 단�
 
 ## 클라우드·SaaS·생성형 AI 도입에 미치는 영향
 
-- **금융권**: 내부 업무망에서 SaaS·생성형 AI를 쓰려면 대상 서비스가 금융보안원 평가를 통과했는지 먼저 확인해야 합니다. 개인신용정보·고유식별정보를 다루는 워크로드는 여전히 별도 망분리 체계를 유지해야 하므로, 데이터 분류에 따라 아키텍처를 이원화하는 설계가 필요합니다.
-- **공공기관**: N²SF 실증 모델을 도입하려는 기관은 2026년 자유 공모 일정에 맞춰 예산과 대상 시스템을 검토할 수 있습니다. 다만 전면 도입 이전에는 기존 물리적 망분리 규정이 유효하므로, 병행 운영 기간을 전제로 계획해야 합니다.
-- **공통**: 두 축 모두 "완전한 개방"이 아니라 "평가·인증을 통과한 서비스에 한정된 조건부 완화"라는 공통 구조를 가집니다. CSAP 인증 현황([CSAP 문서](../../../korea/security/csap/) 참고)과 망분리 완화 대상 여부를 함께 확인하는 것이 실무 체크포인트입니다.
+- **금융권**: 내부 업무망에서 SaaS를 쓰려면 대상 서비스가 금융보안원 등 침해사고 대응기관의 평가를 거쳤는지 먼저 확인해야 합니다. 생성형 AI는 샌드박스 지정이 필요한지도 확인합니다. 클라우드에서 고유식별정보·개인신용정보를 처리하는 시스템은 원칙적으로 국내에 두어야 하므로, 데이터 분류에 따라 아키텍처를 나누는 설계가 필요합니다.
+- **공공기관**: 기본지침에서 내부망·인터넷망 분리 조항은 삭제됐지만, 등급이 다른 도메인 사이의 차단·분리는 여전히 통제 수단입니다. 업무정보 등급 분류를 먼저 마친 뒤, 시스템별 전환 순서와 기존 분리망의 병행 운영 기간을 계획하세요.
+- **공통**: 두 축 모두 "완전한 개방"이 아니라 조건부 완화입니다. 금융권은 평가와 대체 통제를, 공공 부문은 등급 분류와 보안통제를 전제로 합니다. CSAP 인증 현황([CSAP 문서](../../../korea/security/csap/) 참고)과 망분리 완화 대상 여부를 함께 확인하는 것이 실무 체크포인트입니다.
 
 ## 참고하기
 
 - [전자금융감독규정 (금융위원회)](https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A0%84%EC%9E%90%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EA%B7%9C%EC%A0%95)
-- [CSAP 클라우드 보안인증 (KISA)](https://isms.kisa.or.kr/main/csap/intro/)
-- [N²SF 국가망보안체계 1.0 보안가이드라인 (국가사이버안보센터 자료실)](https://www.ncsc.go.kr)
-- [국정원, N²SF 보안가이드라인 정식판 공개 (2025.9.30)](https://www.digitaltoday.co.kr/news/articleView.html?idxno=537182)
+- [CSAP 클라우드 보안인증 (KISA)](https://www.isms-p.or.kr/sysm/intro/selectSysmVrtlDetail.do)
+- [국가 사이버보안 기본지침(2026년 5월 개정, PDF) — 국가정보원](https://www.ncsc.go.kr/template/resources/file/nis_guide_lines_2023_1_31.pdf)
+- [전자금융감독규정 시행세칙 (금융감독원)](https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A0%84%EC%9E%90%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EA%B7%9C%EC%A0%95%EC%8B%9C%ED%96%89%EC%84%B8%EC%B9%99)
 - [[보도자료] 「금융분야 망분리 개선 로드맵」 발표 — 금융위원회](https://www.fsc.go.kr/no010101/82885)
-- [2026 금융권 망분리 규제 완화, AI 보안 강화의 기회가 되려면? — Rsupport](https://www.rsupport.com/blog/ai-security-network-separation-finance/)
+- [[보도자료] 내부 업무망 SaaS 활용 허용(2026.4.20) — 금융위원회](https://www.fsc.go.kr/no010101/86745)
 - [금융 클라우드 길라잡이 A to Z Part 2 – 연구개발망 예외와 망분리 개선 로드맵 — AWS 기술 블로그](https://aws.amazon.com/ko/blogs/tech/financial-cloud-guide-a-to-z-part2/)
-- [물리적 망분리에서 맞춤형 보안으로, 국가망보안체계(N²SF) — 펜타시큐리티](https://www.pentasecurity.co.kr/insight/from-physical-isolation-to-custom-security-n2sf/)
-- [N2SF, 올해부터 전면 확산 나선다... KISA "보안 신기술 실증 끝나" — 보안뉴스](https://m.boannews.com/html/detail.html?idx=142634)
-- [국가 망 보안체계(N2SF) 전환 가이드 — 안랩](https://www.ahnlab.com/ko/contents/content-center/36104)
+- [[보도자료] 망분리 규제 전면해제 TF 등 금융권 보안체계 개편(2026.11.5) — 금융위원회](https://www.fsc.go.kr/no010101/88086)
+- [[보도자료] 2026년 국가 망 보안체계 도입 지원사업 연합체 선정 — KISA](https://www.kisa.or.kr/402/form?postSeq=2600)
+- [국가 망 보안체계(N2SF) 실증 사례집 — KISA](https://www.kisa.or.kr/20604/form?lang_type=KO&postSeq=23171)

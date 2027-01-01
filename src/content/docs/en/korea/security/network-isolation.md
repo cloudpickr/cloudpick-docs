@@ -100,7 +100,7 @@ The right starting point depends on your regulatory requirements.
 | **CSAP Medium tier (physical separation)** | Identify CSPs with a physically separated public-sector zone | Public-sector zone + Private Link + dedicated line |
 | **CSAP Low tier / ISMS-P** | Public cloud that holds the required certification | Apply standard cloud security best practices |
 | **N²SF Class C (confidential)** | Dedicated public-sector infrastructure or an air-gapped environment | Complete internet blocking, domestic personnel operation |
-| **N²SF Class S (sensitive)** | VPC isolation + dedicated line + enhanced access control | A level similar to CSAP Medium tier |
+| **N²SF Class S (sensitive)** | VPC isolation + dedicated line + enhanced access control | Meets the security controls for the Sensitive tier |
 | **N²SF Class O (open)** | Public cloud with baseline security | Meets minimum security requirements |
 
 :::note
@@ -109,19 +109,19 @@ Most organizations don't have all systems at the same tier. The core of N²SF is
 
 ## Impact on Cloud, SaaS, and Generative AI Adoption
 
-- **Financial sector**: before using SaaS or generative AI within the internal business network, organizations must first confirm whether the target service has passed the Financial Security Institute's assessment. Workloads that process personal credit information or unique identifiers must still maintain a separate network separation scheme, requiring a dual-track architecture based on data classification.
-- **Public sector**: institutions looking to adopt N²SF pilot models can plan their budget and target systems around the 2026 open-call schedule. Until full rollout, however, the existing physical network separation rules remain in effect, so plans should assume a period of parallel operation.
-- **Common thread**: both tracks share the same underlying structure — not "full openness," but "conditional easing limited to services that have passed assessment and certification." Checking CSAP certification status (see the [CSAP document](../csap/)) alongside eligibility for network separation easing is a practical checkpoint.
+- **Financial sector**: before using SaaS within the internal business network, first confirm that the service has been assessed by an incident response body such as the Financial Security Institute. For generative AI, also check whether a sandbox designation is needed. Systems that process unique identifiers or personal credit information in the cloud must in principle be located in Korea, so the architecture should be split based on data classification.
+- **Public sector**: the article on separating internal and internet networks has been deleted from the basic guidelines, but blocking or separating domains of different tiers remains an available control. Finish classifying work information first, then plan the transition order by system and the period of parallel operation with the existing separated networks.
+- **Common thread**: both tracks are conditional easing, not "full openness." Finance presupposes assessment and substitute controls, while the public sector presupposes classification and security controls. Checking CSAP certification status (see the [CSAP document](../csap/)) alongside eligibility for network separation easing is a practical checkpoint.
 
 ## References
 
 - [Electronic Financial Supervision Regulation (Financial Services Commission)](https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A0%84%EC%9E%90%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EA%B7%9C%EC%A0%95)
-- [CSAP Cloud Security Assurance Program (KISA)](https://isms.kisa.or.kr/main/csap/intro/)
-- [N²SF National Network Security Framework 1.0 Security Guidelines (National Cyber Security Center resource library)](https://www.ncsc.go.kr)
-- [NIS publishes the official N²SF security guidelines (Sept 30, 2025)](https://www.digitaltoday.co.kr/news/articleView.html?idxno=537182)
+- [CSAP Cloud Security Assurance Program (KISA)](https://www.isms-p.or.kr/sysm/intro/selectSysmVrtlDetail.do)
+- [National Cybersecurity Basic Guidelines (amended May 2026, PDF, Korean) — NIS](https://www.ncsc.go.kr/template/resources/file/nis_guide_lines_2023_1_31.pdf)
+- [Enforcement Rules of the Electronic Financial Supervision Regulation (Financial Supervisory Service)](https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A0%84%EC%9E%90%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EA%B7%9C%EC%A0%95%EC%8B%9C%ED%96%89%EC%84%B8%EC%B9%99)
 - [[Press release] "Financial Sector Network Separation Improvement Roadmap" announced — Financial Services Commission](https://www.fsc.go.kr/no010101/82885)
-- [Can the 2026 financial-sector network separation easing become an opportunity to strengthen AI security? — Rsupport](https://www.rsupport.com/blog/ai-security-network-separation-finance/)
+- [[Press release] SaaS permitted in internal business networks (April 20, 2026) — Financial Services Commission](https://www.fsc.go.kr/no010101/86745)
 - [Financial Cloud Guide A to Z Part 2 – R&D network exceptions and the network separation improvement roadmap — AWS Tech Blog](https://aws.amazon.com/ko/blogs/tech/financial-cloud-guide-a-to-z-part2/)
-- [From physical network separation to tailored security, the National Network Security Framework (N²SF) — Penta Security](https://www.pentasecurity.co.kr/insight/from-physical-isolation-to-custom-security-n2sf/)
-- [N2SF set for full-scale rollout this year... KISA says security pilot programs are complete — Boannews](https://m.boannews.com/html/detail.html?idx=142634)
-- [Guide to the transition to the National Network Security Framework (N2SF) — AhnLab](https://www.ahnlab.com/ko/contents/content-center/36104)
+- [[Press release] Financial security overhaul including the task force on lifting network separation (November 5, 2026) — Financial Services Commission](https://www.fsc.go.kr/no010101/88086)
+- [[Press release] Consortia selected for the 2026 N²SF adoption support program — KISA](https://www.kisa.or.kr/402/form?postSeq=2600)
+- [N2SF pilot casebook — KISA](https://www.kisa.or.kr/20604/form?lang_type=KO&postSeq=23171)

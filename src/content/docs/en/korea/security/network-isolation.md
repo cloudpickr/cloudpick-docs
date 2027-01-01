@@ -57,7 +57,7 @@ The NIS published version 1.0 of the security guidelines in September 2025. The 
 
 - **Classification tiers**: Class C (classified), Class S (sensitive), Class O (open). Institutions classify work information by business function
 - **Security controls**: 6 major domains (authorization / authentication / separation-isolation / control / data / information assets), covering 274 items
-- **Application process**: preparation → C/S/O classification → threat identification → establishing security measures → adequacy assessment and adjustment (5 stages)
+- **Application process**: sets out step-by-step activities for classifying work information and applying security controls by tier
 - **Information service models**: provides security design frameworks for 11 scenario types, including generative AI use, external cloud use, and wireless work environments
 
 This represents a shift in the underlying policy question — from the binary "separated or not" to "what level of control is required."

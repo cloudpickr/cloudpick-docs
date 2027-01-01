@@ -7,45 +7,45 @@ description: "독일 BSI C5, 프랑스 ANSSI SecNumCloud, 스페인 ENS, 이탈�
 
 ## 개요
 
-EU 차원의 통일된 클라우드 보안 인증 스킴(EUCS)이 아직 확정되지 않은 상태에서, 개별 회원국은 각자의 국가 스킴으로 공공조달·규제산업 클라우드 이용을 통제하고 있습니다. 독일의 BSI C5, 프랑스의 ANSSI SecNumCloud가 가장 성숙하고 국제적으로도 참조되는 스킴이며, 스페인 ENS와 이탈리아 ACN 체계도 각자의 방식으로 자국 공공부문 클라우드 조달을 게이트키핑합니다. 이 문서는 EU 시장에 공공·규제산업 워크로드를 배포하려는 아키텍트가 국가별로 무엇을 준비해야 하는지 정리합니다.
+독일 BSI C5, 프랑스 ANSSI SecNumCloud, 스페인 ENS, 이탈리아 ACN에는 서로 다른 클라우드 보안 증빙과 공공조달 절차가 있습니다. 공공·규제산업 워크로드를 배포할 때는 대상 기관과 서비스에 적용되는 기준을 확인해야 합니다.
 
 :::note
-국가 스킴은 **EU 규정(Regulation)이 아니라 각국 법령·행정 절차**에 근거합니다. 따라서 특정 회원국에서 통과한 인증이 다른 회원국에서 자동으로 인정되지는 않으며, 스킴 간 상호 인정은 EUCS 등 EU 차원 프레임워크가 완성되어야 가능해집니다.
+다른 회원국에서 받은 감사 보고서나 자격을 조달 증빙으로 활용하려면, 목표 기관이 허용하는 증빙과 적용 범위를 확인하세요.
 :::
 
 ## 독일 — BSI C5
 
 **C5(Cloud Computing Compliance Criteria Catalogue)** 는 독일 연방정보보안청(BSI, Bundesamt für Sicherheit in der Informationstechnik)이 운영하는 클라우드 보안 준수 기준 카탈로그입니다.
 
-- **C5:2020**: 121개 기준으로 구성되며, 2020년 이후 사실상 독일의 표준 클라우드 보안 감사 기준으로 자리 잡았습니다. ENISA가 EUCS Substantial 등급 요건을 설계할 때 C5:2020을 기초 자료로 삼았습니다.
-- **C5:2026**: 2026년 4월 초(일부 보도는 3월 말로 표기)에 최종본이 공개된 개정판으로, C5:2020의 기준을 계승하면서 168개 기준(17개 영역)으로 세분화·확장했습니다. **새 기준은 2027년 6월 1일부터 시작하는 평가 기간부터 구속력을 가지며**, 그 이전에도 조기 적용은 허용됩니다.
-- **조달상 지위**: C5는 법률이 아니므로 위반 시 직접적 법적 제재는 없지만, **독일 연방기관 대상 클라우드 조달에서는 C5 준수가 사실상 필수 요건**입니다. 금융·헬스케어 등 규제산업에서도 벤더 선정 시 C5 준수 여부를 표준적으로 요구합니다.
-- **하이퍼스케일러 대응**: AWS, Microsoft Azure, Google Cloud, SAP, IONOS 등이 C5 준수 확인서(attestation)를 보유하고 있으며, 주요 벤더는 매년 감사를 갱신합니다.
+- **C5:2020** — C5:2026 전환 전에 적용하는 판입니다.
+- **C5:2026** — BSI가 2026년 3월 말 최종본을 공개했습니다. 2027년 6월 1일 이후 기준일의 Type 1 감사와 같은 날 이후 시작하는 Type 2 감사 기간에 적용하며, 조기 적용도 가능합니다.
+- **조달상 지위** — 연방기관은 외부 클라우드 이용 시 BSI 최소 기준에서 요구하는 증빙을 확인합니다. 독일 사회법전 제5권 제393조는 해당 건강·사회 데이터의 클라우드 처리에 유효한 C5 기본 기준 증빙 또는 동등 이상 보안 수준의 증빙을 요구합니다.
+- **하이퍼스케일러 대응** — AWS, Azure, Google Cloud는 적용 범위에 포함된 서비스의 C5 감사 보고서를 제공합니다.
 
 ## 프랑스 — ANSSI SecNumCloud
 
-**SecNumCloud**는 프랑스 국가사이버보안청(ANSSI, Agence nationale de la sécurité des systèmes d'information)이 발급하는 클라우드 서비스 자격(qualification)입니다. 현재 기준은 **버전 3.2**(2022년 개정)이며, 360개 이상의 기술·운영 요구사항을 PASSI(ANSSI 승인 감사기관)가 심사합니다.
+ANSSI는 특정 클라우드 서비스에 **SecNumCloud** 자격을 부여합니다. 현행 기준은 2022년 3월 8일자 **버전 3.2** 입니다. 프랑스는 2026년 8월 12일 부령으로 국가 행정기관 등의 특별히 민감한 데이터를 상용 클라우드에서 처리할 때 적용할 이 기준을 승인했습니다.
 
 ### 주권 요건이 핵심 차별점
 
-SecNumCloud 3.2가 다른 국가 스킴과 가장 크게 다른 지점은 **자본·지배구조 주권 요건**입니다.
+SecNumCloud 3.2 제19.6절은 역외법의 영향으로부터 고객 데이터를 보호하기 위한 자본·지배구조 및 운영 요건을 규정합니다.
 
-- 본사가 프랑스 또는 EU 역내에 있어야 하고
-- EU 역외 지분은 개별 주주 기준 24%, 합산 기준 39%를 넘을 수 없으며
-- 서비스에 배타적으로 EU법만 적용되어야 합니다(미국 CLOUD Act·FISA 702 등 역외 법의 데이터 접근 요구로부터 절연).
+- 제공자의 법정 소재지, 중앙관리기관, 주된 사업장이 EU에 있어야 합니다.
+- EU 밖에 소재한 제3자의 직간접 자본·의결권은 개별 24%, 합계 39%를 넘을 수 없으며, 거부권과 임원 선임권도 제한됩니다.
+- 역외 소재·지배 관계가 있는 제3자에게 업무를 맡길 때는 그 제3자가 고객 데이터에 접근하지 못하도록 해야 합니다.
 
 :::caution
-이 요건 때문에 **AWS·Microsoft·Google 등 미국계 하이퍼스케일러는 자사 명의로는 SecNumCloud 자격을 직접 취득할 수 없습니다.** 대신 이들은 프랑스 파트너와의 합작법인을 통해 우회 경로를 취하고 있으며, 그 진행 상황은 벤더마다 다릅니다(아래 "파트너십 인증 취득 현황" 참고).
+하이퍼스케일러 기술을 쓰는 서비스도 자격을 신청하는 제공자와 그 서비스 범위를 기준으로 심사합니다.
 :::
 
-### 파트너십 인증 취득 현황 (2026년 9월 기준)
+### 파트너십 자격 취득 현황
 
 | 파트너십 | 벤더 | 현황 |
 | --- | --- | --- |
-| **S3NS** (Thales × Google Cloud 합작사) | Google Cloud | **2025년 12월 17일 SecNumCloud 3.2 자격 취득** — PREMI3NS 서비스로 IaaS·CaaS·PaaS 20여 개 서비스를 동시에 인증받은 최초 사례. Cloud Run·Cloud Build·Cloud Spanner·Bigtable 등을 포함한 2차 확장 심사 진행 중 |
-| **Bleu** (Capgemini × Orange 합작사) | Microsoft Azure/M365 | 심사 1단계(J0, 신청 접수)를 통과했으며 당초 2026년 상반기 자격 취득을 목표로 했으나 그 시점은 경과했고, **2026년 9월 현재 완전한 SecNumCloud 3.2 자격은 아직 취득하지 않음**(하반기–2027년 심사 지속) |
+| **S3NS** (Thales × Google Cloud 합작사) | Google Cloud | PREMI3NS의 IaaS·CaaS·PaaS에 2025년 12월 17일 자격 부여 |
+| **Bleu** (Capgemini × Orange 합작사) | Microsoft Azure/M365 | ANSSI가 Cloud de Confiance Bleu(IaaS·PaaS·CaaS)를 심사 중인 서비스로 등재 |
 
-전체적으로 2026년 9월 기준 자격 보유 사업자는 **9–10개**(OVHcloud, 3DS Outscale, Cloud Temple, Orange Business, Cegedim.cloud, Worldline, Oodrive, Whaller, S3NS 등 — ANSSI 공식 카탈로그의 서비스 유형별 집계 기준으로는 10개 사업자명까지 확인됨)이며, Bleu·Scaleway·NumSpot 등 **12개 사업자**가 심사 진행 중입니다.
+ANSSI 카탈로그에는 NumSpot의 IaaS와 Scaleway SecNumCloud IaaS도 자격 취득 서비스로 등재되어 있습니다. 조달 시에는 카탈로그에서 서비스 유형과 자격 유효기간을 확인합니다.
 
 ## 스페인 — ENS
 
@@ -98,9 +98,9 @@ SecNumCloud 3.2가 다른 국가 스킴과 가장 크게 다른 지점은 **자�
 
 - [BSI — C5 소개](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/C5_Einfuehrung/C5_Einfuehrung_node.html)
 - [BSI — C5:2026 카탈로그](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/C5_2025/C5_2025_node.html)
-- [cyber.gouv.fr — SecNumCloud (ANSSI)](https://cyber.gouv.fr/)
-- [Thales — S3NS SecNumCloud 자격 취득 발표 (2025.12)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
-- [Bleu — SecNumCloud 3.2 J0 심사 통과 공지](https://www.bleucloud.fr/bleu-valide-le-j0-de-la-qualification-secnumcloud-3-2/)
+- [Légifrance — SecNumCloud 3.2 승인 부령](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054678082)
+- [ANSSI — SecNumCloud 3.2 요건](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/comprendre-levaluation-de-securite/qualification-de-produit-et-services/referentiels-qualification/)
+- [ANSSI — SecNumCloud 심사 중인 서비스](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/)
 - [AWS — Esquema Nacional de Seguridad(ENS) 준수](https://aws.amazon.com/compliance/esquema-nacional-de-seguridad)
 - [Google Cloud — ENS 준수](https://cloud.google.com/security/compliance/ens)
 - [ACN — Strategia Cloud Italia / 클라우드 자격분류](https://www.acn.gov.it/en/strategia/strategia-cloud-italia/qualificazione-cloud)

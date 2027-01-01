@@ -47,13 +47,13 @@ All four major hyperscalers have Level 3 certified services published on the IMD
 
 ## Additional Financial-Sector Requirements
 
-Adopting cloud in Singapore's financial sector requires more than MTCS certification alone — a separate framework set by the Monetary Authority of Singapore (MAS) must also be satisfied.
+Adopting cloud in Singapore's financial sector requires more than MTCS certification alone. A separate framework set by the Monetary Authority of Singapore (MAS) must also be met.
 
-- **MAS TRM Guidelines (Technology Risk Management Guidelines)** — the January 2021 revision explicitly calls for stronger oversight of third-party (outsourced) providers in response to financial institutions' growing use of cloud, APIs, and agile development. Though a non-binding guideline, it functions as a de facto compliance benchmark during MAS inspections.
-- **MAS Notice 655 (Cyber Hygiene)** — a legally binding notice, separate from the TRM Guidelines, that sets minimum security baselines.
-- **OSPAR (Outsourced Service Provider's Audit Report)** — an audit framework established by the Association of Banks in Singapore (ABS), under which an external auditor verifies a cloud or other outsourced service provider's controls against ABS guidelines. Financial institutions use the resulting OSPAR report as part of their own vendor due diligence. **OSPAR v2.0**, published in March 2024, requires annual audits starting January 1, 2025, and adds supplementary control criteria specific to cloud service providers (IaaS/PaaS/SaaS).
+- **MAS TRM Guidelines (Technology Risk Management Guidelines)** — technology risk management guidance issued on 18 January 2021, covering technology risk governance and IT and cyber resilience for financial institutions. These are guidelines, distinct from legally binding notices.
+- **MAS cyber hygiene notices** — MAS Notice 655 was cancelled with effect from 10 May 2024. Notice FSM-N06 applies to banks and Notice FSM-N12 applies to merchant banks from 10 May 2024. They require securing administrative accounts, security patching, baseline security standards, network security devices, anti-malware measures, and stronger user authentication.
+- **OSPAR (Outsourced Service Provider's Audit Report)** — a report in which an external auditor verifies an outsourced service provider's controls against the guidelines of the Association of Banks in Singapore (ABS). ABS publishes that Guidelines Version 2.0 was updated on 25 March 2024. The ABS FAQ states that OSPARs whose audit period commences on or after 1 January 2025 should be issued in line with Version 2.0, and that OSPAR review should be undergone annually. Version 2.0 includes cloud-specific controls applicable to IaaS, PaaS, and SaaS.
 
-Major hyperscalers publish OSPAR audit reports annually for use by their Singapore financial-sector customers, and the scope of services covered by these reports has been expanding each year.
+ABS publishes a list of outsourced service providers that have undergone OSPAR audits. Financial-institution customers should request the vendor's latest OSPAR report and check the in-scope services.
 
 ## Gatekeeping Role in Public Sector and Financial Sector Entry
 
@@ -73,10 +73,10 @@ Major hyperscalers publish OSPAR audit reports annually for use by their Singapo
 - [Cloud Computing and Services — Infocomm Media Development Authority (IMDA)](https://www.imda.gov.sg/regulations-and-licensing-listing/ict-standards-and-quality-of-service/it%20standards%20and%20frameworks/cloud%20computing%20and%20services)
 - [MTCS Tier 3 — AWS Compliance](https://aws.amazon.com/compliance/aws-multitiered-cloud-security-standard-certification/)
 - [AWS renews MTCS Level 3 certification under the SS584:2020 standard — AWS Security Blog](https://aws.amazon.com/blogs/security/aws-renews-mtcs-level-3-certification-under-the-ss5842020-standard)
-- [Multi-Tier Cloud Security (MTCS) Standard for Singapore — Microsoft Learn](https://learn.microsoft.com/en-us/compliance/regulatory/offering-mtcs-singapore)
 - [MTCS — Compliance | Google Cloud](https://cloud.google.com/security/compliance/mtcs)
-- [Oracle's MTCS certification creates new opportunities for customers in Singapore — Oracle Cloud Infrastructure Blog](https://blogs.oracle.com/cloud-infrastructure/oracle-mtcs-certification-creates-new-opportunities-for-customers-in-singapore)
 - [MAS Enhances Guidelines to Combat Heightened Cyber Risks — Monetary Authority of Singapore](https://www.mas.gov.sg/news/media-releases/2021/mas-enhances-guidelines-to-combat-heightened-cyber-risks)
 - [OSPAR (Singapore) — Microsoft Azure Compliance](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-ospar-singapore)
 - [OSPAR — Compliance | Google Cloud](https://cloud.google.com/security/compliance/ospar)
 - [ABS OSPAR Guidelines v2.0 — Association of Banks in Singapore](https://abs.org.sg/docs/library/abs-ospar-guidelines-v2-0.pdf)
+- [Compliance and Certification — IMDA](https://www.imda.gov.sg/regulations-and-licensing-listing/ict-standards-and-quality-of-service/it-standards-and-frameworks/compliance-and-certification)
+- [Government on Commercial Cloud — GovTech](https://www.tech.gov.sg/products-and-services/for-government-agencies/software-development/government-on-commercial-cloud/)

@@ -40,16 +40,16 @@ ITAR and FedRAMP are distinct requirements of a different nature.
 
 - FedRAMP is a **certification program** that evaluates and authorizes the security controls of cloud services, whereas ITAR is a **legal regulation** governing the export of specific technical data. There is no official credential called "ITAR certification"; compliance responsibility rests with the company (the exporter) handling the data itself.
 - **Holding FedRAMP authorization does not mean ITAR compliance.** For example, even meeting the CUI-handling requirements of FedRAMP Moderate may not satisfy ITAR requirements without additional measures such as end-to-end encryption.
-- In practice, regions designed as ITAR-ready environments, such as AWS GovCloud and Azure Government, often also hold FedRAMP High authorization, so the two are frequently mentioned together — but this is because the vendor designed its infrastructure to meet both requirements, not because FedRAMP authorization itself guarantees ITAR compliance. ITAR compliance must ultimately be demonstrated by the company handling the data itself.
+- In practice, regions designed as ITAR-ready environments, such as AWS GovCloud and Azure Government, often also hold FedRAMP High (now Class D) authorization, so the two are frequently mentioned together — but this is because the vendor designed its infrastructure to meet both requirements, not because FedRAMP authorization itself guarantees ITAR compliance. ITAR compliance must ultimately be demonstrated by the company handling the data itself.
 
 ## Compliant Environments: GovCloud, GCC High, and Others
 
 | Environment | ITAR/EAR-relevant characteristics |
 | --- | --- |
-| **AWS GovCloud (US)** | Physically located within the United States; AWS operational personnel restricted to US citizens. Account owners must be a US Person and maintain valid DDTC registration. However, GovCloud application users (IAM users) themselves are not necessarily required to be US Persons — data access control is designed by the customer |
-| **Microsoft GCC High** | An environment deploying Microsoft 365 on top of Azure Government infrastructure. Data centers within the United States, accessible only by vetted US citizen personnel. The only Microsoft 365 environment that meets DFARS 252.204-7012, ITAR, EAR, and CMMC Level 2/3 requirements. Note that standard GCC (the tier below GCC High) does not support ITAR/EAR — take care not to confuse the two |
-| **Google Cloud Assured Workloads (ITAR control package)** | Data residency restricted to US regions, customer-managed encryption keys (CMEK) required, ITAR-related technical support routed to US Persons within the United States. Available at the Premium tier |
-| **OCI Government Cloud** | Provides similar US personnel and data residency controls in Oracle's government-only regions |
+| **AWS GovCloud (US)** | Physically located within the United States; AWS operational personnel restricted to US citizens. Account owners must be a US Person, and customers that store or process ITAR data must maintain valid DDTC registration. However, GovCloud application users (IAM users) themselves are not necessarily required to be US Persons — data access control is designed by the customer |
+| **Microsoft GCC High** | An environment deploying Microsoft 365 on top of Azure Government infrastructure. Data centers within the United States, accessible only by vetted US citizen personnel. Supports meeting DFARS, ITAR, and CMMC Level 2/3 requirements when configured appropriately. Among its Office 365 Government offerings, Microsoft agrees to ITAR contract language only for GCC High, and it states that standard GCC isn't suitable for holding ITAR data |
+| **Google Cloud Assured Workloads (Data Boundary for ITAR)** | Data residency restricted to US regions, customer-managed encryption keys (CMEK) required for in-scope services, ITAR technical support routed to US Persons located in the United States (requires Enhanced or Premium Customer Care). Included in the Assured Workloads Premium tier |
+| **Oracle US Government Cloud** | US government regions isolated from the commercial regions. Supported and managed by US Persons located in the United States, with data kept in the country unless the customer moves it. Holds FedRAMP High authorization |
 
 ## Practical Considerations for Defense/Aerospace Partnerships
 
@@ -75,5 +75,5 @@ ITAR/EAR violations are a serious legal risk that can lead to criminal penalties
 - [BIS EAR official page](https://www.bis.gov/)
 - [AWS GovCloud ITAR compliance guide](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-itar.html)
 - [AWS ITAR compliance](https://aws.amazon.com/compliance/itar/)
-- [Google Cloud Assured Workloads — ITAR data boundary](https://docs.cloud.google.com/assured-workloads/docs/control-packages/itar)
+- [Google Cloud Assured Workloads — ITAR data boundary](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/itar)
 - [Microsoft GCC High overview](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod)

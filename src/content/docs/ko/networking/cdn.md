@@ -104,9 +104,9 @@ CDN을 통해 배포하면서도 접근을 제한해야 하는 경우 (유료 �
 
 | 방법 | 설명 | AWS | Azure | Google Cloud |
 | --- | --- | --- | --- | --- |
-| **Signed URL** | 시간 제한이 있는 서명된 URL | CloudFront Signed URL | Front Door Private Link | Cloud CDN Signed URL |
-| **Signed Cookie** | 쿠키 기반 인증. 여러 파일 동시 적용 | CloudFront Signed Cookie | — | — |
-| **Token 인증** | 엣지에서 토큰 검증 | CloudFront Functions | Front Door Rules Engine | — |
+| **Signed URL** | 시간 제한이 있는 서명된 URL | CloudFront Signed URL | — (오리진 SAS 등 별도 위임) | Cloud CDN Signed URL |
+| **Signed Cookie** | 쿠키 기반 인증. 여러 파일 동시 적용 | CloudFront Signed Cookie | — | Cloud CDN Signed Cookie |
+| **Token 인증** | 엣지에서 토큰 검증 | CloudFront Functions | Front Door Rules Engine (요청 조건 매칭) | Service Extensions / Media CDN 토큰 |
 | **지역 제한** | 특정 국가/지역 허용 또는 차단 | 지원 | 지원 | 지원 |
 | **WAF 연동** | IP 제한, Rate Limiting, Bot 차단 | CloudFront + WAF | Front Door + WAF | Cloud Armor |
 
@@ -118,17 +118,17 @@ CDN을 통해 배포하면서도 접근을 제한해야 하는 경우 (유료 �
 
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
-| AWS | CloudFront | 400+ 엣지 로케이션. Origin Shield(오리진 보호 캐시 계층) |
-| Azure | Azure CDN / Front Door | Front Door에 CDN + WAF + 글로벌 LB 통합 |
-| Google Cloud | Cloud CDN | Cloud Load Balancing과 통합. 캐시 무효화 빠름 |
-| OCI | OCI CDN (Akamai/Fastly 파트너십) | 글로벌 CDN은 파트너 연동. Edge Services로 WAF/DDoS 통합 |
+| AWS | CloudFront | 750+ 엣지 로케이션(PoP). Origin Shield(오리진 보호 캐시 계층) |
+| Azure | Azure Front Door (Standard/Premium) | CDN + WAF + 글로벌 LB 통합. Azure CDN (classic)은 2027.09.30 은퇴 예정(신규 생성 종료) |
+| Google Cloud | Cloud CDN | Cloud Load Balancing과 통합. 캐시 무효화 약 10초 내 전파 |
+| OCI | 파트너 CDN 연동 (Akamai/Cloudflare/Fastly 등) | 자체 범용 CDN 없음. OCI WAF(리전·엣지 정책) 및 L3/L4 DDoS 보호 제공 |
 
 ### 핵심 차이점
 
 - **AWS CloudFront** — 엣지 로케이션 수가 많고, Lambda@Edge/CloudFront Functions로 엣지에서 코드를 실행할 수 있습니다. Origin Shield로 오리진 부하를 추가로 줄일 수 있습니다.
 - **Azure Front Door** — CDN, 글로벌 로드밸런서, WAF를 하나의 서비스로 통합합니다. 별도 CDN 설정 없이 Front Door 하나로 전체 트래픽을 관리할 수 있습니다. 2026년 11월 GA된 하이브리드 포스트퀀텀 키 교환은 클라이언트에서 Front Door 엣지까지의 TLS 1.3 연결에 적용할 수 있습니다. 엣지에서 오리진으로 연결하는 별도 구간에는 적용되지 않습니다.
 - **Google Cloud Cloud CDN** — Cloud Load Balancing에 체크박스 하나로 활성화할 수 있어 설정이 간단합니다. 캐시 무효화가 수 초 내에 전파됩니다.
-- **OCI** — 자체 CDN 서비스 대신 Akamai, Fastly 등 전문 CDN과의 파트너십을 통해 글로벌 배포를 지원합니다. Edge Services에서 WAF와 DDoS 보호를 제공합니다.
+- **OCI** — 자체 범용 CDN 서비스 대신 Akamai, Cloudflare, Fastly 등 전문 CDN과의 파트너 연동을 통해 글로벌 배포를 지원합니다. OCI WAF(리전·엣지 정책)와 네트워크 계층 DDoS 보호를 제공합니다.
 
 :::note
 2026년 10월 29일 Azure 업데이트(id 578681) 기준, Azure Front Door Premium WAF의 HTTP DDoS 규칙 집합(`Microsoft_HTTPDDoSRuleSet_1.0`)에서 규칙 500100(비정상적으로 높은 클라이언트 요청률)과 규칙 500110(Microsoft Threat Intelligence가 봇으로 분류한 주소)은 GA입니다. 국가·지역 규칙 500310과 500320은 Preview입니다. 이 규칙 집합은 Front Door Premium에 적용되며, 기본 동작은 Log입니다. 이 항목의 검토 시점은 2026년 11월 1일입니다.
@@ -153,7 +153,7 @@ CDN은 콘텐츠를 **캐싱**하여 빠르게 전달하지만, 캐싱이 불가
 | 벤더 | 서비스 | 가속 대상 | 제약 |
 | --- | --- | --- | --- |
 | AWS | Global Accelerator | TCP/UDP | L4만. HTTP 라우팅 필요 시 ALB와 조합 |
-| Azure | Front Door | HTTP + TCP | L7 통합. TCP 프록시는 Premium 티어 |
+| Azure | Front Door (L7) / Cross-region LB (L4) | HTTP/HTTPS (Front Door), TCP/UDP (Cross-region LB) | Front Door는 HTTP/HTTPS·HTTP/2 전용(Split TCP) |
 | Google Cloud | Cloud LB (Premium Tier) | HTTP/TCP/UDP | 기본 글로벌. Standard Tier는 리전 한정 |
 
 ### 선택 기준
@@ -176,9 +176,9 @@ CDN 엣지에서 코드를 실행하여 요청/응답을 변환하거나, 간단
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | CloudFront Functions | 경량 (요청/응답 헤더 변환, 리다이렉트). 밀리초 이내 |
-| AWS | Lambda@Edge | 풀 기능 (오리진 요청/응답 변환, 인증). 수 밀리초 |
+| AWS | Lambda@Edge | 풀 기능 (오리진 요청/응답 변환, 인증). 수 밀리초–수 초 |
 | Azure | Front Door Rules Engine | 규칙 기반 라우팅/변환 |
-| Google Cloud | Cloud CDN + Cloud Functions | 별도 조합 |
+| Google Cloud | Service Extensions (Wasm 플러그인) | Cloud CDN·ALB 엣지 확장(Media CDN은 Preview) |
 
 ## 자주 하는 실수
 
@@ -197,17 +197,17 @@ CDN 엣지에서 코드를 실행하여 요청/응답을 변환하거나, 간단
 ### AWS
 
 - [Amazon CloudFront 문서](https://docs.aws.amazon.com/ko_kr/cloudfront/)
-- [Lambda@Edge 문서](https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/lambda-edge.html)
+- [Lambda@Edge 문서](https://docs.aws.amazon.com/ko_kr/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html)
 - [CloudFront HTTP/HTTPS 구성 가이드](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https.html)
 
 ### Azure
 
 - [Azure Front Door 문서](https://learn.microsoft.com/ko-kr/azure/frontdoor/)
-- [Azure CDN 문서](https://learn.microsoft.com/ko-kr/azure/cdn/)
+- [Azure Front Door와 Azure CDN 비교](https://learn.microsoft.com/azure/frontdoor/front-door-cdn-comparison)
 - [Front Door WAF의 HTTP DDoS 규칙 집합](https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset)
 - [Azure 업데이트 578681: Front Door Premium WAF의 HTTP DDoS 규칙 집합](https://azure.microsoft.com/updates?id=578681)
 
 ### Google Cloud
 
-- [Cloud CDN 문서](https://cloud.google.com/cdn/docs)
-- [Media CDN 문서](https://cloud.google.com/media-cdn/docs)
+- [Cloud CDN 문서](https://docs.cloud.google.com/cdn/docs)
+- [Media CDN 문서](https://docs.cloud.google.com/media-cdn/docs)

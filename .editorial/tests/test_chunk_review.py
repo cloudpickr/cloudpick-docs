@@ -72,6 +72,18 @@ class FakeGateway:
         if "integration reviewer" in system:
             if self.raise_on_integration:
                 raise TimeoutError("integration down")
+            if self.integration == "changes_requested":
+                return json.dumps({"verdict": "changes_requested", "findings": [
+                    {"issue": "value mismatch", "quotes": {"ko": "added", "en": "added"}}]})
+            if self.integration == "datefmt":
+                return json.dumps({"verdict": "changes_requested", "findings": [
+                    {"issue": "date format", "quotes": {"ko": "2025.8.2 added", "en": "2025-08-02 added"}}]})
+            if self.integration == "vague":
+                return json.dumps({"verdict": "changes_requested",
+                                   "reasons": ["locales have different lengths"]})
+            if self.integration == "forged":
+                return json.dumps({"verdict": "changes_requested", "findings": [
+                    {"issue": "made up", "quotes": {"ko": "NOT IN DIFF", "en": "ALSO NOT"}}]})
             return json.dumps({"verdict": self.integration, "reasons": ["i"]})
         if self.flag_marker and self.flag_marker in user:
             return json.dumps({"verdict": "changes_requested", "reasons": ["found bug"]})
@@ -279,6 +291,55 @@ class TestChunkedReview(unittest.TestCase):
         r, _ = run(paths, patches, gw)
         self.assertEqual(r.verdict, "changes_requested")
 
+    def test_integration_vague_reason_is_non_blocking(self):
+        paths, patches = n_chunk_inputs(12)
+        r, _ = run(paths, patches, FakeGateway(integration="vague"))
+        self.assertEqual(r.verdict, "approve")
+        self.assertTrue(any("non-blocking" in x for x in r.reasons))
+
+    def test_integration_forged_quotes_are_non_blocking(self):
+        paths, patches = n_chunk_inputs(12)
+        r, _ = run(paths, patches, FakeGateway(integration="forged"))
+        self.assertEqual(r.verdict, "approve")
+
+    def test_same_values_helper(self):
+        # 같은 날짜의 로케일 표기만 동치로 본다.
+        self.assertTrue(rr._same_values(["2025.8.2", "2025-08-02", "2025年8月2日", "August 2, 2025"]))
+        self.assertTrue(rr._same_values(["2025년 8월 2일", "2 Aug 2025"]))
+        self.assertTrue(rr._same_values(["2021년 12월", "December 2021", "2021年12月"]))
+        # 다른 값은 동치가 아니다(오탐 억제가 실제 불일치를 숨기면 안 된다).
+        self.assertFalse(rr._same_values(["2025.8.2", "2025-02-08"]))
+        self.assertFalse(rr._same_values(["2025.8.2", "2026-08-02"]))
+        self.assertFalse(rr._same_values(["32GB", "32TB"]))
+        self.assertFalse(rr._same_values(["32B", "34B"]))
+        self.assertFalse(rr._same_values(["v1.2.3", "v1.3.2"]))
+        self.assertFalse(rr._same_values(["Solar Mini", "Solar Pro"]))
+        self.assertFalse(rr._same_values(["2025년 10월 출시", "Released October 2025"]))
+        self.assertFalse(rr._same_values(["2021-12", "2021-12-01"]))
+
+    def _verify(self, ko, en):
+        grouped = {"d": {"ko": {"added": [ko]}, "en": {"added": [en]}, "ja": {"added": []}}}
+        parsed = {"findings": [{"issue": "x", "quotes": {"ko": ko, "en": en}}]}
+        return rr._verify_integration_findings(parsed, grouped)
+
+    def test_integration_drops_only_proven_date_format_difference(self):
+        v, d = self._verify("2025.8.2", "August 2, 2025")
+        self.assertEqual(v, [])
+        self.assertTrue(any("locale formatting" in x for x in d))
+
+    def test_integration_keeps_real_mismatches(self):
+        for ko, en in [("32GB", "32TB"), ("2025.8.2", "2025-02-08")]:
+            v, d = self._verify(ko, en)
+            self.assertEqual(len(v), 1, (ko, en))
+            self.assertEqual(d, [])
+
+    def test_integration_missing_locale_blocks_deterministically(self):
+        paths, patches = n_chunk_inputs(12)
+        paths, patches = paths[:-1], patches[:-1]  # 마지막 문서의 ja 누락
+        r, _ = run(paths, patches, FakeGateway())
+        self.assertEqual(r.verdict, "changes_requested")
+        self.assertTrue(any("locale symmetry" in x for x in r.reasons))
+
     def test_integration_input_is_per_locale_excerpt(self):
         paths, patches = n_chunk_inputs(12)
         gw = FakeGateway()
@@ -369,8 +430,8 @@ class TestChunkedReview(unittest.TestCase):
         self.assertEqual(len(gw.calls), 0)
 
     def test_packet_patch_excluded_from_chunks(self):
-        paths = doc_paths(10) + [PKT]
-        patches = [hunk(f"f{i}", 7_000) for i in range(10)] + ["+" + "p" * 20_000 + "\n"]
+        paths = doc_paths(9) + [PKT]
+        patches = [hunk(f"f{i}", 7_000) for i in range(9)] + ["+" + "p" * 20_000 + "\n"]
         gw = FakeGateway()
         r, _ = run(paths, patches, gw, packet_path=PKT)
         self.assertEqual(r.verdict, "approve", r.reasons)

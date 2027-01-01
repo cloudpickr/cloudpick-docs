@@ -11,13 +11,13 @@ description: Concepts, architecture, protocols, vendor platforms, and comparison
 If you are new to AI, read [Getting Started with AI](../../ai/getting-started/) and [Prompt Engineering](../../ai/prompt-engineering/) first. This document focuses on the concepts, architecture, and vendor platforms of autonomous agents that build on top of them. For organizational adoption strategy, see the [Agent Adoption Guide](../../ai/agent-adoption/).
 :::
 
-Traditional LLMs follow a **single prompt → single response** pattern. AI agents have an **autonomous execution loop**: given a goal, they plan, call tools, verify results, and retry if needed.
+In a single-turn interaction, a model responds to a prompt. An AI agent can call tools to pursue a goal and use the results to decide what to do next.
 
 | Aspect | LLM Prompting | AI Agent |
 | --- | --- | --- |
 | Execution | Single request-response | Multi-step loop (observe → think → act → repeat) |
 | External integration | Limited | Tool calling (APIs, DBs, filesystem) |
-| Autonomy | User directs each step | Given a goal, decomposes and executes independently |
+| Autonomy | The user specifies the next request | Selects follow-up actions within its permissions and approval policy |
 
 **When agents are unnecessary:** Simple Q&A, well-defined pipelines (Step Functions, etc.), real-time response requirements.
 
@@ -29,31 +29,33 @@ Traditional LLMs follow a **single prompt → single response** pattern. AI agen
 | --- | --- | --- | --- |
 | **Desktop Agent** (work) | All employees | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | Local file/app access, Computer Use, MCP connectors |
 | **Coding Agent** (dev) | Engineering | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | Terminal/IDE/Git, code gen/edit/test/PR |
-| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | Hours-to-days autonomous execution, no constant human supervision |
+| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | Run duration and approval requirements vary by product and task |
 
 ### Desktop Agents — Why They Emerged
 
-LLM chat was confined to the browser. Desktop Agents break this limit with local file access, OS manipulation (Computer Use), external tool connection (MCP), and long-running autonomous execution.
+Depending on the product, desktop agents can use local files and apps, a browser, and external connectors to carry out multi-step tasks.
 
 | Aspect | Self-hosted (OpenClaw, Hermes, etc.) | Managed (Claude Cowork, Quick, Copilot) |
 | --- | --- | --- |
-| Deployment | User installs | IT deploys via MDM/SSO |
+| Deployment | You manage installation and updates | Central management with MDM or SSO where supported |
 | Model | Local / personal API key | Vendor-hosted (frontier models) |
-| Data control | Local control (hard to enforce org policy) | DLP, connector allowlists, audit logs |
-| Advantage | Privacy, customization | Governance, frontier models, enterprise tool integration |
+| Data controls | You configure policies for local data and connected services | DLP, connector restrictions, and audit logs vary by product and plan |
+| Benefits | Flexibility over the runtime and tool configuration | Can use managed controls and integrations with enterprise tools |
 
-**Claude Cowork status (2026.09):** macOS/Windows GA (April) → web, iOS, Android + cloud remote sessions (July) → built-in browser in the desktop app side panel (announced late August, rolling out to Pro/Max/Team). Cross-device session continuity and Artifacts sharing.
+[Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) runs cloud sessions across web, desktop, and mobile. Working with connected local files requires the Claude Desktop app to stay open on that computer.
 
 :::note
-Enterprise Desktop Agent satisfaction depends more on **IT's data source connectivity scope** than model performance. Systematically setting this up org-wide is AX — see [Agent Adoption Guide](../../ai/agent-adoption/).
+When evaluating products, review the model, data source coverage, file permissions, and approval and audit controls. For rollout guidance, see the [Agent Adoption Guide](../../ai/agent-adoption/).
 :::
 
 ### Autonomous Operations Agents
 
+Check supported tasks and permissions for each product.
+
 | Domain | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
-| Security | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (some GA, newer ones in Preview) |
-| DevOps/SRE | AWS Ops Agent (GA, formerly AWS DevOps Agent) | Azure Copilot | — |
+| Security | AWS Security Agent (GA) | Security Copilot Phishing Triage (GA) | Google SecOps Triage and Investigation (GA) |
+| DevOps/SRE | AWS Ops Agent (GA, formerly AWS DevOps Agent) | Azure Copilot Troubleshooting Agent (GA) | Gemini Cloud Assist investigations (Preview, support contract or access approval required) |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot Cost Optimization | — |
 | Coding | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
@@ -64,28 +66,28 @@ Enterprise Desktop Agent satisfaction depends more on **IT's data source connect
 
 ### The shift to always-on proactive agents
 
-Through 2026, the major vendors all moved in the same direction — from **chatbots that answer requests** to **always-on, proactive agents that act on their own**. Here, "always-on" means the agent keeps running in the background even after you close the app, and "proactive" means it suggests and performs work first, without waiting for a command.
+Always-on agents can keep working in the background. Proactive agents can suggest or perform tasks on a schedule or in response to events.
 
-These products share four traits.
+Compare products on these capabilities and constraints.
 
-- **Background execution** — work continues even when you step away.
-- **Dedicated runtime** — each agent runs on its own cloud computer or VM.
-- **Proactive checks** — it periodically checks connected apps (mail, calendar, etc.) and surfaces suggestions first.
-- **Control over sensitive actions** — it supports human approval and an audit trail for actions like sending, paying, or deleting (whether approval is required depends on the product and the organization's settings).
+- **Background execution** — Check whether work continues when the app is closed or the device is off.
+- **Execution environment** — Check what is required for cloud execution and access to local devices.
+- **Proactive checks** — Check whether app events or schedules can trigger work.
+- **Sensitive action controls** — Check approval and auditing options for sending, purchasing, and deletion.
 
 The representative product from each vendor is below. "Category" indicates consumer vs. enterprise.
 
 | Product | Vendor | Released | Category | Governance & security notes |
 | --- | --- | --- | --- | --- |
 | [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) | Meta | 2026.09 | Consumer | Runs on a dedicated Secure VM. A separate Sentinel agent approves outbound traffic, and credentials are used without being exposed |
-| [Scout / Autopilot](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) | Microsoft | 2026.06–09 | Enterprise | New "Autopilots" category. Per-agent Entra identity, credentials redacted from logs, Purview DLP enforced in the moment. Approval for sensitive actions follows the organization's settings |
+| [Autopilot](https://learn.microsoft.com/copilot/autopilot/requirements) (formerly Scout) | Microsoft | 2026.06–09 | Enterprise | Dedicated agent identity and approval controls. Frontier preview |
 | [Quick always-on agents](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) | AWS | 2026.09 | Enterprise | Scheduled and monitoring agents run always-on in the cloud. Admin controls (MDM, permissions), Purview DLP integration |
-| [Gemini Spark / Daily Brief](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) | Google | 2026.05 (I/O) | Consumer | 24/7 proactive, daily brief. The macOS app operates on the local machine |
-| [dots](https://openai.com/devday/2026/) | OpenAI | 2026.09 (DevDay) | Consumer | Always-on agent introduced at DevDay 2026 |
-| [Claude Duet](https://claude.com/resources/articles/claude-duet) | Anthropic | 2026.10 | Consumer/Pro | Built on Opus 5.5, daily brief. Checks with the user before sensitive actions. US Pro/Max research preview (waitlist) |
+| [Gemini Spark / Daily Brief](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) | Google | 2026.05 (I/O) | Consumer | Background execution in the cloud. The Mac app can access local files with permission |
+| [dots](https://openai.com/index/introducing-dots/) | OpenAI | 2026.09 (DevDay) | Consumer/Enterprise | Always-on cloud execution. Available on ChatGPT Plus, Pro, Business, and Enterprise |
+| [Claude Duet](https://claude.com/resources/articles/claude-duet) | Anthropic | 2026.10 | Consumer/Team | Checks with users before sensitive actions. Available without a waitlist on Pro, Max, Ultra, and Team in supported countries |
 
 :::note
-The crux of this shift is not model performance but **action boundaries and governance**. The enterprise products (Scout/Autopilot, Quick) all emphasize governed identity, in-the-moment DLP, and configurable approval for sensitive actions. For the action boundaries, approval policies, and auditing to apply at adoption, see the [Agent Adoption Guide](../../ai/agent-adoption/); for non-human identity management, see the "Agent identity" item in the same document.
+For an organizational rollout, verify agent identity, where DLP applies, sensitive-action approvals, and audit logs. See the [Agent Adoption Guide](../../ai/agent-adoption/) for rollout policies and non-human identity management.
 :::
 
 :::caution
@@ -109,23 +111,23 @@ Always-on agents carry two main risks. First, long autonomous execution can **ru
 
 | Protocol | Role | Key Points |
 | --- | --- | --- |
-| [MCP](https://modelcontextprotocol.io/) | Agent → Tools/Data | **2026-07-28 spec**: stateless core, Extensions framework, Tasks, MCP Apps. 400M+ monthly SDK downloads |
-| [A2A](https://github.com/google-a2a/A2A) | Agent → Agent (cross-vendor) | v1.0 (March 2026 GA). Multi-protocol bindings, signed Agent Cards, 150+ participating orgs. IBM's ACP merged into A2A in August 2025 (Linux Foundation) |
+| [MCP](https://modelcontextprotocol.io/) | Agent → tools/data | 2026-07-28 specification. Stateless core and extensions framework |
+| [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/) | Agent → agent (cross-vendor) | v1.0 (stable, March 2026). Multiple protocol bindings and signed Agent Cards |
 
-All protocols are under [AAIF (Linux Foundation)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) governance.
+MCP and A2A are [Agentic AI Foundation](https://aaif.io/blog/where-a2a-fits-in-the-open-agent-ecosystem) projects.
 
 ### MCP 2026-07-28 Key Changes
 
-The largest revision of MCP since launch. Key changes:
+The 2026-07-28 revision includes these changes.
 
 - **Stateless core** — Protocol-level sessions (`Mcp-Session-Id`) and `initialize` handshake removed. Serverless/edge deployment now possible
-- **Extensions framework** — Reverse-DNS identifiers with independent versioning. Tasks and MCP Apps graduated as official Extensions
-- **Tasks** — Standard lifecycle for async long-running operations
-- **MCP Apps** — Server-rendered interactive UI sandboxed at the host
+- **Extensions framework** — Reverse-DNS identifiers distinguish extensions, which are versioned independently of the core specification
+- **Tasks** — Moves an experimental core feature to an official extension that supports polling for long-running task status
+- **MCP Apps** — The host renders interactive UI resources from the server in a sandbox
 - **Authorization hardening** — OAuth 2.1-based authorization improvements
 - **Formal deprecation policy** — Roots, Sampling, and Logging marked deprecated
 
-Already supported by AgentCore Gateway and Claude products.
+AgentCore Gateway supports the 2026-07-28 revision. Verify the versions and extensions supported by both your client and server before deployment.
 
 ---
 
@@ -134,16 +136,16 @@ Already supported by AgentCore Gateway and Claude products.
 | Vendor | Platform | Strengths |
 | --- | --- | --- |
 | AWS | [Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Framework-agnostic, Harness (managed; distinct from the open-source Strands harness), Memory, Gateway (tool connect & invoke), MCP |
-| Azure | [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/) | Responses API, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
-| Google | [Gemini Enterprise Agent Platform](https://cloud.google.com/products/agent-builder) | ADK (open-source), A2A native, Agent Runtime |
-| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | RAG agents, Oracle DB integration, AI Guardrails. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). The MCP server supports [external IdP sign-in](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm) (2026-12-10). |
+| Azure | [Microsoft Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview) | Prompt, voice, and hosted agents, MCP, [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) governance |
+| Google | [Gemini platform](https://cloud.google.com/gemini/platform) (formerly Gemini Enterprise Agent Platform) | Open-source ADK, A2A support, Agent runtime |
+| OCI | [OCI Enterprise AI Agents](https://docs.oracle.com/iaas/Content/generative-ai/agents.htm) | Responses API, hosted agents, and MCP tools. [Autonomous AI Database Serverless](https://docs.oracle.com/iaas/releasenotes/autonomous-database-serverless/2026-11-support-mcp-server.htm) — built-in A2A and MCP servers (released on 2026-11-10). The MCP server supports [external IdP sign-in](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-extauth-support-mcp.htm) (2026-12-10). |
 
 - Bedrock AgentCore: [Payments](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) (GA on 2026-08-18), [e-commerce checkout added on 2026-11-29](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/).
 - Bedrock AgentCore: [Connections](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) (Preview, external tool integration for Harness), [agent and fleet cost visibility](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) (Preview).
-- Bedrock AgentCore: [Claude Managed Agents for Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, charges apply only to model and AWS resource usage).
-- Gemini Enterprise Agent Platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
-- Gemini Enterprise Agent Platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
-- Gemini Enterprise Agent Platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls; by default, an AI model still checks calls that pass a CEL policy against user intent).
+- Amazon Bedrock: [Claude Managed Agents](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (Preview, tools run in the customer's AWS account) and [Managed Agents for OpenAI](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html) (Preview, local tools can run in customer compute).
+- Gemini platform: [IAM Agent Identity](https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026) (GA, agents authenticate to external services and Cloud Run or GKE workloads with their own identity). [Regional and multi-regional endpoints](https://docs.cloud.google.com/iam/docs/release-notes#December_08_2026) are GA (2026-12-08).
+- Gemini platform: [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features) — Agent Sandbox (GA), Agent Substrate (GA, GKE Standard), Agent Identity for GKE (GA), Agent Gateway (Preview, Rapid channel).
+- Gemini platform: [CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) (Preview, rules check MCP tool call arguments to allow or deny calls).
 
 ### Agent registry and gateway
 
@@ -152,7 +154,7 @@ As agents and tools multiply in an organization, teams rebuild the same capabili
 | Aspect | Agent registry | Agent gateway |
 | --- | --- | --- |
 | Role | Discovery, metadata catalog, governance | Tool-call relay, protocol translation, runtime auth |
-| What it holds | Records for agents, tools, skills, MCP servers (owner, protocol, exposed functions, how to invoke) | Converts REST, Lambda, Smithy, MCP into invocable MCP tools |
+| Handles | Records for agents, tools, skills, and MCP servers (owner, protocol, capabilities, invocation) | Tool endpoints and protocol adapters (e.g., REST to MCP) |
 | Main work | Search, publish approval (curation), ownership tracking | Ingress/egress auth, routing, audit logging |
 
 :::note
@@ -163,9 +165,9 @@ Major vendors offer registry/directory services, and many extend their scope bey
 
 | Vendor | Service | Status & focus |
 | --- | --- | --- |
-| AWS | [Agent Registry](https://aws.amazon.com/bedrock/agentcore/) (Bedrock AgentCore) | GA 2026.08. Catalog of agents, tools, skills, MCP servers; curator approval; IAM & OAuth (JWT) |
-| Google Cloud | [Agent Registry](https://docs.cloud.google.com/agent-registry/overview) (Gemini Enterprise Agent Platform) | GA. Catalog of MCP servers, tools, agents; runtime auto-registration (parts in Preview) |
-| Microsoft | [Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry) (Entra Agent ID) | Preview. Identity/directory angle — inventory visibility across third-party builders and multi-platform agents |
+| AWS | [AWS Agent Registry](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/) | GA since 2026.08. Agent, tool, skill, and MCP server catalog. Approval workflows and IAM or OAuth (JWT) |
+| Google Cloud | [Agent Registry](https://docs.cloud.google.com/agent-registry/overview) | MCP server, tool, and agent catalog. Auto-registration on supported runtimes |
+| Microsoft | [Agent Registry in Microsoft Agent 365](https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview) | Microsoft and third-party inventory. Entra manages identities |
 
 :::note[Who it fits]
 - **Agent creators (developers and non-developers)** — search for an existing capability to reuse, and inspect what an agent or tool does from its record before installing. Registering your own makes it a discoverable, reusable asset in the organization. Where curation is on, a publication is reviewed before it appears in search.
@@ -180,7 +182,7 @@ Major vendors offer registry/directory services, and many extend their scope bey
 | [CrewAI](https://github.com/crewAIInc/crewAI) | Role-based collaboration |
 | [Strands Agents](https://strandsagents.com/) | AWS open-source, model-agnostic. SDK (assemble parts yourself) + harness (composition layer; `create_harness()` returns a finished agent, released 2026-09-21) |
 | [AG2](https://ag2.ai/) (formerly AutoGen) | Community fork, open-source AgentOS |
-| [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | AutoGen successor, GA 2026.04 |
+| [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | SDK unifying Semantic Kernel and AutoGen. .NET and Python v1.0 (2026.04) |
 
 :::note[The three Strands layers]
 - **SDK** — a library for assembling agent building blocks yourself.
@@ -197,15 +199,15 @@ The harness runs locally or on any cloud.
 | Product | Provider | Characteristics |
 | --- | --- | --- |
 | [Kiro](https://kiro.dev/) | AWS | Spec-driven, Hooks, IDE/CLI/Web |
-| [Claude Code](https://github.com/anthropics/claude-code) | Anthropic | Agent Teams, 29 hooks, plugins |
+| [Claude Code](https://github.com/anthropics/claude-code) | Anthropic | Agent teams, lifecycle hooks, plugins |
 | [Codex](https://openai.com/codex/) | OpenAI | Parallel agents, Computer Use |
-| [Grok Build](https://x.ai/news/grok-build-cli) | xAI | 8 parallel sub-agents, Git worktree isolation |
-| [GitHub Copilot](https://github.com/features/copilot) | Microsoft | Agent Mode, Agent Merge, Cloud Sessions |
+| [Grok Build](https://grok.com/news/grok-build-cli) | xAI | Parallel subagents, Git worktree isolation |
+| [GitHub Copilot](https://github.com/features/copilot) | Microsoft | IDE and CLI, cloud agent |
 | [Antigravity](https://antigravity.google/) | Google | Agent-first IDE, Managed Agents, [`/swarm`](https://antigravity.google/docs/swarm/) (Preview, multiple agents divide the work from a single prompt) |
 | [OpenCode](https://opencode.ai/) | Anomaly | Open-source, model-agnostic |
 
 :::note
-Claude Code supports a 1M-token context window (GA in March 2026). On the Max, Team, and Enterprise plans it can work across an entire large codebase in a single session; check the [official docs](https://claude.com/blog/1m-context-ga) for supported models and conditions.
+[Claude Code 1M-token context availability](https://claude.com/resources/articles/1m-context-ga) varies by model and plan.
 :::
 
 ---
@@ -214,8 +216,8 @@ Claude Code supports a 1M-token context window (GA in March 2026). On the Max, T
 
 | Area | Details |
 | --- | --- |
-| **Cost** | Loop execution consumes 10–100× tokens. Per-task budgets, loop limits, model tiering required |
-| **Evaluation** | Task success rate, tool selection accuracy, hallucination rate |
+| **Cost** | Measure per-task costs and set budgets and iteration limits for repeated model and tool calls |
+| **Evaluation** | Task success rate, tool selection accuracy, hallucination rate. Use provider evaluation tools |
 | **Observability** | OpenTelemetry-based tracing. Agent-specific metrics in [LLMOps](../../ai/llmops/) |
 | **Security** | Prompt injection, privilege escalation, data exfiltration, infinite loops. Details in [AI Security](../../security/ai-security/) |
 
@@ -253,9 +255,9 @@ Claude Code supports a 1M-token context window (GA in March 2026). On the Max, T
 ## References
 
 - [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/)
-- [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Entra Agent Registry](https://learn.microsoft.com/entra/agent-id/identity-platform/what-is-agent-registry)
+- [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html) · [Google Agent Registry](https://docs.cloud.google.com/agent-registry/overview) · [Microsoft Agent 365 Agent Registry](https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview)
 - [Microsoft Foundry Agents](https://learn.microsoft.com/azure/ai-foundry/agents/)
 - [Gemini Agent Platform](https://cloud.google.com/products/agent-builder)
-- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://github.com/google-a2a/A2A)
+- [MCP](https://modelcontextprotocol.io/) · [MCP 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [A2A](https://a2a-protocol.org/dev/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/)
 - [Kiro](https://kiro.dev/) · [Claude Code](https://github.com/anthropics/claude-code) · [Codex](https://openai.com/codex/)
 - Proactive agents: [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) · [Microsoft Copilot (Home, Code, Autopilot)](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) · [AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-quick-always-on-agents-sharper-feed-enterprise-controls/) · [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/) · [OpenAI DevDay 2026](https://openai.com/devday/2026/) · [Claude Duet](https://claude.com/resources/articles/claude-duet)

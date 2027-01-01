@@ -13,10 +13,10 @@ Cloud sustainability is a **shared responsibility** between vendor and customer.
 
 | Vendor | Tool | Features |
 | --- | --- | --- |
-| AWS | [Customer Carbon Footprint Tool](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-ccft.html) | Per-account carbon emissions dashboard. Breaks down Scope 1/2/3 |
-| Azure | [Emissions Impact Dashboard](https://learn.microsoft.com/azure/carbon-optimization/view-emissions) | Integrates with Microsoft Sustainability Manager. Per-region carbon intensity |
+| AWS | [AWS Sustainability](https://docs.aws.amazon.com/sustainability/latest/userguide/what-is-sustainability.html) | Scope 1/2/3 (LBM/MBM) and water tracking, API/CSV (CCFT deprecated June 30, 2026) |
+| Azure | [Carbon optimization in Azure](https://learn.microsoft.com/azure/carbon-optimization/overview) | Per-subscription/resource/location emissions, recommendations, API/CSV (Emissions Impact Dashboard retiring March 31, 2027) |
 | Google Cloud | [Carbon Footprint](https://cloud.google.com/carbon-footprint) | Per-project emissions. Publishes per-region carbon index (CFE%) |
-| OCI | [Sustainability dashboard](https://www.oracle.com/corporate/citizenship/sustainability/) | Per-region energy efficiency reports |
+| OCI | [Carbon Emissions Analysis](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/emissions-management.htm) | Power-based (location/market) and spend-based estimates, CSV and Usage API |
 
 ## Sustainable Design Principles
 
@@ -24,10 +24,10 @@ Cloud sustainability is a **shared responsibility** between vendor and customer.
 
 Each region has a different power mix (share of renewable energy). Workloads with flexible latency requirements can choose regions with lower carbon intensity.
 
-- **AWS** — reported achieving its 100% renewable energy matching goal for operational power in 2023 (reported as sustained in subsequent years). Check per-account emissions with the [Customer Carbon Footprint Tool](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-ccft.html)
-- **Azure** — check Microsoft's public sustainability disclosures for progress on renewable energy and carbon goals. Track emissions with the [Emissions Impact Dashboard](https://learn.microsoft.com/azure/carbon-optimization/view-emissions)
+- **AWS** — matched 100% operational electricity with renewable energy from 2023 through 2025 (3rd consecutive year). Check emissions via [AWS Sustainability](https://docs.aws.amazon.com/sustainability/latest/userguide/what-is-sustainability.html) without billing permissions
+- **Azure** — see Microsoft sustainability disclosures for goals. Track emissions and reduction recommendations with [Carbon optimization in Azure](https://learn.microsoft.com/azure/carbon-optimization/overview)
 - **Google Cloud** — publishes per-region CFE (Carbon-Free Energy) percentages, with a goal of 24/7 carbon-free energy by 2030
-- **OCI** — check Oracle's public disclosures for per-region renewable energy goals and status (e.g., EU regions). Cloud Advisor provides sustainability recommendations
+- **OCI** — achieved 100% annual renewable electricity matching in 2025; targets 100% carbon-free electricity for custom AI data centers by 2035 and net-zero by 2050. Track emissions with [Carbon Emissions Analysis](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/emissions-management.htm) (Cloud Advisor provides cost, performance, and availability recommendations)
 
 ### Resource Efficiency
 
@@ -36,7 +36,7 @@ Each region has a different power mix (share of renewable energy). Workloads wit
 | **Right-sizing** | Eliminate overprovisioning. Scale down based on CPU/memory utilization | Resource savings = energy savings |
 | **Scheduling** | Stop dev environments during off-hours | Eliminates idle resources |
 | **Serverless/managed services** | Shared infrastructure increases density | Higher energy efficiency than dedicated servers |
-| **Efficient instances** | Choose Arm-based (Graviton, Ampere, Tau) | Lower power consumption for equivalent performance |
+| **Efficient instances** | Choose Arm-based (AWS Graviton, Azure Cobalt, Google Cloud Axion, OCI Ampere) | Lower power consumption for equivalent performance |
 | **Data retention policy** | Delete unnecessary data, move to cold storage | Storage energy savings |
 
 ### Green Architecture Patterns
@@ -99,18 +99,20 @@ They have much in common, but not always:
 
 ## Checklist
 
-- [ ] Have you enabled the vendor carbon emissions dashboard (e.g., Customer Carbon Footprint Tool) and tracked monthly trends?
+- [ ] Have you enabled the vendor carbon emissions dashboard (e.g., AWS Sustainability, Carbon optimization in Azure) and tracked monthly trends?
 - [ ] Have you applied scheduling to automatically stop dev/test environments during off-hours?
-- [ ] Do you prioritize Arm-based instances (Graviton, Ampere) for compatible workloads?
+- [ ] Do you prioritize Arm-based instances (Graviton, Cobalt, Axion, Ampere) for compatible workloads?
 
 ## References
 
 ### AWS
 
+- [AWS Sustainability User Guide](https://docs.aws.amazon.com/sustainability/latest/userguide/what-is-sustainability.html)
 - [AWS Sustainability Pillar (Well-Architected)](https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html)
 
 ### Azure
 
+- [Carbon optimization in Azure](https://learn.microsoft.com/azure/carbon-optimization/overview)
 - [Azure Well-Architected — Sustainability](https://learn.microsoft.com/azure/well-architected/sustainability/)
 
 ### Google Cloud
@@ -120,7 +122,8 @@ They have much in common, but not always:
 
 ### OCI
 
-- [Oracle Cloud Sustainability](https://www.oracle.com/corporate/citizenship/sustainability/)
+- [OCI Emissions Management (Carbon Emissions Analysis)](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/emissions-management.htm)
+- [Oracle Environmental and Social Impact (Planet)](https://www.oracle.com/social-impact/planet/)
 
 ### Standards and Community
 

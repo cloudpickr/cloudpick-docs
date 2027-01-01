@@ -23,7 +23,7 @@ from dataclasses import dataclass, asdict
 
 
 # chunk-review-1: 청크 분할 리뷰(안건 F) 도입 — 이전 정책의 리뷰 결과는 모두 무효화한다.
-POLICY_VERSION = "editorial-contract-53618d6+chunk-review-1"
+POLICY_VERSION = "editorial-contract-53618d6+chunk-review-3"
 
 
 @dataclass(frozen=True)

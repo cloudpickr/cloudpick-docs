@@ -38,7 +38,7 @@ The designation criteria are assessed comprehensively across:
 - A CTPP headquartered outside the EU must establish an EU subsidiary within 12 months of designation (serving as the EU coordination point)
 - Pay an annual oversight fee to the ESAs
 - Subject to direct Lead Overseer oversight, including ICT risk management and governance assessments, information requests, general investigations, on-site inspections, and recommendations (DORA Articles 33–35)
-- Exposure to periodic penalty payments for non-compliance with oversight measures (up to 1% of average daily worldwide turnover in the preceding business year, for up to six months; previously only financial entities were directly regulated, whereas under DORA designated vendors are also subject to direct oversight)
+- Exposure to periodic penalty payments for non-compliance with oversight measures (up to 1% of average daily worldwide turnover in the preceding business year, imposed per day until compliance and for up to six months; previously only financial entities were directly regulated, whereas under DORA designated vendors are also subject to direct oversight)
 
 ## Core ICT Risk Management Requirements
 

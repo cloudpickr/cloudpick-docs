@@ -164,33 +164,33 @@ AIコーディングエージェント(Claude Code、Copilot、Codex)がCI/CDパ
 | 順位 | 脅威 | 変更点 |
 | --- | --- | --- |
 | LLM01 | **プロンプトインジェクション** | 依然として1位。間接インジェクション事例を強化 |
-| LLM02 | **機密情報の露出** | システムプロンプトの漏洩を明示的に含む |
-| LLM05 | **不適切な出力処理** | エージェントのツール呼び出し結果の検証不足を強調 |
-| LLM09 | **過度な消費(Unbounded Consumption)** | エージェントループによるコスト暴走を追加 |
-| 新規 | **ベクター/埋め込みの脆弱性** | RAGパイプラインのベクターストア操作の脅威 |
+| LLM02 | **機密情報の露出** | システムプロンプトの漏洩は別項目（LLM07）として分離 |
+| LLM05 | **不適切な出力処理** | LLM出力を下流システムへ渡す前の検証・サニタイズ不足 |
+| LLM10 | **過度な消費(Unbounded Consumption)** | 制御されない推論リクエストによるリソース・コストの消費 |
+| LLM08 | **ベクター/埋め込みの脆弱性** | RAGパイプラインのベクターストア操作の脅威 |
 
 ### EU AI Act — AIセキュリティ関連スケジュール
 
 | 日付 | 適用内容 |
 | --- | --- |
 | **2025年8月2日** | GPAI(汎用AI)モデル提供者の義務適用 — 技術文書、学習データの透明性、著作権ポリシー |
-| **2026年8月2日** | 第50条の透明性義務が発効(合成コンテンツ・ディープフェイクの表示) + GPAI制裁権限の発動。**高リスクAI(Annex III)義務はDigital Omnibusにより2027.12.2に延期** ([EU AI Act全文](https://artificialintelligenceact.eu/)、[詳細](../../eu/nis2-ai-act/)) |
+| **2026年8月2日** | 第50条の透明性義務が発効(合成コンテンツ・ディープフェイクの表示) + GPAI制裁権限の発動。**高リスクAI(Annex III)義務はDigital Omnibusにより2027.12.2に延期** ([EU AI Act全文](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)、[詳細](../../eu/nis2-ai-act/)) |
 
 **クラウド運用への影響:**
 
 - GPAIモデルを使用する場合、ベンダーが提供する**モデルカード(Model Card)** と透明性文書を確認する必要があります
-- 生成AIの出力物(画像・オーディオ・動画・テキスト)は第50条に基づき機械可読な表示が必要です(既存の市場投入済みシステムは2026.12.2まで猶予)
+- 生成AIの出力物(画像・オーディオ・動画・テキスト)は第50条に基づき機械可読な表示が必要です(2026.8.2より前に市場投入されたシステムの猶予も2026.12.2に終了)
 - 高リスクに分類されたAIシステムは、ロギング、人間による監督、リスク評価が法的義務となります(適用時点は2027.12に延期されましたが、準備は早期着手を推奨)
-- Bedrock、Azure AI、Vertex AIはいずれもEU AI Act準拠のためのガバナンス機能を拡張中です
+- 利用するAIプラットフォーム(Bedrock、Azure AI、Vertex AIなど)が提供するEU AI Act関連の文書とガバナンス機能を確認します
 
 ### 監査基準フレームワーク
 
 | フレームワーク | 用途 |
 | --- | --- |
 | **ISO/IEC 42001** | AIマネジメントシステム認証 — AIガバナンスの全体フレームワーク |
-| **NIST AI RMF** | AIリスク管理フレームワーク。2026年4月に重要インフラプロファイル案を発表 |
+| **NIST AI RMF** | AIリスク管理フレームワーク(AI RMF 1.0)。2026年12月9日に初の改訂案(SI RMF 2.0)を公開、意見募集は2027年2月8日まで。重要インフラプロファイルは2026年4月のコンセプトノート段階 |
 | **NIST AI 100-2** | [敵対的機械学習の分類体系](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (2025年3月最終版)。GenAI攻撃クラス(プロンプトインジェクション、学習データ汚染、モデル抽出)を含む |
-| **SOC 2 + AIマッピング** | AI特化のSOC 2コントロールマッピング (ベンダー別BAAを含む) |
+| **SOC 2 + AIマッピング** | AI特化のSOC 2コントロールマッピング |
 
 ## 関連ドキュメント
 
@@ -210,9 +210,9 @@ AIコーディングエージェント(Claude Code、Copilot、Codex)がCI/CDパ
 
 ### Google Cloud
 
-- [Google Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/)
+- [Google AI原則](https://ai.google/principles/)
 
 ### 標準とコミュニティ
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

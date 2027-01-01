@@ -164,33 +164,33 @@ Threat areas newly emphasized in the 2025 update.
 | Rank | Threat | Change |
 | --- | --- | --- |
 | LLM01 | **Prompt injection** | Still #1. Strengthened coverage of indirect injection cases |
-| LLM02 | **Sensitive information disclosure** | Explicitly includes system prompt leakage |
-| LLM05 | **Improper output handling** | Emphasizes the lack of validation of agent tool call results |
-| LLM09 | **Unbounded consumption** | Added cost runaway caused by agent loops |
-| New | **Vector/embedding weaknesses** | Threats from manipulating the RAG pipeline's vector store |
+| LLM02 | **Sensitive information disclosure** | System prompt leakage is split out as a separate entry (LLM07) |
+| LLM05 | **Improper output handling** | Insufficient validation and sanitization of LLM output before it is passed downstream |
+| LLM10 | **Unbounded consumption** | Resource and cost consumption from uncontrolled inference requests |
+| LLM08 | **Vector/embedding weaknesses** | Threats from manipulating the RAG pipeline's vector store |
 
 ### EU AI Act — AI Security-Related Timeline
 
 | Date | Applicable requirement |
 | --- | --- |
 | **August 2, 2025** | GPAI (general-purpose AI) model provider obligations take effect — technical documentation, training data transparency, copyright policy |
-| **August 2, 2026** | Article 50 transparency obligations take effect (marking of synthetic content and deepfakes) + GPAI sanction powers activate. **High-risk AI (Annex III) obligations were deferred to 2027.12.2 by the Digital Omnibus** ([full EU AI Act text](https://artificialintelligenceact.eu/), [details](../../eu/nis2-ai-act/)) |
+| **August 2, 2026** | Article 50 transparency obligations take effect (marking of synthetic content and deepfakes) + GPAI sanction powers activate. **High-risk AI (Annex III) obligations were deferred to 2027.12.2 by the Digital Omnibus** ([full EU AI Act text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [details](../../eu/nis2-ai-act/)) |
 
 **Impact on cloud operations:**
 
 - If you use a GPAI model, you must review the **Model Card** and transparency documentation the vendor provides
-- Generative AI outputs (images, audio, video, text) require machine-readable marking under Article 50 (systems already on the market have a grace period until 2026.12.2)
+- Generative AI outputs (images, audio, video, text) require machine-readable marking under Article 50 (the grace period for systems placed on the market before 2026.8.2 also ended on 2026.12.2)
 - For AI systems classified as high-risk, logging, human oversight, and risk assessment become legal obligations (application was deferred to 2027.12, but early preparation is recommended)
-- Bedrock, Azure AI, and Vertex AI are all expanding governance features to support EU AI Act compliance
+- Check the EU AI Act documentation and governance features offered by the AI platform you use (Bedrock, Azure AI, Vertex AI, and others)
 
 ### Audit Standards Frameworks
 
 | Framework | Purpose |
 | --- | --- |
 | **ISO/IEC 42001** | AI management system certification — an overall framework for AI governance |
-| **NIST AI RMF** | AI risk management framework. Published a draft critical infrastructure profile in April 2026 |
+| **NIST AI RMF** | AI risk management framework (AI RMF 1.0). First revision draft (SI RMF 2.0) released 2026.12.9, with comments accepted until 2027.02.08. The critical infrastructure profile is at the concept note stage (2026.04) |
 | **NIST AI 100-2** | [Adversarial machine learning taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (finalized March 2025). Covers GenAI attack classes (prompt injection, training data poisoning, model extraction) |
-| **SOC 2 + AI mapping** | AI-specific SOC 2 control mapping (including vendor BAAs) |
+| **SOC 2 + AI mapping** | AI-specific SOC 2 control mapping |
 
 ## Related Documents
 
@@ -210,9 +210,9 @@ Threat areas newly emphasized in the 2025 update.
 
 ### Google Cloud
 
-- [Google Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/)
+- [Google AI Principles](https://ai.google/principles/)
 
 ### Standards and Community
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

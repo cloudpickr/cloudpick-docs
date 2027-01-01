@@ -164,33 +164,33 @@ AI 코딩 에이전트(Claude Code, Copilot, Codex)가 CI/CD 파이프라인에 
 | 순위 | 위협 | 변경 사항 |
 | --- | --- | --- |
 | LLM01 | **프롬프트 인젝션** | 여전히 1위. 간접 인젝션 사례 강화 |
-| LLM02 | **민감 정보 노출** | 시스템 프롬프트 유출을 명시적으로 포함 |
-| LLM05 | **부적절한 출력 처리** | 에이전트 도구 호출 결과의 검증 부재 강조 |
-| LLM09 | **과도한 소비(Unbounded Consumption)** | 에이전트 루프에 의한 비용 폭주 추가 |
-| 신규 | **벡터/임베딩 취약점** | RAG 파이프라인의 벡터 스토어 조작 위협 |
+| LLM02 | **민감 정보 노출** | 시스템 프롬프트 유출은 별도 항목(LLM07)으로 분리 |
+| LLM05 | **부적절한 출력 처리** | LLM 출력을 하위 시스템에 전달하기 전 검증·정화 부족 |
+| LLM10 | **과도한 소비(Unbounded Consumption)** | 통제되지 않은 추론 요청에 따른 자원·비용 소모 |
+| LLM08 | **벡터/임베딩 취약점** | RAG 파이프라인의 벡터 스토어 조작 위협 |
 
 ### EU AI Act — AI 보안 관련 일정
 
 | 날짜 | 적용 내용 |
 | --- | --- |
 | **2025.08.02** | GPAI(범용 AI) 모델 제공자 의무 적용 — 기술 문서, 학습 데이터 투명성, 저작권 정책 |
-| **2026.08.02** | 제50조 투명성 의무 발효(합성 콘텐츠·딥페이크 표시) + GPAI 제재 권한 발동. **고위험 AI(Annex III) 의무는 Digital Omnibus로 2027.12.2로 연기** ([EU AI Act 전문](https://artificialintelligenceact.eu/), [상세](../../eu/nis2-ai-act/)) |
+| **2026.08.02** | 제50조 투명성 의무 발효(합성 콘텐츠·딥페이크 표시) + GPAI 제재 권한 발동. **고위험 AI(Annex III) 의무는 Digital Omnibus로 2027.12.2로 연기** ([EU AI Act 전문](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [상세](../../eu/nis2-ai-act/)) |
 
 **클라우드 운영 시 영향:**
 
 - GPAI 모델을 사용하는 경우, 벤더가 제공하는 **모델 카드(Model Card)** 와 투명성 문서를 확인해야 합니다
-- 생성형 AI 출력물(이미지·오디오·비디오·텍스트)은 제50조에 따라 기계 판독 가능한 표시가 필요합니다(기존 출시 시스템은 2026.12.2까지 유예)
+- 생성형 AI 출력물(이미지·오디오·비디오·텍스트)은 제50조에 따라 기계 판독 가능한 표시가 필요합니다(2026.8.2 이전 출시 시스템의 유예도 2026.12.2에 종료)
 - 고위험으로 분류된 AI 시스템은 로깅, 인간 감독, 위험 평가가 법적 의무가 됩니다(적용 시점은 2027.12로 연기되었으나 준비는 조기 착수 권장)
-- Bedrock, Azure AI, Vertex AI 모두 EU AI Act 준수를 위한 거버넌스 기능을 확장 중입니다
+- 사용하는 AI 플랫폼(Bedrock, Azure AI, Vertex AI 등)이 제공하는 EU AI Act 관련 문서와 거버넌스 기능을 확인합니다
 
 ### 감사 기준 프레임워크
 
 | 프레임워크 | 용도 |
 | --- | --- |
 | **ISO/IEC 42001** | AI 관리 시스템 인증 — AI 거버넌스 전체 프레임워크 |
-| **NIST AI RMF** | AI 위험 관리 프레임워크. 2026.04에 핵심 인프라 프로파일 초안 발표 |
+| **NIST AI RMF** | AI 위험 관리 프레임워크(AI RMF 1.0). 2026.12.9 첫 개정 초안(SI RMF 2.0) 공개, 의견 접수 2027.02.08까지. 핵심 인프라 프로파일은 2026.04 컨셉 노트 단계 |
 | **NIST AI 100-2** | [적대적 머신러닝 분류체계](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (2025.3 최종). GenAI 공격 클래스(프롬프트 인젝션, 학습 데이터 오염, 모델 추출) 포함 |
-| **SOC 2 + AI 매핑** | AI 특화 SOC 2 컨트롤 매핑 (벤더별 BAA 포함) |
+| **SOC 2 + AI 매핑** | AI 특화 SOC 2 컨트롤 매핑 |
 
 ## 관련 문서
 
@@ -210,9 +210,9 @@ AI 코딩 에이전트(Claude Code, Copilot, Codex)가 CI/CD 파이프라인에 
 
 ### Google Cloud
 
-- [Google Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/)
+- [Google AI 원칙](https://ai.google/principles/)
 
 ### 표준 및 커뮤니티
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

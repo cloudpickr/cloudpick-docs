@@ -32,7 +32,7 @@ description: "L4/L7/グローバルロードバランサー、SSL/TLS処理、�
 | --- | --- | --- |
 | AWS | ALB（Application Load Balancer） | パス/ホストベースルーティング、WebSocket、gRPC |
 | AWS | ELB for Envoy | マネージドEnvoyプロキシ。利用者の設定とコントロールプレーンに対応し、利用者のVPC内で実行 |
-| Azure | Application Gateway | v2（Standard_v2/WAF_v2、v1は2026年4月廃止）。WAF統合可能 |
+| Azure | Application Gateway | v2（Standard_v2/WAF_v2、v1は2026年4月廃止）。WAF統合可能。デュアルスタック（IPv4/IPv6）v2での[WAF IPv6検査](https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-faq)がGA（2026.12；IPv6専用および既存IPv4専用からのデュアルスタック変換は非対応、IPv6ジオベースカスタムルールは機能登録が必要） |
 | Google Cloud | Application Load Balancer（旧HTTP(S) LB） | グローバル（単一Anycast IP）またはリージョン |
 | OCI | OCI Load Balancer | L7。パス/ホストベースルーティング、SSL終端 |
 

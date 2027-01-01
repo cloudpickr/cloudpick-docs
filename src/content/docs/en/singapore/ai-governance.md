@@ -52,13 +52,13 @@ In response to the growing spread of agentic AI following the release of the gen
 
 ## AI Verify — A Testing Framework and Foundation
 
-**AI Verify** is an AI governance testing framework and software toolkit that IMDA and the PDPC released as an MVP for international pilot use in **May 2022**, before it was open-sourced in **June 2023**. Alongside this, IMDA launched the independent non-profit **AI Verify Foundation** in **June 2023** to dedicate itself to running the open-source community (legally, it is a separate non-profit entity, not a subsidiary of IMDA).
+**AI Verify** is an AI governance testing framework and software toolkit that IMDA and the PDPC released as an MVP for international pilot use in **May 2022**, before it was open-sourced in **June 2023**. Alongside this, IMDA launched the non-profit **AI Verify Foundation** in **June 2023** to run the open-source community (the foundation is a wholly owned subsidiary of IMDA).
 
-The AI Verify testing framework evaluates AI systems against the following **11 AI governance principles**:
+The AI Verify testing framework evaluates AI systems against the following **11 AI governance principles**. Since its May 2025 update, it can be applied to generative AI as well as traditional AI.
 
 Transparency, explainability, repeatability, safety, security, robustness, fairness, data governance, accountability, human agency and oversight, and inclusive growth/societal and environmental well-being.
 
-This set of principles is mapped to major international frameworks — including the US NIST AI RMF, the Hiroshima Process International Code of Conduct, and ISO/IEC 42001 — from the EU, G7, OECD, and US, allowing for cross-referencing. The AI Verify Foundation counts AWS, Dell, Google, IBM, Microsoft, Red Hat, and Salesforce among its premier members. The foundation operates the following programs. They include **Project Moonshot** (a large language model evaluation toolkit), the **Global AI Assurance Sandbox** (a real-world generative AI testing environment), and the **AI Tester Accreditation Programme**, Asia's first third-party test-lab accreditation program.
+The framework is aligned with principles from ASEAN, the EU, the OECD, and the US, and is mapped to the US NIST AI RMF, the Hiroshima Process International Code of Conduct, ISO/IEC 42001, and others. The AI Verify Foundation counts AWS, Dell, Google, IBM, Microsoft, Red Hat, and Salesforce among its premier members. The foundation operates the following programs. They include **Project Moonshot** (a large language model evaluation toolkit), the **Global AI Assurance Sandbox** (a real-world generative AI testing environment), and the **AI Tester Accreditation Programme**, which accredits third-party testing providers.
 
 ## IMDA's Approach — Tools Over Regulation
 

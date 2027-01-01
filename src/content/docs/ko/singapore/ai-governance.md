@@ -52,13 +52,13 @@ IMDA·PDPC는 2019년 **Model AI Governance Framework**(전통적 AI 대상, 민
 
 ## AI Verify — 테스팅 프레임워크와 재단
 
-**AI Verify**는 IMDA·PDPC가 **2022년 5월** MVP로 국제 파일럿에 공개한 AI 거버넌스 테스팅 프레임워크·소프트웨어 툴킷으로, **2023년 6월** 오픈소스로 전환되었습니다. 이와 함께 IMDA는 **2023년 6월** 오픈소스 커뮤니티 운영을 전담할 독립 비영리 재단 **AI Verify Foundation**을 출범시켰습니다(법적으로는 IMDA의 자회사가 아니라 별도의 비영리 법인입니다).
+**AI Verify**는 IMDA·PDPC가 **2022년 5월** MVP로 국제 파일럿에 공개한 AI 거버넌스 테스팅 프레임워크·소프트웨어 툴킷으로, **2023년 6월** 오픈소스로 전환되었습니다. 이와 함께 IMDA는 **2023년 6월** 오픈소스 커뮤니티 운영을 맡을 비영리 재단 **AI Verify Foundation**을 출범시켰습니다(이 재단은 IMDA의 완전 자회사입니다).
 
-AI Verify 테스팅 프레임워크는 다음 **11대 AI 거버넌스 원칙**을 기준으로 AI 시스템을 평가합니다.
+AI Verify 테스팅 프레임워크는 다음 **11대 AI 거버넌스 원칙**을 기준으로 AI 시스템을 평가합니다. 2025년 5월 개정으로 전통적 AI뿐 아니라 생성형 AI에도 적용할 수 있습니다.
 
 투명성, 설명 가능성, 반복 가능성(Repeatability), 안전성, 보안, 견고성(Robustness), 공정성, 데이터 거버넌스, 책임성, 인간의 개입과 감독(Human Agency and Oversight), 포용적 성장·사회적·환경적 웰빙.
 
-이 원칙 체계는 EU·G7·OECD·미국 등 주요 국제 프레임워크(미국 NIST AI RMF, 히로시마 프로세스 국제 행동강령, ISO/IEC 42001 등)와 매핑되어 상호 참조가 가능하도록 설계되었습니다. AI Verify Foundation은 AWS·Dell·Google·IBM·Microsoft·Red Hat·Salesforce 등을 프리미어 멤버로 두고 있습니다. 이 재단이 운영하는 프로그램은 다음과 같습니다. 대규모 언어모델 평가 툴킷 **Project Moonshot**, 실환경 생성형 AI 테스트 환경인 **Global AI Assurance Sandbox**, 아시아 최초의 제3자 테스트기관 인증 프로그램인 **AI Tester Accreditation Programme** 등입니다.
+이 프레임워크는 아세안·EU·OECD·미국의 원칙과 방향을 맞추고, 미국 NIST AI RMF, 히로시마 프로세스 국제 행동강령, ISO/IEC 42001 등과 매핑되어 있습니다. AI Verify Foundation은 AWS·Dell·Google·IBM·Microsoft·Red Hat·Salesforce 등을 프리미어 멤버로 두고 있습니다. 이 재단이 운영하는 프로그램은 다음과 같습니다. 대규모 언어모델 평가 툴킷 **Project Moonshot**, 실환경 생성형 AI 테스트 환경인 **Global AI Assurance Sandbox**, 제3자 테스트기관 인증 프로그램인 **AI Tester Accreditation Programme** 등입니다.
 
 ## IMDA의 접근 — 규제보다 도구
 

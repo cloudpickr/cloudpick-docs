@@ -67,7 +67,7 @@ Cost optimization specific to GPU training/inference infrastructure (capacity re
 
 ### AWS Ops Agent for FinOps [Preview]
 
-[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent; in Preview per the [official documentation](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)) is the FinOps specialty of [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (formerly AWS DevOps Agent). Configured once at the AWS Organization level from the management account or a delegated administrator account, it investigates cost anomalies across member accounts, answers natural-language cost questions, runs recurring cost reports, and can deliver investigation reports to Slack or Jira.
+[AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (formerly AWS FinOps Agent; in Preview per the [official documentation](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)) is the FinOps specialty of [AWS Ops Agent](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/) (formerly AWS DevOps Agent). Configured once at the AWS Organization level from the management account or a delegated administrator account, it investigates cost anomalies across member accounts, answers natural-language cost questions, runs recurring cost reports, and can post task results to Slack or create Jira issues from findings.
 
 Alongside it, [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/about-aws/whats-new/2026/11/data-hub-billing-cost-management-preview/) (Preview) provides a managed data layer with 13 months of hourly, resource-level cost and usage data in the CUR 2.0 schema without requiring a separate cost data pipeline, enabling the FinOps agent to query cost and usage changes by resource or tag directly with SQL (available to the FinOps agent in preview).
 
@@ -76,7 +76,7 @@ Alongside it, [AWS Billing and Cost Management Data Hub](https://aws.amazon.com/
 | Anomaly investigation & Q&A | Investigates cost anomalies from AWS Cost Anomaly Detection events, analyzes root causes, and answers natural-language cost questions |
 | Organization-wide setup | Configured once across an entire AWS Organization from the management account or a delegated administrator account |
 | Data Hub integration (Preview) | Queries 13 months of hourly, resource-level CUR 2.0 data via SQL to analyze cost changes by resource or tag |
-| Delivery & integration | Runs recurring reports, delivers investigation reports to Slack or Jira, and integrates with AWS Ops Agent chat |
+| Delivery & integration | Runs recurring reports, posts results to Slack, creates Jira issues, and integrates with AWS Ops Agent chat |
 | Status | Preview (reorganized as AWS Ops Agent for FinOps in 2026-12) |
 
 ## Practical Rollout Order
@@ -184,19 +184,19 @@ Showback/Chargeback requires accurate cost attribution.
 
 [FOCUS (FinOps Open Cost and Usage Specification)](https://focus.finops.org/) is a multi-cloud cost data standardization spec led by the FinOps Foundation. It unifies the differing cost data formats across vendors into a single schema, enabling consistent cost analysis in multi-cloud environments.
 
-**FOCUS v1.2** ([ratified 2025-05-29](https://focus.finops.org/focus-specification/)) strengthened support for SaaS/PaaS, virtual currency (e.g., tokens), and multi-currency normalization. Changes particularly relevant to AI/ML cost analysis include:
+[FOCUS 1.5 was ratified on December 3, 2026](https://focus.finops.org/what-is-focus/). Key changes include:
 
-- **Virtual currency** lifecycle and unit-price comparison use cases for tokens and similar units (tracking input/output token billing patterns)
-- `PricingCurrency`-family columns to normalize national currencies and units like tokens
-- Commitment/discount-related columns to track committed discounts such as GPU reservations
+- The SKU Price dataset (Preview) lists public and negotiated prices for use before purchase.
+- Properties in `SkuPriceDetails` support price comparisons by model, token direction, and prompt caching.
+- `PrincipalId`, `CredentialId`, and `RequesterDetails` identify who made the request.
 
-For column definitions and vendor export support coverage, refer to the [FOCUS spec](https://focus.finops.org/focus-specification/) and each CSP's export documentation.
+For column definitions and vendor export support coverage, refer to the [FOCUS spec](https://focus.finops.org/docs/specification/v1-5/) and each CSP's export documentation.
 
 | Vendor | FOCUS support status |
 | --- | --- |
-| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-columns-cur2.html) (a separate export from CUR 2.0) |
-| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/) |
-| Google Cloud | [BigQuery cost export (FOCUS-compatible)](https://cloud.google.com/billing/docs/how-to/export-data-bigquery-tables) |
+| AWS | [Data Exports — FOCUS 1.2 with AWS columns](https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-focus-1-2-aws-columns.html) (a separate export from CUR 2.0) |
+| Azure | [Cost Management FOCUS export](https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus) (1.0 and 1.2 Preview) |
+| Google Cloud | [BigQuery FOCUS cost export](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export) (Preview, read-only linked dataset) |
 | OCI | [Cost Report (FOCUS supported)](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costusagereportsoverview.htm) |
 
 ---

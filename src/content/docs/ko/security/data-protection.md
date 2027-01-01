@@ -84,8 +84,8 @@ PQC 전환은 수년이 걸리는 프로젝트입니다. 지금 당장 모든 �
 | 벤더 | 제품 | GPU 기밀 컴퓨팅 | 참고 |
 | --- | --- | --- | --- |
 | AWS | [Nitro Enclaves](https://aws.amazon.com/ec2/nitro/nitro-enclaves/) | — (Nitro 아키텍처 자체가 하이퍼바이저 격리) | [AWS Nitro](https://aws.amazon.com/ec2/nitro/) |
-| Azure | [Confidential VMs (AMD SEV-SNP, Intel TDX)](https://learn.microsoft.com/azure/confidential-computing/) | **NCC H100 v5** — NVIDIA H100 기밀 GPU | [Azure Confidential Computing](https://azure.microsoft.com/solutions/confidential-compute/) |
-| Google Cloud | [Confidential VMs (AMD SEV, Intel TDX)](https://cloud.google.com/confidential-computing) | **A3 Confidential VM** — H100 기밀 GPU | [GCP Confidential Computing](https://cloud.google.com/confidential-computing/docs) |
+| Azure | [Confidential VMs (AMD SEV-SNP, Intel TDX)](https://learn.microsoft.com/azure/confidential-computing/) | **NCCadsH100v5** — NVIDIA H100 기밀 GPU (AMD SEV-SNP) | [Azure Confidential Computing](https://azure.microsoft.com/solutions/confidential-compute/) |
+| Google Cloud | [Confidential VMs (AMD SEV, SEV-SNP, Intel TDX)](https://cloud.google.com/confidential-computing) | **A3 High** — H100 기밀 GPU (Intel TDX), **G4** — RTX PRO 6000 (AMD SEV) | [GCP Confidential Computing](https://cloud.google.com/confidential-computing/docs) |
 | OCI | [Confidential Computing (AMD SEV)](https://docs.oracle.com/en-us/iaas/Content/Compute/References/confidential_compute.htm) | — | [OCI Compute](https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm) |
 
 **주요 활용 사례:**
@@ -94,7 +94,7 @@ PQC 전환은 수년이 걸리는 프로젝트입니다. 지금 당장 모든 �
 - 데이터 주권이 엄격한 워크로드 (소버린 클라우드 + 기밀 컴퓨팅 조합)
 
 :::note
-기밀 컴퓨팅을 활용한 AI 워크로드 보호는 [AI 보안 — 기밀 AI 추론](../../security/ai-security/)을, 데이터 주권 관련 소버린 클라우드는 [랜딩존 — 소버린 랜딩존](../../governance/landing-zone/#소버린-랜딩존-sovereign-landing-zone)을 참고하세요.
+AI 워크로드 고유의 보안 위협과 가드레일은 [AI 보안](../../security/ai-security/)을, 데이터 주권 관련 소버린 클라우드는 [랜딩존 — 소버린 랜딩존](../../governance/landing-zone/#소버린-랜딩존-sovereign-landing-zone)을 참고하세요.
 :::
 
 ## 워크로드 보안
@@ -114,7 +114,7 @@ Security Groups/NSG/Firewall Rules 등 네트워크 방화벽의 벤더별 비�
 | 벤더 | 제품 | 비고 |
 | --- | --- | --- |
 | AWS | [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) | ALB/CloudFront/API Gateway에 연결. 관리형 규칙 + 커스텀 규칙 |
-| Azure | [Azure WAF](https://learn.microsoft.com/azure/web-application-firewall/overview) (Front Door / App Gateway) | OWASP CRS 3.2 기본 제공. 정책 기반 관리 |
+| Azure | [Azure WAF](https://learn.microsoft.com/azure/web-application-firewall/overview) (Front Door / App Gateway) | 관리형 DRS 제공(최신 2.2, OWASP CRS 3.3.4 기반). 정책 기반 관리. App Gateway v2 WAF의 IPv6 검사는 [로드밸런서](../../networking/load-balancer/) 참고 |
 | Google Cloud | [Cloud Armor](https://cloud.google.com/armor/docs) | DDoS + WAF 통합. 사전 구성된 WAF 규칙 + 적응형 보호(ML) |
 | OCI | [OCI WAF](https://docs.oracle.com/en-us/iaas/Content/WAF/home.htm) | Load Balancer/Edge 연동. OWASP 규칙 세트 제공 |
 
@@ -122,14 +122,14 @@ Security Groups/NSG/Firewall Rules 등 네트워크 방화벽의 벤더별 비�
 
 [OWASP Top 10](https://owasp.org/Top10/)은 웹 애플리케이션의 가장 흔한 보안 위협을 정리한 업계 표준입니다. 각 벤더의 WAF는 이 위협에 대응하는 **관리형 규칙 세트**를 제공합니다.
 
-아래는 OWASP Top 10 중 **WAF 규칙으로 완화 가능한 주요 항목**을 발췌한 것입니다:
+아래는 OWASP Top 10:2025 중 **WAF 규칙으로 완화 가능한 주요 항목**을 발췌한 것입니다:
 
 | OWASP Top 10 위협 | WAF 규칙 대응 | 벤더별 관리형 규칙 |
 | --- | --- | --- |
-| A01 — Broken Access Control | 경로 탐색, 강제 브라우징 차단 | AWS Managed Rules (Core), Azure CRS, Cloud Armor 사전 구성 규칙 |
-| A03 — Injection (SQL/XSS) | SQL Injection, XSS 패턴 매칭 | AWS SQLi/XSS Rule Group, Azure CRS, Cloud Armor `sqli-v33-stable` |
-| A05 — Security Misconfiguration | 알려진 취약 경로 차단 | AWS Known Bad Inputs, Azure CRS |
-| A06 — Vulnerable Components | 알려진 CVE 익스플로잇 차단 | AWS Managed Rules (CVE), Azure Bot Manager |
+| A01 — Broken Access Control | 경로 탐색, 강제 브라우징 차단 | AWS Managed Rules (Core), Azure DRS, Cloud Armor 사전 구성 규칙 |
+| A02 — Security Misconfiguration | 알려진 취약 경로 차단 | AWS Known Bad Inputs, Azure DRS |
+| A03 — Software Supply Chain Failures | 알려진 CVE 익스플로잇 차단 | AWS Known Bad Inputs(Log4j 등), Azure DRS `MS-ThreatIntel-CVEs` |
+| A05 — Injection (SQL/XSS) | SQL Injection, XSS 패턴 매칭 | AWS SQLi/XSS Rule Group, Azure DRS, Cloud Armor `sqli-v33-stable` |
 | A07 — Authentication Failures | 브루트포스, 크리덴셜 스터핑 차단 | AWS Account Takeover Prevention, Azure Rate Limiting |
 
 #### 관리형 규칙 vs 커스텀 규칙
@@ -139,7 +139,7 @@ Security Groups/NSG/Firewall Rules 등 네트워크 방화벽의 벤더별 비�
 | **관리 주체** | 벤더 또는 보안 파트너가 업데이트 | 사용자가 직접 작성·유지 |
 | **적합한 경우** | OWASP Top 10 기본 방어, 빠른 적용 | 애플리케이션 특화 로직, 비즈니스 규칙 |
 | **업데이트** | 새 위협 발견 시 벤더가 자동 업데이트 | 사용자가 직접 업데이트 |
-| **비용** | 규칙 그룹당 과금 (AWS), 기본 포함 (Azure/Google Cloud/OCI) | 규칙 수에 따라 과금 |
+| **비용** | AWS는 2027.02.01부터 규칙 그룹 요금 폐지(보호 리소스·요청 기준, 프리미엄 규칙 그룹은 추가 요금). 그 외 벤더는 요금제별 상이 | AWS는 2027.02.01부터 규칙 요금 폐지. 그 외 벤더는 요금제별 상이 |
 
 **실무 권장:**
 

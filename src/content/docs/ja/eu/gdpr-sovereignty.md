@@ -19,13 +19,13 @@ GDPR第5章（Chapter V）は、EU域外への個人データ移転に対して�
 
 | メカニズム | 説明 |
 | --- | --- |
-| **十分性認定（Adequacy Decision）** | EU欧州委員会が特定国の個人データ保護水준をGDPRと同等と認めた場合、その国への移転には追加の保護措置が不要 |
+| **十分性認定（Adequacy Decision）** | EU欧州委員会が特定国の個人データ保護水準をGDPRと同等と認めた場合、その国への移転には追加の保護措置が不要 |
 | **標準契約条項（SCC、Standard Contractual Clauses）** | 十分性認定のない国へ移転する際に契約当事者間で締結する、EU欧州委員会承認の標準条項。2021年改訂版が現行基準 |
 | **BCR（Binding Corporate Rules）** | 多国籍企業グループ内部の移転に適用される拘束力のある社内規則 |
 
 ### 主な十分性認定の現況（日本、韓国、英国、米国DPFなど）
 
-EU欧州委員会は日本（2019年）、韓国（2021年12月）、英国、スイス、カナダ、米国（EU-US Data Privacy Framework、2023年）など主要な貿易相手国に対して**十分性認定**を採択しています。
+EU欧州委員会は日本（2019年）、韓国（2021年12月）、英国（2025年12月更新）、スイス、カナダ（商業組織）、米国（EU-US Data Privacy Framework、2023年）、ブラジル（2026年1月）など主要な貿易相手国に対して**十分性認定**を採択しています。
 
 :::caution
 **十分性認定は原則としてEU域内から当該国への移転（EU→対象国）方向に適用されます。** つまり、EUから十分性認定国へ個人データを移転する際にはSCCなどの別途の保護措置なしに移転が可能ですが、逆方向で非EU企業がEU居住者の個人データを直接収集・処理する場合（GDPR第3条の域外適用対象）には、GDPR自体の遵守義務が別途適用されます。十分性認定はGDPR遵守義務そのものを免除するものではありません。
@@ -37,8 +37,9 @@ EU欧州委員会は日本（2019年）、韓国（2021年12月）、英国、�
 
 **EU Data Boundary**は、Microsoftが推進してきたデータレジデンシー強化のイニシアチブで、EU・EFTA顧客のデータをEU/EFTA域内でのみ保存・処理することを目標としています。
 
-- **2023年1月**: 第1段階 — Microsoft 365、Dynamics 365、Power Platformなど中核クラウドサービスの顧客データ・仮名化された個人データをEU域内に保存
-- **2025年2月26日**: 完成（第3段階） — サポートログ、ケースノートなど**プロフェッショナルサービスデータ**（Professional Services Data）までEU/EFTA域内保存に拡張、データレジデンシー・透明性強化の完了を発表（ただし、一部の運用上制限された域外アクセス・転送の例外は、文書化された条件の下で残っています）
+- **2023年1月**: 第1段階 — Microsoft 365、Dynamics 365、Power Platform、Azureなど中核クラウドサービスの顧客データをEU/EFTA域内で保存・処理
+- **2024年1月**: 第2段階 — 仮名化された個人データ（pseudonymized personal data）までEU/EFTA域内の保存・処理に拡張
+- **2025年2月26日**: 第3段階（完成） — サポートログ、ケースノートなど**プロフェッショナルサービスデータ**（Professional Services Data）までEU/EFTA域内保存に拡張完了を発表（ただし、グローバルセキュリティ対応など制限された例外転送は文書化された条件の下で残っています）
 
 他のベンダーも同様の方向でリージョン内データ処理の保証を拡大していますが、「EU Data Boundary」という名称と範囲（プロフェッショナルサービスデータを含む）はMicrosoft固有のイニシアチブです。他ベンダーのEUリージョンデータレジデンシー保証範囲は、各ベンダーの契約文書（DPA）で個別に確認する必要があります。
 
@@ -85,7 +86,7 @@ EUCSは現時点では任意（voluntary）の認証ですが、NIS2とData Act�
 - [EUR-Lex — GDPR (Regulation (EU) 2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [EU欧州委員会 — 十分性認定Q&A（韓国）](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [EU欧州委員会 — データ保護十分性認定リスト](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
-- [EDPB — 韓国十分性認定草案意見](https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en)
+- [EDPB — 韓国十分性認定草案意見（Opinion 32/2021）](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
 - [Microsoft — EU Data Boundary完成発表（2025.2）](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloudリリース発表（2026.1）](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [Microsoft — 欧州主権ソリューション発表（2025.6）](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)

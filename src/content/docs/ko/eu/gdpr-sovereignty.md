@@ -25,7 +25,7 @@ GDPR 제5장(Chapter V)은 EU 역외로의 개인정보 이전에 별도의 안�
 
 ### 주요 적정성 결정 현황 (한국, 일본, 영국, 미국 DPF 등)
 
-EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국, 스위스, 캐나다, 미국(EU-US Data Privacy Framework, 2023) 등 주요 교역국에 대해 **적정성 결정**을 채택했습니다.
+EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국(2025년 12월 갱신), 스위스, 캐나다(상업 조직), 미국(EU-US Data Privacy Framework, 2023), 브라질(2026년 1월) 등 주요 교역국에 대해 **적정성 결정**을 채택했습니다.
 
 :::caution
 **적정성 결정은 원칙적으로 EU → 대상국 이전 방향에 적용됩니다.** 즉 EU에서 적정성 인정 국가로 개인정보를 이전할 때는 SCC 등 별도 안전장치 없이 이전이 가능하지만, 반대 방향으로 비EU 기업이 EU 거주자의 개인정보를 직접 수집·처리하는 경우(GDPR 제3조 역외적용 대상)에는 GDPR 자체의 준수 의무가 별도로 적용됩니다. 적정성 결정이 GDPR 준수 의무 자체를 면제해주는 것은 아닙니다.
@@ -37,8 +37,9 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국, 스위스, �
 
 **EU Data Boundary**는 Microsoft가 추진해 온 데이터 레지던시 강화 이니셔티브로, EU·EFTA 고객의 데이터를 EU/EFTA 역내에서만 저장·처리하는 것을 목표로 합니다.
 
-- **2023년 1월**: 1단계 — Microsoft 365, Dynamics 365, Power Platform 등 핵심 클라우드 서비스의 고객 데이터·가명처리된 개인정보를 EU 역내 저장
-- **2025년 2월 26일**: 완성(3단계) — 지원 로그, 케이스 노트 등 **전문 서비스 데이터(Professional Services Data)** 까지 EU/EFTA 역내 저장으로 확장, 데이터 레지던시·투명성 강화 완료 발표 (단, 일부 운영상 제한된 역외 접근·전송 예외는 문서화된 조건 하에 남아 있음)
+- **2023년 1월**: 1단계 — Microsoft 365, Dynamics 365, Power Platform, Azure 등 핵심 클라우드 서비스의 고객 데이터를 EU/EFTA 역내에서 저장·처리
+- **2024년 1월**: 2단계 — 가명처리된 개인정보(pseudonymized personal data)까지 EU/EFTA 역내 저장·처리로 확장
+- **2025년 2월 26일**: 3단계(완성) — 지원 로그, 케이스 노트 등 **전문 서비스 데이터(Professional Services Data)** 까지 EU/EFTA 역내 저장으로 확장 완료 발표 (단, 글로벌 보안 대응 등 제한된 예외 전송은 문서화된 조건 하에 남아 있음)
 
 다른 벤더들도 유사한 방향의 리전 내 데이터 처리 보장을 확장하고 있으나, "EU Data Boundary"라는 명칭과 범위(전문 서비스 데이터 포함)는 Microsoft 고유의 이니셔티브입니다. 다른 벤더의 EU 리전 데이터 레지던시 보장 범위는 각 벤더의 계약 문서(DPA)에서 개별 확인이 필요합니다.
 
@@ -85,7 +86,7 @@ EUCS는 아직 자발적(voluntary) 인증이지만, NIS2와 Data Act(2024년 1�
 - [EUR-Lex — GDPR (Regulation (EU) 2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [EU 집행위원회 — 적정성 결정 Q&A (한국)](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [EU 집행위원회 — 데이터 보호 적정성 결정 목록](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
-- [EDPB — 한국 적정성 결정 초안 의견](https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en)
+- [EDPB — 한국 적정성 결정 초안 의견 (Opinion 32/2021)](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
 - [Microsoft — EU Data Boundary 완성 발표 (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [Microsoft — 유럽 주권 솔루션 발표 (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)

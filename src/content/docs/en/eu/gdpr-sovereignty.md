@@ -25,7 +25,7 @@ Chapter V of the GDPR requires separate safeguards for transfers of personal dat
 
 ### Adequacy Decisions Overview (Japan, Korea, UK, US DPF, etc.)
 
-The European Commission has adopted **adequacy decisions** for key trading partners including Japan (2019), the Republic of Korea (December 2021), the United Kingdom, Switzerland, Canada, and the United States (EU-US Data Privacy Framework, 2023).
+The European Commission has adopted **adequacy decisions** for key trading partners including Japan (2019), the Republic of Korea (December 2021), the United Kingdom (renewed December 2025), Switzerland, Canada (commercial organizations), the United States (EU-US Data Privacy Framework, 2023), and Brazil (January 2026).
 
 :::caution
 **Adequacy decisions apply in principle to transfers from the EU to the recipient country (EU → destination country).** In other words, personal data can be transferred from the EU to an adequacy-recognized country without additional safeguards such as SCCs. However, in the reverse direction, where a non-EU company directly collects or processes personal data of individuals in the EU (subject to GDPR Article 3 extraterritorial reach), GDPR compliance obligations apply directly. An adequacy decision does not exempt a company from GDPR compliance obligations themselves.
@@ -37,8 +37,9 @@ When a global enterprise uses cloud services in an EU region to process EU custo
 
 The **EU Data Boundary** is a data-residency initiative that Microsoft has pursued, aimed at storing and processing the data of EU/EFTA customers only within the EU/EFTA.
 
-- **January 2023**: Phase 1 — customer data and pseudonymized personal data for core cloud services such as Microsoft 365, Dynamics 365, and Power Platform stored within the EU
-- **February 26, 2025**: Completion (Phase 3) — extended to **Professional Services Data**, including support logs and case notes, storing them within the EU/EFTA as well; Microsoft announced the completion of enhanced data residency and transparency (though some limited operational exceptions for cross-border access/transfer remain under documented conditions)
+- **January 2023**: Phase 1 — customer data for core cloud services including Microsoft 365, Dynamics 365, Power Platform, and Azure stored and processed within the EU/EFTA
+- **January 2024**: Phase 2 — expanded EU/EFTA storage and processing to include pseudonymized personal data
+- **February 26, 2025**: Phase 3 (completion) — extended to **Professional Services Data**, including support logs and case notes, storing them within the EU/EFTA as well (though limited exceptions such as global security response transfers remain under documented conditions)
 
 Other vendors are expanding similar in-region data-processing guarantees, but the "EU Data Boundary" name and its scope (which includes Professional Services Data) are specific to Microsoft's initiative. The scope of EU-region data-residency guarantees for other vendors must be verified individually in each vendor's contractual documentation (the DPA).
 
@@ -85,7 +86,7 @@ EUCS remains a voluntary certification for now, but NIS2 and the Data Act (in fo
 - [EUR-Lex — GDPR (Regulation (EU) 2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [European Commission — Adequacy Decision Q&A (Korea)](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [European Commission — List of Data Protection Adequacy Decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
-- [EDPB — Opinion on the Draft Korea Adequacy Decision](https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en)
+- [EDPB — Opinion on the Draft Korea Adequacy Decision (Opinion 32/2021)](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
 - [Microsoft — EU Data Boundary Completion Announcement (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud Launch Announcement (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
 - [Microsoft — Announcing European Sovereign Solutions (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)

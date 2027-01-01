@@ -44,20 +44,20 @@ FinOps는 단순히 비용을 줄이는 활동이 아닙니다. 필요한 곳에
 
 ### AI 비용 거버넌스
 
-AI 워크로드(LLM API 호출, GPU 학습/추론)는 전통적 클라우드 비용과 **근본적으로 다른 과금 구조**(토큰 기반, 모델별 가격 차이, 에이전트 루프에 의한 비결정적 소비)를 가집니다. 기존 FinOps의 사이징·예약 레버가 그대로 적용되지 않으므로 별도의 거버넌스가 필요합니다.
+AI 비용은 배포 방식에 따라 다릅니다. 자체 호스팅 GPU에는 사이징과 약정이 적용될 수 있고, 관리형 LLM API에서는 모델 가격, 입력·출력 토큰, 에이전트 호출 횟수를 함께 관리합니다.
 
 | 항목 | 기존 클라우드 비용 | AI 비용 |
 | --- | --- | --- |
-| 과금 단위 | 시간, GB, 요청 수 | 토큰(입력/출력), GPU-시간, 에이전트 세션 |
-| 예측 가능성 | 리소스 수 × 단가로 추정 | 프롬프트 길이, 에이전트 루프 수에 따라 비결정적 |
+| 과금 단위 | 시간, GB, 요청 수 | 입력·출력 토큰 또는 GPU 시간 등 배포 방식별 단위 |
+| 예측에 쓰는 값 | 리소스 수, 사용량, 단가 | 모델 단가, 프롬프트 길이, 호출 횟수 또는 GPU 사용량 |
 | 최적화 레버 | 사이징, 예약, 스팟, 미사용 제거 | 모델 계층화, 토큰 예산, 프롬프트 캐싱, 서킷 브레이커 |
 
 **실무 대응:**
 
 - **태스크별 토큰 예산** — 에이전트/API 호출마다 최대 토큰 한도 설정
-- **모델 계층화** — 간단한 분류는 경량 모델(GPT-6 Luna, Haiku), 복잡한 추론은 고성능 모델
+- **모델 계층화** — 분류는 경량 모델부터 검토하고, 복잡한 추론에는 작업별 평가 결과에 따라 모델 선택
 - **프롬프트 캐싱** — 반복되는 시스템 프롬프트를 캐싱하여 입력 토큰 절감
-- **비용 태그** — AI 워크로드를 별도 태그(`ai:true`, `model:claude-fable-5`)로 분리 추적
+- **비용 태그** — AI 워크로드를 별도 태그(`ai:true`, `model:classifier`)로 분리 추적
 - **모델별 비용 배분** — AWS Cost Categories 규칙에서 Amazon Bedrock의 모델·모델 제공사·추론 유형·기능 속성으로 비용을 팀별로 배분(2026-12, 추가 요금 없음)
 - **플랫폼 내장 비용 제어** — [Microsoft Foundry 비용 제어](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)(Public Preview)처럼 프로젝트·모델 배포·에이전트·호스팅 에이전트 세션 단위로 지출·토큰 예산을 설정하고 임계치 도달 시 알림 또는 요청 차단을 적용(Preview 범위는 GPT·OpenAI o-시리즈 모델의 모델 토큰으로 한정되며, 타사 모델·PTU·도구/컴퓨트 비용은 제외)
 
@@ -99,7 +99,7 @@ FinOps를 처음 시작할 때는 도구를 많이 도입하기보다, 비용을
 
 - **태그/라벨 정책** — 모든 리소스에 팀, 환경, 비용 센터를 태깅하여 비용 귀속을 명확히 합니다.
 - **비용 대시보드** — 벤더별 비용 분석 도구(AWS Cost Explorer, Azure Cost Management, Google Cloud Billing)로 일별/주별 추세를 시각화합니다.
-- **이상 탐지 알림** — 예산 초과나 급격한 비용 증가 시 즉시 알림을 받도록 설정합니다.
+- **비용 알림** — 예산 임계값 알림과 비용 이상 탐지 알림을 각각 설정합니다. 알림 시점에는 비용 데이터 집계 지연을 고려합니다.
 - **FOCUS 스펙 활용** — 멀티클라우드 환경에서는 FinOps FOCUS 표준으로 벤더 간 비용 데이터를 통합합니다.
 
 ### 태그/라벨 정책 설계
@@ -270,10 +270,10 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 
 | 벤더 | 서비스 |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · 비용 데이터 조기 제공 옵션(Prioritize timeliness, 2026-12: 일반적으로 비용의 95%가 사용 후 14시간 내 CUR·FOCUS 내보내기에 도착) |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [Prioritize timeliness](https://docs.aws.amazon.com/cost-management/latest/userguide/cost-data-delivery.html) (일반 고객의 비용 95%가 사용 후 24시간 내 탐지 서비스에 표시되며, CUR·FOCUS 내보내기는 14시간 기준) |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
-| Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
-| OCI | [OCI Monitoring 알람 기반 구성](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |
+| Google Cloud | [Cloud Billing Cost Anomaly Detection](https://docs.cloud.google.com/billing/docs/how-to/manage-anomalies) |
+| OCI | [OCI Cost Anomaly Detection](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanomalydetectionoverview.htm) |
 
 ### 탐지 시 확인할 것
 
@@ -285,7 +285,7 @@ Google Cloud에서는 Google Cloud 콘솔에서 Compute Engine 온디맨드 예�
 ## 자주 하는 실수
 
 - **태그 없이 리소스 생성** — 태그가 없으면 비용을 팀/서비스/환경에 귀속시킬 수 없어, 누가 얼마를 쓰는지 파악이 불가능합니다.
-- **예산 알림 미설정** — 예산 알림 없이 운영하면 비정상적인 비용 증가를 수 주 후 청구서에서야 발견하게 됩니다.
+- **예산 알림 미설정** — 지출이 임계값을 넘었을 때 대응할 기회를 놓칠 수 있습니다.
 - **약정 과대 구매** — 사용 패턴을 충분히 분석하지 않고 큰 약정을 구매하면, 미사용분이 낭비되고 유연성을 잃습니다.
 
 ## 체크리스트

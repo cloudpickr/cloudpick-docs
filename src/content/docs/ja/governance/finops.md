@@ -44,20 +44,20 @@ FinOpsは単にコストを削減する活動ではありません。必要な�
 
 ### AIコストガバナンス
 
-AIワークロード（LLM API呼び出し、GPU学習/推論）は、従来のクラウドコストとは**根本的に異なる課金構造**（トークンベース、モデルごとの価格差、エージェントループによる非決定的な消費）を持ちます。既存のFinOpsのサイジング・リザーブドのレバーがそのまま適用できないため、別途のガバナンスが必要です。
+AIのコストはデプロイ方式によって異なります。セルフホストのGPUにはサイジングとコミットメントを適用できます。マネージドLLM APIでは、モデル料金、入出力トークン数、エージェントの呼び出し回数を合わせて管理します。
 
 | 項目 | 従来のクラウドコスト | AIコスト |
 | --- | --- | --- |
-| 課金単位 | 時間、GB、リクエスト数 | トークン（入力/出力）、GPU時間、エージェントセッション |
-| 予測可能性 | リソース数 × 単価で推定 | プロンプト長、エージェントループ数に応じて非決定的 |
+| 課金単位 | 時間、GB、リクエスト数 | 入出力トークンやGPU時間など、デプロイ方式ごとの単位 |
+| 予測に使う値 | リソース数、使用量、単価 | モデル単価、プロンプト長、呼び出し回数、GPU使用量など |
 | 最適化レバー | サイジング、リザーブド、スポット、未使用削除 | モデル階層化、トークン予算、プロンプトキャッシング、サーキットブレーカー |
 
 **実務での対応:**
 
 - **タスク別トークン予算** — エージェント/API呼び出しごとに最大トークン上限を設定
-- **モデル階層化** — 単純な分類は軽量モデル（GPT-6 Luna、Haiku）、複雑な推論は高性能モデル
+- **モデルの使い分け** — 分類には軽量モデルから検討し、複雑な推論にはタスク別の評価結果に基づいてモデルを選択
 - **プロンプトキャッシング** — 繰り返されるシステムプロンプトをキャッシュして入力トークンを削減
-- **コストタグ** — AIワークロードを別タグ（`ai:true`、`model:claude-fable-5`）で分離追跡
+- **コストタグ** — AIワークロードを別タグ（`ai:true`、`model:classifier`）で分離追跡
 - **モデル別コスト配分** — AWS Cost Categories のルールで Amazon Bedrock のモデル・モデルプロバイダー・推論タイプ・機能の属性を使い、コストをチームごとに配分（2026年12月、追加料金なし）
 - **プラットフォーム組み込みコスト制御** — [Microsoft Foundryコスト制御](https://learn.microsoft.com/azure/foundry/concepts/cost-controls)（Public Preview）のようにプロジェクト・モデルデプロイ・エージェント・ホスト型エージェントセッション単位で支出・トークン予算を設定し、閾値到達時にアラートまたはリクエスト遮断を適用（Preview範囲はGPT・OpenAI oシリーズモデルのモデルトークンに限定され、他社モデル・PTU・ツール/コンピュート費用は対象外）
 
@@ -99,7 +99,7 @@ FinOpsを始めて導入する際は、ツールを数多く導入するより�
 
 - **タグ/ラベルポリシー** — すべてのリソースにチーム、環境、コストセンターをタグ付けし、コストの帰属を明確にします。
 - **コストダッシュボード** — ベンダー別のコスト分析ツール(AWS Cost Explorer、Azure Cost Management、Google Cloud Billing)で日次/週次の傾向を可視化します。
-- **異常検知アラート** — 予算超過や急激なコスト増加時に即座に通知を受け取れるよう設定します。
+- **コストアラート** — 予算のしきい値とコスト異常のアラートを個別に設定します。通知のタイミングにはコストデータの集計遅延を考慮します。
 - **FOCUS仕様の活用** — マルチクラウド環境では、FinOps FOCUS標準でベンダー間のコストデータを統合します。
 
 ### タグ/ラベルポリシーの設計
@@ -270,10 +270,10 @@ Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマ
 
 | ベンダー | サービス |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) ・コストデータの早期提供オプション（Prioritize timeliness、2026年12月: 通常コストの95%が利用後14時間以内にCUR・FOCUSエクスポートへ到着） |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [Prioritize timeliness](https://docs.aws.amazon.com/cost-management/latest/userguide/cost-data-delivery.html) （一般的な顧客のコストの95%が利用後24時間以内に検知サービスに表示され、CUR・FOCUSへのエクスポートは14時間以内） |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
-| Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
-| OCI | [OCI Monitoring アラームベースの構成](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |
+| Google Cloud | [Cloud Billing Cost Anomaly Detection](https://docs.cloud.google.com/billing/docs/how-to/manage-anomalies) |
+| OCI | [OCI Cost Anomaly Detection](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanomalydetectionoverview.htm) |
 
 ### 検知時に確認すべきこと
 
@@ -285,7 +285,7 @@ Google Cloudでは、Google CloudコンソールでCompute Engineのオンデマ
 ## よくある間違い
 
 - **タグなしでリソースを作成する** — タグがなければコストをチーム/サービス/環境に帰属させることができず、誰がいくら使っているか把握できません。
-- **予算アラート未設定** — 予算アラートなしで運用すると、異常なコスト増加を数週間後に請求書で初めて発見することになります。
+- **予算アラートを設定しない** — 支出がしきい値を超えた際に対応する機会を逃す可能性があります。
 - **コミットの過剰購入** — 使用パターンを十分に分析せず大きなコミットを購入すると、未使用分が浪費され柔軟性を失います。
 
 ## チェックリスト

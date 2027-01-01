@@ -44,20 +44,20 @@ Tracking unit economics lets you verify whether costs scale linearly with traffi
 
 ### AI Cost Governance
 
-AI workloads (LLM API calls, GPU training/inference) have a **fundamentally different billing structure** than traditional cloud costs — token-based pricing, per-model price differences, and nondeterministic consumption driven by agent loops. Because the traditional FinOps levers of rightsizing and reservations don't directly apply, separate governance is needed.
+AI costs depend on the deployment model. Rightsizing and commitments can apply to self-hosted GPUs. For managed LLM APIs, manage model rates, input and output tokens, and the number of agent calls.
 
 | Item | Traditional cloud cost | AI cost |
 | --- | --- | --- |
-| Billing unit | Hours, GB, request count | Tokens (input/output), GPU-hours, agent sessions |
-| Predictability | Estimated by resource count × unit price | Nondeterministic, depending on prompt length and agent loop count |
+| Billing unit | Hours, GB, request count | Deployment-specific units, such as input/output tokens or GPU-hours |
+| Forecast inputs | Resource count, usage, and unit prices | Model rates, prompt length, number of calls, or GPU usage |
 | Optimization levers | Rightsizing, reservations, spot, removing unused resources | Model tiering, token budgets, prompt caching, circuit breakers |
 
 **Practical responses:**
 
 - **Per-task token budgets** — set maximum token limits per agent/API call
-- **Model tiering** — use lightweight models (GPT-6 Luna, Haiku) for simple classification, high-performance models for complex reasoning
+- **Model tiering** — start by evaluating lightweight models for classification and select models for complex reasoning based on task-level evaluations
 - **Prompt caching** — cache recurring system prompts to reduce input token cost
-- **Cost tags** — track AI workloads separately with dedicated tags (`ai:true`, `model:claude-fable-5`)
+- **Cost tags** — track AI workloads separately with dedicated tags (`ai:true`, `model:classifier`)
 - **Per-model cost allocation** — AWS Cost Categories rules can allocate Amazon Bedrock costs to teams by model, model provider, inference type, and feature attributes (December 2026, no additional charge)
 - **Platform-native cost controls** — set spending or token budgets per project, model deployment, agent, or hosted agent session and alert or block requests at thresholds, such as [Microsoft Foundry cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls) (Public Preview; preview scope is limited to model tokens for GPT and OpenAI o-series models, excluding third-party models, PTU deployments, and tool/compute charges)
 
@@ -99,7 +99,7 @@ Before cutting costs, you must first accurately understand **where and how much 
 
 - **Tag/label policy** — tag every resource with team, environment, and cost center to clarify cost attribution.
 - **Cost dashboards** — visualize daily/weekly trends using vendor-specific cost analysis tools (AWS Cost Explorer, Azure Cost Management, Google Cloud Billing).
-- **Anomaly detection alerts** — set up alerts to fire immediately on budget overruns or sharp cost increases.
+- **Cost alerts** — configure budget threshold alerts and cost anomaly alerts separately. Account for billing data delays when setting alert expectations.
 - **Use the FOCUS spec** — in multi-cloud environments, use the FinOps FOCUS standard to unify cost data across vendors.
 
 ### Designing Tag/Label Policy
@@ -271,10 +271,10 @@ A capability that uses machine learning to automatically detect abnormal cost in
 
 | Vendor | Service |
 | --- | --- |
-| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · early cost data delivery option (Prioritize timeliness, December 2026: 95% of typical costs arrive in CUR and FOCUS exports within 14 hours of usage) |
+| AWS | [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [Prioritize timeliness](https://docs.aws.amazon.com/cost-management/latest/userguide/cost-data-delivery.html) (95% of a typical customer’s costs appear in detection within 24 hours of usage and in CUR/FOCUS exports within 14 hours) |
 | Azure | [Microsoft Cost Management — Anomaly Detection](https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges) |
-| Google Cloud | [Recommender / Cost Anomaly Detection](https://cloud.google.com/billing/docs/how-to/manage-anomalies) |
-| OCI | [OCI Monitoring alarm-based configuration](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) |
+| Google Cloud | [Cloud Billing Cost Anomaly Detection](https://docs.cloud.google.com/billing/docs/how-to/manage-anomalies) |
+| OCI | [OCI Cost Anomaly Detection](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanomalydetectionoverview.htm) |
 
 ### What to Check on Detection
 
@@ -286,7 +286,7 @@ A capability that uses machine learning to automatically detect abnormal cost in
 ## Common Mistakes
 
 - **Creating resources without tags** — untagged resources can't be attributed to a team/service/environment, making it impossible to determine who's spending what.
-- **Not setting budget alerts** — without budget alerts, abnormal cost increases are only discovered weeks later on the bill.
+- **Skipping budget alerts** — teams can miss the chance to respond when spend crosses a threshold.
 - **Over-purchasing commitments** — buying large commitments without sufficiently analyzing usage patterns wastes the unused portion and loses flexibility.
 
 ## Checklist

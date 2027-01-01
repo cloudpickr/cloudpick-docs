@@ -7,14 +7,14 @@ description: "Covers the tier system, operating bodies, hyperscaler certificatio
 
 ## Overview
 
-MTCS (Multi-Tier Cloud Security) is a cloud security certification scheme enacted as Singapore Standard **SS 584**. It was developed by the Information Technology Standards Committee (ITSC), with support from the Infocomm Media Development Authority (IMDA) and Enterprise Singapore, and is presented as the world's first multi-tiered cloud security standard, distinguishing cloud security levels across several tiers.
+MTCS (Multi-Tier Cloud Security) is a cloud security certification scheme enacted as Singapore Standard **SS 584**. It was developed under the IT Standards Committee (ITSC) for cloud service providers (CSPs) and, when published in 2013, was presented as the world's first cloud security standard covering multiple tiers of security. The Infocomm Media Development Authority (IMDA) provides guidance on the certification scheme and the list of certified services.
 
-First enacted in 2013, it went through SS 584:2015, and the current version is **SS 584:2020**, which strengthened alignment with ISO/IEC 27001:2013 and added control items addressing recent security concepts such as zero trust and continuous monitoring.
+After its first publication in 2013 and later revisions, the current standard is **SS 584:2026**. The Singapore Standards eShop lists SS 584:2026 with status Current, and names the Information Technology Standards Committee as the responsible committee. IMDA states that SS 584:2020 has been superseded by SS 584:2026, and advises CSPs certified to SS 584:2020 to check with their certification body on when and how to transition. The 2026 edition incorporates developments in cloud technology and recent security and resilience risks.
 
-Certification is assessed by MTCS Certifying Bodies (CBs) accredited by the Singapore Accreditation Council (SAC). Certificates are valid for three years and must undergo an annual surveillance audit to remain in effect.
+Certification is assessed by certification bodies accredited by the Singapore Accreditation Council (SAC) for the MTCS Certification Scheme. IMDA states that MTCS certification is valid for three years, with a surveillance audit each year.
 
 :::note
-Rather than being a legally mandated barrier to entry, MTCS is better understood as a national standard-based framework (SS 584) that functions as **a widely required qualification in public procurement and financial-sector vendor due diligence**. In government cloud procurement issued by IMDA (such as the Government Commercial Cloud), MTCS certification is commonly specified as a requirement.
+Rather than being a legally mandated single barrier to entry, MTCS is better understood as a national standard-based framework (SS 584) that **may be required in public procurement and financial-sector vendor due diligence**. The government cloud hosting platform, GCC (Government on Commercial Cloud), is operated by GovTech. Required certifications and scope can differ by tender, so the conditions of the individual bid should be checked.
 :::
 
 ## Tier Structure (Level 1–3)

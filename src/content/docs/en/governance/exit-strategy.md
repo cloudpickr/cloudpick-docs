@@ -17,7 +17,7 @@ An important misconception:
 
 [AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud-fsi/vendor-lockin.html) states the same position — *"Avoiding lock-in depends more on an organization's people and processes than on technical decisions."*
 
-## Four Dimensions of Lock-in
+## Five Dimensions of Lock-in
 
 | Dimension | Description | Examples |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Where possible, choose **industry-standard open-source interfaces**.
 | --- | --- | --- |
 | Container orchestration | Kubernetes (EKS/AKS/GKE/OKE) | ECS, Service Fabric |
 | Relational database | PostgreSQL/MySQL compatible (Aurora PostgreSQL, Cloud SQL) | Cosmos DB proprietary API, DynamoDB |
-| Cache | Valkey/Redis compatible (ElastiCache, Cache for Redis) | Vendor-proprietary cache |
+| Cache | Valkey/Redis compatible (ElastiCache, Azure Managed Redis, Memorystore) | Vendor-proprietary cache |
 | Message queue | Kafka compatible (MSK, Event Hubs for Kafka) | SQS, Service Bus |
 | Container images | OCI standard images (ECR, ACR, Artifact Registry) | Vendor-specific deployment formats |
 | Authentication | OIDC/SAML | Vendor-specific SDK authentication |
@@ -101,7 +101,7 @@ Abstraction has the downside of forcing a "**lowest common denominator**," makin
 
 - **Standard formats** — Parquet, Avro, JSON, CSV
 - **Store regular backups in a neutral location** — a different region/vendor/on-premises
-- **Be aware of egress costs** — egress fees for petabyte-scale data can run into tens of thousands to hundreds of thousands of USD. Note: AWS, Azure, and Google Cloud all waive egress fees when fully migrating to another cloud or on-premises (AWS/Azure March 2024, Google Cloud January 2024). Google Cloud also launched Data Transfer Essentials in September 2025 for EU/UK, waiving ongoing multicloud egress fees in compliance with the EU Data Act
+- **Be aware of egress costs** — egress fees for petabyte-scale data can run into tens of thousands to hundreds of thousands of USD. Note: AWS, Azure, and Google Cloud all waive egress fees when switching to another cloud or on-premises (Google Cloud January 2024, AWS and Azure March 2024; AWS and Google Cloud also cover migrating a specific service without full account closure), and EU Data Act Article 29 prohibits all switching charges starting January 12, 2027. For parallel multicloud transfers in the EU/UK (EEA/EFTA/UK for Azure), Google Cloud offers Data Transfer Essentials at zero charge initially for qualifying traffic (launched September 2025), and Azure offers at-cost data transfer rates
 - **Use offline transfer options** — see [Storage Migration](../../storage/migration/)
 
 ## Exit Execution Plan
@@ -179,7 +179,7 @@ Situations that would trigger an Exit:
 
 ### Standards and Regulations
 
-- [CNCF Cloud Native Trail Map](https://landscape.cncf.io/)
+- [CNCF Cloud Native Landscape](https://landscape.cncf.io/)
 - [EU DORA (Digital Operational Resilience Act)](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESAs CTPP Designation and Oversight Framework](https://www.esma.europa.eu/dora-oversight) — first CTPP designation list published November 2025
 - [Martin Fowler — Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)

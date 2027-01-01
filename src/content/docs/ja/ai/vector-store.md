@@ -63,29 +63,29 @@ graph LR
 
 | ベンダー | 製品 | 特徴 |
 | --- | --- | --- |
-| AWS | [OpenSearch Serverless ベクトルエンジン](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | 大規模ベクトル検索 |
+| AWS | [OpenSearch Serverless ベクトルエンジン](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | スケーラブルなベクトル検索。NextGenコレクションはGA |
 | AWS | [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html) | S3の耐久性 + 低コスト(GA 2025.12、多数のリージョンに対応 — [公式リージョン一覧](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html)) |
 | Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) | ベクトル + キーワード + セマンティックランキング統合 |
-| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector SearchはANNインデックスを提供。Agent Retrieval (旧Vector Search 2.0) はデータとベクトルをまとめて保存・検索 |
-| OCI | [Oracle AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html) | Autonomous AI Databaseに内蔵、SQLで検索 |
+| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector SearchはANNインデックスを提供。Agent Retrieval (GA、旧Vector Search 2.0) はデータとベクトルをまとめて保存・検索 |
+| OCI | [Autonomous AI Vector Database](https://docs.oracle.com/en/cloud/paas/autonomous-vector-database/vecdb/autonomous-ai-vector-database.html) | ベクトル処理向けマネージドDB。SDK、REST、SQLをサポート |
 
 S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必要です。 [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
 
 ### 2. 既存DBのベクトル拡張
 
-既に使用しているDBにベクトル機能を追加する方式です。別途インフラなしで始められます。
+対応バージョンとインデックスタイプを確認して、既存DBにベクトル検索を追加できます。
 
 | ベンダー | 製品 | 特徴 |
 | --- | --- | --- |
 | AWS | [Aurora PostgreSQL (pgvector)](https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-aurora-postgresql-pgvector-vector-storage-similarity-search/) | リレーショナル + ベクトルを1つのDBで |
 | AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html) | ノードベースのValkey 8.2以降とServerlessの対応バージョンでベクトル検索 |
 | Azure | [Cosmos DB ベクトル検索](https://learn.microsoft.com/azure/cosmos-db/vector-search) | グローバル分散 + ベクトル |
-| Google Cloud | [AlloyDB(ベクトル検索)](https://docs.cloud.google.com/alloydb/docs/ai) | PostgreSQL互換 + 高性能 |
+| Google Cloud | [AlloyDB (ベクトル検索)](https://docs.cloud.google.com/alloydb/docs/ai/vector-search-landing) | PostgreSQL互換、pgvectorとScaNNインデックスをサポート |
 | Google Cloud | [Cloud SQL (pgvector)](https://docs.cloud.google.com/sql/docs/postgres/extensions#pgvector) | 簡単に始められる |
 
 ### 3. RAG自動パイプライン
 
-複雑な設定なしに「文書をアップロードすれば自動でベクトル化」してくれるマネージドサービスです。
+マネージドRAGパイプラインは文書の取り込み、インデックス作成、検索をサポートします。エンベディングモデルと検索の設定はサービスによって異なります。
 
 | ベンダー | 製品 | 特徴 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 
 ### エンベディングの次元と保存容量
 
-エンベディングモデルが生成するベクトルのサイズ(次元数)が、保存容量と検索速度を決定します。
+データ型が同じなら、次元数が増えると生のベクトルの保存容量が増えます。実際のインデックスサイズと検索時間は圧縮やインデックス設定にも依存します。
 
 簡単な計算: 1,000,000件 × 1536次元 × 4バイト = **約6GB**
 
@@ -136,13 +136,13 @@ S3 Vectorsのハイブリッド検索には `ENHANCED` インデックスが必�
 | Azure | text-embedding-3-large | 既定は3072、縮小可能 | OpenAIのテキストエンベディング |
 | Google | Gemini Embedding 2 | 既定は3072、縮小可能 (MRL) | Geminiプラットフォームのマルチモーダルエンベディング |
 | Cohere | Embed 4 | 256、512、1024、1536 | マルチモーダル、多言語、OCI/Bedrock |
-| オープンソース | BGE-M3, E5など | 768–1024 | セルフホスティング可能 |
+| オープンソース | BGE-M3、multilingual-e5-large | 両モデルとも1024 | セルフホスティング可能 |
 
 **選定基準:** 実際に検索する言語とデータでモデルを評価し、目標品質を満たす次元数を選びます。互換性のないモデルに移行する場合は、新しいモデルで文書とクエリをエンベディングし、文書インデックスを再構築します。
 
 ### ハイブリッド検索
 
-ベクトル検索は意味に強い一方、製品コード(`SKU-12345`)のような**正確な文字列**には弱いです。**ハイブリッド検索**は、ベクトル検索 + 従来のキーワード検索(BM25)を組み合わせて精度を高めます。
+ハイブリッド検索はベクトル類似性検索とBM25などのキーワード検索を組み合わせます。意味が近い結果と、製品コード (`SKU-12345`) のような正確な語句を含む結果をまとめて探すときに役立ちます。
 
 :::note
 ハイブリッド検索のベンダー別サポート方式、実装パターン、RRFアルゴリズムなどの詳細は[RAG高度なパターン](../../ai/rag-patterns/)を参照してください。

@@ -25,7 +25,7 @@ Chapter V of the GDPR requires separate safeguards for transfers of personal dat
 
 ### Adequacy Decisions Overview (Japan, Korea, UK, US DPF, etc.)
 
-The European Commission has adopted **adequacy decisions** for key trading partners including Japan (2019), the Republic of Korea (December 2021), the United Kingdom, Switzerland, Canada, and the United States (EU-US Data Privacy Framework, 2023).
+The European Commission has adopted **adequacy decisions** for key trading partners including Japan (2019), the Republic of Korea (December 2021), the United Kingdom (renewed December 2025), Switzerland, Canada (commercial organizations), the United States (EU-US Data Privacy Framework, 2023), and Brazil (January 2026).
 
 :::caution
 **Adequacy decisions apply in principle to transfers from the EU to the recipient country (EU → destination country).** In other words, personal data can be transferred from the EU to an adequacy-recognized country without additional safeguards such as SCCs. However, in the reverse direction, where a non-EU company directly collects or processes personal data of individuals in the EU (subject to GDPR Article 3 extraterritorial reach), GDPR compliance obligations apply directly. An adequacy decision does not exempt a company from GDPR compliance obligations themselves.
@@ -37,8 +37,9 @@ When a global enterprise uses cloud services in an EU region to process EU custo
 
 The **EU Data Boundary** is a data-residency initiative that Microsoft has pursued, aimed at storing and processing the data of EU/EFTA customers only within the EU/EFTA.
 
-- **January 2023**: Phase 1 — customer data and pseudonymized personal data for core cloud services such as Microsoft 365, Dynamics 365, and Power Platform stored within the EU
-- **February 26, 2025**: Completion (Phase 3) — extended to **Professional Services Data**, including support logs and case notes, storing them within the EU/EFTA as well; Microsoft announced the completion of enhanced data residency and transparency (though some limited operational exceptions for cross-border access/transfer remain under documented conditions)
+- **January 2023**: Phase 1 — customer data for core cloud services including Microsoft 365, Dynamics 365, Power Platform, and Azure stored and processed within the EU/EFTA
+- **January 2024**: Phase 2 — expanded EU/EFTA storage and processing to include pseudonymized personal data
+- **February 26, 2025**: Phase 3 (completion) — extended to **Professional Services Data**, including support logs and case notes, storing them within the EU/EFTA as well (though limited exceptions such as global security response transfers remain under documented conditions)
 
 Other vendors are expanding similar in-region data-processing guarantees, but the "EU Data Boundary" name and its scope (which includes Professional Services Data) are specific to Microsoft's initiative. The scope of EU-region data-residency guarantees for other vendors must be verified individually in each vendor's contractual documentation (the DPA).
 
@@ -48,10 +49,10 @@ In response to demand to keep not just data storage location but also **operatin
 
 | Vendor | Option | Form | Status |
 | --- | --- | --- | --- |
-| **AWS** | European Sovereign Cloud | Independent region (physically and logically separated from existing AWS regions) | Reached general availability (GA) on January 15, 2026, with Brandenburg, Germany as the first region. Announced a long-term €7.8 billion investment, with plans to expand sovereign Local Zones to Belgium, the Netherlands, and Portugal |
-| **Microsoft** | Bleu (France) / Delos Cloud (Germany) | Partner-operated sovereign cloud (national partner cloud) | Bleu is a joint venture between Orange and Capgemini (targeting SecNumCloud certification); Delos Cloud is an SAP subsidiary. A mutual-support agreement was signed in November 2025, and an MoU between Delos and Microsoft secures Delos's legal right to access Microsoft's cloud code in an emergency (such as a foreign government restricting service) |
+| **AWS** | European Sovereign Cloud | Independent region (physically and logically separated from existing AWS regions) | Reached general availability (GA) on January 15, 2026, with Brandenburg, Germany as the first region (over €7.8 billion investment announced). Completed an October 24, 2026 exercise operating independently without non-EU infrastructure. Plans to expand sovereign Local Zones to Belgium, the Netherlands, and Portugal |
+| **Microsoft** | Microsoft Sovereign Cloud (including Bleu and Delos Cloud) | Sovereign Public/Private Cloud and partner-operated National Partner Clouds | Bleu (France, Orange–Capgemini JV) is targeting SecNumCloud certification; Delos Cloud (Germany, SAP subsidiary) completed full independent operational takeover, disabled Microsoft access, and obtained ISO/IEC 27001 certification in October 2026. A mutual-support agreement was signed in November 2025. Separately, Microsoft committed to keep code backups in a secure Swiss repository and to give European partners legal rights to access and use them (European Digital Commitments, April 2025) |
 | **OCI** | EU Sovereign Cloud | Physically separate, EU-dedicated regions | Operating since June 2023, with Frankfurt and Madrid regions. Operated only by EU legal entities and EU-resident personnel, with no additional fees compared to commercial OCI |
-| **Google Cloud** | Sovereignty partnerships (T-Systems, Thales/S3NS, Proximus) | Partner-operated regions | Germany is handled by T-Systems, France by Thales subsidiary S3NS (SecNumCloud 3.2 qualified, Dec 2025), and Belgium/Luxembourg in partnership with Proximus. In May 2026, Thales and Google Cloud announced a new sovereign cloud partnership in Germany |
+| **Google Cloud** | Sovereignty partnerships (T-Systems, Thales/S3NS, Proximus) | Partner-operated regions | Germany is served with T-Systems and Thales, France by Thales subsidiary S3NS (PREMI3NS, SecNumCloud 3.2 qualified, December 2025), and Belgium/Luxembourg with Proximus. In December 2026, Google Cloud Dedicated with Thales Secure Cloud Deutschland entered operational transition and early access in Berlin–Brandenburg (targeting 2027 GA) |
 
 :::note
 "Sovereign cloud" is defined differently, and with different scope, by each vendor — ranging from guaranteeing only data storage location to covering operating personnel, key management, and legal access rights in an emergency. Before adoption, confirm in the contractual documentation exactly what each vendor confines to the EU (storage vs. processing vs. operational access vs. governance).
@@ -62,15 +63,15 @@ In response to demand to keep not just data storage location but also **operatin
 **EUCS (European Cybersecurity Certification Scheme for Cloud Services)** is a common security certification framework for cloud services led by ENISA, originally intended to standardize cloud vendors' security levels into EU-wide, mutually recognized tiers (Basic/Substantial/High).
 
 :::caution
-**As of September 2026, EUCS's "sovereignty requirements" remain unsettled and under debate.**
+**EUCS remains an unadopted candidate scheme, and how "sovereignty requirements" are handled is progressing alongside related legislative packages.**
 
 - Early drafts included an immunity requirement excluding non-EU ownership and governance for the highest tier (High+) certification.
 - The 2023 revised draft relaxed this, requiring data localization only for the High+ tier and leaving open the possibility of certifying "trusted non-EU cloud providers."
-- The **Cybersecurity Act 2 (CSA2) amendment** announced by the European Commission on January 20, 2026, proposed reorganizing the certification framework around technical criteria, and work on the EUCS and EU5G schemes is expected to resume within that process.
-- The final EUCS text remains unsettled, and whether it will include sovereignty requirements is still a matter of disagreement among EU member states. **The latest confirmed status must be verified separately through official ENISA and European Commission announcements.**
+- The **Cybersecurity Act 2 (CSA2) proposal** announced by the European Commission on January 20, 2026, reframes certification as technical cybersecurity assurance while complementing it with an ICT supply chain security framework and the upcoming **Cloud and AI Development Act (CADA)** to address sovereignty and non-technical risks. Work on the EUCS and EU5G schemes is expected to resume within that legislative context.
+- Because the final adoption timeline and detailed criteria for EUCS remain unsettled, **the latest confirmed status must be verified separately through official ENISA and European Commission announcements.**
 :::
 
-EUCS remains a voluntary certification for now, but NIS2 and the Data Act (in force since January 2024, with core provisions applicable since September 2025) give member states and regulators the authority to mandate the use of EUCS-certified vendors for public bodies and essential/important entities, which could affect future procurement requirements.
+EUCS remains a voluntary certification under the current framework, but **NIS2 Directive Article 24** empowers Member States to require essential and important entities to use ICT services certified under a European cybersecurity certification scheme (such as a future adopted EUCS). Separately, the **Data Act (Regulation (EU) 2023/2854, in force January 2024, applicable from September 12, 2025)** sets rules on cloud switching and safeguards against unlawful non-EU governmental access to non-personal data; together, both laws directly shape future EU cloud procurement and contractual requirements.
 
 ## Architectural Implications
 
@@ -85,9 +86,14 @@ EUCS remains a voluntary certification for now, but NIS2 and the Data Act (in fo
 - [EUR-Lex — GDPR (Regulation (EU) 2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [European Commission — Adequacy Decision Q&A (Korea)](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [European Commission — List of Data Protection Adequacy Decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
-- [EDPB — Opinion on the Draft Korea Adequacy Decision](https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en)
+- [EDPB — Opinion on the Draft Korea Adequacy Decision (Opinion 32/2021)](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
+- [European Commission — Cybersecurity Package Q&A (2026.1)](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary Completion Announcement (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud Launch Announcement (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS Security Blog — AWS European Sovereign Cloud Independent Operation Exercise (2026.11)](https://aws.amazon.com/blogs/security/inside-a-successful-aws-european-sovereign-cloud-exercise-to-demonstrate-independent-operation/)
 - [Microsoft — Announcing European Sovereign Solutions (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)
+- [Delos Cloud — Operational Takeover, ISO 27001 Certification, and Partnership Announcements](https://www.deloscloud.de/about-us/news.html)
 - [Google Cloud — Sovereign Cloud](https://cloud.google.com/sovereign-cloud)
+- [Google Cloud Blog — Operational Transition of Germany Sovereign Cloud with Thales (2026.12)](https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany)
+- [Oracle — Oracle EU Sovereign Cloud Documentation](https://docs.oracle.com/en-us/iaas/Content/sovereign-cloud/eu-sovereign-cloud.htm)
 - [Oracle — Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/)

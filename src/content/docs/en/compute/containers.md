@@ -23,10 +23,10 @@ As containers scale into the tens or hundreds, you need orchestration to manage 
 
 | Vendor | Product | Notes |
 | --- | --- | --- |
-| AWS | EKS (Elastic Kubernetes Service) | Control plane is paid. See the [EKS version docs](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) for supported Kubernetes versions |
-| Azure | AKS (Azure Kubernetes Service) | Control plane is free. For AI and agent workloads, adds Foundry open-weight model/agent deployment on customer AKS clusters, Agent Grid (policy-enforced agent networking), Agent Sandbox extension (VM-level isolation), and Flex nodes (extending AKS to servers outside Azure) — all in Preview |
-| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot mode: no node management, billed per pod. Supported versions differ by release channel (Rapid/Regular/Stable); see the [GKE version docs](https://cloud.google.com/kubernetes-engine/versioning). For AI agents, offers Agent Sandbox (GA), Agent Substrate (GA, Standard 1.37+), and Agent Gateway (Preview, Rapid channel and select regions) |
-| OCI | OKE (Oracle Kubernetes Engine) | Control plane is free. Serverless operation possible via Virtual Nodes |
+| AWS | Amazon EKS (Elastic Kubernetes Service) | Paid control plane. EKS Auto Mode manages the node lifecycle. See [supported versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html). |
+| Azure | AKS (Azure Kubernetes Service) | Free tier has no cluster management fee. Agent Grid (limited preview, access approval required), Agent Sandbox extension (preview, ACI quota required), Foundry hosted agents on your own AKS (preview, dedicated node pool required), Flex nodes (preview, user-managed external Linux hosts). |
+| Google Cloud | GKE (Google Kubernetes Engine) | Autopilot manages nodes and bills general-purpose workloads per Pod. See [supported versions by channel](https://docs.cloud.google.com/kubernetes-engine/versioning). Agent Sandbox (GA), Agent Substrate (GA, Standard 1.37 or later), Agent Gateway (preview, Rapid channel). |
+| OCI | OKE (Oracle Kubernetes Engine) | No cluster management fee for Basic. Virtual Nodes require Enhanced. |
 
 ### Serverless / simplified container execution
 
@@ -53,7 +53,7 @@ Services that run containers without you managing the server (node) directly. Ex
 - **AWS** — Offers two choices: ECS (its own orchestrator) and EKS (Kubernetes). ECS service auto scaling supports high-resolution (20-second) metrics, making the scale-out trigger roughly 4x faster than before (363s → 86s).
 - **Azure** — Container Apps lets you operate containers without knowing K8s, and **Container Apps Express** (GA) deploys directly from a container image with automatic scale-to-zero and no environment provisioning.
 - **Google Cloud** — Cloud Run offers the simplest way to run containers in a serverless environment.
-- **OCI** — The OKE control plane is free, and serverless Kubernetes operation is possible via Virtual Nodes.
+- **OCI** — OKE Basic has no cluster management fee. Enhanced supports serverless Kubernetes through Virtual Nodes.
 
 ## Decision tree
 
@@ -74,8 +74,8 @@ flowchart TD
 | --- | --- |
 | You want to run containers simply, without Kubernetes | AWS ECS or Azure Container Apps |
 | You want to run an existing container app serverlessly without code changes | Google Cloud Cloud Run |
-| You need Kubernetes but want to save on control plane cost | Azure AKS or OCI OKE (free control plane) |
-| You want to be billed per pod without managing nodes | GKE Autopilot or AWS Fargate |
+| You want to avoid a Kubernetes cluster management fee | AKS Free or OKE Basic |
+| You want billing based on workload requests without managing nodes | GKE Autopilot (general-purpose Pods) or AWS Fargate |
 | You want serverless Kubernetes | OCI OKE Virtual Nodes |
 | You want to deploy directly from source code | AWS App Runner |
 
@@ -93,10 +93,10 @@ Managed Kubernetes consists of two layers.
 | Vendor | Control plane cost | Notes |
 | --- | --- | --- |
 | AWS EKS | Paid (billed hourly per cluster) | [EKS pricing](https://aws.amazon.com/eks/pricing/) |
-| Azure AKS | Free | Paid if Uptime SLA is enabled |
+| Azure AKS | No management fee on Free tier | Standard and Premium are paid tiers with an uptime SLA |
 | Google Cloud GKE Standard | Paid (per-cluster management fee) | Cluster management fee applies to all modes. A monthly credit can offset roughly one zonal/Autopilot cluster. [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) |
-| Google Cloud GKE Autopilot | Paid (cluster management fee + billed pod-requested resources) | No nodes. Free-tier credit can offset part of the management fee. [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) |
-| OCI OKE | Free | Paid for Enhanced clusters |
+| Google Cloud GKE Autopilot | Paid cluster management fee | General-purpose Pods are billed on requests. Workloads that select specific hardware are billed per node. The free-tier credit applies to the management fee. [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) |
+| OCI OKE | Basic is free, Enhanced is paid | Virtual Nodes are available on Enhanced |
 
 ## Node management strategy
 

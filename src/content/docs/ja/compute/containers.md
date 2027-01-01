@@ -23,10 +23,10 @@ EKSをご存知の方向け: AzureはAKS、Google CloudはGKE、OCIはOKEです�
 
 | ベンダー | 製品 | 備考 |
 | --- | --- | --- |
-| AWS | EKS (Elastic Kubernetes Service) | コントロールプレーン有料。対応するKubernetesバージョンは[EKSバージョンドキュメント](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)で確認 |
-| Azure | AKS (Azure Kubernetes Service) | コントロールプレーン無料。AI・エージェントワークロード向けに、Foundryオープンウェイトモデル・エージェントの自社AKSデプロイ、Agent Grid(ポリシーベースのエージェント通信保護)、Agent Sandbox extension(VMレベル分離)、Flex nodes(Azure外部サーバーへの拡張)を提供(いずれもPreview) |
-| Google Cloud | GKE (Google Kubernetes Engine) | Autopilotモード: ノード管理不要、Pod単位課金。対応バージョンはリリースチャネル（Rapid/Regular/Stable）ごとに異なるため[GKEバージョンドキュメント](https://cloud.google.com/kubernetes-engine/versioning)で確認。AIエージェント向けにAgent Sandbox(GA)、Agent Substrate(GA、Standard 1.37+)、Agent Gateway(Preview、Rapidチャネル・一部リージョン)を提供 |
-| OCI | OKE (Oracle Kubernetes Engine) | コントロールプレーン無料。Virtual Nodesでサーバーレス運用が可能 |
+| AWS | Amazon EKS (Elastic Kubernetes Service) | コントロールプレーンは有料。EKS Auto Modeはノードのライフサイクルを管理。[サポート対象バージョン](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)を参照 |
+| Azure | AKS (Azure Kubernetes Service) | Freeレベルは管理料金なし。Agent Grid (限定プレビュー、アクセス承認が必要)、Agent Sandbox拡張機能 (プレビュー、ACIクォータが必要)、自社AKS上のFoundryホスト型エージェント (プレビュー、専用ノードプールが必要)、Flex nodes (プレビュー、外部Linuxホストはユーザー管理) |
+| Google Cloud | GKE (Google Kubernetes Engine) | Autopilotはノードを管理し、汎用ワークロードはPod単位で課金。[チャネル別サポート対象バージョン](https://docs.cloud.google.com/kubernetes-engine/versioning)を参照。Agent Sandbox (GA)、Agent Substrate (GA、Standard 1.37以降)、Agent Gateway (プレビュー、Rapidチャネル) |
+| OCI | OKE (Oracle Kubernetes Engine) | Basicクラスターは管理料金なし。Virtual NodesにはEnhancedが必要 |
 
 ### サーバーレス/簡易コンテナ実行
 
@@ -53,7 +53,7 @@ EKSをご存知の方向け: AzureはAKS、Google CloudはGKE、OCIはOKEです�
 - **AWS** — ECS(独自オーケストレーター)とEKS(Kubernetes)の2つの選択肢を提供します。ECS service auto scalingは高解像度(20秒)メトリクスをサポートし、従来比でスケールアウトのトリガーが約4倍速くなりました(363秒→86秒)。
 - **Azure** — Container AppsによりK8sを知らなくてもコンテナを運用でき、**Container Apps Express**(GA)ではコンテナイメージのみを指定して環境のプロビジョニングなしで自動scale-to-zero実行が可能です。
 - **Google Cloud** — Cloud Runにより最もシンプルにコンテナをサーバーレス環境で実行できます。
-- **OCI** — OKEのコントロールプレーンが無料であり、Virtual Nodesによりサーバーレス Kubernetes運用が可能です。
+- **OCI** — OKE Basicはクラスター管理料金がかかりません。EnhancedはVirtual NodesによるサーバーレスKubernetesをサポートします。
 
 ## 決定木
 
@@ -74,8 +74,8 @@ flowchart TD
 | --- | --- |
 | Kubernetesなしでシンプルにコンテナを運用したいとき | AWS ECSまたはAzure Container Apps |
 | 既存のコンテナアプリをコード変更なしでサーバーレスとして実行したいとき | Google Cloud Cloud Run |
-| Kubernetesが必要だがコントロールプレーンのコストを節約したいとき | Azure AKSまたはOCI OKE (コントロールプレーン無料) |
-| ノード管理なしでPod単位のみで課金されたいとき | GKE AutopilotまたはAWS Fargate |
+| Kubernetesクラスターの管理料金を抑えたいとき | AKS FreeまたはOKE Basic |
+| ノードを管理せず、ワークロードの要求リソースに応じて課金されたいとき | GKE Autopilot (汎用Pod) またはAWS Fargate |
 | サーバーレスKubernetesを希望するとき | OCI OKE Virtual Nodes |
 | ソースコードから直接デプロイしたいとき | AWS App Runner |
 
@@ -93,10 +93,10 @@ flowchart TD
 | ベンダー | コントロールプレーンコスト | 備考 |
 | --- | --- | --- |
 | AWS EKS | 有料 (クラスターごとの時間課金) | [EKS料金](https://aws.amazon.com/eks/pricing/) |
-| Azure AKS | 無料 | Uptime SLA有効化時は有料 |
+| Azure AKS | Freeレベルは管理料金なし | Uptime SLA付きのStandard・Premiumは有料 |
 | Google Cloud GKE Standard | 有料 (クラスターごとの管理料金) | すべてのモードにクラスター管理料金。月次クレジットでzonal/Autopilot1つ相当を相殺可能。[GKE料金](https://cloud.google.com/kubernetes-engine/pricing) |
-| Google Cloud GKE Autopilot | 有料 (クラスター管理料金+Podリクエストリソース課金) | ノードなし。無料枠クレジットで管理料金の一部を相殺可能。[GKE料金](https://cloud.google.com/kubernetes-engine/pricing) |
-| OCI OKE | 無料 | Enhancedクラスターの場合は有料 |
+| Google Cloud GKE Autopilot | クラスター管理料金あり | 汎用Podは要求リソースに基づき課金。特定ハードウェアを選択したワークロードはノード単位で課金。無料枠クレジットは管理料金に適用。[GKE料金](https://cloud.google.com/kubernetes-engine/pricing) |
+| OCI OKE | Basicは無料、Enhancedは有料 | Virtual NodesはEnhancedで使用可能 |
 
 ## ノード管理戦略
 

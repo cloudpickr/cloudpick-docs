@@ -47,14 +47,14 @@ FedRAMP는 기존 Low/Moderate/High 3단계 체계를 자동화 기반의 **FedR
 
 ## 격리 리전: GovCloud, Azure Government, Assured Workloads, OCI Government
 
-FedRAMP High 및 DoD 요건까지 충족하려는 워크로드는 상용 리전과 물리적·논리적으로 분리된 정부 전용 리전을 사용하는 경우가 많습니다.
+FedRAMP High 및 DoD 요건을 맞추려는 워크로드는 격리된 정부 리전이나 규제 데이터 경계를 사용하는 경우가 많습니다.
 
 | 리전 | 특징 |
 | --- | --- |
-| **AWS GovCloud (US)** | FedRAMP High, DoD SRG IL2/4/5, ITAR/EAR, CJIS 지원. 미국 내 물리적 위치, 미국 시민권자만 운영 접근. 계정 소유자는 US Person이어야 함 |
-| **Azure Government** | 상용 Azure와 물리적·논리적으로 격리, 심사받은 미국인 인력 운영. FedRAMP High, DoD IL4/5, CJIS, ITAR 지원 |
-| **Google Assured Workloads** | 별도 물리 인프라 대신 표준 GCP 리전 위에 소프트웨어 정의 통제(데이터 상주, 암호화 키 관리 등)를 적용하는 방식. IL5 이상은 전용 환경 제공 |
-| **OCI Government Cloud** | Oracle 데이터베이스·엔터프라이즈 애플리케이션 의존 워크로드를 겨냥한 정부 전용 리전. 이와 별도로 Oracle은 Oracle AI Database@AWS/@Azure/@Google Cloud의 FedRAMP Class D(구 High) 인증 취득을 추진(계획) 중이며, 인증은 미취득·일정 미확정입니다 |
+| **AWS GovCloud (US)** | FedRAMP High, DoD SRG IL2/4/5, ITAR/EAR, CJIS 지원. 미국 내 격리 리전이며 AWS 관리 접근은 미국 시민권자로 제한. 계정 소유자는 미국 내 사업체이고 US Person(시민 또는 유효한 영주권자)이어야 함 |
+| **Azure Government** | 상용 Azure와 물리적으로 격리. 고객 데이터에 접근할 수 있는 인력은 미국 시민권 확인을 받음. FedRAMP High, DoD IL2/4/5, CJIS, ITAR 지원 |
+| **Google Assured Workloads** | 별도 물리 인프라 대신 상용 Google Cloud 위에 데이터 상주·접근·인력 통제를 적용. 규제 데이터 경계로 FedRAMP Moderate·High와 IL2, IL4, IL5 제공 |
+| **OCI Government Cloud** | US Gov East(Ashburn)와 US Gov West(Phoenix)에서 FedRAMP High와 DISA Impact Level 4 인가. Oracle은 2026년 10월 27일 멀티클라우드 AI Database 서비스의 FedRAMP Class D 인증 취득 계획을 발표했으며, 취득 여부는 확인되지 않음 |
 
 ## CMMC 2.0 및 DoD SRG Impact Level
 
@@ -79,7 +79,7 @@ IL1과 IL3은 별도로 존재하지 않으며(IL1은 불필요, IL3은 IL4로 �
 
 ## 실무 시사점
 
-- 미 연방 SaaS 시장에 진입하려면 FedRAMP 인가가 사실상 필수 조건이며, 인가 획득에는 상당한 시간과 비용이 소요됩니다. FedRAMP 20x가 이 과정을 자동화·단축하려는 시도이지만 2026년 9월 현재 여전히 과도기이므로, 신규 진입 기업은 어떤 체계(Rev5 vs 20x)로 인가를 준비할지 fedramp.gov 최신 지침을 기준으로 판단해야 합니다.
+- 미 연방 SaaS 시장에 진입하려면 FedRAMP 인가가 사실상 필수 조건이며, 인가 획득에는 상당한 시간과 비용이 소요됩니다. FedRAMP 20x가 이 과정을 자동화·단축하려는 시도이지만 2027년 1월 1일 현재 여전히 과도기이므로, 신규 진입 기업은 어떤 체계(Rev5 vs 20x)로 인가를 준비할지 fedramp.gov 최신 지침을 기준으로 판단해야 합니다.
 - 스폰서 기관(Sponsoring Agency) 확보, 미국 내 법인·운영 조직 구성, 미국인 중심 운영 인력 등 조직적 진입장벽이 기술적 통제 못지않게 큽니다.
 - 직접 인가를 추진하기보다, 이미 FedRAMP 인가를 받은 인프라(GovCloud, Azure Government 등) 위에 SaaS를 구축하거나 인가받은 파트너와 리셀러/OEM 형태로 협력하는 것이 초기 진입 전략으로 흔히 활용됩니다.
 - 국방·항공우주 공급망에 참여하는 경우 FedRAMP와 별개로 CMMC 인증이 요구될 수 있으므로, 대상 계약 유형에 따라 별도로 확인해야 합니다.

@@ -47,14 +47,14 @@ In other words, as of January 1, 2027 the new 20x framework and the existing Rev
 
 ## Isolated Regions: GovCloud, Azure Government, Assured Workloads, OCI Government
 
-Workloads that need to meet FedRAMP High and DoD requirements often use government-only regions that are physically and logically separated from commercial regions.
+Workloads that need FedRAMP High and DoD requirements often use isolated government regions or regulatory data boundaries.
 
 | Region | Characteristics |
 | --- | --- |
-| **AWS GovCloud (US)** | Supports FedRAMP High, DoD SRG IL2/4/5, ITAR/EAR, and CJIS. Physically located within the United States; operational access limited to US citizens. Account owners must be a US Person |
-| **Azure Government** | Physically and logically isolated from commercial Azure, operated by vetted US personnel. Supports FedRAMP High, DoD IL4/5, CJIS, and ITAR |
-| **Google Assured Workloads** | Applies software-defined controls (data residency, encryption key management, etc.) on top of standard GCP regions rather than separate physical infrastructure. IL5 and above are provided a dedicated environment |
-| **OCI Government Cloud** | A government-only region targeted at workloads dependent on Oracle databases and enterprise applications. Separately, Oracle plans to obtain FedRAMP Class D (formerly High) certification for Oracle AI Database@AWS/@Azure/@Google Cloud; certification has not been obtained and no timeline is confirmed |
+| **AWS GovCloud (US)** | Supports FedRAMP High, DoD SRG IL2/4/5, ITAR/EAR, and CJIS. Isolated US regions; AWS administrative access is limited to US citizens. The account holder must be a US entity and a US Person (citizen or active Green Card holder) |
+| **Azure Government** | Physically isolated from commercial Azure. Personnel who can access customer data undergo US citizenship verification. Supports FedRAMP High, DoD IL2/4/5, CJIS, and ITAR |
+| **Google Assured Workloads** | Applies residency, access, and personnel controls on commercial Google Cloud rather than separate physical infrastructure. Regulatory data boundaries include FedRAMP Moderate and High, and IL2, IL4, and IL5 |
+| **OCI Government Cloud** | US Gov East (Ashburn) and US Gov West (Phoenix) hold FedRAMP High and DISA Impact Level 4 authorizations. On October 27, 2026, Oracle announced plans to obtain FedRAMP Class D certification for its multicloud AI Database services; certification has not been confirmed |
 
 ## CMMC 2.0 and DoD SRG Impact Levels
 
@@ -79,7 +79,7 @@ IL1 and IL3 do not exist as separate levels (IL1 is unnecessary; IL3 has been me
 
 ## Practical Implications
 
-- FedRAMP authorization is a de facto essential condition for entering the US federal SaaS market, and obtaining it requires significant time and cost. FedRAMP 20x is an attempt to automate and shorten this process, but as of September 2026 it remains in a transitional period, so companies entering the market should decide which framework (Rev5 vs. 20x) to pursue authorization under based on the latest guidance on fedramp.gov.
+- FedRAMP authorization is a de facto essential condition for entering the US federal SaaS market, and obtaining it requires significant time and cost. FedRAMP 20x is an attempt to automate and shorten this process, but as of January 1, 2027 it remains in a transitional period, so companies entering the market should decide which framework (Rev5 vs. 20x) to pursue authorization under based on the latest guidance on fedramp.gov.
 - Organizational barriers to entry — securing a Sponsoring Agency, establishing a US legal entity and operational organization, staffing predominantly with US personnel — are often as significant as the technical controls themselves.
 - Rather than pursuing authorization directly, a common initial market-entry strategy is to build SaaS on top of infrastructure that already holds FedRAMP authorization (GovCloud, Azure Government, etc.) or to partner with an authorized party as a reseller/OEM.
 - For companies participating in the defense/aerospace supply chain, CMMC certification may be required separately from FedRAMP, so this should be verified individually depending on the type of contract involved.

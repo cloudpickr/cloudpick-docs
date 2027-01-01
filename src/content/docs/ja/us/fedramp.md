@@ -47,14 +47,14 @@ FedRAMPは、既存のLow/Moderate/High 3段階体系を自動化ベースの**F
 
 ## 分離リージョン: GovCloud、Azure Government、Assured Workloads、OCI Government
 
-FedRAMP HighおよびDoD要件まで満たそうとするワークロードは、商用リージョンと物理的・論理的に分離された政府専用リージョンを使用する場合が多くあります。
+FedRAMP HighおよびDoD要件を満たそうとするワークロードは、分離された政府リージョンまたは規制データ境界を使用する場合が多くあります。
 
 | リージョン | 特徴 |
 | --- | --- |
-| **AWS GovCloud (US)** | FedRAMP High、DoD SRG IL2/4/5、ITAR/EAR、CJISに対応。米国内の物理的所在地、米国市民権者のみ運用アクセス可能。アカウント所有者はUS Personである必要あり |
-| **Azure Government** | 商用Azureと物理的・論理的に分離、審査済みの米国人スタッフが運用。FedRAMP High、DoD IL4/5、CJIS、ITARに対応 |
-| **Google Assured Workloads** | 専用の物理インフラの代わりに、標準GCPリージョン上でソフトウェア定義の統制(データレジデンシー、暗号鍵管理など)を適用する方式。IL5以上には専用環境を提供 |
-| **OCI Government Cloud** | Oracleデータベース・エンタープライズアプリケーションに依存するワークロードを対象とした政府専用リージョン。これとは別に、OracleはOracle AI Database@AWS/@Azure/@Google CloudのFedRAMP Class D(旧High)認証取得を推進(計画)中であり、認証は未取得・日程未確定です |
+| **AWS GovCloud (US)** | FedRAMP High、DoD SRG IL2/4/5、ITAR/EAR、CJISに対応。米国内の分離リージョンで、AWSの管理アクセスは米国市民権者に限定。アカウント所有者は米国内の事業体であり、US Person(市民または有効な永住権者)である必要あり |
+| **Azure Government** | 商用Azureと物理的に分離。顧客データにアクセスできるスタッフは米国市民権の確認を受ける。FedRAMP High、DoD IL2/4/5、CJIS、ITARに対応 |
+| **Google Assured Workloads** | 専用の物理インフラの代わりに、商用Google Cloud上でデータ所在・アクセス・人員統制を適用。規制データ境界としてFedRAMP Moderate・HighとIL2、IL4、IL5を提供 |
+| **OCI Government Cloud** | US Gov East(Ashburn)とUS Gov West(Phoenix)でFedRAMP HighとDISA Impact Level 4の認可を取得。Oracleは2026年10月27日、マルチクラウドAI DatabaseサービスのFedRAMP Class D認証取得計画を発表しており、取得は確認されていない |
 
 ## CMMC 2.0およびDoD SRG Impact Level
 
@@ -79,7 +79,7 @@ IL1とIL3は別途存在せず(IL1は不要、IL3はIL4に統合)、FedRAMP Mode
 
 ## 実務上の示唆
 
-- 米連邦SaaS市場に参入するにはFedRAMP認可が事実上必須条件であり、認可取得には相当な時間とコストがかかります。FedRAMP 20xはこのプロセスを自動化・短縮しようとする試みですが、2026年9月現在まだ過渡期にあるため、新規参入企業はどちらのシステム(Rev5 vs 20x)で認可を準備すべきか、fedramp.govの最新ガイドラインに基づいて判断する必要があります。
+- 米連邦SaaS市場に参入するにはFedRAMP認可が事実上必須条件であり、認可取得には相当な時間とコストがかかります。FedRAMP 20xはこのプロセスを自動化・短縮しようとする試みですが、2027年1月1日現在まだ過渡期にあるため、新規参入企業はどちらのシステム(Rev5 vs 20x)で認可を準備すべきか、fedramp.govの最新ガイドラインに基づいて判断する必要があります。
 - スポンサー機関(Sponsoring Agency)の確保、米国内の法人・運営組織の構成、米国人中心の運用スタッフなど、組織的な参入障壁が技術的統制と同様に大きな課題となります。
 - 直接認可を推進するよりも、すでにFedRAMP認可を取得したインフラ(GovCloud、Azure Governmentなど)上にSaaSを構築するか、認可を受けたパートナーとリセラー/OEM形態で協力することが、初期参入戦略としてよく活用されます。
 - 防衛・航空宇宙サプライチェーンに参加する場合、FedRAMPとは別にCMMC認証が要求されることがあるため、対象契約の種類に応じて別途確認が必要です。

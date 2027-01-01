@@ -13,10 +13,10 @@ description: "클라우드 지속 가능성(GreenOps) — 탄소 배출 추적, 
 
 | 벤더 | 도구 | 특징 |
 | --- | --- | --- |
-| AWS | [Customer Carbon Footprint Tool](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-ccft.html) | 계정별 탄소 배출량 대시보드. Scope 1/2/3 구분 |
-| Azure | [Emissions Impact Dashboard](https://learn.microsoft.com/azure/carbon-optimization/view-emissions) | Microsoft Sustainability Manager 연동. 리전별 탄소 강도 |
+| AWS | [AWS Sustainability](https://docs.aws.amazon.com/sustainability/latest/userguide/what-is-sustainability.html) | Scope 1/2/3(LBM/MBM)·물 배분, API·CSV(구 CCFT는 2026년 6월 30일 폐기) |
+| Azure | [Carbon optimization in Azure](https://learn.microsoft.com/azure/carbon-optimization/overview) | 구독·리소스·위치별 배출, 절감 권장·API/CSV(Emissions Impact Dashboard 2027년 3월 31일 종료 예정) |
 | Google Cloud | [Carbon Footprint](https://cloud.google.com/carbon-footprint) | 프로젝트별 배출량. 리전별 탄소 지수(CFE%) 공개 |
-| OCI | [Sustainability 대시보드](https://www.oracle.com/corporate/citizenship/sustainability/) | 리전별 에너지 효율 리포트 |
+| OCI | [Carbon Emissions Analysis](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/emissions-management.htm) | 전력(위치·시장 기반)·지출 기반 배출 추정, CSV·Usage API |
 
 ## 지속 가능한 설계 원칙
 
@@ -24,10 +24,10 @@ description: "클라우드 지속 가능성(GreenOps) — 탄소 배출 추적, 
 
 각 리전의 전력 믹스(재생 에너지 비율)가 다릅니다. 레이턴시 요건이 유연한 워크로드는 탄소 강도가 낮은 리전을 선택할 수 있습니다.
 
-- **AWS** — 운영 전력 100% 재생 에너지 매칭 목표를 2023년에 달성 보고(이후 연도에도 유지 보고). [Customer Carbon Footprint Tool](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-ccft.html)로 계정별 배출량 확인
-- **Azure** — 재생 에너지·탄소 목표 진행 상황은 Microsoft 지속가능성 공개 자료를 확인. 배출량 추적은 [Emissions Impact Dashboard](https://learn.microsoft.com/azure/carbon-optimization/view-emissions) 사용
+- **AWS** — 2023년 운영 전력 100% 재생 에너지 매칭 달성 후 2025년까지 3년 연속 유지 보고. 결제 권한 없이 [AWS Sustainability](https://docs.aws.amazon.com/sustainability/latest/userguide/what-is-sustainability.html)로 배출량 확인
+- **Azure** — 재생 에너지·탄소 목표 진행은 Microsoft 공개 자료 확인. 배출량 추적·절감 권고는 [Carbon optimization in Azure](https://learn.microsoft.com/azure/carbon-optimization/overview) 사용
 - **Google Cloud** — 리전별 CFE(Carbon-Free Energy) 비율을 공개, 2030년 24/7 탄소 무배출 목표
-- **OCI** — EU 등 리전별 재생 에너지 목표·현황은 Oracle 공개 자료 확인. Cloud Advisor로 지속가능성 권장사항 제공
+- **OCI** — 2025년 연간 전력 100% 재생 에너지 매칭 달성, 2035년 맞춤형 AI 데이터센터 무탄소 전력·2050년 넷제로 목표. 배출량 추적은 [Carbon Emissions Analysis](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/emissions-management.htm) 사용(Cloud Advisor는 비용·성능·가용성 권고 제공)
 
 ### 리소스 효율화
 
@@ -36,7 +36,7 @@ description: "클라우드 지속 가능성(GreenOps) — 탄소 배출 추적, 
 | **적정 사이징** | 오버프로비저닝 제거. CPU/메모리 사용률 기반 축소 | 리소스 절감 = 에너지 절감 |
 | **스케줄링** | 비업무 시간 개발 환경 중지 | 유휴 리소스 제거 |
 | **서버리스/관리형** | 공유 인프라로 밀도 향상 | 전용 서버 대비 에너지 효율 높음 |
-| **효율적 인스턴스** | Arm 기반 (Graviton, Ampere, Tau) 선택 | 동일 성능 대비 전력 소비 낮음 |
+| **효율적 인스턴스** | Arm 기반 (AWS Graviton, Azure Cobalt, Google Cloud Axion, OCI Ampere) 선택 | 동일 성능 대비 전력 소비 낮음 |
 | **데이터 보존 정책** | 불필요한 데이터 삭제, 콜드 스토리지 전환 | 스토리지 에너지 절감 |
 
 ### 그린 아키텍처 패턴
@@ -99,18 +99,20 @@ description: "클라우드 지속 가능성(GreenOps) — 탄소 배출 추적, 
 
 ## 체크리스트
 
-- [ ] 벤더 탄소 배출 대시보드(Customer Carbon Footprint Tool 등)를 활성화하고 월별 추이를 추적하는가
+- [ ] 벤더 탄소 배출 대시보드(AWS Sustainability, Carbon optimization in Azure 등)를 활성화하고 월별 추이를 추적하는가
 - [ ] 비업무 시간에 개발/테스트 환경을 자동 중지하는 스케줄링을 적용했는가
-- [ ] Arm 기반 인스턴스(Graviton, Ampere)를 호환 가능한 워크로드에 우선 적용하는가
+- [ ] Arm 기반 인스턴스(Graviton, Cobalt, Axion, Ampere)를 호환 가능한 워크로드에 우선 적용하는가
 
 ## 참고하기
 
 ### AWS
 
+- [AWS Sustainability User Guide](https://docs.aws.amazon.com/sustainability/latest/userguide/what-is-sustainability.html)
 - [AWS Sustainability Pillar (Well-Architected)](https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html)
 
 ### Azure
 
+- [Carbon optimization in Azure](https://learn.microsoft.com/azure/carbon-optimization/overview)
 - [Azure Well-Architected — Sustainability](https://learn.microsoft.com/azure/well-architected/sustainability/)
 
 ### Google Cloud
@@ -120,7 +122,8 @@ description: "클라우드 지속 가능성(GreenOps) — 탄소 배출 추적, 
 
 ### OCI
 
-- [Oracle Cloud Sustainability](https://www.oracle.com/corporate/citizenship/sustainability/)
+- [OCI Emissions Management (Carbon Emissions Analysis)](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/emissions-management.htm)
+- [Oracle Environmental and Social Impact (Planet)](https://www.oracle.com/social-impact/planet/)
 
 ### 표준 및 커뮤니티
 

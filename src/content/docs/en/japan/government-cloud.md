@@ -1,6 +1,6 @@
 ---
 title: "Japan Government Cloud (ガバメントクラウド)"
-description: "Covers the registration status of providers on Japan's Digital Agency-led shared government/local-government cloud platform, its relationship with ISMAP, and the progress of local government system standardization."
+description: "Covers the selected services on Japan's Digital Agency-led shared government/local-government cloud platform, its relationship with ISMAP, and the progress of local government system standardization."
 ---
 
 > Last reviewed: October 2026
@@ -75,13 +75,12 @@ These figures track migration to standards-compliant systems. For schedules for 
 
 ## References
 
-- [ISMAP Portal](https://www.ismap.go.jp/)
-- [Basic Policy on Standardization of Local Government Information Systems (Digital Agency, September 2023)](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/f6ea9ca6/20230908_policies_local_governments_outline_03.pdf)
-- [Materials on Local Government Information System Standardization and Government Cloud (Ministry of Internal Affairs and Communications, submitted to the Local Fiscal Affairs Council, February 13, 2026)](https://www.soumu.go.jp/main_content/001063741.pdf)
-- [Materials on Unification and Standardization of Core Operational Systems (Digital Agency, submitted to the National/Local System Working Group, November 18, 2025)](https://www5.cao.go.jp/keizai-shimon/kaigi/special/reform/wg6/2025/shiryou3-2.pdf)
-- [Sakura Internet Government Cloud Full Accreditation Press Release (March 27, 2026)](https://www.sakura.ad.jp/corporate/information/newsreleases/2026/03/27/1968224087/)
-- [Sakura Internet Government Cloud Full Accreditation — Nikkei (March 2026)](https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/)
-- [Sakura Becomes First Domestic Company Fully Selected for Government Cloud in FY2026 — Jiji Press (March 27, 2026)](https://www.jiji.com/jc/article?k=2026032700944&g=pol)
-- [Local Government System Standardization Migration Deadlines and Progress (Nikkei xTECH)](https://xtech.nikkei.com/atcl/nxt/column/18/00001/10106/)
-- [What Is Government Cloud — NEC Column](https://jpn.nec.com/government/solution04/col_g.1/index.html)
-- [Latest Migration Status of Local Government System Standardization (Digital Agency)](https://www.digital.go.jp/policies/local_governments)
+- [Government Cloud (Digital Agency)](https://www.digital.go.jp/policies/gov_cloud)
+- [Standard Guidelines for the Promotion of a Digital Society, DS-310 (Digital Agency)](https://www.digital.go.jp/resources/standard_guidelines)
+- [FY2026 selection results (Digital Agency ministerial press conference)](https://www.digital.go.jp/speech/minister-260327-01)
+- [FY2026 call for proposals and procurement specifications (Digital Agency)](https://www.digital.go.jp/procurement/5107093b-7c29-4ffe-808b-6e39b5e0e5be)
+- [FY2023 call results (Digital Agency)](https://www.digital.go.jp/news/67d21847-46e8-4482-a6fe-97ab07590143)
+- [Act on Standardization of Local Government Information Systems (e-Gov)](https://laws.e-gov.go.jp/law/503AC0000000040)
+- [Basic policy on local government system standardization (December 2024 Cabinet decision)](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/6a6cf2e1/20241224_policies_local_governments_doc_04.pdf)
+- [Local government system standardization and migration (Digital Agency)](https://www.digital.go.jp/policies/local_governments)
+- [Standardization working group migration figures (Digital Agency, November 2026)](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/2ca6b72e-057d-4a8d-95ef-a48dc7b80a94/60b1f373/20261111_meeting_local_governments_information_system_outline2.pdf#page=6)

@@ -1,6 +1,6 @@
 ---
 title: "ガバメントクラウド"
-description: "デジタル庁が主管する日本の政府・自治体共通クラウド基盤の登録事業者現況、ISMAPとの関係、自治体システム標準化の進捗状況を整理します。"
+description: "デジタル庁が主管する日本の政府・自治体共通クラウド基盤の選定サービスの現況、ISMAPとの関係、自治体システム標準化の進捗状況を整理します。"
 ---
 
 > 文書基準: 2026年10月
@@ -75,13 +75,12 @@ description: "デジタル庁が主管する日本の政府・自治体共通ク
 
 ## 参考資料
 
-- [ISMAPポータル](https://www.ismap.go.jp/)
-- [地方公共団体情報システム標準化基本方針（デジタル庁、2023年9月）](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/f6ea9ca6/20230908_policies_local_governments_outline_03.pdf)
-- [地方公共団体情報システム標準化・ガバメントクラウド関連資料（総務省、2026年2月13日地方財政審議会提出）](https://www.soumu.go.jp/main_content/001063741.pdf)
-- [基幹業務システム統一・標準化関連資料（デジタル庁、2025年11月18日国・地方システムワーキンググループ提出）](https://www5.cao.go.jp/keizai-shimon/kaigi/special/reform/wg6/2025/shiryou3-2.pdf)
-- [さくらインターネット、ガバメントクラウド正式認定プレスリリース（2026年3月27日）](https://www.sakura.ad.jp/corporate/information/newsreleases/2026/03/27/1968224087/)
-- [さくらインターネット、ガバメントクラウド正式認定 — 日本経済新聞（2026年3月）](https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/)
-- [政府クラウド、さくら正式選定 26年度国内企業初 — 時事通信（2026年3月27日）](https://www.jiji.com/jc/article?k=2026032700944&g=pol)
-- [地方公共団体システム標準化 最新移行状況（デジタル庁）](https://www.digital.go.jp/policies/local_governments)
-- [自治体システム標準化移行期限・進捗状況（日経xTECH）](https://xtech.nikkei.com/atcl/nxt/column/18/00001/10106/)
-- [ガバメントクラウドとは何か — NECコラム](https://jpn.nec.com/government/solution04/col_g.1/index.html)
+- [ガバメントクラウド（デジタル庁）](https://www.digital.go.jp/policies/gov_cloud)
+- [デジタル社会推進標準ガイドライン DS-310（デジタル庁）](https://www.digital.go.jp/resources/standard_guidelines)
+- [2026年度の選定結果（デジタル庁大臣記者会見）](https://www.digital.go.jp/speech/minister-260327-01)
+- [2026年度の公募公告・調達仕様書（デジタル庁）](https://www.digital.go.jp/procurement/5107093b-7c29-4ffe-808b-6e39b5e0e5be)
+- [2023年度の公募結果（デジタル庁）](https://www.digital.go.jp/news/67d21847-46e8-4482-a6fe-97ab07590143)
+- [地方公共団体情報システムの標準化に関する法律（e-Gov）](https://laws.e-gov.go.jp/law/503AC0000000040)
+- [地方公共団体情報システム標準化基本方針（2024年12月閣議決定）](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/6a6cf2e1/20241224_policies_local_governments_doc_04.pdf)
+- [地方公共団体システムの標準化・移行状況（デジタル庁）](https://www.digital.go.jp/policies/local_governments)
+- [標準化検討会の移行状況資料（デジタル庁、2026年11月）](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/2ca6b72e-057d-4a8d-95ef-a48dc7b80a94/60b1f373/20261111_meeting_local_governments_information_system_outline2.pdf#page=6)

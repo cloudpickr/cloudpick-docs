@@ -1,6 +1,6 @@
 ---
 title: "일본 가버먼트 클라우드 (ガバメントクラウド)"
-description: "디지털청이 주관하는 일본 정부·지자체 공통 클라우드 기반의 등록 사업자 현황, ISMAP과의 관계, 지자체 시스템 표준화 진행 상황을 정리합니다."
+description: "디지털청이 주관하는 일본 정부·지자체 공통 클라우드 기반의 선정 서비스 현황, ISMAP과의 관계, 지자체 시스템 표준화 진행 상황을 정리합니다."
 ---
 
 > 문서 기준: 2026년 10월
@@ -75,13 +75,12 @@ description: "디지털청이 주관하는 일본 정부·지자체 공통 클�
 
 ## 참고하기
 
-- [ISMAP 포털](https://www.ismap.go.jp/)
-- [지방공공단체 정보시스템 표준화 기본방침 (디지털청, 2023년 9월)](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/f6ea9ca6/20230908_policies_local_governments_outline_03.pdf)
-- [지방공공단체 정보시스템 표준화·가버먼트 클라우드 관련 자료 (총무성, 2026년 2월 13일 지방재정심의회 제출)](https://www.soumu.go.jp/main_content/001063741.pdf)
-- [기간업무시스템 통일·표준화 관련 자료 (디지털청, 2025년 11월 18일 국·지방 시스템 워킹그룹 제출)](https://www5.cao.go.jp/keizai-shimon/kaigi/special/reform/wg6/2025/shiryou3-2.pdf)
-- [사쿠라 인터넷, 가버먼트 클라우드 정식 인정 보도자료 (2026년 3월 27일)](https://www.sakura.ad.jp/corporate/information/newsreleases/2026/03/27/1968224087/)
-- [사쿠라 인터넷, 가버먼트 클라우드 정식 인정 — 니혼게이자이신문 (2026년 3월)](https://www.nikkei.com/article/DGXZQOUF274430X20C26A3000000/)
-- [정부 클라우드, 사쿠라 정식 선정 26년도 국내 기업 최초 — 지지통신 (2026년 3월 27일)](https://www.jiji.com/jc/article?k=2026032700944&g=pol)
-- [지방공공단체 시스템 표준화 최신 이관 현황 (디지털청)](https://www.digital.go.jp/policies/local_governments)
-- [자치체 시스템 표준화 이관 기한·진행 상황 (닛케이 xTECH)](https://xtech.nikkei.com/atcl/nxt/column/18/00001/10106/)
-- [가버먼트 클라우드란 무엇인가 — NEC 칼럼](https://jpn.nec.com/government/solution04/col_g.1/index.html)
+- [가버먼트 클라우드 (디지털청)](https://www.digital.go.jp/policies/gov_cloud)
+- [디지털 사회 추진 표준 가이드라인 DS-310 (디지털청)](https://www.digital.go.jp/resources/standard_guidelines)
+- [2026년도 선정 결과 발표 (디지털청 장관 회견)](https://www.digital.go.jp/speech/minister-260327-01)
+- [2026년도 공모 공고 및 조달 사양서 (디지털청)](https://www.digital.go.jp/procurement/5107093b-7c29-4ffe-808b-6e39b5e0e5be)
+- [2023년도 공모 결과 (디지털청)](https://www.digital.go.jp/news/67d21847-46e8-4482-a6fe-97ab07590143)
+- [지방공공단체 정보시스템 표준화법 (e-Gov)](https://laws.e-gov.go.jp/law/503AC0000000040)
+- [지자체 정보시스템 표준화 기본방침 (2024년 12월 각의결정)](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/6a6cf2e1/20241224_policies_local_governments_doc_04.pdf)
+- [지자체 시스템 표준화 및 이관 현황 (디지털청)](https://www.digital.go.jp/policies/local_governments)
+- [표준화 검토회의 이관 현황 자료 (디지털청, 2026년 11월)](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/2ca6b72e-057d-4a8d-95ef-a48dc7b80a94/60b1f373/20261111_meeting_local_governments_information_system_outline2.pdf#page=6)

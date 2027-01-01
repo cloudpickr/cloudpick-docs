@@ -42,9 +42,11 @@ Key changes: controls were restructured from 114 to 93, with 11 new controls add
 
 ### ISO/IEC 42001 — AI Management System
 
-An international standard management system certification for the development and operation of AI systems. It provides a framework for responsible AI governance.
+An international standard management system certification (ISO/IEC 42001:2023) for the development and operation of AI systems. It provides a framework for responsible AI governance, and AWS, Azure, Google Cloud, and OCI all hold this certification.
 
-- OCI's AI services (Enterprise AI, AI Services) obtained ISO/IEC 42001 certification in June 2026
+- [AWS ISO/IEC 42001](https://aws.amazon.com/compliance/iso-42001-faqs/)
+- [Microsoft ISO/IEC 42001](https://learn.microsoft.com/compliance/regulatory/offering-iso-42001)
+- [Google Cloud ISO/IEC 42001](https://cloud.google.com/security/compliance/iso-42001)
 - [Oracle Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/)
 
 ### SOC 1 / SOC 2 / SOC 3
@@ -62,14 +64,14 @@ Each vendor's SOC reports are **confidential materials**, downloaded after a cus
 | Industry | Key regulation | Applicable region | Notes |
 | --- | --- | --- | --- |
 | **Healthcare** | HIPAA, HITRUST | United States | |
-| **Card payments** | PCI DSS v4.0.1 | Global | v4.0 (2024-03-31, superseding v3.2.1) → v4.0.1 (2024-06 errata). As of 2025-03-31, all –50 previously "future-dated" v4.0 requirements are mandatory |
-| **Public sector (US)** | FedRAMP / FedRAMP 20x | US federal | 20x: an automation-first process that shortens months-long manual authorization into OSCAL-based, machine-readable evidence and automated verification ([fedramp.gov/20x](https://www.fedramp.gov/20x/)) |
+| **Card payments** | PCI DSS v4.0.1 | Global | v4.0 (2024-03-31, retiring v3.2.1) → v4.0.1 (2024-06 limited revision). As of 2025-03-31, all 51 previously "future-dated" v4.0 requirements are mandatory |
+| **Public sector (US)** | FedRAMP / FedRAMP 20x | US federal | 20x: an automation-first process centered on OSCAL-based, machine-readable evidence and automated verification. Classes A–C are available; Class D is under development in Phase 4 (Oct 2026–Jun 2027, expected Aug 2027) ([fedramp.gov/20x](https://www.fedramp.gov/20x/)) |
 | **Public sector (EU)** | C5 (Germany), ENS (Spain), etc. | EU | |
 | **Privacy (EU)** | GDPR | EU | |
-| **AI (EU)** | EU AI Act | EU | GPAI obligations applied 2025-08-02; sanction powers and Article 50 transparency obligations took effect 2026-08-02 (synthetic-content marking has a grace period until 2026-12-02 for systems already on the market). High-risk AI deferred by Digital Omnibus — standalone 2027-12-02, product-embedded 2028-08-02. [Full text](https://artificialintelligenceact.eu/) |
+| **AI (EU)** | EU AI Act | EU | GPAI obligations applied 2025-08-02; enforcement powers and Article 50 transparency obligations took effect 2026-08-02 (the grace period for pre-existing systems' synthetic-content marking ended 2026-12-02). High-risk AI deferred by Digital Omnibus (Regulation (EU) 2026/1744) — standalone 2027-12-02, product-embedded 2028-08-02. [Full text](https://artificialintelligenceact.eu/) |
 | **Finance (EU)** | DORA | EU | Applicable since 2025-01-17. On 2025-11-18 the ESAs designated the first 19 CTPPs (Critical Third-Party Providers, incl. AWS, Google Cloud, Microsoft). [Details](../../eu/dora/) |
 
-Check each vendor's certification status on their **AWS Compliance Programs**, **Azure Trust Center**, **Google Cloud Compliance**, and **Oracle Cloud Compliance** pages.
+Check each vendor's certification status on their **AWS Compliance Programs**, **Microsoft Trust Center**, **Google Cloud Compliance**, and **Oracle Cloud Compliance** pages.
 
 ## Vendor Compliance Hubs
 
@@ -123,7 +125,7 @@ For encryption at rest and in transit, key management, and data sovereignty, see
 Rather than aligning controls only around audit time, run an ongoing detection system. All major vendors offer a **compliance dashboard**.
 
 - AWS Security Hub — automated checks against CIS Benchmark, NIST, PCI DSS. Covered in detail in [Security Posture Management](../../security/security-posture/)
-- Azure Defender for Cloud — Secure Score plus automated compliance standard assessment
+- Microsoft Defender for Cloud — Secure Score plus automated compliance standard assessment
 - Google Cloud Security Command Center — compliance framework mapping
 - OCI Cloud Guard — automatic misconfiguration detection
 

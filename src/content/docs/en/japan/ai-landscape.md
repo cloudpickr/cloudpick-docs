@@ -47,16 +47,14 @@ The parameter counts and performance figures in the table above reflect each com
 
 ## The Government Procurement Channel — Gennai (源内, Gennai)
 
-The Digital Agency has developed and operates **Gennai (源内)** in-house, a generative AI environment for use by government employees. Gennai is designed so that users can choose between global models — such as AWS Nova Lite and Anthropic Claude (Haiku/Sonnet 4.5, 4.6) — and domestic models alike.
+The Digital Agency has developed and operates **Gennai (源内)** in-house, a generative AI environment for government employees. Gennai allows users to choose between global models — such as Amazon Nova Lite and Anthropic Claude (Haiku/Sonnet 4.5, etc.) — and domestic models.
 
-- **March 6, 2026**: seven proposals were selected for trial as domestic LLMs with government procurement in mind — NTT Data's tsuzumi 2, KDDI/ELYZA's Llama-3.1-ELYZA-JP-70B, SoftBank's Sarashina2 mini, NEC's cotomi v3, Fujitsu's Takane 32B, PFN's PLaMo 2.0 Prime, and Custom Cloud's CC Gov-LLM.
-- **May 2026**: of the seven selected proposals, formal contracts were signed with **five companies**, and the models deployed in the large-scale trial (on the Sakura environment) were narrowed down to **three**.
-- **May 2026**: a large-scale trial began across all ministries (39 agencies), targeting roughly 180,000 users, expanding in stages (about 100,000 users as of May 2026, with the Ministry of Defense, MEXT, and others being added to reach the 180,000 target from June onward).
-- **August 2026**: the domestic LLM evaluation environment is built (a stage preceding formal trial use within Gennai). The Digital Agency's official announcement states the experiment environment is built "by August."
-- **September–November 2026**: the A/B trial window for the three domestic LLM models above (stated in the official announcement). As of the review date (September 2026), this window has begun.
-- **January 2027 (planned)**: partial disclosure of evaluation and verification results.
-- **April 2027 (planned)**: paid procurement begins for models that performed well.
-- **April 24, 2026**: some Gennai functionality was open-sourced on GitHub under the MIT License and CC BY 4.0, aimed at supporting local governments and others in building their own AI infrastructure.
+- **March 6, 2026**: seven proposals were selected from 15 applications for domestic LLM trials — NTT Data `tsuzumi 2`, KDDI/ELYZA `Llama-3.1-ELYZA-JP-70B`, SoftBank `Sarashina2 mini`, NEC `cotomi v3`, Fujitsu `Takane 32B`, PFN `PLaMo 2.0 Prime`, and Custom Cloud `CC Gov-LLM`.
+- **April 24, 2026**: parts of Gennai (web UI and AI app templates) were open-sourced on GitHub under the MIT License and CC BY 4.0 to support local governments building their own AI infrastructure.
+- **May 2026**: after two withdrawals, evaluation contracts were signed with **five companies** (`tsuzumi 2`, `Sarashina3 mini`, `cotomi v3`, `Takane 32B`, `PLaMo 2.0 Prime`), and a large-scale trial began for roughly 180,000 employees across all ministries (about 100,000 enabled by May 29; expanded from June to Defense, MEXT, and others to reach ~180,000 distributed accounts).
+- **August–November 2026**: **three** of the five models (`tsuzumi 2`, `Takane 32B`, `PLaMo 2.0 Prime`) were deployed on domestic Government Cloud (`Sakura Cloud`), with the test environment built by August and A/B trials run from September to November.
+- **October 20, 2026**: launched "Agent Chat" and published the "Gennai Standard" (源内基準); overall monthly usage hit 1.24 million requests (36,000 monthly active users) in November, and Agent Chat surpassed standard chat in the week of December 7.
+- **December 28, 2026**: having confirmed domestic models' practicality for administrative work, opened **FY2027 paid procurement (license purchase)** solicitation (deadline January 27, 2027; 300-question evaluation test). FY2026 verification results are scheduled for release around **end of FY2026 (March 2027)**, with FY2027 selection results and paid procurement planned for **April 2027**.
 
 :::note
 The results of Gennai's trials and procurement are functioning as a de facto benchmark through which domestic LLMs are validated in a real government operating environment. Organizations considering AI business targeting the public sector can treat the paid procurement results expected in 2027 as a key milestone to watch.
@@ -64,7 +62,7 @@ The results of Gennai's trials and procurement are functioning as a de facto ben
 
 ## Cloud Delivery Channels
 
-Most domestic models are distributed through (1) the developer's own API/platform (PLaMo API, Chat, Lite, etc.), (2) hyperscaler marketplaces and partnerships, and (3) government procurement channels such as Gennai. However, which hyperscaler marketplace a given model is officially listed on varies by company and by point in time and must be checked individually (verification needed). When adopting these models, enterprises should confirm not only the model's own performance but also which cloud environment provides it, and whether that environment offers the required SLA, region, and security certification (such as ISMAP).
+Most domestic models are distributed through (1) the developer's own API/platform (PLaMo API, Chat, etc.), (2) hyperscaler marketplaces and partnerships (e.g., PLaMo Prime on Amazon Bedrock Marketplace and Snowflake), and (3) government procurement channels such as Gennai. Official marketplace listings and supported regions vary by vendor and over time, so check official documentation before adoption. When adopting these models, enterprises should confirm not only model performance but also which cloud environment provides it, along with SLA, region, and security certification (such as ISMAP).
 
 ## Practical Implications
 

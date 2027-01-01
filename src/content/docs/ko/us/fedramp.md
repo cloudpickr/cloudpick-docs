@@ -11,21 +11,21 @@ description: "미국 연방기관 클라우드 조달을 위한 보안 인가 �
 미국 클라우드 규제 전반은 [미국 가이드](../../us/), 공동 책임 모델·규정 준수 일반 원칙은 [규정 준수](../../governance/compliance/)를 먼저 참고하세요. 이 문서는 미국 연방기관 클라우드 조달 인가 제도인 FedRAMP에 초점을 둡니다.
 :::
 
-FedRAMP(Federal Risk and Authorization Management Program)는 미국 연방기관이 클라우드 서비스를 조달할 때 보안성을 검증하는 정부 전체 공통 인가 제도입니다. GSA(연방조달청) 산하 FedRAMP PMO가 운영하며, NIST SP 800-53 통제 체계를 기반으로 클라우드 서비스 제공자(CSP)의 보안 통제를 평가·인가합니다. 핵심 취지는 "한 번 인가받아 여러 기관에서 재사용"(Do Once, Use Many Times)으로, 개별 기관이 각자 보안 심사를 반복하지 않고 FedRAMP 인가를 받은 서비스를 재사용할 수 있게 하는 것입니다.
+FedRAMP(Federal Risk and Authorization Management Program)는 미국 연방기관이 클라우드 서비스를 평가·인가하는 정부 전체 프로그램입니다. GSA가 FedRAMP PMO를 운영합니다. 2023년 5월 FedRAMP는 NIST SP 800-53 Revision 5에 맞춘 보안 기준선을 발표했습니다. 공식 안내는 보안 패키지를 한 번 검토해 정부 전체에서 재사용할 수 있다고 설명합니다.
 
-FedRAMP는 법적으로 민간 기업에 의무 사항은 아니지만, 연방기관에 SaaS/PaaS/IaaS를 납품하려는 사실상 모든 클라우드 서비스 제공자에게는 필수적인 진입 요건입니다.
+FedRAMP 요건은 적용 대상 연방 클라우드 서비스에 적용됩니다. 민간 기업에 대한 일반 의무는 아닙니다.
 
 ## Moderate/High 기준 (전통 체계)
 
-FedRAMP는 FIPS 199 영향도 분류를 바탕으로 데이터의 기밀성·무결성·가용성 손상 시 피해 규모에 따라 보안 통제 수준을 구분해 왔습니다.
+FIPS 199는 기밀성·무결성·가용성 상실의 잠재 영향을 Low, Moderate, High로 구분합니다. FedRAMP Rev5는 이 영향도에 맞춘 기준선을 사용해 왔습니다.
 
-| 구분 | 대상 | 특징 |
+| 구분 | 잠재 영향 | 기준선 |
 | --- | --- | --- |
-| **Low** | 손상 시 영향이 제한적인 공개 정보 시스템 | 통제 수 최소 |
-| **Moderate** | 대부분의 연방기관 업무 시스템, CUI(통제 미분류 정보) 포함 | 상용 SaaS/PaaS의 표준 목표 기준 |
-| **High** | 법 집행, 응급 서비스, 금융 시스템 등 손상 시 심각한 영향 | 인가 난도·비용이 가장 높음 |
+| **Low** | 제한적 악영향 | Low 및 LI-SaaS |
+| **Moderate** | 심각한 악영향 | Moderate |
+| **High** | 심각하거나 재앙적인 악영향 | High |
 
-상용 클라우드 서비스 대부분은 Moderate 기준으로 인가를 받으며, High 기준은 국토안보부·법무부 등 민감도가 높은 기관 시스템에 주로 요구됩니다.
+Certification Class는 이 영향도와 느슨하게만 대응하며, Class와 영향도 사이에 직접 대응은 없습니다.
 
 ## 2026년 FedRAMP 20x 개편 현황 (fedramp.gov 공식 기준)
 
@@ -33,9 +33,9 @@ FedRAMP는 FIPS 199 영향도 분류를 바탕으로 데이터의 기밀성·무
 FedRAMP 20x는 2027년 1월 1일 현재도 진행 중인 개편으로, 정보가 빠르게 바뀝니다. 아래는 [fedramp.gov](https://www.fedramp.gov/) 공식 페이지와 공지사항을 기준으로 확인한 내용이며, 실제 도입 검토 시에는 반드시 fedramp.gov 최신 공지를 직접 재확인해야 합니다.
 :::
 
-FedRAMP는 기존 Low/Moderate/High 3단계 체계를 자동화 기반의 **FedRAMP 20x** 프로그램으로 전환하는 중입니다.
+FedRAMP는 기존 기준선 표시를 Certification Class로 바꾸고, 자동화 기반의 **FedRAMP 20x** 인증 경로를 확대하는 중입니다.
 
-- **Certification Class 체계**: Class A/B/C/D 4단계의 Certification Class 체계가 2026년 2월 25일 공개된 NTC-0004(정책 문서)에 근거해 도입되었습니다. 주의할 점은 Class가 보안 등급의 대체가 아니라 **평가·인증의 범위(제출 자료·증거 공유·검토 방식)를 정의하는 분류**라는 것입니다 — FedRAMP 공식 문서는 "베이스라인은 평가·인증의 범위를 정의하며, 클라우드 서비스의 전체 품질이나 보안 수준을 나타내는 것이 아니다"라고 명시합니다. 기존 Rev5 Moderate 수준 시스템(CUI 등 비공개 연방 데이터)은 실무상 Class C 경로로 이행하는 대응 관계가 안내되고 있습니다.
+- **Certification Class 체계**: Class A/B/C/D 4단계의 Certification Class 체계가 2026년 2월 25일 공개된 NTC-0004(정책 문서)에 근거해 도입되었습니다. 주의할 점은 Class가 보안 등급의 대체가 아니라 **평가·인증의 범위(제출 자료·증거 공유·검토 방식)를 정의하는 분류**라는 것입니다 — FedRAMP 공식 문서는 "베이스라인은 평가·인증의 범위를 정의하며, 클라우드 서비스의 전체 품질이나 보안 수준을 나타내는 것이 아니다"라고 명시합니다. NTC-0004는 Rev5에서 Class C가 기존 Moderate 기준선을, Class D가 기존 High 기준선을 포함한다고 적습니다.
 - **2026 Consolidated Rules (CR26)**: 2026년 통합 규칙입니다. 2027년 1월 1일부터 적용 범위와 개별 발효일에 따라 의무 적용됩니다. 인증 패키지는 Word·Excel 템플릿에서 JSON 또는 선택적 OSCAL로 옮기도록 안내됩니다.
 - **현재 운영 상태(2027년 1월 1일 기준)**: Class A 파이프라인은 2026년 8월 3일, Class B·C는 8월 31일 열렸습니다. fedramp.gov는 Marketplace 인증 서비스 581개, FedRAMP 20x 인증 서비스 51개를 표시합니다. 수치는 집계 시점에 따라 바뀝니다.
 - **Class D(High급)**: 20x 페이지는 Class D를 아직 제공하지 않으며 Phase 4에서 개발 중이고 2027년 8월까지 제공한다고 적습니다. NTC-0023은 Class D 파일럿이 2027년 1월에 공식 시작해 2027년 6월까지 이어질 예정이라고 적습니다. 2027년 1월 1일 기준으로 파일럿 시작 전입니다. Oracle은 2026년 10월 27일 Oracle AI Database@AWS, @Azure, @Google Cloud의 FedRAMP Class D 인증 취득 계획을 발표했습니다.

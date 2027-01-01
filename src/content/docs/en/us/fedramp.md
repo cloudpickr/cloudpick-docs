@@ -11,21 +11,21 @@ description: "An overview of FedRAMP, the security authorization program for US 
 For US cloud regulation overall, see the [US Guide](../../us/); for the shared responsibility model and general compliance principles, see [Compliance](../../governance/compliance/) first. This document focuses on FedRAMP, the US federal cloud procurement authorization program.
 :::
 
-FedRAMP (Federal Risk and Authorization Management Program) is a government-wide authorization program that verifies the security of cloud services procured by US federal agencies. It is operated by the FedRAMP PMO under the GSA (General Services Administration) and evaluates and authorizes the security controls of cloud service providers (CSPs) based on the NIST SP 800-53 control framework. Its core principle is "Do Once, Use Many Times" — allowing agencies to reuse a FedRAMP-authorized service rather than each agency repeating its own security review.
+FedRAMP is a government-wide program for assessing and authorizing cloud services used by US federal agencies. GSA operates the FedRAMP PMO. In May 2023, FedRAMP released baselines aligned with NIST SP 800-53 Revision 5. Official guidance says a security package can be reviewed once and reused across government.
 
-FedRAMP is not legally mandatory for private companies, but it is a de facto entry requirement for virtually any cloud service provider seeking to deliver SaaS/PaaS/IaaS to federal agencies.
+FedRAMP requirements apply to covered federal cloud services. They are not a general obligation on private companies.
 
 ## The Moderate/High Baselines (Traditional Framework)
 
-FedRAMP has historically graded security control levels based on FIPS 199 impact categorization, which classifies the severity of harm from a loss of confidentiality, integrity, or availability.
+FIPS 199 classifies the potential impact of a loss of confidentiality, integrity, or availability as Low, Moderate, or High. FedRAMP Rev5 has used baselines aligned to those impact levels.
 
-| Tier | Applies to | Characteristics |
+| Tier | Potential impact | Baseline |
 | --- | --- | --- |
-| **Low** | Public information systems where impact from compromise is limited | Minimum number of controls |
-| **Moderate** | Most federal agency operational systems, including systems handling CUI (Controlled Unclassified Information) | Standard target baseline for commercial SaaS/PaaS |
-| **High** | Law enforcement, emergency services, financial systems, and other systems where compromise has severe impact | Highest authorization difficulty and cost |
+| **Low** | Limited adverse effect | Low and LI-SaaS |
+| **Moderate** | Serious adverse effect | Moderate |
+| **High** | Severe or catastrophic adverse effect | High |
 
-Most commercial cloud services are authorized at the Moderate baseline, while the High baseline is primarily required for sensitive systems at agencies such as the Department of Homeland Security and the Department of Justice.
+Certification Classes loosely align with these impact levels. There is no direct Class-to-impact correlation.
 
 ## Status of the 2026 FedRAMP 20x Overhaul (per official fedramp.gov guidance)
 
@@ -33,9 +33,9 @@ Most commercial cloud services are authorized at the Moderate baseline, while th
 FedRAMP 20x is an overhaul still in progress as of January 1, 2027, and details are changing rapidly. The information below reflects what has been confirmed on the official [fedramp.gov](https://www.fedramp.gov/) pages and announcements; anyone evaluating actual adoption must re-verify the latest guidance directly on fedramp.gov.
 :::
 
-FedRAMP is transitioning from its traditional three-tier Low/Moderate/High framework to the automation-first **FedRAMP 20x** program.
+FedRAMP is changing baseline labels to Certification Classes and expanding the automation-based **FedRAMP 20x** certification path.
 
-- **Certification Class framework**: A four-tier Class A/B/C/D Certification Class framework was introduced based on NTC-0004 (a policy document) published on February 25, 2026. Importantly, a Class is not a substitute for a security level — it is **a classification that defines the scope of assessment and authorization** (the materials to be submitted, how evidence is shared, and how the review is conducted). FedRAMP's official documentation states that "the baseline defines the scope of assessment and authorization, not the overall quality or security level of the cloud service." Existing Rev5 Moderate-level systems (handling non-public federal data such as CUI) are, in practice, guided to transition to the Class C path.
+- **Certification Class framework**: A four-tier Class A/B/C/D Certification Class framework was introduced based on NTC-0004 (a policy document) published on February 25, 2026. Importantly, a Class is not a substitute for a security level — it is **a classification that defines the scope of assessment and authorization** (the materials to be submitted, how evidence is shared, and how the review is conducted). FedRAMP's official documentation states that "the baseline defines the scope of assessment and authorization, not the overall quality or security level of the cloud service." NTC-0004 says Rev5 Class C includes the current Moderate baseline and Class D includes the current High baseline.
 - **2026 Consolidated Rules (CR26)**: Mandatory adoption begins January 1, 2027, subject to applicability. Packages move from Word and Excel templates to JSON or optional OSCAL.
 - **Current operational status (as of January 1, 2027)**: Class A opened August 3, 2026; Class B and C opened August 31. fedramp.gov lists 581 certified offerings and 51 FedRAMP 20x certified offerings.
 - **Class D (High-equivalent)**: Class D is not yet available and will be available by August 2027. The pilot is scheduled to begin in January 2027 and run through June 2027. On October 27, 2026, Oracle announced plans to seek Class D certification for its multicloud AI Database services.

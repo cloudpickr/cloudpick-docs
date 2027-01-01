@@ -44,12 +44,12 @@ graph TB
 
 | Item | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| Service name | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Foundation Toolkit](https://cloud.google.com/foundation-toolkit) | [OCI Landing Zone](https://docs.oracle.com/en/solutions/cis-oci-benchmark/) |
+| Service name | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Enterprise Foundations Blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations) | [OCI Core Landing Zone](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/oci-core-landing-zone.htm) |
 | Account structure | AWS Organizations + OU | Management Group + Subscription. [Azure Service Groups](https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751) group resources logically without changing the existing hierarchy. Group creation and hierarchy and membership management are GA. | Organization + Folder + Project | Tenancy + Compartment |
-| Guardrails | Controls (preventive/detective/proactive) | Azure Policy + Deployment Stacks. | Organization Policy | CIS Benchmark-based policies |
-| Default network structure | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
-| IaC support | AWS CloudFormation (built-in), [Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html) (AFT) | Bicep / Terraform modules | Terraform modules | Terraform modules |
-| Logging | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
+| Guardrails | Controls (preventive/detective/proactive) | Azure Policy | Organization Policy | CIS Benchmark-based policies |
+| Example network design | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
+| IaC support | Account Factory Customization (CloudFormation), [Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html) (AFT) | [Azure Landing Zones IaC Accelerator](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/implementation-options) (Bicep / Terraform) | Terraform modules | Terraform modules |
+| Logging and security monitoring | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
 
 - **guardrails** — Public previews include Azure Baseline Security Mode (initially for Azure Storage and Key Vault), Azure Policy Enrollments (for assignments in Enroll mode), IP filtering (based on the request's IP address or CIDR range), and Custom Policy Versioning (for custom policy definitions and initiatives).
 - **guardrails** — The Azure Resource Manager MCP server is also in public preview, and Azure Policy applies to its requests.
@@ -189,10 +189,10 @@ A sovereign landing zone is not simply "deploying to an EU region." It restricts
 
 ### Google Cloud
 
-- [Foundation Toolkit documentation](https://cloud.google.com/foundation-toolkit)
-- [Security Foundation Blueprint](https://cloud.google.com/architecture/security-foundations)
+- [Google Cloud Terraform blueprints](https://docs.cloud.google.com/docs/terraform/blueprints/terraform-blueprints)
+- [Enterprise Foundations Blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations)
 
 ### OCI
 
-- [OCI Landing Zone documentation](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)
+- [OCI Landing Zone documentation](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/oci-landing-zones-overview.htm)
 - [CIS OCI Benchmark](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)

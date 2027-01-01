@@ -44,12 +44,12 @@ graph TB
 
 | 항목 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| 서비스명 | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Foundation Toolkit](https://cloud.google.com/foundation-toolkit) | [OCI Landing Zone](https://docs.oracle.com/en/solutions/cis-oci-benchmark/) |
+| 서비스명 | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Enterprise Foundations Blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations) | [OCI Core Landing Zone](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/oci-core-landing-zone.htm) |
 | 계정 구조 | AWS Organizations + OU | Management Group + Subscription. [Azure Service Groups](https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751)는 기존 계층을 유지하면서 리소스를 논리적으로 그룹화하며, 그룹 생성과 계층·멤버십 관리는 GA입니다. | Organization + Folder + Project | Tenancy + Compartment |
-| 가드레일 | Controls (예방적/탐지적/사전 예방적) | Azure Policy + Deployment Stacks. | Organization Policy | CIS Benchmark 기반 정책 |
-| 네트워크 기본 구조 | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
-| IaC 제공 | AWS CloudFormation (기본 내장), [Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html)(AFT) | Bicep / Terraform 모듈 | Terraform 모듈 | Terraform 모듈 |
-| 로깅 | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
+| 가드레일 | Controls (예방적/탐지적/사전 예방적) | Azure Policy | Organization Policy | CIS Benchmark 기반 정책 |
+| 네트워크 구성 예시 | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
+| IaC 제공 | Account Factory Customization (CloudFormation), [Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html) (AFT) | [Azure Landing Zones IaC Accelerator](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/implementation-options) (Bicep / Terraform) | Terraform 모듈 | Terraform 모듈 |
+| 로깅·보안 모니터링 | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
 
 - **가드레일** — 공개 프리뷰에는 Azure Baseline Security Mode(초기 대상은 Azure Storage와 Key Vault), Azure Policy Enrollments(Enroll 모드의 정책 할당에 적용), IP 필터링(요청의 IP 주소 또는 CIDR 범위 기준), Custom Policy Versioning(사용자 지정 정책 정의 및 이니셔티브 대상)이 포함됩니다.
 - **가드레일** — Azure Resource Manager MCP 서버도 공개 프리뷰이며, 서버를 통한 요청에도 Azure Policy가 적용됩니다.
@@ -189,10 +189,10 @@ Azure의 Cloud Adoption Framework(CAF)도 모듈식 랜딩존 아키텍처를 �
 
 ### Google Cloud
 
-- [Foundation Toolkit 문서](https://cloud.google.com/foundation-toolkit)
-- [Security Foundation Blueprint](https://cloud.google.com/architecture/security-foundations)
+- [Google Cloud Terraform 청사진](https://docs.cloud.google.com/docs/terraform/blueprints/terraform-blueprints)
+- [Enterprise Foundations Blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations)
 
 ### OCI
 
-- [OCI Landing Zone 문서](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)
+- [OCI Landing Zone 문서](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/oci-landing-zones-overview.htm)
 - [CIS OCI Benchmark](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)

@@ -44,12 +44,12 @@ graph TB
 
 | 項目 | AWS | Azure | Google Cloud | OCI |
 | --- | --- | --- | --- | --- |
-| サービス名 | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Foundation Toolkit](https://cloud.google.com/foundation-toolkit) | [OCI Landing Zone](https://docs.oracle.com/en/solutions/cis-oci-benchmark/) |
+| サービス名 | [AWS Control Tower](https://aws.amazon.com/controltower/) | [Azure Landing Zone](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) | [Google Cloud Enterprise Foundations Blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations) | [OCI Core Landing Zone](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/oci-core-landing-zone.htm) |
 | アカウント構造 | AWS Organizations + OU | Management Group + Subscription。[Azure Service Groups](https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/azure-governance--management--microsoft-ignite-2026/4571751) は既存の階層を維持しながらリソースを論理的にグループ化します。グループの作成と階層・メンバーシップの管理はGAです。 | Organization + Folder + Project | Tenancy + Compartment |
-| ガードレール | Controls（予防的/検知的/事前予防的） | Azure Policy + Deployment Stacks. | Organization Policy | CIS Benchmarkベースのポリシー |
-| ネットワーク基本構造 | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
-| IaC提供 | AWS CloudFormation（標準搭載）、[Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html)（AFT） | Bicep / Terraformモジュール | Terraformモジュール | Terraformモジュール |
-| ロギング | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
+| ガードレール | Controls（予防的/検知的/事前予防的） | Azure Policy | Organization Policy | CIS Benchmarkベースのポリシー |
+| ネットワーク構成例 | VPC + Transit Gateway | Hub-Spoke VNet + Azure Firewall | Shared VPC + Cloud Interconnect | Hub-Spoke VCN + DRG |
+| IaC提供 | Account Factory Customization (CloudFormation), [Account Factory for Terraform](https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html) (AFT) | [Azure Landing Zones IaC Accelerator](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/implementation-options) (Bicep / Terraform) | Terraformモジュール | Terraformモジュール |
+| ログとセキュリティ監視 | AWS CloudTrail + Config | Activity Log + Defender for Cloud | Cloud Audit Logs + Security Command Center | Audit + Cloud Guard |
 
 - **ガードレール** — Azure Baseline Security Mode（当初はAzure StorageとKey Vaultが対象）、Azure Policy Enrollments（Enrollモードのポリシー割り当てに適用）、IPフィルタリング（リクエストのIPアドレスまたはCIDR範囲に基づく）、Custom Policy Versioning（カスタムポリシー定義とイニシアチブが対象）はパブリックプレビューです。
 - **ガードレール** — Azure Resource Manager MCPサーバーもパブリックプレビューであり、サーバー経由のリクエストにもAzure Policyが適用されます。
@@ -189,10 +189,10 @@ AzureのCloud Adoption Framework（CAF）もモジュール式のランディン
 
 ### Google Cloud
 
-- [Foundation Toolkit ドキュメント](https://cloud.google.com/foundation-toolkit)
-- [Security Foundation Blueprint](https://cloud.google.com/architecture/security-foundations)
+- [Google Cloud Terraformブループリント](https://docs.cloud.google.com/docs/terraform/blueprints/terraform-blueprints)
+- [Enterprise Foundations Blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations)
 
 ### OCI
 
-- [OCI Landing Zone ドキュメント](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)
+- [OCI Landing Zone ドキュメント](https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/oci-landing-zones-overview.htm)
 - [CIS OCI Benchmark](https://docs.oracle.com/en/solutions/cis-oci-benchmark/)

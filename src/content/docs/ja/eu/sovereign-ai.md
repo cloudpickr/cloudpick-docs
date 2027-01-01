@@ -79,10 +79,10 @@ EUは公開多言語モデルの開発を支援しています。EuroLLMはEuroH
 
 [GDPRとデータ主権](../gdpr-sovereignty/#ソブリンクラウドオプションの比較)で扱ったソブリンクラウドオプションはAIサービスの範囲を拡大している最中ですが、**一般商用リージョンと同一のAIサービスポートフォリオがそのまま提供されるわけではありません。**
 
-- **AWS European Sovereign Cloud**: 2026年1月のGA発表時点で、AIを含む90以上のサービスカテゴリの提供を明示しましたが、Bedrock・SageMakerなど個別のAI/MLサービスの具体的な提供範囲は発表資料に明示されていません。
-- **Microsoft EU Data Boundary / Bleu・Delos**: EU Data BoundaryはMicrosoft 365・Dynamics 365・Power Platformと大部分のAzureサービスの顧客データのEU域内処理を保証しますが、Azure OpenAIなど生成AIサービスが同一範囲に含まれるかはサービスごとに別途確認が必要です。
-- **Microsoft Foundry Local on Azure Local**: 2026年11月17日にGA。接続・切断環境でのローカルモデル推論をサポートします。Foundry Agent ServiceはPreviewです。
-- **S3NS(Google Cloud × Thales)**: 2025年12月にSecNumCloud資格を取得したPREMI3NSは、IaaS・CaaS・PaaSの20あまりのサービスから開始し、2026年上半期の第2次拡張審査にはCloud Run・Dataproc・Confidential VMなどが含まれました。Vertex AI・Geminiなど生成AIサービスのSecNumCloud認証への組み込み有無は公式確認が必要です。
+- **AWS European Sovereign Cloud** は2026年1月に提供を開始しました。Amazon BedrockとAmazon SageMaker AIを利用でき、AWSのコンプライアンス範囲にはBedrock Marketplaceは含まれません。
+- **Microsoft EU Data Boundary** の保存・処理に関する約束は、対象となるAzure・Microsoft 365・Dynamics 365・Power PlatformについてEUとEFTAを対象とします。生成AIの推論場所はモデルと展開タイプごとに確認してください。
+- **Microsoft Foundry Local on Azure Local** — 2026年11月にAgents and Tools with Foundry LocalがAzure Arc対応Kubernetesで一般提供されました。Agent Serviceと切断運用はプレビューです。
+- **S3NS（Google Cloud × Thales）** は2026年11月に、PREMI3NSでGoogle・Mistralのモデルと独自モデルのマネージド推論を公開しました。サービスの提供範囲とSecNumCloud資格の範囲はそれぞれ確認してください。
 
 :::caution
 ソブリンリージョン・パートナーシップの**AIサービス提供範囲は現在も拡大し続けており、公式発表のたびに変わる可能性があります**。「ソブリンクラウドを使えばすべてのAIサービスを同様に使える」と前提にしないでください。利用しようとするAIサービスが対象リージョン・パートナーシップの認証・提供範囲に実際に含まれているかを、ベンダーの公式文書でサービス単位まで確認する必要があります。
@@ -96,7 +96,7 @@ EUはAI Factoriesによってスタートアップや研究機関の計算資源
 
 ## 実務上の示唆
 
-- **FMを交換可能な構成要素として扱うゲートウェイ層を設けましょう。** 欧州FM地形は、Mistralのハイパースケーラーへの編入、Aleph Alphaの支配構造変更のように急速に再編されています。特定ベンダーのAPIにアーキテクチャを直接結合するより、抽象化層を設ける方がリスク管理上有利です。
+- **モデル交換を前提にした設計** — モデルごとの認証やリクエスト形式の違いをゲートウェイで処理します。
 - **「完全隔離展開」が必要な規制ワークロードは、Mistral類のオンプレミス・エアギャップオプションを検討してください。** 公共部門・金融などデータが外部に出せないワークロードには、ハイパースケーラーAPI呼び出し型よりも隔離展開が可能な欧州FM提供企業のオプションが適している場合があります。
 - **ソブリンクラウドのAIサービス範囲を、リージョン・パートナーシップごとにサービス単位まで確認してください。** 「ソブリン」がデータ保存場所のみを保証するのか、AIサービス全体を含むのかはベンダー・時点によって異なります。
 - **公開型プロジェクト(EuroLLMなど)は、商用SLA・サポート体制がまだ商用モデルと同水準ではない場合があります。** プロダクション導入前にライセンス・サポート水準を別途確認する必要があります。
@@ -114,8 +114,8 @@ EUはAI Factoriesによってスタートアップや研究機関の計算資源
 - [Cohere — Aleph Alphaとの経営統合完了（2026年12月）](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)
 - [EuroHPC — EuroLLMプロジェクト](https://www.eurohpc-ju.europa.eu/eurohpc-success-story-speaking-freely-eurollm_en)
 - [OpenEuroLLM — Prelude 9B公開](https://openeurollm.eu/blog/prelude-announcement)
-- [AWS — AI FactoriesでのAnthropic・OpenAIモデルのオンプレミス推論提供 (2026.12)](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+- [AWS — European Sovereign Cloudのコンプライアンス範囲](https://www.aws.eu/en/compliance/)
 - [Microsoft — Sovereign Private Cloud / Foundry Local on Azure Local (Ignite 2026)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886)
-- [Microsoft Learn — Agents and Tools with Foundry Local release notes](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/release-notes)
+- [Microsoft Learn — EU Data Boundary](https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn)
 - [Thales — S3NS SecNumCloud資格取得発表 (2025.12)](https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-announces-secnumcloud-qualification-premi3ns-its-trusted-cloud)
-- [Cohere — Aleph Alphaとの結合取引公式発表 (2026.4)](https://cohere.com/blog/cohere-alephalpha-join-forces)
+- [S3NS — PREMI3NSでのマネージドモデル展開と推論](https://www.s3ns.io/actualite/IA-confiance-modeles)

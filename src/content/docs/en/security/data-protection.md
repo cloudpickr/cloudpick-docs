@@ -20,7 +20,7 @@ Protects against eavesdropping or tampering as data moves across the network.
 | Segment | Method | Notes |
 | --- | --- | --- |
 | **User ↔ service** | TLS/HTTPS | TLS terminated at the CDN or load balancer. Free certificates available (ACM, Let's Encrypt, etc.) |
-| **Service ↔ service** | mTLS, VPC-internal communication | A service mesh (Istio, App Mesh) can automate mTLS |
+| **Service ↔ service** | mTLS, VPC-internal communication | A service mesh (Istio and others) can automate mTLS. AWS App Mesh reached end of support on 2026.09.30 |
 | **Region ↔ region** | Vendor backbone encryption | AWS/Azure/Google Cloud all automatically encrypt inter-region traffic |
 | **On-premises ↔ cloud** | VPN (IPsec) / dedicated line | Direct Connect, ExpressRoute, Cloud Interconnect |
 
@@ -61,10 +61,10 @@ In response, NIST has finalized new cryptographic standards, and major cloud ven
 
 | Vendor | Status | Reference |
 | --- | --- | --- |
-| AWS | KMS API connections support hybrid TLS combining ECDH and ML-KEM. S3 endpoints also support hybrid TLS, with some endpoint exceptions. Since October 2026, KMS ML-KEM keys can encapsulate and recover shared secrets (excluding UAE, Bahrain, and China Regions) | [AWS KMS ML-KEM announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [Hybrid TLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) |
-| Azure | Microsoft Quantum Safe Program. ML-KEM/ML-DSA implemented in the SymCrypt library. TLS 1.3 hybrid key exchange supported | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
+| AWS | KMS API connections support hybrid TLS combining ECDH and ML-KEM. S3 endpoints also support hybrid TLS, with some endpoint exceptions. Since October 2026, KMS ML-KEM keys can encapsulate and recover shared secrets (excluding UAE, Bahrain, and China Regions). Since December 2026, Amazon SES endpoints also support hybrid TLS 1.3 key exchange (ML-KEM) | [AWS KMS ML-KEM announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/) · [Hybrid TLS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [S3 PQ-TLS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) · [SES PQ-TLS announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/) |
+| Azure | Microsoft Quantum Safe Program. ML-KEM/ML-DSA implemented in the SymCrypt library, with TLS hybrid key exchange in SymCrypt-OpenSSL 1.9.0. Targets completing the transition by 2033. Azure Front Door hybrid key exchange for client-to-edge TLS 1.3 is GA (November 2026, see [CDN](../../networking/cdn/)) | [Microsoft Quantum Safe](https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/) |
 | Google Cloud | Cloud KMS PQC digital signatures (ML-DSA, SLH-DSA) GA and the asymmetric PQC insights dashboard GA. Quantum-safe key import (ML-KEM/X-Wing) in preview. ML-KEM hybrid deployment completed in Chrome/BoringSSL | [Cloud KMS release notes](https://cloud.google.com/kms/docs/release-notes) |
-| OCI | Has announced a PQC algorithm roadmap for OCI Vault and other services. Confirm hybrid TLS mode for Oracle Database and similar items against the official roadmap/release notes (link to be updated once specific product documentation is published) | [Oracle Security](https://www.oracle.com/security/) (general hub; check official documentation for a dedicated PQC page) |
+| OCI | Oracle AI Database 26ai supports ML-KEM over TLS 1.3 (hybrid ML-KEM + ECDHE is the default when both endpoints support it). 19c requires RU 19.32 or later. PQC support for OCI infrastructure services such as OCI Vault is not confirmed in official documentation | [Oracle Database PQC](https://www.oracle.com/security/database-security/pqc/) |
 
 ### PQC Transition Strategy
 

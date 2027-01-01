@@ -7,30 +7,30 @@ description: "Covers the registration status of providers on Japan's Digital Age
 
 ## Overview
 
-Government Cloud (ガバメントクラウド, Government Cloud) is the shared cloud infrastructure that Japan's Digital Agency (デジタル庁) develops for common use by national government agencies and local governments. It is grounded in the "Act on Standardization of Information Systems of Local Governments" (地方公共団体情報システムの標準化に関する法律), enacted in 2021, and serves as the core implementation mechanism for the **cloud-by-default principle (クラウド・バイ・デフォルト原則)** adopted under the "Basic Policy on the Appropriate Use of Cloud Services in Government Information Systems."
+Government Cloud (ガバメントクラウド) is a shared cloud platform that Japan's Digital Agency (デジタル庁) develops for national and local government use. Government information systems follow the cloud-by-default principle (クラウド・バイ・デフォルト原則), which makes cloud services the first option to consider.
 
-The goal is to migrate not only the information systems of individual national ministries, but also the core operational systems (resident records, tax, welfare, and other work spanning 20 categories) run by more than 1,700 local governments nationwide, onto this shared platform. In other words, Government Cloud is not a specific data center or a single service — it is the totality of the list of cloud service providers (CSPs) that the Digital Agency has reviewed and designated as "available for use," together with the common functions and guidelines for building and operating systems on top of them.
+The Digital Agency provides selected cloud services along with shared functions and templates for building and operating systems. Local government systems for 20 functions, including resident records, taxation, and welfare, are also subject to a standardization policy.
 
 :::note
-Government Cloud shares a similar purpose with public-sector cloud migration policies in various countries, but it differs in that provider selection is run through an annual open call and review process led by the Digital Agency rather than a single central procurement authority, and it is tightly coupled with a separate piece of legislation on local government system standardization.
+The Digital Agency issues calls for proposals and evaluates Government Cloud services. The Act on Standardization of Local Government Information Systems and its basic policy govern local government system standardization separately.
 :::
 
-Government Cloud provider selection began in 2020–2021, targeting the four hyperscalers AWS, Google Cloud, Microsoft Azure, and OCI, and the scope of eligible services has expanded through an annual open call each year since. In November 2023, Sakura Internet became the first Japan-based domestic provider to be conditionally adopted, and it received full accreditation in March 2026, completing the current five-provider lineup.
+AWS and Google Cloud were selected first in FY2021. Microsoft Azure and OCI were added in FY2022. Sakura Internet's Sakura Cloud (さくらのクラウド) was conditionally selected in November 2023 and selected for FY2026 in March 2026.
 
-## Registered Provider Status (as of September 2026)
+## Selected Services (FY2026)
 
-The following five providers are designated as eligible Government Cloud services for fiscal year 2026.
+The Digital Agency selected five services in its FY2026 Government Cloud procurement.
 
-| Provider | Registration status | Notes |
+| Service | Selection status | Notes |
 | --- | --- | --- |
-| Amazon Web Services (AWS) | Fully registered | Participated as a registered provider since the early days of the program (2021–2022) |
-| Microsoft Azure | Fully registered | Participated as a registered provider since the early days of the program |
-| Google Cloud | Fully registered | Participated as a registered provider since the early days of the program |
-| Oracle Cloud Infrastructure (OCI) | Fully registered | Participated as a registered provider since the early days of the program |
-| Sakura Internet (さくらのクラウド) | **Fully registered** (March 27, 2026) | Conditionally adopted in November 2023 → fully accredited in March 2026 after satisfying roughly 305 technical requirements by the end of fiscal year 2025 |
+| Amazon Web Services (AWS) | Selected | First selected in FY2021 |
+| Microsoft Azure | Selected | Added in FY2022 |
+| Google Cloud | Selected | First selected in FY2021 |
+| Oracle Cloud Infrastructure (OCI) | Selected | Added in FY2022 |
+| Sakura Cloud (さくらのクラウド, Sakura Internet) | Selected (March 27, 2026) | Conditionally selected in FY2023 |
 
 :::note
-Sakura Internet is the only Japan-domestic (home-grown) provider registered on Government Cloud. After being conditionally adopted in November 2023 on the condition that it would "satisfy the full set of technical requirements by the end of fiscal year 2025," it progressively cleared its remaining requirements — controls, security certification, object storage, and more — reaching full accreditation in March 2026.
+Sakura Cloud is the only service from a Japan-based provider among the Digital Agency's FY2026 selections. The agency confirmed that it had met all technical requirements set at the time of its conditional selection in FY2023.
 :::
 
 ## Relationship with ISMAP — A Dual-Gate Structure

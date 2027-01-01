@@ -66,7 +66,7 @@ Status is as of January 1, 2027.
 | --- | --- | --- |
 | Colorado | SB 26-189 (ADMT) | Signed 5/14/2026. Replaces SB 24-205. Effective 1/1/2027. |
 | Texas | TRAIGA (HB 149) | Effective 1/1/2026. Prohibits AI that encourages self-harm, social scoring, and certain child sexual material or deepfakes; governmental AI that interacts with consumers must disclose |
-| California | SB 53, AB 2013 | Both effective 1/1/2026. SB 53 requires large frontier developers to publish a frontier AI framework; AB 2013 requires training-data documentation |
+| California | SB 53, AB 2013 | SB 53 is effective 1/1/2026. AB 2013 is effective 1/1/2025, and the training-data documentation posting deadline is 1/1/2026. SB 53 requires large frontier developers to publish a frontier AI framework; AB 2013 requires training-data documentation |
 | Illinois | HB 3773 (P.A. 103-0804) | Effective 1/1/2026. Employment AI discrimination and notice |
 | New York | RAISE Act (GBS Art. 44-B) | Effective 1/1/2027. Frontier-model catastrophic risk and incident reporting |
 

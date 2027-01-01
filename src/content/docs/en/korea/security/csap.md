@@ -56,25 +56,25 @@ The status above reflects KISA's list of issued certificates as checked on Janua
 
 On April 20, 2026, MSIT and the NIS jointly announced a restructuring of the public-sector cloud security verification system. The key points are as follows.
 
-- The verification previously performed in duplicate by MSIT (private-sector CSAP) and the NIS (public-sector security suitability review) will be **consolidated into "NIS Cloud Security Verification."**
-- Of CSAP's four existing standards, **standards 1–3 will be folded into MSIT's ISMS and shift to voluntary certification (optional to obtain)**, while **Annex 4, the public-sector security requirement, will be folded into the NIS review**.
-- As a result, the private-sector-facing CSAP system that MSIT has operated for ten years will be phased out in stages.
-- **The effective date is July 2027**, following roughly a one-year grace period after the relevant notice is amended. Services that have already obtained CSAP certification before then will **retain their current five-year validity period unchanged**.
+- The process of obtaining CSAP and then undergoing a separate NIS security verification will be merged into **a single NIS-led verification**.
+- For the private sector, MSIT plans to fold cloud security certification into its ISMS certification system and run it as a **voluntary certification**.
+- A Public-Private Verification Review Committee of agency staff and industry, academic, and research experts will review the fairness of verification results. The expertise of existing CSAP evaluation bodies will also carry over into the new system.
+- After a revision of the National Cloud Computing Security Guidelines and a one-year grace period, **full implementation is planned for the second half of 2027**. CSAP certifications obtained before implementation **keep their full validity period**.
 
-This restructuring extends a trend under discussion since late 2025 to simplify the dual-track process of "obtain CSAP, then undergo NIS verification." In December 2025, MSIT stated it was pursuing an amendment to the relevant notice that would allow public-sector market entry through NIS security suitability review alone, excluding items already verified during CSAP certification from re-review.
+The joint announcement targeted the first half of 2026 for the guideline revision. Check NIS and MSIT notices for the final revision and detailed procedures. The current CSAP notice (MSIT Notice No. 2023-4) remains in force as of January 1, 2027.
 
 ## Considerations for Public-Sector Adoption
 
-- **Tier selection is based on system criticality.** Because vendors certified at the Low tier cannot be used for systems handling personal data or sensitive information, organizations should finalize their data classification and target tier early in adoption.
-- **Physical network separation requirements** (Medium/High tiers) directly affect architecture design. Since it is often difficult to port a hyperscaler's standard global architecture as-is, confirm domestic-region and dedicated-infrastructure options in advance.
-- **SaaS inherits the CSAP tier of its underlying IaaS.** In addition to the SaaS's own certification, check the certification tier and scope of the IaaS it runs on.
+- **Tier selection is based on system criticality.** Because Low-tier certified services cannot be used for systems handling personal data or non-public work data, organizations should finalize their data classification and target tier early in adoption.
+- **Physical zone separation requirements** (High/Medium tiers) directly affect architecture design. Since it is often difficult to port a hyperscaler's standard global architecture as-is, confirm domestic-region and dedicated-infrastructure options in advance.
+- **Check SaaS together with its underlying IaaS.** In addition to the SaaS's own certification, review the certification scope and validity period of the IaaS it runs on.
 - **In anticipation of post-2027 procedural changes**, when planning new procurement contracts or long-term certification roadmaps, it is safer to also factor in the transition timeline toward the unified NIS verification system.
-- CSAP is only a precondition for public-sector procurement in Korea; procurement itself still requires separate steps such as registration on the [Digital Service Mall](https://www.digitalmarket.kr) and use of the Public Procurement Service's Nara Jangteo system.
+- CSAP certification does not replace a procurement contract. Services selected as digital services can be found in the [Digital Service Support System](https://www.digitalmarket.kr) and contracted directly, or purchased by catalog contract on the Public Procurement Service's Digital Service Mall.
 
 ## References
 
-- [CSAP tier system fully in effect… High tier gets "stronger security certification" — ZDNet Korea](https://zdnet.co.kr/view/?no=20240206112330)
-- [CSAP High/Medium tier system in effect..."Security and diplomacy mandated to use private cloud" — Ajunews](https://www.ajunews.com/view/20240206093321587)
-- [Public cloud certification to be unified under the NIS...CSAP dismantled after 10 years — ZDNet Korea](https://zdnet.co.kr/view/?no=20260420130424)
-- [Public cloud security "unified under the NIS"... CSAP integrated into ISMS — Boannews](https://m.boannews.com/html/detail.html?idx=143270)
+- [Notice on Security Certification of Cloud Computing Services — Korean Law Information Center](https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EC%BB%B4%ED%93%A8%ED%8C%85%EC%84%9C%EB%B9%84%EC%8A%A4%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D%EC%97%90%EA%B4%80%ED%95%9C%EA%B3%A0%EC%8B%9C)
+- [CSAP certificates issued — KISA](https://www.isms-p.or.kr/sttus/vrtl/selectVrtlCrtfctList.do)
+- [Joint announcement on unified public cloud security verification — MSIT](https://msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&mPid=2&nttSeqNo=1249&sCode=eng)
+- [National Cybersecurity Basic Guidelines (amended May 2026, PDF, Korean) — NIS](https://www.ncsc.go.kr/template/resources/file/nis_guide_lines_2023_1_31.pdf)
 - [Cloud Security Assurance Program (CSAP) — Korea Internet & Security Agency (KISA)](https://www.kisa.or.kr/1050603)

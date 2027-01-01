@@ -24,7 +24,7 @@ DORAは、ベンダーの本社所在地とは無関係に、**EU金融機関と
 
 DORAは、システム上重要なICT第三者提供者を**CTPP（Critical ICT Third-Party Provider、重要ICT第三者提供者）** として指定し、直接監督（oversight）する体系を導入しました。
 
-**2025年11月18日**、ESAsが最初のCTPPリストを発表しました。合計**19社**の機関が指定され、**AWS、Google Cloud、Microsoft**などハイパースケーラー3社と、データセンター運営会社、通信会社、フィンテック専門企業が含まれました。
+**2025年11月18日**にESAsが最初のCTPPリスト（19社）を発表したのに続き、**2026年12月16日**に第2回の年次指定リストを公表しました。合計**19社**が指定されており、**AWS、Google Cloud、Microsoft、Oracle**など主要クラウドベンダーのほか、データセンター運営会社、通信会社、IT・金融インフラ企業が含まれ、EBAを主監督当局（Lead Overseer）とする共同監督（Joint DORA Oversight）の対象となります。2026年の年次指定では、2027年から適用される同一グループ内の法人調整2件（Oracle Nederland B.V. → Oracle EMEA Holdings Limited、InterXion HeadQuarters B.V. → Digital Realty Trust L.P.）が反映されました。
 
 指定基準は、以下を総合的に評価します。
 
@@ -37,8 +37,8 @@ DORAは、システム上重要なICT第三者提供者を**CTPP（Critical ICT 
 
 - EU域外に本社を置くCTPPは、指定後12か月以内にEU子会社を設立する義務があります（EU内の調整窓口としての役割）
 - ESAsへの年間監督手数料の納付
-- リスク評価、インシデント報告など金融機関に準じる水準の規制監督対象化
-- 違反時の制裁可能性への露出（従来は金融機関のみが直接規制対象であったが、DORA以降はベンダーも直接監督対象となる）
+- 主監督当局によるICTリスク管理・ガバナンスの評価、資料請求、一般調査・立入検査および勧告の対象化（DORA第33～35条）
+- 監督措置の不履行時には履行強制金（前年度の世界平均日次売上高の最大1%、最長6か月）が科される可能性あり（従来は金融機関のみが直接規制対象であったが、DORA以降は指定ベンダーも直接監督対象となる）
 
 ## ICTリスク管理の主要要件
 
@@ -77,5 +77,6 @@ DORAにおいてクラウドアーキテクチャと最も直接的に結びつ�
 - [EIOPA — Digital Operational Resilience Act](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
 - [ESMA — Digital Operational Resilience Act](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora)
 - [EIOPA — ESAs最初の重要ICT第三者提供者（CTPP）指定発表（2025.11）](https://www.eiopa.europa.eu/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital-2025-11-18_en)
+- [EBA — ESAs 2026年年次CTPP 19社指定発表（2026.12）](https://www.eba.europa.eu/publications-and-media/press-releases/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation)
 - [AWS Security Blog — DORA CTPP指定関連](https://aws.amazon.com/blogs/security/aws-designated-as-a-critical-third-party-provider-under-eus-dora-regulation/)
 - [Microsoft — DORAとは何か](https://learn.microsoft.com/en-us/compliance/dora/dora-what-is-dora)

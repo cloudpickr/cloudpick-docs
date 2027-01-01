@@ -14,9 +14,9 @@ Despite its small domestic market as a city-state, Singapore is a hub where AWS,
 ## Topics Covered
 
 - **[MTCS (Multi-Tier Cloud Security Standard)](../singapore/mtcs/)** — Covers the SS 584 standard's Level 1–3 tier system, the IMDA operating framework, hyperscaler certification status, and additional financial-sector requirements (MAS TRM, OSPAR). It functions as a de facto gate for entry into the public and financial sectors.
-- **[PDPA (Personal Data Protection Act)](../singapore/pdpa/)** — Covers the Transfer Limitation Obligation and the April 2026 guide revision (incorporating CBPR/PRP certification), implications for global enterprises' ASEAN region design, and practical considerations such as the DNC (Do Not Call) provisions.
-- **[Government Cloud (GCC, IM8, SGTS)](../singapore/government-cloud/)** — Covers the structure of GovTech's Government Commercial Cloud (GCC) and GCC+, the 2024–2026 reform of the IM8 security policy, SG Tech Stack, and requirements for participating in government procurement.
-- **[AI Governance](../singapore/ai-governance/)** — Covers the NAIS 2.0 national AI strategy, the Model AI Governance Framework (generative AI edition), the AI Verify testing framework, the relationship with the PDPA, and ASEAN/Southeast Asia connections (SEA-LION and others).
+- **[PDPA (Personal Data Protection Act)](../singapore/pdpa/)** — Covers the Transfer Limitation Obligation, the 14 April 2026 transfer guide, specified certifications (APEC and Global CBPR/PRP), implications for global enterprises' ASEAN region design, and practical considerations such as the DNC (Do Not Call) provisions.
+- **[Government Cloud (GCC, IM8, SGTS)](../singapore/government-cloud/)** — Covers the structure of GovTech's Government on Commercial Cloud (GCC) and GCC+, the ICT&SS Policy Reform covering IM8, SG Tech Stack, and requirements for participating in government procurement.
+- **[AI Governance](../singapore/ai-governance/)** — Covers the NAIS 2.0 national AI strategy, the Model AI Governance Framework (generative AI edition and the 22 January 2026 agentic AI edition), the AI Verify testing framework, the relationship with the PDPA, and ASEAN/Southeast Asia connections (SEA-LION and others).
 
 :::note
 This section covers regulatory and certification status. We recommend checking the latest official announcements directly through the sources listed in the "References" section at the bottom of each document.
@@ -30,3 +30,8 @@ This section covers regulatory and certification status. We recommend checking t
 ## References
 
 - For international certifications and the vendor hub, see [Compliance](../governance/compliance/).
+- [AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
+- [Azure regions list](https://learn.microsoft.com/en-us/azure/reliability/regions-list)
+- [Google Cloud regions and zones](https://docs.cloud.google.com/compute/docs/regions-zones)
+- [OCI Regions and Availability Domains](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm)
+- [Guide to Cross-Border Data Transfers — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers)

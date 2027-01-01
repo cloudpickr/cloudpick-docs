@@ -28,7 +28,7 @@ description: "シンガポールAIガバナンス体系 — NAIS 2.0国家AI戦�
 
 ## Model AI Governance Framework — 生成AI版(2024)
 
-IMDA・PDPCは2019年に**Model AI Governance Framework**(従来型AI対象、民間企業の責任あるAI展開のための自発的参考文書)を世界経済フォーラム(WEF)ダボス会議で初めて発表し、2020年に改訂しました。生成AI(Generative AI)の急速な普及に対応し、IMDAと**AI Verify Foundation**は**2024年1月16日に草案(提案版)** を公開し、業界の意見聴取を経て**2024年5月30日に最終版**である**Model AI Governance Framework for Generative AI**を発表しました。
+IMDA・PDPCは2019年に**Model AI Governance Framework**(従来型AI対象、民間企業の責任あるAI展開のための自発的参考文書)を初めて発表し、2020年に改訂しました。生成AI(Generative AI)の急速な普及に対応し、IMDAと**AI Verify Foundation**は**2024年1月16日に草案(提案版)** を公開し、業界の意見聴取を経て**2024年5月30日に最終版**である**Model AI Governance Framework for Generative AI**を発表しました。
 
 このフレームワークは、生成AI特有のリスク(幻覚、著作権、ディープフェイクなど)に対応するための**9つの次元(dimension)** を提示します。
 
@@ -48,7 +48,7 @@ IMDA・PDPCは2019年に**Model AI Governance Framework**(従来型AI対象、�
 
 ## Model AI Governance Framework — エージェンティックAI版(2026)
 
-生成AI版の発表以降、エージェンティック(Agentic)AIの普及に対応し、IMDAは**2026年1月22日**、エージェンティックAIに特化した**Model AI Governance Framework for Agentic AI**を新たに発表しました。これは、AIシステムが自ら計画を立てて行動を実行するエージェンティックワークフローで生じる責任所在・権限委譲・モニタリングに関するガバナンス課題を扱うもので、既存の生成AI版フレームワークを補完します。2026年9月の文書基準日時点で最新のガバナンスフレームワークを確認しようとする組織は、生成AI版とエージェンティックAI版を併せて参照する必要があります。
+生成AI版の発表以降、エージェンティック(Agentic)AIの普及に対応し、IMDAは**2026年1月22日**、エージェンティックAIに特化した**Model AI Governance Framework for Agentic AI**を新たに発表し、**2026年5月20日**に改訂版(バージョン1.5)を公開しました。これは、AIシステムが自ら計画を立てて行動を実行するエージェンティックワークフローで生じる責任所在・権限委譲・モニタリングに関するガバナンス課題を扱うもので、既存の生成AI版フレームワークを補完します。改訂版には、マルチエージェント・第三者エージェントのリスク管理、自動化バイアスへの対応、実際の適用事例が追加されました。エージェントを導入する組織は、生成AI版とエージェンティックAI版の改訂版を併せて参照することを推奨します。
 
 ## AI Verify — テスティングフレームワークと財団
 
@@ -98,7 +98,7 @@ SEA-LIONは、西側諸国で開発された汎用LLMに全面的に依存せず
 - [National AI Strategy — Smart Nation Singapore](https://www.smartnation.gov.sg/initiatives/national-ai-strategy/)
 - [Update to Singapore's National AI Strategy: Refreshed Priorities to Harness AI for the Public Good — Ministry of Digital Development and Information (MDDI)](https://www.mddi.gov.sg/newsroom/update-to-singapore-s-national-ai-strategy--refreshed-priorities-to-harness-ai-for-the-public-good-factsheet/)
 - [Model AI Governance Framework for Generative AI — AI Verify Foundation](https://aiverifyfoundation.sg/resources/mgf-gen-ai/)
-- [New Model AI Governance Framework for Agentic AI — IMDA (2026年1月22日)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai)
+- [Updated Model AI Governance Framework for Agentic AI — IMDA (2026年5月20日)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai)
 - [AI Verify Foundation — 紹介およびテスティングフレームワーク](https://aiverifyfoundation.sg/)
 - [Singapore's Approach to AI Governance — PDPC](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance)
 - [Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems — PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems)

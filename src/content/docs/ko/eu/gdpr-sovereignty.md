@@ -25,7 +25,7 @@ GDPR 제5장(Chapter V)은 EU 역외로의 개인정보 이전에 별도의 안�
 
 ### 주요 적정성 결정 현황 (한국, 일본, 영국, 미국 DPF 등)
 
-EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국, 스위스, 캐나다, 미국(EU-US Data Privacy Framework, 2023) 등 주요 교역국에 대해 **적정성 결정**을 채택했습니다.
+EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국(2025년 12월 갱신), 스위스, 캐나다(상업 조직), 미국(EU-US Data Privacy Framework, 2023), 브라질(2026년 1월) 등 주요 교역국에 대해 **적정성 결정**을 채택했습니다.
 
 :::caution
 **적정성 결정은 원칙적으로 EU → 대상국 이전 방향에 적용됩니다.** 즉 EU에서 적정성 인정 국가로 개인정보를 이전할 때는 SCC 등 별도 안전장치 없이 이전이 가능하지만, 반대 방향으로 비EU 기업이 EU 거주자의 개인정보를 직접 수집·처리하는 경우(GDPR 제3조 역외적용 대상)에는 GDPR 자체의 준수 의무가 별도로 적용됩니다. 적정성 결정이 GDPR 준수 의무 자체를 면제해주는 것은 아닙니다.
@@ -37,8 +37,9 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국, 스위스, �
 
 **EU Data Boundary**는 Microsoft가 추진해 온 데이터 레지던시 강화 이니셔티브로, EU·EFTA 고객의 데이터를 EU/EFTA 역내에서만 저장·처리하는 것을 목표로 합니다.
 
-- **2023년 1월**: 1단계 — Microsoft 365, Dynamics 365, Power Platform 등 핵심 클라우드 서비스의 고객 데이터·가명처리된 개인정보를 EU 역내 저장
-- **2025년 2월 26일**: 완성(3단계) — 지원 로그, 케이스 노트 등 **전문 서비스 데이터(Professional Services Data)** 까지 EU/EFTA 역내 저장으로 확장, 데이터 레지던시·투명성 강화 완료 발표 (단, 일부 운영상 제한된 역외 접근·전송 예외는 문서화된 조건 하에 남아 있음)
+- **2023년 1월**: 1단계 — Microsoft 365, Dynamics 365, Power Platform, Azure 등 핵심 클라우드 서비스의 고객 데이터를 EU/EFTA 역내에서 저장·처리
+- **2024년 1월**: 2단계 — 가명처리된 개인정보(pseudonymized personal data)까지 EU/EFTA 역내 저장·처리로 확장
+- **2025년 2월 26일**: 3단계(완성) — 지원 로그, 케이스 노트 등 **전문 서비스 데이터(Professional Services Data)** 까지 EU/EFTA 역내 저장으로 확장 완료 발표 (단, 글로벌 보안 대응 등 제한된 예외 전송은 문서화된 조건 하에 남아 있음)
 
 다른 벤더들도 유사한 방향의 리전 내 데이터 처리 보장을 확장하고 있으나, "EU Data Boundary"라는 명칭과 범위(전문 서비스 데이터 포함)는 Microsoft 고유의 이니셔티브입니다. 다른 벤더의 EU 리전 데이터 레지던시 보장 범위는 각 벤더의 계약 문서(DPA)에서 개별 확인이 필요합니다.
 
@@ -48,10 +49,10 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국, 스위스, �
 
 | 벤더 | 옵션 | 형태 | 현황 |
 | --- | --- | --- | --- |
-| **AWS** | European Sovereign Cloud | 독립 리전(물리·논리적으로 기존 AWS 리전과 분리) | 2026년 1월 15일 정식 출시(GA), 독일 브란덴부르크가 첫 리전. 장기 78억 유로 투자 발표, 벨기에·네덜란드·포르투갈에 소버린 Local Zone 확장 예정 |
-| **Microsoft** | Bleu (프랑스) / Delos Cloud (독일) | 파트너 운영 소버린 클라우드 (내셔널 파트너 클라우드) | Bleu는 Orange·Capgemini 합작사(SecNumCloud 인증 목표), Delos Cloud는 SAP 자회사. 2025년 11월 상호 지원 협약 체결, Delos-Microsoft 간 MoU로 비상 시(타국 정부의 서비스 제한 등) Delos가 Microsoft 클라우드 코드에 접근할 법적 권리 확보 |
+| **AWS** | European Sovereign Cloud | 독립 리전(물리·논리적으로 기존 AWS 리전과 분리) | 2026년 1월 15일 정식 출시(GA), 독일 브란덴부르크 첫 리전(78억 유로 이상 투자 발표). 2026년 10월 24일 EU 역외 인프라 단절 독립 운영 훈련 완료. 벨기에·네덜란드·포르투갈에 소버린 Local Zone 확장 계획 |
+| **Microsoft** | Microsoft Sovereign Cloud (Bleu·Delos Cloud 포함) | 소버린 퍼블릭·프라이빗 클라우드 및 파트너 운영 내셔널 파트너 클라우드 | Bleu(프랑스, Orange·Capgemini 합작사)는 SecNumCloud 인증 목표, Delos Cloud(독일, SAP 자회사)는 2026년 10월 독자 운영 이관·Microsoft 접근 차단 및 ISO/IEC 27001 인증 완료. 2025년 11월 양사 상호 지원 협약 체결. 별도로 Microsoft는 스위스 보안 저장소에 코드 백업을 보관하고 유럽 파트너에 접근·사용 법적 권리를 제공하겠다고 약속(2025년 4월 European Digital Commitments) |
 | **OCI** | EU Sovereign Cloud | 물리적으로 분리된 EU 전용 리전 | 2023년 6월부터 운영 중, 프랑크푸르트·마드리드 리전. EU 법인·EU 거주 인력만 운영, 상용 OCI 대비 추가 요금 없음 |
-| **Google Cloud** | 주권 파트너십 (T-Systems·Thales/S3NS·Proximus) | 파트너사 운영 리전 | 독일은 T-Systems, 프랑스는 Thales 자회사 S3NS(SecNumCloud 3.2 취득, 2025.12), 벨기에·룩셈부르크는 Proximus와 협력. 2026년 5월 Thales-Google Cloud가 독일 신규 소버린 클라우드 파트너십 발표 |
+| **Google Cloud** | 주권 파트너십 (T-Systems·Thales/S3NS·Proximus) | 파트너사 운영 리전 | 독일은 T-Systems·Thales, 프랑스는 Thales 자회사 S3NS(PREMI3NS, SecNumCloud 3.2 취득, 2025년 12월), 벨기에·룩셈부르크는 Proximus와 협력. 독일 Thales(Thales Secure Cloud Deutschland) 합작 Google Cloud Dedicated는 2026년 12월 베를린–브란덴부르크 운영 이관·초기 액세스 개시(2027년 GA 목표) |
 
 :::note
 "소버린 클라우드"는 벤더마다 정의와 범위가 다릅니다 — 데이터 저장 위치만 보장하는 수준부터, 운영 인력·키 관리·비상 시 법적 접근권까지 포함하는 수준까지 폭이 넓습니다. 도입 전 각 벤더가 구체적으로 무엇을 EU 역내로 제한하는지(저장 vs 처리 vs 운영 접근 vs 지배구조)를 계약 문서에서 확인해야 합니다.
@@ -62,15 +63,15 @@ EU 집행위원회는 일본(2019), 한국(2021년 12월), 영국, 스위스, �
 **EUCS(European Cybersecurity Certification Scheme for Cloud Services)** 는 ENISA가 주도하는 클라우드 서비스 공통 보안 인증 체계로, 원래 클라우드 벤더의 보안 수준을 EU 전역에서 상호 인정 가능한 등급(Basic/Substantial/High)으로 표준화하려는 목적이었습니다.
 
 :::caution
-**EUCS의 "주권성(Sovereignty) 요건"은 2026년 9월 현재까지 확정되지 않고 논쟁이 진행 중입니다.**
+**EUCS는 아직 최종 채택되지 않은 후보 스킴(candidate scheme)이며, "주권성(Sovereignty) 요건"의 처리 방향도 관련 입법 패키지와 연계해 진행 중입니다.**
 
 - 초기 초안은 최고 등급(High+) 인증에 EU 역외 기업의 지분·지배구조 배제(immunity) 요건을 포함했습니다.
 - 2023년 개정 초안은 이를 완화해 High+ 등급에서만 데이터 현지화를 요구하고, "신뢰할 수 있는 역외 클라우드 제공자" 인증 가능성을 열어두었습니다.
-- 2026년 1월 20일 EU 집행위원회가 발표한 **Cybersecurity Act 2(CSA2) 개정안**은 인증 체계를 기술적 기준 중심으로 재편하는 방향을 제시했으며, 이 흐름 속에서 EUCS·EU5G 스킴 작업이 재개될 것으로 예상됩니다.
-- EUCS 최종안은 여전히 확정되지 않았으며, "주권성 요건을 포함할 것인가"는 EU 회원국 간 이견이 남아있는 사안입니다. **최신 확정 여부는 ENISA·EU 집행위원회 공식 발표를 통해 별도 확인이 필요합니다.**
+- 2026년 1월 20일 EU 집행위원회가 발표한 **Cybersecurity Act 2(CSA2) 개정안**은 인증을 기술적 사이버보안 보증 수단으로 재정립하고, 주권성·비기술적 리스크는 ICT 공급망 보안 프레임워크 및 향후 **Cloud and AI Development Act(CADA)** 로 보완하는 방향을 제시했습니다. 이 입법 맥락 아래에서 EUCS·EU5G 스킴 작업이 재개될 예정입니다.
+- EUCS 최종 채택 시점과 세부 요건은 여전히 확정되지 않았으므로, **최신 확정 여부는 ENISA·EU 집행위원회 공식 발표를 통해 별도 확인이 필요합니다.**
 :::
 
-EUCS는 아직 자발적(voluntary) 인증이지만, NIS2와 Data Act(2024년 1월 발효, 2025년 9월부터 핵심 조항 적용 중)는 회원국·규제 당국이 공공기관·필수/중요 기관에게 EUCS 인증 벤더 사용을 의무화할 수 있는 권한을 부여하고 있어, 향후 조달 요건에 영향을 줄 가능성이 있습니다.
+EUCS는 현행 프레임워크상 자발적(voluntary) 인증이지만, **NIS2 지침 제24조**는 회원국이 필수·중요 기관에게 유럽 사이버보안 인증 스킴(향후 채택될 EUCS 등) 인증 ICT 서비스 사용을 의무화할 수 있는 권한을 부여합니다. 별도로 **Data Act(Regulation (EU) 2023/2854, 2024년 1월 발효·2025년 9월 12일 적용 개시)** 는 클라우드 전환과 비개인정보의 불법적 역외 정부 접근 방지 요건을 규정하고 있어, 두 법령 모두 향후 EU 클라우드 조달·계약 요건에 직접 영향을 미칩니다.
 
 ## 아키텍처 시사점
 
@@ -85,9 +86,14 @@ EUCS는 아직 자발적(voluntary) 인증이지만, NIS2와 Data Act(2024년 1�
 - [EUR-Lex — GDPR (Regulation (EU) 2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [EU 집행위원회 — 적정성 결정 Q&A (한국)](https://ec.europa.eu/commission/presscorner/detail/en/qanda_21_6916)
 - [EU 집행위원회 — 데이터 보호 적정성 결정 목록](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
-- [EDPB — 한국 적정성 결정 초안 의견](https://edpb.europa.eu/news/news/2021/edpb-adopts-opinion-draft-south-korea-adequacy-decision_en)
+- [EDPB — 한국 적정성 결정 초안 의견 (Opinion 32/2021)](https://www.edpb.europa.eu/documents/adequacy/opinion-322021-regarding-the-european-commission-draft-implementing-decision_en)
+- [EU 집행위원회 — Cybersecurity Package Q&A (2026.1)](https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers)
 - [Microsoft — EU Data Boundary 완성 발표 (2025.2)](https://blogs.microsoft.com/on-the-issues/2025/02/26/microsoft-completes-landmark-eu-data-boundary-offering-enhanced-data-residency-and-transparency/)
 - [AWS — European Sovereign Cloud 출시 발표 (2026.1)](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
+- [AWS Security Blog — European Sovereign Cloud 독립 운영 훈련 결과 (2026.11)](https://aws.amazon.com/blogs/security/inside-a-successful-aws-european-sovereign-cloud-exercise-to-demonstrate-independent-operation/)
 - [Microsoft — 유럽 주권 솔루션 발표 (2025.6)](https://blogs.microsoft.com/blog/2025/06/16/announcing-comprehensive-sovereign-solutions-empowering-european-organizations/)
+- [Delos Cloud — 독자 운영 이관·ISO 27001 인증 및 파트너십 공지](https://www.deloscloud.de/about-us/news.html)
 - [Google Cloud — Sovereign Cloud](https://cloud.google.com/sovereign-cloud)
+- [Google Cloud Blog — 독일 Thales 소버린 클라우드 운영 이관 발표 (2026.12)](https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany)
+- [Oracle — Oracle EU Sovereign Cloud 문서](https://docs.oracle.com/en-us/iaas/Content/sovereign-cloud/eu-sovereign-cloud.htm)
 - [Oracle — Cloud Compliance](https://www.oracle.com/corporate/cloud-compliance/)

@@ -19,20 +19,20 @@ Rather than being a legally mandated single barrier to entry, MTCS is better und
 
 ## Tier Structure (Level 1–3)
 
-| Level | Target workloads | Characteristics |
+| Level | Target | Characteristics |
 | --- | --- | --- |
-| **Level 1** | Non-critical operations such as website hosting, test/development environments, and simulations | A low-cost tier requiring only minimal baseline security controls |
-| **Level 2** | General business systems at most organizations, including mission-critical applications | An enhanced control set addressing data security threats. The tier most commercial cloud users target |
-| **Level 3** | Regulated industries, systems subject to government procurement, and systems processing sensitive or high-impact data | Requires strict additional controls on top of Level 1/2 controls. **Level 3 is often required for government procurement involving high-risk or sensitive systems (not uniformly applied to all government procurement)** |
+| **Level 1** | Cloud services with basic security requirements | A tier covering basic security requirements |
+| **Level 2** | Organisations that require more stringent security controls | A tier requiring more stringent security controls |
+| **Level 3** | Organisations with specific requirements for high levels of security and business criticality | A tier covering high security levels and business criticality |
 
-All three levels can have separate certification scopes by service type (IaaS/PaaS/SaaS), so it is common for a vendor to have only some of its services certified at a given level. When evaluating adoption, be sure to check not just the level but also the **certification scope (which services and regions are included)**.
+The three levels are granted together with a service type (for example, IaaS). A vendor may have only some of its services certified at a given level, so evaluation should check not only the level but also the **certification scope (which services and regions are included)**.
 
 ## IMDA Operating Framework
 
-- The **ITSC (Information Technology Standards Committee)** develops and revises the SS 584 standard itself, supported by IMDA and Enterprise Singapore.
-- The **SAC (Singapore Accreditation Council)** accredits the Certifying Bodies (CBs) that perform assessments. CBs are mostly international certification bodies such as BSI, DNV, TÜV, and Ernst & Young Certify Point.
-- After certification, vendors must maintain their status through a **3-year renewal cycle plus annual surveillance audits**; failing an audit can lead to suspension or revocation of certification.
-- IMDA publishes a list of MTCS-certified cloud services and certificates (including QR codes) on its official website so procurement staff can verify them.
+- SS 584 is developed and revised under the **ITSC**, and IMDA provides guidance on the MTCS certification scheme and the list of certified services.
+- The **SAC** accredits the certification bodies that assess services for the MTCS Certification Scheme.
+- After certification, status is maintained through a **three-year validity period and an annual surveillance audit**.
+- IMDA publishes a list of MTCS-certified cloud services and certificates issued by SAC-accredited certification bodies. IMDA advises CSPs that wish to be listed to submit a copy of the certificate and a completed, signed MTCS CSP Self-Disclosure Form.
 
 ## Hyperscaler Certification Status (as of September 2026)
 

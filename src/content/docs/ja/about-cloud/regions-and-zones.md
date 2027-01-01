@@ -62,7 +62,7 @@ graph TB
 | 階層構造 | Region → Availability Zone (AZ) |
 | VPC範囲 | リージョン単位 |
 | Local Zone | 特定都市に超低遅延インフラを配置 |
-| Sovereign Cloud | 欧州データ主権専用リージョン（EU運用人員、EU内データ保管）。[AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)（Brandenburg、€7.8B投資） |
+| Sovereign Cloud | [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) は独立したインフラで運用され、最初のリージョンはドイツのブランデンブルクにある |
 
 #### Azure
 
@@ -70,7 +70,7 @@ graph TB
 | --- | --- |
 | 階層構造 | Geography → Region → Availability Zone |
 | VNet範囲 | リージョン単位 |
-| リージョンペア (Region Pair) | 同じGeography内の2つのリージョンがペアとして指定される。プラットフォームの更新が同時には適用されない |
+| リージョンペア (Region Pair) | 一部のリージョンは、通常は同じGeography内のリージョンとペアを構成。一部のサービスは地理レプリケーションに利用 |
 | リージョンペアの例 | 同じ国内で in-country DR が可能なペアがある（例: Australia East–Southeast）。国別の現況は各国ガイドを参照 |
 
 #### Google Cloud
@@ -79,8 +79,8 @@ graph TB
 | --- | --- |
 | 階層構造 | Region → Zone |
 | VPC範囲 | **グローバル** — 1つのVPCに複数リージョンのサブネットを配置可能 |
-| Multi-regionストレージ | 別途設定なしで複数リージョンに自動レプリケーション |
-| Assured Workloads | 規制対象ワークロードを特定リージョンに隔離 |
+| Cloud Storageのロケーション | Dual-regionはペアを構成する二つのリージョンに複製。Multi-regionは地理的区域内の離れたロケーションに複製 |
+| Assured Workloads | 選択した制御パッケージに応じて、データレジデンシーなどのポリシーを適用 |
 
 #### OCI
 
@@ -88,14 +88,14 @@ graph TB
 | --- | --- |
 | 階層構造 | Realm → Region → Availability Domain (AD) → Fault Domain |
 | VCN範囲 | リージョン単位。サブネットはリージョンまたはAD単位で配置可能 |
-| 大型リージョン | 3つのAD（物理的に分離されたデータセンター） |
-| 小型リージョン | 1つのAD + 3 Fault Domain（論理的な障害隔離） |
+| 複数ADのリージョン | 物理的に分離された3 AD |
+| 単一ADのリージョン | 一つのAD内に三つのFault Domainがあり、ハードウェア障害を分離 |
 
 ## リージョン選定時の考慮事項
 
 - **レイテンシ** — ユーザーに近いリージョンを選択します。対象ユーザーと同じ国・圏域のリージョンがあれば、それが最善であることが多いです。
 - **サービス可用性** — すべてのサービスがすべてのリージョンにあるわけではありません。特にAI/ML、最新サービスは特定のリージョンでのみ提供されます。
-- **コスト** — 同じサービスでもリージョンによって価格が異なります。米国リージョンが通常最も安価です。
+- **コスト** — 候補リージョンごとにコンピューティング、ストレージ、データ転送料金を比較します。
 - **コンプライアンス** — 規制によって特定の国にデータを保存する必要がある場合があります。
 
 :::caution
@@ -109,11 +109,11 @@ graph TB
 | 分散レベル | 障害対応 | 適したワークロード |
 | --- | --- | --- |
 | **単一AZ** | AZ障害時に停止 | 開発/テスト |
-| **マルチAZ** | AZ障害でもサービス維持 | プロダクション基本 |
-| **マルチリージョン** | リージョン全体の障害でも維持 | ミッションクリティカル |
+| **マルチAZ** | 十分な容量、レプリケーション、トラフィックの切り替えで単一AZ障害に対応可能 | 本番環境 |
+| **マルチリージョン** | レプリケーションと復旧手順を構成・検証すればリージョン障害に対応可能 | リージョン単位の災害復旧が必要なワークロード |
 
 :::note
-マルチAZまでは**高可用性**（HA）設計として、マルチリージョンからは**災害復旧**（DR）設計としてアプローチします。DR戦略のタイプ（Backup & Restore ～ Active-Active）、RPO/RTOの定義、ベンダー別DRサービスについては[災害復旧 (DR)](../../governance/dr/)を参照してください。
+マルチAZ構成はリージョン内の高可用性に役立ちます。リージョン障害に備える災害復旧は、ワークロードのRPOとRTOに合わせて設計します。バックアップ復元からアクティブ–アクティブまでの戦略は [災害復旧 (DR)](../../governance/dr/) を参照してください。
 :::
 
 ## 国・規制別のリージョン
@@ -128,25 +128,25 @@ graph TB
 
 ### データ主権
 
-多くの法域では、個人情報の国外移転時に同意または法的根拠を求めます。クラウドベンダーを選択する際は、**対象ユーザーの管轄**におけるリージョンの有無とデータ保存場所を確認してください。
+複数の法域で個人データを処理する場合は、適用法令と越境移転の要件を確認してください。主リージョンに加え、レプリカやバックアップの保存先、運用担当者のアクセス元も確認します。
 
-各CSPはリージョン制限をポリシーとして強制できます。
+クラウドポリシーでリソースの配置先やリクエストのリージョンを制限できます。グローバルサービスの例外と各ポリシーの適用範囲を確認してください。
 
-- **AWS** — SCP（Service Control Policy）により特定リージョン以外でのリソース作成をブロック
+- **AWS** — SCPの `aws:RequestedRegion` 条件でリクエストのリージョンを制限
 - **Azure** — Azure Policyにより許可リージョンを制限
 - **Google Cloud** — Organization Policyによりリソース作成可能リージョンを制限
-- **OCI** — Compartment Policyによりリージョンを制限
+- **OCI** — IAMポリシーの `request.region` 条件でリクエストのリージョンを制限
 
 ### ソブリンクラウド (Sovereign Cloud)
 
-データ主権要件が強化される中、パブリッククラウドと物理的・論理的に分離された**ソブリンリージョン**が拡大しています。
+ソブリンクラウドには、独立したインフラを運用する方式と、既存のパブリッククラウドに主権管理の制御を適用する方式があります。
 
 | ベンダー | ソブリンオプション | 主な特徴 |
 | --- | --- | --- |
-| AWS | [European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/) | EU専用インフラ・人員・ガバナンス。Brandenburg開設（€7.8B投資） |
-| Azure | [Cloud for Sovereignty](https://learn.microsoft.com/industry/sovereignty/) / Data Guardian | ソブリンランディングゾーン（SLZ）、EU Data Boundary、機密コンピューティング |
-| Google Cloud | [Sovereign Controls](https://cloud.google.com/blog/products/identity-security/delivering-a-secure-open-sovereign-digital-world) + パートナー（S3NS、T-Systems） | 管轄権内での鍵管理、アクセス透明性、GDC（分散クラウド） |
-| OCI | [EU Sovereign Cloud](https://www.oracle.com/cloud/eu-sovereign-cloud/) | EU Realm独立運用。EU法人・人員のみアクセス可能 |
+| AWS | [European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/) | 独立インフラとEU域内の運用担当者。最初のリージョンはドイツのブランデンブルク |
+| Azure | [Microsoft Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | パブリッククラウドにソブリンランディングゾーンと機密コンピューティングを適用。Data GuardianはEU・EFTA内の対象システムへのアクセスを監督 |
+| Google Cloud | [Sovereign Controls by Partners](https://docs.cloud.google.com/sovereign-controls-by-partners/docs/overview)、Google Distributed Cloud | パートナーがデータレジデンシーと鍵管理を運用。GDCは接続型またはエアギャップ型の展開に対応 |
+| OCI | [Oracle EU Sovereign Cloud](https://www.oracle.eu/) | 独立したEU Realm。EU域内の法人とEU居住者が運用・サポート |
 
 :::note
 ソブリンランディングゾーンのガードレール設計とベンダー別実装の詳細は[ランディングゾーン — ソブリンランディングゾーン](../../governance/landing-zone/#ソブリンランディングゾーン-sovereign-landing-zone)を参照してください。
@@ -170,12 +170,12 @@ graph TB
 
 - [AWSリージョンおよびアベイラビリティーゾーン](https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 - [AWS Local Zones](https://aws.amazon.com/about-aws/global-infrastructure/localzones/)
-- [AWS European Sovereign Cloud](https://aws.amazon.com/compliance/digital-sovereignty/)
+- [AWS European Sovereign Cloud](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/)
 
 ### Azure
 
 - [Azureのリージョンと可用性ゾーン](https://learn.microsoft.com/ko-kr/azure/reliability/availability-zones-overview)
-- [Azureリージョンペア (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/cross-region-replication-azure)
+- [Azureリージョンペア (Region Pairs)](https://learn.microsoft.com/ko-kr/azure/reliability/regions-paired)
 
 ### Google Cloud
 

@@ -104,9 +104,9 @@ CDN을 통해 배포하면서도 접근을 제한해야 하는 경우 (유료 �
 
 | 방법 | 설명 | AWS | Azure | Google Cloud |
 | --- | --- | --- | --- | --- |
-| **Signed URL** | 시간 제한이 있는 서명된 URL | CloudFront Signed URL | Front Door Private Link | Cloud CDN Signed URL |
-| **Signed Cookie** | 쿠키 기반 인증. 여러 파일 동시 적용 | CloudFront Signed Cookie | — | — |
-| **Token 인증** | 엣지에서 토큰 검증 | CloudFront Functions | Front Door Rules Engine | — |
+| **Signed URL** | 시간 제한이 있는 서명된 URL | CloudFront Signed URL | — (오리진 SAS 등 별도 위임) | Cloud CDN Signed URL |
+| **Signed Cookie** | 쿠키 기반 인증. 여러 파일 동시 적용 | CloudFront Signed Cookie | — | Cloud CDN Signed Cookie |
+| **Token 인증** | 엣지에서 토큰 검증 | CloudFront Functions | Front Door Rules Engine (요청 조건 매칭) | Service Extensions / Media CDN 토큰 |
 | **지역 제한** | 특정 국가/지역 허용 또는 차단 | 지원 | 지원 | 지원 |
 | **WAF 연동** | IP 제한, Rate Limiting, Bot 차단 | CloudFront + WAF | Front Door + WAF | Cloud Armor |
 
@@ -153,7 +153,7 @@ CDN은 콘텐츠를 **캐싱**하여 빠르게 전달하지만, 캐싱이 불가
 | 벤더 | 서비스 | 가속 대상 | 제약 |
 | --- | --- | --- | --- |
 | AWS | Global Accelerator | TCP/UDP | L4만. HTTP 라우팅 필요 시 ALB와 조합 |
-| Azure | Front Door | HTTP + TCP | L7 통합. TCP 프록시는 Premium 티어 |
+| Azure | Front Door (L7) / Cross-region LB (L4) | HTTP/HTTPS (Front Door), TCP/UDP (Cross-region LB) | Front Door는 HTTP/HTTPS·HTTP/2 전용(Split TCP) |
 | Google Cloud | Cloud LB (Premium Tier) | HTTP/TCP/UDP | 기본 글로벌. Standard Tier는 리전 한정 |
 
 ### 선택 기준
@@ -178,7 +178,7 @@ CDN 엣지에서 코드를 실행하여 요청/응답을 변환하거나, 간단
 | AWS | CloudFront Functions | 경량 (요청/응답 헤더 변환, 리다이렉트). 밀리초 이내 |
 | AWS | Lambda@Edge | 풀 기능 (오리진 요청/응답 변환, 인증). 수 밀리초 |
 | Azure | Front Door Rules Engine | 규칙 기반 라우팅/변환 |
-| Google Cloud | Cloud CDN + Cloud Functions | 별도 조합 |
+| Google Cloud | Service Extensions (Wasm 플러그인) | Cloud CDN·ALB 엣지 확장(Media CDN은 Preview) |
 
 ## 자주 하는 실수
 

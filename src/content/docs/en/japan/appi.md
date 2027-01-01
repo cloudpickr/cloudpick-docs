@@ -74,11 +74,11 @@ APPI includes a provision requiring that its implementation status be reviewed r
 | June 2024 | Interim summary published |
 | December 2024 | Review committee report published |
 | March 2025 | Institutional issues organized |
-| January 9, 2026 | PPC publishes "Policy for Amending the Act on the Protection of Personal Information for the So-Called Triennial Review" (4 pillars, 12 items) |
+| January 9, 2026 | PPC publishes "Policy for System Revision under the So-Called Triennial Review of the APPI" |
 | April 7, 2026 | Amendment bill approved by the Cabinet and submitted to the Diet |
-| July 17, 2026 | Amended law promulgated |
+| July 10 & 17, 2026 | Enacted by the Diet (July 10) and promulgated (July 17) |
 
-The 2026 amendment is built around four pillars — promoting appropriate data use, regulation proportionate to risk, prevention of improper use, and other institutional refinements — covering matters such as the use of data for AI training, information asymmetry between platform operators and users, and strengthened penalties for improper use. As of the time this document was written, the effective date and the subordinate guidelines and enforcement rules are being announced progressively, so the detailed impact on cloud architecture should be confirmed through PPC's follow-up guideline announcements (verification needed).
+The 2026 amendment consists of four pillars: ① promoting appropriate data utilization (consent exemptions for third-party provision and collection of publicly available sensitive data strictly for statistical creation including AI development), ② risk-proportionate regulation (statutory parental consent for under-16s, facial feature data rules, processor obligations, relaxed breach notification), ③ preventing improper use, and ④ ensuring compliance effectiveness (administrative surcharge system and tougher penalties). Except for certain provisions, it takes effect on a Cabinet Order date **within two years of promulgation (July 17, 2026)**; as the PPC deliberated cabinet orders and rules across July–December 2026, check finalized orders, rules, and guidelines for detailed cloud architecture impacts.
 
 ## References
 
@@ -87,5 +87,8 @@ The 2026 amendment is built around four pillars — promoting appropriate data u
 - [PPC: Cross-Border Transfer of Data Between Japan and the EU/UK (Mutual Recognition)](https://www.ppc.go.jp/enforcement/cooperation/cooperation/sougoninshou/)
 - [PPC: Report on the Review of the EU and UK Designation (March 2023)](https://www.ppc.go.jp/files/pdf/20230322_review_report.pdf)
 - [PPC: FAQ — Understanding the External Environment](https://www.ppc.go.jp/all_faq_index/faq1-q10-25/)
+- [PPC: FAQ — Cloud Services and Entrustment under the Number Act](https://www.ppc.go.jp/all_faq_index/faq5-q3-12/)
+- [PPC: 2026 (Reiwa 8) Amended APPI](https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/)
+- [PPC: Launch of the Global CBPR System (June 2025)](https://www.ppc.go.jp/enforcement/cooperation/international_conference/globalcbpr_launch_certifications/)
 - [APEC Cross-Border Privacy Rules System](https://www.cbprs.org/)
 

@@ -36,7 +36,7 @@ Azure (Seoul–Busan) and OCI (Seoul–Chuncheon) each have two regions in Korea
 | OCI | `ap-seoul-1` (Seoul) | `ap-tokyo-1` (Tokyo) | Measure yourself | Cross-border transfer |
 
 :::caution
-If you use an overseas region for DR, you must meet the cross-border data transfer requirements under Korea's Personal Information Protection Act and Credit Information Act. For DR strategy types, see [Disaster Recovery (DR)](../governance/dr/).
+If you use an overseas region for DR, you must meet the cross-border transfer requirements in Article 28-8 of Korea's Personal Information Protection Act. Under the Electronic Financial Supervision Regulation, systems through which financial companies process unique identifiers or personal credit information in the cloud must in principle be located in Korea. For DR strategy types, see [Disaster Recovery (DR)](../governance/dr/).
 :::
 
 ### Dedicated connectivity and community in Korea

@@ -11,13 +11,13 @@ description: "AIエージェントの概念、アーキテクチャ、プロト�
 AIが初めての場合は、[AIを始める](../../ai/getting-started/)と[プロンプトエンジニアリング](../../ai/prompt-engineering/)を先にお読みください。本ドキュメントは、その上で動作する自律エージェントの概念・アーキテクチャ・ベンダープラットフォームに焦点を当てます。組織導入戦略は[エージェント導入ガイド](../../ai/agent-adoption/)を参照してください。
 :::
 
-従来のLLMは**1回のプロンプト → 1回の応答**という構造です。AIエージェントは**目標を受け取ると自ら計画を立て、ツールを呼び出し、結果を検証し、必要であれば再試行する**自律的な実行ループを持ちます。
+単発の対話では、モデルはプロンプトに応答します。AIエージェントは目標に向けてツールを呼び出し、その結果に基づいて次の手順を決められます。
 
 | 区分 | LLMプロンプティング | AIエージェント |
 | --- | --- | --- |
 | 実行方式 | 単一リクエスト-レスポンス | 多段階ループ(観察→思考→行動→繰り返し) |
 | 外部連携 | 限定的 | ツール呼び出し(API、DB、ファイルシステム) |
-| 自律性 | ユーザーが各ステップを指示 | 目標だけ与えれば自ら分解・実行 |
+| 自律性 | 次の要求は利用者が指定 | 権限と承認ポリシーの範囲内で次の作業を選択 |
 
 **エージェントが不要な場合:** 単純な質疑応答、定型化されたパイプライン(Step Functionsなど)、リアルタイム応答が必要な場合。
 
@@ -29,33 +29,33 @@ AIが初めての場合は、[AIを始める](../../ai/getting-started/)と[プ�
 | --- | --- | --- | --- |
 | **Desktop Agent** (業務) | 全社員 | Claude Cowork、AWS Quick、ChatGPT Work、M365 Copilot、Gemini | ローカルファイル・アプリへのアクセス、Computer Use、MCPコネクタ |
 | **Coding Agent** (開発) | エンジニアリング | Kiro、Claude Code、Codex、Grok Build、Copilot、Antigravity、OpenCode | ターミナル/IDE/Git、コード生成・修正・テスト・PR |
-| **自律運用エージェント** | DevOps/セキュリティ/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps、Security Copilot、Google SecOps Agents | 数時間～数日の自律実行、常時の人的監督なし |
+| **自律運用エージェント** | DevOps/セキュリティ/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps、Security Copilot、Google SecOps Agents | 実行時間と承認の条件は製品や作業によって異なる |
 
 ### Desktop Agent — なぜ登場したのか
 
-LLMチャットはブラウザの中に閉じ込められていました。Desktop Agentは、ローカルファイルへのアクセス、OS操作(Computer Use)、外部ツール連携(MCP)、長時間の自律実行によってこの限界を超えます。
+Desktop Agentは製品によってローカルのファイルやアプリ、ブラウザ、外部コネクタを使い、複数手順の作業を実行します。
 
 | 区分 | セルフホスティング (OpenClaw、Hermesなど) | マネージド (Claude Cowork、Quick、Copilot) |
 | --- | --- | --- |
-| デプロイ | ユーザーが直接インストール | ITがMDM/SSOで一括デプロイ |
+| 展開 | インストールと更新を自分で管理 | 製品に応じてMDMやSSOで一元管理 |
 | モデル | ローカル/個人APIキー | ベンダーホスティング(フロンティアモデル) |
-| データ統制 | ローカル制御(組織ポリシーの適用が困難) | DLP、コネクタ許可リスト、監査ログ |
-| メリット | プライバシー、カスタマイズ性 | ガバナンス、フロンティアモデル、企業ツール統合 |
+| データ制御 | ローカルデータと連携サービスのポリシーを自分で設定 | DLP、コネクタ制限、監査ログは製品・プランによる |
+| 利点 | 実行環境とツール構成の柔軟性 | 管理機能や企業向けツール連携を利用できる |
 
-**Claude Cowork現況(2026.09):** macOS/Windows GA(4月) → Web・iOS・Android + クラウドリモートセッション(7月) → デスクトップアプリのサイドパネル内蔵ブラウザ(8月末発表、Pro/Max/Teamへ順次ロールアウト)。デバイス間セッション連続性とArtifacts共有をサポート。
+[Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) はWeb・デスクトップ・モバイルからクラウドセッションを利用できます。連携したローカルファイルを扱うには、その端末でClaude Desktopアプリを開いておく必要があります。
 
 :::note
-エンタープライズDesktop Agentの満足度は、**モデル性能よりもITによるデータソース接続範囲**に左右されます。この設定を組織単位で体系的に行うのがAXです — [エージェント導入ガイド](../../ai/agent-adoption/)参照。
+導入評価ではモデルに加えて、データソースの連携範囲、ファイルのアクセス権限、承認・監査機能を確認してください。組織への展開は [エージェント導入ガイド](../../ai/agent-adoption/) を参照してください。
 :::
 
 ### 自律運用エージェント
 
-各クラウドベンダーがドメイン特化型の自律エージェントをリリースしています。AWSは「Frontier Agent」、Microsoftは「Copilot Agents」、Googleは「AI Agents」としてブランディングしています。
+ドメインや製品ごとに、対応する業務範囲と実行権限を確認してください。
 
 | ドメイン | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
-| セキュリティ | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (一部GA・新規は一部プレビュー) |
-| DevOps/SRE | AWS Ops Agent (GA, 旧称 AWS DevOps Agent) | Azure Copilot | — |
+| セキュリティ | AWS Security Agent (GA) | Security Copilot Phishing Triage (GA) | Google SecOps Triage and Investigation (GA) |
+| DevOps/SRE | AWS Ops Agent (GA、旧AWS DevOps Agent) | Azure Copilot Troubleshooting Agent (GA) | Gemini Cloud Assist investigations (Preview、サポート契約か利用承認が必要) |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot コスト最適化 | — |
 | コーディング | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 

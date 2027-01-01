@@ -55,7 +55,7 @@ graph LR
 
 ## 어떤 선택지가 있나
 
-벡터를 저장하는 방법은 크게 두 가지입니다.
+벡터 검색을 도입하는 방법은 전용 검색 서비스, 기존 DB의 벡터 기능, 관리형 RAG 파이프라인으로 나눌 수 있습니다.
 
 ### 1. 전용 벡터 스토어
 
@@ -66,8 +66,8 @@ graph LR
 | AWS | [OpenSearch Serverless 벡터 엔진](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html) | 대규모 벡터 검색 |
 | AWS | [S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html) | S3 내구성 + 저비용 (2025.12 GA, 다수 리전 지원 — [공식 리전 목록](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html)) |
 | Azure | [Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) | 벡터 + 키워드 + 시맨틱 랭킹 통합 |
-| Google Cloud | [Vertex AI Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview) | Google ScaNN 알고리즘으로 고성능 |
-| OCI | [OCI AI Vector Search](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html) | Autonomous Database 내장, SQL 기반 |
+| Google Cloud | [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) · [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) | Vector Search는 ANN 인덱스를 제공하며, Agent Retrieval(이전 Vector Search 2.0)은 데이터와 벡터를 함께 저장·검색 |
+| OCI | [Oracle AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html) | Autonomous AI Database 내장, SQL 기반 |
 
 S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩니다. [S3 Vectors hybrid search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
 
@@ -78,10 +78,10 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 | 벤더 | 제품 | 특징 |
 | --- | --- | --- |
 | AWS | [Aurora PostgreSQL (pgvector)](https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-aurora-postgresql-pgvector-vector-storage-similarity-search/) | 관계형 + 벡터 한 DB에서 |
-| AWS | [ElastiCache for Valkey](https://aws.amazon.com/elasticache/what-is-valkey/) | 인메모리 벡터, 초저지연 |
+| AWS | [ElastiCache for Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html) | 노드 기반 Valkey 8.2 이상과 Serverless의 지원 버전에서 벡터 검색 |
 | Azure | [Cosmos DB 벡터 검색](https://learn.microsoft.com/azure/cosmos-db/vector-search) | 글로벌 분산 + 벡터 |
-| Google Cloud | [AlloyDB (벡터 검색)](https://cloud.google.com/alloydb/docs/ai) | PostgreSQL 호환 + 고성능 |
-| Google Cloud | [Cloud SQL (pgvector)](https://cloud.google.com/sql/docs/postgres/extensions#pgvector) | 간단한 시작 |
+| Google Cloud | [AlloyDB (벡터 검색)](https://docs.cloud.google.com/alloydb/docs/ai) | PostgreSQL 호환 + 고성능 |
+| Google Cloud | [Cloud SQL (pgvector)](https://docs.cloud.google.com/sql/docs/postgres/extensions#pgvector) | 간단한 시작 |
 
 ### 3. RAG 자동 파이프라인
 
@@ -100,12 +100,12 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 | --- | --- |
 | 처음 시작하고, 설정 없이 빠르게 | RAG 자동 파이프라인 (Bedrock Knowledge Bases 등) |
 | 이미 PostgreSQL 쓰고 있음 | 기존 DB 벡터 확장 (pgvector) |
-| 벡터가 수백만 건 이상, 성능 중요 | 전용 벡터 스토어 (OpenSearch, Vertex AI Vector Search) |
-| Oracle DB 쓰고 있음 | OCI AI Vector Search |
+| 대규모 검색에서 목표 지연 시간이나 재현율을 충족하기 어려움 | 전용 벡터 스토어 또는 검색 서비스 (OpenSearch, Vector Search) |
+| Oracle DB 쓰고 있음 | Oracle AI Vector Search 지원 여부 확인 |
 | 초저지연 필요 (실시간 추천 등) | Valkey 기반 인메모리 |
 
 :::note
-**처음에는 단순하게 시작하세요.** 대부분의 업무는 RAG 자동 파이프라인이나 pgvector로 충분합니다. 전용 벡터 스토어는 수백만 벡터 이상의 규모에서 필요합니다.
+**처음에는 단순하게 시작하세요.** 관리형 RAG나 기존 DB 확장으로 목표 지연 시간과 재현율을 먼저 측정한 뒤 전용 검색 서비스가 필요한지 결정하세요.
 :::
 
 ## 심화: 알고리즘과 성능
@@ -150,7 +150,7 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 
 ## 자주 하는 실수
 
-- **처음부터 전용 벡터 스토어를 도입** — 수만 건 규모에서는 pgvector나 RAG 자동 파이프라인으로 충분한데, 과도한 인프라를 구축하여 비용 낭비
+- **처음부터 전용 벡터 스토어를 도입** — pgvector나 관리형 RAG로 요구사항을 충족할 수 있는지 먼저 측정하세요.
 - **임베딩 모델을 변경하면서 기존 벡터를 재생성하지 않음** — 모델이 바뀌면 벡터 공간이 달라지므로 전체 재인덱싱이 필수
 - **메타데이터 필터링을 설계하지 않음** — 권한 기반 문서 필터링이나 카테고리 필터 없이 전체 벡터를 검색하여 불필요한 결과 반환
 
@@ -175,9 +175,9 @@ S3 Vectors의 하이브리드 검색은 `ENHANCED` 인덱스에서만 지원됩�
 
 ### Google Cloud
 
-- [Vertex AI Vector Search 문서](https://cloud.google.com/vertex-ai/docs/vector-search/overview)
-- [AlloyDB AI 문서](https://cloud.google.com/alloydb/docs/ai)
+- [Vector Search 문서](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview)
+- [AlloyDB AI 문서](https://docs.cloud.google.com/alloydb/docs/ai)
 
 ### OCI
 
-- [OCI AI Vector Search 문서](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/oracle-ai-vector-search-autonomous-database.html)
+- [Oracle AI Vector Search 문서](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/index.html)

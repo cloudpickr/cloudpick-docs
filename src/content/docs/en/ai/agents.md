@@ -11,13 +11,13 @@ description: Concepts, architecture, protocols, vendor platforms, and comparison
 If you are new to AI, read [Getting Started with AI](../../ai/getting-started/) and [Prompt Engineering](../../ai/prompt-engineering/) first. This document focuses on the concepts, architecture, and vendor platforms of autonomous agents that build on top of them. For organizational adoption strategy, see the [Agent Adoption Guide](../../ai/agent-adoption/).
 :::
 
-Traditional LLMs follow a **single prompt → single response** pattern. AI agents have an **autonomous execution loop**: given a goal, they plan, call tools, verify results, and retry if needed.
+In a single-turn interaction, a model responds to a prompt. An AI agent can call tools to pursue a goal and use the results to decide what to do next.
 
 | Aspect | LLM Prompting | AI Agent |
 | --- | --- | --- |
 | Execution | Single request-response | Multi-step loop (observe → think → act → repeat) |
 | External integration | Limited | Tool calling (APIs, DBs, filesystem) |
-| Autonomy | User directs each step | Given a goal, decomposes and executes independently |
+| Autonomy | The user specifies the next request | Selects follow-up actions within its permissions and approval policy |
 
 **When agents are unnecessary:** Simple Q&A, well-defined pipelines (Step Functions, etc.), real-time response requirements.
 
@@ -29,31 +29,33 @@ Traditional LLMs follow a **single prompt → single response** pattern. AI agen
 | --- | --- | --- | --- |
 | **Desktop Agent** (work) | All employees | Claude Cowork, AWS Quick, ChatGPT Work, M365 Copilot, Gemini | Local file/app access, Computer Use, MCP connectors |
 | **Coding Agent** (dev) | Engineering | Kiro, Claude Code, Codex, Grok Build, Copilot, Antigravity, OpenCode | Terminal/IDE/Git, code gen/edit/test/PR |
-| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | Hours-to-days autonomous execution, no constant human supervision |
+| **Autonomous Ops Agent** | DevOps/Security/FinOps | AWS Ops Agent / AWS Security Agent / AWS Ops Agent for FinOps, Security Copilot, Google SecOps Agents | Run duration and approval requirements vary by product and task |
 
 ### Desktop Agents — Why They Emerged
 
-LLM chat was confined to the browser. Desktop Agents break this limit with local file access, OS manipulation (Computer Use), external tool connection (MCP), and long-running autonomous execution.
+Depending on the product, desktop agents can use local files and apps, a browser, and external connectors to carry out multi-step tasks.
 
 | Aspect | Self-hosted (OpenClaw, Hermes, etc.) | Managed (Claude Cowork, Quick, Copilot) |
 | --- | --- | --- |
-| Deployment | User installs | IT deploys via MDM/SSO |
+| Deployment | You manage installation and updates | Central management with MDM or SSO where supported |
 | Model | Local / personal API key | Vendor-hosted (frontier models) |
-| Data control | Local control (hard to enforce org policy) | DLP, connector allowlists, audit logs |
-| Advantage | Privacy, customization | Governance, frontier models, enterprise tool integration |
+| Data controls | You configure policies for local data and connected services | DLP, connector restrictions, and audit logs vary by product and plan |
+| Benefits | Flexibility over the runtime and tool configuration | Can use managed controls and integrations with enterprise tools |
 
-**Claude Cowork status (2026.09):** macOS/Windows GA (April) → web, iOS, Android + cloud remote sessions (July) → built-in browser in the desktop app side panel (announced late August, rolling out to Pro/Max/Team). Cross-device session continuity and Artifacts sharing.
+[Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) runs cloud sessions across web, desktop, and mobile. Working with connected local files requires the Claude Desktop app to stay open on that computer.
 
 :::note
-Enterprise Desktop Agent satisfaction depends more on **IT's data source connectivity scope** than model performance. Systematically setting this up org-wide is AX — see [Agent Adoption Guide](../../ai/agent-adoption/).
+When evaluating products, review the model, data source coverage, file permissions, and approval and audit controls. For rollout guidance, see the [Agent Adoption Guide](../../ai/agent-adoption/).
 :::
 
 ### Autonomous Operations Agents
 
+Check supported tasks and permissions for each product.
+
 | Domain | AWS | Microsoft | Google Cloud |
 | --- | --- | --- | --- |
-| Security | Security Agent (GA) | Security Copilot Agents (GA) | Security Operations Agents (some GA, newer ones in Preview) |
-| DevOps/SRE | AWS Ops Agent (GA, formerly AWS DevOps Agent) | Azure Copilot | — |
+| Security | AWS Security Agent (GA) | Security Copilot Phishing Triage (GA) | Google SecOps Triage and Investigation (GA) |
+| DevOps/SRE | AWS Ops Agent (GA, formerly AWS DevOps Agent) | Azure Copilot Troubleshooting Agent (GA) | Gemini Cloud Assist investigations (Preview, support contract or access approval required) |
 | FinOps | [AWS Ops Agent for FinOps](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/) (Preview) | Azure Copilot Cost Optimization | — |
 | Coding | Kiro (IDE/CLI/Web) | GitHub Copilot | Antigravity |
 
